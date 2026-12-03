@@ -1,0 +1,23 @@
+{
+  "name": "the-cross-network-website",
+  "version": "1.0.0",
+  "description": "The Cross Network website",
+  "scripts": {
+    "hf:preview": "hyperframes preview",
+    "hf:render": "hyperframes render",
+    "hf:lint": "hyperframes lint",
+    "hf:doctor": "hyperframes doctor"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thecrosscommunitynetwork-cmd/The-Cross-Network-website.git"
+  },
+  "bugs": {
+    "url": "https://github.com/thecrosscommunitynetwork-cmd/The-Cross-Network-website/issues"
+  },
+  "homepage": "https://github.com/thecrosscommunitynetwork-cmd/The-Cross-Network-website#readme",
+  "devDependencies": {
+    "hyperframes": "^0.10.10"
+  },
+  "private": true
+}
