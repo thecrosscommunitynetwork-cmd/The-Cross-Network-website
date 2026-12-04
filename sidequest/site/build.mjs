@@ -157,7 +157,9 @@ const put = (f, s) => { files[f] = s; };
     <a href="/faq/"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.5"/></svg><div>Questions and answers<span>How it works, points, photos and business listings</span></div></a>
     <a href="#about"><svg`);
   // website sign-in and database: gives the app the same db/user/assets calls it has inside Claude
-  s = s.replace('</head>', '<script src="/web-db.js"></script>\n</head>');
+  // a version number in the address makes browsers fetch the new file after every update
+  const webDbVer = (await import('node:crypto')).createHash('sha256').update(fs.readFileSync(path.join(HERE, 'web-db.js'))).digest('hex').slice(0, 10);
+  s = s.replace('</head>', `<script src="/web-db.js?v=${webDbVer}"></script>\n</head>`);
   put('index.html', s);
   put('web-db.js', fs.readFileSync(path.join(HERE, 'web-db.js'), 'utf8'));
 }
