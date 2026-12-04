@@ -75,11 +75,21 @@ try {
   await p.waitForLoadState('load'); await wait(1200);
   log('signed-in-join-form', await p.isVisible('#regForm'), await p.url());
   // join free: saved to the database through the API
-  await p.fill('#rgN', 'Sam'); await p.fill('#rgE', 'sam@example.org'); await p.fill('#rgD', '1995-02-20'); await p.check('#rgAge16'); await p.check('#rgOk');
+  await p.fill('#rgN', 'Sam'); await p.fill('#rgS', 'Smith'); await p.fill('#rgE', 'sam@example.org'); await p.fill('#rgD', '1995-02-20'); await p.check('#rgAge16'); await p.check('#rgOk');
   await p.click('#rgGo'); await wait(1200);
   const me = await (await p.request.get(BASE + '/api/me')).json();
   const row = await env.DB.prepare('SELECT data FROM docs WHERE path=?1').bind('mem/' + me.id).first();
   log('join-saved-to-db', !!row && JSON.parse(row.data).age === '16');
+  // a trusted member's memory goes live without review; before trust it waits
+  { const sub = { k: 'sweb1', kind: 'memory', place: 'pier', title: 'Web memory', name: 'Sam Smith', age: '16', img: '/api/file/fabcdefghijkl', more: [], t: Date.now() };
+    const pub = s => p.evaluate(async s => { try { await window.MAGPYE_WEB.publish(s.k, { lat: 53.545, lng: -2.632 }); return true; } catch (e) { return false; } }, s);
+    await p.evaluate(async ([s, id]) => { const d = await window.claude.use('db'); await d.doc('inbox/' + id).set({ subs: [s] }); }, [sub, me.id]);
+    const before = await pub(sub);
+    await env.DB.prepare("INSERT OR REPLACE INTO docs (path, coll, data, t) VALUES (?1, 'trust', ?2, ?3)").bind('trust/' + me.id, JSON.stringify({ on: true }), Date.now()).run();
+    await p.reload(); await wait(1500);
+    const live = await pub(sub);
+    const post = await env.DB.prepare('SELECT data FROM docs WHERE path=?1').bind('posts/sweb1').first();
+    log('trusted-post-goes-live', before === false && live === true && !!post && JSON.parse(post.data).by === 'Sam' && !post.data.includes('Smith'), JSON.stringify({ before, live })); }
   await p.goto(BASE + '/#me'); await wait(800);
   log('account-shows-email', (await p.textContent('#memberCard')).includes('Signed in as sam@example.org'));
   // heritage: stories with their sources, and the protected places list (for members)

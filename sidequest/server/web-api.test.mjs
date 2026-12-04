@@ -230,3 +230,39 @@ test('feeds: a known calendar is passed through; anything else is refused', asyn
   assert.equal(asked.length, 1);
   assert.ok((await env.DB.prepare('SELECT where_ FROM error_log').all()).results.some(x => x.where_ === 'feed-wigan-libraries'));
 });
+
+test('staff notes: admins and moderators only; members never see them', () => {
+  const user = { id: 'u1', owner: false, admin: false }, mod = { id: 'm1', owner: false, admin: true };
+  assert.equal(allowed('notes/u1', 'read', user), false);
+  assert.equal(allowed('notes/u1', 'write', user), false);
+  assert.equal(allowed('notes/u1', 'read', mod), true);
+  assert.equal(allowed('notes/u1', 'write', mod), true);
+});
+
+test('trusted posting: only the main admin grants it; a trusted member\'s own photo goes live, others still wait', async () => {
+  const { call, signIn } = setup();
+  const boss = await signIn('boss@example.org'), sam = await signIn('sam@example.org');
+  const samId = (await call('GET', '/api/me', { cookie: sam })).j.id;
+  const sub = (k, extra = {}) => ({ k, kind: 'memory', place: 'pier', title: 'Old pier ' + k, story: 'Grandad', name: 'Sam Smith', email: 'sam@example.org', age: '16', img: '/api/file/fabcdefghijkl', more: [], t: 1, ...extra });
+  await call('PUT', '/api/doc', { cookie: sam, body: { p: 'inbox/' + samId, d: { subs: [sub('a1'), sub('a2', { kind: 'comp' }), sub('a3', { age: 'u16' }), sub('a4', { newPlace: { name: 'x' } })] } } });
+  // not trusted yet
+  assert.equal((await call('POST', '/api/publish', { cookie: sam, body: { k: 'a1' } })).status, 403);
+  // a member can't make themselves trusted
+  assert.equal((await call('PUT', '/api/doc', { cookie: sam, body: { p: 'trust/' + samId, d: { on: true } } })).status, 403);
+  assert.equal((await call('PUT', '/api/doc', { cookie: boss, body: { p: 'trust/' + samId, d: { on: true, t: 1 } } })).status, 200);
+  const ok = await call('POST', '/api/publish', { cookie: sam, body: { k: 'a1', lat: 53.54, lng: -2.63 } });
+  assert.equal(ok.status, 200);
+  const docs = (await call('GET', '/api/sync?since=0', { cookie: sam })).j.docs;
+  const post = docs.find(d => d.p === 'posts/a1').d, rev = docs.find(d => d.p === 'reviews/a1').d;
+  assert.equal(rev.status, 'approved'); assert.equal(rev.auto, true);
+  assert.equal(post.by, 'Sam'); assert.equal(post.lat, 53.54);
+  assert.ok(!JSON.stringify(post).includes('example.org'), 'no email in the public post');
+  // twice, or other kinds, or under 16, or a new place: refused
+  assert.equal((await call('POST', '/api/publish', { cookie: sam, body: { k: 'a1' } })).status, 409);
+  for (const k of ['a2', 'a3', 'a4']) assert.equal((await call('POST', '/api/publish', { cookie: sam, body: { k } })).status, 403, k);
+  assert.equal((await call('POST', '/api/publish', { cookie: sam, body: { k: 'nope' } })).status, 404);
+  // suspended: refused
+  await call('PUT', '/api/doc', { cookie: boss, body: { p: 'susp/' + samId, d: { on: true } } });
+  await call('PUT', '/api/doc', { cookie: sam, body: { p: 'inbox/' + samId, d: { subs: [sub('a5')] } } });
+  assert.equal((await call('POST', '/api/publish', { cookie: sam, body: { k: 'a5' } })).status, 403);
+});

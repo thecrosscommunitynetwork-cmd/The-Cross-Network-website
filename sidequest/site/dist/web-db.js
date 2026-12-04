@@ -95,6 +95,8 @@
     ready: meP.then(() => {}),
     form, get waitingForCode() { return !me.signedIn && !!pending(); }, get email() { return me.email || ''; }, get signedIn() { return !!me.signedIn; },
     signOut: () => '<button class="btn sm ghost" type="button" data-wsignout>Sign out</button>',
+    // a trusted member's own photo goes live without review (the server checks the trust)
+    publish: (k, at = {}) => api('/publish', { method: 'POST', headers: HDR, body: JSON.stringify({ k, lat: at.lat, lng: at.lng }) }),
     esc,
   };
   window.claude = {

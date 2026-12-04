@@ -17,6 +17,7 @@ const RULES = {
   flags: ['admin', 'admin'], 'flags/{self}': ['interact', 'interact'], fres: ['admin', 'admin'],
   msgs: ['admin', 'admin'], 'msgs/{self}': ['interact', 'admin'],
   reply: ['admin', 'admin'], 'reply/{self}': ['interact', 'interact'],
+  notes: ['admin', 'admin'], trust: ['admin', 'owner'], 'trust/{self}': ['interact', 'owner'],
   susp: ['admin', 'admin'], 'susp/{self}': ['interact', 'admin'],
   biz: ['view', 'admin'], bizapps: ['admin', 'admin'], 'bizapps/{self}': ['interact', 'interact'],
   stats: ['admin', 'admin'], 'stats/{self}': ['interact', 'interact'],
@@ -157,6 +158,52 @@ export async function sync(env, me, since) {
   return results.map(r => ({ p: r.path, t: r.t, d: r.del ? null : JSON.parse(r.data) }));
 }
 
+async function putDoc(env, path, data, del, by) {
+  const t = Date.now();
+  await env.DB.prepare('INSERT INTO docs(path,coll,data,t,del,by_user) VALUES(?1,?2,?3,?4,?5,?6) ON CONFLICT(path) DO UPDATE SET data=?3, t=?4, del=?5, by_user=?6')
+    .bind(path, path.split('/')[0], data, t, del ? 1 : 0, by).run();
+  return t;
+}
+async function readDoc(env, path) {
+  const r = await env.DB.prepare('SELECT data FROM docs WHERE path=?1 AND del=0').bind(path).first();
+  return r ? JSON.parse(r.data || 'null') : null;
+}
+
+// ---------- trusted members publish their own photo posts without waiting for review ----------
+// Only memories and "spotted today" photos from people 16+ that don't suggest a new place.
+// Competition entries, job proofs and new places always go to the team (payments, points, map changes).
+const AUTO_KINDS = ['memory', 'spotted'], AUTO_MAX_HOUR = 20;
+const WIGAN_LAT = [53.35, 53.75], WIGAN_LNG = [-2.95, -2.3];
+const within = (v, [a, b]) => typeof v === 'number' && Number.isFinite(v) && v >= a && v <= b;
+const str = (v, n) => String(v ?? '').slice(0, n);
+export async function publishOwn(env, me, body) {
+  if (!me) return fail(401, 'Sign in first.');
+  const k = String(body.k || '');
+  if (!/^[A-Za-z0-9_.-]{1,100}$/.test(k)) return fail(400, 'Unknown post.');
+  const trust = await readDoc(env, 'trust/' + me.id);
+  if (!trust || trust.on !== true) return fail(403, 'Your posts are checked by the team first.');
+  const susp = await readDoc(env, 'susp/' + me.id);
+  if (susp && susp.on && (!susp.until || susp.until > Date.now())) return fail(403, 'Your account is suspended.');
+  const sub = ((await readDoc(env, 'inbox/' + me.id))?.subs || []).find(x => x && x.k === k);
+  if (!sub) return fail(404, 'Unknown post.');
+  if (!AUTO_KINDS.includes(sub.kind) || sub.age === 'u16' || sub.newPlace) return fail(403, 'This post needs a check by the team.');
+  if (await readDoc(env, 'reviews/' + k)) return fail(409, 'This post has already been reviewed.');
+  if (!await limit(env.DB, 'pub:' + me.id, AUTO_MAX_HOUR, 3600e3)) return fail(429, 'Lots of posts this hour. The rest will be checked by the team.');
+  const own = within(sub.lat, WIGAN_LAT) && within(sub.lng, WIGAN_LNG);
+  const near = within(+body.lat, WIGAN_LAT) && within(+body.lng, WIGAN_LNG);
+  const t = Date.now();
+  const post = {
+    kind: sub.kind, place: str(sub.place, 60), comp: '', task: null, title: str(sub.title, 120), year: str(sub.year, 20),
+    story: str(sub.story, 3000), tags: Array.isArray(sub.tags) ? sub.tags.slice(0, 10).map(x => str(x, 40)) : [],
+    by: str(sub.name, 80).trim().split(/\s+/)[0].slice(0, 20), img: str(sub.img, 300),
+    more: Array.isArray(sub.more) ? sub.more.slice(0, 10).map(x => str(x, 300)) : [], hash: str(sub.hash, 80),
+    lat: own ? sub.lat : near ? +body.lat : null, lng: own ? sub.lng : near ? +body.lng : null, auto: true, t,
+  };
+  await putDoc(env, 'posts/' + k, JSON.stringify(post), false, me.id);
+  await putDoc(env, 'reviews/' + k, JSON.stringify({ status: 'approved', reason: '', auto: true, t }), false, me.id);
+  return json({ ok: true, t });
+}
+
 async function writeDoc(env, me, body, del) {
   const path = String(body.p || '');
   if (!me) return fail(401, 'Sign in first.');
@@ -164,10 +211,7 @@ async function writeDoc(env, me, body, del) {
   if (!await limit(env.DB, 'w:' + me.id, 120, 60e3)) return fail(429, 'Too many changes at once. Please wait a minute.');
   const data = del ? null : JSON.stringify(body.d ?? null);
   if (data && data.length > MAX_DOC) return fail(413, 'That\'s too big to save.');
-  const t = Date.now();
-  await env.DB.prepare('INSERT INTO docs(path,coll,data,t,del,by_user) VALUES(?1,?2,?3,?4,?5,?6) ON CONFLICT(path) DO UPDATE SET data=?3, t=?4, del=?5, by_user=?6')
-    .bind(path, path.split('/')[0], data, t, del ? 1 : 0, me.id).run();
-  return json({ ok: true, t });
+  return json({ ok: true, t: await putDoc(env, path, data, del, me.id) });
 }
 
 async function upload(req, env, me) {
@@ -270,6 +314,7 @@ export async function handleApi(req, env) {
     if (method === 'POST' && p === '/api/auth/start') return authStart(req, env, body);
     if (method === 'POST' && p === '/api/auth/verify') return authVerify(env, body);
     if (method === 'POST' && p === '/api/auth/logout') return logout(req, env);
+    if (method === 'POST' && p === '/api/publish') return publishOwn(env, me, body);
     if (method === 'PUT' && p === '/api/doc') return writeDoc(env, me, body, false);
     if (method === 'DELETE' && p === '/api/doc') return writeDoc(env, me, body, true);
     return fail(404, 'Not found.');

@@ -9,7 +9,7 @@ const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>{if(!/localStorage
 const msg=async()=>(await p.textContent('#fMsg')).trim();
 const go=async h=>{await p.goto(F+'#'+h);await p.waitForTimeout(500)};
 // Everyone but 'guest*' has joined free; visitors are paid members except visitor4 and 'free*' (free tier). admin1 is the main admin.
-const as=async(admin,uid)=>{await p.waitForTimeout(200);STORE.__who={admin,uid,owner:admin&&uid==='admin1'};if(!/^guest/.test(uid)&&!STORE['mem/'+uid]){STORE['mem/'+uid]={age:'16',t:Date.now()};STORE['prof/'+uid]={first:uid,email:uid+'@example.org',age:'16',t:Date.now()}}if(!admin&&!/^(guest|free)/.test(uid)&&uid!=='visitor4'&&!STORE['memb/'+uid])STORE['memb/'+uid]={on:true,t:Date.now()};await p.reload();await p.waitForTimeout(300)};
+const as=async(admin,uid)=>{await p.waitForTimeout(200);STORE.__who={admin,uid,owner:admin&&uid==='admin1'};if(!/^guest/.test(uid)&&!STORE['mem/'+uid]){STORE['mem/'+uid]={age:'16',t:Date.now()};STORE['prof/'+uid]={first:uid,last:'Tester',name:uid+' Tester',dob:'1990-01-01',email:uid+'@example.org',age:'16',t:Date.now()}}if(!admin&&!/^(guest|free)/.test(uid)&&uid!=='visitor4'&&!STORE['memb/'+uid])STORE['memb/'+uid]={on:true,t:Date.now()};await p.reload();await p.waitForTimeout(300)};
 await p.goto(F);await as(false,'visitor1');await go('map');
 await p.screenshot({path:D+'/01-map.png'});
 // every view, overflow check
@@ -246,6 +246,41 @@ await p.click('#bcGo');log('broadcast-confirm',(await p.textContent('#bcGo')).in
 {const base=Object.values(STORE).find(v=>v&&Array.isArray(v.subs)&&v.subs.length)?.subs[0];STORE['inbox/visitor5']={subs:[Object.assign({},base,{k:'rjx1',title:'Blurry bridge',t:Date.now()})]};}
 await p.reload();await go('review');await p.waitForTimeout(500);await p.selectOption('#why-rjx1','Poor quality');await p.click('[data-reject=rjx1]');await p.waitForTimeout(400);
 {const l=STORE['msgs/visitor5']?.list||[],x=l[l.length-1]||{};log('decline-notifies-member',x.text&&x.text.includes('Blurry bridge')&&x.text.includes('wasn\'t approved')&&x.text.includes('Poor quality'),(x.text||'').slice(0,120))}
+// staff notes: admin writes, moderator reads, member never sees them
+await go('members');await p.waitForTimeout(300);
+await p.click('.notes:has(#nt-visitor1) summary');await p.fill('#nt-visitor1','Sent a blurry photo twice, asked for a clearer one.');await p.click('[data-nadd=visitor1]');await p.waitForTimeout(300);
+{const l=STORE['notes/visitor1']?.list||[];log('note-saved',l.length===1&&l[0].text.includes('blurry')&&!!l[0].by,JSON.stringify(l).slice(0,100))}
+log('note-shown',(await p.textContent('#memList')).includes('asked for a clearer one'),'');
+// trust: only the main admin can grant it
+await p.click('[data-trust=visitor1][data-on="1"]');await p.waitForTimeout(300);log('trust-granted',STORE['trust/visitor1']?.on===true,'');
+log('trust-pill',(await p.textContent('#memList')).includes('Trusted poster'),'');
+await p.selectOption('#mF','trust');await p.waitForTimeout(200);{const t=await p.textContent('#memList');log('filter-trusted',t.includes('visitor1')&&!t.includes('visitor2@'),'')}await p.selectOption('#mF','');
+STORE['staff/mod1']={role:'moderator',t:Date.now()};
+await as(true,'mod1');await go('members');await p.waitForTimeout(400);
+{const t=await p.textContent('#memList');log('mod-sees-notes',t.includes('asked for a clearer one'),'');log('mod-no-trust-button',!(await p.$('[data-trust]')),'');log('mod-no-surname',!t.includes('visitor1 Tester')&&!t.includes('Born '),'')}
+await as(false,'visitor1');await go('me');await p.waitForTimeout(400);
+{const t=await p.textContent('body');log('member-no-notes',!t.includes('asked for a clearer one'),'');log('member-sees-trusted',(await p.textContent('#memberCard')).includes('Trusted poster'),'')}
+log('member-level-shown',/Level: \w+/.test(await p.textContent('#memberCard')),(await p.textContent('#memberCard')).match(/Level:[^·]*/)?.[0]||'');
+// leaderboard: this week / month / year / all time; old months don't count
+STORE['board/oldtimer']={team:'Old Timers',n:3,pts:9000,m:800,mo:'2001-01',w:0,wk:'2001-01-01',y:800,yr:'2001',t:1};
+await p.reload();await go('me');await p.waitForTimeout(400);
+{const t=await p.textContent('#board');log('board-month-default',(await p.getAttribute('#ptabs [data-bp=m]','aria-pressed'))==='true'&&!t.includes('Old Timers'),'')}
+await p.click('#ptabs [data-bp=all]');await p.waitForTimeout(150);{const t=await p.textContent('#board');log('board-all-time',t.includes('Old Timers')&&t.includes('9,000')&&t.includes('Magpye legend'),'')}
+await p.click('#ptabs [data-bp=w]');await p.waitForTimeout(150);log('board-week',!(await p.textContent('#board')).includes('Old Timers'),'');
+{const b=STORE['board/visitor1'];log('board-saves-periods',b&&typeof b.m==='number'&&/^\d{4}-\d{2}$/.test(b.mo)&&/^\d{4}$/.test(b.yr)&&/^\d{4}-\d{2}-\d{2}$/.test(b.wk),JSON.stringify(b).slice(0,160))}
+log('month-points-in-header',(await p.getAttribute('#pts','title')).includes('Lifetime'),await p.getAttribute('#pts','title'));
+// an older member without a surname or date of birth is asked once
+STORE['prof/visitor3']={first:'visitor3',email:'visitor3@example.org',age:'16',t:1};
+await as(false,'visitor3');await go('me');await p.waitForTimeout(400);
+log('details-asked',await p.isVisible('#pdForm'),'');
+await p.fill('#pdS','Jones');await p.fill('#pdD','2015-01-01');await p.click('#pdGo');await p.waitForTimeout(200);log('details-under-16',/16 or over/.test(await p.textContent('#pdM')),'');
+await p.fill('#pdD','1980-05-05');await p.click('#pdGo');await p.waitForTimeout(400);
+log('details-saved',STORE['prof/visitor3']?.last==='Jones'&&STORE['prof/visitor3']?.dob==='1980-05-05'&&STORE['prof/visitor3']?.email==='visitor3@example.org'&&!(await p.isVisible('#pdForm')),JSON.stringify(STORE['prof/visitor3']).slice(0,140));
+await as(true,'admin1');await go('members');await p.waitForTimeout(400);
+{const t=await p.textContent('#memList');log('owner-sees-surname',t.includes('visitor3 Jones')&&t.includes('Born 05/05/1980'),'')}
+await p.click('[data-trust=visitor1][data-on="0"]');await p.waitForTimeout(300);log('trust-removed',!STORE['trust/visitor1'],'');
+delete STORE['staff/mod1'];
+
 await as(false,'visitor3');await go('me');await p.waitForTimeout(300);log('askremove-available',!!(await p.$('[data-askremove]')),'');
 await go('map');await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(300);log('commons-visitor-sees-shown',(await p.$$('#sheet .cm')).length===2&&!(await p.$('#sheet [data-cmset]')),'');
 await p.click('#sheet [data-cmload]');await p.waitForTimeout(500);log('commons-loads-on-tap',(await p.$$('#sheet .cmimg img, #sheet .cmimg.fail')).length===2,'');
@@ -420,12 +455,13 @@ await go('map');await p.waitForTimeout(300);log('guest-map-no-places',!(await p.
 await p.click('#postBtn').catch(()=>{});await p.waitForTimeout(300);log('guest-share-gated',(await p.evaluate(()=>location.hash))==='#gate'&&!!(await p.$('#regForm')),await p.evaluate(()=>location.hash));
 await go('heritage');await p.waitForTimeout(300);log('guest-gate-join',(await p.textContent('#gateBox')).includes('Join free')&&!!(await p.$('#regForm')),'');
 await p.screenshot({path:D+'/47-join-free.png'});
-await p.fill('#rgN','Alex Smith');await p.fill('#rgE','alex@example.org');await p.fill('#rgD','2015-03-01');await p.check('#rgAge16');await p.check('#rgOk');await p.click('#rgGo');await p.waitForTimeout(200);
+await p.fill('#rgN','Alex');await p.click('#rgGo');await p.waitForTimeout(150);log('join-needs-surname',/surname/.test(await p.textContent('#rgMsg')),await p.textContent('#rgMsg'));
+await p.fill('#rgS','Smith');await p.fill('#rgE','alex@example.org');await p.fill('#rgD','2015-03-01');await p.check('#rgAge16');await p.check('#rgOk');await p.click('#rgGo');await p.waitForTimeout(200);
 log('join-under-16-refused',/16 or over/.test(await p.textContent('#rgMsg'))&&!STORE['mem/guest1'],await p.textContent('#rgMsg'));
 await p.fill('#rgD','1990-06-15');await p.uncheck('#rgAge16');await p.click('#rgGo');await p.waitForTimeout(200);
 log('join-needs-16-tick',/confirm/i.test(await p.textContent('#rgMsg')),await p.textContent('#rgMsg'));
 await p.check('#rgAge16');await p.click('#rgGo');await p.waitForTimeout(500);
-log('join-saved',STORE['prof/guest1']?.name==='Alex Smith'&&STORE['prof/guest1']?.dob==='1990-06-15'&&STORE['mem/guest1']?.age==='16'&&STORE['mem/guest1']?.first==='Alex'&&!('email' in (STORE['mem/guest1']||{}))&&!('dob' in (STORE['mem/guest1']||{})),JSON.stringify(STORE['mem/guest1']));
+log('join-saved',STORE['prof/guest1']?.name==='Alex Smith'&&STORE['prof/guest1']?.last==='Smith'&&STORE['prof/guest1']?.dob==='1990-06-15'&&STORE['mem/guest1']?.age==='16'&&STORE['mem/guest1']?.first==='Alex'&&!('email' in (STORE['mem/guest1']||{}))&&!('dob' in (STORE['mem/guest1']||{})),JSON.stringify(STORE['mem/guest1']));
 log('free-heritage-members-only',(await p.textContent('#gateBox')).includes('for members'),await p.evaluate(()=>location.hash));
 await go('map');await p.waitForTimeout(300);log('free-sees-basic-places',!!(await p.$('#mapBox [data-place=faceofwigan]')),'');
 await go('explore');await p.waitForTimeout(200);log('free-explore-open',await p.isVisible('#v-explore'),'');
