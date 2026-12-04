@@ -221,6 +221,51 @@ await go('abiz');await p.waitForTimeout(300);if(!(await p.isVisible('[data-bedit
 await p.evaluate(()=>{window.__clip=[];navigator.clipboard.writeText=t=>{window.__clip.push(t);return Promise.resolve()}});await p.click('[data-csv=biz]');await p.waitForTimeout(200);c=await p.evaluate(()=>window.__clip.pop()||'');
 log('export-formula-safe',c.split('\n')[1].startsWith("'=HYPERLINK"),c.split('\n')[1].slice(0,40));}
 
+// autofill: contact details and photo details
+{await as(false,'visitor1');await go('map');await p.click('#postBtn');await p.waitForTimeout(250);
+const nm=await p.inputValue('#fName'),em=await p.inputValue('#fEmail');log('autofill-contact',!!nm&&em.includes('@')&&await p.isVisible('#fWho'),nm+' / '+em);
+await p.selectOption('#fKind','memory');await p.selectOption('#fPlace','haigh');await p.fill('#fYear','');
+await p.setInputFiles('#fPhoto',__dirname+'/photo-exif.jpg');for(let i=0;i<20&&!(await p.inputValue('#fYear'));i++)await p.waitForTimeout(100);
+log('autofill-year-from-photo',(await p.inputValue('#fYear'))==='1987',await p.inputValue('#fYear'));
+log('autofill-place-from-photo',(await p.inputValue('#fPlace'))==='pier'&&(await p.textContent('#fPlace-dd')).includes('Wigan Pier'),await p.inputValue('#fPlace'));
+log('autofill-explained',(await p.textContent('#fAuto')).includes('1987')&&(await p.textContent('#fAuto')).includes('Wigan Pier'),await p.textContent('#fAuto'));
+await p.screenshot({path:D+'/38-autofill.png'});
+await p.click('[data-clearwho]');await p.waitForTimeout(100);log('autofill-clear',!(await p.inputValue('#fName'))&&!(await p.inputValue('#fEmail'))&&!(await p.isVisible('#fWho')),'');
+await p.keyboard.press('Escape');
+await as(false,'visitor4');await go('bizjoin');await p.waitForTimeout(300);log('autofill-business-contact',(await p.inputValue('#bzCE'))==='alex@example.org'&&(await p.inputValue('#bzCN'))==='Alex Owner',await p.inputValue('#bzCE'));}
+// add your own place from the share form
+{await as(false,'visitor6');await go('map');await p.click('#postBtn');await p.waitForTimeout(250);await p.selectOption('#fKind','memory');
+await p.click('#fPlace-dd');await p.waitForTimeout(100);const last=await p.textContent('#fPlace-dd ~ .ddlist .ddo:last-child');log('new-place-option',last.includes('Somewhere new'),last);
+await p.click('#fPlace-dd ~ .ddlist .ddo:last-child');await p.waitForTimeout(150);log('new-place-box-shows',await p.isVisible('#fNewBox'),'');
+await p.fill('#fTitle','Grandad at the old brickworks');await p.fill('#fName','Jo');await p.fill('#fEmail','jo@example.org');await p.check('#c1');await p.check('#c2');
+await p.setInputFiles('#fPhoto',__dirname+'/photo2.jpg');await p.waitForTimeout(600);
+await p.click('#fGo');await p.waitForTimeout(200);log('new-place-needs-name',(await msg()).includes('name of the new place'),await msg());
+await p.fill('#fNPName','Old Brickworks');await p.fill('#fNPAddr','Off Poolstock Lane');await p.click('#fGo');await p.waitForTimeout(200);log('new-place-needs-location',(await msg()).includes('Show us where'),await msg());
+await p.click('[data-npwhere=map]');await p.waitForTimeout(300);log('pick-closes-form',!(await p.isVisible('#dlg.on')),'');
+await p.mouse.click(200,420);await p.waitForTimeout(300);log('pick-reopens-form',await p.isVisible('#dlg.on')&&(await p.textContent('#fNPWhere')).includes('picked on the map'),await p.textContent('#fNPWhere'));
+await p.screenshot({path:D+'/39-new-place.png'});
+await p.click('#fGo');await p.waitForTimeout(600);log('new-place-sent',(await msg()).includes('pending'),await msg());
+const sub=(STORE['inbox/visitor6']?.subs||[]).slice(-1)[0];log('new-place-saved',!!sub&&sub.place===null&&sub.newPlace?.name==='Old Brickworks'&&sub.newPlace.how==='map'&&typeof sub.lat==='number',JSON.stringify(sub&&sub.newPlace));
+await as(true,'admin1');await go('review');await p.waitForTimeout(300);log('review-shows-new-place',(await p.textContent('#queue')).includes('New place suggested: Old Brickworks'),'');
+await p.check('#ok-'+sub.k);await p.click('[data-approve="'+sub.k+'"]');for(let i=0;i<20&&!STORE['posts/'+sub.k];i++)await p.waitForTimeout(100);
+log('new-place-added',STORE['pois/'+sub.k+'p']?.name==='Old Brickworks'&&STORE['posts/'+sub.k]?.place==='c-'+sub.k+'p',JSON.stringify({poi:STORE['pois/'+sub.k+'p']?.name,place:STORE['posts/'+sub.k]?.place}));
+await go('explore');await p.waitForTimeout(300);log('new-place-listed',(await p.textContent('#poiList')).includes('Old Brickworks'),'');
+// photo GPS sets the new place's location
+await as(false,'visitor6');await go('map');await p.click('#postBtn');await p.waitForTimeout(250);await p.selectOption('#fKind','memory');await p.selectOption('#fPlace','__new');await p.waitForTimeout(100);
+await p.setInputFiles('#fPhoto',__dirname+'/photo-exif.jpg');for(let i=0;i<20&&!(await p.textContent('#fNPWhere')).includes('photo');i++)await p.waitForTimeout(100);
+log('new-place-from-photo-gps',(await p.textContent('#fNPWhere')).includes('Where the photo was taken')&&(await p.inputValue('#fPlace'))==='__new',await p.textContent('#fNPWhere'));await p.keyboard.press('Escape');}
+// every choice box is a dropdown
+{await as(true,'admin1');let bad=[];
+for(const v of ['explore','gallery','business','bizjoin','jobs','members','review','abiz','aplaces','apages','compete','admin']){await go(v);await p.waitForTimeout(250);
+  const r=await p.evaluate(v=>{const sec=document.getElementById('v-'+v);const raw=[...sec.querySelectorAll('select')].filter(x=>!x.dataset.dd||x.getBoundingClientRect().width>2);const btn=[...sec.querySelectorAll('.dd')].length;return {raw:raw.map(x=>x.id||x.name||'?'),btn}},v);
+  if(r.raw.length)bad.push(v+':'+r.raw.join(','))}
+log('all-selects-are-dropdowns',!bad.length,bad.join(' | ')||'ok');
+await go('business');await p.click('#bT-dd');await p.waitForTimeout(150);const box=await p.evaluate(()=>{const r=document.querySelector('#bT-dd ~ .ddlist').getBoundingClientRect();return {l:r.left,r:r.right,w:innerWidth}});
+log('inline-dropdown-on-screen',box.l>=0&&box.r<=box.w,JSON.stringify(box));await p.screenshot({path:D+'/37-filter-dropdown.png'});
+await p.click('#bT-dd ~ .ddlist .ddo:has-text("Shops")');await p.waitForTimeout(150);log('inline-dropdown-filters',(await p.inputValue('#bT'))==='shop'&&(await p.textContent('#bT-dd')).includes('Shops'),'');
+await go('members');await p.click('#mF-dd');await p.click('#mF-dd ~ .ddlist .ddo:has-text("Suspended")');await p.waitForTimeout(150);log('members-filter-dropdown',(await p.inputValue('#mF'))==='susp'&&(await p.textContent('#mF-dd')).includes('Suspended'),'');
+await p.evaluate(()=>{document.getElementById('mF').value=''});await p.waitForTimeout(50);log('dropdown-follows-app-changes',(await p.textContent('#mF-dd')).includes('Everyone'),await p.textContent('#mF-dd'));
+}
 // desktop
 await p.setViewportSize({width:1280,height:800});await as(true,'admin1');for(const v of ['map','explore','heritage','admin','review','members','business','abiz']){await go(v);await p.screenshot({path:D+'/d-'+v+'.png'})}
 log('no-js-errors',errs.length===0,JSON.stringify(errs.slice(0,8)));

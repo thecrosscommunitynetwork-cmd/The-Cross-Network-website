@@ -129,3 +129,30 @@ Added:
 - Fixes since: marker labels, and footer link tap targets.
 
 **Tests:** `tests/flow.js` runs 120 checks, all passing.
+
+## Follow-up 4: dropdowns, autofill, add your own place
+
+**Dropdowns**
+- Every choice box in the app now opens an in-page dropdown, not the phone's pop-up picker.
+- In the share form, each kind of post has a short hint.
+- Boxes that are drawn later (the admin pages) are converted automatically.
+- Dropdowns stay in step when the app changes a value.
+- They support the keyboard (arrows, Home, End, Escape).
+- A live refresh waits until the open dropdown is closed.
+
+**Autofill**
+- Name and email are filled in from the person's last post or business application, or from what they typed last time on this device.
+- A "Not you? Clear" link removes them.
+- From the photo's own details:
+  - the year is filled in for old photos
+  - the place is chosen if the photo was taken within 300 m of one
+  - the date taken is shown
+- The privacy policy has a new "Saved on your device" section.
+
+**Add your own place**
+- The Place dropdown ends with "+ Somewhere new".
+- Choosing it asks for a name, an optional address, and the location: from the photo, from where you are, or picked on the map.
+- In the review queue the new place shows with an OpenStreetMap link and an "Also add this place to the map" tick box.
+- On approval, the place is added and the photo is linked to it.
+
+**Tests:** `tests/flow.js` runs 146 checks, all passing. `site/check.mjs` runs 51 checks, all passing.
