@@ -3233,6 +3233,54 @@
     "ast_hash": "30688878eb2c686e4ec8a2adc9201d0c",
     "semantic_hash": ""
   },
+  "sidequest/server/d1-local.mjs": {
+    "mtime": 1796393599.4212482,
+    "seen": 1796393732.6122448,
+    "ast_hash": "d54cfa58f95a9e54d89ee7a0d37034a0",
+    "semantic_hash": ""
+  },
+  "sidequest/server/ledger.js": {
+    "mtime": 1796393636.074825,
+    "seen": 1796393732.6122482,
+    "ast_hash": "1cc33d963be4b1a7feb20fa21aa64cda",
+    "semantic_hash": ""
+  },
+  "sidequest/server/ledger.test.mjs": {
+    "mtime": 1796393628.02925,
+    "seen": 1796393732.6122499,
+    "ast_hash": "66dfe191e3c122bd0dc59fcce6af2db0",
+    "semantic_hash": ""
+  },
+  "sidequest/server/stripe.js": {
+    "mtime": 1796393630.484898,
+    "seen": 1796393732.612251,
+    "ast_hash": "2d94616b09aae7a35da7898b1825e715",
+    "semantic_hash": ""
+  },
+  "sidequest/docs/payments-finance-plan.md": {
+    "mtime": 1796392971.429211,
+    "seen": 1796393732.62253,
+    "ast_hash": "f1cd068f488f8a6ce97abd7f82b26551",
+    "semantic_hash": ""
+  },
+  "sidequest/docs/pricing.md": {
+    "mtime": 1796393681.297253,
+    "seen": 1796393732.6225326,
+    "ast_hash": "19b4bc0d7a21be0196b1257fd1cc122c",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/prelaunch.md": {
+    "mtime": 1796393719.3492553,
+    "seen": 1796393732.6226034,
+    "ast_hash": "c15f4aa599c479c68b1983cf0fac9e5c",
+    "semantic_hash": ""
+  },
+  "sidequest/server/README.md": {
+    "mtime": 1796393726.1652555,
+    "seen": 1796393732.622629,
+    "ast_hash": "3f43c9ee5371c031b2c4b3c4c6568e47",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
     "mtime": 1796348216.9386766,
     "seen": 1796349035.9302285,
