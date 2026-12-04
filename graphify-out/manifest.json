@@ -3059,6 +3059,12 @@
     "ast_hash": "e7e7597bde6612d2ac1a24d5b5590b18",
     "semantic_hash": ""
   },
+  "sidequest/map.html": {
+    "mtime": 1796350088.2454062,
+    "seen": 1796350155.0290186,
+    "ast_hash": "e00ce8054d9e7f30bb70b2852dc9a6bf",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
     "mtime": 1796348216.9386766,
     "seen": 1796349035.9302285,

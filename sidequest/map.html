@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wigan Side Quest Map</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@400;600;800&display=swap">
+<style>
+/* VOICE occasion: a live, playful map you walk around Wigan with; moderation side is calm and exact
+   IDEA an explorer's map table: the town as a board, places as glowing drops, you as a token that walks
+   PICTURE the full-screen map itself, with your token, its reach ring and the place drops
+   COLOUR moss green land, canal blue water, mill-brick red for you and actions, gold for collected
+   TYPE Alfa Slab One (mill lettering) + Figtree
+   LAYOUT top bar, map fills the rest, sheet slides up from the bottom on phones and sits right on laptops */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a14);--ink:light-dark(#14211a,#eef3ef);--mut:light-dark(#4d5e54,#a9b8ae);--land:#2f6b47;--brick:#c2402a;--water:#2a7fb8;--gold:#e9b949;--card:light-dark(#f3f6f2,#17251d);--line:light-dark(#d6ded8,#2b3b31);--ok:light-dark(#1d7a45,#5cc98a);--warn:light-dark(#9a6a00,#e9b949);--bad:light-dark(#b3321e,#ff7a63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(26px,4vw,36px)}h2{font-size:24px}h3{font-size:19px}
+p{margin:.35em 0}
+header{background:var(--land);color:#fff;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:8px max(12px,env(safe-area-inset-left)) 8px max(12px,env(safe-area-inset-right));padding-top:max(8px,env(safe-area-inset-top))}
+.brand{font-family:"Alfa Slab One",Georgia,serif;font-size:18px;line-height:1.1;margin-right:auto;display:flex;align-items:center;gap:8px}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:600;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+nav a[aria-current=page]{background:rgba(255,255,255,.2)}
+.badge{background:var(--gold);color:#14211a;border-radius:99px;font-size:13px;padding:0 7px;font-weight:800}
+.pts{font-weight:800;white-space:nowrap}
+main{flex:1;position:relative;min-height:0}
+.view{position:absolute;inset:0;overflow:auto}
+.hide{display:none!important}
+#mapBox{overflow:hidden;touch-action:none;background:#3f8259;cursor:grab}
+#mapBox.placing{cursor:crosshair}
+#mapSvg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pins{position:absolute;inset:0;pointer-events:none}
+.drop{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;border:0;background:none;padding:0;cursor:pointer;width:56px;height:64px}
+.drop svg{width:56px;height:64px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+.drop span{position:absolute;left:50%;top:66px;transform:translateX(-50%);white-space:nowrap;font-weight:800;font-size:14px;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000}
+.drop.near svg{animation:bob 1.4s ease-in-out infinite}
+.post{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;width:40px;height:40px;border-radius:50%;border:3px solid #fff;padding:0;background:var(--water) center/cover;box-shadow:0 2px 6px rgba(0,0,0,.4);cursor:pointer}
+.post.spotted{border-color:var(--gold)}
+.post.job{background:var(--brick);color:#fff;font:800 16px Figtree;border-radius:10px}
+.me{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.chips{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.chip{pointer-events:auto;font:600 14px Figtree;padding:8px 12px;border-radius:99px;border:0;background:rgba(255,255,255,.92);color:#14211a;min-height:38px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.chip[aria-pressed=false]{opacity:.55;text-decoration:line-through}
+.fabs{position:absolute;right:12px;bottom:calc(90px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.fab{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#14211a;font:800 22px Figtree;box-shadow:0 2px 6px rgba(0,0,0,.3);cursor:pointer}
+.postBtn{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));font:800 18px Figtree;padding:14px 26px;border-radius:99px;border:3px solid #fff;background:var(--brick);color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap}
+.status{position:absolute;left:12px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:min(70%,360px);background:rgba(20,33,26,.86);color:#fff;border-radius:12px;padding:8px 12px;font-size:14px}
+.attr{position:absolute;right:4px;bottom:2px;font-size:11px;color:#fff;text-shadow:0 0 3px #000}
+.attr a{color:#fff}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:72%;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.3);padding:18px 18px calc(18px + env(safe-area-inset-bottom));z-index:5}
+@media(min-width:900px){.sheet{left:auto;top:12px;right:12px;bottom:12px;width:420px;max-height:none;border-radius:20px}}
+.x{float:right;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.reach{display:inline-block;font-weight:700;font-size:14px;padding:3px 10px;border-radius:99px;background:var(--card)}
+.reach.in{background:var(--ok);color:#fff}
+.btn{font:700 16px Figtree;min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--brick);background:var(--brick);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--brick)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.chip:focus-visible,.fab:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.drop:focus-visible,.post:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:inherit;font:inherit}
+.tile img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--line)}
+.tile div{padding:8px 10px;font-size:14px}
+.tile b{display:block;font-size:15px}
+.note{font-size:14px;color:var(--mut)}
+.page{max-width:1000px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-left)) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+form.f{display:grid;gap:12px}
+label{font-weight:600;font-size:15px}
+.f label{display:grid;gap:4px}
+.f .tick{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.tick input{width:22px;height:22px;margin-top:2px;flex:none}
+input,select,textarea{font:16px Figtree,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:20;overflow:auto;padding:16px}
+.dlg.on{display:block}
+.dlg>div{background:var(--bg);border-radius:18px;padding:20px;max-width:560px;margin:4vh auto}
+.chk{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.chk li{padding-left:28px;position:relative;font-size:15px}
+.chk li::before{position:absolute;left:0;font-weight:800}
+.chk .g::before{content:"✓";color:var(--ok)}.chk .a::before{content:"!";color:var(--warn)}.chk .r::before{content:"✕";color:var(--bad)}
+.rev{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px}
+@media(max-width:640px){.rev{grid-template-columns:1fr}}
+.rev img{width:100%;border-radius:12px}
+.msg{font-weight:700;min-height:1.4em}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.pill.approved{background:var(--ok);color:#fff;border:0}.pill.rejected{background:var(--bad);color:#fff;border:0}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes pulse{from{r:14;opacity:.7}to{r:34;opacity:0}}
+.pulse{animation:pulse 1.8s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.drop.near svg,.pulse{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#c2402a"/><path d="M11 22l4-12 4 8 3-5 3 9z" fill="#fff"/></svg>Wigan Side Quest</div>
+  <span class="pts" id="pts">0 pts</span>
+  <nav aria-label="Main">
+    <a href="#map">Map</a><a href="#gallery">Photos &amp; stories</a><a href="#jobs">Partner jobs</a><a href="#me">Me</a><a href="#review" id="revLink" class="hide">Review <span class="badge" id="revN">0</span></a>
+  </nav>
+</header>
+<main>
+<section id="v-map" class="view" aria-label="Map">
+  <div id="mapBox" style="position:absolute;inset:0">
+    <svg id="mapSvg" aria-hidden="true"></svg>
+    <div id="pins"></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="fabs"><button class="fab" id="zin" aria-label="Zoom in">+</button><button class="fab" id="zout" aria-label="Zoom out">−</button><button class="fab" id="loc" aria-label="Find me">◎</button></div>
+  <div class="status" id="status">Finding you…</div>
+  <button class="postBtn" id="postBtn">Share a photo or memory</button>
+  <div class="attr" id="attr"></div>
+  <aside class="sheet hide" id="sheet" aria-live="polite"></aside>
+</section>
+
+<section id="v-gallery" class="view hide"><div class="page">
+  <h1>Photos &amp; stories</h1>
+  <p>Every approved photo and memory from around Wigan. Tap one to see it on the map.</p>
+  <div class="row" style="margin:12px 0"><label for="gPlace" class="hide">Place</label><select id="gPlace" style="width:auto"></select><label for="gKind" class="hide">Type</label><select id="gKind" style="width:auto"><option value="">All posts</option><option value="memory">Memories</option><option value="spotted">Spotted now</option></select><label for="gTag" class="hide">Hashtag</label><input id="gTag" placeholder="Search #hashtag or word" style="width:auto;flex:1"></div>
+  <div id="gal" class="gal"></div>
+</div></section>
+
+<section id="v-jobs" class="view hide"><div class="page">
+  <h1>Partner jobs</h1>
+  <p>Earn commission helping the quest grow: printing and placing QR posters, researching local history, checking sites. Claim a job, do it, then send a photo as proof. Once we approve it, the commission is yours.</p>
+  <div class="card"><b>How payment works.</b> <span class="note">Commission is paid monthly by bank transfer for approved jobs. Partners are self-employed and handle their own tax. You'll be asked for bank details by email, never in the app.</span></div>
+  <div id="earn" class="card hide"></div>
+  <div id="jobList"></div>
+  <div id="jobAdmin" class="card hide"><h3>Add a job</h3>
+    <form class="f" id="jobForm"><label>Job<input id="jT" required maxlength="80" placeholder="Print and fix 5 QR posters"></label><label>Place<select id="jP"></select></label><label>Commission (£)<input id="jPay" type="number" min="0" step="0.5" required value="5"></label><label>Details<textarea id="jD" rows="3" maxlength="400"></textarea></label><button class="btn">Add job</button><p class="msg" id="jMsg"></p></form></div>
+</div></section>
+
+<section id="v-me" class="view hide"><div class="page">
+  <h1>You</h1>
+  <div class="card"><form class="row" id="teamForm"><label for="team">Explorer or team name</label><input id="team" maxlength="30" style="width:auto;flex:1" placeholder="The Pier Pirates"><button class="btn ghost">Save</button></form><p class="note">Shown on the leaderboard. Use a nickname, not your full name.</p></div>
+  <h2 style="margin-top:20px">Your submissions</h2><div id="mySubs"><p class="note">Nothing sent yet.</p></div>
+  <h2 style="margin-top:20px">Leaderboard</h2><p class="note" id="boardNote"></p>
+  <table><thead><tr><th class="n">#</th><th>Explorer</th><th class="n">Places</th><th class="n">Points</th></tr></thead><tbody id="board"></tbody></table>
+</div></section>
+
+<section id="v-review" class="view hide"><div class="page">
+  <h1>Review queue</h1>
+  <p class="note">Nothing goes public until you approve it. The automatic checks only advise; you decide.</p>
+  <div class="row" style="margin:10px 0"><label for="rFilter">Show</label><select id="rFilter" style="width:auto"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></div>
+  <div id="queue"></div>
+  <h2 style="margin-top:24px">Commission owed</h2><table><thead><tr><th>Partner</th><th>Email</th><th class="n">Jobs</th><th class="n">Owed</th></tr></thead><tbody id="owed"></tbody></table>
+  <h2 style="margin-top:24px">Place pins</h2><p class="note">Pin positions are approximate. Open the map, centre it on the right spot, then press "Move pin here" on the place.</p>
+</div></section>
+</main>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dT"><div>
+  <button class="x" id="dX" aria-label="Close">×</button>
+  <h2 id="dT">Share with Wigan</h2>
+  <form class="f" id="pf" novalidate>
+    <label>What are you sharing?<select id="fKind"><option value="spotted">A photo from today (you must be at the place)</option><option value="memory">An old photo or memory</option><option value="job">Proof for a partner job</option></select></label>
+    <label id="fJobL" class="hide">Which job?<select id="fJob"></select></label>
+    <label>Place<select id="fPlace"></select></label>
+    <label>Photo<input id="fPhoto" type="file" accept="image/*"></label>
+    <div id="fChecks"></div>
+    <label>Title or caption<input id="fTitle" maxlength="80" required></label>
+    <label id="fYearL" class="hide">Roughly when? (year or decade)<input id="fYear" maxlength="20" placeholder="1970s"></label>
+    <label id="fStoryL">Your story (optional)<textarea id="fStory" rows="4" maxlength="2000"></textarea></label>
+    <label>Hashtags<input id="fTags" maxlength="120" placeholder="#WiganSideQuest #WiganPier"></label>
+    <label>Your name<input id="fName" maxlength="60" autocomplete="name" required></label>
+    <label>Email<input id="fEmail" type="email" maxlength="120" autocomplete="email" required></label>
+    <fieldset style="border:1px solid var(--line);border-radius:12px;padding:10px 12px"><legend style="font-weight:600">Age</legend>
+      <label class="tick"><input type="radio" name="age" value="16+" checked> I'm 16 or over</label>
+      <label class="tick"><input type="radio" name="age" value="u16"> I'm under 16 and an adult is with me</label>
+      <div id="adultBox" class="hide" style="display:grid;gap:8px;margin-top:8px"><label>Adult's name<input id="fAdult" maxlength="60"></label><label>Adult's email<input id="fAdultE" type="email" maxlength="120"></label><label class="tick"><input type="checkbox" id="fAdultOk"> I'm the parent or guardian and I agree to this being shared</label></div>
+    </fieldset>
+    <label class="tick"><input type="checkbox" id="c1"> I took this photo or have the right to share it.</label>
+    <label class="tick"><input type="checkbox" id="c2"> Anyone clearly shown has agreed, and no child is identifiable without their parent's permission.</label>
+    <label class="tick"><input type="checkbox" id="c3"> The Cross Community Network CIC may show this in the app and use it in its social media and marketing, credited to my first name.</label>
+    <p class="note">We use your name and email only to contact you about this post. Your email is never shown publicly. Posts are checked by a person before they appear.</p>
+    <button class="btn" id="fGo">Send for review</button><p class="msg" id="fMsg" aria-live="polite"></p>
+  </form>
+</div></div>
+
+<script>
+{
+const PLACES=[
+ {id:'pier',name:'Wigan Pier Basin',lat:53.5426,lng:-2.6418,about:'Industrial history, canal discoveries and heritage mysteries. Trencherfield Mill (1907) and the Leeds and Liverpool Canal.',pts:150,kind:'heritage'},
+ {id:'flashes',name:'Wigan Flashes',lat:53.5288,lng:-2.6262,about:'Lakes formed where the ground sank over old coal workings. Photography missions, birdlife and environmental challenges.',pts:200,kind:'nature'},
+ {id:'amber',name:'Amberswood',lat:53.5338,lng:-2.5862,about:'Wildlife, woodland discoveries and mystery objects.',pts:200,kind:'woods'},
+ {id:'lowhall',name:'Low Hall Nature Reserve',lat:53.5168,lng:-2.5938,about:'Nature spotting, hidden clues and photography challenges.',pts:200,kind:'nature'}];
+const REACH=80;
+const Z=16,TS=256;
+const wx=lng=>(lng+180)/360*TS*2**Z;
+const wy=lat=>{const r=lat*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*TS*2**Z};
+const ilng=x=>x/(TS*2**Z)*360-180;
+const ilat=y=>{const n=Math.PI-2*Math.PI*y/(TS*2**Z);return 180/Math.PI*Math.atan(.5*(Math.exp(n)-Math.exp(-n)))};
+const dist=(a,b,c,d)=>{const R=6371e3,r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*R};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>typeof u==='string'&&(u.startsWith('https://')||u.startsWith('/_blob/')||u.startsWith('data:image/'))?u:'';
+const fmtM=m=>m<1000?Math.round(m)+' m':(m/1000).toFixed(1)+' km';
+const $=id=>document.getElementById(id);
+const LS='wsq-map-v1';
+let S={team:'',stamps:{},me:null,subs:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({team:S.team,stamps:S.stamps,me:S.me}))}catch(e){}};
+
+let db=null,user=null,uid=null,assets=null,isAdmin=false;
+let posts=[],jobs=[],reviews={},inbox=[],placeFix={},board=[];
+const layers={places:true,memory:true,spotted:true,job:true};
+const places=()=>PLACES.map(p=>Object.assign({},p,placeFix[p.id]||{}));
+const P=id=>places().find(p=>p.id===id);
+
+/* ---------- map ---------- */
+const box=$('mapBox'),svg=$('mapSvg'),pins=$('pins');
+let cx=wx(-2.615),cy=wy(53.531),sc=.55,tiles=null;
+function W(){return box.clientWidth}function H(){return box.clientHeight}
+const toScreen=(x,y)=>[(x-cx)*sc+W()/2,(y-cy)*sc+H()/2];
+const toWorld=(sx,sy)=>[(sx-W()/2)/sc+cx,(sy-H()/2)/sc+cy];
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const ground=(()=>{let s='<defs><radialGradient id="wt" cx=".4" cy=".35"><stop offset="0" stop-color="#63b6e8"/><stop offset="1" stop-color="#2a7fb8"/></radialGradient><g id="tr"><ellipse cy="9" rx="9" ry="3" fill="#000" opacity=".18"/><circle r="10" fill="#2c6a41"/><circle cx="-3" cy="-3" r="5" fill="#4f9a66"/></g></defs>';
+  const x0=wx(-2.70),x1=wx(-2.53),y0=wy(53.56),y1=wy(53.50);
+  s+='<rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'" fill="#3f8259"/>';
+  for(let i=0;i<160;i++)s+='<circle cx="'+(x0+rnd()*(x1-x0)|0)+'" cy="'+(y0+rnd()*(y1-y0)|0)+'" r="'+(30+rnd()*120|0)+'" fill="'+(rnd()>.5?'#4a8c62':'#367451')+'" opacity=".45"/>';
+  const at=(lat,lng)=>[wx(lng),wy(lat)];
+  let [a,b]=at(53.5292,-2.6272);s+='<ellipse cx="'+a+'" cy="'+b+'" rx="160" ry="80" fill="url(#wt)"/><ellipse cx="'+(a+210)+'" cy="'+(b-40)+'" rx="110" ry="60" fill="url(#wt)"/>';
+  [a,b]=at(53.5160,-2.5930);s+='<ellipse cx="'+a+'" cy="'+(b+30)+'" rx="90" ry="50" fill="url(#wt)"/>';
+  [a,b]=at(53.5338,-2.5862);for(let i=0;i<40;i++)s+='<use href="#tr" x="'+(a-180+rnd()*360|0)+'" y="'+(b-120+rnd()*240|0)+'"/>';
+  [a,b]=at(53.5426,-2.6418);s+='<g transform="translate('+(a-70)+' '+(b-90)+')"><rect y="20" width="110" height="56" fill="#9b3a26"/><path d="M0 20L55 0L110 20z" fill="#7a2c1c"/><rect x="118" y="-30" width="12" height="106" fill="#7a2c1c"/>'+[0,1,2,3].map(i=>'<rect x="'+(10+i*25)+'" y="38" width="12" height="15" fill="#f3d27a"/>').join('')+'</g>';
+  return s})();
+function tileLayer(){
+  if(!tiles)return '';
+  const tz=Math.max(12,Math.min(18,Math.round(Z+Math.log2(sc)))),k=2**(Z-tz),sz=TS*k;
+  const [ax,ay]=toWorld(0,0),[bx,by]=toWorld(W(),H());let s='';
+  for(let tx=Math.floor(ax/sz);tx<=Math.floor(bx/sz);tx++)for(let ty=Math.floor(ay/sz);ty<=Math.floor(by/sz);ty++)
+    s+='<image href="https://tile.openstreetmap.org/'+tz+'/'+tx+'/'+ty+'.png" x="'+tx*sz+'" y="'+ty*sz+'" width="'+(sz+.5)+'" height="'+(sz+.5)+'"/>';
+  return s}
+let fitted=false,followed=false;
+function fit(){const ps=places(),xs=ps.map(p=>wx(p.lng)),ys=ps.map(p=>wy(p.lat)),pad=70;
+  cx=(Math.min(...xs)+Math.max(...xs))/2;cy=(Math.min(...ys)+Math.max(...ys))/2;
+  sc=Math.min((W()-pad*2)/(Math.max(...xs)-Math.min(...xs)),(H()-pad*2-60)/(Math.max(...ys)-Math.min(...ys)));fitted=true}
+function drawMap(){
+  const w=W(),h=H();if(!w)return;if(!fitted)fit();
+  svg.setAttribute('viewBox',(cx-w/2/sc)+' '+(cy-h/2/sc)+' '+(w/sc)+' '+(h/sc));
+  let s=tiles?tileLayer():ground;
+  places().forEach(p=>{if(!layers.places)return;s+='<circle cx="'+wx(p.lng)+'" cy="'+wy(p.lat)+'" r="'+(REACH/ mPerPx(p.lat))+'" fill="#e9b949" opacity=".16" stroke="#e9b949" stroke-opacity=".6" stroke-width="'+(2/sc)+'" stroke-dasharray="'+(8/sc)+' '+(6/sc)+'"/>'});
+  if(S.me){const x=wx(S.me.lng),y=wy(S.me.lat);s+='<circle cx="'+x+'" cy="'+y+'" r="'+(REACH/mPerPx(S.me.lat))+'" fill="#c2402a" opacity=".12" stroke="#c2402a" stroke-width="'+(2/sc)+'"/>'}
+  svg.innerHTML=s;drawPins();
+}
+const mPerPx=lat=>156543.03392*Math.cos(lat*Math.PI/180)/2**Z;
+const dropSvg=(c,done,n)=>'<svg viewBox="0 0 56 64" aria-hidden="true"><ellipse cx="28" cy="60" rx="12" ry="4" fill="#000" opacity=".3"/><path d="M28 58C20 44 4 36 4 22a24 24 0 1 1 48 0c0 14-16 22-24 36z" fill="'+c+'" stroke="#fff" stroke-width="3"/><circle cx="28" cy="22" r="13" fill="#fff"/><text x="28" y="28" text-anchor="middle" font-family="Alfa Slab One,serif" font-size="17" fill="#14211a">'+(done?'✓':n)+'</text></svg>';
+function drawPins(){
+  let h='';
+  if(layers.places)places().forEach((p,i)=>{const [x,y]=toScreen(wx(p.lng),wy(p.lat)),near=S.me&&dist(S.me.lat,S.me.lng,p.lat,p.lng)<=REACH;
+    h+='<button class="drop'+(near?' near':'')+'" data-place="'+p.id+'" style="left:'+x+'px;top:'+y+'px" aria-label="'+esc(p.name)+(near?', in reach':'')+'">'+dropSvg(S.stamps[p.id]?'#e9b949':'#c2402a',S.stamps[p.id],i+1)+'<span>'+esc(p.name)+'</span></button>'});
+  if(sc>.35)posts.forEach(o=>{if(!layers[o.kind]||typeof o.lat!=='number')return;const [x,y]=toScreen(wx(o.lng),wy(o.lat));const u=safeUrl(o.img);
+    h+='<button class="post '+esc(o.kind)+'" data-post="'+esc(o.id)+'" style="left:'+x+'px;top:'+y+'px;'+(u?'background-image:url(&quot;'+esc(u)+'&quot;)':'')+'" aria-label="'+esc(o.title)+'"></button>'});
+  if(layers.job)jobs.filter(j=>j.status!=='closed').forEach(j=>{const p=P(j.place);if(!p)return;const [x,y]=toScreen(wx(p.lng)+40,wy(p.lat)-30);
+    h+='<button class="post job" data-job="'+esc(j.id)+'" style="left:'+x+'px;top:'+y+'px" aria-label="Partner job: '+esc(j.title)+'">£</button>'});
+  if(S.me){const [x,y]=toScreen(wx(S.me.lng),wy(S.me.lat));h+='<svg class="me" style="left:'+x+'px;top:'+y+'px" width="80" height="80" viewBox="-40 -40 80 80" aria-hidden="true"><circle class="pulse" r="14" fill="#c2402a"/><ellipse cy="15" rx="11" ry="4" fill="#000" opacity=".3"/><circle r="14" fill="#c2402a" stroke="#fff" stroke-width="4"/><path d="M-9 -6Q0 -18 9 -6z" fill="#14211a"/><circle cy="2" r="4" fill="#fff"/></svg>'}
+  pins.innerHTML=h;
+}
+function zoomAt(f,sx=W()/2,sy=H()/2){const [x,y]=toWorld(sx,sy);sc=Math.max(.12,Math.min(8,sc*f));cx=x-(sx-W()/2)/sc;cy=y-(sy-H()/2)/sc;drawMap()}
+const pts=new Map();let moved=0,pinch=0;
+box.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;box.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;if(pts.size===2){const [a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+box.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const [px,py]=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===1){cx-=(e.clientX-px)/sc;cy-=(e.clientY-py)/sc;moved+=Math.abs(e.clientX-px)+Math.abs(e.clientY-py);drawMap()}
+  else if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=box.getBoundingClientRect();if(pinch)zoomAt(d/pinch,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);pinch=d;moved=99}});
+const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);pinch=0;
+  if(moved<6&&placing){const r=box.getBoundingClientRect(),[x,y]=toWorld(e.clientX-r.left,e.clientY-r.top);setMe(ilat(y),ilng(x),'tap')}};
+box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+box.addEventListener('wheel',e=>{e.preventDefault();const r=box.getBoundingClientRect();zoomAt(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+$('zin').onclick=()=>zoomAt(1.4);$('zout').onclick=()=>zoomAt(1/1.4);
+const ro=new ResizeObserver(drawMap);ro.observe(box);
+
+/* tiles: real map where the host allows it */
+{const t=new Image();t.onload=()=>{tiles=true;$('attr').innerHTML='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';drawMap()};t.onerror=()=>{$('attr').textContent='Stylised map. The street map appears when the app is hosted on your site.'};t.src='https://tile.openstreetmap.org/12/2020/1322.png'}
+
+/* ---------- location ---------- */
+let placing=false,watch=null;
+function setStatus(t){$('status').textContent=t;$('status').classList.toggle('hide',!t)}
+function setMe(lat,lng,how){S.me={lat,lng,how};saveLocal();placing=false;box.classList.remove('placing');
+  const n=places().map(p=>[p,dist(lat,lng,p.lat,p.lng)]).sort((a,b)=>a[1]-b[1])[0];
+  setStatus(n[1]<=REACH?'You\'re at '+n[0].name+'. Tap its drop to collect it!':'Nearest: '+n[0].name+', '+fmtM(n[1])+' away.'+(how==='tap'?' (Location set by tap: test mode)':''));
+  drawMap();if(openPlace)showPlace(openPlace)}
+function startPlacing(msg){placing=true;box.classList.add('placing');setStatus(msg)}
+function locate(){
+  if(!navigator.geolocation)return startPlacing('Location isn\'t available here. Tap the map to place yourself.');
+  setStatus('Finding you…');
+  try{if(watch!=null)navigator.geolocation.clearWatch(watch);
+    watch=navigator.geolocation.watchPosition(p=>{if(!followed){followed=true;cx=wx(p.coords.longitude);cy=wy(p.coords.latitude);sc=Math.max(sc,1)}setMe(p.coords.latitude,p.coords.longitude,'gps')},()=>startPlacing('Location is off or blocked here. Tap the map to place yourself (test mode).'),{enableHighAccuracy:true,maximumAge:5000,timeout:12000})}
+  catch(e){startPlacing('Location isn\'t available here. Tap the map to place yourself.')}}
+$('loc').onclick=()=>{if(S.me&&S.me.how==='gps'){cx=wx(S.me.lng);cy=wy(S.me.lat);sc=Math.max(sc,1.2);drawMap()}else locate()};
+
+/* ---------- chips ---------- */
+const CH=[['places','Places'],['memory','Memories'],['spotted','Spotted'],['job','Jobs']];
+function drawChips(){$('chips').innerHTML=CH.map(([k,n])=>'<button class="chip" data-layer="'+k+'" aria-pressed="'+layers[k]+'">'+n+'</button>').join('')}
+$('chips').onclick=e=>{const b=e.target.closest('[data-layer]');if(!b)return;layers[b.dataset.layer]=!layers[b.dataset.layer];drawChips();drawMap()};
+
+/* ---------- place sheet ---------- */
+let openPlace=null;
+function showPlace(id){
+  const p=P(id);if(!p)return;openPlace=id;const d=S.me?dist(S.me.lat,S.me.lng,p.lat,p.lng):null,near=d!=null&&d<=REACH,got=S.stamps[id];
+  const ps=posts.filter(o=>o.place===id),js=jobs.filter(j=>j.place===id&&j.status!=='closed');
+  $('sheet').innerHTML='<button class="x" data-close aria-label="Close">×</button><h2>'+esc(p.name)+'</h2><p><span class="reach'+(near?' in':'')+'">'+(d==null?'Set your location to play':near?'In reach':fmtM(d)+' away')+'</span></p><p>'+esc(p.about)+'</p>'+
+   '<div class="row" style="margin:10px 0">'+(got?'<span class="pill approved">Collected · +'+p.pts+'</span>':'<button class="btn" data-collect="'+id+'"'+(near?'':' disabled')+'>Collect +'+p.pts+'</button>')+'<button class="btn ghost" data-share="'+id+'">Share here</button>'+(isAdmin?'<button class="btn ghost" data-movepin="'+id+'">Move pin here</button>':'')+'</div>'+
+   (near||got?'':'<p class="note">Walk within '+REACH+' m to collect this place.</p>')+
+   '<h3 style="margin-top:14px">Photos &amp; memories ('+ps.length+')</h3>'+(ps.length?'<div class="gal" style="margin-top:8px">'+ps.map(tileHtml).join('')+'</div>':'<p class="note">No approved posts yet. Got an old photo of '+esc(p.name)+'? Be the first.</p>')+
+   (js.length?'<h3 style="margin-top:14px">Partner jobs here</h3>'+js.map(j=>'<p><b>'+esc(j.title)+'</b> · £'+esc(Number(j.pay).toFixed(2))+'</p>').join('')+'<a class="btn ghost" href="#jobs">See jobs</a>':'');
+  $('sheet').classList.remove('hide');
+}
+function tileHtml(o){const u=safeUrl(o.img);return '<button class="tile" data-post="'+esc(o.id)+'">'+(u?'<img alt="" src="'+esc(u)+'" loading="lazy">':'<img alt="">')+'<div><b>'+esc(o.title)+'</b>'+esc(o.kind==='memory'?(o.year?o.year+' · ':'')+'Memory':'Spotted')+' · '+esc(o.by||'Someone')+'</div></button>'}
+function showPost(id){const o=posts.find(x=>x.id===id);if(!o)return;openPlace=null;const u=safeUrl(o.img),p=P(o.place);
+  $('sheet').innerHTML='<button class="x" data-close aria-label="Close">×</button><h2>'+esc(o.title)+'</h2><p class="note">'+esc(o.kind==='memory'?'Memory'+(o.year?', '+o.year:''):'Spotted')+' · '+esc(p?p.name:'')+' · shared by '+esc(o.by||'someone')+'</p>'+(u?'<img src="'+esc(u)+'" alt="" style="width:100%;border-radius:14px;margin:8px 0">':'')+(o.story?'<p style="white-space:pre-wrap">'+esc(o.story)+'</p>':'')+(o.tags&&o.tags.length?'<p style="color:var(--water);font-weight:600">'+o.tags.map(t=>'#'+esc(t)).join(' ')+'</p>':'')+(p?'<button class="btn ghost" data-place="'+esc(o.place)+'">Open '+esc(p.name)+'</button>':'');
+  $('sheet').classList.remove('hide')}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-place],[data-post],[data-job],[data-close],[data-collect],[data-share],[data-movepin]');if(!t)return;
+  if(t.dataset.close!=null){$('sheet').classList.add('hide');openPlace=null;return}
+  if(t.dataset.collect){const p=P(t.dataset.collect);if(S.me&&dist(S.me.lat,S.me.lng,p.lat,p.lng)<=REACH){S.stamps[p.id]={t:Date.now(),pts:p.pts,how:S.me.how};saveLocal();pushScore();score();showPlace(p.id);drawMap()}return}
+  if(t.dataset.share){openForm(t.dataset.share);return}
+  if(t.dataset.movepin){const id=t.dataset.movepin;moveP(id);return}
+  if(t.dataset.place){go('map');showPlace(t.dataset.place);return}
+  if(t.dataset.post){if(location.hash.slice(1)!=='map'&&location.hash)go('map');const o=posts.find(x=>x.id===t.dataset.post);if(o&&typeof o.lat==='number'){cx=wx(o.lng);cy=wy(o.lat);sc=Math.max(sc,1);drawMap()}showPost(t.dataset.post);return}
+  if(t.dataset.job){go('jobs');return}
+});
+async function moveP(id){if(!db)return;const [x,y]=[cx,cy];const fix={lat:+ilat(y).toFixed(6),lng:+ilng(x).toFixed(6)};try{await db.doc('places/'+id).set(fix);placeFix[id]=fix;drawMap();showPlace(id)}catch(e){setStatus('Couldn\'t save the pin: '+(e.code||'error'))}}
+
+/* ---------- photo checks ---------- */
+function exif(buf){const v=new DataView(buf),o={};try{
+  if(v.getUint16(0)!==0xFFD8)return o;let i=2;
+  while(i<v.byteLength-4){const m=v.getUint16(i),len=v.getUint16(i+2);if(m===0xFFE1&&v.getUint32(i+4)===0x45786966){const t=i+10,le=v.getUint16(t)===0x4949;
+    const u16=p=>v.getUint16(p,le),u32=p=>v.getUint32(p,le);
+    const str=(p,n)=>{let s='';for(let k=0;k<n;k++){const c=v.getUint8(p+k);if(!c)break;s+=String.fromCharCode(c)}return s};
+    const val=(e)=>{const ty=u16(e+2),n=u32(e+4),off=e+8;if(ty===2)return str(n>4?t+u32(off):off,n);if(ty===3)return u16(off);if(ty===4)return u32(off);
+      if(ty===5){const p=t+u32(off),r=[];for(let k=0;k<n;k++)r.push(u32(p+k*8)/u32(p+k*8+4));return r}return null};
+    const ifd=(p,f)=>{const n=u16(p);for(let k=0;k<n;k++){const e=p+2+k*12;f(u16(e),e)}};
+    let ex=0,gp=0;ifd(t+u32(t+4),(tag,e)=>{if(tag===0x10f)o.make=val(e);if(tag===0x110)o.model=val(e);if(tag===0x131)o.software=val(e);if(tag===0x132)o.date=o.date||val(e);if(tag===0x8769)ex=u32(e+8);if(tag===0x8825)gp=u32(e+8)});
+    if(ex)ifd(t+ex,(tag,e)=>{if(tag===0x9003)o.date=val(e)});
+    if(gp){const g={};ifd(t+gp,(tag,e)=>{g[tag]=val(e)});if(g[2]&&g[4]){const dm=a=>a[0]+a[1]/60+a[2]/3600;o.lat=dm(g[2])*(g[1]==='S'?-1:1);o.lng=dm(g[4])*(g[3]==='W'?-1:1)}}
+    break}i+=2+len}}catch(e){}return o}
+function dhash(img){const c=document.createElement('canvas');c.width=9;c.height=8;const x=c.getContext('2d');x.drawImage(img,0,0,9,8);const d=x.getImageData(0,0,9,8).data;let h='',bits=0,n=0;
+  for(let y=0;y<8;y++)for(let i=0;i<8;i++){const p=(y*9+i)*4,q=p+4,l=d[p]*.3+d[p+1]*.59+d[p+2]*.11,r=d[q]*.3+d[q+1]*.59+d[q+2]*.11;bits=bits<<1|(l>r);if(++n%4===0){h+=bits.toString(16);bits=0}}return h}
+const ham=(a,b)=>{let n=0;for(let i=0;i<16;i++){let x=parseInt(a[i],16)^parseInt(b[i],16);while(x){n+=x&1;x>>=1}}return n};
+function runChecks(f,meta,kind,place){
+  const c=[],p=P(place);
+  if(!meta.ex.date&&!meta.ex.make)c.push(['a','No camera data. It may be a screenshot, a download, a scan or a photo shared through an app.']);
+  else c.push(['g','Camera data: '+[meta.ex.make,meta.ex.model].filter(Boolean).join(' ')+(meta.ex.date?' · taken '+meta.ex.date:'')]);
+  if(meta.ex.software&&/photoshop|gimp|lightroom|snapseed|picsart|facetune/i.test(meta.ex.software))c.push(['a','Edited in '+meta.ex.software+'.']);
+  if(typeof meta.ex.lat==='number'&&p){const d=dist(meta.ex.lat,meta.ex.lng,p.lat,p.lng);c.push([d<=300?'g':kind==='memory'?'a':'r','Photo location is '+fmtM(d)+' from '+p.name+'.'])}
+  else if(kind!=='memory')c.push(['a','No location in the photo (phones often remove it when uploading).']);
+  if(kind!=='memory'&&S.me&&p){const d=dist(S.me.lat,S.me.lng,p.lat,p.lng);c.push([S.me.how==='gps'&&d<=REACH?'g':S.me.how==='gps'?'r':'a',(S.me.how==='gps'?'Sender\'s phone was ':'Sender set location by tap, ')+fmtM(d)+' from the place when sending.'])}
+  if(kind==='spotted'&&meta.ex.date){const m=meta.ex.date.match(/^(\d{4}):(\d\d):(\d\d)/);if(m){const age=(Date.now()-new Date(+m[1],m[2]-1,+m[3]))/864e5;c.push([age<=14?'g':'a','Taken '+Math.max(0,Math.round(age))+' day'+(Math.round(age)===1?'':'s')+' ago.'])}}
+  const dup=posts.filter(o=>o.hash).map(o=>[o,ham(o.hash,meta.hash)]).sort((a,b)=>a[1]-b[1])[0];
+  c.push(dup&&dup[1]<=6?['r','Looks the same as an approved post: "'+dup[0].title+'".']:['g','Not a copy of any approved photo.']);
+  c.push([meta.w>=600?'g':'a',meta.w+'×'+meta.h+' px, '+Math.round(f.size/1024)+' KB.']);
+  return c}
+const chkHtml=c=>'<ul class="chk">'+c.map(([k,t])=>'<li class="'+k+'">'+esc(t)+'</li>').join('')+'</ul>';
+
+/* ---------- submit form ---------- */
+let photo=null;
+const dlg=$('dlg');
+function fillSelects(){const o=places().map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('');$('fPlace').innerHTML=o;$('jP').innerHTML=o;$('gPlace').innerHTML='<option value="">All places</option>'+o}
+function openForm(place){fillSelects();if(place)$('fPlace').value=place;$('fJob').innerHTML=jobs.filter(j=>j.status!=='closed').map(j=>'<option value="'+esc(j.id)+'">'+esc(j.title)+' (£'+esc(Number(j.pay).toFixed(2))+')</option>').join('');
+  $('fMsg').textContent='';dlg.classList.add('on');syncKind();$('fKind').focus()}
+function syncKind(){const k=$('fKind').value;$('fYearL').classList.toggle('hide',k!=='memory');$('fJobL').classList.toggle('hide',k!=='job');$('fStoryL').firstChild.textContent=k==='memory'?'Your story (optional)':'Notes (optional)';if(photo)$('fChecks').innerHTML=chkHtml(runChecks(photo.file,photo,k,$('fPlace').value))}
+$('fKind').onchange=syncKind;$('fPlace').onchange=syncKind;
+$('postBtn').onclick=()=>{const n=S.me&&places().map(p=>[p.id,dist(S.me.lat,S.me.lng,p.lat,p.lng)]).sort((a,b)=>a[1]-b[1])[0];openForm(n?n[0]:openPlace)};
+$('dX').onclick=()=>dlg.classList.remove('on');
+dlg.addEventListener('keydown',e=>{if(e.key==='Escape')dlg.classList.remove('on')});
+document.querySelectorAll('input[name=age]').forEach(r=>r.onchange=()=>$('adultBox').classList.toggle('hide',document.querySelector('input[name=age]:checked').value!=='u16'));
+$('fPhoto').onchange=async e=>{const f=e.target.files[0];photo=null;$('fChecks').innerHTML='';if(!f)return;
+  const buf=await f.arrayBuffer(),ex=exif(buf),img=new Image(),url=URL.createObjectURL(f);
+  img.onload=()=>{const k=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k|0;c.height=img.height*k|0;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    const t=document.createElement('canvas'),kt=Math.min(1,560/Math.max(img.width,img.height));t.width=img.width*kt|0;t.height=img.height*kt|0;t.getContext('2d').drawImage(img,0,0,t.width,t.height);
+    photo={file:f,ex,hash:dhash(img),w:img.width,h:img.height,big:c,small:t.toDataURL('image/jpeg',.6)};URL.revokeObjectURL(url);syncKind()};
+  img.onerror=()=>{$('fChecks').innerHTML='<p class="msg bad">That file couldn\'t be opened as a photo. Try a JPEG or PNG.</p>'};img.src=url};
+$('pf').onsubmit=async e=>{e.preventDefault();const m=$('fMsg'),bad=t=>{m.textContent=t;m.className='msg bad'};
+  const k=$('fKind').value,place=$('fPlace').value,age=document.querySelector('input[name=age]:checked').value,email=$('fEmail').value.trim(),name=$('fName').value.trim();
+  if(!photo)return bad('Add a photo first.');
+  if(!$('fTitle').value.trim())return bad('Add a title or caption.');
+  if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return bad('Add your name and a valid email.');
+  if(age==='u16'&&(!$('fAdult').value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('fAdultE').value.trim())||!$('fAdultOk').checked))return bad('Under 16s need the adult with them to add their name, email and agreement.');
+  if(!$('c1').checked||!$('c2').checked)return bad('Please tick the two permission boxes.');
+  if(k==='spotted'){const p=P(place);if(!S.me||dist(S.me.lat,S.me.lng,p.lat,p.lng)>REACH)return bad('Photos from today must be sent at the place. Walk within '+REACH+' m of '+p.name+', or choose "An old photo or memory".')}
+  if(k==='job'&&!$('fJob').value)return bad('There are no open jobs to send proof for.');
+  if(!db||!uid)return bad('Sending needs the hosted app with sign-in. Nothing was sent.');
+  $('fGo').disabled=true;m.textContent='Sending…';m.className='msg';
+  try{
+    let img=photo.small,assetId=null;
+    if(assets){const blob=await new Promise(r=>photo.big.toBlob(r,'image/jpeg',.82));const a=await assets.upload(blob);img=a.url;assetId=a.id}
+    const sub={k:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:k,place,job:k==='job'?$('fJob').value:null,title:$('fTitle').value.trim(),year:k==='memory'?$('fYear').value.trim():'',story:$('fStory').value.trim(),
+      tags:($('fTags').value.match(/[#]?[A-Za-z0-9_]+/g)||[]).map(t=>t.replace('#','')).slice(0,10),name,email,age,adult:age==='u16'?{name:$('fAdult').value.trim(),email:$('fAdultE').value.trim()}:null,
+      marketing:$('c3').checked,img,assetId,hash:photo.hash,checks:runChecks(photo.file,photo,k,place),lat:k==='memory'?null:(S.me?S.me.lat:null),lng:k==='memory'?null:(S.me?S.me.lng:null),t:Date.now()};
+    const next=inbox.concat([sub]);await db.doc('inbox/'+uid).set({subs:next});inbox=next;
+    m.textContent='Thanks! It\'s pending review and will appear once approved.';m.className='msg ok';$('pf').reset();photo=null;$('fChecks').innerHTML='';renderMe();
+  }catch(err){bad(err&&err.code==='quota_exceeded'?'Storage is full. Please tell the organisers.':'Couldn\'t send: '+(err&&(err.code||err.message)||'error')+'. Try again.')}
+  $('fGo').disabled=false};
+
+/* ---------- gallery, jobs, me, review ---------- */
+function renderGallery(){const pl=$('gPlace').value,k=$('gKind').value,q=$('gTag').value.trim().toLowerCase().replace('#','');
+  const list=posts.filter(o=>(!pl||o.place===pl)&&(!k||o.kind===k)&&(!q||(o.title+' '+(o.story||'')+' '+(o.tags||[]).join(' ')).toLowerCase().includes(q)));
+  $('gal').innerHTML=list.length?list.map(tileHtml).join(''):'<p class="note">'+(posts.length?'Nothing matches that search.':'No approved posts yet. The first photos and memories will appear here once checked.')+'</p>'}
+['gPlace','gKind','gTag'].forEach(i=>$(i).addEventListener('input',renderGallery));
+function myJobs(){return inbox.filter(s=>s.kind==='job')}
+function renderJobs(){const open=jobs.filter(j=>j.status!=='closed');
+  $('jobList').innerHTML=open.length?open.map(j=>{const p=P(j.place),mine=myJobs().filter(s=>s.job===j.id);return '<div class="card"><div class="row" style="justify-content:space-between"><h3>'+esc(j.title)+'</h3><b style="font-size:20px;white-space:nowrap">£'+esc(Number(j.pay).toFixed(2))+'</b></div><p class="note">'+esc(p?p.name:'Anywhere')+'</p><p>'+esc(j.desc||'')+'</p><div class="row"><button class="btn ghost" data-proof="'+esc(j.id)+'" data-pl="'+esc(j.place)+'">Send proof</button>'+(mine.length?'<span class="pill '+(reviews[mine.at(-1).k]?.status||'')+'">Your proof: '+esc(reviews[mine.at(-1).k]?.status||'pending')+'</span>':'')+(isAdmin?'<button class="btn ghost" data-closejob="'+esc(j.id)+'">Close job</button>':'')+'</div></div>'}).join(''):'<p class="note">No open jobs right now. Check back soon.</p>';
+  const ok=myJobs().filter(s=>reviews[s.k]?.status==='approved');if(ok.length){const sum=ok.reduce((a,s)=>a+(+jobs.find(j=>j.id===s.job)?.pay||0),0);$('earn').innerHTML='<b>Your approved jobs: '+ok.length+' · £'+sum.toFixed(2)+' earned</b>';$('earn').classList.remove('hide')}else $('earn').classList.add('hide');
+  $('jobAdmin').classList.toggle('hide',!isAdmin)}
+$('jobList').onclick=async e=>{const b=e.target.closest('[data-proof]');if(b){openForm(b.dataset.pl);$('fKind').value='job';syncKind();$('fJob').value=b.dataset.proof;return}
+  const c=e.target.closest('[data-closejob]');if(c&&db){const j=jobs.find(x=>x.id===c.dataset.closejob);try{const b=Object.assign({},j,{status:'closed'});delete b.id;await db.doc('jobs/'+j.id).set(b)}catch(err){}}};
+$('jobForm').onsubmit=async e=>{e.preventDefault();if(!db)return;try{await db.collection('jobs').add({title:$('jT').value.trim(),place:$('jP').value,pay:+$('jPay').value||0,desc:$('jD').value.trim(),status:'open',t:Date.now()});$('jobForm').reset();$('jMsg').textContent='Job added.';$('jMsg').className='msg ok'}catch(err){$('jMsg').textContent='Couldn\'t add: '+(err.code||'error');$('jMsg').className='msg bad'}};
+function score(){const s=Object.values(S.stamps).reduce((a,x)=>a+x.pts,0)+inbox.filter(x=>reviews[x.k]?.status==='approved').length*50;$('pts').textContent=s+' pts';return s}
+function renderMe(){$('team').value=S.team||'';
+  $('mySubs').innerHTML=inbox.length?'<table><thead><tr><th>Post</th><th>Place</th><th>Status</th></tr></thead><tbody>'+inbox.slice().reverse().map(s=>{const r=reviews[s.k];return '<tr><td>'+esc(s.title)+'</td><td>'+esc(P(s.place)?.name||'')+'</td><td><span class="pill '+esc(r?.status||'')+'">'+esc(r?.status||'pending')+'</span>'+(r?.reason?'<div class="note">'+esc(r.reason)+'</div>':'')+'</td></tr>'}).join('')+'</tbody></table>':'<p class="note">Nothing sent yet.</p>';
+  const me={id:uid,team:S.team||'You',n:Object.keys(S.stamps).length,pts:score()};let rows=board.filter(r=>r.id!==uid).concat([me]).sort((a,b)=>b.pts-a.pts);
+  $('board').innerHTML=rows.map((r,i)=>'<tr'+(r.id===uid?' style="font-weight:800"':'')+'><td class="n">'+(i+1)+'</td><td>'+esc(r.team||'Explorer')+'</td><td class="n">'+(+r.n||0)+'</td><td class="n">'+(+r.pts||0)+'</td></tr>').join('');
+  $('boardNote').textContent=db?'Live across all players.':'The shared leaderboard needs the hosted app with sign-in; this shows your score only.'}
+$('teamForm').onsubmit=e=>{e.preventDefault();S.team=$('team').value.trim().slice(0,30);saveLocal();pushScore();renderMe()};
+let lastPush='';function pushScore(){if(!db||!uid)return;const d={team:(S.team||'Explorer').slice(0,30),n:Object.keys(S.stamps).length,pts:score(),t:Date.now()},sig=d.team+d.n+d.pts;if(sig===lastPush)return;lastPush=sig;db.doc('board/'+uid).set(d).catch(()=>{lastPush=''})}
+
+let allSubs=[];
+function renderReview(){const f=$('rFilter').value;const list=allSubs.filter(s=>(reviews[s.k]?.status||'pending')===f).sort((a,b)=>a.t-b.t);
+  $('revN').textContent=allSubs.filter(s=>!reviews[s.k]).length;
+  $('queue').innerHTML=list.length?list.map(s=>{const u=safeUrl(s.img),p=P(s.place),j=s.kind==='job'?jobs.find(x=>x.id===s.job):null;
+    return '<div class="card rev"><div>'+(u?'<img src="'+esc(u)+'" alt="Submitted photo">':'')+'</div><div><h3>'+esc(s.title)+'</h3><p class="note">'+esc({memory:'Memory',spotted:'Spotted today',job:'Job proof'}[s.kind]||s.kind)+' · '+esc(p?.name||'')+(s.year?' · '+esc(s.year):'')+' · '+esc(new Date(s.t).toLocaleString('en-GB'))+'</p>'+(j?'<p><b>Job:</b> '+esc(j.title)+' (£'+esc(Number(j.pay).toFixed(2))+')</p>':'')+
+     (s.story?'<p style="white-space:pre-wrap">'+esc(s.story)+'</p>':'')+(s.tags?.length?'<p>'+s.tags.map(t=>'#'+esc(t)).join(' ')+'</p>':'')+
+     '<p><b>'+esc(s.name)+'</b> · '+esc(s.email)+' · '+(s.age==='u16'?'<b style="color:var(--bad)">Under 16</b> with '+esc(s.adult?.name)+' ('+esc(s.adult?.email)+')':'16 or over')+' · marketing '+(s.marketing?'yes':'no')+'</p>'+
+     chkHtml(Array.isArray(s.checks)?s.checks.filter(c=>Array.isArray(c)&&['g','a','r'].includes(c[0])):[])+
+     (f==='pending'?'<label class="tick" style="display:flex"><input type="checkbox" id="ok-'+esc(s.k)+'"> I\'ve looked: nothing offensive, no identifiable child without adult consent, matches the place.</label><div class="row" style="margin-top:8px"><button class="btn" data-approve="'+esc(s.k)+'">Approve</button><select id="why-'+esc(s.k)+'" style="width:auto"><option>Not at this place</option><option>Not the sender\'s photo</option><option>Shows people without consent</option><option>Inappropriate content</option><option>Duplicate</option><option>Poor quality</option></select><button class="btn ghost" data-reject="'+esc(s.k)+'">Reject</button></div>':
+       '<p><span class="pill '+esc(reviews[s.k].status)+'">'+esc(reviews[s.k].status)+'</span> '+esc(reviews[s.k].reason||'')+'</p>'+(reviews[s.k].status==='approved'?'<button class="btn ghost" data-unpub="'+esc(s.k)+'">Take down</button>':''))+'<p class="msg" id="rm-'+esc(s.k)+'"></p></div></div>'}).join(''):'<p class="note">Nothing '+f+'.</p>';
+  const owed={};allSubs.filter(s=>s.kind==='job'&&reviews[s.k]?.status==='approved').forEach(s=>{const key=s.email.toLowerCase();owed[key]=owed[key]||{name:s.name,email:s.email,n:0,sum:0};owed[key].n++;owed[key].sum+=+jobs.find(j=>j.id===s.job)?.pay||0});
+  const o=Object.values(owed);$('owed').innerHTML=o.length?o.map(r=>'<tr><td>'+esc(r.name)+'</td><td>'+esc(r.email)+'</td><td class="n">'+r.n+'</td><td class="n">£'+r.sum.toFixed(2)+'</td></tr>').join(''):'<tr><td colspan="4" class="note">No approved job proofs yet.</td></tr>'}
+$('rFilter').onchange=renderReview;
+$('queue').onclick=async e=>{const a=e.target.closest('[data-approve],[data-reject],[data-unpub]');if(!a||!db)return;const k=a.dataset.approve||a.dataset.reject||a.dataset.unpub,s=allSubs.find(x=>x.k===k),m=$('rm-'+k);
+  try{
+    if(a.dataset.approve){if(!$('ok-'+k).checked){m.textContent='Tick the box to confirm you\'ve looked.';m.className='msg bad';return}
+      if(s.kind!=='job'){const p=P(s.place),jit=()=>(Math.random()-.5)*.0012;
+        await db.doc('posts/'+k).set({kind:s.kind,place:s.place,title:s.title,year:s.year||'',story:s.story||'',tags:s.tags||[],by:String(s.name).split(/\s+/)[0].slice(0,20),img:s.img,hash:s.hash||'',lat:typeof s.lat==='number'?s.lat:p.lat+jit(),lng:typeof s.lng==='number'?s.lng:p.lng+jit(),t:Date.now()})}
+      await db.doc('reviews/'+k).set({status:'approved',reason:'',t:Date.now()})}
+    else if(a.dataset.reject){await db.doc('reviews/'+k).set({status:'rejected',reason:$('why-'+k).value,t:Date.now()})}
+    else{await db.doc('posts/'+k).delete();await db.doc('reviews/'+k).set({status:'rejected',reason:'Taken down',t:Date.now()})}
+  }catch(err){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}};
+
+/* ---------- routing ---------- */
+const VIEWS=['map','gallery','jobs','me','review'];
+function go(v){if(location.hash!=='#'+v)location.hash=v;else route()}
+function route(){let v=location.hash.slice(1)||'map';if(!VIEWS.includes(v)||(v==='review'&&!isAdmin))v='map';
+  VIEWS.forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
+  if(v==='map')drawMap();if(v==='gallery')renderGallery();if(v==='jobs')renderJobs();if(v==='me')renderMe();if(v==='review')renderReview()}
+window.addEventListener('hashchange',route);
+function refresh(){score();drawMap();route();if(openPlace&&!$('sheet').classList.contains('hide'))showPlace(openPlace)}
+
+drawChips();fillSelects();route();
+if(S.me){setMe(S.me.lat,S.me.lng,S.me.how)}
+locate();
+
+/* ---------- shared data ---------- */
+(async()=>{try{
+  if(!window.claude||!window.claude.use)throw 0;
+  [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+  if(!db||!user){db=null;throw 0}
+  uid=await user.id();isAdmin=!!(await user.canEdit());assets=await window.claude.use('assets');
+  $('revLink').classList.toggle('hide',!isAdmin);
+  const docs=s=>s.docs.filter(d=>d.exists).map(d=>Object.assign({},d.data(),{id:d.id}));
+  db.collection('posts').orderBy('t','desc').limit(500).onSnapshot(s=>{posts=docs(s).filter(o=>['memory','spotted'].includes(o.kind));refresh()},()=>{});
+  db.collection('jobs').limit(200).onSnapshot(s=>{jobs=docs(s);refresh()},()=>{});
+  db.collection('reviews').limit(1000).onSnapshot(s=>{reviews={};docs(s).forEach(r=>reviews[r.id]=r);refresh();if(isAdmin)renderReview()},()=>{});
+  db.collection('places').onSnapshot(s=>{placeFix={};docs(s).forEach(p=>{if(typeof p.lat==='number'&&typeof p.lng==='number')placeFix[p.id]={lat:p.lat,lng:p.lng}});refresh()},()=>{});
+  db.collection('board').orderBy('pts','desc').limit(50).onSnapshot(s=>{board=docs(s);if(location.hash==='#me')renderMe()},()=>{});
+  if(uid)db.doc('inbox/'+uid).onSnapshot(d=>{inbox=d.exists&&Array.isArray(d.data().subs)?d.data().subs:[];refresh()},()=>{});
+  if(isAdmin)db.collection('inbox').limit(1000).onSnapshot(s=>{allSubs=s.docs.filter(d=>d.exists).flatMap(d=>(d.data().subs||[]).map(x=>Object.assign({},x,{owner:d.id})));renderReview()},()=>{});
+  pushScore();route();
+}catch(e){renderMe()}})();
+}
+</script>
+</body>
+</html>
