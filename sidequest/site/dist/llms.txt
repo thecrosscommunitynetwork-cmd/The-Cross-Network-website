@@ -2,7 +2,7 @@
 
 > A free interactive map of Wigan’s hidden heritage. Find quest sites along the Leeds and Liverpool Canal, read the stories behind Wigan Pier and Trencherfield Mill, collect points and share old photos of the town.
 
-The Magpye Map is made by The Cross Community Network CIC, a community interest company in Wigan, Greater Manchester, UK. It is free to use in any web browser. Contact: the Message us form at https://wigan-side-quest.pages.dev/#contact
+The Magpye Map is made by The Cross Community Network CIC, a community interest company in Wigan, Greater Manchester, UK. It is free to use in any web browser. Contact: the Message us form at https://themagpyemap.co.uk/#contact
 
 ## Key facts
 - What: an interactive heritage map of Wigan with quest sites, heritage stories, a community photo archive, monthly photo competitions and a local business directory.
@@ -11,62 +11,62 @@ The Magpye Map is made by The Cross Community Network CIC, a community interest 
 - How points work: get within 80 metres of a quest site and tap Collect.
 
 ## Pages
-- [Places to explore in Wigan](https://wigan-side-quest.pages.dev/places/): every place on the map, with address, coordinates and story
-- [Wigan Pier Basin](https://wigan-side-quest.pages.dev/places/wigan-pier-basin/): The canal basin where coal was tipped into barges, now the heart of the Wigan Pier Quarter.
-- [Wigan Flashes](https://wigan-side-quest.pages.dev/places/wigan-flashes/): Lakes formed where the ground sank over old coal workings. A Local Nature Reserve rich in birdlife.
-- [Amberswood](https://wigan-side-quest.pages.dev/places/amberswood/): Woodland, wetland and open common on former industrial land. Wildlife and mystery objects.
-- [Low Hall Nature Reserve](https://wigan-side-quest.pages.dev/places/low-hall-nature-reserve/): Ponds, reedbeds and meadows. Nature spotting, hidden clues and photography challenges.
-- [Trencherfield Mill](https://wigan-side-quest.pages.dev/places/trencherfield-mill/): A cotton spinning mill built in 1907. Its giant steam engine, which once drove the whole mill, has been restored.
-- [Wigan Lock Flight](https://wigan-side-quest.pages.dev/places/wigan-lock-flight/): Twenty-one locks lift the Leeds and Liverpool Canal about 200 feet out of Wigan. A good towpath walk.
-- [Wigan Parish Church](https://wigan-side-quest.pages.dev/places/wigan-parish-church/): All Saints, the town's ancient parish church, on a site used for worship since medieval times.
-- [Museum of Wigan Life](https://wigan-side-quest.pages.dev/places/museum-of-wigan-life/): The borough's local history museum, in a Victorian former library building.
-- [Lancashire Mining Museum](https://wigan-side-quest.pages.dev/places/lancashire-mining-museum/): Astley Green's preserved colliery headgear and steam winding engine, a survivor of the Lancashire coalfield.
-- [Mesnes Park](https://wigan-side-quest.pages.dev/places/mesnes-park/): Victorian park opened in 1878. Rub the shoe of the Sir Francis Sharp Powell statue for luck.
-- [Haigh Woodland Park](https://wigan-side-quest.pages.dev/places/haigh-woodland-park/): Woods, walks and play around Haigh Hall, once home of the Earls of Crawford and Balcarres.
-- [Pennington Flash](https://wigan-side-quest.pages.dev/places/pennington-flash/): A large lake formed by mining subsidence, with bird hides and a country park.
-- [Three Sisters](https://wigan-side-quest.pages.dev/places/three-sisters/): Recreation area in Ashton-in-Makerfield, landscaped from former colliery spoil heaps.
-- [Haigh Hall](https://wigan-side-quest.pages.dev/places/haigh-hall/): The Georgian hall of the Earls of Crawford and Balcarres, at the heart of Haigh Woodland Park.
-- [Haigh Windmill](https://wigan-side-quest.pages.dev/places/haigh-windmill/): A 19th-century windmill tower on the old Haigh estate.
-- [Wigan Town Hall](https://wigan-side-quest.pages.dev/places/wigan-town-hall/): Wigan's Town Hall, in the heart of the town centre.
-- [St John's Church](https://wigan-side-quest.pages.dev/places/st-johns-church/): A historic Catholic church on Standishgate.
-- [Bridge Warehouse](https://wigan-side-quest.pages.dev/places/bridge-warehouse/): An old canal warehouse beside the basin at Wigan Pier.
-- [Old Bluecoat School](https://wigan-side-quest.pages.dev/places/old-bluecoat-school/): A former charity school building near the parish church.
-- [Damhouse](https://wigan-side-quest.pages.dev/places/damhouse/): A 17th-century house in Astley, now looked after as a community heritage venue.
-- [St Wilfrid's, Standish](https://wigan-side-quest.pages.dev/places/st-wilfrids-standish/): Standish's parish church, rebuilt in the late 1500s on a much older site.
-- [Standish Market Cross and Stocks](https://wigan-side-quest.pages.dev/places/standish-market-cross-and-stocks/): The old market cross and stocks beside St Wilfrid's.
-- [St John the Divine, Pemberton](https://wigan-side-quest.pages.dev/places/st-john-the-divine-pemberton/): Pemberton's historic parish church.
-- [Leigh Spinners Mill](https://wigan-side-quest.pages.dev/places/leigh-spinners-mill/): A huge Edwardian cotton mill in Leigh with a heritage centre run by volunteers.
-- [Tyldesley Monument](https://wigan-side-quest.pages.dev/places/tyldesley-monument/): Marks where the Royalist Sir Thomas Tyldesley fell at the Battle of Wigan Lane in 1651.
-- [Thomas Woodcock VC Memorial](https://wigan-side-quest.pages.dev/places/thomas-woodcock-vc-memorial/): A memorial to Wigan's Thomas Woodcock, awarded the Victoria Cross in the First World War.
-- [Private Alfred Wilkinson VC](https://wigan-side-quest.pages.dev/places/private-alfred-wilkinson-vc/): A statue of Leigh's Alfred Wilkinson, awarded the Victoria Cross in 1918.
-- [Billy Boston Statue](https://wigan-side-quest.pages.dev/places/billy-boston-statue/): A statue of the Wigan rugby league legend Billy Boston.
-- [George Formby Plaque](https://wigan-side-quest.pages.dev/places/george-formby-plaque/): A plaque to the Wigan-born entertainer George Formby.
-- [Leigh Cenotaph](https://wigan-side-quest.pages.dev/places/leigh-cenotaph/): Leigh's war memorial.
-- [Standish Cenotaph](https://wigan-side-quest.pages.dev/places/standish-cenotaph/): Standish's war memorial.
-- [Upholland War Memorial](https://wigan-side-quest.pages.dev/places/upholland-war-memorial/): Up Holland's war memorial.
-- [Aspull War Memorial](https://wigan-side-quest.pages.dev/places/aspull-war-memorial/): Aspull's war memorial.
-- [Golborne Colliery Memorial](https://wigan-side-quest.pages.dev/places/golborne-colliery-memorial/): A memorial to Golborne Colliery and the men who worked there.
-- [Garswood Hall Collieries Memorial](https://wigan-side-quest.pages.dev/places/garswood-hall-collieries-memorial/): A memorial to the miners of the Garswood Hall collieries.
-- [Pete Shelley Mural](https://wigan-side-quest.pages.dev/places/pete-shelley-mural/): A mural of Buzzcocks singer Pete Shelley, who grew up in Leigh.
-- [Great Haigh Sough](https://wigan-side-quest.pages.dev/places/great-haigh-sough/): A 17th-century tunnel dug to drain the coal mines of the Haigh estate. Look for its markers.
-- [Wall Hey Pit Chimney](https://wigan-side-quest.pages.dev/places/wall-hey-pit-chimney/): A rare surviving furnace ventilation chimney from an old coal pit.
-- [Aspull Pumping Station](https://wigan-side-quest.pages.dev/places/aspull-pumping-station/): The ruins of a pit pumping station.
-- [Bedford Colliery](https://wigan-side-quest.pages.dev/places/bedford-colliery/): The site of Bedford Colliery, one of Leigh's pits.
-- [Gin Pit Colliery Wheel](https://wigan-side-quest.pages.dev/places/gin-pit-colliery-wheel/): A pit wheel marking the old Gin Pit colliery.
-- [Mosley Common Colliery Wheel](https://wigan-side-quest.pages.dev/places/mosley-common-colliery-wheel/): A commemorative wheel for Mosley Common Colliery.
-- [Standish Mining Sculpture](https://wigan-side-quest.pages.dev/places/standish-mining-sculpture/): A sculpture and pit tub remembering Standish's mining past.
-- [The Face of Wigan](https://wigan-side-quest.pages.dev/places/the-face-of-wigan/): A giant steel head sculpture in the town centre.
-- [The Spirit of Wigan](https://wigan-side-quest.pages.dev/places/the-spirit-of-wigan/): A public sculpture celebrating the town.
-- [The Iron Masters](https://wigan-side-quest.pages.dev/places/the-iron-masters/): A sculpture remembering Wigan's ironworks.
-- [Rose Bridge Arch Sculpture](https://wigan-side-quest.pages.dev/places/rose-bridge-arch-sculpture/): An arch sculpture at Rose Bridge.
-- [Climbing New Heights](https://wigan-side-quest.pages.dev/places/climbing-new-heights/): A public artwork in Hindley.
-- [Cow, Greyhound and Wicket Sculptures](https://wigan-side-quest.pages.dev/places/cow-greyhound-and-wicket-sculptures/): A trio of sculptures: a cow, a greyhound and a cricket wicket.
-- [Billinge Hill](https://wigan-side-quest.pages.dev/places/billinge-hill/): One of the highest points around Wigan, with a beacon and views across the plain.
-- [The Point, Pennington Flash](https://wigan-side-quest.pages.dev/places/the-point-pennington-flash/): A viewpoint out over the water at Pennington Flash.
-- [Crank Hill](https://wigan-side-quest.pages.dev/places/crank-hill/): A hilltop on the western edge of the borough.
-- [Borsdane Wood](https://wigan-side-quest.pages.dev/places/borsdane-wood/): A Local Nature Reserve of woodland along a brook.
-- [Hope Carr Nature Reserve](https://wigan-side-quest.pages.dev/places/hope-carr-nature-reserve/): Wetland nature reserve near Leigh, good for birds.
-- [Heritage stories](https://wigan-side-quest.pages.dev/stories/): The pier that became a joke; Trencherfield Mill and the age of cotton; Coast to coast by canal; Coal, subsidence and the Flashes; A Victorian park and a lucky shoe
-- [Questions and answers](https://wigan-side-quest.pages.dev/faq/)
-- [About](https://wigan-side-quest.pages.dev/about/)
-- [Privacy policy](https://wigan-side-quest.pages.dev/privacy/)
+- [Places to explore in Wigan](https://themagpyemap.co.uk/places/): every place on the map, with address, coordinates and story
+- [Wigan Pier Basin](https://themagpyemap.co.uk/places/wigan-pier-basin/): The canal basin where coal was tipped into barges, now the heart of the Wigan Pier Quarter.
+- [Wigan Flashes](https://themagpyemap.co.uk/places/wigan-flashes/): Lakes formed where the ground sank over old coal workings. A Local Nature Reserve rich in birdlife.
+- [Amberswood](https://themagpyemap.co.uk/places/amberswood/): Woodland, wetland and open common on former industrial land. Wildlife and mystery objects.
+- [Low Hall Nature Reserve](https://themagpyemap.co.uk/places/low-hall-nature-reserve/): Ponds, reedbeds and meadows. Nature spotting, hidden clues and photography challenges.
+- [Trencherfield Mill](https://themagpyemap.co.uk/places/trencherfield-mill/): A cotton spinning mill built in 1907. Its giant steam engine, which once drove the whole mill, has been restored.
+- [Wigan Lock Flight](https://themagpyemap.co.uk/places/wigan-lock-flight/): Twenty-one locks lift the Leeds and Liverpool Canal about 200 feet out of Wigan. A good towpath walk.
+- [Wigan Parish Church](https://themagpyemap.co.uk/places/wigan-parish-church/): All Saints, the town's ancient parish church, on a site used for worship since medieval times.
+- [Museum of Wigan Life](https://themagpyemap.co.uk/places/museum-of-wigan-life/): The borough's local history museum, in a Victorian former library building.
+- [Lancashire Mining Museum](https://themagpyemap.co.uk/places/lancashire-mining-museum/): Astley Green's preserved colliery headgear and steam winding engine, a survivor of the Lancashire coalfield.
+- [Mesnes Park](https://themagpyemap.co.uk/places/mesnes-park/): Victorian park opened in 1878. Rub the shoe of the Sir Francis Sharp Powell statue for luck.
+- [Haigh Woodland Park](https://themagpyemap.co.uk/places/haigh-woodland-park/): Woods, walks and play around Haigh Hall, once home of the Earls of Crawford and Balcarres.
+- [Pennington Flash](https://themagpyemap.co.uk/places/pennington-flash/): A large lake formed by mining subsidence, with bird hides and a country park.
+- [Three Sisters](https://themagpyemap.co.uk/places/three-sisters/): Recreation area in Ashton-in-Makerfield, landscaped from former colliery spoil heaps.
+- [Haigh Hall](https://themagpyemap.co.uk/places/haigh-hall/): The Georgian hall of the Earls of Crawford and Balcarres, at the heart of Haigh Woodland Park.
+- [Haigh Windmill](https://themagpyemap.co.uk/places/haigh-windmill/): A 19th-century windmill tower on the old Haigh estate.
+- [Wigan Town Hall](https://themagpyemap.co.uk/places/wigan-town-hall/): Wigan's Town Hall, in the heart of the town centre.
+- [St John's Church](https://themagpyemap.co.uk/places/st-johns-church/): A historic Catholic church on Standishgate.
+- [Bridge Warehouse](https://themagpyemap.co.uk/places/bridge-warehouse/): An old canal warehouse beside the basin at Wigan Pier.
+- [Old Bluecoat School](https://themagpyemap.co.uk/places/old-bluecoat-school/): A former charity school building near the parish church.
+- [Damhouse](https://themagpyemap.co.uk/places/damhouse/): A 17th-century house in Astley, now looked after as a community heritage venue.
+- [St Wilfrid's, Standish](https://themagpyemap.co.uk/places/st-wilfrids-standish/): Standish's parish church, rebuilt in the late 1500s on a much older site.
+- [Standish Market Cross and Stocks](https://themagpyemap.co.uk/places/standish-market-cross-and-stocks/): The old market cross and stocks beside St Wilfrid's.
+- [St John the Divine, Pemberton](https://themagpyemap.co.uk/places/st-john-the-divine-pemberton/): Pemberton's historic parish church.
+- [Leigh Spinners Mill](https://themagpyemap.co.uk/places/leigh-spinners-mill/): A huge Edwardian cotton mill in Leigh with a heritage centre run by volunteers.
+- [Tyldesley Monument](https://themagpyemap.co.uk/places/tyldesley-monument/): Marks where the Royalist Sir Thomas Tyldesley fell at the Battle of Wigan Lane in 1651.
+- [Thomas Woodcock VC Memorial](https://themagpyemap.co.uk/places/thomas-woodcock-vc-memorial/): A memorial to Wigan's Thomas Woodcock, awarded the Victoria Cross in the First World War.
+- [Private Alfred Wilkinson VC](https://themagpyemap.co.uk/places/private-alfred-wilkinson-vc/): A statue of Leigh's Alfred Wilkinson, awarded the Victoria Cross in 1918.
+- [Billy Boston Statue](https://themagpyemap.co.uk/places/billy-boston-statue/): A statue of the Wigan rugby league legend Billy Boston.
+- [George Formby Plaque](https://themagpyemap.co.uk/places/george-formby-plaque/): A plaque to the Wigan-born entertainer George Formby.
+- [Leigh Cenotaph](https://themagpyemap.co.uk/places/leigh-cenotaph/): Leigh's war memorial.
+- [Standish Cenotaph](https://themagpyemap.co.uk/places/standish-cenotaph/): Standish's war memorial.
+- [Upholland War Memorial](https://themagpyemap.co.uk/places/upholland-war-memorial/): Up Holland's war memorial.
+- [Aspull War Memorial](https://themagpyemap.co.uk/places/aspull-war-memorial/): Aspull's war memorial.
+- [Golborne Colliery Memorial](https://themagpyemap.co.uk/places/golborne-colliery-memorial/): A memorial to Golborne Colliery and the men who worked there.
+- [Garswood Hall Collieries Memorial](https://themagpyemap.co.uk/places/garswood-hall-collieries-memorial/): A memorial to the miners of the Garswood Hall collieries.
+- [Pete Shelley Mural](https://themagpyemap.co.uk/places/pete-shelley-mural/): A mural of Buzzcocks singer Pete Shelley, who grew up in Leigh.
+- [Great Haigh Sough](https://themagpyemap.co.uk/places/great-haigh-sough/): A 17th-century tunnel dug to drain the coal mines of the Haigh estate. Look for its markers.
+- [Wall Hey Pit Chimney](https://themagpyemap.co.uk/places/wall-hey-pit-chimney/): A rare surviving furnace ventilation chimney from an old coal pit.
+- [Aspull Pumping Station](https://themagpyemap.co.uk/places/aspull-pumping-station/): The ruins of a pit pumping station.
+- [Bedford Colliery](https://themagpyemap.co.uk/places/bedford-colliery/): The site of Bedford Colliery, one of Leigh's pits.
+- [Gin Pit Colliery Wheel](https://themagpyemap.co.uk/places/gin-pit-colliery-wheel/): A pit wheel marking the old Gin Pit colliery.
+- [Mosley Common Colliery Wheel](https://themagpyemap.co.uk/places/mosley-common-colliery-wheel/): A commemorative wheel for Mosley Common Colliery.
+- [Standish Mining Sculpture](https://themagpyemap.co.uk/places/standish-mining-sculpture/): A sculpture and pit tub remembering Standish's mining past.
+- [The Face of Wigan](https://themagpyemap.co.uk/places/the-face-of-wigan/): A giant steel head sculpture in the town centre.
+- [The Spirit of Wigan](https://themagpyemap.co.uk/places/the-spirit-of-wigan/): A public sculpture celebrating the town.
+- [The Iron Masters](https://themagpyemap.co.uk/places/the-iron-masters/): A sculpture remembering Wigan's ironworks.
+- [Rose Bridge Arch Sculpture](https://themagpyemap.co.uk/places/rose-bridge-arch-sculpture/): An arch sculpture at Rose Bridge.
+- [Climbing New Heights](https://themagpyemap.co.uk/places/climbing-new-heights/): A public artwork in Hindley.
+- [Cow, Greyhound and Wicket Sculptures](https://themagpyemap.co.uk/places/cow-greyhound-and-wicket-sculptures/): A trio of sculptures: a cow, a greyhound and a cricket wicket.
+- [Billinge Hill](https://themagpyemap.co.uk/places/billinge-hill/): One of the highest points around Wigan, with a beacon and views across the plain.
+- [The Point, Pennington Flash](https://themagpyemap.co.uk/places/the-point-pennington-flash/): A viewpoint out over the water at Pennington Flash.
+- [Crank Hill](https://themagpyemap.co.uk/places/crank-hill/): A hilltop on the western edge of the borough.
+- [Borsdane Wood](https://themagpyemap.co.uk/places/borsdane-wood/): A Local Nature Reserve of woodland along a brook.
+- [Hope Carr Nature Reserve](https://themagpyemap.co.uk/places/hope-carr-nature-reserve/): Wetland nature reserve near Leigh, good for birds.
+- [Heritage stories](https://themagpyemap.co.uk/stories/): The pier that became a joke; Trencherfield Mill and the age of cotton; Coast to coast by canal; Coal, subsidence and the Flashes; A Victorian park and a lucky shoe
+- [Questions and answers](https://themagpyemap.co.uk/faq/)
+- [About](https://themagpyemap.co.uk/about/)
+- [Privacy policy](https://themagpyemap.co.uk/privacy/)

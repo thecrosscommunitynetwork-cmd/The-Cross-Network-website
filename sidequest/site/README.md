@@ -3,7 +3,7 @@
 `build.mjs` turns the app (`sidequest/map.html`) into a public website in `dist/`. `check.mjs` tests the result.
 
 ```
-SITE_URL=https://wigan-side-quest.pages.dev node sidequest/site/build.mjs
+SITE_URL=https://themagpyemap.co.uk node sidequest/site/build.mjs
 node sidequest/site/check.mjs
 ```
 
@@ -33,7 +33,7 @@ The site also has a web app manifest and icons, so people can add it to their ho
 
 ## Live site
 
-https://wigan-side-quest.pages.dev (Cloudflare Pages project `wigan-side-quest`).
+https://themagpyemap.co.uk (Cloudflare Pages project `wigan-side-quest`, also at https://wigan-side-quest.pages.dev). DNS for the domain is on Cloudflare; the domain is registered with IONOS.
 
 ## Deploying
 

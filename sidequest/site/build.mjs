@@ -18,7 +18,7 @@ import { createRequire } from 'node:module';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
 const OUT = path.join(HERE, 'dist');
-const SITE = (process.env.SITE_URL || 'https://wigan-side-quest.pages.dev').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://themagpyemap.co.uk').replace(/\/$/, '');
 const ORG = 'The Cross Community Network CIC';
 const NAME = 'The Magpye Map';
 const TAGLINE = 'An interactive heritage map of Wigan';
