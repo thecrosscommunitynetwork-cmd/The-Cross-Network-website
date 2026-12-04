@@ -1,4 +1,4 @@
-// Run: node --test sidequest/server/
+// Run: node --test sidequest/server/ledger.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';

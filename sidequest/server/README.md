@@ -10,7 +10,7 @@ Stage 1 of `../docs/payments-finance-plan.md`. It's built and tested, but **not 
 | `d1-local.mjs` | A local stand-in for D1 using Node's built-in SQLite, for tests and trials. |
 | `ledger.test.mjs` | Tests for all of the above. |
 
-Run the tests with `node --test sidequest/server/` (Node 22). There are no npm dependencies.
+Run the tests with `node --test sidequest/server/ledger.test.mjs` (Node 22). There are no npm dependencies.
 
 **Rules the code enforces**
 - Money is whole pence.
