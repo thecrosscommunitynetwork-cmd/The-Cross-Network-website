@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Wigan Side Quest social templates</title>
+<style>
+/* Social graphics for Wigan Side Quest. Render each .art at its own size (see render.js). Edit the words here and re-render. */
+@font-face{font-family:PJS;src:url("fonts/PlusJakartaSans.ttf");font-weight:200 800}
+:root{--acc:#b3261e;--ink:#14181a;--stone:#f4f5f3;--stone2:#e7e4dc;--water:#a7cde6;--park:#cfe2c5;--park2:#9fc48f;--brick:#8e3b2a;--mut:#5b6462}
+*{box-sizing:border-box}body{margin:0;background:#888;font-family:PJS,Inter,system-ui,sans-serif;display:flex;flex-direction:column;gap:40px;padding:40px;align-items:flex-start}
+.art{position:relative;overflow:hidden;color:var(--ink);background:var(--stone)}
+.art h1{font-weight:800;letter-spacing:-.035em;line-height:.98;margin:0}
+.art p{margin:0}
+.brand{display:flex;align-items:center;gap:.5em;font-weight:800;letter-spacing:-.01em}
+.brand svg{flex:none}
+.tag{display:inline-block;font-weight:700;border-radius:99px;padding:.35em .9em;background:var(--acc);color:#fff}
+.chip{display:inline-flex;align-items:center;gap:.45em;font-weight:700;border-radius:99px;padding:.45em 1em;background:#fff;color:var(--ink);box-shadow:0 .15em .5em rgba(0,0,0,.12)}
+.chip i{width:.6em;height:.6em;border-radius:50%;display:inline-block}
+.hash{font-weight:800;color:var(--acc)}
+.scene{position:absolute;inset:auto 0 0 0}
+.scene svg{display:block;width:100%;height:100%}
+</style></head><body>
+
+<!-- reusable illustration: canal basin with mill, warehouse, tippler, pins -->
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="town" viewBox="0 0 1080 640">
+   <rect width="1080" height="640" fill="#dfe9ef"/>
+   <circle cx="860" cy="130" r="70" fill="#f6d98c"/>
+   <path d="M0 330 C180 280 330 320 520 290 S880 250 1080 300 V640 H0z" fill="#c7dbb9"/>
+   <!-- mill -->
+   <rect x="120" y="170" width="330" height="200" fill="#8e3b2a"/><rect x="120" y="160" width="330" height="18" fill="#6e2b1e"/>
+   <g fill="#f3d58f">
+    <rect x="148" y="200" width="30" height="40"/><rect x="198" y="200" width="30" height="40"/><rect x="248" y="200" width="30" height="40"/><rect x="298" y="200" width="30" height="40"/><rect x="348" y="200" width="30" height="40"/><rect x="398" y="200" width="30" height="40"/>
+    <rect x="148" y="265" width="30" height="40"/><rect x="198" y="265" width="30" height="40"/><rect x="248" y="265" width="30" height="40"/><rect x="298" y="265" width="30" height="40"/><rect x="348" y="265" width="30" height="40"/><rect x="398" y="265" width="30" height="40"/>
+   </g>
+   <rect x="470" y="60" width="34" height="310" fill="#7a3122"/><rect x="462" y="52" width="50" height="16" fill="#5d2418"/>
+   <!-- warehouse -->
+   <path d="M610 230 L730 170 L850 230 V370 H610z" fill="#a24a33"/><rect x="700" y="290" width="60" height="80" fill="#5d2418"/>
+   <!-- trees -->
+   <circle cx="930" cy="300" r="48" fill="#8fbf7c"/><circle cx="990" cy="320" r="40" fill="#7aae69"/><rect x="926" y="330" width="8" height="40" fill="#6b4a32"/>
+   <circle cx="70" cy="330" r="40" fill="#8fbf7c"/>
+   <!-- towpath + canal -->
+   <rect x="0" y="370" width="1080" height="34" fill="#cbbfa9"/>
+   <rect x="0" y="404" width="1080" height="236" fill="#8fbfdc"/>
+   <g stroke="#cfe6f4" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M80 470h120M330 520h160M640 480h140M880 560h120M180 590h90"/></g>
+   <!-- narrowboat -->
+   <g transform="translate(520 430)"><path d="M0 40 H300 L330 10 H20z" fill="#1f4f3a"/><rect x="40" y="-6" width="210" height="24" fill="#b3261e"/><rect x="40" y="-14" width="210" height="10" fill="#14181a"/><g fill="#f3d58f"><rect x="60" y="0" width="16" height="12"/><rect x="100" y="0" width="16" height="12"/><rect x="140" y="0" width="16" height="12"/><rect x="180" y="0" width="16" height="12"/></g></g>
+  </symbol>
+  <symbol id="pin" viewBox="0 0 40 52"><path d="M20 2C10 2 2 10 2 20c0 13 18 30 18 30s18-17 18-30C38 10 30 2 20 2z" fill="#b3261e" stroke="#fff" stroke-width="3"/><circle cx="20" cy="20" r="6.5" fill="#fff"/></symbol>
+  <symbol id="logo" viewBox="0 0 28 28"><rect width="28" height="28" rx="8" fill="#b3261e"/><path d="M14 6a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6z" fill="#fff"/><circle cx="14" cy="12" r="2.2" fill="#b3261e"/></symbol>
+  <symbol id="logoW" viewBox="0 0 28 28"><rect width="28" height="28" rx="8" fill="#fff"/><path d="M14 6a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6z" fill="#b3261e"/><circle cx="14" cy="12" r="2.2" fill="#fff"/></symbol>
+  <symbol id="sepia" viewBox="0 0 400 300"><rect width="400" height="300" fill="#d9c8a6"/><path d="M0 200 C100 180 200 190 400 170 V300 H0z" fill="#bfa77e"/><rect x="40" y="70" width="170" height="120" fill="#8a6e4b"/><rect x="220" y="20" width="18" height="170" fill="#7a5f3e"/><g fill="#e6d6b4"><rect x="58" y="92" width="18" height="22"/><rect x="92" y="92" width="18" height="22"/><rect x="126" y="92" width="18" height="22"/><rect x="160" y="92" width="18" height="22"/><rect x="58" y="134" width="18" height="22"/><rect x="92" y="134" width="18" height="22"/><rect x="126" y="134" width="18" height="22"/><rect x="160" y="134" width="18" height="22"/></g><rect x="0" y="210" width="400" height="90" fill="#9c8762"/><path d="M260 220 h110 l10-12 h-125z" fill="#5b4a33"/><g fill="#5b4a33"><circle cx="300" cy="150" r="9"/><rect x="294" y="158" width="12" height="34"/></g></symbol>
+ </defs>
+</svg>
+
+<!-- 1. Instagram / Facebook square: launch -->
+<div class="art" id="sq-launch" style="width:1080px;height:1080px">
+ <div style="position:absolute;inset:0 0 auto 0;height:640px;top:600px"><svg viewBox="0 0 1080 640" style="width:100%;height:100%"><use href="#town"/></svg></div>
+ <svg style="position:absolute;left:228px;top:680px" width="64" height="83"><use href="#pin"/></svg>
+ <svg style="position:absolute;left:690px;top:720px" width="54" height="70"><use href="#pin"/></svg>
+ <svg style="position:absolute;left:910px;top:800px" width="46" height="60"><use href="#pin"/></svg>
+ <div style="position:absolute;left:84px;top:84px;right:84px">
+  <div class="brand" style="font-size:34px"><svg width="54" height="54"><use href="#logo"/></svg>Wigan Side Quest</div>
+  <h1 style="font-size:124px;margin-top:54px">Wigan has a<br><span style="color:var(--acc)">hidden side.</span></h1>
+  <p style="font-size:36px;font-weight:600;color:var(--mut);margin-top:28px;max-width:860px">Explore the map, find the quest sites and collect points.</p>
+ </div>
+ <div class="chip" style="position:absolute;left:84px;bottom:70px;font-size:30px">#WiganSideQuest</div>
+</div>
+
+<!-- 2. Square: memories appeal -->
+<div class="art" id="sq-memories" style="width:1080px;height:1080px;background:#f1ece2">
+ <div style="position:absolute;left:84px;top:84px;right:84px">
+  <div class="brand" style="font-size:34px"><svg width="54" height="54"><use href="#logo"/></svg>Wigan Side Quest</div>
+  <h1 style="font-size:112px;margin-top:50px">Got an old<br>photo of Wigan?</h1>
+  <p style="font-size:36px;font-weight:600;color:var(--mut);margin-top:26px;max-width:880px">Share it with your story. Help build the town's memory, one photo at a time.</p>
+ </div>
+ <div style="position:absolute;left:110px;top:590px;width:420px;background:#fff;padding:20px 20px 64px;transform:rotate(-6deg);box-shadow:0 18px 40px rgba(0,0,0,.22)"><svg viewBox="0 0 400 300" style="width:100%;display:block"><use href="#sepia"/></svg><p style="position:absolute;bottom:16px;left:22px;font-size:26px;font-weight:700;color:#5b4a33">Wigan, 1960s</p></div>
+ <div style="position:absolute;left:520px;top:560px;width:420px;background:#fff;padding:20px 20px 64px;transform:rotate(5deg);box-shadow:0 18px 40px rgba(0,0,0,.25)"><svg viewBox="0 0 1080 640" style="width:100%;display:block;filter:sepia(.75) saturate(.8)"><use href="#town"/></svg><p style="position:absolute;bottom:16px;left:22px;font-size:26px;font-weight:700;color:#5b4a33">The canal, 1970s</p></div>
+ <div class="tag" style="position:absolute;right:84px;bottom:70px;font-size:30px">Share yours in the app</div>
+</div>
+
+<!-- 3. Square: competition -->
+<div class="art" id="sq-comp" style="width:1080px;height:1080px;background:var(--ink);color:#fff">
+ <div style="position:absolute;left:84px;top:84px;right:84px">
+  <div class="brand" style="font-size:34px;color:#fff"><svg width="54" height="54"><use href="#logoW"/></svg>Wigan Side Quest</div>
+  <div class="tag" style="font-size:28px;margin-top:56px">Coming summer 2027</div>
+  <h1 style="font-size:118px;margin-top:30px;color:#fff">Monthly photo<br>competition</h1>
+  <p style="font-size:38px;font-weight:600;color:#c9d0ce;margin-top:28px;max-width:880px">One theme. One month. Your best shot of Wigan.</p>
+ </div>
+ <div style="position:absolute;left:84px;right:84px;bottom:84px;height:330px;border-radius:28px;overflow:hidden">
+  <svg viewBox="0 0 1080 640" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%"><use href="#town"/></svg>
+  <svg viewBox="0 0 912 330" style="position:absolute;inset:0;width:100%;height:100%"><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"><path d="M40 100V40h60M812 40h60v60M872 230v60h-60M100 290H40v-60"/></g><circle cx="456" cy="165" r="10" fill="#fff"/></svg>
+  <div style="position:absolute;right:36px;top:30px;background:#fff;color:var(--ink);border-radius:20px;padding:18px 26px;text-align:center"><div style="font-size:24px;font-weight:700;color:var(--mut)">Prize</div><div style="font-size:64px;font-weight:800;letter-spacing:-.03em;line-height:1">£50</div></div>
+ </div>
+</div>
+
+<!-- 4. Square: partner jobs -->
+<div class="art" id="sq-partner" style="width:1080px;height:1080px;background:#fff">
+ <div style="position:absolute;left:84px;top:84px;right:84px">
+  <div class="brand" style="font-size:34px"><svg width="54" height="54"><use href="#logo"/></svg>Wigan Side Quest</div>
+  <h1 style="font-size:110px;margin-top:50px">Earn points<br>helping your town</h1>
+  <p style="font-size:36px;font-weight:600;color:var(--mut);margin-top:26px">Become a Side Quest partner.</p>
+ </div>
+ <div style="position:absolute;left:84px;right:84px;top:520px;display:grid;gap:22px">
+  <div style="display:flex;justify-content:space-between;align-items:center;background:var(--stone);border-radius:24px;padding:30px 36px"><div style="font-size:40px;font-weight:700">Print and place QR posters</div><div style="font-size:40px;font-weight:800;color:var(--acc);white-space:nowrap">500 pts</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;background:var(--stone);border-radius:24px;padding:30px 36px"><div style="font-size:40px;font-weight:700">Research a place's history</div><div style="font-size:40px;font-weight:800;color:var(--acc);white-space:nowrap">1,500 pts</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;background:var(--stone);border-radius:24px;padding:30px 36px"><div style="font-size:40px;font-weight:700;color:var(--mut)">More jobs coming soon</div><div></div></div>
+ </div>
+ <div class="chip" style="position:absolute;left:84px;bottom:64px;font-size:30px;background:var(--ink);color:#fff">Find jobs in the app · More → Partner jobs</div>
+</div>
+
+<!-- 5. Story / Reel / TikTok cover: launch -->
+<div class="art" id="story-launch" style="width:1080px;height:1920px">
+ <div style="position:absolute;left:0;right:0;bottom:0;height:900px"><svg viewBox="0 0 1080 640" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%"><use href="#town"/></svg></div>
+ <svg style="position:absolute;left:236px;top:1110px" width="84" height="109"><use href="#pin"/></svg>
+ <svg style="position:absolute;left:700px;top:1160px" width="70" height="91"><use href="#pin"/></svg>
+ <div style="position:absolute;left:84px;top:230px;right:84px">
+  <div class="brand" style="font-size:40px"><svg width="64" height="64"><use href="#logo"/></svg>Wigan Side Quest</div>
+  <h1 style="font-size:150px;margin-top:70px">Wigan has a <span style="color:var(--acc)">hidden side.</span></h1>
+  <p style="font-size:44px;font-weight:600;color:var(--mut);margin-top:40px">Explore the map. Find the quest sites. Collect points. Share what you find.</p>
+  <div class="chip" style="font-size:38px;margin-top:50px">#WiganSideQuest</div>
+ </div>
+</div>
+
+<!-- 6. Story: memories -->
+<div class="art" id="story-memories" style="width:1080px;height:1920px;background:#f1ece2">
+ <div style="position:absolute;left:84px;top:230px;right:84px">
+  <div class="brand" style="font-size:40px"><svg width="64" height="64"><use href="#logo"/></svg>Wigan Side Quest</div>
+  <h1 style="font-size:140px;margin-top:70px">Got an old photo of Wigan?</h1>
+  <p style="font-size:46px;font-weight:600;color:var(--mut);margin-top:40px">Share it with your story in the app. Help someone see their family's history.</p>
+ </div>
+ <div style="position:absolute;left:170px;top:1000px;width:740px;background:#fff;padding:30px 30px 100px;transform:rotate(-4deg);box-shadow:0 24px 60px rgba(0,0,0,.25)"><svg viewBox="0 0 400 300" style="width:100%;display:block"><use href="#sepia"/></svg><p style="position:absolute;bottom:28px;left:34px;font-size:40px;font-weight:700;color:#5b4a33">Your memory here</p></div>
+ <div class="tag" style="position:absolute;right:84px;bottom:110px;font-size:40px">Link in bio</div>
+</div>
+
+<!-- 7. Facebook link / post landscape -->
+<div class="art" id="fb-landscape" style="width:1200px;height:630px">
+ <div style="position:absolute;right:0;top:0;bottom:0;width:640px"><svg viewBox="0 0 1080 640" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%"><use href="#town"/></svg></div>
+ <div style="position:absolute;left:0;top:0;bottom:0;width:620px;background:var(--stone);clip-path:polygon(0 0,100% 0,88% 100%,0 100%)"></div>
+ <div style="position:absolute;left:64px;top:60px;width:500px">
+  <div class="brand" style="font-size:26px"><svg width="42" height="42"><use href="#logo"/></svg>Wigan Side Quest</div>
+  <h1 style="font-size:76px;margin-top:44px">Wigan has a <span style="color:var(--acc)">hidden side.</span></h1>
+  <p style="font-size:26px;font-weight:600;color:var(--mut);margin-top:22px">An interactive map of quest sites, heritage and local places, by The Cross Community Network CIC.</p>
+ </div>
+ <svg style="position:absolute;left:820px;top:200px" width="56" height="73"><use href="#pin"/></svg>
+</div>
+
+<!-- 8. Facebook page cover -->
+<div class="art" id="fb-cover" style="width:1640px;height:624px">
+ <div style="position:absolute;right:0;top:0;bottom:0;width:880px"><svg viewBox="0 0 1080 640" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%"><use href="#town"/></svg></div>
+ <div style="position:absolute;left:0;top:0;bottom:0;width:860px;background:var(--stone);clip-path:polygon(0 0,100% 0,90% 100%,0 100%)"></div>
+ <svg style="position:absolute;left:1010px;top:150px" width="70" height="91"><use href="#pin"/></svg><svg style="position:absolute;left:1360px;top:200px" width="58" height="75"><use href="#pin"/></svg>
+ <div style="position:absolute;left:250px;top:150px;width:560px"><div class="brand" style="font-size:28px"><svg width="44" height="44"><use href="#logo"/></svg>Wigan Side Quest</div><h1 style="font-size:84px;margin-top:26px">Wigan has a <span style="color:var(--acc)">hidden side.</span></h1><p class="hash" style="font-size:30px;margin-top:20px">#WiganSideQuest</p></div>
+</div>
+
+<!-- 9. YouTube thumbnail -->
+<div class="art" id="yt-thumb" style="width:1280px;height:720px;background:var(--ink)">
+ <div style="position:absolute;right:0;top:0;bottom:0;width:700px"><svg viewBox="0 0 1080 640" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%"><use href="#town"/></svg></div>
+ <div style="position:absolute;left:0;top:0;bottom:0;width:680px;background:var(--ink);clip-path:polygon(0 0,100% 0,86% 100%,0 100%)"></div>
+ <svg style="position:absolute;left:820px;top:250px" width="110" height="143"><use href="#pin"/></svg>
+ <div style="position:absolute;left:60px;top:60px;width:560px;color:#fff">
+  <div class="tag" style="font-size:28px">Episode 1</div>
+  <h1 style="font-size:104px;margin-top:28px;color:#fff">The pier that became a <span style="color:#ff7a63">joke</span></h1>
+  <div class="brand" style="font-size:28px;margin-top:34px"><svg width="44" height="44"><use href="#logoW"/></svg>Wigan Side Quest</div>
+ </div>
+</div>
+
+</body></html>

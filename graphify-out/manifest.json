@@ -3060,9 +3060,123 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1796351658.0283103,
-    "seen": 1796351676.339126,
-    "ast_hash": "21526dcfe870c2e9c030fde928972336",
+    "mtime": 1796355801.7508295,
+    "seen": 1796356080.3794155,
+    "ast_hash": "c2e9c3db82e3df4c4af7d0d8ec992a67",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/render.js": {
+    "mtime": 1796355989.492563,
+    "seen": 1796356080.3791842,
+    "ast_hash": "f6f09aca33c12710535be2954e697348",
+    "semantic_hash": ""
+  },
+  "sidequest/tests/flow.js": {
+    "mtime": 1796355613.679068,
+    "seen": 1796356080.3791862,
+    "ast_hash": "f561c87402ba231257e20c922ca3b923",
+    "semantic_hash": ""
+  },
+  "sidequest/tests/mock.js": {
+    "mtime": 1796355279.9469426,
+    "seen": 1796356080.3791878,
+    "ast_hash": "3750d203a8b06fd7fa6929c83f5e5327",
+    "semantic_hash": ""
+  },
+  "sidequest/QA-REPORT.md": {
+    "mtime": 1796355900.0871944,
+    "seen": 1796356080.3794127,
+    "ast_hash": "9159ad9c426b2f47d22f0579bc855f95",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/README.md": {
+    "mtime": 1796356072.6497087,
+    "seen": 1796356080.3794165,
+    "ast_hash": "c201426cad1f602e43aab459afeb1efa",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/templates.html": {
+    "mtime": 1796356024.4984617,
+    "seen": 1796356080.3794177,
+    "ast_hash": "6275b672ca854131cf0b78ca34bc66f8",
+    "semantic_hash": ""
+  },
+  "sidequest/tests/README.md": {
+    "mtime": 1796354922.606785,
+    "seen": 1796356080.3794186,
+    "ast_hash": "d81a2bc6ba2ebf5b2d8974e7291bf7e5",
+    "semantic_hash": ""
+  },
+  "sidequest/tests/notimage.txt": {
+    "mtime": 1796354831.3829856,
+    "seen": 1796356080.3794196,
+    "ast_hash": "5d41402abc4b2a76b9719d911017c592",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/fb-cover.png": {
+    "mtime": 1796356025.769707,
+    "seen": 1796356080.3794205,
+    "ast_hash": "f2971e85afec0c0eb317a3714c75aec2",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/fb-landscape.png": {
+    "mtime": 1796356025.685707,
+    "seen": 1796356080.3794212,
+    "ast_hash": "8ea769aa35e087e0de1463635e1aeda4",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/sq-comp.png": {
+    "mtime": 1796356025.357707,
+    "seen": 1796356080.379422,
+    "ast_hash": "1eb87e4e6e16f3209117ca0027c6bcf5",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/sq-launch.png": {
+    "mtime": 1796356025.189707,
+    "seen": 1796356080.3794227,
+    "ast_hash": "e4739428fe8f3e2988235a8b3e0f5ae6",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/sq-memories.png": {
+    "mtime": 1796356025.277707,
+    "seen": 1796356080.3794234,
+    "ast_hash": "5e3e78cc5b797daeb23086a2ec1b766e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/sq-partner.png": {
+    "mtime": 1796356025.437707,
+    "seen": 1796356080.3794243,
+    "ast_hash": "1c16fa40fdcc09920e8fb591c82c2f52",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/story-launch.png": {
+    "mtime": 1796356025.533707,
+    "seen": 1796356080.379425,
+    "ast_hash": "69878adaa8e7d9cbd09337631c5e4f26",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/story-memories.png": {
+    "mtime": 1796356025.625707,
+    "seen": 1796356080.3794258,
+    "ast_hash": "a6187d4fca0b5332899e788bc3871a2c",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/yt-thumb.png": {
+    "mtime": 1796356025.853707,
+    "seen": 1796356080.3794265,
+    "ast_hash": "bd2e8fe802aa2158dba13d59a7fcc7b4",
+    "semantic_hash": ""
+  },
+  "sidequest/tests/photo.jpg": {
+    "mtime": 1796354922.5759776,
+    "seen": 1796356080.379427,
+    "ast_hash": "6a774a626771e70bb588d44af1552915",
+    "semantic_hash": ""
+  },
+  "sidequest/tests/photo2.jpg": {
+    "mtime": 1796354922.5964768,
+    "seen": 1796356080.379428,
+    "ast_hash": "00bab49a2a7e603daf24110bc1f43aac",
     "semantic_hash": ""
   },
   "package-lock.json": {
