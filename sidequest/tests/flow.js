@@ -482,6 +482,52 @@ await as(true,'mod1');await go('members');await p.waitForTimeout(400);{const t=a
  log('mod-first-names-only',t.includes('Alex')&&!t.includes('Smith')&&!t.includes('@')&&!t.includes('Born'),t.slice(0,200));
  log('mod-no-role-buttons',!(await p.$('[data-role]'))&&!(await p.isVisible('#memCsv')),'');
  log('mod-cant-suspend-staff',!(await p.$('[data-susp=admin1]'))&&!(await p.$('[data-susp=guest1]')),'');}
+// trust requests: a moderator asks, the main admin confirms or declines
+await go('members');await p.waitForTimeout(300);
+log('mod-cannot-grant-trust',!(await p.$('[data-trust]')),'');
+await p.fill('#trw-free9','Always sends great canal photos');await p.click('[data-treq=free9]');await p.waitForTimeout(300);
+log('trust-request-saved',STORE['trustreq/free9']?.why==='Always sends great canal photos'&&!STORE['trust/free9'],JSON.stringify(STORE['trustreq/free9']));
+log('trust-request-waiting',(await p.textContent('#memList')).includes('Waiting for the main admin'),'');
+log('trust-request-noted',(STORE['notes/free9']?.list||[]).some(x=>x.text.includes('Asked the main admin')),'');
+{const base=Object.values(STORE).find(v=>v&&Array.isArray(v.subs)&&v.subs.length)?.subs[0];STORE['inbox/visitor6']={subs:[Object.assign({},base,{k:'pat1',title:'Canal at dusk',name:'Pat Fullname',email:'pat@example.org',age:'16',newPlace:null,t:Date.now()})]};}
+await p.reload();await go('review');await p.waitForTimeout(500);
+{const q=await p.textContent('#queue');log('mod-review-first-name-only',q.includes('Pat')&&!q.includes('Fullname')&&!q.includes('pat@example.org'),'')}
+log('mod-cannot-approve',!(await p.$('[data-approve=pat1]'))&&!(await p.$('[data-reject=pat1]'))&&(await p.textContent('#queue')).includes('Only the main admin'),'');
+await p.selectOption('#why-pat1','Poor quality');await p.click('[data-rec=pat1][data-v=no]');await p.waitForTimeout(300);
+log('mod-recommendation-saved',STORE['recs/pat1']?.v==='no'&&STORE['recs/pat1']?.why==='Poor quality'&&!STORE['reviews/pat1'],JSON.stringify(STORE['recs/pat1']));
+log('mod-recommendation-shown',(await p.textContent('#queue')).includes('recommends declining'),'');
+await as(true,'admin1');await go('admin');await p.waitForTimeout(300);log('dash-trust-requests',/1\s*Trust requests/.test(await p.textContent('#stats')),'');
+await p.click('#stats a[data-mf=treq]');await p.waitForTimeout(300);
+{const t=await p.textContent('#memList');log('owner-sees-request',t.includes('Trust requested')&&t.includes('great canal photos'),'')}
+await p.click('[data-trust=free9][data-on="1"]');await p.waitForTimeout(300);
+log('owner-approves-request',STORE['trust/free9']?.on===true&&!STORE['trustreq/free9']&&(STORE['notes/free9']?.list||[]).some(x=>x.text.includes('approved by the main admin')),'');
+await p.selectOption('#mF','');await p.waitForTimeout(200);
+STORE['trustreq/visitor2']={by:'mod1',why:'',t:Date.now()};await p.reload();await go('members');await p.waitForTimeout(400);
+await p.click('[data-tno=visitor2]');await p.waitForTimeout(300);
+log('owner-declines-request',!STORE['trustreq/visitor2']&&!STORE['trust/visitor2']&&(STORE['notes/visitor2']?.list||[]).some(x=>x.text.includes('declined')),'');
+await go('review');await p.waitForTimeout(300);
+await p.selectOption('#rFilter','pending').catch(()=>{});await p.waitForTimeout(300);
+{const q=await p.textContent('#queue');log('owner-review-full-name',q.includes('Pat Fullname'),'');log('owner-sees-recommendation',q.includes('recommends declining')&&q.includes('Poor quality'),'')}
+await p.check('#ok-pat1');await p.click('[data-approve=pat1]');await p.waitForTimeout(400);
+log('owner-decision-clears-recommendation',STORE['reviews/pat1']?.status==='approved'&&!STORE['recs/pat1'],'');
+await go('aplaces');await p.waitForTimeout(400);
+await p.fill('#hlN','Private sites');await p.click('#hlForm button');await p.waitForTimeout(400);
+{const k=Object.keys(STORE).find(k=>k.startsWith('hlay/'));log('hidden-layer-created',!!k&&STORE[k].name==='Private sites','');globalThis.__hl=k&&k.slice(5)}
+await p.fill('#hpN','Old air-raid shelter');await p.setInputFiles('#hpF',__dirname+'/photo2.jpg');await p.waitForTimeout(700);await p.fill('#hpLat','53.5440');await p.fill('#hpLng','-2.6300');await p.click('#hpForm button.btn:not(.ghost)');await p.waitForTimeout(400);
+{const k=Object.keys(STORE).find(k=>k.startsWith('hpois/'));log('hidden-place-created',!!k&&STORE[k].layer===globalThis.__hl&&STORE[k].name==='Old air-raid shelter'&&/^data:image\//.test(STORE[k].img||''),'')}
+await go('map');await p.click('#lyrBtn').catch(()=>{});await p.waitForTimeout(200);log('staff-sees-hidden-layer',(await p.textContent('#lyrPanel')).includes('Private sites'),'');
+await as(false,'visitor2');await go('map');await p.waitForTimeout(300);
+log('member-sees-ask-access',!!(await p.$('[data-hreq]')),'');
+await p.evaluate(()=>{document.getElementById('hrqW').value='I lead the local history walks'});await p.evaluate(()=>document.querySelector('[data-hreq]').click());await p.waitForTimeout(300);
+log('hidden-request-saved',STORE['haccreq/visitor2']?.why==='I lead the local history walks'&&!STORE['hacc/visitor2'],'');
+await as(true,'mod1');await go('members');await p.waitForTimeout(400);log('mod-cannot-grant-hidden',!(await p.$('[data-hacc]')),'');
+await as(true,'admin1');await go('admin');await p.waitForTimeout(300);log('dash-hidden-requests',/1\s*Hidden layer requests/.test(await p.textContent('#stats')),'');
+await go('members');await p.selectOption('#mF','hreq');await p.waitForTimeout(300);
+await p.click('[data-hacc=visitor2][data-on="1"]');await p.waitForTimeout(300);
+log('owner-grants-hidden',STORE['hacc/visitor2']?.on===true&&!STORE['haccreq/visitor2']&&(STORE['notes/visitor2']?.list||[]).some(x=>x.text.includes('hidden layers')),'');
+await p.selectOption('#mF','');
+await as(false,'visitor2');await go('map');await p.waitForTimeout(300);log('member-access-note',(await p.textContent('#lyrPanel')).includes('You have access'),'');
+await as(true,'mod1');
 log('mod-staff-doc',STORE['staff/mod1']?.role==='mod','');
 STORE['susp/mod1']={on:true,t:Date.now()};await p.reload();await p.waitForTimeout(400);await go('me');log('mod-suspension-ignored',!(await p.textContent('#suspBox')).includes('suspended'),'');
 await p.screenshot({path:D+'/48-members-mod.png'});

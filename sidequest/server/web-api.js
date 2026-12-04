@@ -10,14 +10,17 @@
 
 const RULES = {
   inbox: ['admin', 'admin'], 'inbox/{self}': ['interact', 'interact'],
-  reviews: ['view', 'admin'], posts: ['view', 'admin'], jobs: ['view', 'admin'], places: ['view', 'admin'],
+  reviews: ['view', 'owner'], posts: ['view', 'owner'], jobs: ['view', 'admin'], places: ['view', 'admin'],
   pois: ['view', 'admin'], comps: ['view', 'admin'], content: ['view', 'admin'],
   board: ['view', 'owner'], 'board/{self}': ['view', 'interact'],
   reacts: ['view', 'owner'], 'reacts/{self}': ['view', 'interact'],
   flags: ['admin', 'admin'], 'flags/{self}': ['interact', 'interact'], fres: ['admin', 'admin'],
   msgs: ['admin', 'admin'], 'msgs/{self}': ['interact', 'admin'],
   reply: ['admin', 'admin'], 'reply/{self}': ['interact', 'interact'],
-  notes: ['admin', 'admin'], trust: ['admin', 'owner'], 'trust/{self}': ['interact', 'owner'],
+  notes: ['admin', 'admin'], trust: ['admin', 'owner'], 'trust/{self}': ['interact', 'owner'], trustreq: ['admin', 'admin'], recs: ['admin', 'admin'],
+  // hidden map layers: staff and members the main admin approves (hacc) can read; only the main admin approves
+  hlay: ['granted', 'admin'], hpois: ['granted', 'admin'], hacc: ['admin', 'owner'], 'hacc/{self}': ['interact', 'owner'],
+  haccreq: ['admin', 'owner'], 'haccreq/{self}': ['interact', 'interact'],
   susp: ['admin', 'admin'], 'susp/{self}': ['interact', 'admin'],
   biz: ['view', 'admin'], bizapps: ['admin', 'admin'], 'bizapps/{self}': ['interact', 'interact'],
   stats: ['admin', 'admin'], 'stats/{self}': ['interact', 'interact'],
@@ -28,7 +31,7 @@ const RULES = {
   mem: ['admin', 'admin'], 'mem/{self}': ['interact', 'interact'],
   staff: ['view', 'owner'], 'staff/{self}': ['view', 'admin'], events: ['view', 'admin'],
 };
-const RANK = { view: 0, interact: 1, admin: 2, owner: 3 };
+const RANK = { view: 0, interact: 1, granted: 1.5, admin: 2, owner: 3 };
 const PATH_RE = /^([a-z]+)\/([A-Za-z0-9_.-]{1,100})$/;
 const MAX_DOC = 256 * 1024, MAX_FILE = 2 * 1024 * 1024;
 const CODE_MS = 15 * 60e3, SESSION_MS = 30 * 864e5, MAX_TRIES = 5;
@@ -65,9 +68,17 @@ async function whoAmI(req, env) {
   const owner = owners(env).includes(row.email);
   const staff = await env.DB.prepare("SELECT data FROM docs WHERE path=?1 AND del=0").bind('staff/' + row.id).first();
   const role = staff ? (JSON.parse(staff.data || '{}').role || '') : '';
-  return { id: row.id, email: row.email, owner, admin: owner || role === 'owner' || role === 'moderator' };
+  const admin = owner || role === 'owner' || role === 'moderator';
+  return { id: row.id, email: row.email, owner, admin, granted: !admin && await hiddenAccess(env, row.id) };
 }
-const levelOf = me => !me ? 0 : me.owner ? 3 : me.admin ? 2 : 1;
+// a member the main admin approved for the hidden layers, and not suspended
+async function hiddenAccess(env, id) {
+  const rows = (await env.DB.prepare("SELECT path, data FROM docs WHERE path IN (?1, ?2) AND del=0").bind('hacc/' + id, 'susp/' + id).all()).results || [];
+  const get = p => { const r = rows.find(x => x.path === p); try { return r ? JSON.parse(r.data) : null; } catch { return null; } };
+  const acc = get('hacc/' + id), su = get('susp/' + id);
+  return !!(acc && acc.on === true) && !(su && su.on && (!su.until || su.until > Date.now()));
+}
+const levelOf = me => !me ? 0 : me.owner ? 3 : me.admin ? 2 : me.granted ? 1.5 : 1;
 
 export function allowed(path, op, me) {
   const m = PATH_RE.exec(path); if (!m) return false;

@@ -266,3 +266,31 @@ test('trusted posting: only the main admin grants it; a trusted member\'s own ph
   await call('PUT', '/api/doc', { cookie: sam, body: { p: 'inbox/' + samId, d: { subs: [sub('a5')] } } });
   assert.equal((await call('POST', '/api/publish', { cookie: sam, body: { k: 'a5' } })).status, 403);
 });
+
+test('hidden layers: only staff and members the main admin approves get them; the main admin decides', async () => {
+  const { call, signIn, env } = setup();
+  const boss = await signIn('boss@example.org'), sam = await signIn('sam@example.org'), mo = await signIn('mo@example.org');
+  const id = async c => (await call('GET', '/api/me', { cookie: c })).j.id;
+  const samId = await id(sam), moId = await id(mo);
+  await call('PUT', '/api/doc', { cookie: boss, body: { p: 'staff/' + moId, d: { role: 'moderator' } } });
+  assert.equal((await call('PUT', '/api/doc', { cookie: mo, body: { p: 'hlay/l1', d: { name: 'Private sites' } } })).status, 200);
+  assert.equal((await call('PUT', '/api/doc', { cookie: mo, body: { p: 'hpois/p1', d: { name: 'Shelter', layer: 'l1', lat: 53.5, lng: -2.6 } } })).status, 200);
+  const sees = async c => (await call('GET', '/api/sync?since=0', { cookie: c })).j.docs.some(d => d.p === 'hpois/p1');
+  assert.equal(await sees(sam), false);
+  assert.equal(await sees(null), false);
+  // a member asks; they can't approve themselves; a moderator can't approve
+  assert.equal((await call('PUT', '/api/doc', { cookie: sam, body: { p: 'haccreq/' + samId, d: { why: 'walks' } } })).status, 200);
+  assert.equal((await call('PUT', '/api/doc', { cookie: sam, body: { p: 'hacc/' + samId, d: { on: true } } })).status, 403);
+  assert.equal((await call('PUT', '/api/doc', { cookie: mo, body: { p: 'hacc/' + samId, d: { on: true } } })).status, 403);
+  assert.equal((await call('PUT', '/api/doc', { cookie: boss, body: { p: 'hacc/' + samId, d: { on: true } } })).status, 200);
+  assert.equal(await sees(sam), true);
+  assert.equal((await call('PUT', '/api/doc', { cookie: sam, body: { p: 'hpois/p2', d: { name: 'x' } } })).status, 403, 'approved members read only');
+  // suspended: access stops
+  await call('PUT', '/api/doc', { cookie: boss, body: { p: 'susp/' + samId, d: { on: true } } });
+  assert.equal(await sees(sam), false);
+  // moderators can't approve or take down posts: only the main admin
+  assert.equal((await call('PUT', '/api/doc', { cookie: mo, body: { p: 'reviews/k1', d: { status: 'approved' } } })).status, 403);
+  assert.equal((await call('PUT', '/api/doc', { cookie: mo, body: { p: 'posts/k1', d: { title: 'x' } } })).status, 403);
+  assert.equal((await call('PUT', '/api/doc', { cookie: mo, body: { p: 'recs/k1', d: { v: 'ok' } } })).status, 200);
+  assert.equal((await call('PUT', '/api/doc', { cookie: boss, body: { p: 'reviews/k1', d: { status: 'approved' } } })).status, 200);
+});
