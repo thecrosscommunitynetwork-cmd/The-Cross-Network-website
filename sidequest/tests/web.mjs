@@ -7,7 +7,8 @@ import { createRequire } from 'node:module';
 import { openLocal } from '../server/d1-local.mjs';
 import worker from '../site/_worker.js';
 
-const { chromium } = createRequire(import.meta.url)('playwright');
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
 const env = { DB: openLocal(':memory:', ['./schema-web.sql']), RESEND_API_KEY: 'test', OWNER_EMAILS: 'boss@example.org' };
 const mail = [];
 const realFetch = globalThis.fetch;
@@ -119,6 +120,16 @@ try {
     await a.goto(BASE + '/#members'); await a.waitForTimeout(1500);
     const t = await a.textContent('#memList');
     log('admin-sees-new-member', t.includes('Sam') && t.includes('sam@example.org') && t.includes('Born 20/02/1995'), t.slice(0, 300));
+    // a photo sent from the website shows in the review queue
+    const jpg = require('node:fs').readFileSync(new URL('./photo2.jpg', import.meta.url)).toString('base64');
+    const url = await a.evaluate(async b64 => { const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      const up = await (await fetch('/api/file', { method: 'POST', headers: { 'content-type': 'image/jpeg', 'x-magpye': '1' }, body: bin })).json();
+      const me = await (await fetch('/api/me')).json();
+      await fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p: 'inbox/' + me.id, d: { subs: [{ k: 'tphoto1', kind: 'memory', title: 'Pit Memorial test', story: 'A test', name: 'Boss', email: 'boss@example.org', age: '16+', img: up.url, more: [], checks: [], t: Date.now() }] } }) });
+      return up.url; }, jpg);
+    await a.goto(BASE + '/#map'); await a.reload(); await a.waitForTimeout(1500); await a.goto(BASE + '/#review'); await a.waitForTimeout(1200);
+    const shown = await a.evaluate(u => { const im = [...document.querySelectorAll('#v-review img')].find(i => i.getAttribute('src') === u); return im ? im.complete && im.naturalWidth > 0 : false; }, url);
+    log('review-shows-website-photo', /^\/api\/file\/f/.test(url) && shown, url);
     await a.close(); }
   await p.goto(BASE + '/api/auth/link?e=sam%40example.org&t=nope'); await wait(800);
   log('expired-link-message', (await p.textContent('#toast')).includes('expired'));

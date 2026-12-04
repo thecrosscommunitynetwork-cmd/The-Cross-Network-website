@@ -939,7 +939,8 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-rwgo
   if(d.rwhide){const w=rewards.find(x=>x.id===d.rwhide);if(!w)return;const b=Object.assign({},w,{hidden:!w.hidden});delete b.id;try{await db.doc('rewards/'+w.id).set(b)}catch(err){}return}
   if(d.rwdel){if(d.sure!=='1'){d.sure='1';t.textContent='Tap again to delete';return}try{await db.doc('rewards/'+d.rwdel).delete()}catch(err){}return}
   if(d.rset){try{await db.doc('rstat/'+d.rset).set({s:d.v,note:($('rsn-'+d.rset)?.value||'').trim().slice(0,200),t:Date.now()})}catch(err){}}});
-const safeUrl=u=>typeof u==='string'&&(u.startsWith('https://')||u.startsWith('/_blob/')||u.startsWith('data:image/'))?u:'';
+// Photo addresses we show: https links, the app's own photo store (/_blob/ in Claude, /api/file/ on the website) and inline images.
+const safeUrl=u=>typeof u==='string'&&(u.startsWith('https://')||u.startsWith('/_blob/')||/^\/api\/file\/f[A-Za-z0-9]{10,20}$/.test(u)||u.startsWith('data:image/'))?u:'';
 const fmtM=m=>m<1000?Math.round(m)+' m':(m<10000?(m/1000).toFixed(1):Math.round(m/1000))+' km';
 const $=id=>document.getElementById(id);
 const LS='wsq-map-v1';
