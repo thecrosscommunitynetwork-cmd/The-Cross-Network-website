@@ -12,7 +12,7 @@ const as=async(admin,uid)=>{await p.waitForTimeout(200);STORE.__who={admin,uid};
 await p.goto(F);await as(false,'visitor1');await go('map');
 await p.screenshot({path:D+'/01-map.png'});
 // every view, overflow check
-for(const v of ['map','explore','heritage','compete','gallery','more','jobs','me','about']){await go(v);
+for(const v of ['map','explore','heritage','compete','gallery','more','jobs','me','about','privacy']){await go(v);
   const ov=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);log('view-'+v,ov<=1,'horizontal overflow '+ov+'px');await p.screenshot({path:D+'/v-'+v+'.png'})}
 // admin views hidden for visitor
 await p.reload();await go('admin');const vis=await p.evaluate(()=>({h:location.hash,btn:!document.getElementById('modeBtn').classList.contains('hide'),dash:document.body.innerText.includes('Dashboard')}));log('visitor-blocked-admin',!vis.btn&&!vis.dash,JSON.stringify(vis));
@@ -24,7 +24,7 @@ await p.selectOption('#fKind','memory');
 await p.click('#fGo');log('val-nophoto',(await msg()).includes('photo'),await msg());
 await p.setInputFiles('#fPhoto',__dirname+'/notimage.txt');await p.waitForTimeout(400);log('val-notimage',(await p.textContent('#fChecks')).includes("couldn't"),(await p.textContent('#fChecks')).slice(0,100));
 await p.setInputFiles('#fPhoto',__dirname+'/photo.jpg');await p.waitForTimeout(800);
-log('checks-shown',(await p.textContent('#fChecks')).length>10,(await p.textContent('#fChecks')).slice(0,160));
+{const c=await p.textContent('#fChecks');log('user-check-shown',c.includes('Quick check')&&c.includes('quality'),c.slice(0,160));log('user-no-metadata',!/camera|Camera|KB|px/.test(c),c.slice(0,160))}
 await p.click('#fGo');log('val-notitle',(await msg()).includes('title'),await msg());
 await p.fill('#fTitle','Pier in 1985');await p.fill('#fYear','1980s');await p.fill('#fStory','My grandad worked here.');await p.fill('#fTags','#WiganPier #memories');
 await p.fill('#fName','Sam Tester');await p.fill('#fEmail','not-an-email');await p.click('#fGo');log('val-bademail',(await msg()).includes('valid email'),await msg());
@@ -88,7 +88,65 @@ if(wsel){await p.click('[data-win]');await p.waitForTimeout(400);await p.screens
 // reject flow + dashboard + places + pages
 await go('admin');await p.screenshot({path:D+'/09-dash.png'});
 for(const v of ['aplaces','apages']){await go(v);await p.screenshot({path:D+'/10-'+v+'.png'});const ov=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);log('overflow-'+v,ov<=1,ov+'px')}
+
+// ---- new features
+await as(false,'visitor2');await go('privacy');{const t=await p.textContent('#tPrivacy');log('privacy-page',t.includes('Account suspension')&&t.includes('safeguarding')&&t.includes('unsubscribe'),t.length+' chars');log('privacy-list',(await p.$$('#tPrivacy li')).length>5,'')}
+await p.screenshot({path:D+'/20-privacy.png'});
+// reactions on a photo
+const pid=Object.keys(STORE).find(k=>k.startsWith('posts/')).split('/')[1];
+await go('gallery');await p.click('[data-post="'+pid+'"]');await p.waitForTimeout(400);
+log('post-has-reactions',!!(await p.$('.sheet [data-rk] [data-rx=love]')),'');log('post-has-share',(await p.textContent('.sheet .share')).includes('Facebook'),'');
+await p.click('.sheet [data-rx=love]');await p.waitForTimeout(300);
+log('reaction-saved',STORE['reacts/visitor2']?.r?.['p_'+pid]==='love',JSON.stringify(STORE['reacts/visitor2']));
+log('reaction-count-shown',(await p.textContent('.sheet [data-rx=love]')).includes('1'),await p.textContent('.sheet [data-rx=love]'));
+await p.click('.sheet [data-rx=love]');await p.waitForTimeout(300);log('reaction-toggle-off',!STORE['reacts/visitor2'].r['p_'+pid],'');
+await p.click('.sheet [data-rx=up]');await p.waitForTimeout(200);
+await p.screenshot({path:D+'/21-post-sheet.png'});
+// report
+await p.click('.sheet details summary');await p.selectOption('#repWhy',{index:0});await p.fill('#repNote','Test report');await p.click('[data-report]');await p.waitForTimeout(300);
+log('report-sent',(await p.textContent('#repMsg')).includes('moderators'),await p.textContent('#repMsg'));
+await p.click('[data-report]');await p.waitForTimeout(200);log('report-no-dup',(await p.textContent('#repMsg')).includes('already'),'');
+// heritage reactions + share for visitor, no admin upload button
+await go('heritage');log('heritage-reactions',(await p.$$('#stories [data-rk]')).length>=5,'');log('heritage-no-upload-visitor',!(await p.$('[data-supload]')),'');
+await p.click('#stories [data-rk] [data-rx=smile]');await p.waitForTimeout(300);log('story-reaction-saved',Object.keys(STORE['reacts/visitor2'].r).some(k=>k.startsWith('s_')),'');
+// admin: report shows, take down
+await as(true,'admin1');await go('review');await p.waitForTimeout(400);log('admin-sees-report',(await p.textContent('#flagBox')).includes('Test report'),'');
+await p.screenshot({path:D+'/22-reports.png'});
+await p.click('[data-ftake]');await p.click('[data-ftake]');await p.waitForTimeout(500);
+log('takedown-removes-post',!STORE['posts/'+pid],'');log('report-resolved',Object.keys(STORE).some(k=>k.startsWith('fres/')),'');
+// admin heritage upload
+await go('heritage');log('admin-upload-button',!!(await p.$('[data-supload]')),'');
+{const [fc]=await Promise.all([p.waitForEvent('filechooser'),p.click('[data-supload="0"]')]);await fc.setFiles(__dirname+'/photo.jpg');}for(let i=0;i<40&&!STORE['content/site'];i++)await p.waitForTimeout(150);await p.waitForTimeout(300);
+log('story-photo-saved',!!STORE['content/site']?.stories?.[0]?.img,'');log('story-photo-shown',!!(await p.$('#stories article:first-child .im img')),'');
+await p.screenshot({path:D+'/23-heritage-admin.png'});
+// pages editor keeps photo & privacy
+await go('apages');log('editor-shows-photo',!!(await p.$('#pgStories img')),'');await p.click('#pgForm > div button.btn:not(.ghost)');await p.waitForTimeout(400);
+log('editor-save-keeps-photo',!!STORE['content/site'].stories[0].img&&!!STORE['content/site'].privacy,'');
+// members: message + suspend visitor1
+await go('members');await p.waitForTimeout(300);const mt=await p.textContent('#memList');log('members-list',mt.includes('sam@example.org'),'');
+await p.screenshot({path:D+'/24-members.png'});
+await p.fill('#mt-visitor1','Hi Sam, thanks for the photo of the pier!');await p.click('[data-msend=visitor1]');await p.waitForTimeout(300);
+log('message-saved',STORE['msgs/visitor1']?.list?.length===1,'');
+await p.click('[data-susp=visitor1]');await p.click('[data-susp=visitor1]');await p.waitForTimeout(300);log('suspend-saved',STORE['susp/visitor1']?.on===true,'');
+// visitor1 sees bell, message, suspension; blocked from posting and reacting
+await as(false,'visitor1');await go('map');await p.waitForTimeout(300);log('bell-visible',await p.isVisible('#bellBtn'),'');log('bell-unread',(await p.textContent('#bellDot'))==='1','');
+await p.click('#bellBtn');await p.waitForTimeout(400);log('message-shown',(await p.textContent('#msgBox')).includes('thanks for the photo'),'');
+log('suspended-banner',(await p.textContent('#suspBox')).includes('suspended'),'');log('frozen-no-withdraw',!(await p.$('[data-withdraw],[data-askremove]')),'');
+await p.screenshot({path:D+'/25-me-suspended.png',fullPage:false});
+await go('map');await p.click('#postBtn');await p.waitForTimeout(200);log('form-susp-banner',(await p.textContent('#fSusp')).includes('suspended'),'');
+await p.selectOption('#fKind','memory');await p.setInputFiles('#fPhoto',__dirname+'/photo.jpg');await p.waitForTimeout(600);await p.fill('#fTitle','x');await p.fill('#fName','Sam');await p.fill('#fEmail','sam@example.org');await p.check('#c1');await p.check('#c2');await p.click('#fGo');await p.waitForTimeout(200);
+log('suspended-cannot-post',(await msg()).includes('suspended'),await msg());await p.keyboard.press('Escape');
+await go('heritage');await p.click('#stories [data-rk] [data-rx=up]');await p.waitForTimeout(200);log('suspended-cannot-react',!STORE['reacts/visitor1'],'');
+await go('privacy');log('suspended-can-read',(await p.textContent('#tPrivacy')).length>500,'');
+// lift; reload shows bell no unread
+await as(true,'admin1');await go('members');await p.click('[data-unsusp=visitor1]');await p.waitForTimeout(300);log('unsuspend',!STORE['susp/visitor1'],'');
+await as(false,'visitor1');await go('me');await p.waitForTimeout(300);log('bell-read',(await p.isHidden('#bellDot')),'');
+await as(false,'visitor3');await go('me');await p.waitForTimeout(300);log('askremove-available',!!(await p.$('[data-askremove]')),'');
+await p.click('[data-askremove]');await p.click('[data-askremove]');await p.waitForTimeout(300);log('removal-request-saved',(STORE['flags/visitor3']?.items||[]).some(x=>x.type==='removal'),'');log('removal-shown',(await p.textContent('#mySubs')).includes('Removal requested'),'');
+// email opt-in stored
+log('emailOk-field',STORE['inbox/visitor1'].subs.every(x=>'emailOk' in x),'');
+
 // desktop
-await p.setViewportSize({width:1280,height:800});for(const v of ['map','explore','admin','review']){await go(v);await p.screenshot({path:D+'/d-'+v+'.png'})}
+await p.setViewportSize({width:1280,height:800});await as(true,'admin1');for(const v of ['map','explore','heritage','admin','review','members']){await go(v);await p.screenshot({path:D+'/d-'+v+'.png'})}
 log('no-js-errors',errs.length===0,JSON.stringify(errs.slice(0,8)));
 fs.writeFileSync(D+'/results.json',JSON.stringify(R,null,1));await b.close()})();

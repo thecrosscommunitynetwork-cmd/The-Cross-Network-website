@@ -37,6 +37,8 @@ body.adm header{background:var(--ink);color:var(--bg);border-color:var(--ink)}bo
 .ed summary::-webkit-details-marker{display:none}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(max-width:600px){.g2{grid-template-columns:1fr}}
+.brand svg{flex:none}.brand>span{overflow:hidden;text-overflow:ellipsis}@media(max-width:400px){.bt1{display:none}}
+@media(max-width:420px){.brand{font-size:15px;gap:8px}.pts{padding:6px 9px!important}header{gap:8px!important}}
 .pts{font-weight:700;font-size:14px;background:var(--sf);border:1px solid var(--line);border-radius:99px;padding:6px 12px;white-space:nowrap}
 main{flex:1;position:relative;min-height:0}
 .view{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch}
@@ -46,7 +48,7 @@ nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding
 nav.tabs a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs a[aria-current=page]{color:var(--acc)}
 .dot{position:absolute;top:6px;left:calc(50% + 8px);background:var(--acc);color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:0 5px;line-height:16px}
-@media(min-width:900px){nav.tabs{position:fixed;top:env(safe-area-inset-top);right:150px;height:56px;border:0;background:none;display:flex;gap:4px;padding:0;align-items:center}
+@media(min-width:1180px){nav.tabs{position:fixed;top:env(safe-area-inset-top);right:var(--hr,150px);height:56px;border:0;background:none;display:flex;gap:4px;padding:0;align-items:center}
  nav.tabs a{flex-direction:row;font-size:15px;min-height:40px;padding:8px 14px;border-radius:99px;gap:8px}nav.tabs a svg{width:19px;height:19px}nav.tabs a[aria-current=page]{background:var(--sf)}.dot{position:static}body.adm nav.tabs a{color:#c9d0ce}body.adm nav.tabs a[aria-current=page]{background:rgba(255,255,255,.14);color:#fff}}
 #mapBox{position:absolute;inset:0;overflow:hidden;touch-action:none;background:var(--land);cursor:grab}
 #mapBox.placing{cursor:crosshair}
@@ -142,6 +144,20 @@ input,select,textarea{font:16px "Plus Jakarta Sans",sans-serif;padding:10px 12px
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mut);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--sf);white-space:nowrap}
 .pill.approved{background:var(--ok);color:#fff}.pill.rejected{background:var(--bad);color:#fff}
+.reacts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.rx{font:600 15px "Plus Jakarta Sans",sans-serif;min-height:38px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.rx[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 12%,var(--bg));border-color:var(--acc)}
+.rx b{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}
+.share{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.share a,.share button{font:600 13px "Plus Jakarta Sans",sans-serif;min-height:34px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:var(--sf);color:var(--ink);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+.bell{position:relative;width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--sf);cursor:pointer;display:grid;place-items:center;color:var(--ink);padding:0}
+.bell svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bell .dot{position:absolute;top:-3px;left:auto;right:-3px}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:30;font-weight:600;font-size:15px;max-width:min(90vw,480px);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.banner{background:color-mix(in srgb,var(--warn) 14%,var(--bg));border:1px solid var(--warn);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:15px}
+.story .im img{width:100%;height:100%;object-fit:cover;display:block}
+.msgs{display:grid;gap:8px;margin-top:8px}.msgs div{background:var(--sf);border-radius:14px;padding:10px 14px}.msgs .new{border-left:4px solid var(--acc)}
+.doc h2{margin:24px 0 6px;font-size:20px}.doc ul{padding-left:20px;margin:6px 0}.doc li{margin:4px 0}
 @keyframes bob{50%{transform:translateY(-5px)}}
 @keyframes pulse{from{r:12;opacity:.6}to{r:30;opacity:0}}
 .pulse{animation:pulse 2s ease-out infinite}
@@ -150,8 +166,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 </head>
 <body>
 <header>
-  <div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#b3261e"/><path d="M14 6a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6z" fill="#fff"/><circle cx="14" cy="12" r="2.2" fill="#b3261e"/></svg>Wigan Side Quest</div>
+  <div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#b3261e"/><path d="M14 6a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6z" fill="#fff"/><circle cx="14" cy="12" r="2.2" fill="#b3261e"/></svg><span><span class="bt1">Wigan </span>Side Quest</span></div>
   <span class="pts" id="pts">0 points</span>
+  <button class="bell hide" id="bellBtn" aria-label="Messages from the team"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21a2 2 0 0 0 4 0"/></svg><b class="dot hide" id="bellDot"></b></button>
   <button class="btn sm hide" id="modeBtn" aria-pressed="false">Admin</button>
 </header>
 <main>
@@ -183,6 +200,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
   <p class="note">Old photos and memories shared by local people.</p>
   <div id="arch" class="gal" style="margin-top:12px"></div>
   <div class="card"><b>Have an old photo of Wigan?</b><p class="note">Share it with your memories. It could help someone see their family's history.</p><button class="btn sm" data-memory>Share a memory</button></div>
+  <div class="card"><b>Know a place that should be on the map?</b><p class="note">Anyone can suggest a place with a photo. We check every suggestion before it goes on the map.</p><button class="btn sm ghost" data-suggest>Suggest a place</button></div>
+  <input type="file" accept="image/*" id="storyFile" class="hide">
 </div></section>
 
 <section id="v-gallery" class="view hide"><div class="page">
@@ -214,9 +233,10 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
   <div class="menu">
     <a href="#gallery"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><div>Photos<span>Every approved photo, memory and competition entry</span></div></a>
     <a href="#jobs"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg><div>Partner jobs<span>Earn points for printing QR posters, research and site checks</span></div></a>
-    <a href="#me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><div>You and the leaderboard<span>Your name, places collected and submissions</span></div></a>
+    <a href="#me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><div>Your account<span>Membership, messages, your posts and the leaderboard</span></div></a>
     <a href="#review" id="revLink" class="hide"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><div>Review queue <b id="revN" class="dot" style="position:static">0</b><span>Approve or reject posts before they go public</span></div></a>
-    <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div>About and privacy<span>Who runs this and how your data is used</span></div></a>
+    <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div>About<span>Who runs this and how to take part safely</span></div></a>
+    <a href="#privacy"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div>Privacy policy<span>What we collect, why, and your rights</span></div></a>
   </div>
 </div></section>
 
@@ -232,7 +252,10 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 
 <section id="v-me" class="view hide"><div class="page">
   <a href="#more" class="note">← More</a>
-  <h1 style="margin-top:6px">You</h1>
+  <h1 style="margin-top:6px">Your account</h1>
+  <div id="suspBox"></div>
+  <div class="card" id="memberCard"></div>
+  <div id="msgBox"></div>
   <div class="card"><form class="row" id="teamForm"><label for="team" style="width:100%">Explorer or team name</label><input id="team" maxlength="30" style="width:auto;flex:1" placeholder="The Pier Pirates"><button class="btn">Save</button></form><p class="note">Shown on the leaderboard. Use a nickname, not your full name.</p></div>
   <h2 style="margin-top:24px">Your submissions</h2><div id="mySubs"></div>
   <h2 style="margin-top:24px">Leaderboard</h2><p class="note" id="boardNote"></p>
@@ -240,6 +263,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 </div></section>
 
 <section id="v-review" class="view hide"><div class="page">
+  <div id="flagBox"></div>
   <a href="#more" class="note">← More</a>
   <h1 style="margin-top:6px">Review queue</h1>
   <p class="lede">Nothing goes public until you approve it. The automatic checks only advise.</p>
@@ -254,7 +278,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
   <p class="lede">The back end of Wigan Side Quest. Only you and your editors can see this.</p>
   <div class="stat" id="stats"></div>
   <div class="g2"><div class="card"><h3>Waiting for review</h3><div id="dashPend" style="margin-top:8px"></div><a class="btn sm" href="#review" style="margin-top:8px">Open review queue</a></div>
-  <div class="card"><h3>Manage</h3><div class="list" style="margin-top:8px"><a class="btn ghost" href="#aplaces">Places on the map</a><a class="btn ghost" href="#apages">Page text and heritage stories</a><a class="btn ghost" href="#jobs">Partner jobs</a><a class="btn ghost" href="#compete">Competitions</a><a class="btn ghost" href="#me">Leaderboard</a></div></div></div>
+  <div class="card"><h3>Reported photos</h3><div id="dashFlags" style="margin-top:8px"></div><a class="btn sm" href="#review" style="margin-top:8px">Check reports</a></div>
+  <div class="card"><h3>Manage</h3><div class="list" style="margin-top:8px"><a class="btn ghost" href="#members">Members and messages</a><a class="btn ghost" href="#aplaces">Places on the map</a><a class="btn ghost" href="#apages">Page text and heritage stories</a><a class="btn ghost" href="#jobs">Partner jobs</a><a class="btn ghost" href="#compete">Competitions</a><a class="btn ghost" href="#me">Leaderboard</a></div></div></div>
 </div></section>
 
 <section id="v-aplaces" class="view hide"><div class="page">
@@ -280,10 +305,26 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
     <label>Competitions<textarea id="pgComp" rows="3" maxlength="500"></textarea></label></div></details>
    <details class="ed"><summary>About and privacy page</summary><div class="f" style="margin-top:12px">
     <label>Text<textarea id="pgAbout" rows="12" maxlength="6000"></textarea></label><p class="note">Leave a blank line between paragraphs. Start a line with ## to make it a heading.</p></div></details>
+   <details class="ed"><summary>Privacy policy</summary><div class="f" style="margin-top:12px">
+    <label>Text<textarea id="pgPrivacy" rows="16" maxlength="15000"></textarea></label><p class="note">Leave a blank line between paragraphs. ## makes a heading; start lines with "- " for a list.</p></div></details>
+   <details class="ed"><summary>Sharing</summary><div class="f" style="margin-top:12px">
+    <label>Link people share<input id="pgShare" maxlength="200" placeholder="https://"></label><p class="note">Used by the Share buttons. Must start with https://. Use your public app or website link once it's live.</p></div></details>
    <details class="ed"><summary>Competition rules</summary><div class="f" style="margin-top:12px"><label>One rule per line<textarea id="pgRules" rows="8" maxlength="3000"></textarea></label></div></details>
    <details class="ed" open><summary>Heritage stories</summary><div id="pgStories" style="margin-top:12px"></div><button type="button" class="btn sm ghost" id="pgAdd">Add a story</button></details>
    <div class="row" style="position:sticky;bottom:0;background:var(--bg);padding:12px 0;border-top:1px solid var(--line)"><button class="btn">Save all changes</button><button type="button" class="btn ghost" id="pgReset">Restore original text</button><span class="msg" id="pgMsg"></span></div>
   </form>
+</div></section>
+
+<section id="v-privacy" class="view hide"><div class="page doc" style="max-width:720px">
+  <a href="#more" class="note">← More</a>
+  <div id="tPrivacy"></div>
+</div></section>
+
+<section id="v-members" class="view hide"><div class="page">
+  <h1>Members</h1>
+  <p class="lede">Everyone who has posted, reacted, reported or scored. Message someone, or suspend an account while you look into a concern.</p>
+  <div class="row" style="margin:12px 0"><input id="mQ" placeholder="Search name, email or team" style="max-width:360px"><select id="mF" style="width:auto"><option value="">Everyone</option><option value="susp">Suspended</option><option value="mkt">Agreed to marketing emails</option></select></div>
+  <div id="memList"></div>
 </div></section>
 
 <section id="v-about" class="view hide"><div class="page" style="max-width:720px">
@@ -291,6 +332,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
   <div id="tAbout"></div>
 </div></section>
 </main>
+<div id="toast" class="toast hide" role="status" aria-live="polite"></div>
 
 <nav class="tabs" id="pubTabs" aria-label="Main">
   <a href="#map"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Map</a>
@@ -305,7 +347,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
   <a href="#review"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Review<b class="dot hide" id="revDot"></b></a>
   <a href="#aplaces"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Places</a>
   <a href="#apages"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>Pages</a>
-  <a href="#map"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Map</a>
+  <a href="#members"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .6 3.1 2.4 3.5 5.2"/></svg>Members</a>
 </nav>
 
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dT"><div>
@@ -320,7 +362,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
       <label class="tick"><input type="radio" name="pay" value="member"> I'm a member (entry included)</label>
       <p class="note">Payment isn't taken in the app yet. We'll email you how to pay before judging.</p></fieldset>
     <label id="fPlaceL">Place<select id="fPlace"></select></label>
-    <label>Photo<input id="fPhoto" type="file" accept="image/*"></label>
+    <label>Photo<input id="fPhoto" type="file" accept="image/*"><span class="note" style="font-weight:400">Location and camera details are removed from the photo before anyone else sees it.</span></label>
     <div id="fChecks"></div>
     <label><span id="fTitleT">Title or caption</span><input id="fTitle" maxlength="80" required></label>
     <label id="fYearL" class="hide">Roughly when? (year or decade)<input id="fYear" maxlength="20" placeholder="1970s"></label>
@@ -336,7 +378,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
     <label class="tick"><input type="checkbox" id="c1"> I took this photo or have the right to share it.</label>
     <label class="tick"><input type="checkbox" id="c2"> Anyone clearly shown has agreed, and no child is identifiable without their parent's permission.</label>
     <label class="tick"><input type="checkbox" id="c3"> The Cross Community Network CIC may show this in the app and use it in its social media and marketing, credited to my first name. (Optional)</label>
-    <p class="note">Your email is only used to contact you about this post and is never shown publicly. A person checks every post before it appears.</p>
+    <label class="tick"><input type="checkbox" id="c4"> Email me news, competitions and future promotions. I can unsubscribe at any time. (Optional)</label>
+    <p class="note">Your email is never shown publicly. A person checks every post before it appears. Read our <a href="#privacy" data-closedlg>privacy policy</a>.</p>
+    <div id="fSusp"></div>
     <button class="btn" id="fGo">Send for review</button><p class="msg" id="fMsg" aria-live="polite"></p>
   </form>
 </div></div>
@@ -369,15 +413,18 @@ const DEF={explore:'Places worth the trip, from quest sites to museums, parks an
  heritage:'Coal, cotton and canals built this town. Read the stories behind the places, then go and find them.',
  comp:'Each month we set a theme: a task, a word or a phrase. Take your best shot in or around Wigan and enter. The winning photo is featured in the app and on our socials, and wins the prize.',
  about:"## About Wigan Side Quest\n\nWigan Side Quest is run by The Cross Community Network CIC, which is registered with the Information Commissioner's Office. It turns Wigan's overlooked places into destinations and builds a shared archive of local memories.\n\n## Your data\n\nWhen you share a post we keep your name and email so we can contact you about it. Your email is never shown publicly; only your first name appears with approved posts. You can ask us to remove your posts and details at any time.\n\nEvery post is checked by a person before it appears. Under 16s can only take part with an adult, who gives their name, email and consent.\n\n## Taking part safely\n\nStick to paths, respect wildlife and private land, and take litter home. Never trespass to reach a clue.",
+ privacy:"## Privacy policy\n\nLast updated 4 December 2026.\n\n## Who we are\n\nWigan Side Quest is run by The Cross Community Network CIC (\"we\" or \"us\"), a community interest company registered with the Information Commissioner's Office (ICO registration number [add number]). We decide how the information described here is used, which makes us the data controller. You can contact us at [add email address].\n\n## What we collect\n\n- Your account: the sign-in identity the app gives us, so we can link your posts, points, reactions, reports and messages to you.\n- When you share something: your name, your email address, whether you're 16 or over and, for under 16s, the accompanying adult's name, email address and agreement.\n- Your photos and what you write with them.\n- Photo details: when the photo was taken, the camera or phone used and any location saved in the photo. We use these to check that photos are genuine. Only our moderators see the camera and location details: they're removed from the photo before anyone else sees it. You'll see the date and time, and a quick check of whether the photo is suitable.\n- Your location when you collect a quest point, send a photo from a place or suggest a new place.\n- Your reactions, reports, points, team name and messages between you and us.\n- How the app is used, such as which pages and features people use.\n\n## How we use it\n\n- To run the app: show approved posts, keep scores and the leaderboard, and run competitions and partner jobs.\n- To check every post before it appears and to keep the app safe.\n- To monitor how the app is used so we can fix problems, improve it and plan new features.\n- To contact you about your posts, competition entries, partner jobs or your account.\n- To email you news, competitions and future promotions, but only if you tick the box to agree. You can unsubscribe at any time.\n- To use your photo on our social media and in our marketing, credited to your first name, but only if you tick the box to agree.\n\n## Our lawful reasons\n\nUnder UK data protection law we rely on your consent (for marketing emails, for using your photo in marketing, and for an adult's agreement for under 16s), on our legitimate interests in running, protecting and improving a community app, and on our legal obligations and the protection of people's vital interests where there is a safeguarding concern.\n\n## What other people can see\n\nApproved posts show the photo, your first name, what you wrote and the place. Your email address, the adult's details, the photo's camera and location details and your exact location are never shown publicly.\n\n## Inappropriate content and safeguarding\n\nWe remove any photo or post we judge inappropriate. Where something raises a safeguarding, child protection, wellbeing or mental health concern, or may involve a crime, we may pass the content and the relevant details to the appropriate third party, such as the police, the local authority's safeguarding team or a health service. We share only what's needed to keep people safe.\n\n## Account suspension\n\nIf we're looking into a concern, we may suspend your account while the investigation takes place. While it's suspended your account is frozen: you can't post, react, or delete or change your posts and details, so that the information is kept for the investigation. You can still read and browse the rest of the app, so information stays accessible. We'll let you know when the investigation has finished. If you ask us to delete information during an investigation, we'll deal with the request when it ends, as the law allows.\n\n## Who we share information with\n\n- The companies that host the app and store its data and photos for us, who act only on our instructions.\n- The third parties described under \"Inappropriate content and safeguarding\", when needed.\n- We never sell your information.\n\n## How long we keep it\n\n- Approved posts and photos: while they're in the app, or until you ask us to remove them.\n- Rejected or withdrawn submissions: up to 12 months.\n- Our marketing email list: until you unsubscribe.\n- Information about a safeguarding concern or investigation: as long as it's needed and the law requires.\n\n## Children\n\nUnder 16s can take part only with an adult who is with them and who gives their name, email address and agreement.\n\n## Your rights\n\nYou can ask to see the information we hold about you, correct it, delete it, limit or object to how we use it, or get a copy of it. You can withdraw your consent at any time. Contact us at [add email address]. If you're unhappy with how we've handled your information, you can complain to the Information Commissioner's Office at ico.org.uk or on 0303 123 1113.\n\n## Changes to this policy\n\nWe'll update this policy when the app changes and show the date at the top.",
+ share:'',
  rules:['Each competition runs for one calendar month with its own theme.','Photos must be your own, taken in the Wigan borough during that month.','Every entry is checked before it appears. Entries that break the photo rules are removed.','A judging panel picks the winner for creativity, quality and fit with the theme. This is a competition of skill, not a draw.','Entry is per photo: pay the entry fee, or enter free as a member.','Under 16s may enter only with the adult who is with them agreeing.','The winner is contacted by email and the prize paid within 30 days.']};
 let CONTENT={};
 const txt=k=>typeof CONTENT[k]==='string'&&CONTENT[k].trim()?CONTENT[k]:DEF[k];
 const rules=()=>Array.isArray(CONTENT.rules)&&CONTENT.rules.length?CONTENT.rules.map(String):DEF.rules;
 const ILLOS=['canal','mill','water','woods','park','church','museum','mine','hills'];
-const stories=()=>Array.isArray(CONTENT.stories)&&CONTENT.stories.length?CONTENT.stories.map(x=>({when:String(x.when||''),t:String(x.t||''),il:ILLOS.includes(x.il)?x.il:'park',place:String(x.place||''),p:Array.isArray(x.p)?x.p.map(String):[]})):STORIES;
+const stories=()=>Array.isArray(CONTENT.stories)&&CONTENT.stories.length?CONTENT.stories.map(x=>({when:String(x.when||''),t:String(x.t||''),il:ILLOS.includes(x.il)?x.il:'park',place:String(x.place||''),img:safeUrl(x.img)?x.img:'',p:Array.isArray(x.p)?x.p.map(String):[]})):STORIES;
 function applyContent(){$('tExplore').textContent=txt('explore');$('tHeritage').textContent=txt('heritage');$('tComp').textContent=txt('comp');
   $('tRules').innerHTML=rules().map(r=>'<li>'+esc(r)+'</li>').join('');
-  $('tAbout').innerHTML='<a href="#more" class="note">← More</a>'+txt('about').split(/\n\s*\n/).map((b,i)=>b.startsWith('## ')?'<h'+(i?2:1)+' style="margin:'+(i?'20px':'6px')+' 0 4px">'+esc(b.slice(3).trim())+'</h'+(i?2:1)+'>':'<p>'+esc(b.trim()).replace(/\n/g,'<br>')+'</p>').join('')}
+  $('tAbout').innerHTML='<a href="#more" class="note">← More</a>'+md(txt('about'))+'<p style="margin-top:20px"><a href="#privacy">Read our privacy policy</a></p>';$('tPrivacy').innerHTML=md(txt('privacy'))}
+function md(t){return String(t).split(/\n\s*\n/).map((b,i)=>{b=b.trim();if(b.startsWith('## '))return '<h'+(i?2:1)+' style="margin:'+(i?'22px':'6px')+' 0 6px">'+esc(b.slice(3).trim())+'</h'+(i?2:1)+'>';const ls=b.split('\n');if(ls.every(l=>/^\s*- /.test(l)))return '<ul>'+ls.map(l=>'<li>'+esc(l.replace(/^\s*- /,''))+'</li>').join('')+'</ul>';return '<p>'+esc(b).replace(/\n/g,'<br>')+'</p>'}).join('')}
 const REACH=80,Z=16,TS=256;
 const wx=lng=>(lng+180)/360*TS*2**Z;
 const wy=lat=>{const r=lat*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*TS*2**Z};
@@ -392,10 +439,11 @@ const $=id=>document.getElementById(id);
 const LS='wsq-map-v1';
 let S={team:'',stamps:{},me:null};
 try{Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
-const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({team:S.team,stamps:S.stamps,me:S.me}))}catch(e){}};
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({team:S.team,stamps:S.stamps,me:S.me,seen:S.seen||0}))}catch(e){}};
 
 let db=null,user=null,uid=null,assets=null,isAdmin=false;
 let comps=[],posts=[],jobs=[],reviews={},inbox=[],placeFix={},board=[],extra=[],allSubs=[];
+let rxAll={},myRx={},myFlags=[],allFlags=[],fres={},myMsgs=[],allMsgs={},suspended=null,suspMap={},memFocus=null,storyIdx=-1;
 const layers={quest:true,heritage:true,nature:true,museum:true,community:true,photos:true,jobs:true};
 const fixd=p=>Object.assign({},p,placeFix[p.id]||{});
 const vis=p=>!p.hidden;
@@ -511,7 +559,8 @@ function showPlace(id){const p=P(id);if(!p)return;sel=id;const d=distTo(p),isQ=p
    (js.length?'<h3 style="margin-top:16px">Partner jobs here</h3>'+js.map(j=>'<p><b>'+esc(j.title)+'</b> · '+jobPts(j)+' points</p>').join('')+'<a class="btn ghost sm" href="#jobs">See jobs</a>':'')+'</div>')}
 function tileHtml(o){const u=safeUrl(o.img);return '<button class="tile" data-post="'+esc(o.id)+'">'+(u?'<img alt="" src="'+esc(u)+'" loading="lazy">':'<img alt="">')+'<div><b>'+esc(o.title)+'</b>'+esc(o.kind==='memory'?(o.year?o.year+' · ':'')+'Memory':o.kind==='comp'?'Competition':'Spotted')+' · '+esc(o.by||'Someone')+'</div></button>'}
 function showPost(id){const o=posts.find(x=>x.id===id);if(!o)return;const u=safeUrl(o.img),p=P(o.place);
-  sheet((u?'<div class="hero" style="height:auto"><img src="'+esc(u)+'" alt="" style="height:auto;max-height:60vh;object-fit:contain;background:#000"></div>':'')+'<div class="in"><h2>'+esc(o.title)+'</h2><p class="note">'+esc(o.kind==='memory'?'Memory'+(o.year?', '+o.year:''):o.kind==='comp'?'Competition entry: '+(comps.find(c=>c.id===o.comp)?.title||''):'Spotted')+(p?' · '+esc(p.name):'')+' · shared by '+esc(o.by||'someone')+'</p>'+(o.story?'<p style="white-space:pre-wrap">'+esc(o.story)+'</p>':'')+(o.tags&&o.tags.length?'<p style="color:var(--acc);font-weight:600">'+o.tags.map(t=>'#'+esc(t)).join(' ')+'</p>':'')+(p?'<button class="btn ghost sm" data-open="'+esc(o.place)+'">Open '+esc(p.name)+'</button>':'')+'</div>')}
+  sheet((u?'<div class="hero" style="height:auto"><img src="'+esc(u)+'" alt="" style="height:auto;max-height:60vh;object-fit:contain;background:#000"></div>':'')+'<div class="in"><h2>'+esc(o.title)+'</h2><p class="note">'+esc(o.kind==='memory'?'Memory'+(o.year?', '+o.year:''):o.kind==='comp'?'Competition entry: '+(comps.find(c=>c.id===o.comp)?.title||''):'Spotted')+(p?' · '+esc(p.name):'')+' · shared by '+esc(o.by||'someone')+'</p>'+(o.story?'<p style="white-space:pre-wrap">'+esc(o.story)+'</p>':'')+(o.tags&&o.tags.length?'<p style="color:var(--acc);font-weight:600">'+o.tags.map(t=>'#'+esc(t)).join(' ')+'</p>':'')+rxHtml('p_'+o.id)+shareHtml(o.title)+(p?'<button class="btn ghost sm" data-open="'+esc(o.place)+'">Open '+esc(p.name)+'</button>':'')+
+    '<details class="ed" style="margin-top:14px"><summary>Report this photo</summary><div class="f" style="margin-top:10px"><label>What\'s wrong?<select id="repWhy">'+REPORTS.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></label><label>Anything else we should know? (optional)<textarea id="repNote" rows="2" maxlength="500"></textarea></label><div><button type="button" class="btn sm" data-report="'+esc(o.id)+'">Send report</button></div><p class="msg" id="repMsg" aria-live="polite"></p></div></details></div>')}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-win],[data-place],[data-post],[data-job],[data-close],[data-collect],[data-share],[data-movepin],[data-copyaddr],[data-enter],[data-open],[data-goto],[data-suggest],[data-memory]');if(!t)return;
   if(t.dataset.close!=null){$('sheet').classList.add('hide');if(sel)peek(sel);return}
   if(t.dataset.collect){const p=P(t.dataset.collect);if(S.me&&dist(S.me.lat,S.me.lng,p.lat,p.lng)<=REACH){S.stamps[p.id]={t:Date.now(),pts:p.pts,how:S.me.how};saveLocal();pushScore();score();drawMap();$('sheet').classList.contains('hide')?peek(p.id):showPlace(p.id)}return}
@@ -538,7 +587,9 @@ function renderExplore(){const cs=[['','All']].concat(Object.entries(CATS).filte
   const list=allPlaces().filter(p=>!cat||p.cat===cat).map(p=>[p,dist(from.lat,from.lng,p.lat,p.lng)]).sort((a,b)=>a[1]-b[1]);
   $('poiList').innerHTML=list.map(([p,d],i)=>'<button class="item" data-goto="'+p.id+'"><div class="im">'+picFor(p,i+3)+'</div><div><b>'+esc(p.name)+'</b><span class="note">'+esc(CATS[p.cat].n)+(p.cat==='quest'&&S.stamps[p.id]?' · Collected':'')+'</span><p class="note clamp">'+esc(p.about||'')+'</p></div><span class="d">'+fmtM(d)+'</span></button>').join('')}
 $('cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;renderExplore()};
-function renderHeritage(){$('stories').innerHTML=stories().map((s,i)=>'<article class="story"><div class="im">'+illo(s.il,i+11)+'</div><div><div class="when">'+esc(s.when)+'</div><h2 style="margin:4px 0 8px">'+esc(s.t)+'</h2>'+s.p.map(x=>'<p>'+esc(x)+'</p>').join('')+'<button class="btn ghost sm" style="margin-top:8px" data-goto="'+s.place+'">Show on map</button></div></article>').join('');
+function renderHeritage(){$('stories').innerHTML=stories().map((s,i)=>{const u=safeUrl(s.img);return '<article class="story"><div><div class="im">'+(u?'<img src="'+esc(u)+'" alt="'+esc(s.t)+'">':illo(s.il,i+11))+'</div>'+
+    (isAdmin?'<div class="row" style="margin-top:8px"><button class="btn sm ghost" data-supload="'+i+'">'+(u?'Change photo':'Upload a photo')+'</button>'+(u?'<button class="btn sm ghost" data-sremove="'+i+'">Remove photo</button>':'')+'</div><p class="msg" id="sm-'+i+'"></p>':'')+'</div>'+
+    '<div><div class="when">'+esc(s.when)+'</div><h2 style="margin:4px 0 8px">'+esc(s.t)+'</h2>'+s.p.map(x=>'<p>'+esc(x)+'</p>').join('')+(P(s.place)?'<button class="btn ghost sm" style="margin-top:8px" data-goto="'+esc(s.place)+'">Show on map</button>':'')+rxHtml('s_'+hk(s.t))+shareHtml(s.t)+'</div></article>'}).join('');
   const m=posts.filter(o=>o.kind==='memory');$('arch').innerHTML=m.length?m.map(tileHtml).join(''):'<p class="note">No memories approved yet. Yours could be the first.</p>'}
 
 function exif(buf){const v=new DataView(buf),o={};try{if(v.getUint16(0)!==0xFFD8)return o;let i=2;
@@ -569,12 +620,12 @@ let photo=null;const dlg=$('dlg');
 function fillSelects(){const o=allPlaces().map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('');$('fPlace').innerHTML=o;$('jP').innerHTML=o;const g=$('gPlace').value;$('gPlace').innerHTML='<option value="">All places</option>'+o;$('gPlace').value=g}
 function openForm(place,kind){fillSelects();if(place)$('fPlace').value=place;else if(S.me){const n=allPlaces().map(p=>[p.id,dist(S.me.lat,S.me.lng,p.lat,p.lng)]).sort((a,b)=>a[1]-b[1])[0];$('fPlace').value=n[0]}
   if(kind)$('fKind').value=kind;$('fComp').innerHTML=comps.filter(c=>compState(c)==='open').map(c=>'<option value="'+esc(c.id)+'">'+esc(c.title)+'</option>').join('');$('fJob').innerHTML=jobs.filter(j=>j.status!=='closed').map(j=>'<option value="'+esc(j.id)+'">'+esc(j.title)+' ('+jobPts(j)+' points)</option>').join('');
-  $('fMsg').textContent='';dlg.classList.add('on');syncKind();$('fKind').focus()}
+  $('fMsg').textContent='';$('fSusp').innerHTML=frozen()?'<div class="banner">'+esc(FROZEN)+'</div>':'';dlg.classList.add('on');syncKind();$('fKind').focus()}
 function syncKind(){const k=$('fKind').value;$('fYearL').classList.toggle('hide',k!=='memory');$('fCompL').classList.toggle('hide',k!=='comp');$('fPayL').classList.toggle('hide',k!=='comp');
   const cc=comps.find(c=>c.id===$('fComp').value);$('fFeeT').textContent='I\'ll pay the £'+(cc?(+cc.fee||0).toFixed(2).replace('.00',''):'5')+' entry fee';
   const ex=$('fPlace').querySelector('option[value=""]');if(k==='comp'&&!ex)$('fPlace').insertAdjacentHTML('afterbegin','<option value="">Elsewhere in Wigan</option>');if(k!=='comp'&&ex)ex.remove();$('fJobL').classList.toggle('hide',k!=='job');$('fPlaceL').classList.toggle('hide',k==='place');
   $('fTitleT').textContent=k==='place'?'Name of the place':'Title or caption';$('fStoryT').textContent=k==='memory'?'Your story (optional)':k==='place'?'Why is it worth a visit?':'Notes (optional)';
-  if(photo)$('fChecks').innerHTML=chkHtml(runChecks(photo.file,photo,k,$('fPlace').value))}
+  if(photo)$('fChecks').innerHTML=userCheck(photo,k)}
 $('fKind').onchange=syncKind;$('fPlace').onchange=syncKind;$('fComp').onchange=syncKind;
 $('postBtn').onclick=()=>openForm(sel);
 $('dX').onclick=()=>dlg.classList.remove('on');dlg.addEventListener('keydown',e=>{if(e.key==='Escape')dlg.classList.remove('on')});
@@ -587,6 +638,7 @@ $('fPhoto').onchange=async e=>{const f=e.target.files[0];photo=null;$('fChecks')
 const okEmail=s=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s);
 $('pf').onsubmit=async e=>{e.preventDefault();const m=$('fMsg'),bad=t=>{m.textContent=t;m.className='msg bad'};
   const k=$('fKind').value,place=k==='place'?null:($('fPlace').value||null),age=document.querySelector('input[name=age]:checked').value,email=$('fEmail').value.trim(),name=$('fName').value.trim();
+  if(frozen())return bad(FROZEN);
   if(!photo)return bad('Add a photo first.');if(!$('fTitle').value.trim())return bad(k==='place'?'Add the place\'s name.':'Add a title or caption.');
   if(!name||!okEmail(email))return bad('Add your name and a valid email.');
   if(age==='u16'&&(!$('fAdult').value.trim()||!okEmail($('fAdultE').value.trim())||!$('fAdultOk').checked))return bad('Under 16s need the adult with them to add their name, email and agreement.');
@@ -601,12 +653,95 @@ $('pf').onsubmit=async e=>{e.preventDefault();const m=$('fMsg'),bad=t=>{m.textCo
     if(assets){const blob=await new Promise(r=>photo.big.toBlob(r,'image/jpeg',.82));const a=await assets.upload(blob);img=a.url;assetId=a.id}
     const sub={k:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:k,place,job:k==='job'?$('fJob').value:null,comp:k==='comp'?$('fComp').value:null,pay:k==='comp'?document.querySelector('input[name=pay]:checked').value:null,title:$('fTitle').value.trim(),year:k==='memory'?$('fYear').value.trim():'',story:$('fStory').value.trim(),
       tags:($('fTags').value.match(/#?[A-Za-z0-9_]+/g)||[]).map(t=>t.replace('#','')).slice(0,10),name,email,age,adult:age==='u16'?{name:$('fAdult').value.trim(),email:$('fAdultE').value.trim()}:null,
-      marketing:$('c3').checked,img,assetId,hash:photo.hash,checks:runChecks(photo.file,photo,k,place),lat:k==='memory'||(k==='comp'&&place)?null:(S.me?S.me.lat:null),lng:k==='memory'||(k==='comp'&&place)?null:(S.me?S.me.lng:null),t:Date.now()};
+      marketing:$('c3').checked,emailOk:$('c4').checked,img,assetId,hash:photo.hash,checks:runChecks(photo.file,photo,k,place),lat:k==='memory'||(k==='comp'&&place)?null:(S.me?S.me.lat:null),lng:k==='memory'||(k==='comp'&&place)?null:(S.me?S.me.lng:null),t:Date.now()};
     const next=inbox.concat([sub]);await db.doc('inbox/'+uid).set({subs:next});inbox=next;
     m.textContent='Thanks! It\'s pending review and will appear once approved.';m.className='msg ok';$('pf').reset();$('adultBox').classList.add('hide');photo=null;$('fChecks').innerHTML='';renderMe()
   }catch(err){bad(err&&err.code==='quota_exceeded'?'Storage is full. Please tell the organisers.':'Couldn\'t send: '+(err&&(err.code||err.message)||'error')+'. Try again.')}
   $('fGo').disabled=false};
 
+const FROZEN='Your account is suspended while we look into a concern. You can still read and browse the app, but you can\'t post, react, or delete or change your posts until it\'s resolved.';
+const frozen=()=>!!(suspended&&suspended.on);
+const hk=t=>{let h=5381;for(const c of String(t))h=((h*33)^c.charCodeAt(0))>>>0;return h.toString(36)};
+function toast(t){const el=$('toast');el.textContent=t;el.classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.add('hide'),3500)}
+function userCheck(ph,k){const c=[],m=String(ph.ex.date||'').match(/^(\d{4}):(\d\d):(\d\d)[ T](\d\d):(\d\d)/);
+  if(m){const d=new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]);c.push(['g','Taken '+d.toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+'.']);
+    if(k==='spotted'&&Date.now()-d>14*864e5)c.push(['a','This was taken more than two weeks ago. If it isn\'t from today, choose "An old photo or memory".'])}
+  else c.push(['a',k==='memory'?'We couldn\'t read when this was taken. That\'s fine for old photos: add the year below if you know it.':'We couldn\'t read when this was taken. Add the date in the notes if you know it.']);
+  c.push(ph.w>=600&&ph.h>=400?['g','Good size and quality for the app.']:['a','This photo is small, so it may look blurry.']);
+  if(posts.some(o=>o.hash&&ham(o.hash,ph.hash)<=6))c.push(['a','This looks like a photo that\'s already in the app.']);
+  return '<p class="note" style="margin:0;font-weight:600">Quick check</p>'+chkHtml(c)}
+const RX=[['up','👍','Like'],['down','👎','Not for me'],['love','💛','Love it'],['smile','🙂','Made me smile']];
+function rxCount(key){const c={};Object.values(rxAll).forEach(m=>{const v=m&&m[key];if(typeof v==='string')c[v]=(c[v]||0)+1});return c}
+function rxHtml(key){const c=rxCount(key);return '<div class="reacts" data-rk="'+esc(key)+'" role="group" aria-label="Reactions">'+RX.map(([k,e,l])=>'<button type="button" class="rx" data-rx="'+k+'" aria-pressed="'+(myRx[key]===k)+'" title="'+l+'" aria-label="'+l+(c[k]?', '+c[k]:'')+'">'+e+(c[k]?'<b>'+c[k]+'</b>':'')+'</button>').join('')+'</div>'}
+function paintRx(){document.querySelectorAll('[data-rk]').forEach(el=>{el.outerHTML=rxHtml(el.dataset.rk)})}
+async function toggleRx(key,k){if(!db||!uid)return toast('Reactions need the hosted app with sign-in.');if(frozen())return toast(FROZEN);
+  const m=Object.assign({},myRx);if(m[key]===k)delete m[key];else m[key]=k;const ks=Object.keys(m);if(ks.length>400)delete m[ks[0]];
+  myRx=m;rxAll[uid]=m;paintRx();try{await db.doc('reacts/'+uid).set({r:m,t:Date.now()})}catch(e){toast('Couldn\'t save your reaction. Try again.')}}
+const DEF_SHARE='https://claude.ai/artifact/J3LgebyZ7irQkAexBGS2gF';
+const shareUrl=()=>typeof CONTENT.share==='string'&&CONTENT.share.startsWith('https://')?CONTENT.share:DEF_SHARE;
+function shareHtml(title){const u=shareUrl(),t=title+' · Wigan Side Quest #WiganSideQuest',e=encodeURIComponent,a=(h,n)=>'<a target="_blank" rel="noopener" href="'+esc(h)+'">'+n+'</a>';
+  return '<div class="share"><span class="note" style="align-self:center;margin-right:2px">Share</span>'+(navigator.share?'<button type="button" data-nshare="'+esc(title)+'">Share…</button>':'')+
+    a('https://www.facebook.com/sharer/sharer.php?u='+e(u),'Facebook')+a('https://wa.me/?text='+e(t+' '+u),'WhatsApp')+a('https://x.com/intent/post?text='+e(t)+'&url='+e(u),'X')+
+    '<a href="'+esc('mailto:?subject='+e(title)+'&body='+e(t+'\n'+u))+'">Email</a><button type="button" data-copytext="'+esc(t+' '+u)+'">Copy for Instagram or TikTok</button></div>'}
+const REPORTS=['Inappropriate or offensive','Shows a child without permission','Shows me or my property without permission','Not a genuine photo of this place','It\'s someone else\'s photo','Spam or advertising','Something else'];
+async function saveFlags(next){await db.doc('flags/'+uid).set({items:next.slice(-100)});myFlags=next.slice(-100)}
+const newK=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+async function sendReport(id){const m=$('repMsg'),bad=t=>{m.textContent=t;m.className='msg bad'};if(!db||!uid)return bad('Reporting needs the hosted app with sign-in.');
+  if(myFlags.some(f=>f.target===id&&!fres[f.k]))return(m.textContent='You\'ve already reported this. Our moderators are looking at it.',m.className='msg ok');
+  const o=posts.find(x=>x.id===id);try{await saveFlags(myFlags.concat([{k:newK('f'),type:'report',target:id,title:o?String(o.title):'',reason:$('repWhy').value,note:$('repNote').value.trim().slice(0,500),t:Date.now()}]));m.textContent='Thanks. Your report has gone to our moderators.';m.className='msg ok'}catch(e){bad('Couldn\'t send: '+(e.code||'error')+'.')}}
+function memberName(id){const s=allSubs.filter(x=>x.owner===id).sort((a,b)=>b.t-a.t)[0];return s?s.name:(board.find(b=>b.id===id)?.team||'a member')}
+function renderFlags(){const open=allFlags.filter(f=>!fres[f.k]).sort((a,b)=>a.t-b.t);
+  $('dashFlags').innerHTML=open.length?open.slice(0,4).map(f=>'<p style="margin:4px 0"><b>'+esc(f.title||'A photo')+'</b> <span class="note">· '+esc(f.type==='removal'?'Sender asks to remove it':f.reason)+'</span></p>').join(''):'<p class="note">No open reports.</p>';
+  $('flagBox').innerHTML=open.length?'<h2>Reports to check ('+open.length+')</h2>'+open.map(f=>{const o=posts.find(x=>x.id===f.target),u=o?safeUrl(o.img):'',k=esc(f.k);
+    return '<div class="rev"><div>'+(u?'<img src="'+esc(u)+'" alt="Reported photo">':'<p class="note">This post is no longer live.</p>')+'</div><div><span class="tag acc">'+(f.type==='removal'?'The sender asks to remove it':'Reported')+'</span><h3 style="margin:6px 0 2px">'+esc(f.title||'Untitled')+'</h3>'+(f.type==='report'?'<p><b>'+esc(f.reason)+'</b></p>':'')+(f.note?'<p style="white-space:pre-wrap">'+esc(f.note)+'</p>':'')+
+     '<p class="note">'+esc(new Date(f.t).toLocaleString('en-GB'))+' · from '+esc(memberName(f.owner))+'</p><div class="row">'+(o?'<button class="btn sm" data-ftake="'+k+'">Take it down</button>':'')+'<button class="btn sm ghost" data-fdis="'+k+'">'+(o?'Keep it up':'Close')+'</button><a class="btn sm ghost" href="#members" data-mfocus="'+esc(f.owner)+'">Message them</a></div><p class="msg" id="fm-'+k+'"></p></div></div>'}).join('')+'<h2 style="margin-top:28px">Posts</h2>':''}
+async function resolveFlag(k,take){const f=allFlags.find(x=>x.k===k),m=$('fm-'+k);if(!f||!db)return;try{
+  if(take){await db.doc('posts/'+f.target).delete();await db.doc('reviews/'+f.target).set({status:'rejected',reason:f.type==='removal'?'Removed at the sender\'s request':'Taken down after a report',t:Date.now()});
+    for(const x of allFlags.filter(x=>x.target===f.target&&!fres[x.k]))await db.doc('fres/'+x.k).set({status:'removed',t:Date.now()})}
+  else await db.doc('fres/'+k).set({status:'kept',t:Date.now()})}catch(e){if(m){m.textContent='Couldn\'t save: '+(e.code||'error');m.className='msg bad'}}}
+function renderBell(){const n=myMsgs.filter(x=>x.t>(S.seen||0)).length;$('bellBtn').classList.toggle('hide',!myMsgs.length);$('bellDot').textContent=n;$('bellDot').classList.toggle('hide',!n);$('bellBtn').setAttribute('aria-label','Messages from the team'+(n?', '+n+' new':''));fitHeader()}
+function members(){const M={},g=id=>M[id]=M[id]||{id,subs:[],flags:0,rx:0};
+  allSubs.forEach(x=>{const m=g(x.owner);m.subs.push(x);if(!m.t||x.t>m.t){m.t=x.t;m.name=x.name;m.email=x.email}if(x.emailOk)m.mkt=true});
+  board.forEach(b=>{const m=g(b.id);m.team=b.team;m.pts=b.pts});allFlags.forEach(f=>g(f.owner).flags++);
+  Object.keys(suspMap).forEach(g);Object.keys(allMsgs).forEach(g);Object.entries(rxAll).forEach(([id,r])=>g(id).rx=Object.keys(r||{}).length);
+  return Object.values(M).sort((a,b)=>(b.t||0)-(a.t||0))}
+function renderMembers(){const q=$('mQ').value.trim().toLowerCase(),f=$('mF').value;
+  const list=members().filter(m=>(!memFocus||m.id===memFocus)&&(!q||[m.name,m.email,m.team].join(' ').toLowerCase().includes(q))&&(f!=='susp'||suspMap[m.id]?.on)&&(f!=='mkt'||m.mkt));
+  $('memList').innerHTML=(memFocus?'<p><button class="btn sm ghost" data-mall>Show everyone</button></p>':'')+(list.length?list.map(m=>{const id=esc(m.id),su=suspMap[m.id]?.on,ap=m.subs.filter(x=>reviews[x.k]?.status==='approved').length,ms=(allMsgs[m.id]||[]).slice(-3);
+    return '<div class="ed"><b>'+esc(m.name||m.team||'Member')+'</b> '+(su?'<span class="pill rejected">Suspended</span>':'')+'<div class="note">'+(m.email?esc(m.email)+' · ':'')+(m.team?'Team '+esc(m.team)+' · ':'')+(+m.pts||0).toLocaleString('en-GB')+' points · '+m.subs.length+' sent, '+ap+' live · '+m.rx+' reactions · '+m.flags+' reports made'+(m.mkt?' · <b>news emails OK</b>':'')+'</div>'+
+      (ms.length?'<div class="msgs">'+ms.map(x=>'<div><span class="note">'+esc(new Date(x.t).toLocaleString('en-GB'))+'</span><br>'+esc(x.text)+'</div>').join('')+'</div>':'')+
+      '<div class="f" style="margin-top:10px"><label>Message<textarea id="mt-'+id+'" rows="2" maxlength="1000" placeholder="They\'ll see it in their account, with a dot on the bell"></textarea></label><div class="row"><button class="btn sm" data-msend="'+id+'">Send message</button>'+(m.email?'<a class="btn sm ghost" href="'+esc('mailto:'+m.email)+'">Email</a>':'')+
+      (su?'<button class="btn sm ghost" data-unsusp="'+id+'">Lift suspension</button>':'<button class="btn sm ghost" data-susp="'+id+'" style="color:var(--bad)">Suspend</button>')+'<span class="msg" id="mm-'+id+'"></span></div></div></div>'}).join(''):'<p class="note">No members match.</p>')}
+$('mQ').oninput=()=>{memFocus=null;renderMembers()};$('mF').onchange=renderMembers;
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-rx],[data-copytext],[data-nshare],[data-report],[data-withdraw],[data-askremove],[data-closedlg],[data-supload],[data-sremove],[data-ftake],[data-fdis],[data-mfocus],[data-mall],[data-msend],[data-susp],[data-unsusp],[data-simg]');if(!t)return;const d=t.dataset;
+  if(d.rx){toggleRx(t.closest('[data-rk]').dataset.rk,d.rx);return}
+  if(d.copytext){try{await navigator.clipboard.writeText(d.copytext);toast('Copied. Paste it into your post.')}catch(err){toast('Copy this: '+d.copytext)}return}
+  if(d.nshare){navigator.share({title:d.nshare,text:d.nshare+' · Wigan Side Quest #WiganSideQuest',url:shareUrl()}).catch(()=>{});return}
+  if(d.report){sendReport(d.report);return}
+  if(d.closedlg!=null){dlg.classList.remove('on');return}
+  if(d.withdraw||d.askremove){if(frozen())return toast(FROZEN);if(d.sure!=='1'){d.sure='1';t.textContent='Tap again to confirm';return}
+    try{if(d.withdraw){const next=inbox.filter(x=>x.k!==d.withdraw);await db.doc('inbox/'+uid).set({subs:next});inbox=next}
+      else{const s=inbox.find(x=>x.k===d.askremove);await saveFlags(myFlags.concat([{k:newK('f'),type:'removal',target:d.askremove,title:s?s.title:'',reason:'Sender asks to remove it',note:'',t:Date.now()}]))}renderMe()}catch(err){toast('Couldn\'t save: '+(err.code||'error'))}return}
+  if(d.supload!=null){storyIdx=+d.supload;$('storyFile').value='';$('storyFile').click();return}
+  if(d.sremove!=null){saveStoryImg(+d.sremove,'');return}
+  if(d.simg!=null){pgStories[+d.simg].img='';storyEd();return}
+  if(d.ftake||d.fdis){if(d.ftake&&d.sure!=='1'){d.sure='1';t.textContent='Tap again to take down';return}resolveFlag(d.ftake||d.fdis,!!d.ftake);return}
+  if(d.mfocus){memFocus=d.mfocus;$('mQ').value='';return}
+  if(d.mall!=null){memFocus=null;renderMembers();return}
+  if(d.msend){const id=d.msend,ta=$('mt-'+id),m=$('mm-'+id),text=ta.value.trim();if(!text){m.textContent='Write a message first.';m.className='msg bad';return}
+    try{await db.doc('msgs/'+id).set({list:(allMsgs[id]||[]).concat([{text:text.slice(0,1000),t:Date.now()}]).slice(-50)});ta.value='';m.textContent='Sent';m.className='msg ok'}catch(err){m.textContent='Couldn\'t send: '+(err.code||'error');m.className='msg bad'}return}
+  if(d.susp){if(d.sure!=='1'){d.sure='1';t.textContent='Tap again to suspend';return}try{await db.doc('susp/'+d.susp).set({on:true,t:Date.now()})}catch(err){}return}
+  if(d.unsusp){try{await db.doc('susp/'+d.unsusp).delete()}catch(err){}return}});
+async function upImg(file){if(!assets)throw {code:'uploads_unavailable'};const im=new Image(),u=URL.createObjectURL(file);await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});
+  const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k|0;c.height=im.height*k|0;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  return (await assets.upload(await new Promise(r=>c.toBlob(r,'image/jpeg',.85)))).url}
+async function saveStoryImg(i,url){const m=$('sm-'+i);if(!db)return;try{const list=stories().map(x=>Object.assign({},x));if(!list[i])return;list[i].img=url;
+  await db.doc('content/site').set(Object.assign({},CONTENT,{stories:list,t:Date.now()}));CONTENT=Object.assign({},CONTENT,{stories:list});renderHeritage()}catch(e){if(m){m.textContent='Couldn\'t save: '+(e.code||'error');m.className='msg bad'}}}
+$('storyFile').onchange=async e=>{const f=e.target.files[0],i=storyIdx,m=$('sm-'+i);if(!f||i<0)return;if(m){m.textContent='Uploading…';m.className='msg'}
+  try{await saveStoryImg(i,await upImg(f))}catch(err){if(m){m.textContent='Couldn\'t upload: '+(err&&err.code||'that file isn\'t a photo');m.className='msg bad'}}};
+$('bellBtn').onclick=()=>go('me');
+function fitHeader(){const xs=['pts','bellBtn','modeBtn'].map($).filter(el=>el&&el.offsetParent).map(el=>el.getBoundingClientRect().left);if(xs.length)document.documentElement.style.setProperty('--hr',Math.round(innerWidth-Math.min(...xs)+12)+'px')}
+window.addEventListener('resize',fitHeader);new ResizeObserver(fitHeader).observe(document.querySelector('header'));
 function renderGallery(){fillSelects();const pl=$('gPlace').value,k=$('gKind').value,q=$('gTag').value.trim().toLowerCase().replace('#','');
   const list=posts.filter(o=>(!pl||o.place===pl)&&(!k||o.kind===k)&&(!q||(o.title+' '+(o.story||'')+' '+(o.tags||[]).join(' ')).toLowerCase().includes(q)));
   $('gal').innerHTML=list.length?list.map(tileHtml).join(''):'<p class="note">'+(posts.length?'Nothing matches that search.':'No approved photos yet. The first ones will appear here once checked.')+'</p>'}
@@ -621,8 +756,16 @@ $('jobList').onclick=async e=>{const b=e.target.closest('[data-proof]');if(b){op
   const c=e.target.closest('[data-closejob]');if(c&&db){const j=jobs.find(x=>x.id===c.dataset.closejob),body=Object.assign({},j,{status:'closed'});delete body.id;try{await db.doc('jobs/'+j.id).set(body)}catch(err){}}};
 $('jobForm').onsubmit=async e=>{e.preventDefault();if(!db)return;try{await db.collection('jobs').add({title:$('jT').value.trim(),place:$('jP').value,pts:+$('jPts').value||0,desc:$('jD').value.trim(),status:'open',t:Date.now()});$('jobForm').reset();$('jMsg').textContent='Job added.';$('jMsg').className='msg ok'}catch(err){$('jMsg').textContent='Couldn\'t add: '+(err.code||'error');$('jMsg').className='msg bad'}};
 function score(){const ap=inbox.filter(x=>reviews[x.k]?.status==='approved');const s=Object.values(S.stamps).reduce((a,x)=>a+(+x.pts||0),0)+ap.reduce((a,x)=>a+(x.kind==='job'?jobPts(jobs.find(j=>j.id===x.job)):50),0);$('pts').textContent=s.toLocaleString('en-GB')+' points';return s}
-function renderMe(){$('team').value=S.team||'';
-  $('mySubs').innerHTML=inbox.length?'<table><thead><tr><th>Post</th><th>Status</th></tr></thead><tbody>'+inbox.slice().reverse().map(s=>{const r=reviews[s.k];return '<tr><td>'+esc(s.title)+'<div class="note">'+esc(P(s.place)?.name||(s.kind==='place'?'New place':''))+'</div></td><td><span class="pill '+esc(r?.status||'')+'">'+esc(r?.status||'pending')+'</span>'+(r?.reason?'<div class="note">'+esc(r.reason)+'</div>':'')+'</td></tr>'}).join('')+'</tbody></table>':'<p class="note">Nothing sent yet. Tap "Share a photo or memory" on the map.</p>';
+function renderMe(){$('team').value=S.team||'';const fz=frozen(),live=inbox.filter(x=>reviews[x.k]?.status==='approved').length;
+  $('suspBox').innerHTML=fz?'<div class="banner"><b>Account suspended.</b> '+esc(FROZEN)+'</div>':'';
+  $('memberCard').innerHTML='<h3>Membership</h3><p class="note" style="margin-top:4px">'+(db&&uid?'Signed in with your Claude account'+(isAdmin?' · admin':'')+' · '+(fz?'<b style="color:var(--bad)">suspended</b>':'active'):'Not signed in. Open the hosted app to take part.')+'</p>'+
+    '<div class="stat" style="margin:12px 0 8px"><a href="#me"><b>'+score().toLocaleString('en-GB')+'</b><span>Points</span></a><a href="#map"><b>'+Object.keys(S.stamps).length+'</b><span>Places collected</span></a><a href="#gallery"><b>'+live+'</b><span>Posts live</span></a><a href="#gallery"><b>'+Object.keys(myRx).length+'</b><span>Reactions</span></a></div>'+
+    '<p class="note"><b>Coming in the phone app:</b> sign in with Google, Apple or Facebook, push notifications, and monthly membership with free competition entry.</p>';
+  const seen=S.seen||0;$('msgBox').innerHTML=myMsgs.length?'<h2 style="margin-top:20px">Messages from the team</h2><div class="msgs">'+myMsgs.slice().reverse().map(x=>'<div'+(x.t>seen?' class="new"':'')+'><span class="note">'+esc(new Date(x.t).toLocaleString('en-GB'))+(x.t>seen?' · <b>New</b>':'')+'</span><br>'+esc(x.text)+'</div>').join('')+'</div>':'';
+  if(myMsgs.length&&location.hash==='#me'){const last=Math.max(...myMsgs.map(x=>x.t));if(last>seen){S.seen=last;saveLocal();renderBell()}}
+  const asked=new Set(myFlags.filter(f=>f.type==='removal').map(f=>f.target));
+  $('mySubs').innerHTML=inbox.length?(fz?'<p class="note">Your posts are frozen while your account is suspended.</p>':'')+'<table><thead><tr><th>Post</th><th>Status</th><th></th></tr></thead><tbody>'+inbox.slice().reverse().map(s=>{const r=reviews[s.k],k=esc(s.k),act=fz?'':!r?'<button class="btn sm ghost" data-withdraw="'+k+'">Withdraw</button>':r.status==='approved'&&s.kind!=='job'?(asked.has(s.k)?'<span class="note">Removal requested</span>':'<button class="btn sm ghost" data-askremove="'+k+'">Ask to remove</button>'):'';
+    return '<tr><td>'+esc(s.title)+'<div class="note">'+esc(P(s.place)?.name||(s.kind==='place'?'New place':''))+'</div></td><td><span class="pill '+esc(r?.status||'')+'">'+esc(r?.status||'pending')+'</span>'+(r?.reason?'<div class="note">'+esc(r.reason)+'</div>':'')+'</td><td class="n">'+act+'</td></tr>'}).join('')+'</tbody></table>':'<p class="note">Nothing sent yet. Tap "Share a photo or memory" on the map.</p>';
   const me={id:uid,team:S.team||'You',n:Object.keys(S.stamps).length,pts:score()},rows=board.filter(r=>r.id!==uid).concat([me]).sort((a,b)=>b.pts-a.pts);
   $('board').innerHTML=rows.map((r,i)=>'<tr'+(r.id===uid?' style="font-weight:800"':'')+'><td class="n">'+(i+1)+'</td><td>'+esc(r.team||'Explorer')+'</td><td class="n">'+(+r.n||0)+'</td><td class="n">'+(+r.pts||0).toLocaleString('en-GB')+'</td></tr>').join('');
   $('boardNote').textContent=db?'Live across all players.':'The shared leaderboard needs the hosted app with sign-in; this shows your score only.'}
@@ -630,12 +773,12 @@ $('teamForm').onsubmit=e=>{e.preventDefault();S.team=$('team').value.trim().slic
 let lastPush='',gotInbox=false,gotReviews=false;function pushScore(){if(!db||!uid||!gotInbox||!gotReviews)return;const d={team:(S.team||'Explorer').slice(0,30),n:Object.keys(S.stamps).length,pts:score(),t:Date.now()},sig=d.team+d.n+d.pts;if(sig===lastPush||(!d.pts&&!board.some(x=>x.id===uid)))return;lastPush=sig;db.doc('board/'+uid).set(d).catch(()=>{lastPush=''})}
 const KIND={memory:'Memory',spotted:'Spotted today',job:'Job proof',place:'New place',comp:'Competition entry'};
 const REASONS=['Not at this place','Not the sender\'s photo','Shows people without consent','Inappropriate content','Duplicate','Poor quality','Not suitable for the map'];
-function renderReview(){const f=$('rFilter').value,list=allSubs.filter(s=>(reviews[s.k]?.status||'pending')===f).sort((a,b)=>a.t-b.t),n=allSubs.filter(s=>!reviews[s.k]).length;
+function renderReview(){renderFlags();const f=$('rFilter').value,list=allSubs.filter(s=>(reviews[s.k]?.status||'pending')===f).sort((a,b)=>a.t-b.t),n=allSubs.filter(s=>!reviews[s.k]).length;
   $('revN').textContent=n;$('moreDot').textContent=n;$('moreDot').classList.toggle('hide',!isAdmin||!n);
   $('queue').innerHTML=list.length?list.map(s=>{const u=safeUrl(s.img),p=P(s.place),j=s.kind==='job'?jobs.find(x=>x.id===s.job):null;
     return '<div class="rev"><div>'+(u?'<img src="'+esc(u)+'" alt="Submitted photo">':'')+'</div><div><span class="tag">'+esc(KIND[s.kind]||s.kind)+'</span><h3 style="margin:6px 0 2px">'+esc(s.title)+'</h3><p class="note">'+esc(p?.name||'')+(s.year?' · '+esc(s.year):'')+' · '+esc(new Date(s.t).toLocaleString('en-GB'))+'</p>'+(j?'<p><b>Job:</b> '+esc(j.title)+' ('+jobPts(j)+' points)</p>':'')+(s.kind==='comp'?'<p><b>Competition:</b> '+esc(comps.find(c=>c.id===s.comp)?.title||s.comp)+' · '+(s.pay==='member'?'member entry':'<b>entry fee to confirm</b>')+'</p>':'')+
      (s.story?'<p style="white-space:pre-wrap">'+esc(s.story)+'</p>':'')+(s.tags?.length?'<p class="note">'+s.tags.map(t=>'#'+esc(t)).join(' ')+'</p>':'')+
-     '<p><b>'+esc(s.name)+'</b> · '+esc(s.email)+' · '+(s.age==='u16'?'<b style="color:var(--bad)">Under 16</b> with '+esc(s.adult?.name)+' ('+esc(s.adult?.email)+')':'16 or over')+' · marketing '+(s.marketing?'yes':'no')+'</p>'+
+     '<p><b>'+esc(s.name)+'</b> · '+esc(s.email)+' · '+(s.age==='u16'?'<b style="color:var(--bad)">Under 16</b> with '+esc(s.adult?.name)+' ('+esc(s.adult?.email)+')':'16 or over')+' · photo in marketing '+(s.marketing?'yes':'no')+' · news emails '+(s.emailOk?'yes':'no')+'</p>'+
      chkHtml(Array.isArray(s.checks)?s.checks.filter(c=>Array.isArray(c)&&['g','a','r'].includes(c[0])):[])+
      (f==='pending'?'<label class="tick"><input type="checkbox" id="ok-'+esc(s.k)+'"> I\'ve checked: nothing offensive, no identifiable child without adult consent, it matches the place.</label><div class="row" style="margin-top:10px"><button class="btn sm" data-approve="'+esc(s.k)+'">Approve</button><select id="why-'+esc(s.k)+'" style="width:auto" aria-label="Reason">'+REASONS.map(r=>'<option>'+esc(r)+'</option>').join('')+'</select><button class="btn sm ghost" data-reject="'+esc(s.k)+'">Reject</button></div>':
       '<p><span class="pill '+esc(reviews[s.k].status)+'">'+esc(reviews[s.k].status)+'</span> '+esc(reviews[s.k].reason||'')+'</p>'+(reviews[s.k].status==='approved'&&s.kind!=='job'?'<button class="btn sm ghost" data-unpub="'+esc(s.k)+'" data-kind="'+esc(s.kind)+'">Take down</button>':''))+'<p class="msg" id="rm-'+esc(s.k)+'"></p></div></div>'}).join(''):'<p class="note">Nothing '+f+'.</p>';
@@ -674,11 +817,11 @@ $('compForm').onsubmit=async e=>{e.preventDefault();const m=$('cMsg');if(!db){m.
   try{await db.doc('comps/c'+$('cS').value+'-'+Date.now().toString(36)).set({title:$('cT').value.trim(),brief:$('cB').value.trim(),start:$('cS').value,end:$('cE').value,prize:$('cP').value.trim(),fee:+$('cF').value||0,t:Date.now()});$('compForm').reset();m.textContent='Competition saved.';m.className='msg ok'}catch(err){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}};
 
 let ADM=false;try{ADM=localStorage.getItem('wsq-adm')==='1'}catch(e){}
-function setMode(on){ADM=!!on&&isAdmin;try{localStorage.setItem('wsq-adm',ADM?'1':'0')}catch(e){}document.body.classList.toggle('adm',ADM);$('modeBtn').textContent=ADM?'View site':'Admin';$('modeBtn').setAttribute('aria-pressed',ADM);
+function setMode(on){setTimeout(()=>typeof fitHeader==='function'&&fitHeader(),0);ADM=!!on&&isAdmin;try{localStorage.setItem('wsq-adm',ADM?'1':'0')}catch(e){}document.body.classList.toggle('adm',ADM);$('modeBtn').textContent=ADM?'View site':'Admin';$('modeBtn').setAttribute('aria-pressed',ADM);
   $('pubTabs').classList.toggle('hide',ADM);$('admTabs').classList.toggle('hide',!ADM)}
 $('modeBtn').onclick=()=>{setMode(!ADM);go(ADM?'admin':'map')};
-function renderAdmin(){const pend=allSubs.filter(s=>!reviews[s.k]).sort((a,b)=>a.t-b.t),openJ=jobs.filter(j=>j.status!=='closed').length,liveC=comps.filter(c=>compState(c)==='open').length;
-  const st=[['#review',pend.length,'Waiting for review'],['#gallery',posts.length,'Photos live'],['#aplaces',allPlaces().length,'Places on the map'],['#jobs',openJ,'Open partner jobs'],['#compete',liveC,'Competitions open'],['#me',board.length,'Players on the board']];
+function renderAdmin(){renderFlags();const pend=allSubs.filter(s=>!reviews[s.k]).sort((a,b)=>a.t-b.t),openJ=jobs.filter(j=>j.status!=='closed').length,liveC=comps.filter(c=>compState(c)==='open').length;
+  const st=[['#review',pend.length,'Waiting for review'],['#gallery',posts.length,'Photos live'],['#aplaces',allPlaces().length,'Places on the map'],['#jobs',openJ,'Open partner jobs'],['#compete',liveC,'Competitions open'],['#me',board.length,'Players on the board'],['#review',allFlags.filter(x=>!fres[x.k]).length,'Reports to check'],['#members',members().filter(m=>suspMap[m.id]?.on).length,'Suspended accounts']];
   $('stats').innerHTML=st.map(([h,n,l])=>'<a href="'+h+'"><b>'+n+'</b><span>'+l+'</span></a>').join('');
   $('dashPend').innerHTML=pend.length?pend.slice(0,4).map(s=>'<p style="margin:4px 0"><b>'+esc(s.title)+'</b> <span class="note">· '+esc(KIND[s.kind]||s.kind)+' · '+esc(new Date(s.t).toLocaleDateString('en-GB'))+'</span></p>').join(''):'<p class="note">All caught up.</p>';
   $('revDot').textContent=pend.length;$('revDot').classList.toggle('hide',!pend.length)}
@@ -714,24 +857,27 @@ $('npForm').onsubmit=async e=>{e.preventDefault();const m=$('npMsg'),lat=parseFl
 let pgStories=[];
 function storyEd(){$('pgStories').innerHTML=pgStories.map((x,i)=>'<div class="ed" style="margin:0 0 10px"><div class="g2"><label>When<input data-sf="when" data-i="'+i+'" maxlength="40" value="'+esc(x.when)+'"></label><label>Title<input data-sf="t" data-i="'+i+'" maxlength="90" value="'+esc(x.t)+'"></label></div>'+
   '<div class="g2" style="margin-top:8px"><label>Linked place<select data-sf="place" data-i="'+i+'"><option value="">None</option>'+QUEST.concat(POIS,extra).map(fixd).map(p=>'<option value="'+esc(p.id)+'"'+(p.id===x.place?' selected':'')+'>'+esc(p.name)+'</option>').join('')+'</select></label><label>Picture<select data-sf="il" data-i="'+i+'">'+ILLOS.map(k=>'<option'+(k===x.il?' selected':'')+'>'+k+'</option>').join('')+'</select></label></div>'+
+  '<div class="row" style="margin-top:8px">'+(safeUrl(x.img)?'<img src="'+esc(x.img)+'" alt="" style="width:96px;height:60px;object-fit:cover;border-radius:8px"><button type="button" class="btn sm ghost" data-simg="'+i+'">Remove photo</button>':'<span class="note">No photo: the illustration is shown.</span>')+'<label class="btn sm ghost" style="display:inline-flex;cursor:pointer">'+(safeUrl(x.img)?'Change photo':'Add a photo')+'<input type="file" accept="image/*" data-sup="'+i+'" class="hide"></label><span class="msg" id="sup-'+i+'"></span></div>'+
   '<label style="margin-top:8px;display:grid;gap:5px">Story (blank line between paragraphs)<textarea data-sf="p" data-i="'+i+'" rows="5" maxlength="3000">'+esc(x.p.join('\n\n'))+'</textarea></label>'+
   '<div class="row" style="margin-top:8px"><button type="button" class="btn sm ghost" data-smove="'+i+'"'+(i?'':' disabled')+'>Move up</button><button type="button" class="btn sm ghost" data-sdel="'+i+'" style="color:var(--bad)">Remove</button></div></div>').join('')}
-function renderAPages(){$('pgExplore').value=txt('explore');$('pgHeritage').value=txt('heritage');$('pgComp').value=txt('comp');$('pgAbout').value=txt('about');$('pgRules').value=rules().join('\n');pgStories=stories().map(x=>Object.assign({},x,{p:x.p.slice()}));storyEd()}
+function renderAPages(){$('pgExplore').value=txt('explore');$('pgHeritage').value=txt('heritage');$('pgComp').value=txt('comp');$('pgAbout').value=txt('about');$('pgPrivacy').value=txt('privacy');$('pgShare').value=typeof CONTENT.share==='string'?CONTENT.share:'';$('pgRules').value=rules().join('\n');pgStories=stories().map(x=>Object.assign({},x,{p:x.p.slice()}));storyEd()}
 $('pgStories').addEventListener('input',e=>{const el=e.target,i=+el.dataset.i,f=el.dataset.sf;if(!f||!pgStories[i])return;pgStories[i][f]=f==='p'?el.value.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean):el.value});
 $('pgStories').addEventListener('click',e=>{const m=e.target.closest('[data-smove]'),d=e.target.closest('[data-sdel]');if(m){const i=+m.dataset.smove;[pgStories[i-1],pgStories[i]]=[pgStories[i],pgStories[i-1]];storyEd()}if(d){pgStories.splice(+d.dataset.sdel,1);storyEd()}});
+$('pgStories').addEventListener('change',async e=>{const el=e.target.closest('[data-sup]');if(!el||!el.files[0])return;const i=+el.dataset.sup,m=$('sup-'+i);m.textContent='Uploading…';m.className='msg';
+  try{pgStories[i].img=await upImg(el.files[0]);storyEd();const m2=$('sup-'+i);m2.textContent='Added. Save all changes to publish.';m2.className='msg ok'}catch(err){m.textContent='Couldn\'t upload: '+(err&&err.code||'that file isn\'t a photo');m.className='msg bad'}});
 $('pgAdd').onclick=()=>{pgStories.push({when:'',t:'New story',il:'park',place:'',p:[]});storyEd()};
 $('pgForm').onsubmit=async e=>{e.preventDefault();const m=$('pgMsg');if(!db){m.textContent='Saving needs the hosted app.';m.className='msg bad';return}
-  try{await db.doc('content/site').set({explore:$('pgExplore').value.trim(),heritage:$('pgHeritage').value.trim(),comp:$('pgComp').value.trim(),about:$('pgAbout').value.trim(),rules:$('pgRules').value.split('\n').map(x=>x.trim()).filter(Boolean),stories:pgStories.filter(x=>x.t.trim()),t:Date.now()});m.textContent='Saved. Live now.';m.className='msg ok'}catch(err){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}};
+  try{await db.doc('content/site').set({explore:$('pgExplore').value.trim(),heritage:$('pgHeritage').value.trim(),comp:$('pgComp').value.trim(),about:$('pgAbout').value.trim(),privacy:$('pgPrivacy').value.trim(),share:/^https:\/\//.test($('pgShare').value.trim())?$('pgShare').value.trim():'',rules:$('pgRules').value.split('\n').map(x=>x.trim()).filter(Boolean),stories:pgStories.filter(x=>x.t.trim()),t:Date.now()});m.textContent='Saved. Live now.';m.className='msg ok'}catch(err){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}};
 $('pgReset').onclick=async e=>{const b=e.currentTarget;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to restore';return}b.dataset.sure='';b.textContent='Restore original text';if(db)try{await db.doc('content/site').delete();CONTENT={};applyContent();renderAPages();$('pgMsg').textContent='Original text restored.';$('pgMsg').className='msg ok'}catch(err){}};
-const ADMV=['admin','review','aplaces','apages'];
-const VIEWS=['map','explore','heritage','compete','gallery','more','jobs','me','review','about','admin','aplaces','apages'],TAB={jobs:'more',me:'more',review:'more',about:'more',gallery:'more'};
+const ADMV=['admin','review','aplaces','apages','members'];
+const VIEWS=['map','explore','heritage','compete','gallery','more','jobs','me','review','about','privacy','admin','aplaces','apages','members'],TAB={jobs:'more',me:'more',review:'more',about:'more',privacy:'more',gallery:'more'};
 function go(v){if(location.hash!=='#'+v)location.hash=v;else route()}
 function route(){let v=location.hash.slice(1)||'map';if(!VIEWS.includes(v)||(ADMV.includes(v)&&!isAdmin))v='map';
   VIEWS.forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));$('pubTabs').querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(TAB[v]||v)));$('admTabs').querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
   if(v==='admin')renderAdmin();if(v==='aplaces')renderAPlaces();if(v==='apages')renderAPages();
-  if(v==='map')drawMap();if(v==='explore')renderExplore();if(v==='heritage')renderHeritage();if(v==='compete')renderCompete();if(v==='gallery')renderGallery();if(v==='jobs')renderJobs();if(v==='me')renderMe();if(v==='review')renderReview()}
+  if(v==='map')drawMap();if(v==='explore')renderExplore();if(v==='heritage')renderHeritage();if(v==='compete')renderCompete();if(v==='gallery')renderGallery();if(v==='jobs')renderJobs();if(v==='me')renderMe();if(v==='review')renderReview();if(v==='members')renderMembers()}
 window.addEventListener('hashchange',()=>{route();const v=$('v-'+(location.hash.slice(1)||'map'));if(v&&v.id!=='v-map')v.scrollTop=0});
-function refresh(){score();pushScore();const v=location.hash.slice(1)||'map';if(v==='apages'||v==='aplaces')return;if(v==='map'){drawMap();if(sel&&!$('peek').classList.contains('hide'))peek(sel,true)}else route()}
+function refresh(){score();pushScore();const v=location.hash.slice(1)||'map';if(v==='apages'||v==='aplaces')return;if(v==='members'){if(!$('memList').contains(document.activeElement))renderMembers();return}if(v==='map'){drawMap();if(sel&&!$('peek').classList.contains('hide'))peek(sel,true)}else route()}
 
 drawChips();applyContent();route();if(S.me)setMe(S.me.lat,S.me.lng,S.me.how);locate();
 
@@ -749,6 +895,15 @@ drawChips();applyContent();route();if(S.me)setMe(S.me.lat,S.me.lng,S.me.how);loc
   db.collection('board').orderBy('pts','desc').limit(50).onSnapshot(s=>{board=docs(s);if(location.hash==='#me')renderMe()},()=>{});
   if(uid)db.doc('inbox/'+uid).onSnapshot(d=>{gotInbox=true;inbox=d.exists&&Array.isArray(d.data().subs)?d.data().subs:[];refresh()},()=>{});
   if(isAdmin)db.collection('inbox').limit(1000).onSnapshot(s=>{allSubs=s.docs.filter(d=>d.exists).flatMap(d=>(d.data().subs||[]).map(x=>Object.assign({},x,{owner:d.id})));renderReview();renderAdmin()},()=>{});
+  db.collection('reacts').limit(3000).onSnapshot(s=>{rxAll={};s.docs.filter(d=>d.exists).forEach(d=>{const v=d.data();if(v&&v.r&&typeof v.r==='object')rxAll[d.id]=v.r});myRx=Object.assign({},rxAll[uid]||{});paintRx();if(location.hash==='#members')refresh()},()=>{});
+  if(uid){db.doc('flags/'+uid).onSnapshot(d=>{myFlags=d.exists&&Array.isArray(d.data().items)?d.data().items:[];if(location.hash==='#me')renderMe()},()=>{});
+    db.doc('msgs/'+uid).onSnapshot(d=>{myMsgs=d.exists&&Array.isArray(d.data().list)?d.data().list.filter(x=>x&&typeof x.text==='string'&&typeof x.t==='number'):[];renderBell();if(location.hash==='#me')renderMe()},()=>{});
+    db.doc('susp/'+uid).onSnapshot(d=>{suspended=d.exists?d.data():null;if(location.hash==='#me')renderMe()},()=>{})}
+  if(isAdmin){const ar=()=>{const v=location.hash.slice(1);if(v==='review'||v==='admin')(v==='review'?renderReview:renderAdmin)();if(v==='members')refresh()};
+    db.collection('flags').limit(1000).onSnapshot(s=>{allFlags=s.docs.filter(d=>d.exists).flatMap(d=>(d.data().items||[]).map(x=>Object.assign({},x,{owner:d.id})));ar()},()=>{});
+    db.collection('fres').limit(5000).onSnapshot(s=>{fres={};docs(s).forEach(x=>fres[x.id]=x);ar()},()=>{});
+    db.collection('msgs').limit(1000).onSnapshot(s=>{allMsgs={};s.docs.filter(d=>d.exists).forEach(d=>allMsgs[d.id]=Array.isArray(d.data().list)?d.data().list:[]);ar()},()=>{});
+    db.collection('susp').limit(1000).onSnapshot(s=>{suspMap={};docs(s).forEach(x=>suspMap[x.id]=x);ar()},()=>{})}
   pushScore();route()}catch(e){renderMe()}})();
 }
 </script>

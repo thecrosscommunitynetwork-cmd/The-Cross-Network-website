@@ -51,3 +51,20 @@ Admin:
 
 ## Points to note for later
 - The review page can be reached from More while the admin side is switched off, so the header stays light. It's only cosmetic.
+
+## Follow-up: new features, 4 December 2026
+Added:
+- reactions (👍 👎 💛 🙂) on photos and heritage stories
+- share buttons
+- reporting a photo, with a take-down queue for admin
+- admin messages with an unread dot on the bell
+- account suspension (read-only while it lasts)
+- withdrawing or asking to remove your own posts
+- heritage story photos (admin only)
+- a marketing email opt-in
+- a privacy policy page
+- a user-facing photo check that hides camera and location details
+
+**Tests:** `tests/flow.js` now runs 86 checks, all passing.
+- The header was checked at 360, 1000, 1280 and 1440 px wide.
+- Tabs move into the header from 1180 px, and are kept clear of the buttons on the right.

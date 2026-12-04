@@ -9,7 +9,7 @@ window.__mockInit = () => {
   const doc=path=>({onSnapshot:(f)=>{const s={kind:'doc',path,f};subs.push(s);setTimeout(()=>f(snapDoc(path)),5);return()=>{}},
     set:async v=>{cache[path]=JSON.parse(JSON.stringify(v));await window.__dbPut(path,cache[path]);fire()},
     delete:async()=>{delete cache[path];await window.__dbPut(path,null);fire()}});
-  const col=name=>{const o={};const q={orderBy:(f,dir)=>(o.ob=[f,dir],q),limit:n=>(o.lim=n,q),onSnapshot:(f)=>{const s={kind:'col',path:name,f,o};subs.push(s);setTimeout(()=>f(snapCol(name,o)),5);return()=>{}},doc:id=>doc(name+'/'+id)};return q};
+  const col=name=>{const o={};const q={orderBy:(f,dir)=>(o.ob=[f,dir],q),limit:n=>(o.lim=n,q),onSnapshot:(f)=>{const s={kind:'col',path:name,f,o};subs.push(s);setTimeout(()=>f(snapCol(name,o)),5);return()=>{}},doc:id=>doc(name+'/'+id),add:async v=>{const id='x'+Math.random().toString(36).slice(2,9);await doc(name+'/'+id).set(v);return {id}}};return q};
   let n=0;
   window.claude={use:async k=>{await ready;const who=cache.__who||{admin:false,uid:'visitor1'};
     return k==='db'?{doc,collection:col}:k==='user'?{id:async()=>who.uid,canEdit:async()=>who.admin}:k==='assets'?{upload:async b=>({id:'a'+(++n),url:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="30"><rect width="40" height="30" fill="#8a6"/></svg>')})}:null}};
