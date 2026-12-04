@@ -3060,9 +3060,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1796423626.5188391,
-    "seen": 1796424268.7393084,
-    "ast_hash": "652e467aa70e6ec4fa31895bf112061d",
+    "mtime": 1796424740.8026907,
+    "seen": 1796425305.7356417,
+    "ast_hash": "b304d6f885921fe6cf109397f79d7916",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -3072,9 +3072,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/flow.js": {
-    "mtime": 1796423926.571052,
-    "seen": 1796424268.7325501,
-    "ast_hash": "51ce438cd60cae6ace9f4bf86b1bc867",
+    "mtime": 1796424898.8888228,
+    "seen": 1796425305.7291448,
+    "ast_hash": "ee5a91e79ffaa5fe4ecb7eb4b0f39fe1",
     "semantic_hash": ""
   },
   "sidequest/tests/mock.js": {
@@ -4218,27 +4218,27 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1796423631.2744284,
-    "seen": 1796424268.7324378,
-    "ast_hash": "422d45a03aaee9f68a24ca0d80256859",
+    "mtime": 1796424615.937069,
+    "seen": 1796425305.7290463,
+    "ast_hash": "6ae19119ac59e7518ade16da41c0e0d1",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1796423639.0959451,
-    "seen": 1796424268.7324402,
-    "ast_hash": "d3dee5953af91b0746e89e3bedc45d06",
+    "mtime": 1796424627.2628987,
+    "seen": 1796425305.7290494,
+    "ast_hash": "dee3b84ccfc225352185ad890c0ef2e2",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
-    "mtime": 1796419581.192803,
-    "seen": 1796420242.8074617,
-    "ast_hash": "a35c1638ddcad325be687449ff804dfc",
+    "mtime": 1796424611.1318533,
+    "seen": 1796425305.7291427,
+    "ast_hash": "1372f2091564a45203b5b0b472255fcd",
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1796422607.1763828,
-    "seen": 1796422923.1138148,
-    "ast_hash": "207fed5894df2b5d031cbfa4cc8bd052",
+    "mtime": 1796425234.107187,
+    "seen": 1796425305.72919,
+    "ast_hash": "8407054adf4da71a5719b9c165e9e66f",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
