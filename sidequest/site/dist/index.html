@@ -259,6 +259,16 @@ a.brand{color:inherit;text-decoration:none;border-radius:10px}a.brand:focus-visi
 .evSrc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin-top:10px}
 .evSrc a{display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none}.evSrc a:hover{border-color:var(--acc)}.evSrc b{display:block}.evSrc span{font-size:14px;color:var(--mut)}
 .evFest{display:block;text-decoration:none;margin-top:18px;background:linear-gradient(135deg,#b3261e,#e5533f);color:#fff;border:0}.evFest b{display:block;font-size:18px}.evFest span{opacity:.92}
+.calQ{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.calQ button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer;min-height:40px}.calQ button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.cal{border:1px solid var(--line);border-radius:18px;padding:12px;background:var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.calH{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.calH b{font-size:18px}.calH button{border:1px solid var(--line);background:var(--sf);color:var(--ink);border-radius:12px;width:44px;height:44px;font-size:22px;line-height:1;cursor:pointer}.calH button:disabled{opacity:.35;cursor:default}
+.calW,.calG{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.calW span{text-align:center;font-size:12px;font-weight:700;color:var(--mut);padding:4px 0}
+.cd{position:relative;aspect-ratio:1/1;min-height:40px;border:1px solid transparent;border-radius:12px;background:var(--sf);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
+.cd:hover:not(:disabled){border-color:var(--acc)}.cd:disabled{background:none;color:var(--mut);opacity:.45;cursor:default}
+.cd i{font-style:normal;font-size:11px;font-weight:700;line-height:1;background:var(--acc);color:#fff;border-radius:999px;padding:2px 6px;min-width:18px}
+.cd.td{border-color:var(--ink)}.cd[aria-pressed=true]{background:var(--acc);color:#fff}.cd[aria-pressed=true] i{background:#fff;color:var(--acc)}
+.calDayH{margin:22px 0 4px}.calSec{margin:18px 0 6px;font-size:17px}
+@media(max-width:420px){.cal{padding:8px}.calW,.calG{gap:3px}.cd{border-radius:9px;font-size:14px}.cd i{font-size:10px;padding:1px 4px}}
 .libDay{margin:16px 0 6px;font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
 .libEv{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px}.libEv summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:baseline}.libEv summary::-webkit-details-marker{display:none}
 .libEv .tm{flex:none;width:92px;font-weight:700;font-variant-numeric:tabular-nums}.libEv .ab{white-space:pre-line;margin:8px 0 0;color:var(--mut);font-size:15px}
@@ -574,9 +584,11 @@ body.guest #pts{display:none}
   <h1>What's on in <span id="evAreaName">Wigan</span></h1>
   <p class="lede" id="tWhatson"></p>
   <div class="row evPick"><label>Area<select id="evArea" aria-label="Choose an area"></select></label><button class="btn sm ghost" type="button" id="evNear">Near me</button></div>
+  <div id="evCal"></div>
   <div id="evList" class="list"></div>
   <div id="evLive"></div>
   <div id="evLib"></div>
+  <div id="evAdm"></div>
   <div id="evMore"></div>
   <p style="margin-top:16px"><a class="btn ghost" href="#contact" data-topic="event">Tell us about an event</a></p>
   <form class="card f hide" id="evForm" style="margin-top:20px"><h3>Add an event (admins)</h3>
@@ -1839,33 +1851,37 @@ function evMoreHtml(id){const a=AREA[id],n=areaName(id),q=encodeURIComponent,g=t
   return '<a class="card evFest" href="'+esc(skTag('https://www.skiddle.com/festivals/'))+'" target="_blank" rel="noopener"><b>Festivals across the UK</b><span>Dates, line-ups and tickets for festivals across the UK, from Skiddle.</span></a>'+
   '<h3 style="margin-top:22px">More in '+esc(n)+'</h3><p class="note">No single site lists everything, so here are the best places to look. They open in a new tab.</p><div class="evSrc">'+L.map(([t,d,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+'<b>'+esc(t)+'</b><span>'+esc(d)+'</span></a>').join('')+'</div><p class="note" style="margin-top:12px">We may earn a small commission if you book tickets through some of these links, at no extra cost to you. It helps keep The Magpye Map free.</p>'}
 // Wigan Libraries: their public calendar, read in the browser (the server only passes it through)
-const LIBS=['Ashton','Atherton','Golborne','Hindley','Lamberhead Green','Leigh','Marsh Green','Platt Bridge','Shevington','Standish','Tyldesley','Wigan'],LIB_DAYS=14,LIB_PAGE=40;
-let libAll=null,libPick='',libShown=LIB_PAGE,libLoading=null;
+const LIBS=['Ashton','Atherton','Golborne','Hindley','Lamberhead Green','Leigh','Marsh Green','Platt Bridge','Shevington','Standish','Tyldesley','Wigan'],LIB_DAYS=62,LIB_PAGE=40;
+let libAll=null,libPick='',libShown=LIB_PAGE,libLoading=null,libErr=false;
 const libOf=e=>{const t=(e.where+' '+e.address+' '+e.title).toLowerCase();return LIBS.find(n=>t.includes(n.toLowerCase()+' library')||t.includes(n.toLowerCase()+' children'))||LIBS.find(n=>new RegExp('\\b'+n.toLowerCase()+'\\b').test(t))||'Other'};
 const libTitle=e=>e.title.replace(/\s+-\s+[\w\s-]*librar(y|ies)\s*$/i,'').trim()||e.title;
 function loadLib(){if(libAll)return Promise.resolve(libAll);return libLoading||(libLoading=(async()=>{const[{parseIcs,eventsBetween},r]=await Promise.all([import(window.MAGPYE_ICAL||'/ical.js'),fetch('/api/feed/wigan-libraries')]);
   if(!r.ok)throw new Error('feed '+r.status);const td=todayIso(),end=new Date(Date.now()+LIB_DAYS*864e5),last=end.getFullYear()+'-'+String(end.getMonth()+1).padStart(2,'0')+'-'+String(end.getDate()).padStart(2,'0');
   libAll=eventsBetween(parseIcs(await r.text()),td,last).map(e=>({...e,lib:libOf(e),title:libTitle(e)}));return libAll})().catch(e=>{libLoading=null;throw e}))}
-function renderLib(){const box=$('evLib');if(!WEB||curArea()!=='wigan'){box.innerHTML='';return}
-  if(!libAll){box.innerHTML='<h3 style="margin-top:22px">Library events in the Wigan borough</h3><p class="note">Loading events from Wigan Libraries…</p>';
-    loadLib().then(()=>{if(curArea()==='wigan')renderLib()},()=>{box.innerHTML='<h3 style="margin-top:22px">Library events in the Wigan borough</h3><p class="note">We couldn\'t load the library events just now. Try again later.</p>'});return}
-  const counts={};libAll.forEach(e=>counts[e.lib]=(counts[e.lib]||0)+1);
-  const td=todayIso(),nd=new Date(),now=String(nd.getHours()).padStart(2,'0')+':'+String(nd.getMinutes()).padStart(2,'0'),list=libAll.filter(e=>(!libPick||e.lib===libPick)&&!(e.date===td&&e.time&&(e.ends||e.time)<now)),shown=list.slice(0,libShown);let day='',h='';
-  for(const e of shown){if(e.date!==day){day=e.date;h+='<h4 class="libDay">'+esc(new Date(day+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}))+'</h4>'}
-    h+='<details class="libEv"><summary><span class="tm">'+(e.time?esc(e.time)+(e.ends?'–'+esc(e.ends):''):'All day')+'</span><span><b>'+esc(e.title)+'</b><br><span class="note">'+esc(e.lib==='Other'?(e.where||'Wigan Libraries'):e.lib+' Library')+'</span></span></summary>'+
-      (e.about?'<p class="ab">'+esc(e.about)+'</p>':'')+(e.address?'<p class="note" style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.address)+'" target="_blank" rel="noopener">Directions</a></p>':'')+'</details>'}
-  box.innerHTML='<h3 style="margin-top:22px">Library events in the Wigan borough</h3><p class="note">The next two weeks from Wigan Libraries\' public events calendar. Tap an event for details.</p>'+
-    '<label class="row" style="gap:8px;margin:8px 0;font-weight:600">Library<select id="libPick" style="width:auto;flex:1;max-width:320px"><option value="">All libraries ('+libAll.length+')</option>'+
-    Object.keys(counts).sort((a,b)=>a==='Other'?1:b==='Other'?-1:a<b?-1:1).map(n=>'<option value="'+esc(n)+'"'+(n===libPick?' selected':'')+'>'+esc(n==='Other'?'Other places':n)+' ('+counts[n]+')</option>').join('')+'</select></label>'+
-    (h||'<p class="note">No events at this library in the next two weeks.</p>')+(list.length>libShown?'<button class="btn ghost" type="button" id="libMore">Show more ('+(list.length-libShown)+' more)</button>':'')}
-document.addEventListener('change',e=>{if(e.target.id==='libPick'){libPick=e.target.value;libShown=LIB_PAGE;renderLib()}});
-document.addEventListener('click',e=>{if(e.target.id==='libMore'){libShown+=LIB_PAGE;renderLib()}});
+function renderLib(){if(!WEB||curArea()!=='wigan'||libAll||libErr)return;loadLib().then(()=>{if(curArea()==='wigan')renderCal()},()=>{libErr=true;if(curArea()==='wigan')renderCal()})}
+function libDayHtml(){const box=$('evLib');if(!WEB||curArea()!=='wigan'){box.innerHTML='';return 0}
+  const head='<h3 class="calSec">Library events</h3>';
+  if(!libAll){box.innerHTML=head+'<p class="note">'+(libErr?'We couldn\'t load the library events just now. Try again later.':'Loading events from Wigan Libraries…')+'</p>';return 0}
+  const day=libOn(calDay),counts={};day.forEach(e=>counts[e.lib]=(counts[e.lib]||0)+1);
+  const list=day.filter(e=>!libPick||e.lib===libPick),shown=list.slice(0,libShown);
+  const h=shown.map(e=>'<details class="libEv"><summary><span class="tm">'+(e.time?esc(e.time)+(e.ends?'–'+esc(e.ends):''):'All day')+'</span><span><b>'+esc(e.title)+'</b><br><span class="note">'+esc(e.lib==='Other'?(e.where||'Wigan Libraries'):e.lib+' Library')+'</span></span></summary>'+
+      (e.about?'<p class="ab">'+esc(e.about)+'</p>':'')+(e.address?'<p class="note" style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.address)+'" target="_blank" rel="noopener">Directions</a></p>':'')+'</details>').join('');
+  if(!day.length){box.innerHTML='';return 0}
+  box.innerHTML=head+'<p class="note">From Wigan Libraries\' public events calendar. Tap an event for details.</p>'+
+    '<label class="row" style="gap:8px;margin:8px 0;font-weight:600">Library<select id="libPick" style="width:auto;flex:1;max-width:320px"><option value="">All libraries ('+day.length+')</option>'+
+    Object.keys(counts).concat(libPick&&!counts[libPick]?[libPick]:[]).sort((a,b)=>a==='Other'?1:b==='Other'?-1:a<b?-1:1).map(n=>'<option value="'+esc(n)+'"'+(n===libPick?' selected':'')+'>'+esc(n==='Other'?'Other places':n)+' ('+(counts[n]||0)+')</option>').join('')+'</select></label>'+
+    (h||'<p class="note">Nothing at this library on this day.</p>')+(list.length>libShown?'<button class="btn ghost" type="button" id="libMore">Show more ('+(list.length-libShown)+' more)</button>':'');
+  return list.length}
+document.addEventListener('change',e=>{if(e.target.id==='libPick'){libPick=e.target.value;libShown=LIB_PAGE;renderCal()}});
+document.addEventListener('click',e=>{if(e.target.id==='libMore'){libShown+=LIB_PAGE;renderDay()}});
 // live listings near the area (website only; the server fetches and caches them)
 const evLiveCache={};
-async function loadLive(id){const box=$('evLive');if(!WEB){box.innerHTML='';return}const show=j=>{if(curArea()!==id)return;
-    box.innerHTML=j&&j.events.length?'<h3 style="margin-top:22px">Coming up near '+esc(areaName(id))+'</h3><div class="list">'+j.events.map(e=>evCard(e,'<span class="evTag">'+esc(e.src)+'</span>')).join('')+'</div><p class="note">Listings from '+esc(j.sources.join(' and '))+'. Check times and prices with the organiser before you go.</p>':''};
-  if(evLiveCache[id])return show(evLiveCache[id]);box.innerHTML='<p class="note">Looking for events near '+esc(areaName(id))+'…</p>';
-  try{const r=await fetch('/api/events?lat='+AREA[id].lat+'&lng='+AREA[id].lng),j=await r.json();if(!j.ok)throw new Error(j.error);evLiveCache[id]=j;show(j)}catch(e){if(curArea()===id)box.innerHTML=''}}
+const evLiveLoading={};
+async function loadLive(id){if(!WEB||evLiveCache[id]||evLiveLoading[id])return;evLiveLoading[id]=true;
+  try{const r=await fetch('/api/events?lat='+AREA[id].lat+'&lng='+AREA[id].lng),j=await r.json();if(!j.ok)throw new Error(j.error);evLiveCache[id]=j}catch(e){evLiveCache[id]={events:[],sources:[]}}
+  finally{evLiveLoading[id]=false;if(curArea()===id)renderCal()}}
+function liveDayHtml(){const box=$('evLive'),ar=curArea(),j=evLiveCache[ar],list=liveOn(calDay,ar);
+  box.innerHTML=list.length?'<h3 class="calSec">Tickets and gigs near '+esc(areaName(ar))+'</h3><div class="list">'+list.map(e=>evCard(e,'<span class="evTag">'+esc(e.src)+'</span>')).join('')+'</div><p class="note">Listings from '+esc(j.sources.join(' and '))+'. Check times and prices with the organiser before you go.</p>':'';return list.length}
 function evCard(e,tag){const d=new Date(e.date+'T12:00:00'),l=/^https:\/\//.test(e.link||'')?skTag(e.link):'';return '<div class="card ev"><div class="dt"><span>'+d.toLocaleDateString('en-GB',{weekday:'short'})+'</span><b>'+d.getDate()+'</b><span>'+d.toLocaleDateString('en-GB',{month:'short'})+'</span></div><div><h3 style="margin:0">'+esc(e.title)+(tag||'')+'</h3><p class="note">'+esc(e.time||'')+(e.time&&e.where?' · ':'')+esc(e.where||'')+'</p>'+(l?'<a class="btn sm ghost" href="'+esc(l)+'" target="_blank" rel="noopener">Tickets and details</a>':'')+'</div></div>'}
 // hovering What's on (mouse) opens a menu of areas
 (function(){const tab=document.querySelector('#pubTabs a[href="#whatson"]');if(!tab)return;const m=document.createElement('div');m.className='areaMenu hide';m.id='areaMenu';m.setAttribute('aria-label','Choose an area for What\'s on');document.body.appendChild(m);let t=0;
@@ -1876,14 +1892,45 @@ function evCard(e,tag){const d=new Date(e.date+'T12:00:00'),l=/^https:\/\//.test
   [tab,m].forEach(el=>{el.addEventListener('mouseenter',show);el.addEventListener('mouseleave',hide)});
   m.addEventListener('click',e=>{const b=e.target.closest('[data-area],[data-near]');if(!b)return;m.classList.add('hide');if(b.dataset.near!=null)findNear();else setArea(b.dataset.area)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')m.classList.add('hide')})})();
+// What's on calendar: pick a day to see what's on, instead of one long list
+let calDay='',calMonth='';const CAL_MONTHS=3;
+const isoDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays=(iso,n)=>{const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return isoDay(d)};
+const nowHM=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const teamOn=(iso,ar)=>events.filter(e=>!e.hidden&&(e.area||'wigan')===ar&&e.date<=iso&&iso<=evDay(e)).sort((a,b)=>(a.time||'')<(b.time||'')?-1:1);
+const liveOn=(iso,ar)=>{const j=evLiveCache[ar];return j?j.events.filter(e=>e.date===iso):[]};
+function libOn(iso){if(!libAll)return [];const td=todayIso(),now=nowHM();return libAll.filter(e=>e.date===iso&&!(e.date===td&&e.time&&(e.ends||e.time)<now))}
+const dayCount=(iso,ar)=>teamOn(iso,ar).length+liveOn(iso,ar).length+(ar==='wigan'?libOn(iso).filter(e=>!libPick||e.lib===libPick).length:0);
+const dayLong=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+function renderCal(){const box=$('evCal');if(!box)return;const ar=curArea(),td=todayIso(),last=addDays(td,CAL_MONTHS*31);
+  if(!calDay||calDay<td)calDay=td;if(!calMonth)calMonth=calDay.slice(0,7);
+  const minM=td.slice(0,7),maxM=last.slice(0,7),[y,m]=calMonth.split('-').map(Number),days=new Date(y,m,0).getDate(),off=(new Date(y,m-1,1).getDay()+6)%7;
+  let cells='';for(let i=0;i<off;i++)cells+='<span aria-hidden="true"></span>';
+  for(let d=1;d<=days;d++){const iso=calMonth+'-'+String(d).padStart(2,'0'),out=iso<td||iso>last,n=out?0:dayCount(iso,ar);
+    cells+='<button type="button" class="cd'+(iso===td?' td':'')+'" data-cday="'+iso+'"'+(out?' disabled':'')+' aria-pressed="'+(iso===calDay)+'" aria-label="'+esc(dayLong(iso))+(out?'':', '+(n?n+' event'+(n>1?'s':''):'nothing listed'))+'"><span>'+d+'</span>'+(n?'<i>'+(n>99?'99+':n)+'</i>':'')+'</button>'}
+  const wd=new Date(td+'T12:00:00').getDay(),sat=addDays(td,(6-wd+7)%7),sun=addDays(td,(7-wd)%7);
+  const Q=[[td,'Today'],[addDays(td,1),'Tomorrow']].concat(wd===6||wd===0?[]:[[sat,'Saturday'],[sun,'Sunday']]);
+  box.innerHTML='<div class="calQ" role="group" aria-label="Quick dates">'+Q.map(([d,l])=>'<button type="button" data-cday="'+d+'" aria-pressed="'+(d===calDay)+'">'+l+'</button>').join('')+'</div>'+
+    '<div class="cal"><div class="calH"><button type="button" data-calm="-1" aria-label="Previous month"'+(calMonth<=minM?' disabled':'')+'>‹</button><b>'+esc(new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'}))+'</b><button type="button" data-calm="1" aria-label="Next month"'+(calMonth>=maxM?' disabled':'')+'>›</button></div>'+
+    '<div class="calW" aria-hidden="true">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>'<span>'+w+'</span>').join('')+'</div><div class="calG">'+cells+'</div></div>'+
+    '<h2 class="calDayH" id="calDayH" tabindex="-1"></h2><p class="note" id="calDayN"></p>';
+  renderDay()}
+function renderDay(){const ar=curArea(),team=teamOn(calDay,ar);
+  $('evList').innerHTML=team.length?'<h3 class="calSec">From the Magpye Map team</h3>'+team.map(teamCard).join(''):'';
+  const n=team.length+liveDayHtml()+libDayHtml(),loading=(WEB&&evLiveLoading[ar])||(WEB&&ar==='wigan'&&!libAll&&!libErr);
+  $('calDayH').textContent=(calDay===todayIso()?'Today, ':calDay===addDays(todayIso(),1)?'Tomorrow, ':'')+dayLong(calDay);
+  $('calDayN').textContent=n?n+' event'+(n>1?'s':'')+' listed. Tap another day on the calendar to see what else is on.':loading?'Looking for events…':'Nothing listed for this day yet. Try another day, or the sites below.'}
+function teamCard(e){const d=new Date(e.date+'T12:00:00'),l=/^https:\/\//.test(e.link||'')?e.link:'';return '<div class="card ev"><div class="dt"><span>'+d.toLocaleDateString('en-GB',{weekday:'short'})+'</span><b>'+d.getDate()+'</b><span>'+d.toLocaleDateString('en-GB',{month:'short'})+'</span></div><div><h3 style="margin:0">'+esc(e.title)+'</h3><p class="note">'+(e.end&&e.end>e.date?'Until '+esc(new Date(e.end+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+' · ':'')+esc(e.time||'')+(e.time&&e.where?' · ':'')+esc(e.where||'')+'</p>'+(e.about?'<p style="white-space:pre-wrap">'+esc(e.about)+'</p>':'')+'<div class="row">'+(l?'<a class="btn sm ghost" href="'+esc(l)+'" target="_blank" rel="noopener">Details</a>':'')+(e.where?'<a class="btn sm ghost" href="'+esc(gmapsUrl(e.where+', Wigan'))+'" target="_blank" rel="noopener">Map</a>':'')+(isAdmin?'<button class="btn sm ghost" data-evhide="'+esc(e.id)+'">'+(e.hidden?'Show':'Hide')+'</button><button class="btn sm ghost" data-evdel="'+esc(e.id)+'" style="color:var(--bad)">Delete</button>':'')+'</div></div></div>'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cday],[data-calm]');if(!b||b.disabled)return;
+  if(b.dataset.calm){const[y,m]=calMonth.split('-').map(Number),d=new Date(y,m-1+(+b.dataset.calm),1),td=todayIso();calMonth=isoDay(d).slice(0,7);const first=calMonth===td.slice(0,7)?td:calMonth+'-01';calDay=first;libShown=LIB_PAGE;renderCal();return}
+  calDay=b.dataset.cday;calMonth=calDay.slice(0,7);libShown=LIB_PAGE;renderCal();const h=$('calDayH');if(h&&h.getBoundingClientRect().top>innerHeight-120)h.scrollIntoView({behavior:'smooth',block:'start'})});
 function renderEvents(){if(!evArea&&S.me){evArea=nearestArea(S.me.lat,S.me.lng)}const ar=curArea();$('evAreaName').textContent=areaName(ar);$('evArea').innerHTML=areaOpts(ar);$('evAr').innerHTML=areaOpts(ar);$('evMore').innerHTML=evMoreHtml(ar);loadLive(ar);renderLib();
-  const td=todayIso(),up=events.filter(e=>!e.hidden&&evDay(e)>=td&&(e.area||'wigan')===ar).sort((a,b)=>a.date<b.date?-1:1),past=isAdmin?events.filter(e=>evDay(e)<td||e.hidden):[];$('tWhatson').textContent=txt('whatson');
-  const card=e=>{const d=new Date(e.date+'T12:00:00'),l=/^https:\/\//.test(e.link||'')?e.link:'';return '<div class="card ev"><div class="dt"><span>'+d.toLocaleDateString('en-GB',{weekday:'short'})+'</span><b>'+d.getDate()+'</b><span>'+d.toLocaleDateString('en-GB',{month:'short'})+'</span></div><div><h3 style="margin:0">'+esc(e.title)+'</h3><p class="note">'+(e.end&&e.end>e.date?'Until '+esc(new Date(e.end+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+' · ':'')+esc(e.time||'')+(e.time&&e.where?' · ':'')+esc(e.where||'')+'</p>'+(e.about?'<p style="white-space:pre-wrap">'+esc(e.about)+'</p>':'')+'<div class="row">'+(l?'<a class="btn sm ghost" href="'+esc(l)+'" target="_blank" rel="noopener">Details</a>':'')+(e.where?'<a class="btn sm ghost" href="'+esc(gmapsUrl(e.where+', Wigan'))+'" target="_blank" rel="noopener">Map</a>':'')+(isAdmin?'<button class="btn sm ghost" data-evhide="'+esc(e.id)+'">'+(e.hidden?'Show':'Hide')+'</button><button class="btn sm ghost" data-evdel="'+esc(e.id)+'" style="color:var(--bad)">Delete</button>':'')+'</div></div></div>'};
-  $('evList').innerHTML=(up.length?up.map(card).join(''):(ar==='wigan'||isAdmin?'<p class="note">Nothing from our team here yet. Tell us about an event, or try the places below.</p>':''))+(past.length?'<h3 style="margin-top:20px">Past or hidden (admins)</h3>'+past.map(card).join(''):'');
+  const td=todayIso(),past=isAdmin?events.filter(e=>evDay(e)<td||e.hidden):[];$('tWhatson').textContent=txt('whatson');renderCal();
+  $('evAdm').innerHTML=past.length?'<h3 style="margin-top:20px">Past or hidden (admins)</h3>'+past.map(teamCard).join(''):'';
   $('evForm').classList.toggle('hide',!isAdmin)}
 $('evForm').onsubmit=async e=>{e.preventDefault();const m=$('evMsg');if(!db||!isAdmin)return;const date=$('evD').value,end=$('evE').value,link=$('evL').value.trim();
   if(!$('evT').value.trim()||!date){m.textContent='Add a name and a date.';m.className='msg bad';return}if(link&&!/^https:\/\//.test(link)){m.textContent='Links must start with https://';m.className='msg bad';return}
-  try{await db.collection('events').add({title:$('evT').value.trim(),date,end:end&&end>date?end:'',time:$('evH').value.trim(),where:$('evW').value.trim(),about:$('evA').value.trim(),link,area:AREA[$('evAr').value]?$('evAr').value:'wigan',t:Date.now()});$('evForm').reset();m.textContent='Added.';m.className='msg ok'}catch(err){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}};
+  try{await db.collection('events').add({title:$('evT').value.trim(),date,end:end&&end>date?end:'',time:$('evH').value.trim(),where:$('evW').value.trim(),about:$('evA').value.trim(),link,area:AREA[$('evAr').value]?$('evAr').value:'wigan',t:Date.now()});calDay=date;calMonth=date.slice(0,7);$('evForm').reset();m.textContent='Added.';m.className='msg ok'}catch(err){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}};
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-evhide],[data-evdel],[data-em],[data-role],[data-freeze]');if(!t)return;const d=t.dataset;
   if(d.em!=null){const full=t.textContent===d.mask;t.textContent=full?d.em:d.mask;return}
   if(!db||!isAdmin)return;

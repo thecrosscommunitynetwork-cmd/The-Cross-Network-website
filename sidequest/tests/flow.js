@@ -380,7 +380,11 @@ await as(true,'admin1');await go('whatson');await p.waitForTimeout(200);
 {const d=new Date(Date.now()+3*864e5),iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  await p.fill('#evT','Mesnes Park picnic');await p.fill('#evD',iso);await p.fill('#evH','12 to 3pm');await p.fill('#evW','Mesnes Park');await p.click('#evForm .row button');await p.waitForTimeout(400);
  log('event-added',Object.keys(STORE).some(k=>k.startsWith('events/')&&STORE[k].title==='Mesnes Park picnic'&&STORE[k].area==='wigan'),'')}
-await as(false,'guest1');await go('whatson');await p.waitForTimeout(300);log('guest-sees-whatson',(await p.textContent('#evList')).includes('Mesnes Park picnic')&&!(await p.isVisible('#evForm')),'');
+await as(false,'guest1');await go('whatson');await p.waitForTimeout(300);
+{const d=new Date(Date.now()+3*864e5),iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ log('calendar-shows-count',(await p.textContent('[data-cday="'+iso+'"]')).includes('1')&&!(await p.textContent('#evList')).includes('Mesnes Park picnic'),'');
+ await p.click('.calG [data-cday="'+iso+'"]');await p.waitForTimeout(200);
+ log('guest-sees-whatson',(await p.textContent('#evList')).includes('Mesnes Park picnic')&&(await p.textContent('#calDayH')).includes(String(d.getDate()))&&!(await p.isVisible('#evForm')),'')}
 await p.screenshot({path:D+'/46-whatson.png'});
 await go('business');await p.waitForTimeout(200);log('guest-sees-business',await p.isVisible('#v-business'),'');
 log('guest-tabs-locked',await p.$eval('#pubTabs a[href="#heritage"]',a=>a.classList.contains('lk'))&&await p.$eval('#pubTabs a[href="#explore"]',a=>a.classList.contains('lk'))&&!(await p.$eval('#pubTabs a[href="#whatson"]',a=>a.classList.contains('lk'))),'');
