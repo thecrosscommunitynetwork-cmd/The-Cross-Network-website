@@ -1,7 +1,7 @@
 # Graph Report - The-Cross-Network-website  (2026-12-04)
 
 ## Corpus Check
-- 461 files · ~604,207 words
+- 461 files · ~604,233 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 130 file(s) not represented in the graph (top: .ttf 55, .csv 54, (none) 10)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1dc9c6b4`
+- Built from commit: `c3062e85`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -399,8 +399,8 @@
   sidequest/server/README.md → sidequest/server/stripe.js
 - `HeyGen retrieval (default)` --references--> `bgmDefaultVolume()`  [INFERRED]
   .claude/skills/media-use/audio/references/bgm.md → .claude/skills/media-use/audio/scripts/lib/bgm-volume.mjs
-- `die()` --indirect_call--> `terminalText()`  [INFERRED]
-  .claude/skills/media-use/audio/scripts/wait-bgm.mjs → .claude/skills/media-use/scripts/lib/terminal-text.mjs
+- `Cases` --references--> `useFadeIn()`  [INFERRED]
+  .claude/skills/remotion-to-hyperframes/assets/test-corpus/tier-4-escape-hatch/README.md → .claude/skills/remotion-to-hyperframes/assets/test-corpus/tier-4-escape-hatch/cases/07-custom-hook.tsx
 - `die()` --indirect_call--> `terminalText()`  [INFERRED]
   .claude/skills/media-use/audio/scripts/audio.mjs → .claude/skills/media-use/scripts/lib/terminal-text.mjs
 
@@ -1657,17 +1657,17 @@ Nodes (3): resolve(), shipped_invocations(), SkillScriptPathsTest
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `ShadcnInstaller` connect `.add_components` to `._resolve_alias_dir`, `.check_shadcn_config`, `.test_add_all_components_success`, `.get_installed_components`, `TestShadcnInstaller`, `.add_components`, `.list_installed`, `sys`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
+- **Why does `TailwindConfigGenerator` connect `TailwindConfigGenerator` to `.add_plugins`, `TestTailwindConfigGenerator`, `main`, `.test_node_check_parses_generated_config`, `.generate_config_string`, `._base_config`, `.add_colors`, `.validate_config`, `.write_config`, `re`?**
+  _High betweenness centrality (0.013) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `TailwindConfigGenerator` (e.g. with `TestGeneratedConfigIsValidJs` and `TestTailwindConfigGenerator`) actually correct?**
   _`TailwindConfigGenerator` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `PATH` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ref_node_fs` be split into smaller, more focused modules?**
   _Cohesion score 0.04634495938843765 - nodes in this community are weakly interconnected._
-- **Why does `TailwindConfigGenerator` connect `TailwindConfigGenerator` to `.add_plugins`, `TestTailwindConfigGenerator`, `main`, `.test_node_check_parses_generated_config`, `.generate_config_string`, `._base_config`, `.add_colors`, `.validate_config`, `.write_config`, `re`?**
-  _High betweenness centrality (0.007) - this node is a cross-community bridge._
+- **Why does `ShadcnInstaller` connect `.add_components` to `._resolve_alias_dir`, `.check_shadcn_config`, `.test_add_all_components_success`, `.get_installed_components`, `TestShadcnInstaller`, `.add_components`, `.list_installed`, `sys`?**
+  _High betweenness centrality (0.009) - this node is a cross-community bridge._
 - **Should `lint_source.py` be split into smaller, more focused modules?**
   _Cohesion score 0.12280701754385964 - nodes in this community are weakly interconnected._
-- **Why does `GeminiImageTypeTests` connect `object` to `sys`?**
-  _High betweenness centrality (0.006) - this node is a cross-community bridge._
+- **Why does `TestShadcnInstaller` connect `TestShadcnInstaller` to `.check_shadcn_config`, `.test_add_all_components_success`, `.get_installed_components`, `.add_components`, `.add_components`, `.list_installed`, `sys`?**
+  _High betweenness centrality (0.007) - this node is a cross-community bridge._

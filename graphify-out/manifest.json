@@ -4218,9 +4218,9 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1796409493.7714055,
-    "seen": 1796409578.7038884,
-    "ast_hash": "da6393bad980f6083fbd41e0fcc3b7ba",
+    "mtime": 1796410632.0013657,
+    "seen": 1796410645.4554427,
+    "ast_hash": "8f8a86017e0b41f47fe0eb27a0afe0b1",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
