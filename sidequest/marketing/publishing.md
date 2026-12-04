@@ -5,7 +5,7 @@ Posts go out under **The Cross Community Network** only. Nothing is ever posted 
 | Platform | Allowed account | ID to check before every post |
 |---|---|---|
 | Facebook | Page "The Cross Community Network" (Non-profit organisation) | Page ID `420313497842997` |
-| Instagram | The CIC's own Business or Creator account, linked to that Page | Check the account name before posting (to be confirmed when it's connected) |
+| Instagram | **@thecrosscommunitynetwork** only | Check the connected username is exactly `thecrosscommunitynetwork` before every post. Never post to @omg_exploring or any other account linked to it in the Instagram app |
 | TikTok | The CIC's own account | Check the account name before posting (to be confirmed when it's connected) |
 
 ## Rules for Claude, and anyone else posting
