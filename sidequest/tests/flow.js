@@ -20,6 +20,11 @@ await p.screenshot({path:D+'/v-visitor-admin.png'});
 // open form
 await go('map');await p.click('#postBtn').catch(e=>log('postBtn',false,e.message));await p.waitForTimeout(200);
 log('form-open',await p.isVisible('#pf'),'form visible');
+await p.click('#fKind-dd');await p.waitForTimeout(150);{const n=await p.$$eval('#fKind-dd ~ .ddlist .ddo',e=>e.length),vis=await p.isVisible('#fKind-dd ~ .ddlist'),hint=await p.textContent('#fKind-dd ~ .ddlist');log('dropdown-opens-in-page',vis&&n===5&&hint.includes('within 80 m'),n+' options');}
+await p.screenshot({path:D+'/36-dropdown.png'});
+await p.click('#fKind-dd ~ .ddlist .ddo:has-text("An old photo or memory")');await p.waitForTimeout(150);
+log('dropdown-picks',(await p.inputValue('#fKind'))==='memory'&&(await p.textContent('#fKind-dd')).includes('An old photo')&&!(await p.isVisible('#fKind-dd ~ .ddlist'))&&await p.isVisible('#fYearL'),'');
+await p.click('#fPlace-dd');await p.keyboard.press('Escape');await p.waitForTimeout(100);log('dropdown-esc-keeps-form',await p.isVisible('#dlg.on')&&!(await p.isVisible('#fPlace-dd ~ .ddlist')),'');
 await p.selectOption('#fKind','memory');
 await p.click('#fGo');log('val-nophoto',(await msg()).includes('photo'),await msg());
 await p.setInputFiles('#fPhoto',__dirname+'/notimage.txt');await p.waitForTimeout(400);log('val-notimage',(await p.textContent('#fChecks')).includes("couldn't"),(await p.textContent('#fChecks')).slice(0,100));

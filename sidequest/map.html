@@ -60,6 +60,15 @@ nav.tabs a[aria-current=page]{color:var(--acc)}
 #mapSvg text{fill:var(--lbl);stroke:var(--halo);paint-order:stroke;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:600;dominant-baseline:central}#mapSvg .tw{fill:#1f5f8a;font-style:italic}
 #mapSvg .zr,#mapSvg .zk,#mapSvg .le,#mapSvg .lr{display:none}#mapSvg.z1 .zk,#mapSvg.z2 .zr,#mapSvg.z2 .zk,#mapSvg.z3 .le,#mapSvg.z2 .le{display:inline}#mapSvg.z3 .lr{display:inline}#mapSvg.z0 .lm,#mapSvg.z1 .lm{display:none}
 .mk.osm{width:24px;height:24px;margin:-12px 0 0 -12px}.mk.osm svg{display:block}
+.ddw{position:relative;display:grid;gap:5px;font-weight:600;font-size:14px}.ddw.hide{display:none}
+.dd-native{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;bottom:0;left:0}
+.dd{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:500;text-align:left;cursor:pointer}
+.dd svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;transition:transform .15s}.dd[aria-expanded=true]{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}.dd[aria-expanded=true] svg{transform:rotate(180deg)}
+.ddlist{position:absolute;left:0;right:0;top:100%;margin-top:6px;z-index:30;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.18);max-height:min(340px,55vh);overflow-y:auto;padding:6px;display:flex;flex-direction:column;gap:2px}
+.ddlist.hide{display:none}
+.ddo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:500;text-align:left;cursor:pointer}
+.ddo small{font-size:13px;font-weight:400;color:var(--mut)}.ddo:hover,.ddo:focus-visible{background:var(--sf);outline:none}.ddo[aria-selected=true]{background:color-mix(in srgb,var(--acc) 10%,transparent)}.ddo[aria-selected=true] span{color:var(--acc);font-weight:700}
+@media (prefers-reduced-motion:reduce){.dd svg{transition:none}}
 #mapBox{position:absolute;inset:0;overflow:hidden;touch-action:none;background:var(--land);cursor:grab}
 #mapBox.placing{cursor:crosshair}
 #mapSvg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -426,7 +435,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
   <button class="x" id="dX" aria-label="Close">×</button>
   <h2 id="dT">Share with Wigan</h2>
   <form class="f" id="pf" novalidate style="margin-top:14px">
-    <label>What are you sharing?<select id="fKind"><option value="spotted">A photo from today (you must be at the place)</option><option value="memory">An old photo or memory</option><option value="comp">A competition entry</option><option value="place">A new place to add to the map</option><option value="job">Proof for a partner job</option></select></label>
+    <label>What are you sharing?<select id="fKind"><option value="spotted" data-hint="Taken today. You need to be within 80 m of the place.">A photo from today</option><option value="memory" data-hint="Any year. Share the story behind it.">An old photo or memory</option><option value="comp" data-hint="Enter this month&#39;s photo competition.">A competition entry</option><option value="place" data-hint="Somewhere we should add. We check it first.">A new place to add to the map</option><option value="job" data-hint="Show us you&#39;ve done a partner job.">Proof for a partner job</option></select></label>
     <label id="fJobL" class="hide">Which job?<select id="fJob"></select></label>
     <label id="fCompL" class="hide">Which competition?<select id="fComp"></select></label>
     <fieldset id="fPayL" class="hide" style="border:1px solid var(--line);border-radius:12px;padding:10px 12px"><legend style="font-weight:600;font-size:14px">Entry</legend>
@@ -726,12 +735,29 @@ let photo=null;const dlg=$('dlg');
 function fillSelects(){const o=allPlaces().map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('');$('fPlace').innerHTML=o;$('jP').innerHTML=o;const g=$('gPlace').value;$('gPlace').innerHTML='<option value="">All places</option>'+o;$('gPlace').value=g}
 function openForm(place,kind){fillSelects();if(place)$('fPlace').value=place;else if(S.me){const n=allPlaces().map(p=>[p.id,dist(S.me.lat,S.me.lng,p.lat,p.lng)]).sort((a,b)=>a[1]-b[1])[0];$('fPlace').value=n[0]}
   if(kind)$('fKind').value=kind;$('fComp').innerHTML=comps.filter(c=>compState(c)==='open').map(c=>'<option value="'+esc(c.id)+'">'+esc(c.title)+'</option>').join('');$('fJob').innerHTML=jobs.filter(j=>j.status!=='closed').map(j=>'<option value="'+esc(j.id)+'">'+esc(j.title)+' ('+jobPts(j)+' points)</option>').join('');
-  $('fMsg').textContent='';$('fSusp').innerHTML=frozen()?'<div class="banner">'+esc(FROZEN)+'</div>':'';dlg.classList.add('on');syncKind();$('fKind').focus()}
-function syncKind(){const k=$('fKind').value;$('fYearL').classList.toggle('hide',k!=='memory');$('fCompL').classList.toggle('hide',k!=='comp');$('fPayL').classList.toggle('hide',k!=='comp');
+  $('fMsg').textContent='';$('fSusp').innerHTML=frozen()?'<div class="banner">'+esc(FROZEN)+'</div>':'';dlg.classList.add('on');syncKind();ddSync();DD.forEach(d=>d.close());$('fKind-dd').focus()}
+function syncKind(){setTimeout(()=>ddSync&&ddSync());const k=$('fKind').value;$('fYearL').classList.toggle('hide',k!=='memory');$('fCompL').classList.toggle('hide',k!=='comp');$('fPayL').classList.toggle('hide',k!=='comp');
   const cc=comps.find(c=>c.id===$('fComp').value);$('fFeeT').textContent='I\'ll pay the £'+(cc?(+cc.fee||0).toFixed(2).replace('.00',''):'5')+' entry fee';
   const ex=$('fPlace').querySelector('option[value=""]');if(k==='comp'&&!ex)$('fPlace').insertAdjacentHTML('afterbegin','<option value="">Elsewhere in Wigan</option>');if(k!=='comp'&&ex)ex.remove();$('fJobL').classList.toggle('hide',k!=='job');$('fPlaceL').classList.toggle('hide',k==='place');
   $('fTitleT').textContent=k==='place'?'Name of the place':'Title or caption';$('fStoryT').textContent=k==='memory'?'Your story (optional)':k==='place'?'Why is it worth a visit?':'Notes (optional)';
   if(photo)$('fChecks').innerHTML=userCheck(photo,k)}
+const DD=[];
+function ddMake(sel){const lab=sel.closest('label'),box=document.createElement('div');box.id=lab.id;box.className=(lab.className+' ddw').trim();const t=document.createElement('span');t.className='ddl';t.id=sel.id+'-lbl';
+  [...lab.childNodes].forEach(n=>{if(n.nodeType===3&&n.textContent.trim())t.appendChild(n)});box.appendChild(t);lab.replaceWith(box);box.appendChild(sel);sel.classList.add('dd-native');sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');
+  const b=document.createElement('button');b.type='button';b.className='dd';b.id=sel.id+'-dd';b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');b.setAttribute('aria-labelledby',t.id+' '+b.id);
+  const ls=document.createElement('div');ls.className='ddlist hide';ls.setAttribute('role','listbox');ls.setAttribute('aria-labelledby',t.id);box.append(b,ls);
+  const close=f=>{if(ls.classList.contains('hide'))return;ls.classList.add('hide');b.setAttribute('aria-expanded','false');if(f)b.focus()};
+  const open=()=>{DD.forEach(d=>d.close());const o=[...sel.options];ls.innerHTML=o.map((x,i)=>'<button type="button" role="option" class="ddo" data-i="'+i+'" aria-selected="'+x.selected+'"><span>'+esc(x.text)+'</span>'+(x.dataset.hint?'<small>'+esc(x.dataset.hint)+'</small>':'')+'</button>').join('')||'<p class="note" style="padding:10px 14px">Nothing to choose yet.</p>';
+    ls.classList.remove('hide');b.setAttribute('aria-expanded','true');const cur=ls.querySelector('[aria-selected=true]')||ls.querySelector('.ddo');if(cur){cur.focus({preventScroll:true});cur.scrollIntoView({block:'nearest'})}};
+  b.onclick=()=>ls.classList.contains('hide')?open():close();
+  ls.onclick=e=>{const o=e.target.closest('.ddo');if(!o)return;sel.selectedIndex=+o.dataset.i;close(true);sync();sel.dispatchEvent(new Event('change',{bubbles:true}))};
+  ls.onkeydown=e=>{const os=[...ls.querySelectorAll('.ddo')],i=os.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();os[Math.max(0,Math.min(os.length-1,i+(e.key==='ArrowDown'?1:-1)))]?.focus()}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close(true)}else if(e.key==='Tab')close()};
+  b.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open()}};
+  const sync=()=>{const o=sel.options[sel.selectedIndex];b.innerHTML='<span>'+esc(o?o.text:'Choose…')+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'};
+  const d={sel,close,sync,box};DD.push(d);sync();return d}
+document.addEventListener('pointerdown',e=>{DD.forEach(d=>{if(!d.box.contains(e.target))d.close()})});
+['fKind','fPlace','fComp','fJob'].forEach(i=>ddMake($(i)));
+const ddSync=()=>DD.forEach(d=>d.sync());
 $('fKind').onchange=syncKind;$('fPlace').onchange=syncKind;$('fComp').onchange=syncKind;
 $('postBtn').onclick=()=>openForm(sel);
 $('dX').onclick=()=>dlg.classList.remove('on');dlg.addEventListener('keydown',e=>{if(e.key==='Escape')dlg.classList.remove('on')});
