@@ -627,7 +627,7 @@ function renderMe(){$('team').value=S.team||'';
   $('board').innerHTML=rows.map((r,i)=>'<tr'+(r.id===uid?' style="font-weight:800"':'')+'><td class="n">'+(i+1)+'</td><td>'+esc(r.team||'Explorer')+'</td><td class="n">'+(+r.n||0)+'</td><td class="n">'+(+r.pts||0).toLocaleString('en-GB')+'</td></tr>').join('');
   $('boardNote').textContent=db?'Live across all players.':'The shared leaderboard needs the hosted app with sign-in; this shows your score only.'}
 $('teamForm').onsubmit=e=>{e.preventDefault();S.team=$('team').value.trim().slice(0,30);saveLocal();pushScore();renderMe()};
-let lastPush='';function pushScore(){if(!db||!uid)return;const d={team:(S.team||'Explorer').slice(0,30),n:Object.keys(S.stamps).length,pts:score(),t:Date.now()},sig=d.team+d.n+d.pts;if(sig===lastPush)return;lastPush=sig;db.doc('board/'+uid).set(d).catch(()=>{lastPush=''})}
+let lastPush='',gotInbox=false,gotReviews=false;function pushScore(){if(!db||!uid||!gotInbox||!gotReviews)return;const d={team:(S.team||'Explorer').slice(0,30),n:Object.keys(S.stamps).length,pts:score(),t:Date.now()},sig=d.team+d.n+d.pts;if(sig===lastPush||(!d.pts&&!board.some(x=>x.id===uid)))return;lastPush=sig;db.doc('board/'+uid).set(d).catch(()=>{lastPush=''})}
 const KIND={memory:'Memory',spotted:'Spotted today',job:'Job proof',place:'New place',comp:'Competition entry'};
 const REASONS=['Not at this place','Not the sender\'s photo','Shows people without consent','Inappropriate content','Duplicate','Poor quality','Not suitable for the map'];
 function renderReview(){const f=$('rFilter').value,list=allSubs.filter(s=>(reviews[s.k]?.status||'pending')===f).sort((a,b)=>a.t-b.t),n=allSubs.filter(s=>!reviews[s.k]).length;
@@ -671,7 +671,7 @@ function renderCompete(){const by=(a,b)=>String(a.start).localeCompare(String(b.
 async function pickWinner(cid){if(!db)return;const c=comps.find(x=>x.id===cid),pid=$('wp-'+cid).value;if(!c||!pid)return;const body=Object.assign({},c,{winner:pid});delete body.id;try{await db.doc('comps/'+cid).set(body)}catch(e){}}
 $('compForm').onsubmit=async e=>{e.preventDefault();const m=$('cMsg');if(!db){m.textContent='Saving needs the hosted app.';m.className='msg bad';return}
   if(!dParse($('cS').value)||!dParse($('cE').value)||$('cE').value<$('cS').value){m.textContent='Check the dates.';m.className='msg bad';return}
-  try{await db.doc('comps/c'+$('cS').value).set({title:$('cT').value.trim(),brief:$('cB').value.trim(),start:$('cS').value,end:$('cE').value,prize:$('cP').value.trim(),fee:+$('cF').value||0,t:Date.now()});$('compForm').reset();m.textContent='Competition saved.';m.className='msg ok'}catch(err){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}};
+  try{await db.doc('comps/c'+$('cS').value+'-'+Date.now().toString(36)).set({title:$('cT').value.trim(),brief:$('cB').value.trim(),start:$('cS').value,end:$('cE').value,prize:$('cP').value.trim(),fee:+$('cF').value||0,t:Date.now()});$('compForm').reset();m.textContent='Competition saved.';m.className='msg ok'}catch(err){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}};
 
 let ADM=false;try{ADM=localStorage.getItem('wsq-adm')==='1'}catch(e){}
 function setMode(on){ADM=!!on&&isAdmin;try{localStorage.setItem('wsq-adm',ADM?'1':'0')}catch(e){}document.body.classList.toggle('adm',ADM);$('modeBtn').textContent=ADM?'View site':'Admin';$('modeBtn').setAttribute('aria-pressed',ADM);
@@ -731,7 +731,7 @@ function route(){let v=location.hash.slice(1)||'map';if(!VIEWS.includes(v)||(ADM
   if(v==='admin')renderAdmin();if(v==='aplaces')renderAPlaces();if(v==='apages')renderAPages();
   if(v==='map')drawMap();if(v==='explore')renderExplore();if(v==='heritage')renderHeritage();if(v==='compete')renderCompete();if(v==='gallery')renderGallery();if(v==='jobs')renderJobs();if(v==='me')renderMe();if(v==='review')renderReview()}
 window.addEventListener('hashchange',()=>{route();const v=$('v-'+(location.hash.slice(1)||'map'));if(v&&v.id!=='v-map')v.scrollTop=0});
-function refresh(){score();const v=location.hash.slice(1)||'map';if(v==='apages'||v==='aplaces')return;if(v==='map'){drawMap();if(sel&&!$('peek').classList.contains('hide'))peek(sel,true)}else route()}
+function refresh(){score();pushScore();const v=location.hash.slice(1)||'map';if(v==='apages'||v==='aplaces')return;if(v==='map'){drawMap();if(sel&&!$('peek').classList.contains('hide'))peek(sel,true)}else route()}
 
 drawChips();applyContent();route();if(S.me)setMe(S.me.lat,S.me.lng,S.me.how);locate();
 
@@ -744,10 +744,10 @@ drawChips();applyContent();route();if(S.me)setMe(S.me.lat,S.me.lng,S.me.how);loc
   db.doc('content/site').onSnapshot(d=>{CONTENT=d.exists?d.data():{};applyContent();if(location.hash==='#heritage')renderHeritage()},()=>{});
   db.collection('comps').limit(100).onSnapshot(s=>{comps=docs(s);refresh()},()=>{});
   db.collection('jobs').limit(200).onSnapshot(s=>{jobs=docs(s);refresh()},()=>{});
-  db.collection('reviews').limit(1000).onSnapshot(s=>{reviews={};docs(s).forEach(r=>reviews[r.id]=r);refresh();if(isAdmin)renderReview()},()=>{});
+  db.collection('reviews').limit(1000).onSnapshot(s=>{gotReviews=true;reviews={};docs(s).forEach(r=>reviews[r.id]=r);refresh();if(isAdmin)renderReview()},()=>{});
   db.collection('places').onSnapshot(s=>{placeFix={};docs(s).forEach(p=>{const f={};if(num(p.lat)&&num(p.lng)){f.lat=p.lat;f.lng=p.lng}['addr','name','about'].forEach(k=>{if(typeof p[k]==='string'&&p[k])f[k]=p[k]});if(CATS[p.cat]&&p.cat!=='quest')f.cat=p.cat;if(p.hidden===true)f.hidden=true;placeFix[p.id]=f});refresh()},()=>{});
   db.collection('board').orderBy('pts','desc').limit(50).onSnapshot(s=>{board=docs(s);if(location.hash==='#me')renderMe()},()=>{});
-  if(uid)db.doc('inbox/'+uid).onSnapshot(d=>{inbox=d.exists&&Array.isArray(d.data().subs)?d.data().subs:[];refresh()},()=>{});
+  if(uid)db.doc('inbox/'+uid).onSnapshot(d=>{gotInbox=true;inbox=d.exists&&Array.isArray(d.data().subs)?d.data().subs:[];refresh()},()=>{});
   if(isAdmin)db.collection('inbox').limit(1000).onSnapshot(s=>{allSubs=s.docs.filter(d=>d.exists).flatMap(d=>(d.data().subs||[]).map(x=>Object.assign({},x,{owner:d.id})));renderReview();renderAdmin()},()=>{});
   pushScore();route()}catch(e){renderMe()}})();
 }
