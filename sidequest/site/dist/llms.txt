@@ -2,7 +2,7 @@
 
 > A free interactive map of Wigan’s hidden heritage. Find quest sites along the Leeds and Liverpool Canal, read the stories behind Wigan Pier and Trencherfield Mill, collect points and share old photos of the town.
 
-Wigan Side Quest is made by The Cross Community Network CIC, a community interest company in Wigan, Greater Manchester, UK. It is free to use in any web browser.
+Wigan Side Quest is made by The Cross Community Network CIC, a community interest company in Wigan, Greater Manchester, UK. It is free to use in any web browser. Contact: the Message us form at https://wigan-side-quest.pages.dev/#contact
 
 ## Key facts
 - What: an interactive heritage map of Wigan with quest sites, heritage stories, a community photo archive, monthly photo competitions and a local business directory.

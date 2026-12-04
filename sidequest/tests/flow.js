@@ -96,13 +96,25 @@ for(const v of ['aplaces','apages']){await go(v);await p.screenshot({path:D+'/10
 
 // ---- new features
 await as(false,'visitor2');await go('privacy');{const t=await p.textContent('#tPrivacy');log('privacy-page',t.includes('Account suspension')&&t.includes('safeguarding')&&t.includes('unsubscribe'),t.length+' chars');log('privacy-list',(await p.$$('#tPrivacy li')).length>5,'')}
+{const t=await p.textContent('#tPrivacy');log('privacy-email',t.includes('info@thecrossnetwork.com')&&!t.includes('[add email'),'');await go('about');log('about-uses-form',!!(await p.$('#v-about a[href="#contact"]'))&&!(await p.textContent('#v-about')).includes('@'),'')}
 await p.screenshot({path:D+'/20-privacy.png'});
 // reactions on a photo
 const pid=Object.keys(STORE).find(k=>k.startsWith('posts/')).split('/')[1];
-await go('gallery');await p.click('[data-post="'+pid+'"]');await p.waitForTimeout(400);
+await go('gallery');await p.click('#v-gallery [data-post="'+pid+'"]');await p.waitForTimeout(400);
 log('post-has-reactions',!!(await p.$('.sheet [data-rk] [data-rx=love]')),'');log('post-has-share',(await p.textContent('.sheet .share')).includes('Facebook'),'');
 await p.click('.sheet [data-rx=love]');await p.waitForTimeout(300);
 log('reaction-saved',STORE['reacts/visitor2']?.r?.['p_'+pid]==='love',JSON.stringify(STORE['reacts/visitor2']));
+// message us, report a problem with a screenshot, flag post label
+log('flag-post-button',(await p.textContent('.sheet details summary')).includes('Flag this post'),'');
+await p.click('.sheet [data-close]').catch(()=>{});await go('heritage');await p.click('#probBtn');await p.waitForTimeout(1500);
+log('problem-opens-form',(await p.evaluate(()=>location.hash))==='#contact'&&(await p.inputValue('#cTopic'))==='problem','');
+log('problem-screenshot-taken',!!(await p.$('#cShotPrev img.shot')),'');
+await p.fill('#cName','Sam Test');await p.fill('#cEmail','sam@example.org');await p.fill('#cText','The heritage page froze when I scrolled.');await p.click('#cSend');await p.waitForTimeout(800);
+{const it=(STORE['flags/visitor2']?.items||[]).find(x=>x.type==='contact');log('message-saved',!!it&&it.topic==='problem'&&it.name==='Sam Test'&&/froze/.test(it.note),JSON.stringify(it||{}).slice(0,200));
+ log('message-has-screenshot',!!(it&&it.shot),'');log('message-has-screen-info',!!(it&&it.info&&it.info.w&&/heritage/.test(it.from)),JSON.stringify(it&&it.info));}
+log('message-sent-note',(await p.textContent('#cMsg')).includes('Sent'),await p.textContent('#cMsg'));
+await go('more');log('more-has-message-us',!!(await p.$('#v-more a[href="#contact"]')),'');
+await go('gallery');await p.click('#v-gallery [data-post="'+pid+'"]');await p.waitForTimeout(400);
 log('reaction-count-shown',(await p.textContent('.sheet [data-rx=love]')).includes('1'),await p.textContent('.sheet [data-rx=love]'));
 await p.click('.sheet [data-rx=love]');await p.waitForTimeout(300);log('reaction-toggle-off',!STORE['reacts/visitor2'].r['p_'+pid],'');
 await p.click('.sheet [data-rx=up]');await p.waitForTimeout(200);
@@ -116,6 +128,7 @@ await go('heritage');log('heritage-reactions',(await p.$$('#stories [data-rk]'))
 await p.click('#stories [data-rk] [data-rx=smile]');await p.waitForTimeout(300);log('story-reaction-saved',Object.keys(STORE['reacts/visitor2'].r).some(k=>k.startsWith('s_')),'');
 // admin: report shows, take down
 await as(true,'admin1');await go('review');await p.waitForTimeout(400);log('admin-sees-report',(await p.textContent('#flagBox')).includes('Test report'),'');
+{const t=await p.textContent('#flagBox');log('admin-sees-message',t.includes('froze')&&t.includes('Problem report')&&t.includes('sam@example.org'),'');log('admin-sees-screenshot',!!(await p.$('#flagBox img[alt="Screenshot sent with the message"]')),'')}
 await p.screenshot({path:D+'/22-reports.png'});
 await p.click('[data-ftake]');await p.click('[data-ftake]');await p.waitForTimeout(500);
 log('takedown-removes-post',!STORE['posts/'+pid],'');log('report-resolved',Object.keys(STORE).some(k=>k.startsWith('fres/')),'');
@@ -126,6 +139,10 @@ log('story-photo-saved',!!STORE['content/site']?.stories?.[0]?.img,'');log('stor
 await p.screenshot({path:D+'/23-heritage-admin.png'});
 // pages editor keeps photo & privacy
 await go('apages');log('editor-shows-photo',!!(await p.$('#pgStories img')),'');await p.click('#pgForm > div button.btn:not(.ghost)');await p.waitForTimeout(400);
+await go('apages');if(!(await p.isVisible('#pgEmail')))await p.click('summary:has-text("Contact and sharing")');await p.fill('#pgEmail','hello@example.org');await p.click('#pgForm > div button.btn:not(.ghost)');for(let i=0;i<20&&STORE['content/site']?.email!=='hello@example.org';i++)await p.waitForTimeout(100);
+await go('privacy');log('email-editable',(await p.textContent('#tPrivacy')).includes('hello@example.org'),'');
+await go('apages');if(!(await p.isVisible('#pgEmail')))await p.click('summary:has-text("Contact and sharing")');await p.fill('#pgEmail','');await p.click('#pgForm > div button.btn:not(.ghost)');for(let i=0;i<20&&STORE['content/site']?.email!=='';i++)await p.waitForTimeout(100);
+await go('privacy');log('email-default-back',(await p.textContent('#tPrivacy')).includes('info@thecrossnetwork.com'),'');
 log('editor-save-keeps-photo',!!STORE['content/site'].stories[0].img&&!!STORE['content/site'].privacy,'');
 // members: message + suspend visitor1
 await go('members');await p.waitForTimeout(300);const mt=await p.textContent('#memList');log('members-list',mt.includes('sam@example.org'),'');

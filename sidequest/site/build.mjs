@@ -28,15 +28,17 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const app = fs.readFileSync(path.join(ROOT, 'map.html'), 'utf8');
 const a = app.indexOf('const QUEST=['), b = app.indexOf('\nconst ', app.indexOf('const DEF='));
 const data = {};
-vm.runInNewContext(app.slice(a, b) + ';this.QUEST=QUEST;this.POIS=POIS;this.STORIES=STORIES;this.DEF=DEF;', data);
+vm.runInNewContext(app.slice(a, b) + ';this.EMAIL=CONTACT_EMAIL;this.QUEST=QUEST;this.POIS=POIS;this.STORIES=STORIES;this.DEF=DEF;', data);
 const { QUEST, POIS, STORIES, DEF } = data;
+const EMAIL = process.env.CONTACT_EMAIL || data.EMAIL;
 const PLACES = QUEST.concat(POIS);
 const CAT = { quest: 'Quest site', heritage: 'Heritage', nature: 'Parks and nature', museum: 'Museum', community: 'Suggested by locals' };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slug = p => String(p.name || p.id).toLowerCase().replace(/&/g, ' and ').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const ld = o => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>';
-const md = t => String(t || '').split(/\n{2,}/).map(b => {
+const md = t => mdRaw(t).replace(/\{email\}|\[add email address\]/g, `<a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>`).replace(/\{contact\}/g, '<a href="/#contact">send us a message</a>');
+const mdRaw = t => String(t || '').split(/\n{2,}/).map(b => {
   b = b.trim(); if (!b) return '';
   if (b.startsWith('## ')) return '<h2>' + esc(b.slice(3)) + '</h2>';
   if (/^- /m.test(b)) return '<ul>' + b.split('\n').map(l => '<li>' + esc(l.replace(/^- /, '')) + '</li>').join('') + '</ul>';
@@ -51,6 +53,7 @@ const FAQ = [
   ['Why does Wigan have a pier?', 'Wigan Pier was a coal tippler on the Leeds and Liverpool Canal, where wagons tipped coal into barges. Music-hall comedians joked about Wigan’s “seaside pier”, and George Orwell’s 1937 book The Road to Wigan Pier made the name famous.'],
   ['How do I list my business on the map?', 'Choose More, then Add your business. Send your logo, website and a short description. We check it and email an invoice for £10 a month or £100 a year, and your logo goes live on the map once it is paid.'],
   ['Who runs Wigan Side Quest?', `${ORG}, a community interest company registered with the Information Commissioner’s Office.`],
+  ['How do I contact Wigan Side Quest?', 'Use the Message us form in the app (More, then Message us). You can ask a question, flag a post, place or business, or report a problem with a screenshot. We aim to reply within five working days.'],
   ['How is my data used?', 'We use what you send to run and improve the app. Emails are never shown publicly, and marketing emails are only sent if you tick the box to agree. Read the privacy policy for full details.'],
 ];
 
@@ -112,13 +115,13 @@ ${[trail, ...data].map(ld).join('\n')}
 ${body}
 </main>
 <footer><p><a href="/">Open the map</a><a href="/places/">Places</a><a href="/stories/">Heritage stories</a><a href="/faq/">Questions</a><a href="/privacy/">Privacy</a></p>
-<p>${NAME} is made by ${ORG}. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p></footer>
+<p>${NAME} is made by ${ORG}. <a href="/#contact">Message us</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p></footer>
 </body>
 </html>
 `;
 }
 
-const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#org', name: ORG, url: SITE + '/', logo: SITE + '/icon-512.png', areaServed: { '@type': 'City', name: 'Wigan' } };
+const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#org', name: ORG, url: SITE + '/', logo: SITE + '/icon-512.png', contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: SITE + '/#contact', areaServed: 'GB', availableLanguage: 'en-GB' }, areaServed: { '@type': 'City', name: 'Wigan' } };
 const placeLd = p => ({
   '@context': 'https://schema.org', '@type': p.cat === 'museum' ? 'Museum' : p.cat === 'nature' ? 'Park' : 'TouristAttraction',
   '@id': SITE + '/places/' + slug(p) + '/#place', name: p.name, description: p.about, url: SITE + '/places/' + slug(p) + '/',
@@ -220,7 +223,7 @@ put('llms.txt', `# ${NAME}
 
 > ${DESC}
 
-${NAME} is made by ${ORG}, a community interest company in Wigan, Greater Manchester, UK. It is free to use in any web browser.
+${NAME} is made by ${ORG}, a community interest company in Wigan, Greater Manchester, UK. It is free to use in any web browser. Contact: the Message us form at ${SITE}/#contact
 
 ## Key facts
 - What: an interactive heritage map of Wigan with quest sites, heritage stories, a community photo archive, monthly photo competitions and a local business directory.
