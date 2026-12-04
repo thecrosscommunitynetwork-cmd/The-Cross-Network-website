@@ -25,6 +25,47 @@ Wigan Side Quest is made by The Cross Community Network CIC, a community interes
 - [Haigh Woodland Park](https://wigan-side-quest.pages.dev/places/haigh-woodland-park/): Woods, walks and play around Haigh Hall, once home of the Earls of Crawford and Balcarres.
 - [Pennington Flash](https://wigan-side-quest.pages.dev/places/pennington-flash/): A large lake formed by mining subsidence, with bird hides and a country park.
 - [Three Sisters](https://wigan-side-quest.pages.dev/places/three-sisters/): Recreation area in Ashton-in-Makerfield, landscaped from former colliery spoil heaps.
+- [Haigh Hall](https://wigan-side-quest.pages.dev/places/haigh-hall/): The Georgian hall of the Earls of Crawford and Balcarres, at the heart of Haigh Woodland Park.
+- [Haigh Windmill](https://wigan-side-quest.pages.dev/places/haigh-windmill/): A 19th-century windmill tower on the old Haigh estate.
+- [Wigan Town Hall](https://wigan-side-quest.pages.dev/places/wigan-town-hall/): Wigan's Town Hall, in the heart of the town centre.
+- [St John's Church](https://wigan-side-quest.pages.dev/places/st-johns-church/): A historic Catholic church on Standishgate.
+- [Bridge Warehouse](https://wigan-side-quest.pages.dev/places/bridge-warehouse/): An old canal warehouse beside the basin at Wigan Pier.
+- [Old Bluecoat School](https://wigan-side-quest.pages.dev/places/old-bluecoat-school/): A former charity school building near the parish church.
+- [Damhouse](https://wigan-side-quest.pages.dev/places/damhouse/): A 17th-century house in Astley, now looked after as a community heritage venue.
+- [St Wilfrid's, Standish](https://wigan-side-quest.pages.dev/places/st-wilfrids-standish/): Standish's parish church, rebuilt in the late 1500s on a much older site.
+- [Standish Market Cross and Stocks](https://wigan-side-quest.pages.dev/places/standish-market-cross-and-stocks/): The old market cross and stocks beside St Wilfrid's.
+- [St John the Divine, Pemberton](https://wigan-side-quest.pages.dev/places/st-john-the-divine-pemberton/): Pemberton's historic parish church.
+- [Leigh Spinners Mill](https://wigan-side-quest.pages.dev/places/leigh-spinners-mill/): A huge Edwardian cotton mill in Leigh with a heritage centre run by volunteers.
+- [Tyldesley Monument](https://wigan-side-quest.pages.dev/places/tyldesley-monument/): Marks where the Royalist Sir Thomas Tyldesley fell at the Battle of Wigan Lane in 1651.
+- [Thomas Woodcock VC Memorial](https://wigan-side-quest.pages.dev/places/thomas-woodcock-vc-memorial/): A memorial to Wigan's Thomas Woodcock, awarded the Victoria Cross in the First World War.
+- [Private Alfred Wilkinson VC](https://wigan-side-quest.pages.dev/places/private-alfred-wilkinson-vc/): A statue of Leigh's Alfred Wilkinson, awarded the Victoria Cross in 1918.
+- [Billy Boston Statue](https://wigan-side-quest.pages.dev/places/billy-boston-statue/): A statue of the Wigan rugby league legend Billy Boston.
+- [George Formby Plaque](https://wigan-side-quest.pages.dev/places/george-formby-plaque/): A plaque to the Wigan-born entertainer George Formby.
+- [Leigh Cenotaph](https://wigan-side-quest.pages.dev/places/leigh-cenotaph/): Leigh's war memorial.
+- [Standish Cenotaph](https://wigan-side-quest.pages.dev/places/standish-cenotaph/): Standish's war memorial.
+- [Upholland War Memorial](https://wigan-side-quest.pages.dev/places/upholland-war-memorial/): Up Holland's war memorial.
+- [Aspull War Memorial](https://wigan-side-quest.pages.dev/places/aspull-war-memorial/): Aspull's war memorial.
+- [Golborne Colliery Memorial](https://wigan-side-quest.pages.dev/places/golborne-colliery-memorial/): A memorial to Golborne Colliery and the men who worked there.
+- [Garswood Hall Collieries Memorial](https://wigan-side-quest.pages.dev/places/garswood-hall-collieries-memorial/): A memorial to the miners of the Garswood Hall collieries.
+- [Pete Shelley Mural](https://wigan-side-quest.pages.dev/places/pete-shelley-mural/): A mural of Buzzcocks singer Pete Shelley, who grew up in Leigh.
+- [Great Haigh Sough](https://wigan-side-quest.pages.dev/places/great-haigh-sough/): A 17th-century tunnel dug to drain the coal mines of the Haigh estate. Look for its markers.
+- [Wall Hey Pit Chimney](https://wigan-side-quest.pages.dev/places/wall-hey-pit-chimney/): A rare surviving furnace ventilation chimney from an old coal pit.
+- [Aspull Pumping Station](https://wigan-side-quest.pages.dev/places/aspull-pumping-station/): The ruins of a pit pumping station.
+- [Bedford Colliery](https://wigan-side-quest.pages.dev/places/bedford-colliery/): The site of Bedford Colliery, one of Leigh's pits.
+- [Gin Pit Colliery Wheel](https://wigan-side-quest.pages.dev/places/gin-pit-colliery-wheel/): A pit wheel marking the old Gin Pit colliery.
+- [Mosley Common Colliery Wheel](https://wigan-side-quest.pages.dev/places/mosley-common-colliery-wheel/): A commemorative wheel for Mosley Common Colliery.
+- [Standish Mining Sculpture](https://wigan-side-quest.pages.dev/places/standish-mining-sculpture/): A sculpture and pit tub remembering Standish's mining past.
+- [The Face of Wigan](https://wigan-side-quest.pages.dev/places/the-face-of-wigan/): A giant steel head sculpture in the town centre.
+- [The Spirit of Wigan](https://wigan-side-quest.pages.dev/places/the-spirit-of-wigan/): A public sculpture celebrating the town.
+- [The Iron Masters](https://wigan-side-quest.pages.dev/places/the-iron-masters/): A sculpture remembering Wigan's ironworks.
+- [Rose Bridge Arch Sculpture](https://wigan-side-quest.pages.dev/places/rose-bridge-arch-sculpture/): An arch sculpture at Rose Bridge.
+- [Climbing New Heights](https://wigan-side-quest.pages.dev/places/climbing-new-heights/): A public artwork in Hindley.
+- [Cow, Greyhound and Wicket Sculptures](https://wigan-side-quest.pages.dev/places/cow-greyhound-and-wicket-sculptures/): A trio of sculptures: a cow, a greyhound and a cricket wicket.
+- [Billinge Hill](https://wigan-side-quest.pages.dev/places/billinge-hill/): One of the highest points around Wigan, with a beacon and views across the plain.
+- [The Point, Pennington Flash](https://wigan-side-quest.pages.dev/places/the-point-pennington-flash/): A viewpoint out over the water at Pennington Flash.
+- [Crank Hill](https://wigan-side-quest.pages.dev/places/crank-hill/): A hilltop on the western edge of the borough.
+- [Borsdane Wood](https://wigan-side-quest.pages.dev/places/borsdane-wood/): A Local Nature Reserve of woodland along a brook.
+- [Hope Carr Nature Reserve](https://wigan-side-quest.pages.dev/places/hope-carr-nature-reserve/): Wetland nature reserve near Leigh, good for birds.
 - [Heritage stories](https://wigan-side-quest.pages.dev/stories/): The pier that became a joke; Trencherfield Mill and the age of cotton; Coast to coast by canal; Coal, subsidence and the Flashes; A Victorian park and a lucky shoe
 - [Questions and answers](https://wigan-side-quest.pages.dev/faq/)
 - [About](https://wigan-side-quest.pages.dev/about/)

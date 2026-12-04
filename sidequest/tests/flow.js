@@ -102,22 +102,39 @@ log('header-points',(await p.textContent('#pts')).includes('550'),await p.textCo
 // admin creates competition open today
 await as(true,'admin1');await go('compete');await p.waitForTimeout(300);
 const td=new Date(),iso=d=>d.toISOString().slice(0,10),end=new Date(Date.now()+20*864e5);
-if(await p.isVisible('#compForm')){await p.fill('#cT','Hidden Wigan');await p.fill('#cB','Find a detail most people walk past.');await p.fill('#cS',iso(td));await p.fill('#cE',iso(end));await p.click('#compForm button');await p.waitForTimeout(400);log('comp-create',(await p.textContent('#cMsg')).length>0,await p.textContent('#cMsg'))}else log('comp-form-visible',false,'compForm not visible on #compete as admin');
+if(await p.isVisible('#compForm')){await p.fill('#cT','Hidden Wigan');await p.fill('#cB','Find a detail most people walk past.');await p.fill('#cS',iso(td));await p.fill('#cE',iso(end));
+ await p.click('#cWeek');await p.waitForTimeout(100);{const rows=await p.$$eval('#cTasks .trow input[data-tf=from]',a=>a.map(x=>x.value));log('comp-weekly-tasks',rows.length>=3&&rows[0]===iso(td),rows.join(','))}
+ await p.selectOption('#cPT','points');await p.fill('#cP','300');log('comp-tiers-default',(await p.textContent('#cTot')).includes('100 places'),await p.textContent('#cTot'));
+ await p.click('#compForm > button.btn');await p.waitForTimeout(400);{const c=Object.values(STORE).find(v=>v&&v.title==='Hidden Wigan');log('comp-saved-tasks-tiers',!!c&&c.tasks.length>=3&&c.tiers.length===3&&c.prizeType==='points'&&c.pts===300&&c.per===3,JSON.stringify(c&&[c.tasks.length,c.tiers.length,c.prizeType,c.pts]))}
+ log('comp-create',(await p.textContent('#cMsg')).length>0,await p.textContent('#cMsg'))}else log('comp-form-visible',false,'compForm not visible on #compete as admin');
 await p.screenshot({path:D+'/07-compete-admin.png',fullPage:true});
 // end before start
-await p.fill('#cT','Bad dates').catch(()=>{});await p.fill('#cS',iso(end)).catch(()=>{});await p.fill('#cE',iso(td)).catch(()=>{});await p.click('#compForm button').catch(()=>{});await p.waitForTimeout(300);
+await p.fill('#cT','Bad dates').catch(()=>{});await p.fill('#cS',iso(end)).catch(()=>{});await p.fill('#cE',iso(td)).catch(()=>{});await p.click('#compForm > button.btn').catch(()=>{});await p.waitForTimeout(300);
 const comps=Object.keys(STORE).filter(k=>k.startsWith('comps/'));log('comp-rejects-end-before-start',!(Object.values(STORE).some(v=>v&&v.title==='Bad dates')),'comps: '+comps.join(','));
 // second comp, same start date, must not replace the first
-await p.fill('#cT','Second theme');await p.fill('#cS',iso(td));await p.fill('#cE',iso(end));await p.click('#compForm button');await p.waitForTimeout(400);
+await p.fill('#cT','Second theme');await p.fill('#cS',iso(td));await p.fill('#cE',iso(end));await p.click('#compForm > button.btn');await p.waitForTimeout(400);
 {const ts=Object.entries(STORE).filter(([k])=>k.startsWith('comps/')).map(([,v])=>v.title);log('comp-same-day-keeps-both',ts.includes('Hidden Wigan')&&ts.includes('Second theme'),ts.join(' | '))}
 // visitor enters competition
 await as(false,'visitor3');await go('compete');await p.waitForTimeout(300);
-const en=await p.$('[data-enter]');log('comp-enter-button',!!en,'');
+log('comp-no-entry-before-place',!(await p.$('[data-enter]')),'');
+{const cid=Object.keys(STORE).find(k=>STORE[k]?.title==='Hidden Wigan').slice(6);globalThis.__cid=cid;
+ log('comp-places-shown',(await p.textContent('#compNow')).includes('0 of 100 places taken'),'');
+ await p.selectOption('#ct-'+cid,'1');await p.click('[data-cjoin="'+cid+'"]');await p.waitForTimeout(300);
+ log('comp-take-place',STORE['centry/visitor3']?.c?.[cid]?.tier===1,JSON.stringify(STORE['centry/visitor3']));
+ await p.screenshot({path:D+'/44-compete.png'});log('comp-payment-to-confirm',(await p.textContent('#compNow')).includes('payment to confirm'),'');}
+const en=await p.$('[data-enter][data-task]');log('comp-enter-button',!!en,'');
 if(en){await en.click();await p.waitForTimeout(200);log('comp-form-kind',(await p.inputValue('#fKind'))==='comp',await p.inputValue('#fKind'));
+ log('comp-task-picker',await p.isVisible('#fTaskL')&&(await p.inputValue('#fTask'))==='0'&&(await p.textContent('#fTaskN')).includes('3 more'),await p.textContent('#fTaskN'));
+ await p.setInputFiles('#fPhoto',[__dirname+'/photo.jpg',__dirname+'/photo2.jpg',__dirname+'/photo.jpg',__dirname+'/photo2.jpg']);await p.waitForTimeout(1200);await p.fill('#fTitle','Too many');await p.fill('#fName','Jo');await p.fill('#fEmail','jo@example.org');await p.check('#c1');await p.check('#c2');await p.click('#fGo');await p.waitForTimeout(300);
+ log('comp-max-3-per-task',(await msg()).includes('3 more'),await msg());
  await p.setInputFiles('#fPhoto',__dirname+'/photo2.jpg');await p.waitForTimeout(700);await p.fill('#fTitle','Old door');await p.fill('#fName','Jo');await p.fill('#fEmail','jo@example.org');await p.check('#c1');await p.check('#c2');await p.click('#fGo');await p.waitForTimeout(500);log('comp-entry-sent',(await msg()).includes('pending'),await msg());}
-await as(true,'admin1');await go('review');await p.waitForTimeout(300);const q2=await p.textContent('#queue');log('review-comp-fee-flag',/fee/i.test(q2),'');
+await as(true,'admin1');await go('review');await p.waitForTimeout(300);const q2=await p.textContent('#queue');log('review-comp-fee-flag',/payment to confirm/i.test(q2)&&/Task 1/.test(q2),q2.slice(0,200));
 await p.check('#queue input[type=checkbox]');await p.click('[data-approve]');await p.waitForTimeout(400);
-await go('compete');await p.waitForTimeout(400);const wsel=await p.$('select[id^=wp-]');log('winner-picker',!!wsel,'');
+await go('compete');await p.waitForTimeout(400);
+{await p.click('#compNow details summary');await p.click('[data-cpaid][data-u=visitor3]');await p.waitForTimeout(300);log('comp-mark-paid',STORE['comps/'+globalThis.__cid]?.paid?.visitor3===true,'');
+ const tw=await p.$('[data-twin]');log('task-winner-picker',!!tw,'');if(tw){await tw.click();await p.waitForTimeout(300);log('task-winner-set',!!STORE['comps/'+globalThis.__cid]?.taskWin?.['0'],JSON.stringify(STORE['comps/'+globalThis.__cid]?.taskWin))}}
+await as(false,'visitor3');await go('me');await p.waitForTimeout(300);log('task-win-points',+(await p.textContent('#pts')).replace(/\D/g,'')>=350,await p.textContent('#pts'));
+await as(true,'admin1');await go('compete');await p.waitForTimeout(400);const wsel=await p.$('select[id^=wp-]');log('winner-picker',!!wsel,'');
 if(wsel){await p.click('[data-win]');await p.waitForTimeout(400);await p.screenshot({path:D+'/08-winner.png',fullPage:true});log('winner-set',Object.values(STORE).some(v=>v&&v.winner),'')}
 // reject flow + dashboard + places + pages
 await go('admin');await p.screenshot({path:D+'/09-dash.png'});
@@ -323,6 +340,40 @@ await p.click('#bT-dd ~ .ddlist .ddo:has-text("Shops")');await p.waitForTimeout(
 await go('members');await p.click('#mF-dd');await p.click('#mF-dd ~ .ddlist .ddo:has-text("Suspended")');await p.waitForTimeout(150);log('members-filter-dropdown',(await p.inputValue('#mF'))==='susp'&&(await p.textContent('#mF-dd')).includes('Suspended'),'');
 await p.evaluate(()=>{document.getElementById('mF').value=''});await p.waitForTimeout(50);log('dropdown-follows-app-changes',(await p.textContent('#mF-dd')).includes('Everyone'),await p.textContent('#mF-dd'));
 }
+// layers menu: members-only layers locked for visitors, open to members and admins
+await as(false,'visitor4');await go('map');await p.waitForTimeout(300);
+await p.click('#lyrBtn');await p.waitForTimeout(150);log('layers-menu-opens',await p.isVisible('#lyrPanel'),'');
+log('layers-has-new-cats',(await p.textContent('#lyrPanel')).includes('Mining heritage')&&(await p.textContent('#lyrPanel')).includes('Public art'),'');
+await p.screenshot({path:D+'/43-layers.png'});log('layers-camp-locked',await p.isDisabled('#lyrPanel input[data-layer=camp]')&&(await p.textContent('#lyrPanel')).includes('Members only'),'');
+log('locked-not-on-map',!(await p.$('#mapBox [data-place=charityfarm]'))&&!!(await p.$('#mapBox [data-place=faceofwigan],#mapBox .mk')),'');
+await p.uncheck('#lyrPanel input[data-layer=art]');await p.waitForTimeout(100);log('layer-toggle-hides',!(await p.$('#mapBox [data-place=faceofwigan]')),'');
+await p.check('#lyrPanel input[data-layer=art]');await p.keyboard.press('Escape');await p.waitForTimeout(100);log('layers-esc-closes',!(await p.isVisible('#lyrPanel')),'');
+await p.evaluate(()=>showPlace('charityfarm'));await p.waitForTimeout(200);log('locked-place-sheet',(await p.textContent('#sheet')).includes('Members only'),'');await p.keyboard.press('Escape');
+await go('explore');await p.waitForTimeout(200);{const o=await p.$$eval('#cats option',a=>a.map(x=>x.value));log('explore-dropdown',o.includes('mining')&&!o.includes('camp'),o.join(','))}
+await p.selectOption('#cats','mining');await p.waitForTimeout(150);log('explore-filter',(await p.textContent('#poiList')).includes('Wall Hey'),'');
+await go('join');await p.waitForTimeout(200);log('join-page',(await p.textContent('#joinPerks')).includes('camping'),await p.textContent('#joinPerks'));
+// admin makes visitor4 a member and locks the art layer
+await as(true,'admin1');await go('members');await p.waitForTimeout(300);await p.fill('#mQ','');await p.waitForTimeout(100);const mb=await p.$$eval('[data-memb]',a=>a.map(x=>x.dataset.memb));globalThis.__mb=mb.includes('visitor4')?'visitor4':mb[0];await p.click('[data-memb="'+globalThis.__mb+'"]').catch(()=>{});await p.waitForTimeout(300);log('admin-make-member',STORE['memb/'+globalThis.__mb]?.on===true,mb.join(','));
+await go('map');await p.waitForTimeout(200);await p.click('#lyrBtn');await p.check('#lyrPanel input[data-lock=art]');await p.waitForTimeout(300);log('admin-lock-layer',(STORE['content/site']?.locked||[]).includes('art'),JSON.stringify(STORE['content/site']?.locked));
+await p.uncheck('#lyrPanel input[data-lock=art]');await p.waitForTimeout(300);await p.keyboard.press('Escape');
+await go('join');await p.fill('#jM','https://buy.stripe.com/test_month');await p.fill('#jMP','£4.99 a month');await p.click('#joinAdmin button');await p.waitForTimeout(300);log('membership-link-saved',STORE['content/site']?.memM==='https://buy.stripe.com/test_month','');
+await as(false,globalThis.__mb);await go('map');await p.waitForTimeout(300);await p.click('#lyrBtn');log('member-sees-camping',!(await p.isDisabled('#lyrPanel input[data-layer=camp]')),'');await p.keyboard.press('Escape');
+await go('join');log('member-join-state',(await p.textContent('#joinState')).includes('a member'),'');
+// services: quote form opens with the topic and a template
+await go('services');await p.waitForTimeout(200);await p.screenshot({path:D+'/45-services.png'});log('services-cards',(await p.$$('#svcList .card')).length===7,'');
+await p.click('#svcList a[data-topic=drone]');await p.waitForTimeout(300);log('services-quote-form',(await p.inputValue('#cTopic'))==='drone'&&(await p.inputValue('#cText')).includes('Address or postcode'),await p.inputValue('#cTopic'));
+// rewards shop: admin adds a reward, visitor swaps points, admin marks sent
+await as(true,'admin1');await go('rewards');await p.waitForTimeout(200);await p.click('#rwAdmin summary');await p.fill('#rwN','Side Quest mug');await p.fill('#rwP','100');await p.fill('#rwS','Red, Blue');await p.fill('#rwQ','5');await p.click('#rwForm button');await p.waitForTimeout(400);
+{const rk=Object.keys(STORE).find(k=>k.startsWith('rewards/'));log('reward-added',!!rk&&STORE[rk].pts===100,'');globalThis.__rw=rk&&rk.slice(8)}
+await as(false,'visitor1');await go('rewards');await p.waitForTimeout(300);
+{const before=+(await p.textContent('#rwPts a:first-child b')).replace(/\D/g,'');const id=globalThis.__rw;await p.click('#rwList details summary');await p.selectOption('#rwo-'+id,'Blue');await p.fill('#rwn-'+id,'Sam Tester');await p.fill('#rwe-'+id,'sam@example.org');await p.fill('#rwa-'+id,'Collect from you');
+ await p.click('[data-rwgo="'+id+'"]');await p.click('[data-rwgo="'+id+'"]');await p.waitForTimeout(400);
+ const after=+(await p.textContent('#rwPts a:first-child b')).replace(/\D/g,'');log('reward-swap-saved',(STORE['redeem/visitor1']?.list||[]).some(r=>r.opt==='Blue'&&r.pts===100),'');log('reward-points-spent',before-after===100,before+' -> '+after);
+ log('reward-rank-unchanged',(await p.textContent('#pts')).includes(String(before).replace(/\B(?=(\d{3})+(?!\d))/g,','))||(await p.textContent('#pts')).includes(String(before)),await p.textContent('#pts'));}
+await as(true,'admin1');await go('rewards');await p.waitForTimeout(300);log('admin-sees-swap',(await p.textContent('#rwReqs')).includes('Collect from you'),'');
+await p.click('[data-rset][data-v=sent]');await p.waitForTimeout(300);log('swap-marked-sent',Object.keys(STORE).some(k=>k.startsWith('rstat/')&&STORE[k].s==='sent'),'');
+await as(false,'visitor1');await go('rewards');await p.waitForTimeout(300);log('swap-status-shown',(await p.textContent('#rwMine')).includes('Sent'),'');
+await p.screenshot({path:D+'/42-rewards.png'});
 // analytics: visitors' visits, place views and post views are counted; the admin dashboard totals them
 await as(false,'visitor5');await go('map');await p.waitForTimeout(300);await p.evaluate(()=>{showPlace('haigh');showPlace('haigh');showPlace('pier')});
 {const pk=Object.keys(STORE).find(k=>k.startsWith('posts/')&&['memory','spotted'].includes(STORE[k].kind))||'',pid=pk.slice(6);globalThis.__anaPost=pk?STORE[pk].title:'?';if(pid)await p.evaluate(id=>showPost(id),pid);await p.waitForTimeout(1600);

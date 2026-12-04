@@ -28,12 +28,13 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const app = fs.readFileSync(path.join(ROOT, 'map.html'), 'utf8');
 const a = app.indexOf('const QUEST=['), b = app.indexOf('\nconst ', app.indexOf('const DEF='));
 const data = {};
-vm.runInNewContext(app.slice(a, b) + ';this.EMAIL=CONTACT_EMAIL;this.QUEST=QUEST;this.POIS=POIS;this.STORIES=STORIES;this.DEF=DEF;', data);
+vm.runInNewContext(app.slice(a, b) + ';this.EMAIL=CONTACT_EMAIL;this.QUEST=QUEST;this.POIS=POIS;this.STORIES=STORIES;this.DEF=DEF;this.LOCK_DEF=LOCK_DEF;', data);
 const { QUEST, POIS, STORIES, DEF } = data;
 const COMMONS = JSON.parse(app.slice(app.indexOf('/*COMMONS*/') + 11, app.indexOf('/*ENDCOMMONS*/')));
 const EMAIL = process.env.CONTACT_EMAIL || data.EMAIL;
-const PLACES = QUEST.concat(POIS);
-const CAT = { quest: 'Quest site', heritage: 'Heritage', nature: 'Parks and nature', museum: 'Museum', community: 'Suggested by locals' };
+// members-only layers (camping, hidden gems) stay in the app, not on the public site
+const PLACES = QUEST.concat(POIS).filter(p => !(data.LOCK_DEF || []).includes(p.cat));
+const CAT = { quest: 'Quest site', heritage: 'Heritage', nature: 'Parks and nature', museum: 'Museum', community: 'Suggested by locals', memorial: 'Memorial', mining: 'Mining heritage', art: 'Public art', views: 'Views and hills', camp: 'Camping', gems: 'Hidden gem' };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slug = p => String(p.name || p.id).toLowerCase().replace(/&/g, ' and ').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -115,7 +116,7 @@ ${[trail, ...data].map(ld).join('\n')}
 <nav class="crumbs" aria-label="Breadcrumb">${bc.map(([n, u], i) => i < bc.length - 1 ? `<a href="${u}">${esc(n)}</a> › ` : esc(n)).join('')}</nav>
 ${body}
 </main>
-<footer><p><a href="/">Open the map</a><a href="/places/">Places</a><a href="/stories/">Heritage stories</a><a href="/faq/">Questions</a><a href="/privacy/">Privacy</a></p>
+<footer><p><a href="/">Open the map</a><a href="/places/">Places</a><a href="/stories/">Heritage stories</a><a href="/services/">Services</a><a href="/faq/">Questions</a><a href="/privacy/">Privacy</a></p>
 <p>${NAME} is made by ${ORG}. <a href="/#contact">Message us</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p></footer>
 </body>
 </html>
@@ -179,7 +180,7 @@ ${p.cat === 'quest' ? `<p>This is a quest site. Get within 80 metres of it with 
 <a class="btn" href="/#at-${esc(p.id)}">See it on the map</a>
 ${st.map(s => `<h2>${esc(s.t)}</h2><p class="meta">${esc(s.when)}</p>${s.p.map(x => `<p>${esc(x)}</p>`).join('')}`).join('')}
 ${(COMMONS[p.id] || []).length ? `<h2>Free photos</h2><p>Open-licence photos of ${esc(p.name)} on Wikimedia Commons:</p><ul>${COMMONS[p.id].map(x => `<li><a href="${esc(x.u)}">${esc(x.t)}</a> by ${esc(x.a)}, <a href="${esc(x.lu)}" rel="license">${esc(x.l)}</a></li>`).join('')}</ul>` : ''}
-<h2>Getting there</h2><p>${esc(p.name)} is at ${esc(p.addr)} (${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}). <a href="https://www.openstreetmap.org/?mlat=${p.lat}&amp;mlon=${p.lng}#map=17/${p.lat}/${p.lng}">Open in OpenStreetMap</a>.</p>
+<h2>Getting there</h2><p>${esc(p.name)} is at ${esc(p.addr)} (${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}). <a href="https://www.openstreetmap.org/?mlat=${p.lat}&amp;mlon=${p.lng}#map=17/${p.lat}/${p.lng}">Open in OpenStreetMap</a>.${p.src === "osm" ? " Location data © OpenStreetMap contributors (ODbL)." : ""}</p>
 <h2>Nearby</h2><ul>${near.map(([q, km]) => `<li><a href="/places/${slug(q)}/">${esc(q.name)}</a>, about ${km < 1 ? Math.round(km * 1000 / 50) * 50 + ' m' : km.toFixed(1) + ' km'} away</li>`).join('')}</ul>`,
     ld: [placeLd(p)],
   }));
@@ -206,6 +207,25 @@ put('faq/index.html', page({
   ld: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
 }));
 
+// 4b. services
+const SERVICES = [
+  ['Photography competitions', 'Weekly themes split into short tasks, with points or cash prizes and free and paid places.', '/#compete'],
+  ['Photography classes and courses', 'Beginner to advanced, out and about around Wigan. One-off sessions or a full course.', '/#services'],
+  ['Photography equipment', 'Advice on cameras, lenses and kit, and help sourcing what you need.', '/#services'],
+  ['Book a photographer', 'Events, businesses, products, portraits and property across Wigan and the North West.', '/#services'],
+  ['Book a drone operator', 'Aerial photos and video by a qualified operator: property, land, events and inspections.', '/#services'],
+  ['Workwear: design, print and supply', 'Branded workwear and uniforms. We design your logo, print it and supply the garments.', '/#services'],
+  ['App development', `We designed and built ${NAME} ourselves. Tell us your idea and we will quote for building yours.`, '/#services'],
+];
+put('services/index.html', page({
+  title: `Services: photography, drone, workwear and apps | ${NAME}`, url: '/services/',
+  desc: `${ORG} offers photography classes, photographers and drone operators to book, branded workwear printing and app development in Wigan. Ask for a quote.`,
+  crumbs: [['Services', '/services/']],
+  body: `<h1>Services</h1><p class="lede">${esc(ORG)} offers photography, drone work, workwear and app building. Ask for a quote in the app and we reply, usually within two working days.</p>` +
+    SERVICES.map(([t, d, h]) => `<h2>${esc(t)}</h2><p>${esc(d)}</p><p><a href="${h}">${h === '/#compete' ? 'See competitions' : 'Ask for a quote'}</a></p>`).join('\n'),
+  ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: `Services from ${ORG}`, itemListElement: SERVICES.map(([t, d], i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name: t, description: d, areaServed: 'Wigan', provider: { '@type': 'Organization', name: ORG } } })) }],
+}));
+
 // 5. privacy and about
 put('privacy/index.html', page({
   title: `Privacy policy | ${NAME}`, url: '/privacy/', desc: `How ${ORG} collects, uses and protects your information on ${NAME}.`,
@@ -218,7 +238,7 @@ put('about/index.html', page({
 put('404.html', page({ title: `Page not found | ${NAME}`, url: '/404', desc: 'This page could not be found.', body: '<h1>Page not found</h1><p>That page isn’t here. <a href="/">Open the map</a> or browse <a href="/places/">places in Wigan</a>.</p>' }).replace('index, follow', 'noindex'));
 
 // 6. crawler files
-const urls = ['/', '/places/', ...PLACES.map(p => `/places/${slug(p)}/`), '/stories/', '/faq/', '/about/', '/privacy/'];
+const urls = ['/', '/places/', ...PLACES.map(p => `/places/${slug(p)}/`), '/stories/', '/services/', '/faq/', '/about/', '/privacy/'];
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 put('robots.txt', `# ${NAME}\n# Search engines and AI assistants are welcome to read and cite these pages.\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 put('llms.txt', `# ${NAME}
