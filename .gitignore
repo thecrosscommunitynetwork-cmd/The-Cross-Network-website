@@ -2,3 +2,4 @@ node_modules/
 *.mp4
 .DS_Store
 sidequest/site/check-app.png
+sidequest/site/_worker.js

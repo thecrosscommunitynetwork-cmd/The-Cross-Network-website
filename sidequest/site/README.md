@@ -31,7 +31,20 @@ Set `SITE_URL` to the site's real address before building. Every canonical link,
 
 The site also has a web app manifest and icons, so people can add it to their home screen.
 
+## Live site
+
+https://wigan-side-quest.pages.dev (Cloudflare Pages project `wigan-side-quest`).
+
 ## Deploying
+
+The easiest way to redeploy is `deploy.mjs`. It packs every file into one Pages `_worker.js`, so it needs only the API token:
+```
+node sidequest/site/build.mjs
+CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=… node sidequest/site/deploy.mjs
+```
+In a Claude cloud session, the token is saved as a network secret, so run it with `NODE_USE_ENV_PROXY=1 CLOUDFLARE_API_TOKEN=proxy-injected`.
+
+### Other ways
 
 **With Wrangler:**
 1. Install Wrangler.
