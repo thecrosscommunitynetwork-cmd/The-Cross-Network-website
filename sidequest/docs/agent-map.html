@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your AI helpers, mapped</title>
+<style>
+/* VOICE: plain, honest, local; a working map of a small CIC, not a hype poster.
+   IDEA: drawn like the Wigan Side Quest map itself: departments are quest sites round a hub, joined by canal lines.
+   PICTURE: a night map with the CIC at the centre and nine departments, each a cluster of dots, one per AI helper.
+   COLOUR and TYPE: the brand's own: near-black night ground, brick red accent, canal blue lines, stone text; Plus Jakarta Sans.
+   LAYOUT: map first, then what feeds it, the departments in detail, what still needs you, and the targets. */
+:root{color-scheme:dark;--bg:#0f1416;--panel:#172024;--line:#2a373c;--ink:#f4f5f3;--mut:#a9b4b1;--red:#e0483e;--brick:#b3261e;--canal:#a7cde6;--park:#9fc48f;--amber:#e8b45a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1240px;margin:auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 12px;text-wrap:balance;font-weight:800}
+h2{font-size:26px;line-height:1.15;margin:0 0 14px;font-weight:800}
+h3{font-size:17px;margin:0;font-weight:800}
+.lede{color:var(--mut);max-width:62ch;margin:0}
+.fig{position:relative;margin:22px 0 6px}.fig svg{width:100%;height:auto;display:block}
+figcaption{color:var(--mut);font-size:14px}
+.inputs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:7px 13px;font-size:14px;font-weight:600;display:flex;gap:7px;align-items:center}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.on{background:var(--park)}.half{background:var(--amber)}.off{background:#5b6462}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:10px}
+.n{color:var(--mut);font-size:14px;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.tag{font-size:13px;background:#0f1416;border:1px solid var(--line);border-radius:8px;padding:3px 8px;color:var(--canal)}
+.tag.agent{color:var(--amber)}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+.k{font-size:13px;color:var(--mut);margin:10px 0 2px;font-weight:600}
+.yes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin-top:8px}
+.yes div{border-left:3px solid var(--red);background:var(--panel);padding:12px 14px;border-radius:0 12px 12px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}
+.flow span{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-weight:600}
+.flow i{color:var(--red);font-style:normal;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:14px}
+td.r,th.r{text-align:right;white-space:nowrap}
+.note{background:#2a1a17;border:1px solid #5a2a22;border-radius:14px;padding:14px 16px;margin-top:16px}
+a{color:var(--canal)}
+@media(max-width:600px){.flow i{display:none}.flow{flex-direction:column;align-items:stretch}}
+</style></head><body>
+
+<section class="band">
+  <h1>The Cross Community Network: your AI helpers, mapped</h1>
+  <p class="lede">248 helpers sorted into nine departments: 176 skills and 72 specialist agents, plus what's already built in Wigan Side Quest. They draft, check and plan when you ask. Anything that goes out to the public or moves money waits for your yes.</p>
+  <figure class="fig">
+    <svg id="map" viewBox="0 -24 900 650" role="img" aria-label="The CIC at the centre, joined by lines to nine departments. Each department is a cluster of dots, one dot per AI helper."></svg>
+    <figcaption>Each dot is one helper. A brighter ring means the department already has something built and working in the app or the repo.</figcaption>
+  </figure>
+</section>
+
+<section class="band">
+  <h2>What feeds it</h2>
+  <p class="lede">These are the systems the helpers can read from or work in. Green means connected now, amber means built but not switched on, and grey means not connected yet.</p>
+  <div class="inputs" id="inputs"></div>
+  <div class="flow"><span>You ask in Claude</span><i>→</i><span>Claude picks the right helper</span><i>→</i><span>It drafts, checks or plans</span><i>→</i><span>You say yes</span><i>→</i><span>It goes out</span></div>
+</section>
+
+<section class="band">
+  <h2>The nine departments</h2>
+  <div class="grid" id="depts"></div>
+</section>
+
+<section class="band">
+  <h2>One helper, five playbooks</h2>
+  <p class="lede">You don't need a new AI agent for every job. Claude follows a written playbook for each recurring task. Every playbook has a goal, the steps in order, the rules, and a "done means" checklist that Claude checks its own work against before showing you anything. They're in <code>sidequest/playbooks/</code>.</p>
+  <table><thead><tr><th>Playbook</th><th>When</th><th>Done means, in short</th></tr></thead><tbody>
+  <tr><td>Next week's social posts</td><td>Every Sunday</td><td>4 posts per platform, real numbers only, ready to post</td></tr>
+  <tr><td>Photo competition week</td><td>Each competition week</td><td>Every entry scored with a reason; you pick the winners</td></tr>
+  <tr><td>Clearing the review queue</td><td>Daily</td><td>Every item has a suggestion; nothing flagged gets approved</td></tr>
+  <tr><td>Welcoming a business</td><td>When one applies</td><td>Price matches the price list; welcome message and post ready</td></tr>
+  <tr><td>Monthly money report</td><td>First week of the month</td><td>The figures add up and the CSV matches (once payments are live)</td></tr>
+  </tbody></table>
+  <p class="lede" style="margin-top:12px">To use one, say in Claude: <i>"Follow the weekly socials playbook for next week."</i></p>
+</section>
+
+<section class="band">
+  <h2>Needs your yes, every time</h2>
+  <p class="lede">These never happen on their own. A helper can prepare each one, but a person presses the button.</p>
+  <div class="yes" id="yes"></div>
+</section>
+
+<section class="band">
+  <h2>Scoreboard: targets for launch day</h2>
+  <p class="lede">These are goals from the pre-launch plan, not results yet. Update them every Sunday.</p>
+  <table><thead><tr><th>What</th><th class="r">Target</th><th>Who helps</th></tr></thead><tbody id="score"></tbody></table>
+  <div class="note"><b>Worth knowing.</b> The 248 helpers are installed in this Claude Code session only. To keep them, run <code>/plugin marketplace add aaron-he-zhu/aaron-marketing-skills</code> and <code>/plugin install aaron-marketing@aaron</code>, then <code>/plugin marketplace add affaan-m/ECC</code> and <code>/plugin install ecc@ecc</code>. Helpers can also run on a schedule, for example drafting next week's posts every Sunday evening, but only if you ask for that.</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D=[
+ {n:'Marketing & socials',h:41,skills:['social-calendar-builder','social-creative-builder','short-video-scripter','engagement-inbox-manager','community-launch-runner','participation-warmup-planner','content-amplifier'],agents:['marketing-agent'],built:['Launch kit: 9 graphics, captions, 3 video scripts','Pre-launch plan with 30 hooks and a 4-week calendar'],next:['A weekly content draft every Sunday, for you to approve']},
+ {n:'Search & website',h:18,skills:['keyword-research','serp-analysis','geo-content-optimizer','content-writer','on-page-seo-checker','technical-seo-checker'],agents:['seo-specialist'],built:['Public website with a page for each place','Site checks (135) run before every deploy'],next:['A page for each event on What\'s on']},
+ {n:'Members & email',h:16,skills:['email-sequence-designer','email-creative-builder','subject-line-lab','list-segment-builder','consent-registry','deliverability-qa'],agents:[],built:['Join free with age tick boxes','Free, member and moderator levels','Member list with part-hidden emails'],next:['A welcome email series (needs an email sender set up)']},
+ {n:'Competitions & rewards',h:6,skills:['short-video-scripter','press-media-relations','report-generator'],agents:[],built:['Weekly tasks, up to 3 photos per task','Free and paid places, judging, winners','Points and a rewards shop'],next:['Payments for paid places (finance stage 2)']},
+ {n:'Businesses & sales',h:16,skills:['sales-enablement-kit','cold-outbound-sequencer','pricing-packaging-planner','proof-point-packager','pitch-narrative-builder'],agents:[],built:['Business directory, applications and invoice reminders','Recommended prices'],next:['A one-page pitch for local businesses']},
+ {n:'Services: photo, drone, workwear, apps',h:40,skills:['tdd-workflow','e2e-testing','verification-loop'],agents:['planner','architect','code-reviewer','security-reviewer','e2e-runner','a11y-architect'],built:['Services page with quote requests','This app itself, as your portfolio piece'],next:['Quote templates for each service']},
+ {n:'Finance & back office',h:8,skills:['roi-calculator','report-generator'],agents:['chief-of-staff'],built:['Ledger: gross, fees and net, history that can\'t be edited, audit log, CSV for your accountant (stage 1, tested)'],next:['Stripe payments and renewals (stage 2)','Member accounts (stage 3)','Finance screens (stage 4)']},
+ {n:'Brand & knowledge',h:24,skills:['brand-language-codifier','message-house-builder','story-bank-builder','narrative-registry','crisis-response-planner'],agents:['doc-updater'],built:['Brand colours, font and tone in the launch kit','Plans and prices written up in the repo'],next:['A tone-of-voice guide all helpers follow']},
+ {n:'Intelligence',h:79,skills:['competitor-analysis','audience-mapper','share-of-voice-tracker','social-pulse-monitor','trend-spotter'],agents:[],built:[],next:['A monthly "what\'s working" report on your socials']},
+];
+const IN=[['Gmail','on'],['Google Drive','on'],['Wigan Side Quest app','on'],['Website (Cloudflare)','on'],['GitHub repo','on'],['Finance ledger','half'],['Stripe','off'],['Facebook, Instagram, TikTok','off']];
+const YES=['Posting anything on your socials','Sending an email to members or businesses','Taking, refunding or cancelling a payment','Approving a photo, memory or business listing','Upgrading, freezing or suspending a member','Choosing competition winners and paying prizes','Making someone a moderator','Anything that changes the live app or website'];
+const SC=[['Followers across 3 platforms','500','Marketing & socials'],['People on the early-access list','300','Marketing & socials'],['Founding members at £19.99 a year','50','Members & email'],['Founding businesses','10','Businesses & sales'],['Old photos and memories sent in','30','Marketing & socials']];
+
+document.getElementById('inputs').innerHTML=IN.map(([n,s])=>'<span class="chip"><span class="dot '+s+'"></span>'+esc(n)+'</span>').join('');
+document.getElementById('yes').innerHTML=YES.map(y=>'<div>'+esc(y)+'</div>').join('');
+document.getElementById('score').innerHTML=SC.map(r=>'<tr><td>'+esc(r[0])+'</td><td class="r">'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('');
+const li=a=>a.length?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p style="margin:0;color:var(--mut)">Nothing yet</p>';
+document.getElementById('depts').innerHTML=D.map(d=>'<article class="card"><header><h3>'+esc(d.n)+'</h3><span class="n">'+d.h+' helpers</span></header>'+
+  '<div class="tags">'+d.agents.map(a=>'<span class="tag agent" title="Specialist agent">'+esc(a)+'</span>').join('')+d.skills.map(s=>'<span class="tag">'+esc(s)+'</span>').join('')+'</div>'+
+  '<div class="k">Built and working</div>'+li(d.built)+'<div class="k">Next</div>'+li(d.next)+'</article>').join('');
+
+// the map: hub, nine departments on a ring, a fan of dots per helper
+const svg=document.getElementById('map'),cx=450,cy=300,R=190;let s='<defs><radialGradient id="g"><stop offset="0" stop-color="#e0483e" stop-opacity=".35"/><stop offset="1" stop-color="#e0483e" stop-opacity="0"/></radialGradient></defs>';
+s+='<circle cx="'+cx+'" cy="'+cy+'" r="130" fill="url(#g)"/>';
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+D.forEach((d,i)=>{const a=-Math.PI/2+i*2*Math.PI/D.length,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+  s+='<path d="M'+cx+' '+cy+' Q'+(cx+R*.5*Math.cos(a+.35))+' '+(cy+R*.5*Math.sin(a+.35))+' '+x+' '+y+'" fill="none" stroke="#a7cde6" stroke-opacity=".45" stroke-width="1.5"/>';
+  for(let k=0;k<d.h;k++){const t=a+(rnd()-.5)*1.1,r=R+26+rnd()*58,px=cx+r*Math.cos(t),py=cy+r*Math.sin(t);
+    s+='<line x1="'+x.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+px.toFixed(1)+'" y2="'+py.toFixed(1)+'" stroke="#f4f5f3" stroke-opacity=".08"/><circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="2.3" fill="#f4f5f3" fill-opacity=".8"/>'}
+  const built=d.built.length>0;
+  s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="17" fill="#0f1416" stroke="'+(built?'#e0483e':'#5b6462')+'" stroke-width="2.5"/><text x="'+x.toFixed(1)+'" y="'+(y+4.5).toFixed(1)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#f4f5f3">'+(i+1)+'</text>';
+  const lx=cx+(R+100)*Math.cos(a),ly=cy+(R+100)*Math.sin(a),anc=Math.abs(Math.cos(a))<.25?'middle':Math.cos(a)>0?'start':'end',short=d.n.split(':')[0];
+  s+='<text x="'+lx.toFixed(1)+'" y="'+(ly+(Math.sin(a)>.5?12:Math.sin(a)<-.5?-4:4)).toFixed(1)+'" text-anchor="'+anc+'" font-size="13" font-weight="600" fill="#a9b4b1">'+esc(short)+'</text>'});
+s+='<circle cx="'+cx+'" cy="'+cy+'" r="52" fill="#b3261e"/><text x="'+cx+'" y="'+(cy-6)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">The Cross</text><text x="'+cx+'" y="'+(cy+12)+'" text-anchor="middle" font-size="12" fill="#fff">Community Network</text>';
+svg.innerHTML=s;
+}
+</script>
+</body></html>

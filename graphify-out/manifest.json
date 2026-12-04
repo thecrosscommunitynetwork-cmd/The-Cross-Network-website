@@ -3246,9 +3246,9 @@
     "semantic_hash": ""
   },
   "sidequest/server/ledger.test.mjs": {
-    "mtime": 1796393628.02925,
-    "seen": 1796393732.6122499,
-    "ast_hash": "66dfe191e3c122bd0dc59fcce6af2db0",
+    "mtime": 1796393742.5802877,
+    "seen": 1796395277.4931989,
+    "ast_hash": "2d3093060f9af7cddc58ff9e72a78c94",
     "semantic_hash": ""
   },
   "sidequest/server/stripe.js": {
@@ -3276,9 +3276,51 @@
     "semantic_hash": ""
   },
   "sidequest/server/README.md": {
-    "mtime": 1796393726.1652555,
-    "seen": 1796393732.622629,
-    "ast_hash": "3f43c9ee5371c031b2c4b3c4c6568e47",
+    "mtime": 1796393742.5771654,
+    "seen": 1796395277.5001147,
+    "ast_hash": "4984dcf210ab7acba0d4e7dd11bdb99c",
+    "semantic_hash": ""
+  },
+  "sidequest/docs/agent-map.html": {
+    "mtime": 1796395266.0564272,
+    "seen": 1796395277.4998868,
+    "ast_hash": "050736c4b5e1c3f0f11472ecb65f1300",
+    "semantic_hash": ""
+  },
+  "sidequest/playbooks/README.md": {
+    "mtime": 1796395254.8501792,
+    "seen": 1796395277.500102,
+    "ast_hash": "d41f4b4144a44d9fae0036968956994a",
+    "semantic_hash": ""
+  },
+  "sidequest/playbooks/business-onboarding.md": {
+    "mtime": 1796395254.8578837,
+    "seen": 1796395277.500105,
+    "ast_hash": "4fa7285e68103336765781accf3e4ca9",
+    "semantic_hash": ""
+  },
+  "sidequest/playbooks/moderation.md": {
+    "mtime": 1796395254.8556361,
+    "seen": 1796395277.5001073,
+    "ast_hash": "97d2b1289892ed6ae0d66c39480be95d",
+    "semantic_hash": ""
+  },
+  "sidequest/playbooks/monthly-finance.md": {
+    "mtime": 1796395254.859691,
+    "seen": 1796395277.5001092,
+    "ast_hash": "6fdc8c584ba09598a9fbdd292c33944e",
+    "semantic_hash": ""
+  },
+  "sidequest/playbooks/weekly-competition.md": {
+    "mtime": 1796395254.8545396,
+    "seen": 1796395277.500111,
+    "ast_hash": "73ae95139e2b208b241c198de199491c",
+    "semantic_hash": ""
+  },
+  "sidequest/playbooks/weekly-socials.md": {
+    "mtime": 1796395254.8516362,
+    "seen": 1796395277.5001123,
+    "ast_hash": "2c147e92601dddfc391ffcb690314e9c",
     "semantic_hash": ""
   },
   "package-lock.json": {
