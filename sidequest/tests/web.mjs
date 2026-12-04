@@ -36,10 +36,23 @@ try {
   // signed out: the map opens and free places can be tapped (soft lock)
   await p.goto(BASE + '/#map'); await wait(800);
   log('signed-out-map', await p.isVisible('#v-map'));
+  log('light-colours', await p.evaluate(() => document.documentElement.dataset.theme === 'light'));
+  // a welcome screen, and a sign-in button at the top
+  log('welcome-shown', await p.isVisible('#welcome'));
+  log('sign-in-button-top', await p.isVisible('header #signBtn'));
+  await p.click('[data-wl=look]'); await wait(200);
+  log('welcome-closes', !(await p.isVisible('#welcome')));
+  // one free look, then we ask them to sign in
   await p.evaluate(() => peek('pier')); await wait(200);
   log('signed-out-free-place', (await p.textContent('#peek')).includes('Wigan Pier'));
-  // locked areas ask to sign in, with the email form
-  await p.goto(BASE + '/#me'); await wait(500);
+  const other = await p.evaluate(() => [...document.querySelectorAll('#pins [data-place]')].map(e => e.dataset.place).find(id => id !== 'pier'));
+  await p.evaluate(id => peek(id), other); await wait(500);
+  log('second-look-asks-sign-in', (await p.url()).endsWith('#me') && await p.isVisible('#wSignIn'), await p.url());
+  // the welcome screen isn't shown again in the same visit; the logo reloads to the map
+  await p.click('#homeLink'); await p.waitForLoadState('load'); await wait(800);
+  log('logo-goes-home', !(await p.url()).includes('#') && await p.isVisible('#v-map') && !(await p.isVisible('#welcome')), await p.url());
+  // the top button opens the sign-in form
+  await p.click('#signBtn'); await wait(500);
   log('signed-out-gate-form', await p.isVisible('#wSignIn'));
   // sign in with the emailed code
   await p.fill('#wEmail', 'sam@example.org'); await p.click('#wSend'); await wait(500);

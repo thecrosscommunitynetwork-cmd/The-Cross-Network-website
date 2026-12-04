@@ -3,6 +3,8 @@
 // Signed out: the app runs in guest mode (map and free places only) and shows a sign-in form where needed.
 (function () {
   'use strict';
+  // The website uses the light colours unless the visitor picks dark (the map was too dark on PCs set to dark mode).
+  try { document.documentElement.dataset.theme = localStorage.getItem('mm-theme') || 'light'; } catch (e) { document.documentElement.dataset.theme = 'light'; }
   const POLL_MS = 20000, HDR = { 'content-type': 'application/json', 'x-magpye': '1' };
   const api = async (path, opt = {}) => {
     const r = await fetch('/api' + path, { credentials: 'same-origin', ...opt });
@@ -84,6 +86,7 @@
   let me = { signedIn: false };
   meP.then(m => { me = m; });
   window.MAGPYE_WEB = {
+    ready: meP.then(() => {}),
     form, get email() { return me.email || ''; }, get signedIn() { return !!me.signedIn; },
     signOut: () => '<button class="btn sm ghost" type="button" data-wsignout>Sign out</button>',
     esc,
