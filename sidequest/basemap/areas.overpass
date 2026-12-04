@@ -1,0 +1,9 @@
+[out:json][timeout:120];
+(
+ way["natural"="water"](53.47,-2.74,53.60,-2.41);
+ relation["natural"="water"](53.47,-2.74,53.60,-2.41);
+ way["leisure"~"^(park|nature_reserve|golf_course)$"](53.47,-2.74,53.60,-2.41);
+ way["landuse"~"^(forest)$"](53.47,-2.74,53.60,-2.41);
+ way["natural"="wood"](53.47,-2.74,53.60,-2.41);
+);
+out geom qt;

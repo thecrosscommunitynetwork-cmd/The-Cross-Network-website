@@ -1,0 +1,6 @@
+# Wigan Side Quest
+# Search engines and AI assistants are welcome to read and cite these pages.
+User-agent: *
+Allow: /
+
+Sitemap: https://wigan-side-quest.pages.dev/sitemap.xml

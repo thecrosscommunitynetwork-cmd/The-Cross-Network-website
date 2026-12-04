@@ -1,0 +1,69 @@
+// Checks the built site in sidequest/site/dist the way Cloudflare Pages would serve it.
+//   node sidequest/site/check.mjs
+// For every page in the sitemap it checks: it loads with the security headers on and no
+// script errors, it has a title, description, canonical, one h1 and social tags, its
+// structured data parses, and every link to this site works. It also checks the crawler
+// files and that the page makes no requests to other sites.
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const DIST = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist');
+const { chromium } = createRequire(import.meta.url)('playwright');
+const hdrs = {};
+fs.readFileSync(path.join(DIST, '_headers'), 'utf8').split('\n/fonts')[0].split('\n').slice(1).forEach(l => { const m = l.match(/^\s+([\w-]+):\s*(.+)$/); if (m) hdrs[m[1]] = m[2]; });
+const TYPES = { '.html': 'text/html; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.png': 'image/png', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.webmanifest': 'application/manifest+json' };
+const srv = http.createServer((q, r) => {
+  let f = decodeURIComponent(q.url.split(/[?#]/)[0]); if (f.endsWith('/')) f += 'index.html';
+  const p = path.join(DIST, f);
+  if (!p.startsWith(DIST) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404, { 'content-type': TYPES['.html'], ...hdrs }); return r.end(fs.readFileSync(path.join(DIST, '404.html'))); }
+  r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream', ...hdrs }); r.end(fs.readFileSync(p));
+}).listen(0);
+const BASE = 'http://localhost:' + srv.address().port;
+const SITE = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8').match(/Sitemap: (.+)\/sitemap\.xml/)[1];
+const urls = [...fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace(SITE, ''));
+
+const R = []; const log = (n, ok, info = '') => { R.push([n, ok ? 'PASS' : 'FAIL', info]); console.log(ok ? 'PASS' : 'FAIL', n, info); };
+const br = await chromium.launch(); const ctx = await br.newContext();
+const links = new Set(); const outside = new Set();
+for (const u of urls) {
+  const pg = await ctx.newPage(); const errs = [];
+  pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  pg.on('request', q => { if (!q.url().startsWith(BASE) && !q.url().startsWith('data:') && !q.url().startsWith('blob:')) outside.add(q.url()); });
+  const res = await pg.goto(BASE + u, { waitUntil: 'load' }); await pg.waitForTimeout(u === '/' ? 1500 : 100);
+  const info = await pg.evaluate(() => ({
+    title: document.title, desc: document.querySelector('meta[name=description]')?.content || '',
+    canon: document.querySelector('link[rel=canonical]')?.href || '', h1: [...document.querySelectorAll('h1')].filter(h => !h.closest('noscript')).length,
+    og: !!document.querySelector('meta[property="og:image"]') && !!document.querySelector('meta[property="og:title"]'),
+    lang: document.documentElement.lang, ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => s.textContent),
+    links: [...document.querySelectorAll('a[href^="/"]')].map(a => a.getAttribute('href')),
+    imgsNoAlt: [...document.querySelectorAll('img:not([alt])')].length,
+  }));
+  let ldOk = true; for (const t of info.ld) { try { const o = JSON.parse(t); if (!o['@context'] || !o['@type']) ldOk = false; } catch { ldOk = false; } }
+  info.links.forEach(l => links.add(l.split('#')[0]));
+  const bad = [res.status() === 200 ? '' : 'status ' + res.status(), info.title.length >= 10 && info.title.length <= 70 ? '' : 'title length ' + info.title.length,
+    info.desc.length >= 50 && info.desc.length <= 300 ? '' : 'description length ' + info.desc.length, info.canon === SITE + u ? '' : 'canonical ' + info.canon,
+    u === '/' || info.h1 === 1 ? '' : info.h1 + ' h1s', info.og ? '' : 'no social tags', info.lang === 'en-GB' ? '' : 'lang', ldOk && info.ld.length ? '' : 'structured data',
+    info.imgsNoAlt ? info.imgsNoAlt + ' images without alt' : '', errs.length ? 'errors: ' + errs.join(' | ').slice(0, 200) : ''].filter(Boolean);
+  log('page ' + u, !bad.length, bad.join('; ') || info.title);
+  await pg.close();
+}
+for (const l of links) { const r = await fetch(BASE + l); log('link ' + l, r.status === 200, String(r.status)); }
+for (const f of ['/robots.txt', '/sitemap.xml', '/llms.txt', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/og.png', '/fonts/PlusJakartaSans.ttf']) { const r = await fetch(BASE + f); log('file ' + f, r.status === 200, String(r.status)); }
+log('missing page gives 404', (await fetch(BASE + '/nope/')).status === 404);
+log('no requests to other sites', !outside.size, [...outside].slice(0, 5).join(' '));
+// the app: map, places and a deep link
+{
+  const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e => errs.push(e.message));
+  await pg.setViewportSize({ width: 390, height: 844 });
+  await pg.goto(BASE + '/#at-pier'); await pg.waitForTimeout(1500);
+  log('app deep link opens the place', (await pg.textContent('#peek')).includes('Wigan Pier Basin'));
+  await pg.screenshot({ path: path.join(DIST, '..', 'check-app.png') });
+  await pg.goto(BASE + '/#more'); await pg.waitForTimeout(300);
+  log('app links to the guide', !!(await pg.$('#v-more a[href="/places/"]')));
+  log('app has no script errors', !errs.length, errs.join(' | ').slice(0, 300));
+}
+await br.close(); srv.close();
+const fails = R.filter(r => r[1] === 'FAIL').length; console.log(`\n${R.length} checks, ${fails} failed`); process.exit(fails ? 1 : 0);

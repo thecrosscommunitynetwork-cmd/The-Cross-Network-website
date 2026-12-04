@@ -97,3 +97,35 @@ Added:
 - no contact details in the public record
 - an expired listing being hidden
 - a renewal starting from today
+
+## Follow-up 3: invoices, renewals, export, map layers, website
+
+**Business sign-up**
+1. The business sends its logo, website, description and business email ("More → Add your business").
+2. They see that an invoice will be emailed for £10 or £100.
+3. Admin approves. The listing waits under "Waiting for payment", with a "Copy invoice email" button.
+4. Admin presses "Paid" and the logo goes live.
+
+**Renewals due**
+- The list shows listings that run out in the next 30 days, or that ran out in the last 90.
+- Each has a reminder email to copy and one-tap renewals.
+
+**Export**
+- Members and businesses can be copied for Excel or Google Sheets.
+- Text that a spreadsheet could run as a formula is made safe.
+- If copying is blocked, a copy box is shown instead.
+
+**Fixed:** the admin business page didn't refresh after pressing Save.
+
+**Map**
+- The map can now draw roads, rail, rivers, canal, water, parks, and stations, police and hospital icons from OpenStreetMap data.
+- Pressing the location button now also says which road you're on.
+- Place deep links (`#at-<place>`) work.
+- **Waiting:** the map data download is blocked by the session network for now, so this layer is empty until `sidequest/basemap/build.py` is run.
+
+**Website:** `sidequest/site` builds a Cloudflare Pages site with the SEO, GEO and AEO pages.
+- `check.mjs`: 51 checks pass.
+- Lighthouse: SEO 100 on every page tested. Accessibility was 94 to 95 and Best Practices 93 to 100, before the fixes below.
+- Fixes since: marker labels, and footer link tap targets.
+
+**Tests:** `tests/flow.js` runs 120 checks, all passing.

@@ -155,14 +155,23 @@ await p.click('#bzGo');await p.waitForTimeout(200);log('biz-bad-web',(await p.te
 await p.fill('#bzWeb','www.pier-cafe.co.uk');await p.check('#bzHere');await p.check('input[name=bplan][value=year]');await p.click('#bzGo');
 for(let i=0;i<30&&!STORE['bizapps/visitor4'];i++)await p.waitForTimeout(100);await p.waitForTimeout(200);
 const app=STORE['bizapps/visitor4']?.apps?.[0];log('biz-app-saved',!!app&&app.web==='https://www.pier-cafe.co.uk'&&app.plan==='year'&&typeof app.lat==='number',JSON.stringify(app&&{web:app.web,plan:app.plan,lat:app.lat}));
-log('biz-no-stripe-msg',(await p.textContent('#bzPay')).includes('email you a secure payment link'),'');
+{const t=await p.textContent('#bzPay');log('biz-invoice-next-steps',t.includes('email an invoice for £100 (one year)')&&t.includes('alex@example.org')&&t.includes('goes live'),t.slice(0,140))}
 await p.screenshot({path:D+'/30-bizjoin.png'});
 await go('me');log('biz-account-waiting',(await p.textContent('#myBizBox')).includes('Waiting for approval'),'');
 // admin approve
 await as(true,'admin1');await go('admin');log('dash-biz-stat',(await p.textContent('#stats')).includes('Business applications'),'');
 await go('abiz');await p.waitForTimeout(300);log('abiz-app-shown',(await p.textContent('#bizApps')).includes('alex@example.org'),'');await p.screenshot({path:D+'/31-abiz.png'});
 await p.click('[data-bapp] button.btn:not(.ghost)');for(let i=0;i<20&&!STORE['biz/'+app.k];i++)await p.waitForTimeout(100);
-const bz=STORE['biz/'+app.k];log('biz-published',!!bz&&bz.paidUntil>new Date().toISOString().slice(0,10)&&!('email' in bz)&&!('contact' in bz),JSON.stringify(bz&&{paid:bz.paidUntil,web:bz.web}));
+let bz=STORE['biz/'+app.k];log('biz-approved-unpaid',!!bz&&bz.paidUntil===''&&!('email' in bz)&&!('contact' in bz),JSON.stringify(bz&&{paid:bz.paidUntil,web:bz.web}));
+await p.waitForTimeout(300);log('unpaid-listed',(await p.textContent('#bizUnpaid')).includes('Pier Cafe'),'');
+await go('admin');await p.waitForTimeout(200);log('dash-invoices-stat',/1\s*Invoices waiting/.test(await p.textContent('#stats')),'');
+await as(false,'visitor5');await go('business');log('unpaid-not-listed',!(await p.textContent('#bizList')).includes('Pier Cafe'),'');
+await as(false,'visitor4');await go('me');log('account-invoice-sent',(await p.textContent('#myBizBox')).includes('Invoice sent'),'');
+await as(true,'admin1');await go('abiz');await p.waitForTimeout(300);await p.evaluate(()=>{window.__clip=[];navigator.clipboard.writeText=t=>{window.__clip.push(t);return Promise.resolve()}});
+await p.click('#bizUnpaid [data-copytext]');await p.waitForTimeout(200);{const c=await p.evaluate(()=>window.__clip.pop()||'');log('invoice-email-text',c.includes('Amount due: £100.00')&&c.includes('Hello Alex')&&c.includes(app.k.toUpperCase()),c.slice(0,120))}
+await p.screenshot({path:D+'/31b-unpaid.png'});
+await p.click('#bizUnpaid [data-brenew][data-plan=year]');for(let i=0;i<20&&!STORE['biz/'+app.k].paidUntil;i++)await p.waitForTimeout(100);
+bz=STORE['biz/'+app.k];log('biz-published',bz.paidUntil>new Date().toISOString().slice(0,10),bz.paidUntil);await p.waitForTimeout(300);
 // stripe links
 await p.click('#v-abiz details summary');await p.fill('#stM','https://example.com/pay');await p.click('#stForm button');await p.waitForTimeout(200);log('stripe-rejects-non-stripe',(await p.textContent('#stMsg')).includes('Payment Links'),'');
 await p.fill('#stM','https://buy.stripe.com/test_month');await p.fill('#stY','https://buy.stripe.com/test_year');await p.click('#stForm button');await p.waitForTimeout(300);log('stripe-saved',STORE['content/site']?.stripeY==='https://buy.stripe.com/test_year'&&!!STORE['content/site']?.privacy,'');
@@ -182,6 +191,30 @@ await as(true,'admin1');await go('abiz');await p.waitForTimeout(300);await p.cli
 log('biz-renew-from-today',STORE['biz/'+app.k].paidUntil>new Date().toISOString().slice(0,10),STORE['biz/'+app.k].paidUntil);
 await p.click('[data-bhide]');await p.waitForTimeout(400);
 await as(false,'visitor5');await go('business');log('biz-hidden',!(await p.textContent('#bizList')).includes('Pier Cafe'),'');
+// renewals due + export
+{const d=new Date(Date.now()+10*864e5),iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+await as(true,'admin1');await go('abiz');await p.waitForTimeout(300);await p.click('#bizAll details summary');await p.click('[data-bhide]');await p.waitForTimeout(300);
+await p.fill('[data-bedit] input[name=paid]',iso);await p.click('[data-bedit] button.btn:not(.ghost)');for(let i=0;i<20&&STORE['biz/'+app.k].paidUntil!==iso;i++)await p.waitForTimeout(100);
+await p.waitForTimeout(300);const due=await p.textContent('#bizDue');log('renewal-due-listed',due.includes('Pier Cafe')&&/Runs out in (9|10) days/.test(due),due.slice(0,120));
+await p.screenshot({path:D+'/34-renewals.png'});
+await p.evaluate(()=>{window.__clip=[];navigator.clipboard.writeText=t=>{window.__clip.push(t);return Promise.resolve()}});
+await p.click('#bizDue [data-copytext]');await p.waitForTimeout(200);let c=await p.evaluate(()=>window.__clip.pop()||'');
+log('reminder-email-text',c.includes('Pier Cafe')&&c.includes('https://buy.stripe.com/test_year')&&c.includes('Hello Alex'),c.slice(0,160));
+await p.click('[data-csv=biz]');await p.waitForTimeout(200);c=await p.evaluate(()=>window.__clip.pop()||'');const ln=c.split('\n');
+log('biz-export',ln.length===2&&ln[0].startsWith('Business\tType\tStatus')&&ln[1].includes('Pier Cafe')&&ln[1].includes('alex@example.org')&&ln[1].split('\t').length===14,JSON.stringify(ln[1]||''));
+await p.click('#bizDue [data-brenew][data-plan=year]');for(let i=0;i<20&&STORE['biz/'+app.k].paidUntil===iso;i++)await p.waitForTimeout(100);log('renew-from-due',STORE['biz/'+app.k].paidUntil>iso,STORE['biz/'+app.k].paidUntil);
+await go('admin');await p.waitForTimeout(200);log('dash-renewals-stat',(await p.textContent('#stats')).includes('Renewals due'),'');
+await go('members');await p.waitForTimeout(300);await p.evaluate(()=>{window.__clip=[];navigator.clipboard.writeText=t=>{window.__clip.push(t);return Promise.resolve()}});
+await p.click('[data-csv=mem]');await p.waitForTimeout(200);c=await p.evaluate(()=>window.__clip.pop()||'');const ml=c.split('\n');
+log('members-export',ml[0].startsWith('Name\tEmail\tTeam')&&ml.length>2&&ml.slice(1).every(r=>r.split('\t').length===11),ml.length+' rows');
+await p.selectOption('#mF','mkt');await p.click('[data-csv=mem]');await p.waitForTimeout(200);c=await p.evaluate(()=>window.__clip.pop()||'');
+log('members-export-marketing-only',c.split('\n').slice(1).every(r=>r.split('\t')[8]==='Yes'),c.split('\n').length-1+' rows');
+await p.evaluate(()=>{navigator.clipboard.writeText=()=>Promise.reject(new Error('blocked'))});await p.click('[data-csv=mem]');await p.waitForTimeout(200);
+log('export-fallback-box',(await p.inputValue('#csvDlg textarea')).startsWith('Name\tEmail'),'');await p.screenshot({path:D+'/35-export-fallback.png'});await p.click('[data-csvclose]');
+log('export-fallback-closes',!(await p.$('#csvDlg')),'');
+await go('abiz');await p.waitForTimeout(300);if(!(await p.isVisible('[data-bedit] input[name=name]')))await p.click('#bizAll details summary');await p.fill('[data-bedit] input[name=name]','=HYPERLINK("x")');await p.click('[data-bedit] button.btn:not(.ghost)');for(let i=0;i<20&&!String(STORE['biz/'+app.k].name).startsWith('=');i++)await p.waitForTimeout(100);
+await p.evaluate(()=>{window.__clip=[];navigator.clipboard.writeText=t=>{window.__clip.push(t);return Promise.resolve()}});await p.click('[data-csv=biz]');await p.waitForTimeout(200);c=await p.evaluate(()=>window.__clip.pop()||'');
+log('export-formula-safe',c.split('\n')[1].startsWith("'=HYPERLINK"),c.split('\n')[1].slice(0,40));}
 
 // desktop
 await p.setViewportSize({width:1280,height:800});await as(true,'admin1');for(const v of ['map','explore','heritage','admin','review','members','business','abiz']){await go(v);await p.screenshot({path:D+'/d-'+v+'.png'})}

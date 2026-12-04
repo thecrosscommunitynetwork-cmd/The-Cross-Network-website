@@ -15,7 +15,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0e1112);--sf:light-dark(#f4f5f3,#171b1c);--sf2:light-dark(#eceeea,#20262a);--ink:light-dark(#14181a,#eef1ef);--mut:light-dark(#5b6462,#a3adab);--line:light-dark(#e2e5e1,#2a3134);
 --acc:light-dark(#b3261e,#e5533f);--ok:light-dark(#1f7a4d,#5cc98a);--warn:light-dark(#9a6a00,#e2b34a);--bad:light-dark(#b3261e,#ff7a63);
---land:light-dark(#eef0ea,#1a1f1e);--park:light-dark(#cfe2c5,#1f3227);--park2:light-dark(#b9d4ad,#26402f);--water:light-dark(#a7cde6,#1d3a4f);--build:light-dark(#e2ddd5,#2a2f31)}
+--land:light-dark(#eef0ea,#1a1f1e);--park:light-dark(#cfe2c5,#1f3227);--park2:light-dark(#b9d4ad,#26402f);--water:light-dark(#a7cde6,#1d3a4f);--build:light-dark(#e2ddd5,#2a2f31);--rd:light-dark(#ffffff,#3a4143);--rdc:light-dark(#cdc8bc,#262b2d);--rdy:light-dark(#fbe6a2,#5c5233);--rdyc:light-dark(#d9bc66,#3b3423);--rdm:light-dark(#f4b6a2,#6b3f33);--rdmc:light-dark(#c98670,#432820);--rail:light-dark(#6f6a62,#8a857c);--lbl:light-dark(#3d3a35,#d9d6cf);--halo:light-dark(#ffffffd9,#14181ad9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
@@ -50,6 +50,16 @@ nav.tabs a[aria-current=page]{color:var(--acc)}
 .dot{position:absolute;top:6px;left:calc(50% + 8px);background:var(--acc);color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:0 5px;line-height:16px}
 @media(min-width:1180px){nav.tabs{position:fixed;top:env(safe-area-inset-top);right:var(--hr,150px);height:56px;border:0;background:none;display:flex;gap:4px;padding:0;align-items:center}
  nav.tabs a{flex-direction:row;font-size:15px;min-height:40px;padding:8px 14px;border-radius:99px;gap:8px}nav.tabs a svg{width:19px;height:19px}nav.tabs a[aria-current=page]{background:var(--sf)}.dot{position:static}body.adm nav.tabs a{color:#c9d0ce}body.adm nav.tabs a[aria-current=page]{background:rgba(255,255,255,.14);color:#fff}}
+#mapSvg path{vector-effect:non-scaling-stroke;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#mapSvg .ag{fill:var(--park);stroke:none}#mapSvg .af{fill:var(--park2);stroke:none}#mapSvg .aw{fill:var(--water);stroke:none}
+#mapSvg .wk{stroke:var(--water);stroke-width:calc(1.2px*var(--k))}#mapSvg .wv{stroke:var(--water);stroke-width:calc(3px*var(--k))}#mapSvg .wc{stroke:var(--water);stroke-width:calc(4px*var(--k))}
+#mapSvg .cr,#mapSvg .ce{stroke:var(--rdc)}#mapSvg .fr,#mapSvg .fe{stroke:var(--rd)}#mapSvg .cs,#mapSvg .cp,#mapSvg .ct{stroke:var(--rdyc)}#mapSvg .fs,#mapSvg .fp,#mapSvg .ft{stroke:var(--rdy)}#mapSvg .cm{stroke:var(--rdmc)}#mapSvg .fm{stroke:var(--rdm)}
+#mapSvg .cr{stroke-width:calc(2.6px*var(--k))}#mapSvg .fr{stroke-width:calc(1.6px*var(--k))}#mapSvg .ce{stroke-width:calc(3.4px*var(--k))}#mapSvg .fe{stroke-width:calc(2.2px*var(--k))}
+#mapSvg .cs{stroke-width:calc(4.2px*var(--k))}#mapSvg .fs{stroke-width:calc(2.8px*var(--k))}#mapSvg .cp,#mapSvg .ct{stroke-width:calc(5px*var(--k))}#mapSvg .fp,#mapSvg .ft{stroke-width:calc(3.4px*var(--k))}#mapSvg .cm{stroke-width:calc(6px*var(--k))}#mapSvg .fm{stroke-width:calc(4.2px*var(--k))}
+#mapSvg .rl{stroke:var(--rail);stroke-width:calc(2.2px*var(--k))}#mapSvg .rl2{stroke:var(--land);stroke-width:calc(1.1px*var(--k));stroke-dasharray:6 6;stroke-linecap:butt}
+#mapSvg text{fill:var(--lbl);stroke:var(--halo);paint-order:stroke;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:600;dominant-baseline:central}#mapSvg .tw{fill:#1f5f8a;font-style:italic}
+#mapSvg .zr,#mapSvg .zk,#mapSvg .le,#mapSvg .lr{display:none}#mapSvg.z1 .zk,#mapSvg.z2 .zr,#mapSvg.z2 .zk,#mapSvg.z3 .le,#mapSvg.z2 .le{display:inline}#mapSvg.z3 .lr{display:inline}#mapSvg.z0 .lm,#mapSvg.z1 .lm{display:none}
+.mk.osm{width:24px;height:24px;margin:-12px 0 0 -12px}.mk.osm svg{display:block}
 #mapBox{position:absolute;inset:0;overflow:hidden;touch-action:none;background:var(--land);cursor:grab}
 #mapBox.placing{cursor:crosshair}
 #mapSvg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -236,6 +246,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
     <a href="#me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><div>Your account<span>Membership, messages, your posts and the leaderboard</span></div></a>
     <a href="#review" id="revLink" class="hide"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><div>Review queue <b id="revN" class="dot" style="position:static">0</b><span>Approve or reject posts before they go public</span></div></a>
     <a href="#business"><svg viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v2a3 3 0 0 1-5.3 2 3 3 0 0 1-5.4 0A3 3 0 0 1 4 11zM5 13v7h14v-7M10 20v-4h4v4"/></svg><div>Local businesses<span>Places to eat, shop and stay, and how to list yours</span></div></a>
+    <a href="#bizjoin"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M12 10v6M9 13h6"/></svg><div>Add your business<span>Your logo, website and description on the map, from £10 a month</span></div></a>
     <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div>About<span>Who runs this and how to take part safely</span></div></a>
     <a href="#privacy"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div>Privacy policy<span>What we collect, why, and your rights</span></div></a>
   </div>
@@ -329,6 +340,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
   <h1>Members</h1>
   <p class="lede">Everyone who has posted, reacted, reported or scored. Message someone, or suspend an account while you look into a concern.</p>
   <div class="row" style="margin:12px 0"><input id="mQ" placeholder="Search name, email or team" style="max-width:360px"><select id="mF" style="width:auto"><option value="">Everyone</option><option value="susp">Suspended</option><option value="mkt">Agreed to marketing emails</option></select></div>
+  <div class="row" style="margin:0 0 12px"><button type="button" class="btn sm ghost" data-csv="mem">Copy this list for Excel or Google Sheets</button><span class="note">Copies the people shown, so pick "Agreed to marketing emails" first for a mailing list.</span></div>
   <div id="memList"></div>
 </div></section>
 
@@ -338,13 +350,14 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
   <p class="lede" id="tBiz"></p>
   <div class="row" style="margin:14px 0"><input id="bQ" placeholder="Search businesses" style="max-width:320px" aria-label="Search businesses"><select id="bT" style="width:auto" aria-label="Type of business"></select></div>
   <div id="bizList" class="list"></div>
-  <div class="card" style="margin-top:20px"><h3>List your business</h3><p class="note" style="margin-top:4px">Put your logo, website and a short description on the Wigan Side Quest map and business page, in front of people exploring the town.</p><p style="margin:10px 0"><b>£10 a month</b> or <b>£100 a year</b> (two months free).</p><a class="btn sm" href="#bizjoin">List your business</a></div>
+  <div class="card" style="margin-top:20px"><h3>List your business</h3><p class="note" style="margin-top:4px">Put your logo, website and a short description on the Wigan Side Quest map and business page, in front of people exploring the town.</p><p style="margin:10px 0"><b>£10 a month</b> or <b>£100 a year</b> (two months free). Send your details, we email you an invoice, and your logo goes live once it's paid.</p><a class="btn sm" href="#bizjoin">Add your business</a></div>
 </div></section>
 
 <section id="v-bizjoin" class="view hide"><div class="page" style="max-width:640px">
   <a href="#business" class="note">← Local businesses</a>
-  <h1 style="margin-top:6px">List your business</h1>
-  <p class="lede">We check every listing before it goes live. Once it's approved and paid, it appears on the map and the business page.</p>
+  <h1 style="margin-top:6px">Add your business</h1>
+  <p class="lede">Put your logo, website and a short description on the Wigan Side Quest map.</p>
+  <ol class="steps" style="margin:14px 0 0;padding-left:22px;line-height:1.6"><li><b>Send your details</b> using the form below.</li><li><b>We check your listing</b> and email an invoice to your business email: £10 for a month or £100 for a year.</li><li><b>Pay the invoice</b>, and your logo goes live on the map and the business page.</li></ol>
   <div id="bzSusp"></div>
   <form class="f" id="bzForm" style="margin-top:16px" novalidate>
     <fieldset style="border:1px solid var(--line);border-radius:12px;padding:10px 12px"><legend style="font-weight:600;font-size:14px">Plan</legend>
@@ -359,14 +372,14 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
     <div id="bzLogoPrev"></div>
     <label class="tick"><input type="checkbox" id="bzHere"> I'm at the business now: put the map pin where I am.</label>
     <p class="note" style="margin-top:-6px">If not, we'll place the pin from your address.</p>
-    <h3 style="margin-top:8px">Your contact details</h3><p class="note" style="margin-top:-6px">Not shown publicly. We use them about your listing and payments.</p>
+    <h3 style="margin-top:8px">Your contact details</h3><p class="note" style="margin-top:-6px">Not shown publicly. We use them to send your invoice and to contact you about your listing.</p>
     <label>Your name<input id="bzCN" maxlength="60" autocomplete="name"></label>
-    <label>Email<input id="bzCE" type="email" maxlength="120" autocomplete="email"></label>
+    <label>Business email <span class="note" style="font-weight:400">(your invoice goes here)</span><input id="bzCE" type="email" maxlength="120" autocomplete="email"></label>
     <label>Phone (optional)<input id="bzCP" type="tel" maxlength="30" autocomplete="tel"></label>
     <details class="ed"><summary>Listing terms</summary><ul id="tBizTerms" style="padding-left:20px;margin:10px 0 0"></ul></details>
     <label class="tick"><input type="checkbox" id="bz1"> I own or manage this business, or I'm allowed to list it.</label>
     <label class="tick"><input type="checkbox" id="bz2"> I agree to the listing terms and the <a href="#privacy">privacy policy</a>.</label>
-    <button class="btn" id="bzGo">Send for approval</button><p class="msg" id="bzMsg" aria-live="polite"></p>
+    <button class="btn" id="bzGo">Send my listing</button><p class="msg" id="bzMsg" aria-live="polite"></p>
     <div id="bzPay"></div>
   </form>
 </div></section>
@@ -375,10 +388,13 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
   <h1>Businesses</h1>
   <p class="lede">Approve applications, set how long each listing is paid for, and manage live listings. A listing shows on the map until its paid-until date.</p>
   <details class="ed"><summary>Payments with Stripe</summary><form class="f" id="stForm" style="margin-top:12px">
-    <p class="note">When you're ready, create two Payment Links in your Stripe dashboard: a £10 monthly subscription and a £100 yearly one. Paste them here. Applicants then get a Pay button, and you confirm each payment in Stripe before setting the paid-until date. Until then, applicants are told you'll email them a payment link.</p>
+    <p class="note">Two ways to invoice through Stripe: create an invoice in Stripe (Invoices → Create) to the business email, and Stripe emails it for you; or create two Payment Links, a £10 monthly one and a £100 yearly one, and paste them here, so they go into the invoice email you copy from this page. Either way, check the payment in Stripe, then press Paid under Waiting for payment.</p>
     <label>Monthly link (£10)<input id="stM" maxlength="200" placeholder="https://buy.stripe.com/..."></label>
     <label>Yearly link (£100)<input id="stY" maxlength="200" placeholder="https://buy.stripe.com/..."></label>
     <div class="row"><button class="btn sm">Save payment links</button><span class="msg" id="stMsg"></span></div></form></details>
+  <h2 style="margin-top:20px">Waiting for payment</h2><p class="note">Approved listings whose invoice isn't paid yet. Send the invoice (or a Stripe invoice to their email), then mark it paid to put the logo live.</p><div id="bizUnpaid"></div>
+  <h2 style="margin-top:20px">Renewals due</h2><p class="note">Live listings that run out in the next 30 days, and ones that ran out in the last 90.</p><div id="bizDue"></div>
+  <div class="row" style="margin:14px 0 0"><button type="button" class="btn sm ghost" data-csv="biz">Copy all businesses for Excel or Google Sheets</button></div>
   <h2 style="margin-top:20px">Applications</h2><div id="bizApps"></div>
   <h2 style="margin-top:24px">Listings</h2><div id="bizAll"></div>
 </div></section>
@@ -473,7 +489,7 @@ const DEF={explore:'Places worth the trip, from quest sites to museums, parks an
  privacy:"## Privacy policy\n\nLast updated 4 December 2026.\n\n## Who we are\n\nWigan Side Quest is run by The Cross Community Network CIC (\"we\" or \"us\"), a community interest company registered with the Information Commissioner's Office (ICO registration number [add number]). We decide how the information described here is used, which makes us the data controller. You can contact us at [add email address].\n\n## What we collect\n\n- Your account: the sign-in identity the app gives us, so we can link your posts, points, reactions, reports and messages to you.\n- When you share something: your name, your email address, whether you're 16 or over and, for under 16s, the accompanying adult's name, email address and agreement.\n- Your photos and what you write with them.\n- Photo details: when the photo was taken, the camera or phone used and any location saved in the photo. We use these to check that photos are genuine. Only our moderators see the camera and location details: they're removed from the photo before anyone else sees it. You'll see the date and time, and a quick check of whether the photo is suitable.\n- Your location when you collect a quest point, send a photo from a place or suggest a new place.\n- Your reactions, reports, points, team name and messages between you and us.\n- How the app is used, such as which pages and features people use.\n\n## How we use it\n\n- To run the app: show approved posts, keep scores and the leaderboard, and run competitions and partner jobs.\n- To check every post before it appears and to keep the app safe.\n- To monitor how the app is used so we can fix problems, improve it and plan new features.\n- To contact you about your posts, competition entries, partner jobs or your account.\n- To email you news, competitions and future promotions, but only if you tick the box to agree. You can unsubscribe at any time.\n- To use your photo on our social media and in our marketing, credited to your first name, but only if you tick the box to agree.\n\n## Our lawful reasons\n\nUnder UK data protection law we rely on your consent (for marketing emails, for using your photo in marketing, and for an adult's agreement for under 16s), on our legitimate interests in running, protecting and improving a community app, and on our legal obligations and the protection of people's vital interests where there is a safeguarding concern.\n\n## What other people can see\n\nApproved posts show the photo, your first name, what you wrote and the place. Your email address, the adult's details, the photo's camera and location details and your exact location are never shown publicly.\n\n## Inappropriate content and safeguarding\n\nWe remove any photo or post we judge inappropriate. Where something raises a safeguarding, child protection, wellbeing or mental health concern, or may involve a crime, we may pass the content and the relevant details to the appropriate third party, such as the police, the local authority's safeguarding team or a health service. We share only what's needed to keep people safe.\n\n## Account suspension\n\nIf we're looking into a concern, we may suspend your account while the investigation takes place. While it's suspended your account is frozen: you can't post, react, or delete or change your posts and details, so that the information is kept for the investigation. You can still read and browse the rest of the app, so information stays accessible. We'll let you know when the investigation has finished. If you ask us to delete information during an investigation, we'll deal with the request when it ends, as the law allows.\n\n## Who we share information with\n\n- The companies that host the app and store its data and photos for us, who act only on our instructions.\n- The third parties described under \"Inappropriate content and safeguarding\", when needed.\n- We never sell your information.\n\n## How long we keep it\n\n- Approved posts and photos: while they're in the app, or until you ask us to remove them.\n- Rejected or withdrawn submissions: up to 12 months.\n- Our marketing email list: until you unsubscribe.\n- Information about a safeguarding concern or investigation: as long as it's needed and the law requires.\n\n## Children\n\nUnder 16s can take part only with an adult who is with them and who gives their name, email address and agreement.\n\n## Your rights\n\nYou can ask to see the information we hold about you, correct it, delete it, limit or object to how we use it, or get a copy of it. You can withdraw your consent at any time. Contact us at [add email address]. If you're unhappy with how we've handled your information, you can complain to the Information Commissioner's Office at ico.org.uk or on 0303 123 1113.\n\n## Changes to this policy\n\nWe'll update this policy when the app changes and show the date at the top.",
  share:'',
  biz:'Independent places to eat, drink, shop and stay in and around Wigan. Every listing is checked by us.',
- bizterms:["Listings cost \u00a310 a month or \u00a3100 a year. The price includes VAT if VAT applies.", "We check every listing before it goes live, and may ask you to change it.", "Your listing shows on the map and the business page while it's paid up. If a payment stops, the listing is hidden until you renew.", "Monthly listings can be cancelled at any time and run to the end of the month you've paid for. We don't refund part months or part years.", "Your logo, words and website must be yours to use, accurate and suitable for all ages.", "We may remove a listing that breaks these terms, misleads people or attracts complaints, and will tell you why.", "Being listed isn't an endorsement by The Cross Community Network CIC."],
+ bizterms:["Listings cost \u00a310 a month or \u00a3100 a year. The price includes VAT if VAT applies.", "Once we've checked your listing, we email an invoice to the business email you give us. Your listing goes live when the invoice is paid.", "We check every listing before it goes live, and may ask you to change it.", "Your listing shows on the map and the business page while it's paid up. If a payment stops, the listing is hidden until you renew.", "Monthly listings can be cancelled at any time and run to the end of the month you've paid for. We don't refund part months or part years.", "Your logo, words and website must be yours to use, accurate and suitable for all ages.", "We may remove a listing that breaks these terms, misleads people or attracts complaints, and will tell you why.", "Being listed isn't an endorsement by The Cross Community Network CIC."],
  rules:['Each competition runs for one calendar month with its own theme.','Photos must be your own, taken in the Wigan borough during that month.','Every entry is checked before it appears. Entries that break the photo rules are removed.','A judging panel picks the winner for creativity, quality and fit with the theme. This is a competition of skill, not a draw.','Entry is per photo: pay the entry fee, or enter free as a member.','Under 16s may enter only with the adult who is with them agreeing.','The winner is contacted by email and the prize paid within 30 days.']};
 let CONTENT={};
 const txt=k=>typeof CONTENT[k]==='string'&&CONTENT[k].trim()?CONTENT[k]:DEF[k];
@@ -504,7 +520,7 @@ const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({team:S.team,sta
 let db=null,user=null,uid=null,assets=null,isAdmin=false;
 let comps=[],posts=[],jobs=[],reviews={},inbox=[],placeFix={},board=[],extra=[],allSubs=[];
 let biz=[],myBiz=[],allBizApps=[],rxAll={},myRx={},myFlags=[],allFlags=[],fres={},myMsgs=[],allMsgs={},suspended=null,suspMap={},memFocus=null,storyIdx=-1;
-const layers={quest:true,heritage:true,nature:true,museum:true,community:true,photos:true,jobs:true,biz:true};
+const layers={osm:true,quest:true,heritage:true,nature:true,museum:true,community:true,photos:true,jobs:true,biz:true};
 const fixd=p=>Object.assign({},p,placeFix[p.id]||{});
 const vis=p=>!p.hidden;
 const todayIso=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -534,6 +550,23 @@ function illo(k,seed0){let s=(seed0||1)*7919%2147483647||1;const r=()=>(s=s*1680
 const latestPhoto=id=>{const o=posts.find(x=>x.place===id&&safeUrl(x.img));return o?safeUrl(o.img):''};
 const picFor=(p,i)=>{if(p.cat==='biz'){const u=safeUrl(p.img);return u?'<img src="'+esc(u)+'" alt="" loading="lazy" style="object-fit:contain;background:#fff;padding:6px">':illo('park',i||3)}const u=latestPhoto(p.id)||safeUrl(p.img);return u?'<img src="'+esc(u)+'" alt="" loading="lazy">':illo(p.il||'park',i||p.id.length)};
 
+const BASE=/*BASEMAP*/{"l":[],"a":[],"n":[],"p":[]}/*ENDBASEMAP*/;
+const OSMK={train:['Train station','#14181a','M7 4h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM5 10h14M9 16l-2 3M15 16l2 3'],bus:['Bus station','#0f766e','M6 4h12a1 1 0 0 1 1 1v11H5V5a1 1 0 0 1 1-1zM5 10h14M8 16v2M16 16v2'],police:['Police station','#1d4ed8','M12 3l7 3v5c0 4-3 7-7 9-4-2-7-5-7-9V6z'],hospital:['Hospital','#b91c1c','M12 6v12M6 12h12'],fire:['Fire station','#c2410c','M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-4 2-5 0 2 1 3 2 3 0-3 0-5 1-8z'],library:['Library','#7c3aed','M5 5h5a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H5zM19 5h-5a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h5z'],townhall:['Town hall','#57534e','M4 9l8-5 8 5M6 10v7M10 10v7M14 10v7M18 10v7M4 19h16'],toilets:['Public toilets','#0369a1','M8 4v0M16 4v0M6 8h4l-1 6H7zM8 14v5M14 8h4l1 7h-6zM16 15v4']};
+const osmMin={train:.05,bus:.08,hospital:.08,police:.12,fire:.2,townhall:.2,library:.2,toilets:.45};
+function decP(a,i){let x=0,y=0,d='';for(let n=0;i<a.length;i+=2,n++){x+=a[i];y+=a[i+1];d+=(n?'L':'M')+x+' '+y}return d}
+function decPts(a,i){const o=[];let x=0,y=0;for(;i<a.length;i+=2){x+=a[i];y+=a[i+1];o.push(x,y)}return o}
+const baseSvg=(()=>{if(!BASE.l.length)return '';const L={},A={};BASE.a.forEach(a=>(A[a[0]]=A[a[0]]||[]).push(decP(a,1)+'Z'));BASE.l.forEach(l=>(L[l[0]]=L[l[0]]||[]).push(decP(l,2)));
+  const P=(c,cls,extra)=>L[c]?'<path class="'+cls+'"'+(extra||'')+' d="'+L[c].join('')+'"/>':'';let g='';
+  ['g','f','w'].forEach(c=>{if(A[c])g+='<path class="a'+c+'" d="'+A[c].join('')+'"/>'});
+  g+=P('k','wk zk')+P('v','wv')+P('c','wc');
+  g+=P('r','cr zr')+P('e','ce')+P('s','cs')+P('p','cp')+P('t','ct')+P('m','cm');g+=P('r','fr zr')+P('e','fe')+P('s','fs')+P('p','fp')+P('t','ft')+P('m','fm');
+  g+=P('l','rl')+P('l','rl2');
+  let d='',t='';BASE.n.forEach((i,j)=>{const l=BASE.l[i],c=l[0],tier=c==='r'?'lr':c==='e'||c==='s'?'le':'lm';d+='<path id="bl'+j+'" d="'+decP(l,2)+'"/>';t+='<text class="'+tier+(/[vc]/.test(c)?' tw':'')+'"><textPath href="#bl'+j+'" startOffset="50%" text-anchor="middle">'+esc(l[1])+'</textPath></text>'});
+  return g+'<defs>'+d+'</defs><g id="gLbl">'+t+'</g>'})();
+const NAMED=BASE.l.filter(l=>l[1]&&/[mtpser]/.test(l[0])).map(l=>[l[1],decPts(l,2)]);
+function roadAt(lat,lng){const x=wx(lng),y=wy(lat),lim=35/mPerPx(lat);let best=lim,nm='';
+  NAMED.forEach(([n,q])=>{for(let i=0;i+3<q.length;i+=2){const ax=q[i],ay=q[i+1],bx=q[i+2],by=q[i+3];if(Math.min(ax,bx)>x+best||Math.max(ax,bx)<x-best||Math.min(ay,by)>y+best||Math.max(ay,by)<y-best)continue;
+    const dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy,u=L?Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/L)):0,d=Math.hypot(ax+u*dx-x,ay+u*dy-y);if(d<best){best=d;nm=n}}});return nm}
 const box=$('mapBox'),svg=$('mapSvg'),pins=$('pins');
 let cx=wx(-2.615),cy=wy(53.531),sc=.55,tiles=null,fitted=false,followed=false,sel=null;
 const W=()=>box.clientWidth,H=()=>box.clientHeight;
@@ -541,6 +574,7 @@ const toScreen=(x,y)=>[(x-cx)*sc+W()/2,(y-cy)*sc+H()/2];
 const toWorld=(sx,sy)=>[(sx-W()/2)/sc+cx,(sy-H()/2)/sc+cy];
 const ground=(()=>{let s=1;const r=()=>(s=s*16807%2147483647)/2147483647;
   const x0=wx(-2.75),x1=wx(-2.40),y0=wy(53.59),y1=wy(53.46);let g='<rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'" fill="var(--land)"/>';
+  if(BASE.l.length)return g;
   for(let i=0;i<120;i++)g+='<circle cx="'+(x0+r()*(x1-x0)|0)+'" cy="'+(y0+r()*(y1-y0)|0)+'" r="'+(40+r()*160|0)+'" fill="var(--park)" opacity=".35"/>';
   QUEST.concat(POIS).forEach(p=>{const x=wx(p.lng),y=wy(p.lat);
     if(p.il==='water')g+='<ellipse cx="'+x+'" cy="'+(y+20)+'" rx="150" ry="70" fill="var(--water)"/><ellipse cx="'+(x+170)+'" cy="'+(y-10)+'" rx="80" ry="44" fill="var(--water)"/>';
@@ -557,15 +591,21 @@ function tileLayer(){const tz=Math.max(11,Math.min(18,Math.round(Z+Math.log2(sc)
     s+='<image href="https://tile.openstreetmap.org/'+tz+'/'+tx+'/'+ty+'.png" x="'+tx*sz+'" y="'+ty*sz+'" width="'+(sz+.5)+'" height="'+(sz+.5)+'"/>';return s}
 function drawMap(){const w=W(),h=H();if(!w||!h)return;if(!fitted)fit();
   svg.setAttribute('viewBox',(cx-w/2/sc)+' '+(cy-h/2/sc)+' '+(w/sc)+' '+(h/sc));
-  let s=tiles?tileLayer():ground;
+  if(!svg.firstChild)svg.innerHTML='<g id="gBase">'+ground+baseSvg+'</g><g id="gOv"></g>';
+  const zc='z'+(sc<.08?0:sc<.2?1:sc<.6?2:3);if(svg.getAttribute('class')!==zc)svg.setAttribute('class',zc);svg.style.setProperty('--k',Math.max(.6,Math.min(2.4,Math.sqrt(sc/.25))).toFixed(2));
+  const lg=$('gLbl');if(lg){lg.setAttribute('font-size',(12/sc).toFixed(2));lg.setAttribute('stroke-width',(3/sc).toFixed(2))}
+  $('gBase').style.display=tiles?'none':'';
+  let s=tiles?tileLayer():'';
   if(layers.quest)quests().forEach(p=>{s+='<circle cx="'+wx(p.lng)+'" cy="'+wy(p.lat)+'" r="'+(REACH/mPerPx(p.lat))+'" fill="#b3261e" fill-opacity=".08" stroke="#b3261e" stroke-opacity=".5" stroke-width="'+(1.5/sc)+'" stroke-dasharray="'+(6/sc)+' '+(5/sc)+'"/>'});
   if(S.me)s+='<circle cx="'+wx(S.me.lng)+'" cy="'+wy(S.me.lat)+'" r="'+(REACH/mPerPx(S.me.lat))+'" fill="#2a6fdb" fill-opacity=".1" stroke="#2a6fdb" stroke-opacity=".6" stroke-width="'+(1.5/sc)+'"/>';
-  svg.innerHTML=s;drawPins()}
-const qMark=(p,i)=>{const got=S.stamps[p.id];return '<svg width="38" height="46" viewBox="0 0 38 46"><path d="M19 45C15 37 3 31 3 19a16 16 0 1 1 32 0c0 12-12 18-16 26z" fill="'+(got?'#14181a':'#b3261e')+'" stroke="#fff" stroke-width="2.5"/><text x="19" y="24.5" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="15" fill="#fff">'+(got?'✓':i+1)+'</text></svg>'};
-const pMark=p=>'<svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#fff" stroke="'+CATS[p.cat].c+'" stroke-width="3"/><circle cx="13" cy="13" r="4.5" fill="'+CATS[p.cat].c+'"/></svg>';
+  $('gOv').innerHTML=s;drawPins()}
+const qMark=(p,i)=>{const got=S.stamps[p.id];return '<svg width="38" height="46" viewBox="0 0 38 46" aria-hidden="true"><path d="M19 45C15 37 3 31 3 19a16 16 0 1 1 32 0c0 12-12 18-16 26z" fill="'+(got?'#14181a':'#b3261e')+'" stroke="#fff" stroke-width="2.5"/><text x="19" y="24.5" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="15" fill="#fff">'+(got?'✓':i+1)+'</text></svg>'};
+const pMark=p=>'<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#fff" stroke="'+CATS[p.cat].c+'" stroke-width="3"/><circle cx="13" cy="13" r="4.5" fill="'+CATS[p.cat].c+'"/></svg>';
 function drawPins(){let h='';const lab=sc>.45;
   if(layers.photos&&sc>.4)posts.forEach(o=>{if(typeof o.lat!=='number')return;const [x,y]=toScreen(wx(o.lng),wy(o.lat)),u=safeUrl(o.img);h+='<button class="ph" data-post="'+esc(o.id)+'" style="left:'+x+'px;top:'+y+'px;'+(u?'background-image:url(&quot;'+esc(u)+'&quot;)':'')+'" aria-label="Photo: '+esc(o.title)+'"></button>'});
   POIS.map(fixd).concat(extra.map(fixd)).filter(vis).concat(bizPlaces()).forEach(p=>{if(!layers[p.cat]||!CATS[p.cat])return;const [x,y]=toScreen(wx(p.lng),wy(p.lat));h+='<button class="mk poi'+(sel===p.id?' sel':'')+'" data-place="'+p.id+'" style="left:'+x+'px;top:'+y+'px" aria-label="'+esc(p.name)+'">'+pMark(p)+(lab||sel===p.id?'<span class="lb">'+esc(p.name)+'</span>':'')+'</button>'});
+  if(layers.osm)BASE.p.forEach((q,i)=>{const K=OSMK[q[0]];if(!K||sc<osmMin[q[0]])return;const [x,y]=toScreen(q[2],q[3]);if(x<-40||y<-40||x>W()+40||y>H()+40)return;
+    h+='<button class="mk osm" data-osm="'+i+'" style="left:'+x+'px;top:'+y+'px" aria-label="'+esc(K[0]+(q[1]?': '+q[1]:''))+'"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="'+K[1]+'" stroke="#fff" stroke-width="1.5"/><path d="'+K[2]+'" transform="translate(3.6 3.6) scale(.7)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'+(sc>.5&&q[1]?'<span class="lb">'+esc(q[1])+'</span>':'')+'</button>'});
   if(layers.jobs)jobs.filter(j=>j.status!=='closed').forEach(j=>{const p=P(j.place);if(!p)return;const [x,y]=toScreen(wx(p.lng),wy(p.lat));h+='<button class="mk" data-job="'+esc(j.id)+'" style="left:'+(x+26)+'px;top:'+(y-14)+'px" aria-label="Partner job: '+esc(j.title)+'"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="1.5" y="1.5" width="23" height="23" rx="7" fill="#14181a" stroke="#fff" stroke-width="2"/><path d="M8 11h10v8H8zM11 11V9h4v2" fill="none" stroke="#fff" stroke-width="1.6"/></svg></button>'});
   if(layers.quest)quests().forEach((p,i)=>{const [x,y]=toScreen(wx(p.lng),wy(p.lat)),near=S.me&&dist(S.me.lat,S.me.lng,p.lat,p.lng)<=REACH;h+='<button class="mk'+(near?' near':'')+(sel===p.id?' sel':'')+'" data-place="'+p.id+'" style="left:'+x+'px;top:'+y+'px" aria-label="'+esc(p.name)+(near?', in reach':'')+'">'+qMark(p,i)+'<span class="lb">'+esc(p.name)+'</span></button>'});
   if(S.me){const [x,y]=toScreen(wx(S.me.lng),wy(S.me.lat));h+='<svg class="me" style="left:'+x+'px;top:'+y+'px" width="64" height="64" viewBox="-32 -32 64 64" aria-hidden="true"><circle class="pulse" r="12" fill="#2a6fdb"/><circle r="10" fill="#2a6fdb" stroke="#fff" stroke-width="3.5"/></svg>'}
@@ -583,14 +623,16 @@ box.addEventListener('wheel',e=>{e.preventDefault();const r=box.getBoundingClien
 $('zin').onclick=()=>zoomAt(1.4);
 $('all').onclick=()=>{const ps=allPlaces().concat(posts.filter(o=>typeof o.lat==='number')),xs=ps.map(p=>wx(p.lng)),ys=ps.map(p=>wy(p.lat)),pad=50;
   cx=(Math.min(...xs)+Math.max(...xs))/2;cy=(Math.min(...ys)+Math.max(...ys))/2;sc=Math.max(.03,Math.min((W()-pad*2)/(Math.max(...xs)-Math.min(...xs)),(H()-pad*2-140)/(Math.max(...ys)-Math.min(...ys))));closePeek();drawMap()};$('zout').onclick=()=>zoomAt(1/1.4);
+pins.addEventListener('click',e=>{const b=e.target.closest('[data-osm]');if(!b)return;e.stopPropagation();const q=BASE.p[+b.dataset.osm];if(!q)return;const K=OSMK[q[0]];let t=(q[1]||K[0])+(q[1]&&!q[1].toLowerCase().includes(K[0].split(' ')[0].toLowerCase())?' · '+K[0]:'');if(S.me)t+=' · '+fmtM(dist(S.me.lat,S.me.lng,ilat(q[3]),ilng(q[2])))+' away';toast(t)});
 const mapRO=new ResizeObserver(drawMap);mapRO.observe(box);
-{const t=new Image();t.onload=()=>{tiles=true;$('attr').innerHTML='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';drawMap()};t.onerror=()=>{$('attr').textContent='Illustrated map · street map appears on the hosted app'};t.src='https://tile.openstreetmap.org/12/2020/1322.png'}
+if(BASE.l.length)$('attr').innerHTML='Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+else{const t=new Image();t.onload=()=>{tiles=true;$('attr').innerHTML='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';drawMap()};t.onerror=()=>{if(BASE.l.length)$('attr').innerHTML='Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';else $('attr').textContent='Illustrated map · street map appears on the hosted app'};t.src='https://tile.openstreetmap.org/12/2020/1322.png'}
 
 let placing=false,watch=null;
 function setStatus(t){$('status').textContent=t;$('status').classList.toggle('hide',!t)}
 function setMe(lat,lng,how){S.me={lat,lng,how};saveLocal();placing=false;box.classList.remove('placing');
   const n=quests().map(p=>[p,dist(lat,lng,p.lat,p.lng)]).sort((a,b)=>a[1]-b[1])[0];
-  setStatus(n[1]<=REACH?'You\'re at '+n[0].name+'. Tap it to collect.':'Nearest quest: '+n[0].name+', '+fmtM(n[1])+(how==='tap'?' · test location':''));
+  const rd=roadAt(lat,lng);setStatus((rd?'You\'re on '+rd+' · ':'')+(n[1]<=REACH?'You\'re at '+n[0].name+'. Tap it to collect.':'Nearest quest: '+n[0].name+', '+fmtM(n[1]))+(how==='tap'?' · test location':''));
   drawMap();if(sel&&!$('peek').classList.contains('hide'))peek(sel,true);if(!$('v-explore').classList.contains('hide'))renderExplore()}
 function startPlacing(msg){placing=true;box.classList.add('placing');setStatus(msg)}
 function locate(){if(!navigator.geolocation)return startPlacing('Location isn\'t available here. Tap the map to set where you are.');setStatus('Finding you…');
@@ -598,7 +640,7 @@ function locate(){if(!navigator.geolocation)return startPlacing('Location isn\'t
   catch(e){startPlacing('Location isn\'t available here. Tap the map to set where you are.')}}
 $('loc').onclick=()=>{if(S.me&&S.me.how==='gps')flyTo(S.me.lat,S.me.lng,1.2);else locate()};
 
-const CH=[['quest','Quests','#b3261e'],['heritage','Heritage','#8a5a2b'],['nature','Nature','#2f7d4f'],['museum','Museums','#3b5b92'],['biz','Businesses','#b45309'],['photos','Photos','#2a6fdb'],['jobs','Jobs','#14181a']];
+const CH=[['quest','Quests','#b3261e'],['heritage','Heritage','#8a5a2b'],['nature','Nature','#2f7d4f'],['museum','Museums','#3b5b92'],['biz','Businesses','#b45309'],['photos','Photos','#2a6fdb'],['jobs','Jobs','#14181a'],['osm','Transport & services','#1d4ed8']];
 function drawChips(){$('chips').innerHTML=CH.map(([k,n,c])=>'<button class="chip" data-layer="'+k+'" aria-pressed="'+layers[k]+'"><i style="background:'+c+'"></i>'+n+'</button>').join('')}
 $('chips').onclick=e=>{const b=e.target.closest('[data-layer]');if(!b)return;layers[b.dataset.layer]=!layers[b.dataset.layer];if(b.dataset.layer==='heritage')layers.community=layers.heritage;drawChips();drawMap()};
 
@@ -726,6 +768,13 @@ $('pf').onsubmit=async e=>{e.preventDefault();const m=$('fMsg'),bad=t=>{m.textCo
 const FROZEN='Your account is suspended while we look into a concern. You can still read and browse the app, but you can\'t post, react, or delete or change your posts until it\'s resolved.';
 const frozen=()=>!!(suspended&&suspended.on);
 const hk=t=>{let h=5381;for(const c of String(t))h=((h*33)^c.charCodeAt(0))>>>0;return h.toString(36)};
+function showCsv(txt,h,n){let d=$('csvDlg');if(!d){d=document.createElement('div');d.id='csvDlg';d.className='card';d.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:60;max-width:720px;margin:auto;box-shadow:0 10px 40px rgba(0,0,0,.25)';document.body.appendChild(d)}
+  d.innerHTML='<b>'+esc(h||'Copy this into your spreadsheet')+'</b><p class="note">'+esc(n||'Copying was blocked here. Select all the text below, copy it, then paste it into cell A1.')+'</p><textarea rows="8" style="width:100%;font-size:13px" readonly></textarea><div class="row" style="margin-top:8px"><button type="button" class="btn sm" data-csvclose>Close</button></div>';
+  const ta=d.querySelector('textarea');ta.value=txt;ta.focus();ta.select()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-csvclose]'))$('csvDlg')?.remove()});
+const tsvCell=v=>{let x=String(v==null?'':v).replace(/[\t\r\n]+/g,' ').trim();if(/^[=+\-@]/.test(x)&&!/^[+-]?\d+(\.\d+)?$/.test(x))x="'"+x;return x};
+const tsv=rows=>rows.map(r=>r.map(tsvCell).join('\t')).join('\n');
+async function copyTable(rows,what){const txt=tsv(rows);try{await navigator.clipboard.writeText(txt);toast('Copied '+(rows.length-1)+' '+what+'. Paste into cell A1 of a spreadsheet.')}catch(err){showCsv(txt)}}
 function toast(t){const el=$('toast');el.textContent=t;el.classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.add('hide'),3500)}
 function userCheck(ph,k){const c=[],m=String(ph.ex.date||'').match(/^(\d{4}):(\d\d):(\d\d)[ T](\d\d):(\d\d)/);
   if(m){const d=new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]);c.push(['g','Taken '+d.toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+'.']);
@@ -769,6 +818,9 @@ function members(){const M={},g=id=>M[id]=M[id]||{id,subs:[],flags:0,rx:0};
   board.forEach(b=>{const m=g(b.id);m.team=b.team;m.pts=b.pts});allFlags.forEach(f=>g(f.owner).flags++);
   Object.keys(suspMap).forEach(g);Object.keys(allMsgs).forEach(g);Object.entries(rxAll).forEach(([id,r])=>g(id).rx=Object.keys(r||{}).length);
   return Object.values(M).sort((a,b)=>(b.t||0)-(a.t||0))}
+function memShown(){const q=$('mQ').value.trim().toLowerCase(),f=$('mF').value;return members().filter(m=>(!memFocus||m.id===memFocus)&&(!q||[m.name,m.email,m.team].join(' ').toLowerCase().includes(q))&&(f!=='susp'||suspMap[m.id]?.on)&&(f!=='mkt'||m.mkt))}
+function memRows(){return [['Name','Email','Team','Points','Photos sent','Photos live','Reactions','Reports made','Marketing emails OK','Suspended','Last active']].concat(memShown().map(m=>[m.name||'',m.email||'',m.team||'',+m.pts||0,m.subs.length,m.subs.filter(x=>reviews[x.k]?.status==='approved').length,m.rx,m.flags,m.mkt?'Yes':'No',suspMap[m.id]?.on?'Yes':'No',m.t?new Date(m.t).toLocaleDateString('en-GB'):'']))}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-csv]');if(!t)return;if(t.dataset.csv==='mem')copyTable(memRows(),'members');else copyTable(bizRows(),'businesses')});
 function renderMembers(){const q=$('mQ').value.trim().toLowerCase(),f=$('mF').value;
   const list=members().filter(m=>(!memFocus||m.id===memFocus)&&(!q||[m.name,m.email,m.team].join(' ').toLowerCase().includes(q))&&(f!=='susp'||suspMap[m.id]?.on)&&(f!=='mkt'||m.mkt));
   $('memList').innerHTML=(memFocus?'<p><button class="btn sm ghost" data-mall>Show everyone</button></p>':'')+(list.length?list.map(m=>{const id=esc(m.id),su=suspMap[m.id]?.on,ap=m.subs.filter(x=>reviews[x.k]?.status==='approved').length,ms=(allMsgs[m.id]||[]).slice(-3);
@@ -779,7 +831,7 @@ function renderMembers(){const q=$('mQ').value.trim().toLowerCase(),f=$('mF').va
 $('mQ').oninput=()=>{memFocus=null;renderMembers()};$('mF').onchange=renderMembers;
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-rx],[data-copytext],[data-nshare],[data-report],[data-withdraw],[data-askremove],[data-closedlg],[data-supload],[data-sremove],[data-ftake],[data-fdis],[data-mfocus],[data-mall],[data-msend],[data-susp],[data-unsusp],[data-simg]');if(!t)return;const d=t.dataset;
   if(d.rx){toggleRx(t.closest('[data-rk]').dataset.rk,d.rx);return}
-  if(d.copytext){try{await navigator.clipboard.writeText(d.copytext);toast('Copied. Paste it into your post.')}catch(err){toast('Copy this: '+d.copytext)}return}
+  if(d.copytext){const long=d.copytext.length>140;try{await navigator.clipboard.writeText(d.copytext);toast(long?'Copied. Paste it into an email.':'Copied. Paste it into your post.')}catch(err){long?showCsv(d.copytext,'Copy this text','Copying was blocked here. Select all the text below and copy it.'):toast('Copy this: '+d.copytext)}return}
   if(d.nshare){navigator.share({title:d.nshare,text:d.nshare+' · Wigan Side Quest #WiganSideQuest',url:shareUrl()}).catch(()=>{});return}
   if(d.report){sendReport(d.report);return}
   if(d.closedlg!=null){dlg.classList.remove('on');return}
@@ -834,22 +886,35 @@ $('bzForm').onsubmit=async e=>{e.preventDefault();const m=$('bzMsg'),bad=t=>{m.t
   try{const logo=await upLogo(bzLogo),here=$('bzHere').checked&&S.me,plan=document.querySelector('input[name=bplan]:checked').value;
     const a={k:newK('b'),name,type:$('bzType').value,desc:desc.slice(0,300),web,addr:$('bzAddr').value.trim(),logo,plan,lat:here?+S.me.lat.toFixed(6):null,lng:here?+S.me.lng.toFixed(6):null,how:here?S.me.how:'',contact:cn,email:ce,phone:$('bzCP').value.trim(),t:Date.now()};
     const next=myBiz.concat([a]).slice(-20);await db.doc('bizapps/'+uid).set({apps:next});myBiz=next;
-    $('bzForm').reset();bzLogo=null;$('bzLogoPrev').innerHTML='';$('bzCount').textContent='0 / 300';m.textContent='Thanks! We\'ll check your listing and email you.';m.className='msg ok';
-    const pl=payLink(a);$('bzPay').innerHTML=pl?'<div class="card"><b>Pay for your listing</b><p class="note">'+planTxt(plan)+', paid securely through Stripe. Your listing goes live once it\'s approved and paid.</p><a class="btn" href="'+esc(pl)+'" target="_blank" rel="noopener">Pay '+(plan==='year'?'£100':'£10')+' with Stripe</a></div>':'<div class="card"><p class="note">We\'ll email you a secure payment link once your listing is approved. Nothing is charged until then.</p></div>'
+    $('bzForm').reset();bzLogo=null;$('bzLogoPrev').innerHTML='';$('bzCount').textContent='0 / 300';m.textContent='Thanks! Your listing has been sent.';m.className='msg ok';
+    $('bzPay').innerHTML='<div class="card"><b>What happens next</b><p class="note">We\'ll check your listing and email an invoice for '+(plan==='year'?'£100 (one year)':'£10 (one month)')+' to <b>'+esc(ce)+'</b>. Your logo goes live on the map as soon as it\'s paid. You can follow progress in <a href="#me">your account</a>.</p></div>'
   }catch(err){bad('Couldn\'t send: '+(err&&(err.code||err.message)||'error')+'. Try again.')}$('bzGo').disabled=false};
 function renderMyBiz(){if(!myBiz.length){$('myBizBox').innerHTML='';return}
   $('myBizBox').innerHTML='<h2 style="margin-top:24px">Your business listings</h2><div class="list" style="margin-top:8px">'+myBiz.slice().reverse().map(a=>{const r=reviews[a.k],b=biz.find(x=>x.id===a.k),live=b&&bizLive(b),pl=payLink(a);
-    const st=r?.status==='rejected'?'<span class="pill rejected">Not approved</span>'+(r.reason?'<div class="note">'+esc(r.reason)+'</div>':''):b?(live?'<span class="pill approved">Live</span> <span class="note">paid until '+esc(fmtIso(b.paidUntil))+'</span>':'<span class="pill">'+(b.hidden?'Hidden':'Waiting for payment')+'</span>'):'<span class="pill">Waiting for approval</span>';
+    const st=r?.status==='rejected'?'<span class="pill rejected">Not approved</span>'+(r.reason?'<div class="note">'+esc(r.reason)+'</div>':''):b?(live?'<span class="pill approved">Live</span> <span class="note">paid until '+esc(fmtIso(b.paidUntil))+'</span>':(b.hidden?'<span class="pill">Hidden</span>':'<span class="pill">Invoice sent · waiting for payment</span><div class="note">We\'ve emailed your invoice to '+esc(a.email)+'. Your logo goes live once it\'s paid.</div>')):'<span class="pill">Waiting for approval</span><div class="note">Your invoice will be emailed to '+esc(a.email)+' once it\'s approved.</div>';
     return '<div class="ed" style="margin:0"><b>'+esc(a.name)+'</b> <span class="note">· '+planTxt(a.plan)+'</span><div style="margin-top:6px">'+st+'</div>'+(pl&&r?.status!=='rejected'&&!live?'<a class="btn sm" style="margin-top:8px" href="'+esc(pl)+'" target="_blank" rel="noopener">Pay with Stripe</a>':'')+(live&&pl?'<a class="btn sm ghost" style="margin-top:8px" href="'+esc(pl)+'" target="_blank" rel="noopener">Renew</a>':'')+'</div>'}).join('')+'</div>'}
-function bizStatus(b){if(b.hidden)return '<span class="pill">Hidden</span>';if(!bizLive(b))return '<span class="pill rejected">'+(b.paidUntil?'Expired '+esc(fmtIso(b.paidUntil)):'Not paid yet')+'</span>';const days=Math.round((dParse(b.paidUntil)-dParse(todayIso()))/864e5);return '<span class="pill approved">Live</span> <span class="note">paid until '+esc(fmtIso(b.paidUntil))+(days<=7?' · <b style="color:var(--warn)">renews in '+days+' day'+(days===1?'':'s')+'</b>':'')+'</span>'}
+function bizStatus(b){if(b.hidden)return '<span class="pill">Hidden</span>';if(!bizLive(b))return '<span class="pill rejected">'+(b.paidUntil?'Expired '+esc(fmtIso(b.paidUntil)):'Invoice sent · not paid')+'</span>';const days=Math.round((dParse(b.paidUntil)-dParse(todayIso()))/864e5);return '<span class="pill approved">Live</span> <span class="note">paid until '+esc(fmtIso(b.paidUntil))+(days<=7?' · <b style="color:var(--warn)">renews in '+days+' day'+(days===1?'':'s')+'</b>':'')+'</span>'}
 const bizPosFields=(id,lat,lng)=>'<div class="g2"><label>Latitude<input name="lat" inputmode="decimal" value="'+(typeof lat==='number'?lat.toFixed(6):'')+'"></label><label>Longitude<input name="lng" inputmode="decimal" value="'+(typeof lng==='number'?lng.toFixed(6):'')+'"></label></div><div class="row"><button type="button" class="btn sm ghost" data-bcentre>Use map centre</button><span class="note">Leave blank to list it without a map pin.</span></div>';
-function renderABiz(){$('stM').value=typeof CONTENT.stripeM==='string'?CONTENT.stripeM:'';$('stY').value=typeof CONTENT.stripeY==='string'?CONTENT.stripeY:'';
+function bizDays(b){const d=dParse(b.paidUntil);return d?Math.round((d-dParse(todayIso()))/864e5):null}
+function bizUnpaid(){return biz.filter(b=>!b.hidden&&!b.paidUntil).sort((a,b)=>(a.t||0)-(b.t||0))}
+function invoiceTxt(b,ap){const pl=ap&&payLink(ap),yr=ap&&ap.plan==='year';return 'Invoice: Wigan Side Quest business listing\n\nHello'+(ap&&ap.contact?' '+ap.contact.split(' ')[0]:'')+',\n\nThank you for adding '+b.name+' to Wigan Side Quest. Your listing has been checked and approved.\n\nInvoice reference: '+b.id.toUpperCase()+'\nDate: '+fmtIso(todayIso())+'\nItem: business listing, '+(yr?'12 months':'1 month')+'\nAmount due: '+(yr?'£100.00':'£10.00')+'\n\n'+(pl?'Pay securely by card: '+pl+'\n\n':'Reply to this email and we\'ll send you a secure payment link.\n\n')+'Your logo goes live on the map as soon as payment is received.\n\nThe Cross Community Network CIC'}
+function bizDue(){return biz.filter(b=>{const n=bizDays(b);return !b.hidden&&n!=null&&n<=30&&n>=-90}).sort((a,b)=>bizDays(a)-bizDays(b))}
+function reminderTxt(b,ap){const n=bizDays(b),pl=ap&&payLink(ap);return 'Hello'+(ap&&ap.contact?' '+ap.contact.split(' ')[0]:'')+',\n\nYour listing for '+b.name+' on Wigan Side Quest '+(n<0?'ended on ':'is paid until ')+fmtIso(b.paidUntil)+'. '+(n<0?'It is no longer showing on the map.':'To keep it on the map, please renew before then.')+'\n\n'+(pl?'Renew here: '+pl+'\n\n':'Reply to this email and we\'ll send you a payment link.\n\n')+'Thank you for supporting Wigan Side Quest.\nThe Cross Community Network CIC'}
+function renderDue(){const un=bizUnpaid(),due=bizDue();
+  $('bizUnpaid').innerHTML=un.length?'<div class="list">'+un.map(b=>{const ap=allBizApps.find(a=>a.k===b.id),k=esc(b.id);return '<div class="ed" style="margin:0"><b>'+esc(b.name)+'</b> <span class="pill">Invoice sent · not paid</span><div class="note">'+(ap?esc(planTxt(ap.plan))+' · '+esc(ap.contact)+' · '+esc(ap.email)+(ap.phone?' · '+esc(ap.phone):''):'')+'</div>'+
+    '<div class="row" style="margin-top:8px"><button type="button" class="btn sm ghost" data-copytext="'+esc(invoiceTxt(b,ap))+'">Copy invoice email</button><button type="button" class="btn sm" data-brenew="'+k+'" data-plan="month">Paid: go live 1 month</button><button type="button" class="btn sm" data-brenew="'+k+'" data-plan="year">Paid: go live 1 year</button></div></div>'}).join('')+'</div>':'<p class="note">No invoices waiting.</p>';
+  $('bizDue').innerHTML=due.length?'<div class="list">'+due.map(b=>{const n=bizDays(b),ap=allBizApps.find(a=>a.k===b.id),k=esc(b.id);
+    return '<div class="ed" style="margin:0"><b>'+esc(b.name)+'</b> '+(n<0?'<span class="pill rejected">Ran out '+(-n)+' day'+(n===-1?'':'s')+' ago</span>':'<span class="pill">'+(n===0?'Runs out today':'Runs out in '+n+' day'+(n===1?'':'s'))+'</span>')+'<div class="note">Paid until '+esc(fmtIso(b.paidUntil))+(ap?' · '+esc(planTxt(ap.plan))+' · '+esc(ap.contact)+' · '+esc(ap.email)+(ap.phone?' · '+esc(ap.phone):''):'')+'</div>'+
+      '<div class="row" style="margin-top:8px"><button type="button" class="btn sm" data-brenew="'+k+'" data-plan="month">Paid: +1 month</button><button type="button" class="btn sm" data-brenew="'+k+'" data-plan="year">Paid: +1 year</button><button type="button" class="btn sm ghost" data-copytext="'+esc(reminderTxt(b,ap))+'">Copy reminder email</button></div></div>'}).join('')+'</div>':'<p class="note">Nothing due in the next 30 days.</p>'}
+function bizRows(){const T=Object.fromEntries(BTYPES);return [['Business','Type','Status','Plan','Paid until','Days left','Website','Address','Latitude','Longitude','Contact','Email','Phone','Applied']].concat(biz.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(b=>{const ap=allBizApps.find(a=>a.k===b.id),n=bizDays(b);
+  return [b.name,T[b.type]||b.type,b.hidden?'Hidden':bizLive(b)?'Live':(b.paidUntil?'Expired':'Not paid'),ap?planTxt(ap.plan):'',b.paidUntil||'',n==null?'':n,b.web||'',b.addr||'',b.lat??'',b.lng??'',ap?.contact||'',ap?.email||'',ap?.phone||'',ap?new Date(ap.t).toLocaleDateString('en-GB'):'']}))}
+function renderABiz(){renderDue();$('stM').value=typeof CONTENT.stripeM==='string'?CONTENT.stripeM:'';$('stY').value=typeof CONTENT.stripeY==='string'?CONTENT.stripeY:'';
   const pend=allBizApps.filter(a=>!reviews[a.k]).sort((a,b)=>a.t-b.t),tyOpts=sel=>BTYPES.map(([k,n])=>'<option value="'+k+'"'+(k===sel?' selected':'')+'>'+esc(n)+'</option>').join('');
   $('bizApps').innerHTML=pend.length?pend.map(a=>{const k=esc(a.k),u=safeUrl(a.logo);return '<div class="rev"><div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px">'+(u?'<img src="'+esc(u)+'" alt="Logo" style="object-fit:contain;max-height:180px">':'')+'</div><div><span class="tag acc">'+planTxt(a.plan)+'</span><p class="note" style="margin-top:6px">'+esc(new Date(a.t).toLocaleString('en-GB'))+' · '+esc(a.contact)+' · '+esc(a.email)+(a.phone?' · '+esc(a.phone):'')+'</p>'+
     '<form class="f" data-bapp="'+k+'" style="margin-top:8px"><div class="g2"><label>Name<input name="name" maxlength="80" value="'+esc(a.name)+'"></label><label>Type<select name="type">'+tyOpts(a.type)+'</select></label></div><label>Description<textarea name="desc" rows="3" maxlength="300">'+esc(a.desc)+'</textarea></label><div class="g2"><label>Website<input name="web" maxlength="200" value="'+esc(a.web||'')+'"></label><label>Address<input name="addr" maxlength="140" value="'+esc(a.addr||'')+'"></label></div>'+
     bizPosFields(a.k,a.lat,a.lng)+(a.lat!=null?'<p class="note">Pin set by the applicant '+(a.how==='gps'?'using GPS':'by tapping the map')+'.</p>':'')+
-    '<label>Paid until<input name="paid" type="date" value="'+addPlan(todayIso(),a.plan)+'"></label><p class="note" style="margin-top:-6px">Set this once you\'ve confirmed the payment in Stripe. A past date approves the listing but keeps it hidden until it\'s paid.</p>'+
-    '<div class="row"><button class="btn sm">Approve and publish</button><select name="why" style="width:auto" aria-label="Reason"><option>Couldn\'t confirm the business</option><option>Not suitable for the app</option><option>Not in the Wigan area</option><option>Duplicate listing</option><option>Payment not received</option></select><button type="button" class="btn sm ghost" data-brej="'+k+'">Reject</button></div><p class="msg" id="bm-'+k+'"></p></form></div></div>'}).join(''):'<p class="note">No applications waiting.</p>';
+    '<label>Paid until (leave blank until paid)<input name="paid" type="date" value=""></label><p class="note" style="margin-top:-6px">Approve, then send the invoice. The listing stays off the map until you mark it paid under Payments due.</p>'+
+    '<div class="row"><button class="btn sm">Approve and send invoice</button><select name="why" style="width:auto" aria-label="Reason"><option>Couldn\'t confirm the business</option><option>Not suitable for the app</option><option>Not in the Wigan area</option><option>Duplicate listing</option><option>Payment not received</option></select><button type="button" class="btn sm ghost" data-brej="'+k+'">Reject</button></div><p class="msg" id="bm-'+k+'"></p></form></div></div>'}).join(''):'<p class="note">No applications waiting.</p>';
   const opn=new Set([...document.querySelectorAll('#bizAll details[open]')].map(d=>d.dataset.k));
   const all=biz.slice().sort((a,b)=>String(a.paidUntil||'').localeCompare(String(b.paidUntil||'')));
   $('bizAll').innerHTML=all.length?all.map(b=>{const k=esc(b.id),ap=allBizApps.find(a=>a.k===b.id),u=safeUrl(b.logo);return '<details class="ed" data-k="'+k+'"'+(opn.has(b.id)?' open':'')+'><summary><span>'+esc(b.name)+'</span><span>'+bizStatus(b)+'</span></summary><div style="margin-top:10px">'+
@@ -957,7 +1022,7 @@ function setMode(on){setTimeout(()=>typeof fitHeader==='function'&&fitHeader(),0
   $('pubTabs').classList.toggle('hide',ADM);$('admTabs').classList.toggle('hide',!ADM)}
 $('modeBtn').onclick=()=>{setMode(!ADM);go(ADM?'admin':'map')};
 function renderAdmin(){renderFlags();const pend=allSubs.filter(s=>!reviews[s.k]).sort((a,b)=>a.t-b.t),openJ=jobs.filter(j=>j.status!=='closed').length,liveC=comps.filter(c=>compState(c)==='open').length;
-  const st=[['#review',pend.length,'Waiting for review'],['#gallery',posts.length,'Photos live'],['#aplaces',allPlaces().length,'Places on the map'],['#jobs',openJ,'Open partner jobs'],['#compete',liveC,'Competitions open'],['#me',board.length,'Players on the board'],['#review',allFlags.filter(x=>!fres[x.k]).length,'Reports to check'],['#members',members().filter(m=>suspMap[m.id]?.on).length,'Suspended accounts'],['#abiz',allBizApps.filter(a=>!reviews[a.k]).length,'Business applications'],['#abiz',biz.filter(bizLive).length,'Businesses listed']];
+  const st=[['#review',pend.length,'Waiting for review'],['#gallery',posts.length,'Photos live'],['#aplaces',allPlaces().length,'Places on the map'],['#jobs',openJ,'Open partner jobs'],['#compete',liveC,'Competitions open'],['#me',board.length,'Players on the board'],['#review',allFlags.filter(x=>!fres[x.k]).length,'Reports to check'],['#members',members().filter(m=>suspMap[m.id]?.on).length,'Suspended accounts'],['#abiz',allBizApps.filter(a=>!reviews[a.k]).length,'Business applications'],['#abiz',biz.filter(bizLive).length,'Businesses listed'],['#abiz',bizUnpaid().length,'Invoices waiting'],['#abiz',bizDue().length,'Renewals due']];
   $('stats').innerHTML=st.map(([h,n,l])=>'<a href="'+h+'"><b>'+n+'</b><span>'+l+'</span></a>').join('');
   $('dashPend').innerHTML=pend.length?pend.slice(0,4).map(s=>'<p style="margin:4px 0"><b>'+esc(s.title)+'</b> <span class="note">· '+esc(KIND[s.kind]||s.kind)+' · '+esc(new Date(s.t).toLocaleDateString('en-GB'))+'</span></p>').join(''):'<p class="note">All caught up.</p>';
   $('revDot').textContent=pend.length;$('revDot').classList.toggle('hide',!pend.length)}
@@ -1008,12 +1073,12 @@ $('pgReset').onclick=async e=>{const b=e.currentTarget;if(b.dataset.sure!=='1'){
 const ADMV=['admin','review','aplaces','apages','members','abiz'];
 const VIEWS=['map','explore','heritage','compete','gallery','more','jobs','me','review','about','privacy','admin','aplaces','apages','members','business','bizjoin','abiz'],TAB={business:'more',bizjoin:'more',jobs:'more',me:'more',review:'more',about:'more',privacy:'more',gallery:'more'};
 function go(v){if(location.hash!=='#'+v)location.hash=v;else route()}
-function route(){let v=location.hash.slice(1)||'map';if(!VIEWS.includes(v)||(ADMV.includes(v)&&!isAdmin))v='map';
+function route(){let v=location.hash.slice(1)||'map';const at=/^at-[a-z0-9-]+$/.test(v)&&P(v.slice(3));if(at)v='map';if(!VIEWS.includes(v)||(ADMV.includes(v)&&!isAdmin))v='map';
   VIEWS.forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));$('pubTabs').querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(TAB[v]||v)));$('admTabs').querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
   if(v==='admin')renderAdmin();if(v==='aplaces')renderAPlaces();if(v==='apages')renderAPages();
-  if(v==='map')drawMap();if(v==='explore')renderExplore();if(v==='heritage')renderHeritage();if(v==='compete')renderCompete();if(v==='gallery')renderGallery();if(v==='jobs')renderJobs();if(v==='me')renderMe();if(v==='review')renderReview();if(v==='members')renderMembers();if(v==='business')renderBiz();if(v==='bizjoin')renderBizJoin();if(v==='abiz')renderABiz()}
+  if(v==='map')drawMap();if(v==='explore')renderExplore();if(v==='heritage')renderHeritage();if(v==='compete')renderCompete();if(v==='gallery')renderGallery();if(v==='jobs')renderJobs();if(v==='me')renderMe();if(v==='review')renderReview();if(v==='members')renderMembers();if(v==='business')renderBiz();if(v==='bizjoin')renderBizJoin();if(v==='abiz')renderABiz();if(at){flyTo(at.lat,at.lng,1.2);peek(at.id)}}
 window.addEventListener('hashchange',()=>{route();const v=$('v-'+(location.hash.slice(1)||'map'));if(v&&v.id!=='v-map')v.scrollTop=0});
-function refresh(){score();pushScore();const v=location.hash.slice(1)||'map';if(v==='apages'||v==='aplaces')return;if(v==='members'){if(!$('memList').contains(document.activeElement))renderMembers();return}if(v==='bizjoin')return;if(v==='abiz'){if(!$('v-abiz').contains(document.activeElement)||document.activeElement===document.body)renderABiz();return}if(v==='map'){drawMap();if(sel&&!$('peek').classList.contains('hide'))peek(sel,true)}else route()}
+function refresh(){score();pushScore();const v=location.hash.slice(1)||'map';if(v==='apages'||v==='aplaces')return;if(v==='members'){if(!$('memList').contains(document.activeElement))renderMembers();return}if(v==='bizjoin')return;if(v==='abiz'){const ae=document.activeElement;if($('v-abiz').contains(ae)&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))renderDue();else renderABiz();return}if(v==='map'){drawMap();if(sel&&!$('peek').classList.contains('hide'))peek(sel,true)}else route()}
 
 drawChips();applyContent();route();if(S.me)setMe(S.me.lat,S.me.lng,S.me.how);locate();
 

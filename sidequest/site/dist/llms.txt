@@ -1,0 +1,31 @@
+# Wigan Side Quest
+
+> A free interactive map of Wigan’s hidden heritage. Find quest sites along the Leeds and Liverpool Canal, read the stories behind Wigan Pier and Trencherfield Mill, collect points and share old photos of the town.
+
+Wigan Side Quest is made by The Cross Community Network CIC, a community interest company in Wigan, Greater Manchester, UK. It is free to use in any web browser.
+
+## Key facts
+- What: an interactive heritage map of Wigan with quest sites, heritage stories, a community photo archive, monthly photo competitions and a local business directory.
+- Where: Wigan, Greater Manchester, England, including Wigan Pier, the Leeds and Liverpool Canal, Trencherfield Mill, the Wigan Flashes and Haigh Woodland Park.
+- Cost: free for visitors. Businesses can be listed for £10 a month or £100 a year.
+- How points work: get within 80 metres of a quest site and tap Collect.
+
+## Pages
+- [Places to explore in Wigan](https://wigan-side-quest.pages.dev/places/): every place on the map, with address, coordinates and story
+- [Wigan Pier Basin](https://wigan-side-quest.pages.dev/places/wigan-pier-basin/): The canal basin where coal was tipped into barges, now the heart of the Wigan Pier Quarter.
+- [Wigan Flashes](https://wigan-side-quest.pages.dev/places/wigan-flashes/): Lakes formed where the ground sank over old coal workings. A Local Nature Reserve rich in birdlife.
+- [Amberswood](https://wigan-side-quest.pages.dev/places/amberswood/): Woodland, wetland and open common on former industrial land. Wildlife and mystery objects.
+- [Low Hall Nature Reserve](https://wigan-side-quest.pages.dev/places/low-hall-nature-reserve/): Ponds, reedbeds and meadows. Nature spotting, hidden clues and photography challenges.
+- [Trencherfield Mill](https://wigan-side-quest.pages.dev/places/trencherfield-mill/): A cotton spinning mill built in 1907. Its giant steam engine, which once drove the whole mill, has been restored.
+- [Wigan Lock Flight](https://wigan-side-quest.pages.dev/places/wigan-lock-flight/): Twenty-one locks lift the Leeds and Liverpool Canal about 200 feet out of Wigan. A good towpath walk.
+- [Wigan Parish Church](https://wigan-side-quest.pages.dev/places/wigan-parish-church/): All Saints, the town's ancient parish church, on a site used for worship since medieval times.
+- [Museum of Wigan Life](https://wigan-side-quest.pages.dev/places/museum-of-wigan-life/): The borough's local history museum, in a Victorian former library building.
+- [Lancashire Mining Museum](https://wigan-side-quest.pages.dev/places/lancashire-mining-museum/): Astley Green's preserved colliery headgear and steam winding engine, a survivor of the Lancashire coalfield.
+- [Mesnes Park](https://wigan-side-quest.pages.dev/places/mesnes-park/): Victorian park opened in 1878. Rub the shoe of the Sir Francis Sharp Powell statue for luck.
+- [Haigh Woodland Park](https://wigan-side-quest.pages.dev/places/haigh-woodland-park/): Woods, walks and play around Haigh Hall, once home of the Earls of Crawford and Balcarres.
+- [Pennington Flash](https://wigan-side-quest.pages.dev/places/pennington-flash/): A large lake formed by mining subsidence, with bird hides and a country park.
+- [Three Sisters](https://wigan-side-quest.pages.dev/places/three-sisters/): Recreation area in Ashton-in-Makerfield, landscaped from former colliery spoil heaps.
+- [Heritage stories](https://wigan-side-quest.pages.dev/stories/): The pier that became a joke; Trencherfield Mill and the age of cotton; Coast to coast by canal; Coal, subsidence and the Flashes; A Victorian park and a lucky shoe
+- [Questions and answers](https://wigan-side-quest.pages.dev/faq/)
+- [About](https://wigan-side-quest.pages.dev/about/)
+- [Privacy policy](https://wigan-side-quest.pages.dev/privacy/)

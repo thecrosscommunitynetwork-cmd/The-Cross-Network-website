@@ -3060,9 +3060,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1796357335.2349372,
-    "seen": 1796357588.0650988,
-    "ast_hash": "b894ff548e522f345c2204cb1b726f2d",
+    "mtime": 1796361950.0124915,
+    "seen": 1796375155.0601184,
+    "ast_hash": "75bc276be10de64187817dec00739bee",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -3072,9 +3072,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/flow.js": {
-    "mtime": 1796357335.23825,
-    "seen": 1796357588.0648167,
-    "ast_hash": "a30a8806edfed4268564dffd76a81b80",
+    "mtime": 1796361017.7997532,
+    "seen": 1796375155.059799,
+    "ast_hash": "40490a5d25fafe942a1637e5ddab9707",
     "semantic_hash": ""
   },
   "sidequest/tests/mock.js": {
@@ -3084,9 +3084,9 @@
     "semantic_hash": ""
   },
   "sidequest/QA-REPORT.md": {
-    "mtime": 1796357585.6338084,
-    "seen": 1796357588.0650961,
-    "ast_hash": "7244125247a9d59311c1676bd8f7850b",
+    "mtime": 1796375147.7423143,
+    "seen": 1796375155.0601158,
+    "ast_hash": "20d3fc3b0eac658af65f97bbe8b31527",
     "semantic_hash": ""
   },
   "sidequest/marketing/README.md": {
@@ -3177,6 +3177,30 @@
     "mtime": 1796354922.5964768,
     "seen": 1796356080.379428,
     "ast_hash": "00bab49a2a7e603daf24110bc1f43aac",
+    "semantic_hash": ""
+  },
+  "sidequest/basemap/build.py": {
+    "mtime": 1796361453.8623753,
+    "seen": 1796375155.0597913,
+    "ast_hash": "d7e8c0abdbc7e8b91c673c8c081b2141",
+    "semantic_hash": ""
+  },
+  "sidequest/site/build.mjs": {
+    "mtime": 1796375116.8906388,
+    "seen": 1796375155.0597951,
+    "ast_hash": "932f8d3ccc76664ba9c66383d926fbd8",
+    "semantic_hash": ""
+  },
+  "sidequest/site/check.mjs": {
+    "mtime": 1796361838.358177,
+    "seen": 1796375155.059797,
+    "ast_hash": "5ced7021205b6b7d24a9589737b19661",
+    "semantic_hash": ""
+  },
+  "sidequest/site/README.md": {
+    "mtime": 1796375147.7423143,
+    "seen": 1796375155.060123,
+    "ast_hash": "d305e5e02198d737e2bcc140c5921825",
     "semantic_hash": ""
   },
   "package-lock.json": {
