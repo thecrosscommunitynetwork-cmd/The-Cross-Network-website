@@ -54,3 +54,11 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   win         INTEGER NOT NULL,
   n           INTEGER NOT NULL
 );
+
+-- Server errors, so problems can be diagnosed without exposing details to visitors. No emails or codes.
+CREATE TABLE IF NOT EXISTS error_log (
+  id    INTEGER PRIMARY KEY,
+  at    INTEGER NOT NULL,
+  where_ TEXT NOT NULL,
+  detail TEXT NOT NULL
+);

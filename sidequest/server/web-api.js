@@ -41,6 +41,11 @@ const sha = async s => b64u(await crypto.subtle.digest('SHA-256', enc.encode(s))
 function sameStr(a, b) { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
 const owners = env => String(env.OWNER_EMAILS || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean);
 
+// ---------- error log (no personal data) ----------
+async function logErr(env, where, detail) {
+  try { await env.DB.prepare('INSERT INTO error_log(at,where_,detail) VALUES(?1,?2,?3)').bind(Date.now(), where, String(detail).slice(0, 500)).run(); } catch (e) { console.error('log failed', e && e.message); }
+}
+
 // ---------- rate limits ----------
 export async function limit(db, key, max, winMs, now = Date.now()) {
   const win = Math.floor(now / winMs);
@@ -75,8 +80,10 @@ async function sendMail(env, to, code, link) {
   const from = env.MAIL_FROM || 'The Magpye Map <signin@themagpyemap.co.uk>';
   const text = `Your sign-in code for The Magpye Map is ${code}\n\nOr tap this link to sign in: ${link}\n\nThe code and link work for 15 minutes. If you didn't ask to sign in, you can ignore this email.\n\nThe Magpye Map is a brand of The Cross Community Network CIC.`;
   const html = `<div style="font-family:Arial,sans-serif;font-size:16px;color:#14181a"><p>Your sign-in code for <b>The Magpye Map</b> is</p><p style="font-size:30px;font-weight:bold;letter-spacing:6px">${code}</p><p><a href="${link}" style="background:#b3261e;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;display:inline-block">Sign in</a></p><p style="color:#555">The code and button work for 15 minutes. If you didn't ask to sign in, you can ignore this email.</p><p style="color:#555;font-size:13px">The Magpye Map is a brand of The Cross Community Network CIC.</p></div>`;
-  const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ from, to: [to], subject: `${code} is your Magpye Map sign-in code`, text, html }) });
-  if (!r.ok) console.error('resend refused', r.status, (await r.text().catch(() => '')).slice(0, 300));
+  let r;
+  try { r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ from, to: [to], subject: `${code} is your Magpye Map sign-in code`, text, html }) }); }
+  catch (e) { await logErr(env, 'resend-fetch', e && e.message); return { ok: false, status: 599 }; }
+  if (!r.ok) await logErr(env, 'resend-' + r.status, (await r.text().catch(() => '')).replace(/[^\s@]+@[^\s@]+/g, '<email>'));
   return { ok: r.ok, status: r.status };
 }
 
@@ -204,7 +211,7 @@ export async function handleApi(req, env) {
     if (method === 'DELETE' && p === '/api/doc') return writeDoc(env, me, body, true);
     return fail(404, 'Not found.');
   } catch (e) {
-    console.error('api error', p, e && e.message);
+    await logErr(env, 'api ' + p, e && (e.stack || e.message));
     return fail(500, 'Something went wrong. Please try again.');
   }
 }

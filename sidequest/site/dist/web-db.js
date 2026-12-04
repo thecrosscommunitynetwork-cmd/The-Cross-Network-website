@@ -6,7 +6,7 @@
   const POLL_MS = 20000, HDR = { 'content-type': 'application/json', 'x-magpye': '1' };
   const api = async (path, opt = {}) => {
     const r = await fetch('/api' + path, { credentials: 'same-origin', ...opt });
-    const j = await r.json().catch(() => ({ ok: false, error: 'Something went wrong.' }));
+    const j = await r.json().catch(() => ({ ok: false, error: 'Something went wrong (error ' + r.status + '). Please try again.' }));
     if (!r.ok || j.ok === false) { const e = new Error(j.error || 'Something went wrong.'); e.code = r.status; throw e; }
     return j;
   };
