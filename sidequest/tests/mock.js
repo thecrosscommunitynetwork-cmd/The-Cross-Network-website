@@ -5,10 +5,10 @@ window.__mockInit = () => {
   const snapCol=(name,o)=>{let ds=Object.keys(cache).filter(p=>p.split('/').length===2&&p.startsWith(name+'/')).map(snapDoc);
     if(o.ob){const [f,dir]=o.ob;ds.sort((a,b)=>{const x=a.data()[f]??0,y=b.data()[f]??0;return dir==='desc'?y-x:x-y})}
     if(o.lim)ds=ds.slice(0,o.lim);return {docs:ds}};
-  const fire=()=>setTimeout(()=>subs.forEach(s=>s.kind==='doc'?s.f(snapDoc(s.path)):s.f(snapCol(s.path,s.o))),5);
+  const fire=w=>setTimeout(()=>subs.forEach(s=>s.kind==='doc'?(s.path===w&&s.f(snapDoc(s.path))):(w.startsWith(s.path+'/')&&s.f(snapCol(s.path,s.o)))),5);
   const doc=path=>({onSnapshot:(f)=>{const s={kind:'doc',path,f};subs.push(s);setTimeout(()=>f(snapDoc(path)),5);return()=>{}},
-    set:async v=>{cache[path]=JSON.parse(JSON.stringify(v));await window.__dbPut(path,cache[path]);fire()},
-    delete:async()=>{delete cache[path];await window.__dbPut(path,null);fire()}});
+    set:async v=>{cache[path]=JSON.parse(JSON.stringify(v));await window.__dbPut(path,cache[path]);fire(path)},
+    delete:async()=>{delete cache[path];await window.__dbPut(path,null);fire(path)}});
   const col=name=>{const o={};const q={orderBy:(f,dir)=>(o.ob=[f,dir],q),limit:n=>(o.lim=n,q),onSnapshot:(f)=>{const s={kind:'col',path:name,f,o};subs.push(s);setTimeout(()=>f(snapCol(name,o)),5);return()=>{}},doc:id=>doc(name+'/'+id),add:async v=>{const id='x'+Math.random().toString(36).slice(2,9);await doc(name+'/'+id).set(v);return {id}}};return q};
   let n=0;
   window.claude={use:async k=>{await ready;const who=cache.__who||{admin:false,uid:'visitor1'};

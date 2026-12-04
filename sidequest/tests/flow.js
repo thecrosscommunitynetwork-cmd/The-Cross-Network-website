@@ -323,6 +323,22 @@ await p.click('#bT-dd ~ .ddlist .ddo:has-text("Shops")');await p.waitForTimeout(
 await go('members');await p.click('#mF-dd');await p.click('#mF-dd ~ .ddlist .ddo:has-text("Suspended")');await p.waitForTimeout(150);log('members-filter-dropdown',(await p.inputValue('#mF'))==='susp'&&(await p.textContent('#mF-dd')).includes('Suspended'),'');
 await p.evaluate(()=>{document.getElementById('mF').value=''});await p.waitForTimeout(50);log('dropdown-follows-app-changes',(await p.textContent('#mF-dd')).includes('Everyone'),await p.textContent('#mF-dd'));
 }
+// analytics: visitors' visits, place views and post views are counted; the admin dashboard totals them
+await as(false,'visitor5');await go('map');await p.waitForTimeout(300);await p.evaluate(()=>{showPlace('haigh');showPlace('haigh');showPlace('pier')});
+{const pk=Object.keys(STORE).find(k=>k.startsWith('posts/')&&['memory','spotted'].includes(STORE[k].kind))||'',pid=pk.slice(6);globalThis.__anaPost=pk?STORE[pk].title:'?';if(pid)await p.evaluate(id=>showPost(id),pid);await p.waitForTimeout(1600);
+ const st=STORE['stats/visitor5'];log('stats-visit-saved',!!st&&st.v.length>=1,JSON.stringify(st&&st.v));
+ log('stats-place-view-once-per-visit',st&&st.pv.haigh===1&&st.pv.pier===1,JSON.stringify(st&&st.pv));
+ log('stats-post-view',!!pid&&st&&st.po[pid]===1,JSON.stringify(st&&st.po));}
+await p.keyboard.press('Escape');
+STORE['stats/old1']={v:[Date.now()-40*864e5,Date.now()-2*36e5],pv:{haigh:4},po:{},sh:{},col:{haigh:1},t:1};
+await as(true,'admin1');await go('admin');await p.waitForTimeout(500);
+{const t=await p.textContent('#anaStats');log('analytics-tiles',/Visits today/.test(t)&&/Visits this quarter/.test(t),t.slice(0,160));
+ log('analytics-top-place',(await p.textContent('#anaPlaces tr:first-child')).includes('Haigh'),await p.textContent('#anaPlaces tr:first-child'));
+ log('analytics-top-posts',(await p.textContent('#anaPosts')).includes(globalThis.__anaPost),(await p.textContent('#anaPosts')).slice(0,120));
+ for(const v of ['h','d','w','m','q']){await p.selectOption('#anaBy',v);await p.waitForTimeout(50)}
+ log('analytics-quarter-bars',(await p.$$('#anaBars .b')).length===4,'');
+ await p.selectOption('#anaBy','d');log('analytics-day-bars',(await p.$$('#anaBars .b')).length===30,'');
+ await p.$eval('#anaNote',e=>e.scrollIntoView());await p.waitForTimeout(100);await p.screenshot({path:D+'/40-analytics.png'});await p.$eval('#anaPlaces',e=>e.scrollIntoView());await p.screenshot({path:D+'/41-analytics.png'});}
 // desktop
 await p.setViewportSize({width:1280,height:800});await as(true,'admin1');for(const v of ['map','explore','heritage','admin','review','members','business','abiz']){await go(v);await p.screenshot({path:D+'/d-'+v+'.png'})}
 log('no-js-errors',errs.length===0,JSON.stringify(errs.slice(0,8)));
