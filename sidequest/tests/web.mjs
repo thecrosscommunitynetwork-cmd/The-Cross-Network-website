@@ -13,6 +13,11 @@ const mail = [];
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (url, opt) => {
   if (String(url).startsWith('https://api.resend.com/')) { mail.push(JSON.parse(opt.body)); return new Response('{}'); }
+  if (String(url).startsWith('https://calendar.google.com/')) {
+    const d = new Date(Date.now() + 864e5), ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+    return new Response(['BEGIN:VCALENDAR', 'BEGIN:VEVENT', 'UID:t1', 'SUMMARY:Rhyme Time - Leigh Library', 'DTSTART;TZID=Europe/London:' + ymd + 'T103000', 'DTEND;TZID=Europe/London:' + ymd + 'T110000', 'LOCATION:Leigh Library\\, Turnpike Centre', 'DESCRIPTION:Songs for under 5s', 'END:VEVENT',
+      'BEGIN:VEVENT', 'UID:t2', 'SUMMARY:Lego Club', 'DTSTART;TZID=Europe/London:' + ymd + 'T160000', 'LOCATION:Standish Library', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n'));
+  }
   return realFetch(url, opt);
 };
 
@@ -85,6 +90,10 @@ try {
   log('commission-note', (await p.textContent('#evMore')).includes('commission'));
   await p.selectOption('#evArea', 'chester'); await wait(400);
   log('whatson-select', (await p.textContent('#evAreaName')) === 'Chester');
+  await p.selectOption('#evArea', 'wigan'); await wait(1200);
+  log('library-events', (await p.textContent('#evLib')).includes('Rhyme Time') && (await p.textContent('#evLib')).includes('Lego Club'), (await p.textContent('#evLib')).slice(0, 200));
+  await p.selectOption('#libPick', 'Leigh'); await wait(300);
+  log('library-filter', (await p.textContent('#evLib')).includes('Rhyme Time') && !(await p.textContent('#evLib')).includes('Lego Club') && (await p.textContent('#evLib')).includes('Leigh Library'));
   await p.setViewportSize({ width: 390, height: 844 });
 
   await p.goto(BASE + '/api/auth/link?e=sam%40example.org&t=nope'); await wait(800);

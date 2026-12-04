@@ -237,6 +237,21 @@ async function listEvents(req, env, url) {
   return json({ ok: true, events: list, sources });
 }
 
+// ---------- public calendar feeds: passed through untouched (cached), the visitor's browser reads them ----------
+// Only these feeds are allowed, so this can't be used to fetch anything else.
+export const FEEDS = {
+  'wigan-libraries': 'https://calendar.google.com/calendar/ical/ktdj787rgahs2scast0j40ra6c%40group.calendar.google.com/public/basic.ics',
+};
+async function feed(env, id) {
+  const u = Object.hasOwn(FEEDS, id) ? FEEDS[id] : null;
+  if (!u) return fail(404, 'Not found.');
+  let r;
+  try { r = await fetch(u, { cf: { cacheTtl: 21600, cacheEverything: true } }); }
+  catch (e) { await logErr(env, 'feed-' + id, e && e.message); r = null; }
+  if (!r || !r.ok) { if (r) await logErr(env, 'feed-' + id, 'status ' + r.status); return fail(502, 'That calendar isn\'t available right now. Please try again later.'); }
+  return new Response(r.body, { headers: { 'content-type': 'text/calendar; charset=utf-8', 'cache-control': 'public, max-age=1800' } });
+}
+
 export async function handleApi(req, env) {
   const url = new URL(req.url), p = url.pathname, method = req.method;
   if (!env.DB) return fail(503, 'The database isn\'t connected yet.');
@@ -244,6 +259,7 @@ export async function handleApi(req, env) {
     if (method === 'GET' && p === '/api/auth/link') return authLink(env, url);
     if (method === 'GET' && p.startsWith('/api/file/')) return getFile(env, p.slice(10));
     if (method === 'GET' && p === '/api/events') return listEvents(req, env, url);
+    if (method === 'GET' && p.startsWith('/api/feed/')) return feed(env, p.slice(10));
     if (method !== 'GET' && !sameOrigin(req)) return fail(403, 'Request refused.');
     const me = await whoAmI(req, env);
     if (method === 'GET' && p === '/api/me') return json(me ? { ok: true, signedIn: true, id: me.id, email: me.email, admin: me.admin, owner: me.owner } : { ok: true, signedIn: false });

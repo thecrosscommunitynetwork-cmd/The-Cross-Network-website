@@ -159,9 +159,11 @@ const put = (f, s) => { files[f] = s; };
   // website sign-in and database: gives the app the same db/user/assets calls it has inside Claude
   // a version number in the address makes browsers fetch the new file after every update
   const webDbVer = (await import('node:crypto')).createHash('sha256').update(fs.readFileSync(path.join(HERE, 'web-db.js'))).digest('hex').slice(0, 10);
-  s = s.replace('</head>', `<script src="/web-db.js?v=${webDbVer}"></script>\n</head>`);
+  const icalVer = (await import('node:crypto')).createHash('sha256').update(fs.readFileSync(path.join(HERE, 'ical.js'))).digest('hex').slice(0, 10);
+  s = s.replace('</head>', `<script>window.MAGPYE_ICAL='/ical.js?v=${icalVer}'</script>\n<script src="/web-db.js?v=${webDbVer}"></script>\n</head>`);
   put('index.html', s);
   put('web-db.js', fs.readFileSync(path.join(HERE, 'web-db.js'), 'utf8'));
+  put('ical.js', fs.readFileSync(path.join(HERE, 'ical.js'), 'utf8'));
 }
 
 // 2. places

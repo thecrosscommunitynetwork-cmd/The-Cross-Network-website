@@ -257,6 +257,9 @@ a.brand{color:inherit;text-decoration:none;border-radius:10px}a.brand:focus-visi
 .evSrc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin-top:10px}
 .evSrc a{display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none}.evSrc a:hover{border-color:var(--acc)}.evSrc b{display:block}.evSrc span{font-size:14px;color:var(--mut)}
 .evFest{display:block;text-decoration:none;margin-top:18px;background:linear-gradient(135deg,#b3261e,#e5533f);color:#fff;border:0}.evFest b{display:block;font-size:18px}.evFest span{opacity:.92}
+.libDay{margin:16px 0 6px;font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.libEv{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px}.libEv summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:baseline}.libEv summary::-webkit-details-marker{display:none}
+.libEv .tm{flex:none;width:92px;font-weight:700;font-variant-numeric:tabular-nums}.libEv .ab{white-space:pre-line;margin:8px 0 0;color:var(--mut);font-size:15px}
 .evTag{display:inline-block;font-size:12px;font-weight:700;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle}
 body{position:relative}
 .areaMenu{position:absolute;z-index:25;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.18);padding:14px;width:min(860px,calc(100% - 16px));max-height:80vh;overflow:auto}
@@ -275,6 +278,7 @@ body.guest #pts{display:none}
 /* wide screens: keep the app in a 4:3 frame instead of stretching edge to edge */
 @media(min-width:900px) and (min-aspect-ratio:4/3){html{background:light-dark(#dde3da,#060808)}body{max-width:max(1200px,calc(100vh*4/3));margin:0 auto;contain:layout;box-shadow:0 0 0 1px var(--line),0 0 60px rgba(0,0,0,.12)}}
 </style>
+<script>window.MAGPYE_ICAL='/ical.js?v=29f764fdaf'</script>
 <script src="/web-db.js?v=33d91df487"></script>
 </head>
 <body>
@@ -557,6 +561,7 @@ body.guest #pts{display:none}
   <div class="row evPick"><label>Area<select id="evArea" aria-label="Choose an area"></select></label><button class="btn sm ghost" type="button" id="evNear">Near me</button></div>
   <div id="evList" class="list"></div>
   <div id="evLive"></div>
+  <div id="evLib"></div>
   <div id="evMore"></div>
   <p style="margin-top:16px"><a class="btn ghost" href="#contact" data-topic="event">Tell us about an event</a></p>
   <form class="card f hide" id="evForm" style="margin-top:20px"><h3>Add an event (admins)</h3>
@@ -1783,6 +1788,28 @@ function evMoreHtml(id){const a=AREA[id],n=areaName(id),q=encodeURIComponent,g=t
     ['ODEON','Cinema listings and tickets','https://www.odeon.co.uk/'],['Vue','Cinema listings and tickets','https://www.myvue.com/'],['Cineworld','Cinema listings and tickets','https://www.cineworld.co.uk/'],['Food and places nearby','Google Maps',`https://www.google.com/maps/search/${q('things to do in '+n)}`]];
   return '<a class="card evFest" href="'+esc(skTag('https://www.skiddle.com/festivals/'))+'" target="_blank" rel="noopener"><b>Festivals across the UK</b><span>Dates, line-ups and tickets for festivals across the UK, from Skiddle.</span></a>'+
   '<h3 style="margin-top:22px">More in '+esc(n)+'</h3><p class="note">No single site lists everything, so here are the best places to look. They open in a new tab.</p><div class="evSrc">'+L.map(([t,d,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+'<b>'+esc(t)+'</b><span>'+esc(d)+'</span></a>').join('')+'</div><p class="note" style="margin-top:12px">We may earn a small commission if you book tickets through some of these links, at no extra cost to you. It helps keep The Magpye Map free.</p>'}
+// Wigan Libraries: their public calendar, read in the browser (the server only passes it through)
+const LIBS=['Ashton','Atherton','Golborne','Hindley','Lamberhead Green','Leigh','Marsh Green','Platt Bridge','Shevington','Standish','Tyldesley','Wigan'],LIB_DAYS=14,LIB_PAGE=40;
+let libAll=null,libPick='',libShown=LIB_PAGE,libLoading=null;
+const libOf=e=>{const t=(e.where+' '+e.address+' '+e.title).toLowerCase();return LIBS.find(n=>t.includes(n.toLowerCase()+' library')||t.includes(n.toLowerCase()+' children'))||LIBS.find(n=>new RegExp('\\b'+n.toLowerCase()+'\\b').test(t))||'Other'};
+const libTitle=e=>e.title.replace(/\s+-\s+[\w\s-]*librar(y|ies)\s*$/i,'').trim()||e.title;
+function loadLib(){if(libAll)return Promise.resolve(libAll);return libLoading||(libLoading=(async()=>{const[{parseIcs,eventsBetween},r]=await Promise.all([import(window.MAGPYE_ICAL||'/ical.js'),fetch('/api/feed/wigan-libraries')]);
+  if(!r.ok)throw new Error('feed '+r.status);const td=todayIso(),end=new Date(Date.now()+LIB_DAYS*864e5),last=end.getFullYear()+'-'+String(end.getMonth()+1).padStart(2,'0')+'-'+String(end.getDate()).padStart(2,'0');
+  libAll=eventsBetween(parseIcs(await r.text()),td,last).map(e=>({...e,lib:libOf(e),title:libTitle(e)}));return libAll})().catch(e=>{libLoading=null;throw e}))}
+function renderLib(){const box=$('evLib');if(!WEB||curArea()!=='wigan'){box.innerHTML='';return}
+  if(!libAll){box.innerHTML='<h3 style="margin-top:22px">Library events in the Wigan borough</h3><p class="note">Loading events from Wigan Libraries…</p>';
+    loadLib().then(()=>{if(curArea()==='wigan')renderLib()},()=>{box.innerHTML='<h3 style="margin-top:22px">Library events in the Wigan borough</h3><p class="note">We couldn\'t load the library events just now. Try again later.</p>'});return}
+  const counts={};libAll.forEach(e=>counts[e.lib]=(counts[e.lib]||0)+1);
+  const td=todayIso(),nd=new Date(),now=String(nd.getHours()).padStart(2,'0')+':'+String(nd.getMinutes()).padStart(2,'0'),list=libAll.filter(e=>(!libPick||e.lib===libPick)&&!(e.date===td&&e.time&&(e.ends||e.time)<now)),shown=list.slice(0,libShown);let day='',h='';
+  for(const e of shown){if(e.date!==day){day=e.date;h+='<h4 class="libDay">'+esc(new Date(day+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}))+'</h4>'}
+    h+='<details class="libEv"><summary><span class="tm">'+(e.time?esc(e.time)+(e.ends?'–'+esc(e.ends):''):'All day')+'</span><span><b>'+esc(e.title)+'</b><br><span class="note">'+esc(e.lib==='Other'?(e.where||'Wigan Libraries'):e.lib+' Library')+'</span></span></summary>'+
+      (e.about?'<p class="ab">'+esc(e.about)+'</p>':'')+(e.address?'<p class="note" style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.address)+'" target="_blank" rel="noopener">Directions</a></p>':'')+'</details>'}
+  box.innerHTML='<h3 style="margin-top:22px">Library events in the Wigan borough</h3><p class="note">The next two weeks from Wigan Libraries\' public events calendar. Tap an event for details.</p>'+
+    '<label class="row" style="gap:8px;margin:8px 0;font-weight:600">Library<select id="libPick" style="width:auto;flex:1;max-width:320px"><option value="">All libraries ('+libAll.length+')</option>'+
+    Object.keys(counts).sort((a,b)=>a==='Other'?1:b==='Other'?-1:a<b?-1:1).map(n=>'<option value="'+esc(n)+'"'+(n===libPick?' selected':'')+'>'+esc(n==='Other'?'Other places':n)+' ('+counts[n]+')</option>').join('')+'</select></label>'+
+    (h||'<p class="note">No events at this library in the next two weeks.</p>')+(list.length>libShown?'<button class="btn ghost" type="button" id="libMore">Show more ('+(list.length-libShown)+' more)</button>':'')}
+document.addEventListener('change',e=>{if(e.target.id==='libPick'){libPick=e.target.value;libShown=LIB_PAGE;renderLib()}});
+document.addEventListener('click',e=>{if(e.target.id==='libMore'){libShown+=LIB_PAGE;renderLib()}});
 // live listings near the area (website only; the server fetches and caches them)
 const evLiveCache={};
 async function loadLive(id){const box=$('evLive');if(!WEB){box.innerHTML='';return}const show=j=>{if(curArea()!==id)return;
@@ -1799,7 +1826,7 @@ function evCard(e,tag){const d=new Date(e.date+'T12:00:00'),l=/^https:\/\//.test
   [tab,m].forEach(el=>{el.addEventListener('mouseenter',show);el.addEventListener('mouseleave',hide)});
   m.addEventListener('click',e=>{const b=e.target.closest('[data-area],[data-near]');if(!b)return;m.classList.add('hide');if(b.dataset.near!=null)findNear();else setArea(b.dataset.area)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')m.classList.add('hide')})})();
-function renderEvents(){if(!evArea&&S.me){evArea=nearestArea(S.me.lat,S.me.lng)}const ar=curArea();$('evAreaName').textContent=areaName(ar);$('evArea').innerHTML=areaOpts(ar);$('evAr').innerHTML=areaOpts(ar);$('evMore').innerHTML=evMoreHtml(ar);loadLive(ar);
+function renderEvents(){if(!evArea&&S.me){evArea=nearestArea(S.me.lat,S.me.lng)}const ar=curArea();$('evAreaName').textContent=areaName(ar);$('evArea').innerHTML=areaOpts(ar);$('evAr').innerHTML=areaOpts(ar);$('evMore').innerHTML=evMoreHtml(ar);loadLive(ar);renderLib();
   const td=todayIso(),up=events.filter(e=>!e.hidden&&evDay(e)>=td&&(e.area||'wigan')===ar).sort((a,b)=>a.date<b.date?-1:1),past=isAdmin?events.filter(e=>evDay(e)<td||e.hidden):[];$('tWhatson').textContent=txt('whatson');
   const card=e=>{const d=new Date(e.date+'T12:00:00'),l=/^https:\/\//.test(e.link||'')?e.link:'';return '<div class="card ev"><div class="dt"><span>'+d.toLocaleDateString('en-GB',{weekday:'short'})+'</span><b>'+d.getDate()+'</b><span>'+d.toLocaleDateString('en-GB',{month:'short'})+'</span></div><div><h3 style="margin:0">'+esc(e.title)+'</h3><p class="note">'+(e.end&&e.end>e.date?'Until '+esc(new Date(e.end+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+' · ':'')+esc(e.time||'')+(e.time&&e.where?' · ':'')+esc(e.where||'')+'</p>'+(e.about?'<p style="white-space:pre-wrap">'+esc(e.about)+'</p>':'')+'<div class="row">'+(l?'<a class="btn sm ghost" href="'+esc(l)+'" target="_blank" rel="noopener">Details</a>':'')+(e.where?'<a class="btn sm ghost" href="'+esc(gmapsUrl(e.where+', Wigan'))+'" target="_blank" rel="noopener">Map</a>':'')+(isAdmin?'<button class="btn sm ghost" data-evhide="'+esc(e.id)+'">'+(e.hidden?'Show':'Hide')+'</button><button class="btn sm ghost" data-evdel="'+esc(e.id)+'" style="color:var(--bad)">Delete</button>':'')+'</div></div></div>'};
   $('evList').innerHTML=(up.length?up.map(card).join(''):(ar==='wigan'||isAdmin?'<p class="note">Nothing from our team here yet. Tell us about an event, or try the places below.</p>':''))+(past.length?'<h3 style="margin-top:20px">Past or hidden (admins)</h3>'+past.map(card).join(''):'');

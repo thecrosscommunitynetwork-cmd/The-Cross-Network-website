@@ -208,3 +208,17 @@ test('events: feed mappers ignore missing fields', () => {
   assert.deepEqual(fromTicketmaster({}), []); assert.deepEqual(fromSkiddle(null), []);
   assert.equal(fromSkiddle({ results: [{}] })[0].title, '');
 });
+
+test('feeds: a known calendar is passed through; anything else is refused', async () => {
+  const { env, call } = setup(); const asked = [];
+  globalThis.fetch = async u => { asked.push(String(u)); return new Response('BEGIN:VCALENDAR\r\nEND:VCALENDAR', { status: 200 }); };
+  const r = await call('GET', '/api/feed/wigan-libraries');
+  assert.equal(r.status, 200); assert.match(r.r.headers.get('content-type'), /text\/calendar/);
+  assert.match(asked[0], /^https:\/\/calendar\.google\.com\/calendar\/ical\//);
+  assert.equal((await call('GET', '/api/feed/constructor')).status, 404);
+  assert.equal((await call('GET', '/api/feed/https%3A%2F%2Fevil.example')).status, 404);
+  globalThis.fetch = async () => new Response('nope', { status: 500 });
+  assert.equal((await call('GET', '/api/feed/wigan-libraries')).status, 502);
+  assert.equal(asked.length, 1);
+  assert.ok((await env.DB.prepare('SELECT where_ FROM error_log').all()).results.some(x => x.where_ === 'feed-wigan-libraries'));
+});
