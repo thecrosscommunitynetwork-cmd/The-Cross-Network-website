@@ -287,7 +287,7 @@ await p.click('#bizDue [data-brenew][data-plan=year]');for(let i=0;i<20&&STORE['
 await go('admin');await p.waitForTimeout(200);log('dash-renewals-stat',(await p.textContent('#stats')).includes('Renewals due'),'');
 await go('members');await p.waitForTimeout(300);await p.evaluate(()=>{window.__clip=[];navigator.clipboard.writeText=t=>{window.__clip.push(t);return Promise.resolve()}});
 await p.click('[data-csv=mem]');await p.waitForTimeout(200);c=await p.evaluate(()=>window.__clip.pop()||'');const ml=c.split('\n');
-log('members-export',ml[0].startsWith('Name\tEmail\tTeam')&&ml.length>2&&ml.slice(1).every(r=>r.split('\t').length===11),ml.length+' rows');
+log('members-export',ml[0].startsWith('Name\tEmail\tTeam')&&ml.length>2&&ml.slice(1).every(r=>r.split('\t').length===12),ml.length+' rows');
 await p.selectOption('#mF','mkt');await p.click('[data-csv=mem]');await p.waitForTimeout(200);c=await p.evaluate(()=>window.__clip.pop()||'');
 log('members-export-marketing-only',c.split('\n').slice(1).every(r=>r.split('\t')[8]==='Yes'),c.split('\n').length-1+' rows');
 await p.evaluate(()=>{navigator.clipboard.writeText=()=>Promise.reject(new Error('blocked'))});await p.click('[data-csv=mem]');await p.waitForTimeout(200);
@@ -432,6 +432,15 @@ await as(true,'admin1');await go('admin');await p.waitForTimeout(500);
  log('analytics-quarter-bars',(await p.$$('#anaBars .b')).length===4,'');
  await p.selectOption('#anaBy','d');log('analytics-day-bars',(await p.$$('#anaBars .b')).length===30,'');
  await p.$eval('#anaNote',e=>e.scrollIntoView());await p.waitForTimeout(100);await p.screenshot({path:D+'/40-analytics.png'});await p.$eval('#anaPlaces',e=>e.scrollIntoView());await p.screenshot({path:D+'/41-analytics.png'});}
+// members: status, last online, away filter, nudge
+STORE['stats/visitor1']={v:[Date.now()-20*864e5],pv:{},po:{},sh:{},col:{},t:Date.now()-20*864e5};
+await as(true,'admin1');await go('members');await p.waitForTimeout(400);
+{const t=await p.textContent('#memList');log('members-last-online',t.includes('Last online: 20 days ago'),t.slice(0,200));
+ log('members-away-pill',t.includes('Not online for 14+ days'),'');
+ await p.selectOption('#mF','away');await p.waitForTimeout(150);const ta=await p.textContent('#memList');
+ log('members-away-filter',ta.includes('20 days ago')&&!ta.includes('Last online: today'),ta.slice(0,200));
+ const nb=await p.$('[data-nudge=visitor1]');if(nb)await nb.click();log('members-nudge-fills',!!nb&&(await p.inputValue('#mt-visitor1')).startsWith('We miss you'),'');
+ await p.selectOption('#mF','');}
 // desktop
 await p.setViewportSize({width:1280,height:800});await as(true,'admin1');for(const v of ['map','explore','heritage','admin','review','members','business','abiz']){await go(v);await p.screenshot({path:D+'/d-'+v+'.png'})}
 log('no-js-errors',errs.length===0,JSON.stringify(errs.slice(0,8)));
