@@ -64,9 +64,22 @@ await as(true,'admin1');await go('review');await p.waitForFunction(()=>document.
 const q=await p.textContent('#queue');log('review-sees-post',q.includes('Pier in 1985'),'');log('review-u16-flag',/16|adult/i.test(q),'');
 log('review-shows-email',q.includes('sam@example.org'),'admin sees email');
 await p.click('[data-approve]');await p.waitForTimeout(200);log('approve-needs-tick',(await p.textContent('#queue')).includes('Tick the box'),'');
+// photo viewer: every photo in a submission opens full size, with next/previous
+{const extra=await p.$$('#queue .rev:first-child .po:not(.main) img');log('review-has-extra-photo',extra.length>=1,'');
+ if(extra.length){await extra[0].click();await p.waitForTimeout(200);log('viewer-opens-extra-photo',await p.isVisible('#lb')&&(await p.textContent('#lbC')).includes('Photo 2 of'),await p.textContent('#lbC'));
+  await p.click('#lbN');log('viewer-next-wraps',(await p.textContent('#lbC')).startsWith('Photo 1 of'),await p.textContent('#lbC'));
+  await p.keyboard.press('Escape');await p.waitForTimeout(100);log('viewer-esc-closes',!(await p.isVisible('#lb')),'');}}
+// admin picks the main photo and order before approving
+{const before=await p.$$eval('#queue .rev:first-child .po img',a=>a.map(x=>x.getAttribute('src')));
+ await p.click('#queue .rev:first-child [data-pmain][data-i="1"]');await p.waitForTimeout(150);
+ const after=await p.$$eval('#queue .rev:first-child .po img',a=>a.map(x=>x.getAttribute('src')));
+ log('choose-main-photo',before.length>1&&after[0]===before[1]&&after[1]===before[0]&&(await p.getAttribute('#queue .rev:first-child > div:first-child > img','src'))===before[1],'');
+ globalThis.__mainPick=before[1];}
+
 await p.check('#queue input[type=checkbox]');await p.click('[data-approve]');await p.waitForTimeout(500);
 // visitor sees in gallery, no email leak
 await as(false,'visitor2');await go('gallery');await p.waitForTimeout(400);const g=await p.textContent('#gal');
+{const pk=Object.keys(STORE).find(k=>k.startsWith('posts/')&&STORE[k].title==='Pier in 1985');log('approved-uses-chosen-main',!!pk&&STORE[pk].img===globalThis.__mainPick&&STORE[pk].more.length===1,'')}
 log('gallery-shows-approved',g.includes('Pier in 1985'),g.slice(0,120));
 await as(false,'visitor1');await go('me');await p.waitForTimeout(300);
 {const h=await p.getAttribute('#mySubs a.gmap','href').catch(()=>'');log('google-maps-link',/^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=.+Wigan/.test(h||''),h)}
