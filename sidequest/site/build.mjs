@@ -132,7 +132,8 @@ const placeLd = p => ({
   '@context': 'https://schema.org', '@type': p.cat === 'museum' ? 'Museum' : p.cat === 'nature' ? 'Park' : 'TouristAttraction',
   '@id': SITE + '/places/' + slug(p) + '/#place', name: p.name, description: p.about, url: SITE + '/places/' + slug(p) + '/',
   address: { '@type': 'PostalAddress', streetAddress: p.addr, addressLocality: 'Wigan', addressRegion: 'Greater Manchester', addressCountry: 'GB' },
-  geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lng }, isAccessibleForFree: true, publicAccess: true,
+  geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lng }, isAccessibleForFree: true, publicAccess: !/Private/.test(p.about || ''),
+  ...([p.site, p.ref].filter(u => /^https:\/\//.test(u || '')).length ? { sameAs: [p.site, p.ref].filter(u => /^https:\/\//.test(u || '')) } : {}),
   containedInPlace: { '@type': 'City', name: 'Wigan' },
 });
 
@@ -190,7 +191,7 @@ for (const p of PLACES) {
     body: `<h1>${esc(p.name)}</h1><p class="meta">${esc(CAT[p.cat] || '')} · ${esc(p.addr)}</p><p class="lede">${esc(p.about)}</p>
 ${p.grade && /^https:\/\/historicengland\.org\.uk\//.test(p.ref || '') ? `<p><b>${esc(p.grade)}.</b> <a href="${esc(p.ref)}">Read the official listing at Historic England</a>. Listing information © Historic England, Open Government Licence v3.0.</p>` : ''}
 ${p.cat === 'quest' ? `<p>This is a quest site. Get within 80 metres of it with the app open and tap <b>Collect</b> to earn <b>${p.pts} points</b>.</p>` : ''}
-<a class="btn" href="/#at-${esc(p.id)}">See it on the map</a>
+<a class="btn" href="/#at-${esc(p.id)}">See it on the map</a>${/^https:\/\//.test(p.site || '') ? ` <a class="btn" href="${esc(p.site)}">Official website</a>` : ''}
 ${st.map(s => `<h2>${esc(s.t)}</h2><p class="meta">${esc(s.when)}</p>${s.p.map(x => `<p>${esc(x)}</p>`).join('')}`).join('')}
 ${(COMMONS[p.id] || []).length ? `<h2>Free photos</h2><p>Open-licence photos of ${esc(p.name)} on Wikimedia Commons:</p><ul>${COMMONS[p.id].map(x => `<li><a href="${esc(x.u)}">${esc(x.t)}</a> by ${esc(x.a)}, <a href="${esc(x.lu)}" rel="license">${esc(x.l)}</a></li>`).join('')}</ul>` : ''}
 <h2>Getting there</h2><p>${esc(p.name)} is at ${esc(p.addr)} (${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}). <a href="https://www.openstreetmap.org/?mlat=${p.lat}&amp;mlon=${p.lng}#map=17/${p.lat}/${p.lng}">Open in OpenStreetMap</a>.${p.src === "osm" ? " Location data © OpenStreetMap contributors (ODbL)." : ""}</p>

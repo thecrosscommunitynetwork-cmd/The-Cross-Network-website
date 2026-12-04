@@ -61,6 +61,7 @@ for (const f of ['/robots.txt', '/sitemap.xml', '/llms.txt', '/manifest.webmanif
   const st = fs.readFileSync(path.join(DIST, 'stories', 'index.html'), 'utf8');
   log('heritage stories show their sources', st.includes('Battle of Wigan Lane') && st.includes('Sources: <a href=')); }
 log('ticketmaster affiliate code on every page', ['index.html', 'stories/index.html', 'places/mabs-cross/index.html'].every(f => fs.readFileSync(path.join(DIST, f), 'utf8').includes('utt.impactcdn.com/P-A5746381-251e-4ec2-8f2b-9203920c885a1.js')));
+{ const h = fs.readFileSync(path.join(DIST, 'places', 'damhouse', 'index.html'), 'utf8'); log('heritage place links its own website', h.includes('href="https://www.damhouse.net/"') && h.includes('"sameAs"')); }
 log('missing page gives 404', (await fetch(BASE + '/nope/')).status === 404);
 log('no requests to other sites', !outside.size, [...outside].slice(0, 5).join(' '));
 // the app: map, places and a deep link

@@ -86,7 +86,9 @@ try {
   await env.DB.prepare("INSERT OR REPLACE INTO docs (path, coll, data, t) VALUES ('content/site', 'content', ?1, ?2)").bind(JSON.stringify({ freeAreas: ['explore', 'heritage'] }), Date.now()).run();
   await p.goto(BASE + '/#map'); await p.reload(); await wait(1200); await p.goto(BASE + '/#heritage'); await wait(900);
   { const h = await p.textContent('#v-heritage');
-    log('heritage-stories-and-sources', await p.isVisible('#v-heritage') && h.includes('Battle of Wigan Lane') && h.includes('Sources:') && (await p.$$('#v-heritage .hsrc a')).length === 5 && h.includes('Open Government Licence'), await p.url());
+    log('heritage-stories-and-sources', await p.isVisible('#v-heritage') && h.includes('Battle of Wigan Lane') && h.includes('Sources:') && (await p.$$('#v-heritage .hsrc a')).length === 6 && h.includes('Open Government Licence'), await p.url());
+    log('heritage-cards-with-websites', (await p.$$('#hProt article.story.prot svg')).length >= 3 && !!(await p.$('#hProt a[href="https://lancashireminingmuseum.org/"]')));
+    if (process.env.SHOT_DIR) { await (await p.$('#hProt')).scrollIntoViewIfNeeded(); await p.screenshot({ path: process.env.SHOT_DIR + '/heritage-phone.png' }); }
     { const t = await p.textContent('#hProt'); log('heritage-protected-list-for-members', t.includes('Mesnes Park') && /Members can see \d+ more/.test(t) && !t.includes("Mab's Cross"), t.slice(0, 300)); } }
   await p.goto(BASE + '/#me'); await wait(800);
   // sign out
