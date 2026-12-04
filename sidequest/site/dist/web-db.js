@@ -59,35 +59,41 @@
   const assets = { upload: async blob => { const j = await api('/file', { method: 'POST', headers: { 'content-type': blob.type || 'image/jpeg', 'x-magpye': '1' }, body: blob }); return { id: j.id, url: j.url }; } };
 
   // ---------- sign-in form, shown by the app wherever sign-in is needed ----------
+  const PEND = 'mm-signin', PEND_MS = 15 * 60 * 1000;
+  const pending = () => { try { const p = JSON.parse(localStorage.getItem(PEND) || 'null'); return p && p.email && Date.now() - p.at < PEND_MS ? p : null; } catch (e) { return null; } };
+  const setPending = p => { try { if (p) localStorage.setItem(PEND, JSON.stringify(p)); else localStorage.removeItem(PEND); } catch (e) { /* private mode: the form still works while the page stays open */ } };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const form = () => '<form class="card f" id="wSignIn" novalidate><h3>Sign in or join free</h3>' +
+  const form = () => { const p = pending(); return '<form class="card f" id="wSignIn" novalidate><h3>Sign in or join free</h3>' +
     '<p class="note">Enter your email and we\'ll send you a 6-digit code and a sign-in button. No password needed.</p>' +
-    '<div id="wStep1"><label>Email<input id="wEmail" type="email" maxlength="200" autocomplete="email" required></label>' +
+    '<div id="wStep1"' + (p ? ' class="hide"' : '') + '><label>Email<input id="wEmail" type="email" maxlength="200" autocomplete="email" required value="' + esc(p ? p.email : '') + '"></label>' +
     '<div class="row"><button class="btn" id="wSend">Email me a code</button></div></div>' +
-    '<div id="wStep2" class="hide"><label>6-digit code<input id="wCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></label>' +
+    '<div id="wStep2"' + (p ? '' : ' class="hide"') + '>' + (p ? '<p class="note" id="wSent">We sent a code to <b>' + esc(p.email) + '</b>. Check your email (and junk folder), then come back here and type it in. This page will wait for you.</p>' : '') +
+    '<label>6-digit code<input id="wCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" value="' + esc(p && p.code || '') + '"></label>' +
     '<div class="row"><button class="btn" id="wVerify">Sign in</button><button class="btn ghost" type="button" id="wBack">Use a different email</button></div></div>' +
     '<span class="msg" id="wMsg" role="alert"></span>' +
-    '<p class="note">By signing in you agree to our <a href="#privacy">privacy policy</a>. The Magpye Map is a brand of The Cross Community Network CIC.</p></form>';
+    '<p class="note">By signing in you agree to our <a href="#privacy">privacy policy</a>. The Magpye Map is a brand of The Cross Community Network CIC.</p></form>'; };
   const say = (t, ok) => { const m = document.getElementById('wMsg'); if (m) { m.textContent = t; m.className = 'msg ' + (ok ? 'ok' : 'bad'); } };
   const show = step => { document.getElementById('wStep1').classList.toggle('hide', step !== 1); document.getElementById('wStep2').classList.toggle('hide', step !== 2); };
   document.addEventListener('submit', async e => {
     if (e.target.id !== 'wSignIn') return; e.preventDefault();
     const email = document.getElementById('wEmail').value.trim(), two = !document.getElementById('wStep2').classList.contains('hide');
     try {
-      if (!two) { say('Sending…', true); await api('/auth/start', { method: 'POST', headers: HDR, body: JSON.stringify({ email }) }); show(2); say('Check your email (and junk folder) for the code.', true); document.getElementById('wCode').focus(); }
-      else { await api('/auth/verify', { method: 'POST', headers: HDR, body: JSON.stringify({ email, code: document.getElementById('wCode').value }) }); say('Signed in.', true); location.hash = '#me'; location.reload(); }
+      if (!two) { say('Sending…', true); await api('/auth/start', { method: 'POST', headers: HDR, body: JSON.stringify({ email }) }); setPending({ email, at: Date.now() }); show(2); say('Check your email (and junk folder) for the code. This page will wait for you.', true); document.getElementById('wCode').focus(); }
+      else { await api('/auth/verify', { method: 'POST', headers: HDR, body: JSON.stringify({ email, code: document.getElementById('wCode').value.trim() }) }); setPending(null); say('Signed in.', true); location.hash = '#me'; location.reload(); }
     } catch (err) { say(err.message); }
   });
   document.addEventListener('click', e => {
-    if (e.target.id === 'wBack') { show(1); say(''); }
+    if (e.target.id === 'wBack') { setPending(null); const n = document.getElementById('wSent'); if (n) n.remove(); show(1); say(''); }
     if (e.target.closest('[data-wsignout]')) api('/auth/logout', { method: 'POST', headers: HDR }).finally(() => { location.hash = '#map'; location.reload(); });
   });
 
+  // keep a half-typed code if the page redraws while the visitor is typing
+  document.addEventListener('input', e => { if (e.target.id === 'wCode') { const p = pending(); if (p) setPending({ ...p, code: e.target.value.slice(0, 6) }); } });
   let me = { signedIn: false };
   meP.then(m => { me = m; });
   window.MAGPYE_WEB = {
     ready: meP.then(() => {}),
-    form, get email() { return me.email || ''; }, get signedIn() { return !!me.signedIn; },
+    form, get waitingForCode() { return !me.signedIn && !!pending(); }, get email() { return me.email || ''; }, get signedIn() { return !!me.signedIn; },
     signOut: () => '<button class="btn sm ghost" type="button" data-wsignout>Sign out</button>',
     esc,
   };

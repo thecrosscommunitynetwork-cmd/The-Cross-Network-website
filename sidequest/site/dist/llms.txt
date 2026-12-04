@@ -48,6 +48,28 @@ The Magpye Map is made by The Cross Community Network CIC, a community interest 
 - [Golborne Colliery Memorial](https://themagpyemap.co.uk/places/golborne-colliery-memorial/): A memorial to Golborne Colliery and the men who worked there.
 - [Garswood Hall Collieries Memorial](https://themagpyemap.co.uk/places/garswood-hall-collieries-memorial/): A memorial to the miners of the Garswood Hall collieries.
 - [Pete Shelley Mural](https://themagpyemap.co.uk/places/pete-shelley-mural/): A mural of Buzzcocks singer Pete Shelley, who grew up in Leigh.
+- [Mab's Cross](https://themagpyemap.co.uk/places/mabs-cross/): A medieval wayside cross on Standishgate, linked to the legend of Lady Mabel Bradshaigh of Haigh Hall.
+- [Plantation Gates (Haigh Hall Park)](https://themagpyemap.co.uk/places/plantation-gates-haigh-hall-park/): The grand gateway and lodges on Wigan Lane at the old entrance to the Haigh estate. Walk up through the Plantations to Haigh Hall.
+- [Wigan War Memorial](https://themagpyemap.co.uk/places/wigan-war-memorial/): The town's war memorial beside the parish church, designed by Sir Giles Gilbert Scott.
+- [St Mary's Church, Standishgate](https://themagpyemap.co.uk/places/st-marys-church-standishgate/): A Catholic church of the early 1800s, a few doors from St John's on Standishgate.
+- [St Michael and All Angels, Swinley](https://themagpyemap.co.uk/places/st-michael-and-all-angels-swinley/): A Victorian church in Swinley, listed for its fine architecture.
+- [St James with St Thomas, Poolstock](https://themagpyemap.co.uk/places/st-james-with-st-thomas-poolstock/): A Victorian church in Poolstock, listed for its fine architecture.
+- [St Matthew, Highfield](https://themagpyemap.co.uk/places/st-matthew-highfield/): A late Victorian church in Highfield, Pemberton, listed for its fine architecture.
+- [Kirkless Hall](https://themagpyemap.co.uk/places/kirkless-hall/): A timber-framed hall near the canal at Kirkless, one of the oldest buildings in the area.
+- [Winstanley Hall](https://themagpyemap.co.uk/places/winstanley-hall/): An Elizabethan hall, with a medieval moated site and five fishponds nearby (scheduled monument 1007600). Private estate: view from public paths.
+- [Bispham Hall](https://themagpyemap.co.uk/places/bispham-hall/): A stone hall in Billinge from around 1600. Private: view from the road.
+- [Worthington Hall](https://themagpyemap.co.uk/places/worthington-hall/): A timber-framed hall north of Standish. Private: view from the road.
+- [Arley Hall moated site](https://themagpyemap.co.uk/places/arley-hall-moated-site/): A medieval moat that still surrounds Arley Hall, now home to Wigan Golf Club.
+- [Gidlow Hall moated site](https://themagpyemap.co.uk/places/gidlow-hall-moated-site/): The moat of a medieval hall in Aspull. Private land.
+- [The Moat House moated site](https://themagpyemap.co.uk/places/the-moat-house-moated-site/): A medieval moated site near St David's Church, Haigh.
+- [New Hall Moat, Astley](https://themagpyemap.co.uk/places/new-hall-moat-astley/): A medieval moated site just north of Damhouse in Astley.
+- [Standish Wayside Cross Bases](https://themagpyemap.co.uk/places/standish-wayside-cross-bases/): Three medieval cross bases on the old lanes south of Standish (see also 1014119 and 1015156). Crosses like these marked the way to the parish church.
+- [Morley's Hall](https://themagpyemap.co.uk/places/morleys-hall/): A moated hall in Astley where St Ambrose Barlow, a Catholic priest, was arrested in 1641. Private: view from public paths.
+- [Chowbent Unitarian Chapel](https://themagpyemap.co.uk/places/chowbent-unitarian-chapel/): A chapel built in the early 1720s by Atherton's dissenting congregation, still in use.
+- [St Michael and All Angels, Howe Bridge](https://themagpyemap.co.uk/places/st-michael-and-all-angels-howe-bridge/): A Victorian church in the colliery village of Howe Bridge.
+- [St Mary the Virgin, Leigh](https://themagpyemap.co.uk/places/st-mary-the-virgin-leigh/): Leigh's parish church, on a site used for worship since medieval times.
+- [St Peter's, Westleigh](https://themagpyemap.co.uk/places/st-peters-westleigh/): A Victorian church in Westleigh, listed for its fine architecture.
+- [St Oswald and St Edmund Arrowsmith](https://themagpyemap.co.uk/places/st-oswald-and-st-edmund-arrowsmith/): A Catholic church that keeps the Holy Hand of St Edmund Arrowsmith, a priest executed in 1628.
 - [Great Haigh Sough](https://themagpyemap.co.uk/places/great-haigh-sough/): A 17th-century tunnel dug to drain the coal mines of the Haigh estate. Look for its markers.
 - [Wall Hey Pit Chimney](https://themagpyemap.co.uk/places/wall-hey-pit-chimney/): A rare surviving furnace ventilation chimney from an old coal pit.
 - [Aspull Pumping Station](https://themagpyemap.co.uk/places/aspull-pumping-station/): The ruins of a pit pumping station.
@@ -66,7 +88,7 @@ The Magpye Map is made by The Cross Community Network CIC, a community interest 
 - [Crank Hill](https://themagpyemap.co.uk/places/crank-hill/): A hilltop on the western edge of the borough.
 - [Borsdane Wood](https://themagpyemap.co.uk/places/borsdane-wood/): A Local Nature Reserve of woodland along a brook.
 - [Hope Carr Nature Reserve](https://themagpyemap.co.uk/places/hope-carr-nature-reserve/): Wetland nature reserve near Leigh, good for birds.
-- [Heritage stories](https://themagpyemap.co.uk/stories/): The pier that became a joke; Trencherfield Mill and the age of cotton; Coast to coast by canal; Coal, subsidence and the Flashes; A Victorian park and a lucky shoe
+- [Heritage stories](https://themagpyemap.co.uk/stories/): The pier that became a joke; Trencherfield Mill and the age of cotton; Coast to coast by canal; Coal, subsidence and the Flashes; A Victorian park and a lucky shoe; Mab's Cross and Lady Mabel; The Battle of Wigan Lane; Haigh Sough: draining the mines; The Holy Hand of St Edmund Arrowsmith; Moats, halls and old families
 - [Questions and answers](https://themagpyemap.co.uk/faq/)
 - [About](https://themagpyemap.co.uk/about/)
 - [Privacy policy](https://themagpyemap.co.uk/privacy/)

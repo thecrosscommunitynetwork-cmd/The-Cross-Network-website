@@ -183,6 +183,7 @@ for (const p of PLACES) {
     desc: `${p.about} ${p.cat === 'quest' ? `A quest site worth ${p.pts} points on ${NAME}.` : `On ${NAME}, the heritage map of Wigan.`}`.slice(0, 300),
     crumbs: [['Places', '/places/'], [p.name, `/places/${slug(p)}/`]],
     body: `<h1>${esc(p.name)}</h1><p class="meta">${esc(CAT[p.cat] || '')} · ${esc(p.addr)}</p><p class="lede">${esc(p.about)}</p>
+${p.grade && /^https:\/\/historicengland\.org\.uk\//.test(p.ref || '') ? `<p><b>${esc(p.grade)}.</b> <a href="${esc(p.ref)}">Read the official listing at Historic England</a>. Listing information © Historic England, Open Government Licence v3.0.</p>` : ''}
 ${p.cat === 'quest' ? `<p>This is a quest site. Get within 80 metres of it with the app open and tap <b>Collect</b> to earn <b>${p.pts} points</b>.</p>` : ''}
 <a class="btn" href="/#at-${esc(p.id)}">See it on the map</a>
 ${st.map(s => `<h2>${esc(s.t)}</h2><p class="meta">${esc(s.when)}</p>${s.p.map(x => `<p>${esc(x)}</p>`).join('')}`).join('')}
@@ -200,7 +201,7 @@ put('stories/index.html', page({
   crumbs: [['Heritage stories', '/stories/']],
   body: `<h1>Wigan’s heritage</h1><p class="lede">${esc(DEF.heritage)}</p>` + STORIES.map(s => {
     const p = PLACES.find(q => q.id === s.place);
-    return `<article><h2 id="${esc(slug({ name: s.t }))}">${esc(s.t)}</h2><p class="meta">${esc(s.when)}${p ? ` · <a href="/places/${slug(p)}/">${esc(p.name)}</a>` : ''}</p>${s.p.map(x => `<p>${esc(x)}</p>`).join('')}</article>`;
+    return `<article><h2 id="${esc(slug({ name: s.t }))}">${esc(s.t)}</h2><p class="meta">${esc(s.when)}${p ? ` · <a href="/places/${slug(p)}/">${esc(p.name)}</a>` : ''}</p>${s.p.map(x => `<p>${esc(x)}</p>`).join('')}${(s.src || []).length ? `<p class="meta">Sources: ${s.src.map(r => `<a href="${esc(r[1])}">${esc(r[0])}</a>`).join(' · ')}</p>` : ''}</article>`;
   }).join('\n'),
   ld: STORIES.map(s => ({ '@context': 'https://schema.org', '@type': 'Article', headline: s.t, articleBody: s.p.join('\n\n'), inLanguage: 'en-GB', author: { '@id': SITE + '/#org' }, publisher: { '@id': SITE + '/#org' }, about: PLACES.find(q => q.id === s.place) ? { '@id': SITE + '/places/' + slug(PLACES.find(q => q.id === s.place)) + '/#place' } : undefined, url: SITE + '/stories/' })).concat([orgLd]),
 }));

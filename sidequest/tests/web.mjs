@@ -63,6 +63,11 @@ try {
   await p.fill('#wEmail', 'sam@example.org'); await p.click('#wSend'); await wait(500);
   log('code-emailed', mail.length === 1 && mail[0].to[0] === 'sam@example.org', mail[0] && mail[0].subject);
   log('code-step-shown', await p.isVisible('#wCode'));
+  // on a phone the visitor leaves to read the email; the page may reload or redraw. It must wait on the code step.
+  await p.evaluate(() => { location.hash = '#map'; }); await p.reload(); await p.waitForLoadState('load'); await wait(1000);
+  log('code-step-survives-reload', (await p.url()).endsWith('#me') && await p.isVisible('#wCode') && !(await p.isVisible('#wEmail')) && (await p.textContent('#wSignIn')).includes('sam@example.org'), await p.url());
+  await p.fill('#wCode', '12'); await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await p.reload(); await wait(1000);
+  log('half-typed-code-kept', (await p.inputValue('#wCode')) === '12');
   await p.fill('#wCode', '000000'); await p.click('#wVerify'); await wait(300);
   log('wrong-code-message', (await p.textContent('#wMsg')).includes('isn\'t right'));
   await p.fill('#wCode', mail[0].subject.slice(0, 6)); await p.click('#wVerify');
@@ -76,6 +81,13 @@ try {
   log('join-saved-to-db', !!row && JSON.parse(row.data).age === '16');
   await p.goto(BASE + '/#me'); await wait(800);
   log('account-shows-email', (await p.textContent('#memberCard')).includes('Signed in as sam@example.org'));
+  // heritage: stories with their sources, and the protected places list (for members)
+  await env.DB.prepare("INSERT OR REPLACE INTO docs (path, coll, data, t) VALUES ('content/site', 'content', ?1, ?2)").bind(JSON.stringify({ freeAreas: ['explore', 'heritage'] }), Date.now()).run();
+  await p.goto(BASE + '/#map'); await p.reload(); await wait(1200); await p.goto(BASE + '/#heritage'); await wait(900);
+  { const h = await p.textContent('#v-heritage');
+    log('heritage-stories-and-sources', await p.isVisible('#v-heritage') && h.includes('Battle of Wigan Lane') && h.includes('Sources:') && (await p.$$('#v-heritage .hsrc a')).length === 5 && h.includes('Open Government Licence'), await p.url());
+    { const t = await p.textContent('#hProt'); log('heritage-protected-list-for-members', t.includes('Mesnes Park') && /Members can see \d+ more/.test(t) && !t.includes("Mab's Cross"), t.slice(0, 300)); } }
+  await p.goto(BASE + '/#me'); await wait(800);
   // sign out
   await p.click('[data-wsignout]'); await p.waitForLoadState('load'); await wait(800);
   log('signed-out-again', !(await (await p.request.get(BASE + '/api/me')).json()).signedIn);

@@ -54,6 +54,10 @@ for (const u of urls) {
 }
 for (const l of links) { const r = await fetch(BASE + l); log('link ' + l, r.status === 200, String(r.status)); }
 for (const f of ['/robots.txt', '/sitemap.xml', '/llms.txt', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/og.png', '/fonts/PlusJakartaSans.ttf']) { const r = await fetch(BASE + f); log('file ' + f, r.status === 200, String(r.status)); }
+{ const h = fs.readFileSync(path.join(DIST, 'places', 'mabs-cross', 'index.html'), 'utf8');
+  log('heritage place links its official listing', h.includes('historicengland.org.uk/listing/the-list/list-entry/1014719') && h.includes('Open Government Licence'));
+  const st = fs.readFileSync(path.join(DIST, 'stories', 'index.html'), 'utf8');
+  log('heritage stories show their sources', st.includes('Battle of Wigan Lane') && st.includes('Sources: <a href=')); }
 log('missing page gives 404', (await fetch(BASE + '/nope/')).status === 404);
 log('no requests to other sites', !outside.size, [...outside].slice(0, 5).join(' '));
 // the app: map, places and a deep link
