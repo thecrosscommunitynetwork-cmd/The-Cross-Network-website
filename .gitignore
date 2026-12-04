@@ -3,3 +3,4 @@ node_modules/
 .DS_Store
 sidequest/site/check-app.png
 sidequest/site/_worker.js
+graphify-out/cache/hook_sessions/
