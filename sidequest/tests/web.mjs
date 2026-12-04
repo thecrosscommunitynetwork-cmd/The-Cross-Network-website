@@ -81,6 +81,8 @@ try {
   await p.click('#areaMenu [data-area=bolton]'); await wait(600);
   log('whatson-area-picked', (await p.url()).endsWith('#whatson') && (await p.textContent('#evAreaName')) === 'Bolton');
   log('whatson-links', !!(await p.$('#evMore a[href="https://www.eventbrite.co.uk/d/united-kingdom--bolton/events/"]')));
+  log('skiddle-affiliate', !!(await p.$('#evMore a[href="https://www.skiddle.com/whats-on/Bolton/?sktag=16033"]')) && !!(await p.$('#evMore a[href="https://www.skiddle.com/festivals/?sktag=16033"]')));
+  log('commission-note', (await p.textContent('#evMore')).includes('commission'));
   await p.selectOption('#evArea', 'chester'); await wait(400);
   log('whatson-select', (await p.textContent('#evAreaName')) === 'Chester');
   await p.setViewportSize({ width: 390, height: 844 });
