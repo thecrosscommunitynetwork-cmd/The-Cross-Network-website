@@ -1,6 +1,6 @@
 # Membership, payments and finance module: technical plan
 
-For The Cross Community Network CIC · Wigan Side Quest · December 2026
+For The Cross Community Network CIC · the Magpye Map · December 2026
 Status: **plan only. No existing code has been changed for this module.**
 
 ## 1. What exists today

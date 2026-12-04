@@ -1,4 +1,4 @@
-# Wigan Side Quest website (Cloudflare Pages)
+# The Magpye Map website (Cloudflare Pages)
 
 `build.mjs` turns the app (`sidequest/map.html`) into a public website in `dist/`. `check.mjs` tests the result.
 

@@ -51,7 +51,7 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 
 > Wigan has a hidden side. We've mapped it. 🗺️ Over 60 places, one free map, launching in January. Comment MAP for early access.
 > 
-> #WiganSideQuest #Wigan #ThingsToDoInWigan #Lancashire #HiddenGems
+> #MagpyeMap #Wigan #ThingsToDoInWigan #Lancashire #HiddenGems
 
 ---
 
@@ -65,17 +65,17 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 > 
 > It was a coal tippler, where wagons tipped coal into barges on the canal. Music-hall comics joked about Wigan's "seaside pier", and Orwell's 1937 book made the name famous. The original was scrapped in 1929, and a replica stands at the basin today.
 > 
-> It's one of the quest sites on Wigan Side Quest. Comment MAP for early access.
+> It's one of the quest sites on the Magpye Map. Comment MAP for early access.
 
 **Instagram**
 
 > There's a pier in Wigan… and no sea. Swipe for the story. 🌊❌ Comment MAP for early access.
 > 
-> #WiganSideQuest #Wigan #LeedsLiverpoolCanal #WiganPier #WiganHistory
+> #MagpyeMap #Wigan #LeedsLiverpoolCanal #WiganPier #WiganHistory
 
 **TikTok** (`video/d1b.mp4`, or the `-vt-` images as a photo post)
 
-> There's a pier in Wigan… and no sea 🌊❌ Comment MAP for early access. #WiganSideQuest #Wigan #WiganHistory #fyp #northwest
+> There's a pier in Wigan… and no sea 🌊❌ Comment MAP for early access. #MagpyeMap #Wigan #WiganHistory #fyp #northwest
 
 ---
 
@@ -87,17 +87,17 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 
 > One place in Wigan everyone should see at least once. Go. 👇
 > 
-> We're putting the best ones on the Wigan Side Quest map, so tell us yours and why.
+> We're putting the best ones on the Magpye Map, so tell us yours and why.
 
 **Instagram**
 
 > One place in Wigan everyone should see at least once. Go. 👇 The best answers go on the map.
 > 
-> #WiganSideQuest #Wigan
+> #MagpyeMap #Wigan
 
 **TikTok** (`video/d1c.mp4`, or the `-vt-` images as a photo post)
 
-> One place in Wigan everyone should see once. Go 👇 #WiganSideQuest #Wigan #WiganHistory #fyp #northwest
+> One place in Wigan everyone should see once. Go 👇 #MagpyeMap #Wigan #WiganHistory #fyp #northwest
 
 ---
 
@@ -117,11 +117,11 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 
 > 21 locks. 200 feet. A canal climbing out of Wigan. 🚤 Have you walked the whole flight? Comment MAP for early access.
 > 
-> #WiganSideQuest #Wigan #LeedsLiverpoolCanal #WiganPier #WiganHistory
+> #MagpyeMap #Wigan #LeedsLiverpoolCanal #WiganPier #WiganHistory
 
 **TikTok** (`video/d2a.mp4`, or the `-vt-` images as a photo post)
 
-> 21 locks. 200 feet. Have you walked them all? 🚤 #WiganSideQuest #Wigan #WiganHistory #fyp #northwest
+> 21 locks. 200 feet. Have you walked them all? 🚤 #MagpyeMap #Wigan #WiganHistory #fyp #northwest
 
 ---
 
@@ -141,11 +141,11 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 
 > Rub the shoe for luck. 👞✨ Mesnes Park, since 1878. Did it work for you? Comment MAP for early access.
 > 
-> #WiganSideQuest #Wigan #WiganHistory #Lancashire #LocalHistory
+> #MagpyeMap #Wigan #WiganHistory #Lancashire #LocalHistory
 
 **TikTok** (`video/d2b.mp4`, or the `-vt-` images as a photo post)
 
-> Wigan people know 👞✨ Did it work for you? #WiganSideQuest #Wigan #WiganHistory #fyp #northwest
+> Wigan people know 👞✨ Did it work for you? #MagpyeMap #Wigan #WiganHistory #fyp #northwest
 
 ---
 
@@ -163,7 +163,7 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 
 > Got an old photo of Wigan? It belongs on the map. 📷 Message us your photo and the story behind it. First names only, checked by a person.
 > 
-> #WiganSideQuest #OldWigan #WiganHistory #Lancashire
+> #MagpyeMap #OldWigan #WiganHistory #Lancashire
 
 ---
 
@@ -183,7 +183,7 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 
 > Why are there flashes in Wigan? It's not the weather. Swipe. 🌧️ Comment MAP for early access.
 > 
-> #WiganSideQuest #Wigan #ThingsToDoInWigan #Lancashire #HiddenGems
+> #MagpyeMap #Wigan #ThingsToDoInWigan #Lancashire #HiddenGems
 
 ---
 
@@ -203,11 +203,11 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 
 > How many of these have you been to? Comment your score out of 9. 👇
 > 
-> #WiganSideQuest #Wigan #ThingsToDoInWigan #Lancashire #HiddenGems
+> #MagpyeMap #Wigan #ThingsToDoInWigan #Lancashire #HiddenGems
 
 **TikTok** (`video/d3b.mp4`, or the `-vt-` images as a photo post)
 
-> How many have you been to? Score out of 9 👇 #WiganSideQuest #Wigan #WiganHistory #fyp #northwest
+> How many have you been to? Score out of 9 👇 #MagpyeMap #Wigan #WiganHistory #fyp #northwest
 
 ---
 
@@ -227,11 +227,11 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 
 > We built a whole app for our town. Here's why. 🧡 Comment MAP for early access.
 > 
-> #WiganSideQuest #Wigan #CommunityInterestCompany
+> #MagpyeMap #Wigan #CommunityInterestCompany
 
 **TikTok** (`video/d3c.mp4`, or the `-vt-` images as a photo post)
 
-> We built a whole app for our town. Here's why 🧡 Comment MAP for early access. #WiganSideQuest #Wigan #WiganHistory #fyp #northwest
+> We built a whole app for our town. Here's why 🧡 Comment MAP for early access. #MagpyeMap #Wigan #WiganHistory #fyp #northwest
 
 ---
 
@@ -251,11 +251,11 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 
 > One steam engine ran this whole mill. 🏭 Trencherfield, 1907. Comment MAP for early access.
 > 
-> #WiganSideQuest #Wigan #WiganHistory #Lancashire #LocalHistory
+> #MagpyeMap #Wigan #WiganHistory #Lancashire #LocalHistory
 
 **TikTok** (`video/d4a.mp4`, or the `-vt-` images as a photo post)
 
-> One steam engine ran this whole mill 🏭 #WiganSideQuest #Wigan #WiganHistory #fyp #northwest
+> One steam engine ran this whole mill 🏭 #MagpyeMap #Wigan #WiganHistory #fyp #northwest
 
 ---
 
@@ -269,17 +269,17 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 > 
 > A fox, a badger, an owl, a hedgehog, a mole, a mouse and a weasel. How many have you found?
 > 
-> They're one of the hidden gems on Wigan Side Quest. Comment MAP for early access.
+> They're one of the hidden gems on the Magpye Map. Comment MAP for early access.
 
 **Instagram**
 
 > Seven carved animals are hiding in Haigh woods. Can you find them all? 🦊🦉🦔 Comment MAP for early access.
 > 
-> #WiganSideQuest #Wigan #ThingsToDoInWigan #Lancashire #HiddenGems #HaighWoodlandPark
+> #MagpyeMap #Wigan #ThingsToDoInWigan #Lancashire #HiddenGems #HaighWoodlandPark
 
 **TikTok** (`video/d4b.mp4`, or the `-vt-` images as a photo post)
 
-> 7 animals are hiding in Haigh woods 🦊🦉🦔 How many have you found? #WiganSideQuest #Wigan #WiganHistory #fyp #northwest
+> 7 animals are hiding in Haigh woods 🦊🦉🦔 How many have you found? #MagpyeMap #Wigan #WiganHistory #fyp #northwest
 
 ---
 
@@ -297,7 +297,7 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 
 > Then and now Thursday starts here. Send us your old Wigan photo and we'll film the same spot today. 📷 First names only, only with your OK.
 > 
-> #WiganSideQuest #OldWigan #ThenAndNow #Wigan
+> #MagpyeMap #OldWigan #ThenAndNow #Wigan
 
 ---
 
@@ -317,11 +317,11 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 
 > These hills aren't natural. ⛏️ Three Sisters, Ashton-in-Makerfield. Comment MAP for early access.
 > 
-> #WiganSideQuest #Wigan #ThingsToDoInWigan #Lancashire #HiddenGems
+> #MagpyeMap #Wigan #ThingsToDoInWigan #Lancashire #HiddenGems
 
 **TikTok** (`video/d5a.mp4`, or the `-vt-` images as a photo post)
 
-> These hills in Wigan aren't natural ⛏️ #WiganSideQuest #Wigan #WiganHistory #fyp #northwest
+> These hills in Wigan aren't natural ⛏️ #MagpyeMap #Wigan #WiganHistory #fyp #northwest
 
 ---
 
@@ -341,7 +341,7 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 
 > Wigan businesses: get on the map before launch. ☕🛍️ First 25 founding businesses: £75 a year, price locked. Message us.
 > 
-> #WiganSideQuest #WiganBusiness #ShopLocal #Wigan
+> #MagpyeMap #WiganBusiness #ShopLocal #Wigan
 
 ---
 
@@ -363,11 +363,11 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 
 > 3 free places to go this weekend. Save this for Saturday. 🥾
 > 
-> #WiganSideQuest #Wigan #ThingsToDoInWigan #Lancashire #HiddenGems
+> #MagpyeMap #Wigan #ThingsToDoInWigan #Lancashire #HiddenGems
 
 **TikTok** (`video/d5c.mp4`, or the `-vt-` images as a photo post)
 
-> 3 free places in Wigan this weekend 🥾 Save this #WiganSideQuest #Wigan #WiganHistory #fyp #northwest
+> 3 free places in Wigan this weekend 🥾 Save this #MagpyeMap #Wigan #WiganHistory #fyp #northwest
 
 ---
 
@@ -383,7 +383,7 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 
 > Tell me you're from Wigan without telling me you're from Wigan. 👇
 > 
-> #WiganSideQuest #Wigan
+> #MagpyeMap #Wigan
 
 ---
 
@@ -403,11 +403,11 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 
 > Wigan had a Civil War battle. ⚔️ 1651, Wigan Lane. Comment MAP for early access.
 > 
-> #WiganSideQuest #Wigan #WiganHistory #Lancashire #LocalHistory
+> #MagpyeMap #Wigan #WiganHistory #Lancashire #LocalHistory
 
 **TikTok** (`video/d6b.mp4`, or the `-vt-` images as a photo post)
 
-> Wigan had a Civil War battle ⚔️ 1651 #WiganSideQuest #Wigan #WiganHistory #fyp #northwest
+> Wigan had a Civil War battle ⚔️ 1651 #MagpyeMap #Wigan #WiganHistory #fyp #northwest
 
 ---
 
@@ -427,11 +427,11 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 
 > One of the highest points around Wigan. ⛰️ Billinge Hill. Comment MAP for early access.
 > 
-> #WiganSideQuest #Wigan #ThingsToDoInWigan #Lancashire #HiddenGems
+> #MagpyeMap #Wigan #ThingsToDoInWigan #Lancashire #HiddenGems
 
 **TikTok** (`video/d6c.mp4`, or the `-vt-` images as a photo post)
 
-> Best view around Wigan? ⛰️ #WiganSideQuest #Wigan #WiganHistory #fyp #northwest
+> Best view around Wigan? ⛰️ #MagpyeMap #Wigan #WiganHistory #fyp #northwest
 
 ---
 
@@ -451,7 +451,7 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 
 > There's a 17th-century tunnel under Haigh. ⛏️ Comment MAP for early access.
 > 
-> #WiganSideQuest #Wigan #WiganHistory #Lancashire #LocalHistory
+> #MagpyeMap #Wigan #WiganHistory #Lancashire #LocalHistory
 
 ---
 
@@ -472,11 +472,11 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 
 > You choose: a pit memorial or a hidden walk next? 🗳️ Vote in the comments.
 > 
-> #WiganSideQuest #Wigan
+> #MagpyeMap #Wigan
 
 **TikTok** (`video/d7b.mp4`, or the `-vt-` images as a photo post)
 
-> Pit memorial or hidden walk? You choose 🗳️ #WiganSideQuest #Wigan #WiganHistory #fyp #northwest
+> Pit memorial or hidden walk? You choose 🗳️ #MagpyeMap #Wigan #WiganHistory #fyp #northwest
 
 ---
 
@@ -488,7 +488,7 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 
 > Thank you for an amazing first week. 🧡
 > 
-> In January, Wigan Side Quest opens with the Founding 100: the first 100 members pay £19.99 a year, locked in for as long as they stay. The basic map, What's on and the business directory are free for everyone.
+> In January, the Magpye Map opens with the Founding 100: the first 100 members pay £19.99 a year, locked in for as long as they stay. The basic map, What's on and the business directory are free for everyone.
 > 
 > Comment MAP for early access. We'll message you first.
 
@@ -496,8 +496,8 @@ Three posts a day on Facebook and Instagram, and two a day on TikTok. Times are 
 
 > Founding 100 opens in January: the first 100 members pay £19.99 a year, for good. 🧡 Comment MAP for early access.
 > 
-> #WiganSideQuest #Wigan
+> #MagpyeMap #Wigan
 
 **TikTok** (`video/d7c.mp4`, or the `-vt-` images as a photo post)
 
-> Founding 100 opens in January 🧡 Comment MAP for early access. #WiganSideQuest #Wigan #WiganHistory #fyp #northwest
+> Founding 100 opens in January 🧡 Comment MAP for early access. #MagpyeMap #Wigan #WiganHistory #fyp #northwest

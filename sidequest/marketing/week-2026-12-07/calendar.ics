@@ -1,8 +1,8 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Wigan Side Quest//Posting plan//EN
+PRODID:-//The Magpye Map//Posting plan//EN
 CALSCALE:GREGORIAN
-X-WR-CALNAME:Wigan Side Quest posts
+X-WR-CALNAME:The Magpye Map posts
 BEGIN:VTIMEZONE
 TZID:Europe/London
 BEGIN:STANDARD
@@ -48,8 +48,8 @@ DESCRIPTION:Facebook + Instagram + TikTok\n\nThere's a pier in Wigan…
   on the canal. Music-hall comics joked about Wigan's "seaside pier"\, an
  d Orwell's 1937 book made the name famous. The original was scrapped in 
  1929\, and a replica stands at the basin today.\n\nIt's one of the quest
-  sites on Wigan Side Quest. Comment MAP for early access.\n\nFiles: side
- quest/marketing/week-2026-12-07 (post d1b)
+  sites on the Magpye Map. Comment MAP for early access.\n\nFiles: sidequ
+ est/marketing/week-2026-12-07 (post d1b)
 END:VEVENT
 BEGIN:VEVENT
 UID:wsq-d1c-20261207@wigansidequest
@@ -60,9 +60,9 @@ SUMMARY:📣 One place in Wigan everyone should see once. (Facebook + In
  stagram + TikTok)
 DESCRIPTION:Facebook + Instagram + TikTok\n\nOne place in Wigan everyone
   should see once.\n\nFacebook caption:\nOne place in Wigan everyone shou
- ld see at least once. Go. 👇\n\nWe're putting the best ones on the Wig
- an Side Quest map\, so tell us yours and why.\n\nFiles: sidequest/market
- ing/week-2026-12-07 (post d1c)
+ ld see at least once. Go. 👇\n\nWe're putting the best ones on the Mag
+ pye Map\, so tell us yours and why.\n\nFiles: sidequest/marketing/week-2
+ 026-12-07 (post d1c)
 END:VEVENT
 BEGIN:VEVENT
 UID:wsq-d2a-20261208@wigansidequest
@@ -174,8 +174,8 @@ DESCRIPTION:Facebook + Instagram + TikTok\n\nSeven carved animals are hi
  ding in Haigh woods.\n\nFacebook caption:\nSeven carved animals are hidi
  ng in Haigh Woodland Park. 🦊🦉🦔\n\nA fox\, a badger\, an owl\, a
   hedgehog\, a mole\, a mouse and a weasel. How many have you found?\n\nT
- hey're one of the hidden gems on Wigan Side Quest. Comment MAP for early
-  access.\n\nFiles: sidequest/marketing/week-2026-12-07 (post d4b)
+ hey're one of the hidden gems on the Magpye Map. Comment MAP for early a
+ ccess.\n\nFiles: sidequest/marketing/week-2026-12-07 (post d4b)
 END:VEVENT
 BEGIN:VEVENT
 UID:wsq-d4c-20261210@wigansidequest
@@ -305,11 +305,11 @@ DTSTART;TZID=Europe/London:20261213T193000
 DTEND;TZID=Europe/London:20261213T194500
 SUMMARY:📣 Founding 100. (Facebook + Instagram + TikTok)
 DESCRIPTION:Facebook + Instagram + TikTok\n\nFounding 100.\n\nFacebook c
- aption:\nThank you for an amazing first week. 🧡\n\nIn January\, Wigan
-  Side Quest opens with the Founding 100: the first 100 members pay £19.
- 99 a year\, locked in for as long as they stay. The basic map\, What's o
- n and the business directory are free for everyone.\n\nComment MAP for e
- arly access. We'll message you first.\n\nFiles: sidequest/marketing/week
- -2026-12-07 (post d7c)
+ aption:\nThank you for an amazing first week. 🧡\n\nIn January\, the M
+ agpye Map opens with the Founding 100: the first 100 members pay £19.99
+  a year\, locked in for as long as they stay. The basic map\, What's on 
+ and the business directory are free for everyone.\n\nComment MAP for ear
+ ly access. We'll message you first.\n\nFiles: sidequest/marketing/week-2
+ 026-12-07 (post d7c)
 END:VEVENT
 END:VCALENDAR

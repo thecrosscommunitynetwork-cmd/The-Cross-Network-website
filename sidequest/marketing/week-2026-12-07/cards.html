@@ -66,9 +66,9 @@ function slide(p,s,i,n,fmt){
   if(s.t==='hook') body=(s.kick?`<span class="kick">${esc(s.kick)}</span>`:'')+`<h1>${esc(s.h)}</h1>`+(s.sub?`<p class="sub">${esc(s.sub)}</p>`:'')+`<div class="art">${ART[p.art]||''}</div>`;
   if(s.t==='fact') body=`<div class="big">${esc(s.big)}</div><p class="txt">${esc(s.txt)}</p>`;
   if(s.t==='list') body=`<h1 style="font-size:${fmt==='vt'?100:84}px">${esc(s.h)}</h1><ul class="${s.items.length>6?'many':''}">${s.items.map(x=>`<li><i></i>${esc(x)}</li>`).join('')}</ul>`;
-  if(s.t==='cta') body=`<div class="ctaH">${esc(s.h||'Wigan has a hidden side.')}</div>`+(s.mapcta===false?'':`<p class="map">Comment <span>MAP</span> for early access</p>`)+(s.sub2?`<p class="sub">${esc(s.sub2)}</p>`:'')+`<div class="art">${ART.pins}</div>`;
-  const foot=`<div class="foot">${pg}<span class="pill">#WiganSideQuest</span></div>`;
-  return `<div class="c ${fmt} ${p.theme}" data-id="${p.id}-${fmt}-${i+1}"><div class="brand">${LOGO}Wigan Side Quest</div>${body}${foot}</div>`;
+  if(s.t==='cta') body=`<div class="ctaH">${esc(s.h||'This is your heritage & more.')}</div>`+(s.mapcta===false?'':`<p class="map">Comment <span>MAP</span> for early access</p>`)+(s.sub2?`<p class="sub">${esc(s.sub2)}</p>`:'')+`<div class="art">${ART.pins}</div>`;
+  const foot=`<div class="foot">${pg}<span class="pill">#MagpyeMap</span></div>`;
+  return `<div class="c ${fmt} ${p.theme}" data-id="${p.id}-${fmt}-${i+1}"><div class="brand">${LOGO}The Magpye Map</div>${body}${foot}</div>`;
 }
 document.getElementById('out').innerHTML=POSTS.map(p=>p.slides.map((s,i)=>slide(p,s,i,p.slides.length,'sq')+slide(p,s,i,p.slides.length,'vt')).join('')).join('');
 </script></body></html>

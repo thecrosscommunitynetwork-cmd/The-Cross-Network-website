@@ -2,11 +2,11 @@
 // Facts come only from the app's own place and story text (sidequest/map.html).
 // Times are UK time (GMT in December, so the same as UTC).
 const H = {
-  core: '#WiganSideQuest #Wigan',
-  hist: '#WiganSideQuest #Wigan #WiganHistory #Lancashire #LocalHistory',
-  nat: '#WiganSideQuest #Wigan #ThingsToDoInWigan #Lancashire #HiddenGems',
-  canal: '#WiganSideQuest #Wigan #LeedsLiverpoolCanal #WiganPier #WiganHistory',
-  tt: '#WiganSideQuest #Wigan #WiganHistory #fyp #northwest',
+  core: '#MagpyeMap #Wigan',
+  hist: '#MagpyeMap #Wigan #WiganHistory #Lancashire #LocalHistory',
+  nat: '#MagpyeMap #Wigan #ThingsToDoInWigan #Lancashire #HiddenGems',
+  canal: '#MagpyeMap #Wigan #LeedsLiverpoolCanal #WiganPier #WiganHistory',
+  tt: '#MagpyeMap #Wigan #WiganHistory #fyp #northwest',
 };
 const CTA = 'Comment MAP for early access.';
 const POSTS = [
@@ -26,14 +26,14 @@ const POSTS = [
     { t: 'fact', big: '1937', txt: "George Orwell's book The Road to Wigan Pier fixed the name in the national memory." },
     { t: 'fact', big: '1929', txt: 'The original tippler was scrapped. A replica stands at the basin today.' },
     { t: 'cta', h: "It's a quest site on the map." } ],
-  fb: "There's a pier in Wigan… and no sea. 🌊❌\n\nIt was a coal tippler, where wagons tipped coal into barges on the canal. Music-hall comics joked about Wigan's \"seaside pier\", and Orwell's 1937 book made the name famous. The original was scrapped in 1929, and a replica stands at the basin today.\n\nIt's one of the quest sites on Wigan Side Quest. " + CTA,
+  fb: "There's a pier in Wigan… and no sea. 🌊❌\n\nIt was a coal tippler, where wagons tipped coal into barges on the canal. Music-hall comics joked about Wigan's \"seaside pier\", and Orwell's 1937 book made the name famous. The original was scrapped in 1929, and a replica stands at the basin today.\n\nIt's one of the quest sites on the Magpye Map. " + CTA,
   ig: "There's a pier in Wigan… and no sea. Swipe for the story. 🌊❌ " + CTA + "\n\n" + H.canal,
   ttc: "There's a pier in Wigan… and no sea 🌊❌ " + CTA + " " + H.tt },
 { id: 'd1c', day: 'Mon 7 Dec', time: '19:30', tt: true, theme: 'ink', art: 'pins',
   slides: [
     { t: 'hook', kick: 'Settle this', h: 'One place in Wigan everyone should see once.', sub: 'Go. 👇' },
     { t: 'cta', h: 'The best answers go on the map.' } ],
-  fb: "One place in Wigan everyone should see at least once. Go. 👇\n\nWe're putting the best ones on the Wigan Side Quest map, so tell us yours and why.",
+  fb: "One place in Wigan everyone should see at least once. Go. 👇\n\nWe're putting the best ones on the Magpye Map, so tell us yours and why.",
   ig: "One place in Wigan everyone should see at least once. Go. 👇 The best answers go on the map.\n\n" + H.core,
   ttc: "One place in Wigan everyone should see once. Go 👇 " + H.tt },
 // ---------- Tuesday 8 ----------
@@ -61,7 +61,7 @@ const POSTS = [
     { t: 'list', h: "We'd love", items: ['Mills, pits and the canal', 'Shops and streets', 'Families and days out', 'The story behind it'] },
     { t: 'cta', h: 'Message us your photo.', sub2: 'Checked by a person. First names only.' } ],
   fb: "Got an old photo of Wigan in a drawer or an album? 📷\n\nWe're building a community archive of the town: mills, pits, the canal, shops, streets, families and days out. Message us your photo and the story behind it. Every photo is checked by a person before it appears, and only your first name is shown.",
-  ig: "Got an old photo of Wigan? It belongs on the map. 📷 Message us your photo and the story behind it. First names only, checked by a person.\n\n#WiganSideQuest #OldWigan #WiganHistory #Lancashire" },
+  ig: "Got an old photo of Wigan? It belongs on the map. 📷 Message us your photo and the story behind it. First names only, checked by a person.\n\n#MagpyeMap #OldWigan #WiganHistory #Lancashire" },
 // ---------- Wednesday 9 ----------
 { id: 'd3a', day: 'Wed 9 Dec', time: '07:45', tt: false, theme: 'canal', art: 'water',
   slides: [
@@ -103,7 +103,7 @@ const POSTS = [
     { t: 'hook', kick: 'Hidden gem', h: 'Seven carved animals are hiding in Haigh woods.', sub: 'Can you find them all?' },
     { t: 'list', h: 'Look for', items: ['A fox', 'A badger', 'An owl', 'A hedgehog', 'A mole', 'A mouse', 'A weasel'] },
     { t: 'cta', h: 'Hidden gems are on the map.' } ],
-  fb: "Seven carved animals are hiding in Haigh Woodland Park. 🦊🦉🦔\n\nA fox, a badger, an owl, a hedgehog, a mole, a mouse and a weasel. How many have you found?\n\nThey're one of the hidden gems on Wigan Side Quest. " + CTA,
+  fb: "Seven carved animals are hiding in Haigh Woodland Park. 🦊🦉🦔\n\nA fox, a badger, an owl, a hedgehog, a mole, a mouse and a weasel. How many have you found?\n\nThey're one of the hidden gems on the Magpye Map. " + CTA,
   ig: "Seven carved animals are hiding in Haigh woods. Can you find them all? 🦊🦉🦔 " + CTA + "\n\n" + H.nat + ' #HaighWoodlandPark',
   ttc: "7 animals are hiding in Haigh woods 🦊🦉🦔 How many have you found? " + H.tt },
 { id: 'd4c', day: 'Thu 10 Dec', time: '19:30', tt: false, theme: 'paper', art: 'photos',
@@ -112,7 +112,7 @@ const POSTS = [
     { t: 'fact', big: 'How', txt: 'Send us an old photo of a Wigan street or place. We film the same spot today and post them side by side.' },
     { t: 'cta', h: 'Message us your photo.', sub2: 'Only shared with your OK. First names only.' } ],
   fb: "Then and now Thursday starts here, and we need your photos. 📷\n\nSend us an old photo of a Wigan street, shop or place. We'll stand in the same spot today, film it, and post them side by side, credited with your first name only and only with your OK.",
-  ig: "Then and now Thursday starts here. Send us your old Wigan photo and we'll film the same spot today. 📷 First names only, only with your OK.\n\n#WiganSideQuest #OldWigan #ThenAndNow #Wigan" },
+  ig: "Then and now Thursday starts here. Send us your old Wigan photo and we'll film the same spot today. 📷 First names only, only with your OK.\n\n#MagpyeMap #OldWigan #ThenAndNow #Wigan" },
 // ---------- Friday 11 ----------
 { id: 'd5a', day: 'Fri 11 Dec', time: '07:45', tt: true, theme: 'park', art: 'hills',
   slides: [
@@ -129,7 +129,7 @@ const POSTS = [
     { t: 'list', h: 'Founding businesses', items: ['First 25 only', '£75 a year, price locked', 'Logo on the map', 'Description and website link'] },
     { t: 'cta', h: 'Message us to join.', mapcta: false } ],
   fb: "Wigan businesses: get your shop, café or service on the map before launch. ☕🛍️\n\nThe first 25 founding businesses pay £75 a year, with the price locked while they stay. You get your logo on the map, a description and a link to your website.\n\nMessage us to join.",
-  ig: "Wigan businesses: get on the map before launch. ☕🛍️ First 25 founding businesses: £75 a year, price locked. Message us.\n\n#WiganSideQuest #WiganBusiness #ShopLocal #Wigan" },
+  ig: "Wigan businesses: get on the map before launch. ☕🛍️ First 25 founding businesses: £75 a year, price locked. Message us.\n\n#MagpyeMap #WiganBusiness #ShopLocal #Wigan" },
 { id: 'd5c', day: 'Fri 11 Dec', time: '19:30', tt: true, theme: 'canal', art: 'hills',
   slides: [
     { t: 'hook', kick: 'Weekend side quest', h: '3 free places to go this weekend.', sub: '' },
@@ -183,7 +183,7 @@ const POSTS = [
     { t: 'hook', kick: 'Coming in January', h: 'Founding 100.', sub: 'The first 100 members pay £19.99 a year. For good.' },
     { t: 'list', h: 'Free for everyone', items: ['The map of basic places', "What's on", 'The business directory'] },
     { t: 'cta' } ],
-  fb: "Thank you for an amazing first week. 🧡\n\nIn January, Wigan Side Quest opens with the Founding 100: the first 100 members pay £19.99 a year, locked in for as long as they stay. The basic map, What's on and the business directory are free for everyone.\n\n" + CTA + " We'll message you first.",
+  fb: "Thank you for an amazing first week. 🧡\n\nIn January, the Magpye Map opens with the Founding 100: the first 100 members pay £19.99 a year, locked in for as long as they stay. The basic map, What's on and the business directory are free for everyone.\n\n" + CTA + " We'll message you first.",
   ig: "Founding 100 opens in January: the first 100 members pay £19.99 a year, for good. 🧡 " + CTA + "\n\n" + H.core,
   ttc: "Founding 100 opens in January 🧡 " + CTA + " " + H.tt },
 ];

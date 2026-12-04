@@ -3060,9 +3060,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1796392605.9704878,
-    "seen": 1796392896.3904288,
-    "ast_hash": "d168cc19636a1321a0b7e1c34318e8ab",
+    "mtime": 1796398457.0796576,
+    "seen": 1796398739.7984097,
+    "ast_hash": "8d71c7e2091542ccfbd06d798c303993",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -3090,15 +3090,15 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/README.md": {
-    "mtime": 1796357585.6378083,
-    "seen": 1796357588.0651,
-    "ast_hash": "fcf5b595417bdab0ab6d8878e0124913",
+    "mtime": 1796397718.7084367,
+    "seen": 1796398739.7984133,
+    "ast_hash": "e69b9159e9c87ad4fab5ebedc14bd9cd",
     "semantic_hash": ""
   },
   "sidequest/marketing/templates.html": {
-    "mtime": 1796356024.4984617,
-    "seen": 1796356080.3794177,
-    "ast_hash": "6275b672ca854131cf0b78ca34bc66f8",
+    "mtime": 1796398460.1592808,
+    "seen": 1796398739.79842,
+    "ast_hash": "aaf887345ed05b0c7c2339614c563e6d",
     "semantic_hash": ""
   },
   "sidequest/tests/README.md": {
@@ -3114,57 +3114,57 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/graphics/fb-cover.png": {
-    "mtime": 1796356025.769707,
-    "seen": 1796356080.3794205,
-    "ast_hash": "f2971e85afec0c0eb317a3714c75aec2",
+    "mtime": 1796398461.6616054,
+    "seen": 1796398739.79879,
+    "ast_hash": "24da8393589b16b998456996822c1225",
     "semantic_hash": ""
   },
   "sidequest/marketing/graphics/fb-landscape.png": {
-    "mtime": 1796356025.685707,
-    "seen": 1796356080.3794212,
-    "ast_hash": "8ea769aa35e087e0de1463635e1aeda4",
+    "mtime": 1796398461.5736053,
+    "seen": 1796398739.7987933,
+    "ast_hash": "c12dfdea0630bd43f752963046ff26a6",
     "semantic_hash": ""
   },
   "sidequest/marketing/graphics/sq-comp.png": {
-    "mtime": 1796356025.357707,
-    "seen": 1796356080.379422,
-    "ast_hash": "1eb87e4e6e16f3209117ca0027c6bcf5",
+    "mtime": 1796398461.2056053,
+    "seen": 1796398739.7987967,
+    "ast_hash": "8a237fc086c63a793544ec46d23f3b1b",
     "semantic_hash": ""
   },
   "sidequest/marketing/graphics/sq-launch.png": {
-    "mtime": 1796356025.189707,
-    "seen": 1796356080.3794227,
-    "ast_hash": "e4739428fe8f3e2988235a8b3e0f5ae6",
+    "mtime": 1796398461.0056052,
+    "seen": 1796398739.7987995,
+    "ast_hash": "27370c3334fce58f6f9e1b5f20e32514",
     "semantic_hash": ""
   },
   "sidequest/marketing/graphics/sq-memories.png": {
-    "mtime": 1796356025.277707,
-    "seen": 1796356080.3794234,
-    "ast_hash": "5e3e78cc5b797daeb23086a2ec1b766e",
+    "mtime": 1796398461.1056051,
+    "seen": 1796398739.798803,
+    "ast_hash": "3de681063405e6ce1730f4964abf6a0a",
     "semantic_hash": ""
   },
   "sidequest/marketing/graphics/sq-partner.png": {
-    "mtime": 1796356025.437707,
-    "seen": 1796356080.3794243,
-    "ast_hash": "1c16fa40fdcc09920e8fb591c82c2f52",
+    "mtime": 1796398461.2856052,
+    "seen": 1796398739.7988064,
+    "ast_hash": "2d91c472d7b0fd8202e29ca0b5f7f186",
     "semantic_hash": ""
   },
   "sidequest/marketing/graphics/story-launch.png": {
-    "mtime": 1796356025.533707,
-    "seen": 1796356080.379425,
-    "ast_hash": "69878adaa8e7d9cbd09337631c5e4f26",
+    "mtime": 1796398461.3896053,
+    "seen": 1796398739.798809,
+    "ast_hash": "9fef33b64be6cf06130c912531fbdc38",
     "semantic_hash": ""
   },
   "sidequest/marketing/graphics/story-memories.png": {
-    "mtime": 1796356025.625707,
-    "seen": 1796356080.3794258,
-    "ast_hash": "a6187d4fca0b5332899e788bc3871a2c",
+    "mtime": 1796398461.5016053,
+    "seen": 1796398739.7988117,
+    "ast_hash": "f9b3b807debfdae34f81771891b2fa44",
     "semantic_hash": ""
   },
   "sidequest/marketing/graphics/yt-thumb.png": {
-    "mtime": 1796356025.853707,
-    "seen": 1796356080.3794265,
-    "ast_hash": "bd2e8fe802aa2158dba13d59a7fcc7b4",
+    "mtime": 1796398461.7456052,
+    "seen": 1796398739.798814,
+    "ast_hash": "4cd1a4b5f14e487a1dedc3ea542a8633",
     "semantic_hash": ""
   },
   "sidequest/tests/photo.jpg": {
@@ -3186,9 +3186,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1796392566.3376844,
-    "seen": 1796392896.3901074,
-    "ast_hash": "be255cf97464155f59a586f1033a91f5",
+    "mtime": 1796397718.710202,
+    "seen": 1796398739.786188,
+    "ast_hash": "629e148521adfe86640f94d9ec8e5a98",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
@@ -3198,9 +3198,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/README.md": {
-    "mtime": 1796380080.5663953,
-    "seen": 1796381421.9307652,
-    "ast_hash": "844fc5bca4fc25fa5f5004633aae1fc1",
+    "mtime": 1796397718.7098312,
+    "seen": 1796398739.798714,
+    "ast_hash": "d9ab37139ec638ae3844bd4c0114551d",
     "semantic_hash": ""
   },
   "sidequest/tests/photo-exif.jpg": {
@@ -3210,9 +3210,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/deploy.mjs": {
-    "mtime": 1796380046.681253,
-    "seen": 1796381421.9304214,
-    "ast_hash": "9de39e35fd7a8accccaba5c29800b165",
+    "mtime": 1796398460.1642742,
+    "seen": 1796398739.7862377,
+    "ast_hash": "7faa40cb4da3659d22729e78feeb0af6",
     "semantic_hash": ""
   },
   "sidequest/basemap/areas.py": {
@@ -3258,21 +3258,21 @@
     "semantic_hash": ""
   },
   "sidequest/docs/payments-finance-plan.md": {
-    "mtime": 1796392971.429211,
-    "seen": 1796393732.62253,
-    "ast_hash": "f1cd068f488f8a6ce97abd7f82b26551",
+    "mtime": 1796397718.711414,
+    "seen": 1796398739.7983618,
+    "ast_hash": "ee46bd0186f9808278a8e6230229d668",
     "semantic_hash": ""
   },
   "sidequest/docs/pricing.md": {
-    "mtime": 1796393681.297253,
-    "seen": 1796393732.6225326,
-    "ast_hash": "19b4bc0d7a21be0196b1257fd1cc122c",
+    "mtime": 1796397718.711098,
+    "seen": 1796398739.7983654,
+    "ast_hash": "743fb1e2300181e00271efe327277d20",
     "semantic_hash": ""
   },
   "sidequest/marketing/prelaunch.md": {
-    "mtime": 1796393719.3492553,
-    "seen": 1796393732.6226034,
-    "ast_hash": "c15f4aa599c479c68b1983cf0fac9e5c",
+    "mtime": 1796397718.7080019,
+    "seen": 1796398739.7984166,
+    "ast_hash": "400e79eada99dcadfaea13b80034532f",
     "semantic_hash": ""
   },
   "sidequest/server/README.md": {
@@ -3282,9 +3282,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/agent-map.html": {
-    "mtime": 1796395266.0564272,
-    "seen": 1796395277.4998868,
-    "ast_hash": "050736c4b5e1c3f0f11472ecb65f1300",
+    "mtime": 1796397718.7107437,
+    "seen": 1796398739.798357,
+    "ast_hash": "f8a0acdecee0555f19eab2c796a07537",
     "semantic_hash": ""
   },
   "sidequest/playbooks/README.md": {
@@ -3321,6 +3321,894 @@
     "mtime": 1796395254.8516362,
     "seen": 1796395277.5001123,
     "ast_hash": "2c147e92601dddfc391ffcb690314e9c",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/build.js": {
+    "mtime": 1796396085.3084667,
+    "seen": 1796398739.7860234,
+    "ast_hash": "72c855fe8020e9b4bb8cc807dc802649",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/posts.js": {
+    "mtime": 1796397718.7070022,
+    "seen": 1796398739.7860281,
+    "ast_hash": "c53c3206b119c20c74c530cd6dba1eb8",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/schedule.js": {
+    "mtime": 1796397718.7064717,
+    "seen": 1796398739.786032,
+    "ast_hash": "0583fe3f0efae3e10961118ec9323994",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/cards.html": {
+    "mtime": 1796398380.8702424,
+    "seen": 1796398739.798424,
+    "ast_hash": "b1b7e73f998fe7aa52d101187d629d6e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/schedule.md": {
+    "mtime": 1796398450.7176046,
+    "seen": 1796398739.7984269,
+    "ast_hash": "32fe0afaaf621b654b121d8faa11ae99",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/weeks/2026-12-07.md": {
+    "mtime": 1796397718.7095006,
+    "seen": 1796398739.7984297,
+    "ast_hash": "9ecec5014946bebb9335cedbe51a7981",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1a-sq-1.png": {
+    "mtime": 1796398381.5096004,
+    "seen": 1796398739.798817,
+    "ast_hash": "226fab043ee7edece358602960874140",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1a-sq-2.png": {
+    "mtime": 1796398381.7376006,
+    "seen": 1796398739.7988193,
+    "ast_hash": "1862a65859f9f632bb6e465d3fcb1e24",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1a-sq-3.png": {
+    "mtime": 1796398381.9056005,
+    "seen": 1796398739.7988217,
+    "ast_hash": "39d0da7f0119fc3564048a1326c80cbe",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1a-vt-1.png": {
+    "mtime": 1796398381.6296005,
+    "seen": 1796398739.798825,
+    "ast_hash": "3faee88e6ebbdb3c2242719d7df1549a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1a-vt-2.png": {
+    "mtime": 1796398381.8296006,
+    "seen": 1796398739.7988272,
+    "ast_hash": "c589ffa56eb78a975842cf56bb66e9e9",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1a-vt-3.png": {
+    "mtime": 1796398382.0256004,
+    "seen": 1796398739.7988296,
+    "ast_hash": "24b9f77f919fa3e52cebe4a579451c01",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1b-sq-1.png": {
+    "mtime": 1796398382.1056006,
+    "seen": 1796398739.7988317,
+    "ast_hash": "5a469f99302cad43eece39d3b7cef613",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1b-sq-2.png": {
+    "mtime": 1796398382.3136005,
+    "seen": 1796398739.7988338,
+    "ast_hash": "568f7c913ffae9059bcc1e85ea767e2f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1b-sq-3.png": {
+    "mtime": 1796398382.5096006,
+    "seen": 1796398739.798836,
+    "ast_hash": "7d9771f0842fc6481eff59d76153bf49",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1b-sq-4.png": {
+    "mtime": 1796398382.6656005,
+    "seen": 1796398739.798838,
+    "ast_hash": "993a2c11b2288053d8b12165dde662dd",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1b-sq-5.png": {
+    "mtime": 1796398382.8296006,
+    "seen": 1796398739.79884,
+    "ast_hash": "bee3d4f8bc522df962acfe7342696049",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1b-sq-6.png": {
+    "mtime": 1796398383.0496006,
+    "seen": 1796398739.7988422,
+    "ast_hash": "8a50b4a3aafe489ea9d52d8b5c9797cf",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1b-vt-1.png": {
+    "mtime": 1796398382.1976006,
+    "seen": 1796398739.7988443,
+    "ast_hash": "125a15f5fea688c8544acfe62413152d",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1b-vt-2.png": {
+    "mtime": 1796398382.4056005,
+    "seen": 1796398739.7988465,
+    "ast_hash": "3db013cf7e4e1efd07990b3589ac79a6",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1b-vt-3.png": {
+    "mtime": 1796398382.5976005,
+    "seen": 1796398739.7988486,
+    "ast_hash": "6a0e23be51cd16ceef38e5ba316179cb",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1b-vt-4.png": {
+    "mtime": 1796398382.7576005,
+    "seen": 1796398739.7988513,
+    "ast_hash": "e328244d1151b08533ea0752f5556072",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1b-vt-5.png": {
+    "mtime": 1796398382.9456005,
+    "seen": 1796398739.7988532,
+    "ast_hash": "b167c3f6476b80d3efa26c9a56f3e62f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1b-vt-6.png": {
+    "mtime": 1796398383.1536007,
+    "seen": 1796398739.798855,
+    "ast_hash": "0855f70eadb1f19c4d3b490367910585",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1c-sq-1.png": {
+    "mtime": 1796398383.2536006,
+    "seen": 1796398739.7988572,
+    "ast_hash": "3eeab2fe44957d52b2aa6540ed79d6a7",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1c-sq-2.png": {
+    "mtime": 1796398383.4616005,
+    "seen": 1796398739.7988594,
+    "ast_hash": "923374de51dda06ab1444a6411ff7ab1",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1c-vt-1.png": {
+    "mtime": 1796398383.3536005,
+    "seen": 1796398739.7988617,
+    "ast_hash": "291953380e3e88564aecf37a057dc3f7",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d1c-vt-2.png": {
+    "mtime": 1796398383.5536005,
+    "seen": 1796398739.798864,
+    "ast_hash": "599e821f182651108c6a9e8e95654b7e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2a-sq-1.png": {
+    "mtime": 1796398383.6336007,
+    "seen": 1796398739.7988653,
+    "ast_hash": "f6e7cd1f4762a0bf530da4234ff05a2f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2a-sq-2.png": {
+    "mtime": 1796398383.8536007,
+    "seen": 1796398739.7988675,
+    "ast_hash": "8c19098bcfb38759887c5830b2b3e776",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2a-sq-3.png": {
+    "mtime": 1796398384.0536005,
+    "seen": 1796398739.7988696,
+    "ast_hash": "48416df9882d045c1b2031639aa65a05",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2a-sq-4.png": {
+    "mtime": 1796398384.2576008,
+    "seen": 1796398739.7988715,
+    "ast_hash": "b65926b0338258625fb36be1bf72964e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2a-vt-1.png": {
+    "mtime": 1796398383.7336006,
+    "seen": 1796398739.7988737,
+    "ast_hash": "796ef4290e03745a928bf6d4faa2de49",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2a-vt-2.png": {
+    "mtime": 1796398383.9536006,
+    "seen": 1796398739.7988758,
+    "ast_hash": "8e70bfabab917d9de0cee91fa1d686ee",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2a-vt-3.png": {
+    "mtime": 1796398384.1576006,
+    "seen": 1796398739.798878,
+    "ast_hash": "86bf56522eedb5dac2a43888aeaa98c7",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2a-vt-4.png": {
+    "mtime": 1796398384.3496008,
+    "seen": 1796398739.798905,
+    "ast_hash": "be9321246d65199ff1e08bb3e2fc103c",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2b-sq-1.png": {
+    "mtime": 1796398384.4136007,
+    "seen": 1796398739.798908,
+    "ast_hash": "29fb39e2754b88f9c1f4c74c824085fd",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2b-sq-2.png": {
+    "mtime": 1796398384.5856006,
+    "seen": 1796398739.79891,
+    "ast_hash": "f7ed7e0b701eb5cd08639aefe6c99c2c",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2b-sq-3.png": {
+    "mtime": 1796398384.7536006,
+    "seen": 1796398739.7989123,
+    "ast_hash": "e63931dcc52ace63667dda228eb58f57",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2b-sq-4.png": {
+    "mtime": 1796398384.9536006,
+    "seen": 1796398739.7989142,
+    "ast_hash": "1253669907d158ab602897682b62567b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2b-vt-1.png": {
+    "mtime": 1796398384.5136006,
+    "seen": 1796398739.7989168,
+    "ast_hash": "543d16ed89b39d5c6a74f17fb4aec624",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2b-vt-2.png": {
+    "mtime": 1796398384.6776006,
+    "seen": 1796398739.7989194,
+    "ast_hash": "66b07524e31da678a56a5078b0449d56",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2b-vt-3.png": {
+    "mtime": 1796398384.8536007,
+    "seen": 1796398739.7989216,
+    "ast_hash": "cd740fb70e416e1ee3ac744f0c3d32cd",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2b-vt-4.png": {
+    "mtime": 1796398385.0536008,
+    "seen": 1796398739.798924,
+    "ast_hash": "c3e3ef13b7379d6716e1b22659bad860",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2c-sq-1.png": {
+    "mtime": 1796398385.1496007,
+    "seen": 1796398739.7989259,
+    "ast_hash": "5ccd9d4d4c7c066219a43c166fa9510b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2c-sq-2.png": {
+    "mtime": 1796398385.3136008,
+    "seen": 1796398739.7989285,
+    "ast_hash": "af16272f23642bd055d39142b1fd481e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2c-sq-3.png": {
+    "mtime": 1796398385.4896007,
+    "seen": 1796398739.798931,
+    "ast_hash": "a13144f4f11a3b6866b76b2d76fff029",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2c-vt-1.png": {
+    "mtime": 1796398385.2496006,
+    "seen": 1796398739.7989335,
+    "ast_hash": "c461ec7f648802581a0b433a4a59c4b0",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2c-vt-2.png": {
+    "mtime": 1796398385.4136007,
+    "seen": 1796398739.7989357,
+    "ast_hash": "7670d98482868d845c6db2baff92ea05",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d2c-vt-3.png": {
+    "mtime": 1796398385.5856009,
+    "seen": 1796398739.7989376,
+    "ast_hash": "d932830eae150bb58fa1583070ea0bfb",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3a-sq-1.png": {
+    "mtime": 1796398385.6856008,
+    "seen": 1796398739.7989404,
+    "ast_hash": "2980e59d5e7529232f4a28144cf638c1",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3a-sq-2.png": {
+    "mtime": 1796398385.8856008,
+    "seen": 1796398739.7989426,
+    "ast_hash": "1538f4f172ddbbd37328231cea8ba22b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3a-sq-3.png": {
+    "mtime": 1796398386.0496008,
+    "seen": 1796398739.7989447,
+    "ast_hash": "64ed4697e11139cbb93004880b72b219",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3a-sq-4.png": {
+    "mtime": 1796398386.2536008,
+    "seen": 1796398739.798947,
+    "ast_hash": "461d8ca324dab4e10cc1d27e47e682e7",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3a-vt-1.png": {
+    "mtime": 1796398385.7856007,
+    "seen": 1796398739.7989497,
+    "ast_hash": "cd42cf905f356bf0f8f64afab719411d",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3a-vt-2.png": {
+    "mtime": 1796398385.9776008,
+    "seen": 1796398739.7989516,
+    "ast_hash": "534436804c0ed41886497c3489a0e015",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3a-vt-3.png": {
+    "mtime": 1796398386.1536007,
+    "seen": 1796398739.798954,
+    "ast_hash": "1e85c119c21c7c12d8eafcc34f40b613",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3a-vt-4.png": {
+    "mtime": 1796398386.3536007,
+    "seen": 1796398739.798956,
+    "ast_hash": "0237d4901cac1723f5367a436cc7d51b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3b-sq-1.png": {
+    "mtime": 1796398386.4416008,
+    "seen": 1796398739.7989578,
+    "ast_hash": "4414ccabeb44a30c371c3247159a9a51",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3b-sq-2.png": {
+    "mtime": 1796398386.6416008,
+    "seen": 1796398739.79896,
+    "ast_hash": "32a807702b400a691b9ce5488978abeb",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3b-vt-1.png": {
+    "mtime": 1796398386.5416007,
+    "seen": 1796398739.7989619,
+    "ast_hash": "7e8e43fdd901ba115882c7c0569b1f01",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3b-vt-2.png": {
+    "mtime": 1796398386.7416008,
+    "seen": 1796398739.7989643,
+    "ast_hash": "d3b01371fd56cda377ff3cd7907dba6d",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3c-sq-1.png": {
+    "mtime": 1796398386.8336008,
+    "seen": 1796398739.7989662,
+    "ast_hash": "cd8e7be075d06b3a1570d2cf577c0c4b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3c-sq-2.png": {
+    "mtime": 1796398387.0016007,
+    "seen": 1796398739.7989688,
+    "ast_hash": "bb56eed4cc8f9cc1a3782cd6415043b7",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3c-sq-3.png": {
+    "mtime": 1796398387.1976008,
+    "seen": 1796398739.7989714,
+    "ast_hash": "19f9514c270e6e2425403307a1536606",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3c-sq-4.png": {
+    "mtime": 1796398387.3656008,
+    "seen": 1796398739.7989738,
+    "ast_hash": "b8bd2e2d2d8634caa13722c0b7c80167",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3c-sq-5.png": {
+    "mtime": 1796398387.5536008,
+    "seen": 1796398739.7989757,
+    "ast_hash": "89e90ac6c11bc664239ef3410bba8572",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3c-vt-1.png": {
+    "mtime": 1796398386.933601,
+    "seen": 1796398739.798978,
+    "ast_hash": "a1b041ea935310aa6f3911859ea82e43",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3c-vt-2.png": {
+    "mtime": 1796398387.101601,
+    "seen": 1796398739.7989802,
+    "ast_hash": "e1956f6a68524e8d1438a48d2c4e52d7",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3c-vt-3.png": {
+    "mtime": 1796398387.2936008,
+    "seen": 1796398739.7989824,
+    "ast_hash": "31bbf9b5d49a74919cce4929010123eb",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3c-vt-4.png": {
+    "mtime": 1796398387.4736009,
+    "seen": 1796398739.7989843,
+    "ast_hash": "9554f044f3a87004dc73ad90c66a2d02",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d3c-vt-5.png": {
+    "mtime": 1796398387.6456008,
+    "seen": 1796398739.7989864,
+    "ast_hash": "56553d82b657d82fa5fc0cad78ec5e10",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d4a-sq-1.png": {
+    "mtime": 1796398387.7136009,
+    "seen": 1796398739.7989888,
+    "ast_hash": "72a227d8dddd82b4063fb00cdefb4a3e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d4a-sq-2.png": {
+    "mtime": 1796398387.8856008,
+    "seen": 1796398739.7989912,
+    "ast_hash": "177b29be5db18355d5cd0ef78836b9e0",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d4a-sq-3.png": {
+    "mtime": 1796398388.0856009,
+    "seen": 1796398739.7989936,
+    "ast_hash": "8cf220cedfd4767f7fab1af6ec085b25",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d4a-sq-4.png": {
+    "mtime": 1796398388.2896008,
+    "seen": 1796398739.798996,
+    "ast_hash": "16f00b8a543cbadfc98ba8465eb40556",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d4a-vt-1.png": {
+    "mtime": 1796398387.8136008,
+    "seen": 1796398739.7989986,
+    "ast_hash": "ebee7b12a5626052ff6d493f71dbd132",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d4a-vt-2.png": {
+    "mtime": 1796398387.989601,
+    "seen": 1796398739.7990007,
+    "ast_hash": "613d1640225e7761ff7382391f8d0609",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d4a-vt-3.png": {
+    "mtime": 1796398388.185601,
+    "seen": 1796398739.7990031,
+    "ast_hash": "ac55c21a2e412679b2db464504fc24af",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d4a-vt-4.png": {
+    "mtime": 1796398388.3816009,
+    "seen": 1796398739.7990055,
+    "ast_hash": "f8d469585efea831e9537a0353c086e6",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d4b-sq-1.png": {
+    "mtime": 1796398388.485601,
+    "seen": 1796398739.7990072,
+    "ast_hash": "f4636a451151348e81d2f5a40de8917b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d4b-sq-2.png": {
+    "mtime": 1796398388.653601,
+    "seen": 1796398739.7990098,
+    "ast_hash": "a64f737b4571dac9853dc216864ceec0",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d4b-sq-3.png": {
+    "mtime": 1796398388.8616009,
+    "seen": 1796398739.7990122,
+    "ast_hash": "3174a7862a3dbc0bebb36d44ac1c4434",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d4b-vt-1.png": {
+    "mtime": 1796398388.581601,
+    "seen": 1796398739.7990146,
+    "ast_hash": "329fbfbb82c744cf89363a1f9b5f5d50",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d4b-vt-2.png": {
+    "mtime": 1796398388.7536008,
+    "seen": 1796398739.7990172,
+    "ast_hash": "232a66d51947b4339534e56394b7923a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d4b-vt-3.png": {
+    "mtime": 1796398388.941601,
+    "seen": 1796398739.7990193,
+    "ast_hash": "00d1b4aef31f8570af2a4173a8175459",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d4c-sq-1.png": {
+    "mtime": 1796398389.017601,
+    "seen": 1796398739.7990212,
+    "ast_hash": "5d467779f260a8b961740b9f20ae70a2",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d4c-sq-2.png": {
+    "mtime": 1796398389.201601,
+    "seen": 1796398739.799025,
+    "ast_hash": "b83c192ad847302a7913bd6368243f39",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d4c-sq-3.png": {
+    "mtime": 1796398389.397601,
+    "seen": 1796398739.7990277,
+    "ast_hash": "13e22c19ff02a7a95ee34dca54bf8cbc",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d4c-vt-1.png": {
+    "mtime": 1796398389.117601,
+    "seen": 1796398739.7990296,
+    "ast_hash": "58ea968cfb8a9c32ef214a42fec2cb79",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d4c-vt-2.png": {
+    "mtime": 1796398389.305601,
+    "seen": 1796398739.799032,
+    "ast_hash": "bd0f9a36f0a44517b97274f98612655c",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d4c-vt-3.png": {
+    "mtime": 1796398389.497601,
+    "seen": 1796398739.799034,
+    "ast_hash": "64126b5caf5e59501e41ce792222629c",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5a-sq-1.png": {
+    "mtime": 1796398389.5656009,
+    "seen": 1796398739.7990355,
+    "ast_hash": "cc4ee5927f3d3208cc75b6dc58f90f9f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5a-sq-2.png": {
+    "mtime": 1796398389.769601,
+    "seen": 1796398739.7990377,
+    "ast_hash": "c3e2ad2c0bc2505a21ed9899c354aca2",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5a-sq-3.png": {
+    "mtime": 1796398389.933601,
+    "seen": 1796398739.7990396,
+    "ast_hash": "bd95c0e61faa38d865d1849fbe3787e0",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5a-sq-4.png": {
+    "mtime": 1796398390.105601,
+    "seen": 1796398739.7990415,
+    "ast_hash": "14a1418f446719e76343c3513129061f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5a-vt-1.png": {
+    "mtime": 1796398389.669601,
+    "seen": 1796398739.799044,
+    "ast_hash": "7dce47df920504e301213a7e84ac27e9",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5a-vt-2.png": {
+    "mtime": 1796398389.865601,
+    "seen": 1796398739.799046,
+    "ast_hash": "5a335f7fc9413628208b89996906e1c6",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5a-vt-3.png": {
+    "mtime": 1796398390.029601,
+    "seen": 1796398739.7990487,
+    "ast_hash": "628c310ed7ca1f56976ce9501584ce05",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5a-vt-4.png": {
+    "mtime": 1796398390.205601,
+    "seen": 1796398739.7990508,
+    "ast_hash": "33d2b39ba6b31933c4031a81fb89e526",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5b-sq-1.png": {
+    "mtime": 1796398390.301601,
+    "seen": 1796398739.799053,
+    "ast_hash": "8841c90dd3b784b6588a97868b0b35cf",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5b-sq-2.png": {
+    "mtime": 1796398390.497601,
+    "seen": 1796398739.7990549,
+    "ast_hash": "e0527d5d9a35d8ac51370c03d5074380",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5b-sq-3.png": {
+    "mtime": 1796398390.669601,
+    "seen": 1796398739.799057,
+    "ast_hash": "81f0b58d8eabb8f1fefa7fa654354f12",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5b-vt-1.png": {
+    "mtime": 1796398390.401601,
+    "seen": 1796398739.799059,
+    "ast_hash": "cda5fb2a6c03a78516b559846532c080",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5b-vt-2.png": {
+    "mtime": 1796398390.593601,
+    "seen": 1796398739.7990613,
+    "ast_hash": "e00df4d6ad5eeb766e0a9555dffcff65",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5b-vt-3.png": {
+    "mtime": 1796398390.7656012,
+    "seen": 1796398739.799063,
+    "ast_hash": "fb132b03b3b81796af79547defc33bec",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5c-sq-1.png": {
+    "mtime": 1796398390.833601,
+    "seen": 1796398739.7990654,
+    "ast_hash": "4d7fd574f995342998f3ccb87498df1a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5c-sq-2.png": {
+    "mtime": 1796398391.001601,
+    "seen": 1796398739.799067,
+    "ast_hash": "adf2b61dc1cfa81add6a485e5e75552a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5c-sq-3.png": {
+    "mtime": 1796398391.201601,
+    "seen": 1796398739.7990692,
+    "ast_hash": "5e0ab7975816b920a387ce6a6c5ccd0a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5c-sq-4.png": {
+    "mtime": 1796398391.3936012,
+    "seen": 1796398739.799071,
+    "ast_hash": "5d9a648f8cbbb99c0d317e4bf9520a3f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5c-sq-5.png": {
+    "mtime": 1796398391.5816011,
+    "seen": 1796398739.7990732,
+    "ast_hash": "cf97b80e36c86209d10beeff73a0fe9a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5c-vt-1.png": {
+    "mtime": 1796398390.929601,
+    "seen": 1796398739.7990754,
+    "ast_hash": "c589900fd13dd562e50e3c1186b41d0a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5c-vt-2.png": {
+    "mtime": 1796398391.1016011,
+    "seen": 1796398739.7990773,
+    "ast_hash": "9ec3ae9bc5fad1f15e4cf6c85a22112c",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5c-vt-3.png": {
+    "mtime": 1796398391.297601,
+    "seen": 1796398739.7990794,
+    "ast_hash": "ac7dc0f17869e262afa1a1a130a257a3",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5c-vt-4.png": {
+    "mtime": 1796398391.5056012,
+    "seen": 1796398739.7990818,
+    "ast_hash": "b758056a4682bc86779ad2885143aa52",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d5c-vt-5.png": {
+    "mtime": 1796398391.685601,
+    "seen": 1796398739.7990835,
+    "ast_hash": "77b3a68d7699f648eb461d8d0dceeae4",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d6a-sq-1.png": {
+    "mtime": 1796398391.7856011,
+    "seen": 1796398739.7990859,
+    "ast_hash": "8d13c25cb4e1ced8694ac2118abd13f0",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d6a-vt-1.png": {
+    "mtime": 1796398391.881601,
+    "seen": 1796398739.7990882,
+    "ast_hash": "b49a50a398d6d7f74a8e17dde8fbc5e7",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d6b-sq-1.png": {
+    "mtime": 1796398391.9496012,
+    "seen": 1796398739.79909,
+    "ast_hash": "68a8d42cb3cd726c12b0f5e786ec2db2",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d6b-sq-2.png": {
+    "mtime": 1796398392.1136012,
+    "seen": 1796398739.7990923,
+    "ast_hash": "025f6cf332746cea61f27c955530527b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d6b-sq-3.png": {
+    "mtime": 1796398392.2816012,
+    "seen": 1796398739.7990944,
+    "ast_hash": "14d3392672ef6035d244d157ffbcdc0a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d6b-vt-1.png": {
+    "mtime": 1796398392.0416012,
+    "seen": 1796398739.7990966,
+    "ast_hash": "5bee9f5b6e1fcf85c193a6f76105290e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d6b-vt-2.png": {
+    "mtime": 1796398392.2096012,
+    "seen": 1796398739.799099,
+    "ast_hash": "9b8b902b37b4e660ef6d0369f127b9c0",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d6b-vt-3.png": {
+    "mtime": 1796398392.3776011,
+    "seen": 1796398739.799101,
+    "ast_hash": "c9f00a048d3b64513d68b017d837c516",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d6c-sq-1.png": {
+    "mtime": 1796398392.4496012,
+    "seen": 1796398739.799103,
+    "ast_hash": "81a8c72ae64801f0e55cd8eba61a2a49",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d6c-sq-2.png": {
+    "mtime": 1796398392.6496012,
+    "seen": 1796398739.7991052,
+    "ast_hash": "79b563601a62bb2c1eb61250f8674c9a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d6c-sq-3.png": {
+    "mtime": 1796398392.8216012,
+    "seen": 1796398739.7991073,
+    "ast_hash": "3df4d39f353302c4545a1602b26cedea",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d6c-vt-1.png": {
+    "mtime": 1796398392.549601,
+    "seen": 1796398739.7991095,
+    "ast_hash": "5e4b033fc378e4d7ea602d06021180f2",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d6c-vt-2.png": {
+    "mtime": 1796398392.7456012,
+    "seen": 1796398739.7991116,
+    "ast_hash": "c465524577df61a994c76112a7c6ab23",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d6c-vt-3.png": {
+    "mtime": 1796398392.917601,
+    "seen": 1796398739.799132,
+    "ast_hash": "f6ec92f52dbe989afb62185c0d6f9851",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d7a-sq-1.png": {
+    "mtime": 1796398393.0136013,
+    "seen": 1796398739.7991345,
+    "ast_hash": "4841cd1a1d4e3d3ef2e8ce0299cd0fce",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d7a-sq-2.png": {
+    "mtime": 1796398393.1816013,
+    "seen": 1796398739.7991362,
+    "ast_hash": "bfebf9fde1192bce08312b6e17d07415",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d7a-sq-3.png": {
+    "mtime": 1796398393.3496013,
+    "seen": 1796398739.7991385,
+    "ast_hash": "4fdf2d22a7cba2b0b0a051a2170d6601",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d7a-sq-4.png": {
+    "mtime": 1796398393.5176013,
+    "seen": 1796398739.7991405,
+    "ast_hash": "a319a9c9ba1b339ac046fee226015b91",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d7a-vt-1.png": {
+    "mtime": 1796398393.1176012,
+    "seen": 1796398739.7991424,
+    "ast_hash": "55f4c64b8a1d453b96ae2bfa2f948851",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d7a-vt-2.png": {
+    "mtime": 1796398393.2816012,
+    "seen": 1796398739.7991445,
+    "ast_hash": "165064df7d468d6d8db407685a7dddcc",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d7a-vt-3.png": {
+    "mtime": 1796398393.4456012,
+    "seen": 1796398739.7991464,
+    "ast_hash": "055fb6aaf77c62c79290f8798c79cc44",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d7a-vt-4.png": {
+    "mtime": 1796398393.6096013,
+    "seen": 1796398739.7991486,
+    "ast_hash": "0b40de462b18d2f3e4026f652f4633a3",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d7b-sq-1.png": {
+    "mtime": 1796398393.6816013,
+    "seen": 1796398739.7991507,
+    "ast_hash": "ae9999ff1a11fd43b5f6f04614bdc397",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d7b-sq-2.png": {
+    "mtime": 1796398393.8496013,
+    "seen": 1796398739.7991526,
+    "ast_hash": "c62f734761a7d78f72676e68428d8403",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d7b-vt-1.png": {
+    "mtime": 1796398393.7776012,
+    "seen": 1796398739.799155,
+    "ast_hash": "4acea9f1a9893f1885ec31ce0cea725a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d7b-vt-2.png": {
+    "mtime": 1796398393.9496012,
+    "seen": 1796398739.799157,
+    "ast_hash": "9eaacff1de421d99e3d818eadcbab390",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d7c-sq-1.png": {
+    "mtime": 1796398394.0496013,
+    "seen": 1796398739.7991588,
+    "ast_hash": "a145af13a87cf1e9e680f99a08ff9045",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d7c-sq-2.png": {
+    "mtime": 1796398394.2136014,
+    "seen": 1796398739.7991612,
+    "ast_hash": "63694a22f43fff558c40d8b52c51db03",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d7c-sq-3.png": {
+    "mtime": 1796398394.3816013,
+    "seen": 1796398739.799163,
+    "ast_hash": "ca409a66e4e27817c02b787e01f5ad75",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d7c-vt-1.png": {
+    "mtime": 1796398394.1456013,
+    "seen": 1796398739.7991652,
+    "ast_hash": "b425451122900f8893734a6b627d4ad2",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d7c-vt-2.png": {
+    "mtime": 1796398394.3136013,
+    "seen": 1796398739.7991674,
+    "ast_hash": "58b02cb8de036b6c8eb05c7df42f406f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-07/png/d7c-vt-3.png": {
+    "mtime": 1796398394.4856012,
+    "seen": 1796398739.7991698,
+    "ast_hash": "4d834810b8349a83540c6ec3a08ba1b8",
     "semantic_hash": ""
   },
   "package-lock.json": {

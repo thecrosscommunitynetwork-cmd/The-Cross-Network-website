@@ -26,7 +26,7 @@ const fold = l => { // keep each line under 75 bytes without splitting a charact
   for (const ch of l) { if (Buffer.byteLength(cur + ch) > 72) { out.push(cur); cur = ''; } cur += ch; }
   return out.concat(cur).join('\r\n ');
 };
-let ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Wigan Side Quest//Posting plan//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Wigan Side Quest posts',
+let ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Magpye Map//Posting plan//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:The Magpye Map posts',
   'BEGIN:VTIMEZONE', 'TZID:Europe/London', 'BEGIN:STANDARD', 'DTSTART:19701025T020000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0000', 'TZNAME:GMT', 'END:STANDARD',
   'BEGIN:DAYLIGHT', 'DTSTART:19700329T010000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'TZOFFSETFROM:+0000', 'TZOFFSETTO:+0100', 'TZNAME:BST', 'END:DAYLIGHT', 'END:VTIMEZONE'];
 for (const p of POSTS) {

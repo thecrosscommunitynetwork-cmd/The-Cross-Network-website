@@ -1,4 +1,4 @@
-// Builds the public website for Wigan Side Quest into sidequest/site/dist, ready for Cloudflare Pages.
+// Builds the public website for the Magpye Map into sidequest/site/dist, ready for Cloudflare Pages.
 //
 //   node sidequest/site/build.mjs                       (uses SITE_URL below)
 //   SITE_URL=https://www.example.org node sidequest/site/build.mjs
@@ -20,7 +20,7 @@ const ROOT = path.join(HERE, '..');
 const OUT = path.join(HERE, 'dist');
 const SITE = (process.env.SITE_URL || 'https://wigan-side-quest.pages.dev').replace(/\/$/, '');
 const ORG = 'The Cross Community Network CIC';
-const NAME = 'Wigan Side Quest';
+const NAME = 'The Magpye Map';
 const TAGLINE = 'An interactive heritage map of Wigan';
 const DESC = 'A free interactive map of Wigan’s hidden heritage. Find quest sites along the Leeds and Liverpool Canal, read the stories behind Wigan Pier and Trencherfield Mill, collect points and share old photos of the town.';
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -48,14 +48,14 @@ const mdRaw = t => String(t || '').split(/\n{2,}/).map(b => {
 }).join('\n');
 
 const FAQ = [
-  ['What is Wigan Side Quest?', `Wigan Side Quest is a free interactive map of Wigan’s heritage, made by ${ORG}. It shows quest sites, historic places, museums, parks and nature reserves in and around Wigan, with the stories behind them.`],
-  ['Is Wigan Side Quest free?', 'Yes. The map, the heritage stories and collecting points are free for everyone. Only businesses pay, if they choose to be listed.'],
+  ['What is the Magpye Map?', `The Magpye Map is a free interactive map of Wigan’s heritage, made by ${ORG}. It shows quest sites, historic places, museums, parks and nature reserves in and around Wigan, with the stories behind them.`],
+  ['Is the Magpye Map free?', 'Yes. The map, the heritage stories and collecting points are free for everyone. Only businesses pay, if they choose to be listed.'],
   ['How do I collect points?', 'Open the map and walk to a red quest pin. When you are within 80 metres, tap the pin and press Collect. You can also earn points by sharing approved photos or doing partner jobs.'],
   ['Can I share an old photo of Wigan?', 'Yes. Press “Share a photo or memory”, add the photo and the story behind it, and send it. A person checks every post before it appears, and only your first name is shown.'],
   ['Why does Wigan have a pier?', 'Wigan Pier was a coal tippler on the Leeds and Liverpool Canal, where wagons tipped coal into barges. Music-hall comedians joked about Wigan’s “seaside pier”, and George Orwell’s 1937 book The Road to Wigan Pier made the name famous.'],
   ['How do I list my business on the map?', 'Choose More, then Add your business. Send your logo, website and a short description. We check it and email an invoice for £10 a month or £100 a year, and your logo goes live on the map once it is paid.'],
-  ['Who runs Wigan Side Quest?', `${ORG}, a community interest company registered with the Information Commissioner’s Office.`],
-  ['How do I contact Wigan Side Quest?', 'Use the Message us form in the app (More, then Message us). You can ask a question, flag a post, place or business, or report a problem with a screenshot. We aim to reply within five working days.'],
+  ['Who runs the Magpye Map?', `${ORG}, a community interest company registered with the Information Commissioner’s Office.`],
+  ['How do I contact the Magpye Map?', 'Use the Message us form in the app (More, then Message us). You can ask a question, flag a post, place or business, or report a problem with a screenshot. We aim to reply within five working days.'],
   ['How is my data used?', 'We use what you send to run and improve the app. Emails are never shown publicly, and marketing emails are only sent if you tick the box to agree. Read the privacy policy for full details.'],
 ];
 
@@ -90,7 +90,7 @@ function head({ title, desc, url, type = 'website', extra = '' }) {
 <meta property="og:url" content="${esc(SITE + url)}">
 <meta property="og:image" content="${SITE}/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Wigan Side Quest: Wigan has a hidden side">
+<meta property="og:image:alt" content="The Magpye Map: This is your heritage &amp; more">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="GB-WGN"><meta name="geo.placename" content="Wigan">
@@ -146,7 +146,7 @@ const put = (f, s) => { files[f] = s; };
   const appLd = [orgLd,
     { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#site', name: NAME, url: SITE + '/', inLanguage: 'en-GB', publisher: { '@id': SITE + '/#org' } },
     { '@context': 'https://schema.org', '@type': 'WebApplication', name: NAME, url: SITE + '/', applicationCategory: 'TravelApplication', operatingSystem: 'Any (web browser)', description: DESC, offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' }, publisher: { '@id': SITE + '/#org' }, inLanguage: 'en-GB' },
-    { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Places on Wigan Side Quest', itemListElement: PLACES.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/places/' + slug(p) + '/', name: p.name })) }];
+    { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Places on the Magpye Map', itemListElement: PLACES.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/places/' + slug(p) + '/', name: p.name })) }];
   s = s.replace('<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
     head({ title: `${NAME}: ${TAGLINE}`, desc: DESC, url: '/' }).replace('<meta charset="utf-8">\n', '').replace('<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">') + '\n' + appLd.map(ld).join('\n'));
   // a plain-text guide for people and crawlers without JavaScript
@@ -263,7 +263,7 @@ ${PLACES.map(p => `- [${p.name}](${SITE}/places/${slug(p)}/): ${p.about}`).join(
 `);
 
 // 7. app manifest, headers and redirects
-put('manifest.webmanifest', JSON.stringify({ name: NAME, short_name: 'Side Quest', description: DESC, lang: 'en-GB', start_url: '/', scope: '/', display: 'standalone', background_color: '#ffffff', theme_color: '#b3261e', categories: ['travel', 'education', 'navigation'], icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }, null, 1));
+put('manifest.webmanifest', JSON.stringify({ name: NAME, short_name: 'Magpye Map', description: DESC, lang: 'en-GB', start_url: '/', scope: '/', display: 'standalone', background_color: '#ffffff', theme_color: '#b3261e', categories: ['travel', 'education', 'navigation'], icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }, null, 1));
 put('_headers', `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

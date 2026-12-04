@@ -1,4 +1,4 @@
-# Wigan Side Quest: recommended prices
+# The Magpye Map: recommended prices
 
 Researched December 2026. All prices include Stripe's fees; the "you keep" column is after them.
 
@@ -26,7 +26,7 @@ Researched December 2026. All prices include Stripe's fees; the "you keep" colum
 | Small UK photo competitions | many are free; paid ones are around £5 for 1 photo or £15 for 10 |
 | Local business directories | £9.99 to £29.99 a month (Local Life); £20 a month or £150 a year (LocalTrading) |
 
-Wigan Side Quest is local and new, so it should sit well under the national heritage bodies, closer to a history society. Members also get the competitions and rewards, which makes it easy to say yes.
+The Magpye Map is local and new, so it should sit well under the national heritage bodies, closer to a history society. Members also get the competitions and rewards, which makes it easy to say yes.
 
 ## Recommended prices
 

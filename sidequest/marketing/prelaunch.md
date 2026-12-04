@@ -1,4 +1,4 @@
-# Wigan Side Quest: pre-launch social plan
+# The Magpye Map: pre-launch social plan
 
 **Goal:** get followers, free sign-ups, founding members and businesses before the website goes fully live.
 **Length:** 3 weeks of build-up, then launch week. It adds to the launch kit in `README.md` (graphics, captions and video scripts), so use both.
@@ -42,7 +42,7 @@ Post in a group no more than once a week, and always as a question or an invitat
 
 ### 2. "Have you walked past this?" (the reach one)
 - A series of quick videos about places in Wigan most people pass without knowing the story. These are the posts people share.
-- End every one with: "It's one of 60 places on the Wigan Side Quest map."
+- End every one with: "It's one of 60 places on the Magpye Map."
 
 ### 3. "Then and now" (the community one)
 - Ask people for old photos of Wigan, then film the same spot today.
