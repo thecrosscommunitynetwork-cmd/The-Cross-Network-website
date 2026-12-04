@@ -379,8 +379,8 @@ await p.screenshot({path:D+'/42-rewards.png'});
 // access tiers: guest sees businesses and What's on, joins free, free sees basic places, members get the rest
 await as(true,'admin1');await go('whatson');await p.waitForTimeout(200);
 {const d=new Date(Date.now()+3*864e5),iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
- await p.fill('#evT','Mesnes Park picnic');await p.fill('#evD',iso);await p.fill('#evH','12 to 3pm');await p.fill('#evW','Mesnes Park');await p.click('#evForm button');await p.waitForTimeout(400);
- log('event-added',Object.keys(STORE).some(k=>k.startsWith('events/')&&STORE[k].title==='Mesnes Park picnic'),'')}
+ await p.fill('#evT','Mesnes Park picnic');await p.fill('#evD',iso);await p.fill('#evH','12 to 3pm');await p.fill('#evW','Mesnes Park');await p.click('#evForm .row button');await p.waitForTimeout(400);
+ log('event-added',Object.keys(STORE).some(k=>k.startsWith('events/')&&STORE[k].title==='Mesnes Park picnic'&&STORE[k].area==='wigan'),'')}
 await as(false,'guest1');await go('whatson');await p.waitForTimeout(300);log('guest-sees-whatson',(await p.textContent('#evList')).includes('Mesnes Park picnic')&&!(await p.isVisible('#evForm')),'');
 await p.screenshot({path:D+'/46-whatson.png'});
 await go('business');await p.waitForTimeout(200);log('guest-sees-business',await p.isVisible('#v-business'),'');

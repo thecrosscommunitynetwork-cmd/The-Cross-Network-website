@@ -74,7 +74,17 @@ try {
   // sign out
   await p.click('[data-wsignout]'); await p.waitForLoadState('load'); await wait(800);
   log('signed-out-again', !(await (await p.request.get(BASE + '/api/me')).json()).signedIn);
-  // an expired link says so
+  // What's on: hovering the tab offers areas across the UK; picking one shows its events and places to look
+  await p.setViewportSize({ width: 1366, height: 768 }); await wait(300);
+  await p.hover('#pubTabs a[href="#whatson"]'); await wait(300);
+  log('whatson-area-menu', await p.isVisible('#areaMenu') && (await p.textContent('#areaMenu')).includes('Chester'));
+  await p.click('#areaMenu [data-area=bolton]'); await wait(600);
+  log('whatson-area-picked', (await p.url()).endsWith('#whatson') && (await p.textContent('#evAreaName')) === 'Bolton');
+  log('whatson-links', !!(await p.$('#evMore a[href="https://www.eventbrite.co.uk/d/united-kingdom--bolton/events/"]')));
+  await p.selectOption('#evArea', 'chester'); await wait(400);
+  log('whatson-select', (await p.textContent('#evAreaName')) === 'Chester');
+  await p.setViewportSize({ width: 390, height: 844 });
+
   await p.goto(BASE + '/api/auth/link?e=sam%40example.org&t=nope'); await wait(800);
   log('expired-link-message', (await p.textContent('#toast')).includes('expired'));
   log('no-js-errors', errs.length === 0, JSON.stringify(errs.slice(0, 5)));

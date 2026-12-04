@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { handleApi, allowed } from './web-api.js';
+import { handleApi, allowed, fromTicketmaster, fromSkiddle } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 function setup() {
@@ -166,4 +166,45 @@ test('sign out ends the session', async () => {
   const sam = await signIn('sam@example.org');
   await call('POST', '/api/auth/logout', { cookie: sam });
   assert.equal((await call('GET', '/api/me', { cookie: sam })).j.signedIn, false);
+});
+
+test('events: no keys gives an empty list; bad places are refused', async () => {
+  const { call } = setup();
+  const r = await call('GET', '/api/events?lat=53.54&lng=-2.63');
+  assert.equal(r.status, 200); assert.deepEqual(r.j.events, []);
+  assert.equal((await call('GET', '/api/events?lat=48.85&lng=2.35')).status, 400);
+  assert.equal((await call('GET', '/api/events')).status, 400);
+});
+
+test('events: listings from both feeds are merged, cleaned, sorted and cached', async () => {
+  const { env, call } = setup();
+  env.TICKETMASTER_KEY = 'tm'; env.SKIDDLE_KEY = 'sk';
+  const y = new Date().getFullYear() + 1, hits = [];
+  globalThis.fetch = async u => { hits.push(String(u));
+    if (String(u).includes('ticketmaster')) return new Response(JSON.stringify({ _embedded: { events: [{ name: 'Big Gig', url: 'https://tm.example/1', dates: { start: { localDate: y + '-03-02', localTime: '19:30:00' } }, _embedded: { venues: [{ name: 'Arena', city: { name: 'Wigan' } }] } }, { name: 'Bad link', url: 'javascript:alert(1)', dates: { start: { localDate: y + '-01-01' } } }] } }));
+    return new Response(JSON.stringify({ results: [{ eventname: 'Club <b>Night</b>', link: 'https://sk.example/2', date: y + '-02-01', venue: { name: 'The Venue', town: 'Wigan' } }, { eventname: 'Old', link: 'https://sk.example/3', date: '2001-01-01' }] }));
+  };
+  const r = await call('GET', '/api/events?lat=53.5449&lng=-2.6321');
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.j.events.map(e => e.title), ['Club <b>Night</b>', 'Big Gig']);
+  assert.equal(r.j.events[1].where, 'Arena, Wigan'); assert.equal(r.j.events[1].time, '19:30');
+  assert.equal(hits.length, 2);
+  await call('GET', '/api/events?lat=53.54&lng=-2.63');
+  assert.equal(hits.length, 2, 'second ask is served from the cache');
+});
+
+test('events: a feed that fails is logged and the other still shows', async () => {
+  const { env, call } = setup();
+  env.TICKETMASTER_KEY = 'tm'; env.SKIDDLE_KEY = 'sk';
+  const y = new Date().getFullYear() + 1;
+  globalThis.fetch = async u => String(u).includes('ticketmaster') ? new Response('no', { status: 500 }) : new Response(JSON.stringify({ results: [{ eventname: 'Quiz', link: 'https://sk.example/q', date: y + '-05-05' }] }));
+  const r = await call('GET', '/api/events?lat=53.54&lng=-2.63');
+  assert.deepEqual(r.j.events.map(e => e.title), ['Quiz']);
+  const log = await env.DB.prepare("SELECT where_ FROM error_log").all();
+  assert.equal(log.results[0].where_, 'events-Ticketmaster');
+});
+
+test('events: feed mappers ignore missing fields', () => {
+  assert.deepEqual(fromTicketmaster({}), []); assert.deepEqual(fromSkiddle(null), []);
+  assert.equal(fromSkiddle({ results: [{}] })[0].title, '');
 });

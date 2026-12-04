@@ -253,6 +253,17 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 @media(prefers-reduced-motion:reduce){.mk.near svg,.pulse{animation:none}}
 a.brand{color:inherit;text-decoration:none;border-radius:10px}a.brand:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 #signBtn{flex:none}
+.evPick{align-items:flex-end;gap:10px;margin:4px 0 16px}.evPick label{flex:1;max-width:340px;font-weight:600}
+.evSrc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin-top:10px}
+.evSrc a{display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none}.evSrc a:hover{border-color:var(--acc)}.evSrc b{display:block}.evSrc span{font-size:14px;color:var(--mut)}
+.evTag{display:inline-block;font-size:12px;font-weight:700;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+body{position:relative}
+.areaMenu{position:absolute;z-index:25;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.18);padding:14px;width:min(860px,calc(100% - 16px));max-height:80vh;overflow:auto}
+.areaMenu .am-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.areaMenu .am-g{columns:4 170px;column-gap:16px}.areaMenu .am-r{break-inside:avoid;margin-bottom:10px}
+.areaMenu .am-r b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:2px 0 4px}
+.areaMenu .am-r button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:5px 8px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+.areaMenu .am-r button:hover,.areaMenu .am-r button:focus-visible,.areaMenu .am-r button.on{background:var(--sf2)}.areaMenu .am-r button.on{font-weight:700}
 body.guest #pts{display:none}
 @media(max-width:400px){nav.tabs a{font-size:11px;white-space:nowrap;letter-spacing:-.01em}header{gap:8px}}
 .welcome{position:fixed;inset:0;z-index:30;background:rgba(10,12,13,.45);display:grid;place-items:center;padding:16px;overflow:auto}
@@ -540,15 +551,19 @@ body.guest #pts{display:none}
 </div></section>
 
 <section id="v-whatson" class="view hide"><div class="page" style="max-width:760px">
-  <h1>What's on in Wigan</h1>
+  <h1>What's on in <span id="evAreaName">Wigan</span></h1>
   <p class="lede" id="tWhatson"></p>
+  <div class="row evPick"><label>Area<select id="evArea" aria-label="Choose an area"></select></label><button class="btn sm ghost" type="button" id="evNear">Near me</button></div>
   <div id="evList" class="list"></div>
+  <div id="evLive"></div>
+  <div id="evMore"></div>
   <p style="margin-top:16px"><a class="btn ghost" href="#contact" data-topic="event">Tell us about an event</a></p>
   <form class="card f hide" id="evForm" style="margin-top:20px"><h3>Add an event (admins)</h3>
    <label>Event<input id="evT" required maxlength="90" placeholder="Heritage open day at Haigh Hall"></label>
    <div class="g2"><label>Date<input id="evD" type="date" required></label><label>Last day (optional)<input id="evE" type="date"></label></div>
    <div class="g2"><label>Time (optional)<input id="evH" maxlength="40" placeholder="10am to 4pm"></label><label>Where<input id="evW" maxlength="120" placeholder="Haigh Woodland Park, WN2 1PE"></label></div>
    <label>About it<textarea id="evA" rows="3" maxlength="800"></textarea></label>
+   <label>Area<select id="evAr"></select></label>
    <label>Link for tickets or details (optional)<input id="evL" maxlength="300" placeholder="https://..."></label>
    <div class="row"><button class="btn sm">Add event</button><span class="msg" id="evMsg"></span></div></form>
 </div></section>
@@ -750,7 +765,7 @@ const STORIES=[
  {when:'1878',t:'A Victorian park and a lucky shoe',il:'park',place:'mesnes',p:['Mesnes Park opened in 1878 on the edge of the town centre, with a pavilion, bandstand and lake.','Generations of Wiganers have rubbed the shoe of the statue of Sir Francis Sharp Powell for luck. You can see where it shines.']}];
 // The organisation's contact email. Admins can change it in Admin → Page text without editing code.
 const CONTACT_EMAIL='info@thecrossnetwork.com';
-const DEF={whatson:'Events, markets, open days and things to do around Wigan. Free for everyone.',rewards:'Earn points by collecting places, sharing photos, partner jobs and competition wins. Swap them for Magpye Map merchandise. Your rank on the leaderboard stays the same when you spend points.',join:'Members help keep the Magpye Map running and get more of the map: camping spots, hidden gems and more as we add them.',services:'The Cross Community Network CIC offers photography, drone work, workwear and app building. Tell us what you need and we\'ll send a quote.',explore:'Places worth the trip, from quest sites to museums, parks and nature reserves. Sorted by distance from you.',
+const DEF={whatson:'Events, gigs, markets, open days and things to do. Pick an area, or tap Near me. Free for everyone.',rewards:'Earn points by collecting places, sharing photos, partner jobs and competition wins. Swap them for Magpye Map merchandise. Your rank on the leaderboard stays the same when you spend points.',join:'Members help keep the Magpye Map running and get more of the map: camping spots, hidden gems and more as we add them.',services:'The Cross Community Network CIC offers photography, drone work, workwear and app building. Tell us what you need and we\'ll send a quote.',explore:'Places worth the trip, from quest sites to museums, parks and nature reserves. Sorted by distance from you.',
  heritage:'Coal, cotton and canals built this town. Read the stories behind the places, then go and find them.',
  comp:'Photo competitions around Wigan, each split into short tasks: a new task for Monday and Tuesday, Wednesday and Thursday, Friday, and the weekend. Pick a task, send up to 3 photos for each one, and win points or cash.',
  about:"## About the Magpye Map\n\nThe Magpye Map is run by The Cross Community Network CIC, which is registered with the Information Commissioner's Office. It turns Wigan's overlooked places into destinations and builds a shared archive of local memories.\n\n## Your data\n\nWhen you share a post we keep your name and email so we can contact you about it. Your email is never shown publicly; only your first name appears with approved posts. You can ask us to remove your posts and details at any time.\n\nEvery post is checked by a person before it appears. Under 16s can only take part with an adult, who gives their name, email and consent.\n\n## Taking part safely\n\nStick to paths, respect wildlife and private land, and take litter home. Never trespass to reach a clue.\n\n## Contact us\n\nPlease {contact} with questions, ideas or concerns about the app, or to flag something that shouldn't be here. We reply in your messages.",
@@ -1067,8 +1082,8 @@ function showWelcome(){if($('welcome'))return;const w=document.createElement('di
   '<div class="acts"><button class="btn" type="button" data-wl="go">Get started, it\'s free</button><button class="btn ghost" type="button" data-wl="look">Have a look around first</button></div>'+
   '<p class="note">The Magpye Map is a brand of The Cross Community Network CIC.</p></div>';
   document.body.appendChild(w);w.querySelector('[data-wl=go]').focus();
-  w.addEventListener('click',e=>{const k=e.target.closest('[data-wl]');if(!k&&e.target!==w)return;closeWelcome();if(k&&k.dataset.wl==='go')openSignIn();else toast('Tap any place on the map to take a look.')});
-  w.addEventListener('keydown',e=>{if(e.key==='Escape'){closeWelcome();toast('Tap any place on the map to take a look.')}})}
+  w.addEventListener('click',e=>{const k=e.target.closest('[data-wl]');if(!k&&e.target!==w)return;closeWelcome();if(k&&k.dataset.wl==='go')openSignIn();else if((location.hash.slice(1)||'map')==='map')toast('Tap any place on the map to take a look.')});
+  w.addEventListener('keydown',e=>{if(e.key==='Escape')closeWelcome()})}
 function closePeek(){if(sel||spot){sel=null;spot=null;$('peek').classList.add('hide');drawMap()}}
 let spot=null;
 function peekSpot(lat,lng){spot={lat,lng};sel=null;$('sheet').classList.add('hide');const a=areaAt(lat,lng),rd=roadAt(lat,lng),d=S.me?dist(S.me.lat,S.me.lng,lat,lng):null;
@@ -1731,13 +1746,62 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='regForm')return;e
   catch(err){$('rgGo').disabled=false;bad('Couldn\'t join: '+(err&&(err.code||err.message)||'error')+'. Try again.')}});
 // What's on: events/ (admins add, everyone reads)
 const evDay=e=>e.end&&e.end>=e.date?e.end:e.date;
-function renderEvents(){const td=todayIso(),up=events.filter(e=>!e.hidden&&evDay(e)>=td).sort((a,b)=>a.date<b.date?-1:1),past=isAdmin?events.filter(e=>evDay(e)<td||e.hidden):[];$('tWhatson').textContent=txt('whatson');
+// areas across the UK for What's on; each has a centre used to find events nearby
+const REGIONS=[['North West',[['wigan','Wigan',53.545,-2.632],['bolton','Bolton',53.578,-2.429],['manchester','Manchester (Greater Manchester)',53.480,-2.243],['salford','Salford',53.488,-2.290],['stockport','Stockport',53.410,-2.157],['liverpool','Liverpool',53.408,-2.991],['st-helens','St Helens',53.453,-2.737],['warrington','Warrington',53.390,-2.597],['chester','Chester',53.193,-2.893],['preston','Preston',53.763,-2.703],['blackburn','Blackburn',53.748,-2.482],['blackpool','Blackpool',53.817,-3.036],['southport','Southport',53.645,-3.010],['lancaster','Lancaster',54.047,-2.801]]],
+  ['Yorkshire',[['leeds','Leeds',53.801,-1.549],['sheffield','Sheffield',53.381,-1.470],['bradford','Bradford',53.795,-1.759],['york','York',53.960,-1.087],['hull','Hull',53.767,-0.327]]],
+  ['North East',[['newcastle-upon-tyne','Newcastle',54.978,-1.618],['sunderland','Sunderland',54.906,-1.383],['durham','Durham',54.776,-1.575]]],
+  ['Midlands',[['birmingham','Birmingham',52.486,-1.890],['nottingham','Nottingham',52.954,-1.158],['leicester','Leicester',52.637,-1.140],['derby','Derby',52.922,-1.477],['coventry','Coventry',52.407,-1.512],['stoke-on-trent','Stoke-on-Trent',53.003,-2.180]]],
+  ['East of England',[['norwich','Norwich',52.630,1.297],['cambridge','Cambridge',52.205,0.122]]],
+  ['London',[['london','London',51.507,-0.128]]],
+  ['South East',[['brighton','Brighton',50.822,-0.137],['oxford','Oxford',51.752,-1.258],['southampton','Southampton',50.910,-1.404]]],
+  ['South West',[['bristol','Bristol',51.455,-2.588],['bath','Bath',51.381,-2.359],['exeter','Exeter',50.718,-3.534],['plymouth','Plymouth',50.376,-4.143]]],
+  ['Wales',[['cardiff','Cardiff',51.481,-3.179],['swansea','Swansea',51.621,-3.944],['wrexham','Wrexham',53.046,-2.993]]],
+  ['Scotland',[['glasgow','Glasgow',55.864,-4.252],['edinburgh','Edinburgh',55.953,-3.188],['aberdeen','Aberdeen',57.150,-2.094]]],
+  ['Northern Ireland',[['belfast','Belfast',54.597,-5.930]]]];
+const AREA={};REGIONS.forEach(([r,l])=>l.forEach(([id,n,lat,lng])=>AREA[id]={id,n,lat,lng,r}));
+const areaName=id=>(AREA[id]||AREA.wigan).n.replace(/ \(.*\)$/,'');
+let evArea=(()=>{try{const a=localStorage.getItem('mm-area');return AREA[a]?a:''}catch(e){return ''}})();
+const curArea=()=>evArea||'wigan';
+function nearestArea(lat,lng){let best='wigan',bd=1/0;for(const a of Object.values(AREA)){const d=dist(lat,lng,a.lat,a.lng);if(d<bd){bd=d;best=a.id}}return best}
+function setArea(id){if(!AREA[id])return;evArea=id;try{localStorage.setItem('mm-area',id)}catch(e){}if(location.hash==='#whatson')renderEvents();else go('whatson')}
+const areaOpts=sel=>REGIONS.map(([r,l])=>'<optgroup label="'+esc(r)+'">'+l.map(([id,n])=>'<option value="'+id+'"'+(id===sel?' selected':'')+'>'+esc(n)+'</option>').join('')+'</optgroup>').join('');
+function findNear(){const done=(lat,lng)=>{const id=nearestArea(lat,lng);toast('Showing '+areaName(id)+', the nearest area to you.');setArea(id)};
+  if(S.me)return done(S.me.lat,S.me.lng);if(!navigator.geolocation){toast('Your device can\'t share its location. Pick an area instead.');return}
+  navigator.geolocation.getCurrentPosition(p=>done(p.coords.latitude,p.coords.longitude),()=>toast('We couldn\'t get your location. Pick an area from the list.'),{timeout:10000,maximumAge:600000})}
+$('evNear').onclick=findNear;
+$('evArea').onchange=e=>setArea(e.target.value);
+// other places to look, for the area picked
+function evMoreHtml(id){const a=AREA[id],n=areaName(id),q=encodeURIComponent,g=t=>'https://www.google.com/search?q='+q(t);
+  const L=[['Eventbrite','Gigs, markets, workshops and community events','https://www.eventbrite.co.uk/d/united-kingdom--'+a.id+'/events/'],['Skiddle','Live music, club nights, festivals and comedy','https://www.skiddle.com/whats-on/'+q(n.replace(/ /g,'-'))+'/'],
+    ['Ticketmaster','Concerts, theatre, sport and touring shows','https://www.ticketmaster.co.uk/search?q='+q(n)],['Visit My Town','Local events and things to do by town','https://www.visitmytown.co.uk/'],['WhatsOnStage','Theatre and stage shows','https://www.whatsonstage.com/'],
+    ['Council events','Markets, fairs, fun days and town-centre events',g(n+' council events')],['Library events','Storytimes, author talks, crafts and holiday activities',g(n+' library events')],['This weekend','A quick search for everything else on',g('what\'s on '+n+' this weekend')],
+    ['National Trust','Events at historic houses and gardens','https://www.nationaltrust.org.uk/visit/whats-on'],['English Heritage','Family days out at historic sites','https://www.english-heritage.org.uk/visit/whats-on/'],
+    ['ODEON','Cinema listings and tickets','https://www.odeon.co.uk/'],['Vue','Cinema listings and tickets','https://www.myvue.com/'],['Cineworld','Cinema listings and tickets','https://www.cineworld.co.uk/'],['Food and places nearby','Google Maps',`https://www.google.com/maps/search/${q('things to do in '+n)}`]];
+  return '<h3 style="margin-top:22px">More in '+esc(n)+'</h3><p class="note">No single site lists everything, so here are the best places to look. They open in a new tab.</p><div class="evSrc">'+L.map(([t,d,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+'<b>'+esc(t)+'</b><span>'+esc(d)+'</span></a>').join('')+'</div>'}
+// live listings near the area (website only; the server fetches and caches them)
+const evLiveCache={};
+async function loadLive(id){const box=$('evLive');if(!WEB){box.innerHTML='';return}const show=j=>{if(curArea()!==id)return;
+    box.innerHTML=j&&j.events.length?'<h3 style="margin-top:22px">Coming up near '+esc(areaName(id))+'</h3><div class="list">'+j.events.map(e=>evCard(e,'<span class="evTag">'+esc(e.src)+'</span>')).join('')+'</div><p class="note">Listings from '+esc(j.sources.join(' and '))+'. Check times and prices with the organiser before you go.</p>':''};
+  if(evLiveCache[id])return show(evLiveCache[id]);box.innerHTML='<p class="note">Looking for events near '+esc(areaName(id))+'…</p>';
+  try{const r=await fetch('/api/events?lat='+AREA[id].lat+'&lng='+AREA[id].lng),j=await r.json();if(!j.ok)throw new Error(j.error);evLiveCache[id]=j;show(j)}catch(e){if(curArea()===id)box.innerHTML=''}}
+function evCard(e,tag){const d=new Date(e.date+'T12:00:00'),l=/^https:\/\//.test(e.link||'')?e.link:'';return '<div class="card ev"><div class="dt"><span>'+d.toLocaleDateString('en-GB',{weekday:'short'})+'</span><b>'+d.getDate()+'</b><span>'+d.toLocaleDateString('en-GB',{month:'short'})+'</span></div><div><h3 style="margin:0">'+esc(e.title)+(tag||'')+'</h3><p class="note">'+esc(e.time||'')+(e.time&&e.where?' · ':'')+esc(e.where||'')+'</p>'+(l?'<a class="btn sm ghost" href="'+esc(l)+'" target="_blank" rel="noopener">Tickets and details</a>':'')+'</div></div>'}
+// hovering What's on (mouse) opens a menu of areas
+(function(){const tab=document.querySelector('#pubTabs a[href="#whatson"]');if(!tab)return;const m=document.createElement('div');m.className='areaMenu hide';m.id='areaMenu';m.setAttribute('aria-label','Choose an area for What\'s on');document.body.appendChild(m);let t=0;
+  const fill=()=>{m.innerHTML='<div class="am-top"><b>What\'s on: choose an area</b><button class="btn sm ghost" type="button" data-near>Near me</button></div><div class="am-g">'+REGIONS.map(([r,l])=>'<div class="am-r"><b>'+esc(r)+'</b>'+l.map(([id,n])=>'<button type="button" data-area="'+id+'"'+(id===curArea()?' class="on"':'')+'>'+esc(n)+'</button>').join('')+'</div>').join('')+'</div>'};
+  const show=()=>{clearTimeout(t);if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;fill();m.classList.remove('hide');const r=tab.getBoundingClientRect(),b=document.body.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;
+    m.style.left=Math.max(8,Math.min(b.width-w-8,r.left-b.left+r.width/2-w/2))+'px';m.style.top=(r.top>innerHeight/2?r.top-b.top-h-6:r.bottom-b.top+6)+'px'};
+  const hide=()=>{clearTimeout(t);t=setTimeout(()=>m.classList.add('hide'),250)};
+  [tab,m].forEach(el=>{el.addEventListener('mouseenter',show);el.addEventListener('mouseleave',hide)});
+  m.addEventListener('click',e=>{const b=e.target.closest('[data-area],[data-near]');if(!b)return;m.classList.add('hide');if(b.dataset.near!=null)findNear();else setArea(b.dataset.area)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')m.classList.add('hide')})})();
+function renderEvents(){if(!evArea&&S.me){evArea=nearestArea(S.me.lat,S.me.lng)}const ar=curArea();$('evAreaName').textContent=areaName(ar);$('evArea').innerHTML=areaOpts(ar);$('evAr').innerHTML=areaOpts(ar);$('evMore').innerHTML=evMoreHtml(ar);loadLive(ar);
+  const td=todayIso(),up=events.filter(e=>!e.hidden&&evDay(e)>=td&&(e.area||'wigan')===ar).sort((a,b)=>a.date<b.date?-1:1),past=isAdmin?events.filter(e=>evDay(e)<td||e.hidden):[];$('tWhatson').textContent=txt('whatson');
   const card=e=>{const d=new Date(e.date+'T12:00:00'),l=/^https:\/\//.test(e.link||'')?e.link:'';return '<div class="card ev"><div class="dt"><span>'+d.toLocaleDateString('en-GB',{weekday:'short'})+'</span><b>'+d.getDate()+'</b><span>'+d.toLocaleDateString('en-GB',{month:'short'})+'</span></div><div><h3 style="margin:0">'+esc(e.title)+'</h3><p class="note">'+(e.end&&e.end>e.date?'Until '+esc(new Date(e.end+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+' · ':'')+esc(e.time||'')+(e.time&&e.where?' · ':'')+esc(e.where||'')+'</p>'+(e.about?'<p style="white-space:pre-wrap">'+esc(e.about)+'</p>':'')+'<div class="row">'+(l?'<a class="btn sm ghost" href="'+esc(l)+'" target="_blank" rel="noopener">Details</a>':'')+(e.where?'<a class="btn sm ghost" href="'+esc(gmapsUrl(e.where+', Wigan'))+'" target="_blank" rel="noopener">Map</a>':'')+(isAdmin?'<button class="btn sm ghost" data-evhide="'+esc(e.id)+'">'+(e.hidden?'Show':'Hide')+'</button><button class="btn sm ghost" data-evdel="'+esc(e.id)+'" style="color:var(--bad)">Delete</button>':'')+'</div></div></div>'};
-  $('evList').innerHTML=(up.length?up.map(card).join(''):'<p class="note">Nothing listed yet. Check back soon, or tell us about an event.</p>')+(past.length?'<h3 style="margin-top:20px">Past or hidden (admins)</h3>'+past.map(card).join(''):'');
+  $('evList').innerHTML=(up.length?up.map(card).join(''):(ar==='wigan'||isAdmin?'<p class="note">Nothing from our team here yet. Tell us about an event, or try the places below.</p>':''))+(past.length?'<h3 style="margin-top:20px">Past or hidden (admins)</h3>'+past.map(card).join(''):'');
   $('evForm').classList.toggle('hide',!isAdmin)}
 $('evForm').onsubmit=async e=>{e.preventDefault();const m=$('evMsg');if(!db||!isAdmin)return;const date=$('evD').value,end=$('evE').value,link=$('evL').value.trim();
   if(!$('evT').value.trim()||!date){m.textContent='Add a name and a date.';m.className='msg bad';return}if(link&&!/^https:\/\//.test(link)){m.textContent='Links must start with https://';m.className='msg bad';return}
-  try{await db.collection('events').add({title:$('evT').value.trim(),date,end:end&&end>date?end:'',time:$('evH').value.trim(),where:$('evW').value.trim(),about:$('evA').value.trim(),link,t:Date.now()});$('evForm').reset();m.textContent='Added.';m.className='msg ok'}catch(err){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}};
+  try{await db.collection('events').add({title:$('evT').value.trim(),date,end:end&&end>date?end:'',time:$('evH').value.trim(),where:$('evW').value.trim(),about:$('evA').value.trim(),link,area:AREA[$('evAr').value]?$('evAr').value:'wigan',t:Date.now()});$('evForm').reset();m.textContent='Added.';m.className='msg ok'}catch(err){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}};
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-evhide],[data-evdel],[data-em],[data-role],[data-freeze]');if(!t)return;const d=t.dataset;
   if(d.em!=null){const full=t.textContent===d.mask;t.textContent=full?d.em:d.mask;return}
   if(!db||!isAdmin)return;

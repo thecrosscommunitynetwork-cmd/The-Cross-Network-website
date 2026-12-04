@@ -1,7 +1,8 @@
 // Website API for The Magpye Map: email sign-in, sessions, the app's data and photo uploads.
 // Runs inside the Cloudflare Pages worker (see sidequest/site/deploy.mjs). Storage is Cloudflare D1 (env.DB).
 //
-// Env: DB (D1 binding), RESEND_API_KEY (secret, sends sign-in emails), OWNER_EMAILS (comma list of
+// Env: TICKETMASTER_KEY, SKIDDLE_KEY (optional secrets, live event listings),
+// DB (D1 binding), RESEND_API_KEY (secret, sends sign-in emails), OWNER_EMAILS (comma list of
 // main admins), MAIL_FROM (optional sender), SITE_URL (optional, for links in emails).
 //
 // Access rules mirror the ones the app declares in Claude. Levels: view (anyone), interact (signed in),
@@ -193,12 +194,56 @@ function sameOrigin(req) {
   return !o || o === new URL(req.url).origin;
 }
 
+// ---------- live event listings near a place (Ticketmaster, Skiddle), cached 3 hours per spot ----------
+const EV_TTL = 3 * 3600e3, EV_RADIUS_MI = 15, EV_MAX = 40;
+const inUK = (lat, lng) => lat > 49.8 && lat < 60.95 && lng > -8.7 && lng < 1.9;
+const clean = (v, n = 140) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+const httpsOnly = u => /^https:\/\/[^\s"'<>]+$/.test(String(u || '')) ? String(u) : '';
+const isoDay = d => /^\d{4}-\d\d-\d\d/.test(String(d || '')) ? String(d).slice(0, 10) : '';
+export function fromTicketmaster(j) {
+  return (j?._embedded?.events || []).map(e => { const v = e._embedded?.venues?.[0] || {};
+    return { title: clean(e.name, 120), date: isoDay(e.dates?.start?.localDate), time: clean(e.dates?.start?.localTime, 5), where: clean([v.name, v.city?.name].filter(Boolean).join(', ')), link: httpsOnly(e.url), src: 'Ticketmaster' }; });
+}
+export function fromSkiddle(j) {
+  return (j?.results || []).map(e => ({ title: clean(e.eventname, 120), date: isoDay(e.date || e.startdate), time: clean(e.openingtimes?.doorsopen, 5), where: clean([e.venue?.name, e.venue?.town].filter(Boolean).join(', ')), link: httpsOnly(e.link), src: 'Skiddle' }));
+}
+async function getJson(u) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 8000);
+  try { const r = await fetch(u, { signal: c.signal, headers: { accept: 'application/json' } }); if (!r.ok) throw new Error('status ' + r.status); return await r.json(); }
+  finally { clearTimeout(t); }
+}
+async function listEvents(req, env, url) {
+  const lat = Math.round(Number(url.searchParams.get('lat')) * 100) / 100, lng = Math.round(Number(url.searchParams.get('lng')) * 100) / 100;
+  if (!url.searchParams.get('lat') || !Number.isFinite(lat) || !Number.isFinite(lng) || !inUK(lat, lng)) return fail(400, 'Pick a place in the UK.');
+  const feeds = [
+    env.TICKETMASTER_KEY && ['Ticketmaster', `https://app.ticketmaster.com/discovery/v2/events.json?apikey=${encodeURIComponent(env.TICKETMASTER_KEY)}&latlong=${lat},${lng}&radius=${EV_RADIUS_MI}&unit=miles&countryCode=GB&sort=date,asc&size=25`, fromTicketmaster],
+    env.SKIDDLE_KEY && ['Skiddle', `https://www.skiddle.com/api/v1/events/search/?api_key=${encodeURIComponent(env.SKIDDLE_KEY)}&latitude=${lat}&longitude=${lng}&radius=${EV_RADIUS_MI}&order=date&limit=25`, fromSkiddle],
+  ].filter(Boolean);
+  const sources = feeds.map(f => f[0]);
+  if (!feeds.length) return json({ ok: true, events: [], sources });
+  const key = 'ev:' + lat + ',' + lng, now = Date.now();
+  const hit = await env.DB.prepare('SELECT at, data FROM events_cache WHERE key=?1').bind(key).first();
+  if (hit && now - hit.at < EV_TTL) return json({ ok: true, events: JSON.parse(hit.data), sources });
+  const ip = await sha(req.headers.get('cf-connecting-ip') || 'local');
+  if (!await limit(env.DB, 'ev:ip:' + ip, 60, 3600e3)) return json({ ok: true, events: hit ? JSON.parse(hit.data) : [], sources });
+  const today = new Date(now).toISOString().slice(0, 10), seen = new Set(), out = [];
+  for (const [name, u, map] of feeds) {
+    try { for (const e of map(await getJson(u))) { const k = (e.title + e.date).toLowerCase(); if (e.title && e.date >= today && e.link && !seen.has(k)) { seen.add(k); out.push(e); } } }
+    catch (e) { await logErr(env, 'events-' + name, e && e.message); }
+  }
+  out.sort((a, b) => (a.date + a.time < b.date + b.time ? -1 : 1));
+  const list = out.slice(0, EV_MAX);
+  await env.DB.prepare('INSERT INTO events_cache(key,at,data) VALUES(?1,?2,?3) ON CONFLICT(key) DO UPDATE SET at=?2, data=?3').bind(key, now, JSON.stringify(list)).run();
+  return json({ ok: true, events: list, sources });
+}
+
 export async function handleApi(req, env) {
   const url = new URL(req.url), p = url.pathname, method = req.method;
   if (!env.DB) return fail(503, 'The database isn\'t connected yet.');
   try {
     if (method === 'GET' && p === '/api/auth/link') return authLink(env, url);
     if (method === 'GET' && p.startsWith('/api/file/')) return getFile(env, p.slice(10));
+    if (method === 'GET' && p === '/api/events') return listEvents(req, env, url);
     if (method !== 'GET' && !sameOrigin(req)) return fail(403, 'Request refused.');
     const me = await whoAmI(req, env);
     if (method === 'GET' && p === '/api/me') return json(me ? { ok: true, signedIn: true, id: me.id, email: me.email, admin: me.admin, owner: me.owner } : { ok: true, signedIn: false });

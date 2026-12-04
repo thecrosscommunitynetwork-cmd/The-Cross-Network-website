@@ -62,3 +62,10 @@ CREATE TABLE IF NOT EXISTS error_log (
   where_ TEXT NOT NULL,
   detail TEXT NOT NULL
 );
+
+-- Live event listings fetched from Ticketmaster and Skiddle, kept for 3 hours per map spot.
+CREATE TABLE IF NOT EXISTS events_cache (
+  key   TEXT PRIMARY KEY,
+  at    INTEGER NOT NULL,
+  data  TEXT NOT NULL
+);
