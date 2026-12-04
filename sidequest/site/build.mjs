@@ -30,6 +30,7 @@ const a = app.indexOf('const QUEST=['), b = app.indexOf('\nconst ', app.indexOf(
 const data = {};
 vm.runInNewContext(app.slice(a, b) + ';this.EMAIL=CONTACT_EMAIL;this.QUEST=QUEST;this.POIS=POIS;this.STORIES=STORIES;this.DEF=DEF;', data);
 const { QUEST, POIS, STORIES, DEF } = data;
+const COMMONS = JSON.parse(app.slice(app.indexOf('/*COMMONS*/') + 11, app.indexOf('/*ENDCOMMONS*/')));
 const EMAIL = process.env.CONTACT_EMAIL || data.EMAIL;
 const PLACES = QUEST.concat(POIS);
 const CAT = { quest: 'Quest site', heritage: 'Heritage', nature: 'Parks and nature', museum: 'Museum', community: 'Suggested by locals' };
@@ -177,6 +178,7 @@ for (const p of PLACES) {
 ${p.cat === 'quest' ? `<p>This is a quest site. Get within 80 metres of it with the app open and tap <b>Collect</b> to earn <b>${p.pts} points</b>.</p>` : ''}
 <a class="btn" href="/#at-${esc(p.id)}">See it on the map</a>
 ${st.map(s => `<h2>${esc(s.t)}</h2><p class="meta">${esc(s.when)}</p>${s.p.map(x => `<p>${esc(x)}</p>`).join('')}`).join('')}
+${(COMMONS[p.id] || []).length ? `<h2>Free photos</h2><p>Open-licence photos of ${esc(p.name)} on Wikimedia Commons:</p><ul>${COMMONS[p.id].map(x => `<li><a href="${esc(x.u)}">${esc(x.t)}</a> by ${esc(x.a)}, <a href="${esc(x.lu)}" rel="license">${esc(x.l)}</a></li>`).join('')}</ul>` : ''}
 <h2>Getting there</h2><p>${esc(p.name)} is at ${esc(p.addr)} (${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}). <a href="https://www.openstreetmap.org/?mlat=${p.lat}&amp;mlon=${p.lng}#map=17/${p.lat}/${p.lng}">Open in OpenStreetMap</a>.</p>
 <h2>Nearby</h2><ul>${near.map(([q, km]) => `<li><a href="/places/${slug(q)}/">${esc(q.name)}</a>, about ${km < 1 ? Math.round(km * 1000 / 50) * 50 + ' m' : km.toFixed(1) + ' km'} away</li>`).join('')}</ul>`,
     ld: [placeLd(p)],
@@ -248,7 +250,7 @@ put('_headers', `/*
   Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=()
   X-Frame-Options: DENY
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable

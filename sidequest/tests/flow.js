@@ -68,6 +68,9 @@ await p.check('#queue input[type=checkbox]');await p.click('[data-approve]');awa
 // visitor sees in gallery, no email leak
 await as(false,'visitor2');await go('gallery');await p.waitForTimeout(400);const g=await p.textContent('#gal');
 log('gallery-shows-approved',g.includes('Pier in 1985'),g.slice(0,120));
+await as(false,'visitor1');await go('me');await p.waitForTimeout(300);
+{const h=await p.getAttribute('#mySubs a.gmap','href').catch(()=>'');log('google-maps-link',/^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=.+Wigan/.test(h||''),h)}
+await as(false,'visitor2');await go('gallery');await p.waitForTimeout(300);
 const leak=JSON.stringify(Object.entries(STORE).filter(([k])=>k.startsWith('posts/')));
 log('no-email-in-public-post',!leak.includes('@example.org'),'');log('first-name-only',!leak.includes('Tester'),'');
 await p.screenshot({path:D+'/05-gallery.png'});
@@ -156,6 +159,14 @@ await go('apages');if(!(await p.isVisible('#pgEmail')))await p.click('summary:ha
 await go('privacy');log('email-editable',(await p.textContent('#tPrivacy')).includes('hello@example.org'),'');
 await go('apages');if(!(await p.isVisible('#pgEmail')))await p.click('summary:has-text("Contact and sharing")');await p.fill('#pgEmail','');await p.click('#pgForm > div button.btn:not(.ghost)');for(let i=0;i<20&&STORE['content/site']?.email!=='';i++)await p.waitForTimeout(100);
 await go('privacy');log('email-default-back',(await p.textContent('#tPrivacy')).includes('info@thecrossnetwork.com'),'');
+// free photos from Wikimedia Commons: admin sees all with Hide/Use, visitors see shown ones, loaded only on tap
+await go('map');await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(300);
+log('commons-admin-sees-all',(await p.$$('#sheet .cm')).length===3&&!!(await p.$('#sheet [data-cmset]')),'');
+log('commons-credit',(await p.textContent('#sheet .cm figcaption')).includes('Bryan Pready')&&!!(await p.$('#sheet .cm a[href*="creativecommons.org"]')),'');
+log('commons-not-loaded-before-tap',!(await p.$('#sheet .cmimg img')),'');
+await p.click('#sheet [data-cmset="g1116167"]');for(let i=0;i<20&&STORE['content/site']?.commons?.g1116167!==false;i++)await p.waitForTimeout(100);
+log('commons-hide-saved',STORE['content/site']?.commons?.g1116167===false&&!!STORE['content/site'].privacy,'');
+await p.keyboard.press('Escape');
 log('editor-save-keeps-photo',!!STORE['content/site'].stories[0].img&&!!STORE['content/site'].privacy,'');
 // members: message + suspend visitor1
 await go('members');await p.waitForTimeout(300);const mt=await p.textContent('#memList');log('members-list',mt.includes('sam@example.org'),'');
@@ -177,6 +188,9 @@ await go('privacy');log('suspended-can-read',(await p.textContent('#tPrivacy')).
 await as(true,'admin1');await go('members');await p.click('[data-unsusp=visitor1]');await p.waitForTimeout(300);log('unsuspend',!STORE['susp/visitor1'],'');
 await as(false,'visitor1');await go('me');await p.waitForTimeout(300);log('bell-read',(await p.isHidden('#bellDot')),'');
 await as(false,'visitor3');await go('me');await p.waitForTimeout(300);log('askremove-available',!!(await p.$('[data-askremove]')),'');
+await go('map');await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(300);log('commons-visitor-sees-shown',(await p.$$('#sheet .cm')).length===2&&!(await p.$('#sheet [data-cmset]')),'');
+await p.click('#sheet [data-cmload]');await p.waitForTimeout(500);log('commons-loads-on-tap',(await p.$$('#sheet .cmimg img, #sheet .cmimg.fail')).length===2,'');
+await p.keyboard.press('Escape');await go('me');await p.waitForTimeout(200);
 await p.click('[data-askremove]');await p.click('[data-askremove]');await p.waitForTimeout(300);log('removal-request-saved',(STORE['flags/visitor3']?.items||[]).some(x=>x.type==='removal'),'');log('removal-shown',(await p.textContent('#mySubs')).includes('Removal requested'),'');
 // email opt-in stored
 log('emailOk-field',STORE['inbox/visitor1'].subs.every(x=>'emailOk' in x),'');
