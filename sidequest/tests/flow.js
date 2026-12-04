@@ -8,7 +8,8 @@ const STORE={};global.STORE=STORE;await ctx.exposeFunction('__dbGet',()=>STORE);
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>{if(!/localStorage/.test(e.message)||!p.url().startsWith('about:'))errs.push(e.message)});p.on('console',m=>{if(m.type()==='error'&&!/ERR_TUNNEL|ERR_PROXY|ERR_NAME/.test(m.text()))errs.push('console: '+m.text())});
 const msg=async()=>(await p.textContent('#fMsg')).trim();
 const go=async h=>{await p.goto(F+'#'+h);await p.waitForTimeout(500)};
-const as=async(admin,uid)=>{await p.waitForTimeout(200);STORE.__who={admin,uid};await p.reload();await p.waitForTimeout(300)};
+// Everyone but 'guest*' has joined free; visitors are paid members except visitor4 and 'free*' (free tier). admin1 is the main admin.
+const as=async(admin,uid)=>{await p.waitForTimeout(200);STORE.__who={admin,uid,owner:admin&&uid==='admin1'};if(!/^guest/.test(uid)&&!STORE['mem/'+uid]){STORE['mem/'+uid]={age:'16',t:Date.now()};STORE['prof/'+uid]={first:uid,email:uid+'@example.org',age:'16',t:Date.now()}}if(!admin&&!/^(guest|free)/.test(uid)&&uid!=='visitor4'&&!STORE['memb/'+uid])STORE['memb/'+uid]={on:true,t:Date.now()};await p.reload();await p.waitForTimeout(300)};
 await p.goto(F);await as(false,'visitor1');await go('map');
 await p.screenshot({path:D+'/01-map.png'});
 // every view, overflow check
@@ -62,7 +63,7 @@ await go('me');log('me-pending',(await p.textContent('body')).match(/pending|Pen
 // admin
 await as(true,'admin1');await go('review');await p.waitForFunction(()=>document.getElementById('queue').textContent.includes('Pier in 1985'),null,{timeout:8000}).catch(()=>{});await p.screenshot({path:D+'/04-review.png'});
 const q=await p.textContent('#queue');log('review-sees-post',q.includes('Pier in 1985'),'');log('review-u16-flag',/16|adult/i.test(q),'');
-log('review-shows-email',q.includes('sam@example.org'),'admin sees email');
+log('review-shows-email',q.includes('s...@exxxxxx.org')&&!q.includes('sam@example.org'),'admin sees part-hidden email');
 await p.click('[data-approve]');await p.waitForTimeout(200);log('approve-needs-tick',(await p.textContent('#queue')).includes('Tick the box'),'');
 // photo viewer: every photo in a submission opens full size, with next/previous
 {const extra=await p.$$('#queue .rev:first-child .po:not(.main) img');log('review-has-extra-photo',extra.length>=1,'');
@@ -174,7 +175,7 @@ await go('heritage');log('heritage-reactions',(await p.$$('#stories [data-rk]'))
 await p.click('#stories [data-rk] [data-rx=smile]');await p.waitForTimeout(300);log('story-reaction-saved',Object.keys(STORE['reacts/visitor2'].r).some(k=>k.startsWith('s_')),'');
 // admin: report shows, take down
 await as(true,'admin1');await go('review');await p.waitForTimeout(400);log('admin-sees-report',(await p.textContent('#flagBox')).includes('Test report'),'');
-{const t=await p.textContent('#flagBox');log('admin-sees-message',t.includes('froze')&&t.includes('Problem report')&&t.includes('sam@example.org'),'');log('admin-sees-screenshot',!!(await p.$('#flagBox img[alt="Screenshot sent with the message"]')),'')}
+{const t=await p.textContent('#flagBox');log('admin-sees-message',t.includes('froze')&&t.includes('Problem report')&&t.includes('s...@exxxxxx.org'),'');log('admin-sees-screenshot',!!(await p.$('#flagBox img[alt="Screenshot sent with the message"]')),'')}
 await p.screenshot({path:D+'/22-reports.png'});
 await p.click('[data-ftake]');await p.click('[data-ftake]');await p.waitForTimeout(500);
 log('takedown-removes-post',!STORE['posts/'+pid],'');log('report-resolved',Object.keys(STORE).some(k=>k.startsWith('fres/')),'');
@@ -199,7 +200,8 @@ log('commons-hide-saved',STORE['content/site']?.commons?.g1116167===false&&!!STO
 await p.keyboard.press('Escape');
 log('editor-save-keeps-photo',!!STORE['content/site'].stories[0].img&&!!STORE['content/site'].privacy,'');
 // members: message + suspend visitor1
-await go('members');await p.waitForTimeout(300);const mt=await p.textContent('#memList');log('members-list',mt.includes('sam@example.org'),'');
+await go('members');await p.waitForTimeout(300);const mt=await p.textContent('#memList');log('members-list',mt.includes('vi....r1@exxxxxx.org')&&!mt.includes('visitor1@example.org'),'');
+{const b=await p.$('#memList .emv[data-em="visitor1@example.org"]');if(b)await b.click();log('owner-reveals-email',!!b&&(await b.textContent())==='visitor1@example.org','')}
 await p.screenshot({path:D+'/24-members.png'});
 await p.fill('#mt-visitor1','Hi Sam, thanks for the photo of the pier!');await p.click('[data-msend=visitor1]');await p.waitForTimeout(300);
 log('message-saved',STORE['msgs/visitor1']?.list?.length===1,'');
@@ -337,7 +339,7 @@ log('all-selects-are-dropdowns',!bad.length,bad.join(' | ')||'ok');
 await go('business');await p.click('#bT-dd');await p.waitForTimeout(150);const box=await p.evaluate(()=>{const r=document.querySelector('#bT-dd ~ .ddlist').getBoundingClientRect();return {l:r.left,r:r.right,w:innerWidth}});
 log('inline-dropdown-on-screen',box.l>=0&&box.r<=box.w,JSON.stringify(box));await p.screenshot({path:D+'/37-filter-dropdown.png'});
 await p.click('#bT-dd ~ .ddlist .ddo:has-text("Shops")');await p.waitForTimeout(150);log('inline-dropdown-filters',(await p.inputValue('#bT'))==='shop'&&(await p.textContent('#bT-dd')).includes('Shops'),'');
-await go('members');await p.click('#mF-dd');await p.click('#mF-dd ~ .ddlist .ddo:has-text("Suspended")');await p.waitForTimeout(150);log('members-filter-dropdown',(await p.inputValue('#mF'))==='susp'&&(await p.textContent('#mF-dd')).includes('Suspended'),'');
+await go('members');await p.click('#mF-dd');await p.click('#mF-dd ~ .ddlist .ddo:has-text("Frozen or suspended")');await p.waitForTimeout(150);log('members-filter-dropdown',(await p.inputValue('#mF'))==='susp'&&(await p.textContent('#mF-dd')).includes('suspended'),'');
 await p.evaluate(()=>{document.getElementById('mF').value=''});await p.waitForTimeout(50);log('dropdown-follows-app-changes',(await p.textContent('#mF-dd')).includes('Everyone'),await p.textContent('#mF-dd'));
 }
 // layers menu: members-only layers locked for visitors, open to members and admins
@@ -349,8 +351,8 @@ log('locked-not-on-map',!(await p.$('#mapBox [data-place=charityfarm]'))&&!!(awa
 await p.uncheck('#lyrPanel input[data-layer=art]');await p.waitForTimeout(100);log('layer-toggle-hides',!(await p.$('#mapBox [data-place=faceofwigan]')),'');
 await p.check('#lyrPanel input[data-layer=art]');await p.keyboard.press('Escape');await p.waitForTimeout(100);log('layers-esc-closes',!(await p.isVisible('#lyrPanel')),'');
 await p.evaluate(()=>showPlace('charityfarm'));await p.waitForTimeout(200);log('locked-place-sheet',(await p.textContent('#sheet')).includes('Members only'),'');await p.keyboard.press('Escape');
-await go('explore');await p.waitForTimeout(200);{const o=await p.$$eval('#cats option',a=>a.map(x=>x.value));log('explore-dropdown',o.includes('mining')&&!o.includes('camp'),o.join(','))}
-await p.selectOption('#cats','mining');await p.waitForTimeout(150);log('explore-filter',(await p.textContent('#poiList')).includes('Wall Hey'),'');
+await go('explore');await p.waitForTimeout(200);{const o=await p.$$eval('#cats option',a=>a.map(x=>x.value));log('explore-dropdown',o.includes('art')&&!o.includes('camp')&&!o.includes('mining'),o.join(','))}
+await p.selectOption('#cats','art');await p.waitForTimeout(150);log('explore-filter',/Face of Wigan|Wigan/i.test(await p.textContent('#poiList')),'');
 await go('join');await p.waitForTimeout(200);log('join-page',(await p.textContent('#joinPerks')).includes('camping'),await p.textContent('#joinPerks'));
 // admin makes visitor4 a member and locks the art layer
 await as(true,'admin1');await go('members');await p.waitForTimeout(300);await p.fill('#mQ','');await p.waitForTimeout(100);const mb=await p.$$eval('[data-memb]',a=>a.map(x=>x.dataset.memb));globalThis.__mb=mb.includes('visitor4')?'visitor4':mb[0];await p.click('[data-memb="'+globalThis.__mb+'"]').catch(()=>{});await p.waitForTimeout(300);log('admin-make-member',STORE['memb/'+globalThis.__mb]?.on===true,mb.join(','));
@@ -374,6 +376,46 @@ await as(true,'admin1');await go('rewards');await p.waitForTimeout(300);log('adm
 await p.click('[data-rset][data-v=sent]');await p.waitForTimeout(300);log('swap-marked-sent',Object.keys(STORE).some(k=>k.startsWith('rstat/')&&STORE[k].s==='sent'),'');
 await as(false,'visitor1');await go('rewards');await p.waitForTimeout(300);log('swap-status-shown',(await p.textContent('#rwMine')).includes('Sent'),'');
 await p.screenshot({path:D+'/42-rewards.png'});
+// access tiers: guest sees businesses and What's on, joins free, free sees basic places, members get the rest
+await as(true,'admin1');await go('whatson');await p.waitForTimeout(200);
+{const d=new Date(Date.now()+3*864e5),iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ await p.fill('#evT','Mesnes Park picnic');await p.fill('#evD',iso);await p.fill('#evH','12 to 3pm');await p.fill('#evW','Mesnes Park');await p.click('#evForm button');await p.waitForTimeout(400);
+ log('event-added',Object.keys(STORE).some(k=>k.startsWith('events/')&&STORE[k].title==='Mesnes Park picnic'),'')}
+await as(false,'guest1');await go('whatson');await p.waitForTimeout(300);log('guest-sees-whatson',(await p.textContent('#evList')).includes('Mesnes Park picnic')&&!(await p.isVisible('#evForm')),'');
+await p.screenshot({path:D+'/46-whatson.png'});
+await go('business');await p.waitForTimeout(200);log('guest-sees-business',await p.isVisible('#v-business'),'');
+log('guest-tabs-locked',await p.$eval('#pubTabs a[href="#heritage"]',a=>a.classList.contains('lk'))&&await p.$eval('#pubTabs a[href="#explore"]',a=>a.classList.contains('lk'))&&!(await p.$eval('#pubTabs a[href="#whatson"]',a=>a.classList.contains('lk'))),'');
+await go('map');await p.waitForTimeout(300);log('guest-map-no-places',!(await p.$('#mapBox [data-place=faceofwigan]')),'');
+await p.click('#postBtn').catch(()=>{});await p.waitForTimeout(300);log('guest-share-gated',(await p.evaluate(()=>location.hash))==='#gate'&&!!(await p.$('#regForm')),await p.evaluate(()=>location.hash));
+await go('heritage');await p.waitForTimeout(300);log('guest-gate-join',(await p.textContent('#gateBox')).includes('Join free')&&!!(await p.$('#regForm')),'');
+await p.screenshot({path:D+'/47-join-free.png'});
+await p.fill('#rgN','Alex Smith');await p.fill('#rgE','alex@example.org');await p.check('input[name=rgAge][value=u16]');await p.check('#rgOk');await p.click('#rgGo');await p.waitForTimeout(200);
+log('join-u16-needs-adult',/adult/i.test(await p.textContent('#rgMsg')),await p.textContent('#rgMsg'));
+await p.fill('#rgAN','Pat Smith');await p.fill('#rgAE','pat@example.org');await p.check('#rgAOk');await p.click('#rgGo');await p.waitForTimeout(500);
+log('join-saved',STORE['prof/guest1']?.first==='Alex'&&STORE['prof/guest1']?.adult?.email==='pat@example.org'&&STORE['mem/guest1']?.age==='u16'&&!('email' in (STORE['mem/guest1']||{})),JSON.stringify(STORE['mem/guest1']));
+log('free-heritage-members-only',(await p.textContent('#gateBox')).includes('for members'),await p.evaluate(()=>location.hash));
+await go('map');await p.waitForTimeout(300);log('free-sees-basic-places',!!(await p.$('#mapBox [data-place=faceofwigan]')),'');
+await go('explore');await p.waitForTimeout(200);log('free-explore-open',await p.isVisible('#v-explore'),'');
+await go('compete');await p.waitForTimeout(200);log('free-compete-locked',await p.isVisible('#v-gate'),'');
+// main admin opens competitions to free members
+await as(true,'admin1');await go('join');await p.check('#jAreas input[value=compete]');await p.click('#joinAdmin button');await p.waitForTimeout(300);log('admin-free-areas',(STORE['content/site']?.freeAreas||[]).includes('compete'),'');
+await as(false,'guest1');await go('compete');await p.waitForTimeout(300);log('free-compete-opened',await p.isVisible('#v-compete'),'');
+// roles: main admin makes a moderator; moderators can't be suspended; only the main admin sees details
+await as(true,'admin1');await go('members');await p.waitForTimeout(400);
+log('members-joined-u16',(await p.textContent('#memList')).includes('Under 16, supervised'),'');
+await p.click('[data-role=guest1][data-on="1"]');await p.waitForTimeout(400);log('make-moderator',STORE['staff/guest1']?.role==='mod','');
+log('moderator-protected',!(await p.$('[data-susp=guest1]'))&&!(await p.$('[data-freeze=guest1]')),'');
+await p.click('[data-freeze=free9]').catch(()=>{});
+STORE['mem/free9']={age:'16',t:Date.now()};await p.reload();await p.waitForTimeout(500);
+await p.click('[data-freeze=free9]');await p.click('[data-freeze=free9]');await p.waitForTimeout(300);log('freeze-7-days',STORE['susp/free9']?.until>Date.now()+6*864e5,'');
+log('owner-staff-doc',STORE['staff/admin1']?.role==='owner','');
+await as(true,'mod1');await go('members');await p.waitForTimeout(400);{const t=await p.textContent('#memList');
+ log('mod-no-details',!t.includes('@')&&!t.includes('Alex')&&!(await p.$('#memList .emv')),'');
+ log('mod-no-role-buttons',!(await p.$('[data-role]'))&&!(await p.isVisible('#memCsv')),'');
+ log('mod-cant-suspend-staff',!(await p.$('[data-susp=admin1]'))&&!(await p.$('[data-susp=guest1]')),'');}
+log('mod-staff-doc',STORE['staff/mod1']?.role==='mod','');
+STORE['susp/mod1']={on:true,t:Date.now()};await p.reload();await p.waitForTimeout(400);await go('me');log('mod-suspension-ignored',!(await p.textContent('#suspBox')).includes('suspended'),'');
+await p.screenshot({path:D+'/48-members-mod.png'});
 // analytics: visitors' visits, place views and post views are counted; the admin dashboard totals them
 await as(false,'visitor5');await go('map');await p.waitForTimeout(300);await p.evaluate(()=>{showPlace('haigh');showPlace('haigh');showPlace('pier')});
 {const pk=Object.keys(STORE).find(k=>k.startsWith('posts/')&&['memory','spotted'].includes(STORE[k].kind))||'',pid=pk.slice(6);globalThis.__anaPost=pk?STORE[pk].title:'?';if(pid)await p.evaluate(id=>showPost(id),pid);await p.waitForTimeout(1600);

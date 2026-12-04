@@ -33,7 +33,7 @@ const { QUEST, POIS, STORIES, DEF } = data;
 const COMMONS = JSON.parse(app.slice(app.indexOf('/*COMMONS*/') + 11, app.indexOf('/*ENDCOMMONS*/')));
 const EMAIL = process.env.CONTACT_EMAIL || data.EMAIL;
 // members-only layers (camping, hidden gems) stay in the app, not on the public site
-const PLACES = QUEST.concat(POIS).filter(p => !(data.LOCK_DEF || []).includes(p.cat));
+const PLACES = QUEST.concat(POIS).filter(p => !['camp', 'gems'].includes(p.cat));
 const CAT = { quest: 'Quest site', heritage: 'Heritage', nature: 'Parks and nature', museum: 'Museum', community: 'Suggested by locals', memorial: 'Memorial', mining: 'Mining heritage', art: 'Public art', views: 'Views and hills', camp: 'Camping', gems: 'Hidden gem' };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
