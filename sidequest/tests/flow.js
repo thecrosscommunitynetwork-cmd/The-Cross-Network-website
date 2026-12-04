@@ -28,7 +28,8 @@ await p.click('#fPlace-dd');await p.keyboard.press('Escape');await p.waitForTime
 await p.selectOption('#fKind','memory');
 await p.click('#fGo');log('val-nophoto',(await msg()).includes('photo'),await msg());
 await p.setInputFiles('#fPhoto',__dirname+'/notimage.txt');await p.waitForTimeout(400);log('val-notimage',(await p.textContent('#fChecks')).includes("couldn't"),(await p.textContent('#fChecks')).slice(0,100));
-await p.setInputFiles('#fPhoto',__dirname+'/photo.jpg');await p.waitForTimeout(800);
+await p.setInputFiles('#fPhoto',[__dirname+'/photo.jpg',__dirname+'/photo2.jpg']);await p.waitForTimeout(1000);
+log('multi-photo-thumbs',(await p.$$('#fThumbs .th')).length===2,'');
 {const c=await p.textContent('#fChecks');log('user-check-shown',c.includes('Quick check')&&c.includes('quality'),c.slice(0,160));log('user-no-metadata',!/camera|Camera|KB|px/.test(c),c.slice(0,160))}
 await p.click('#fGo');log('val-notitle',(await msg()).includes('title'),await msg());
 await p.fill('#fTitle','Pier in 1985');await p.fill('#fYear','1980s');await p.fill('#fStory','My grandad worked here.');await p.fill('#fTags','#WiganPier #memories');
@@ -37,13 +38,25 @@ await p.fill('#fEmail','sam@example.org');await p.check('input[name=age][value=u
 await p.fill('#fAdult','Pat Tester');await p.fill('#fAdultE','pat@example.org');await p.check('#fAdultOk');
 await p.click('#fGo');log('val-ticks',(await msg()).includes('permission'),await msg());
 await p.check('#c1');await p.check('#c2');await p.click('#fGo');await p.waitForTimeout(600);
-log('submit-memory',(await msg()).includes('pending'),await msg());await p.screenshot({path:D+'/02-sent.png'});
+log('submit-memory',(await msg()).includes('pending'),await msg());{const ib=Object.keys(STORE).find(k=>k.startsWith('inbox/'));const sb=(STORE[ib].subs||[]).find(x=>x.title==='Pier in 1985');log('multi-photo-saved',sb&&Array.isArray(sb.more)&&sb.more.length===1,JSON.stringify(sb&&sb.more).slice(0,80))}await p.screenshot({path:D+'/02-sent.png'});
 // spotted far away (location is ~250m+ from most places?) choose a far place
 await p.selectOption('#fKind','spotted');await p.selectOption('#fPlace','haigh').catch(()=>{});await p.setInputFiles('#fPhoto',__dirname+'/photo2.jpg');await p.waitForTimeout(700);
 await p.fill('#fTitle','Haigh today');await p.fill('#fName','Sam');await p.fill('#fEmail','sam@example.org');await p.check('#c1');await p.check('#c2');await p.click('#fGo');await p.waitForTimeout(300);
 log('val-spotted-far',(await msg()).includes('at the place'),await msg());
 // Escape closes
 await p.keyboard.press('Escape');await p.waitForTimeout(150);log('esc-closes',!(await p.isVisible('#pf')),'');
+// areas on the map: tap an empty spot, add a new place there without GPS
+await go('map');await p.waitForTimeout(400);log('area-labels',(await p.$$('#gArea text')).length>100,'');
+{const r=await p.$eval('#mapBox',e=>{const b=e.getBoundingClientRect();return [b.left,b.top,b.width,b.height]});
+ for(const [fx,fy] of [[.06,.66],[.08,.62],[.94,.68],[.92,.64],[.06,.42],[.08,.46],[.94,.5],[.92,.46]]){if(await p.isVisible('#peek [data-spotadd]'))break;await p.mouse.click(r[0]+r[2]*fx,r[1]+r[3]*fy);await p.waitForTimeout(300)}}
+log('spot-card',await p.isVisible('#peek [data-spotadd]'),(await p.textContent('#peek')).slice(0,80));
+await p.click('#peek [data-spotadd]');await p.waitForTimeout(400);
+log('spot-opens-place-form',(await p.inputValue('#fKind'))==='place'&&(await p.textContent('#fNPWhere')).includes('picked on the map'),await p.textContent('#fNPWhere'));
+await p.setInputFiles('#fPhoto',__dirname+'/photo2.jpg');await p.waitForTimeout(700);await p.fill('#fTitle','Old Mill Corner');await p.fill('#fNPAddr','Behind the chip shop');await p.fill('#fName','Sam');await p.fill('#fEmail','sam@example.org');await p.check('#c1');await p.check('#c2');await p.click('#fGo');await p.waitForTimeout(600);
+log('place-without-gps',(await msg()).includes('pending'),await msg());
+{const ib=Object.keys(STORE).find(k=>k.startsWith('inbox/'));const sb=(STORE[ib].subs||[]).find(x=>x.title==='Old Mill Corner');log('place-pinned-at-spot',sb&&typeof sb.lat==='number'&&sb.addr==='Behind the chip shop',JSON.stringify(sb&&[sb.lat,sb.lng,sb.addr]));STORE[ib]={...STORE[ib],subs:STORE[ib].subs.filter(x=>x.title!=='Old Mill Corner')}}
+await p.reload();await p.waitForTimeout(400);
+await p.keyboard.press('Escape');await p.waitForTimeout(150);
 // Me shows pending
 await go('me');log('me-pending',(await p.textContent('body')).match(/pending|Pending|waiting/)!==null,'');await p.screenshot({path:D+'/03-me.png'});
 // admin
@@ -105,7 +118,7 @@ log('post-has-reactions',!!(await p.$('.sheet [data-rk] [data-rx=love]')),'');lo
 await p.click('.sheet [data-rx=love]');await p.waitForTimeout(300);
 log('reaction-saved',STORE['reacts/visitor2']?.r?.['p_'+pid]==='love',JSON.stringify(STORE['reacts/visitor2']));
 // message us, report a problem with a screenshot, flag post label
-log('flag-post-button',(await p.textContent('.sheet details summary')).includes('Flag this post'),'');
+log('post-more-photos',(await p.$$('.sheet .morepics img')).length===1,'');log('flag-post-button',(await p.textContent('.sheet details summary')).includes('Flag this post'),'');
 await p.click('.sheet [data-close]').catch(()=>{});await go('heritage');await p.click('#probBtn');await p.waitForTimeout(1500);
 log('problem-opens-form',(await p.evaluate(()=>location.hash))==='#contact'&&(await p.inputValue('#cTopic'))==='problem','');
 log('problem-screenshot-taken',!!(await p.$('#cShotPrev img.shot')),'');

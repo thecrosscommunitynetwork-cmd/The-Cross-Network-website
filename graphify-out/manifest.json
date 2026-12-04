@@ -3060,9 +3060,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1796381125.7774892,
-    "seen": 1796381421.9307606,
-    "ast_hash": "4ec85b829f8d997c0fbb7a999d218ee0",
+    "mtime": 1796382325.792872,
+    "seen": 1796382724.4111366,
+    "ast_hash": "015220458205a594fe0b139540b29a06",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -3072,9 +3072,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/flow.js": {
-    "mtime": 1796381230.648911,
-    "seen": 1796381421.9304237,
-    "ast_hash": "43cf7347962d96bd7b5a469daf957cb8",
+    "mtime": 1796382537.7692082,
+    "seen": 1796382724.4108133,
+    "ast_hash": "41800f5f187ad68889ce579671c0f027",
     "semantic_hash": ""
   },
   "sidequest/tests/mock.js": {
@@ -3213,6 +3213,18 @@
     "mtime": 1796380046.681253,
     "seen": 1796381421.9304214,
     "ast_hash": "9de39e35fd7a8accccaba5c29800b165",
+    "semantic_hash": ""
+  },
+  "sidequest/basemap/areas.py": {
+    "mtime": 1796382203.5920374,
+    "seen": 1796382724.4107983,
+    "ast_hash": "fc0323dac8b4d00a5f1bc7c77bad3288",
+    "semantic_hash": ""
+  },
+  "sidequest/basemap/places-osm.json": {
+    "mtime": 1796382249.8956573,
+    "seen": 1796382724.4108028,
+    "ast_hash": "c0ff9bb22472ad11b5a89090867f9bfd",
     "semantic_hash": ""
   },
   "package-lock.json": {
