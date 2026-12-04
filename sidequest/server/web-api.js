@@ -76,14 +76,15 @@ export function allowed(path, op, me) {
 
 // ---------- sign-in ----------
 async function sendMail(env, to, code, link) {
-  if (!env.RESEND_API_KEY) return { ok: false, status: 0 };
+  const key = String(env.RESEND_API_KEY || '').replace(/[\s"'\u200b-\u200d\ufeff]/g, '');
+  if (!key) return { ok: false, status: 0 };
   const from = env.MAIL_FROM || 'The Magpye Map <signin@themagpyemap.co.uk>';
   const text = `Your sign-in code for The Magpye Map is ${code}\n\nOr tap this link to sign in: ${link}\n\nThe code and link work for 15 minutes. If you didn't ask to sign in, you can ignore this email.\n\nThe Magpye Map is a brand of The Cross Community Network CIC.`;
   const html = `<div style="font-family:Arial,sans-serif;font-size:16px;color:#14181a"><p>Your sign-in code for <b>The Magpye Map</b> is</p><p style="font-size:30px;font-weight:bold;letter-spacing:6px">${code}</p><p><a href="${link}" style="background:#b3261e;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;display:inline-block">Sign in</a></p><p style="color:#555">The code and button work for 15 minutes. If you didn't ask to sign in, you can ignore this email.</p><p style="color:#555;font-size:13px">The Magpye Map is a brand of The Cross Community Network CIC.</p></div>`;
   let r;
-  try { r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ from, to: [to], subject: `${code} is your Magpye Map sign-in code`, text, html }) }); }
+  try { r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + key, 'content-type': 'application/json' }, body: JSON.stringify({ from, to: [to], subject: `${code} is your Magpye Map sign-in code`, text, html }) }); }
   catch (e) { await logErr(env, 'resend-fetch', e && e.message); return { ok: false, status: 599 }; }
-  if (!r.ok) await logErr(env, 'resend-' + r.status, (await r.text().catch(() => '')).replace(/[^\s@]+@[^\s@]+/g, '<email>'));
+  if (!r.ok) await logErr(env, 'resend-' + r.status + ' key ' + key.slice(0, 3) + ' len ' + key.length + ' raw ' + String(env.RESEND_API_KEY).length, (await r.text().catch(() => '')).replace(/[^\s@]+@[^\s@]+/g, '<email>'));
   return { ok: r.ok, status: r.status };
 }
 
