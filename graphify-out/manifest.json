@@ -3060,9 +3060,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1796422187.5435193,
-    "seen": 1796422530.5296605,
-    "ast_hash": "1c760c114ab3e58ecb97fd2696c9b599",
+    "mtime": 1796422587.5347621,
+    "seen": 1796422923.1203887,
+    "ast_hash": "eb1ef5f4421a85f9db8cf6923bde18c6",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -3186,15 +3186,15 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1796420847.4083362,
-    "seen": 1796421478.392843,
-    "ast_hash": "c44a83cbb9c17825e31304d83b74d5e3",
+    "mtime": 1796422587.538532,
+    "seen": 1796422923.113685,
+    "ast_hash": "663cebcfe7b3a640a8019276cb30c09a",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
-    "mtime": 1796421195.0056007,
-    "seen": 1796421478.3928456,
-    "ast_hash": "f9918ceb4fa27faa1018b1a6d8f0b7a1",
+    "mtime": 1796422607.1767464,
+    "seen": 1796422923.1136875,
+    "ast_hash": "a444f0d83e51f53b5105b29c0fd106f6",
     "semantic_hash": ""
   },
   "sidequest/site/README.md": {
@@ -4236,9 +4236,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1796422207.5129125,
-    "seen": 1796422530.5188797,
-    "ast_hash": "cfc7185e635e061a6c7794b0f19d689d",
+    "mtime": 1796422607.1763828,
+    "seen": 1796422923.1138148,
+    "ast_hash": "207fed5894df2b5d031cbfa4cc8bd052",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
