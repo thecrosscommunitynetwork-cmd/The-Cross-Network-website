@@ -1,7 +1,7 @@
 # Graph Report - The-Cross-Network-website  (2026-12-04)
 
 ## Corpus Check
-- 461 files · ~604,233 words
+- 461 files · ~604,586 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 130 file(s) not represented in the graph (top: .ttf 55, .csv 54, (none) 10)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c3062e85`
+- Built from commit: `285b49b8`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1658,16 +1658,16 @@ Nodes (3): resolve(), shipped_invocations(), SkillScriptPathsTest
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `TailwindConfigGenerator` connect `TailwindConfigGenerator` to `.add_plugins`, `TestTailwindConfigGenerator`, `main`, `.test_node_check_parses_generated_config`, `.generate_config_string`, `._base_config`, `.add_colors`, `.validate_config`, `.write_config`, `re`?**
-  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `TailwindConfigGenerator` (e.g. with `TestGeneratedConfigIsValidJs` and `TestTailwindConfigGenerator`) actually correct?**
   _`TailwindConfigGenerator` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `PATH` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ref_node_fs` be split into smaller, more focused modules?**
   _Cohesion score 0.04634495938843765 - nodes in this community are weakly interconnected._
-- **Why does `ShadcnInstaller` connect `.add_components` to `._resolve_alias_dir`, `.check_shadcn_config`, `.test_add_all_components_success`, `.get_installed_components`, `TestShadcnInstaller`, `.add_components`, `.list_installed`, `sys`?**
-  _High betweenness centrality (0.009) - this node is a cross-community bridge._
+- **Why does `main()` connect `main` to `os`, `sys`, `.add_plugins`, `.generate_config_string`, `TailwindConfigGenerator`, `.add_colors`, `.validate_config`, `.write_config`, `re`?**
+  _High betweenness centrality (0.007) - this node is a cross-community bridge._
 - **Should `lint_source.py` be split into smaller, more focused modules?**
   _Cohesion score 0.12280701754385964 - nodes in this community are weakly interconnected._
-- **Why does `TestShadcnInstaller` connect `TestShadcnInstaller` to `.check_shadcn_config`, `.test_add_all_components_success`, `.get_installed_components`, `.add_components`, `.add_components`, `.list_installed`, `sys`?**
-  _High betweenness centrality (0.007) - this node is a cross-community bridge._
+- **Why does `ShadcnInstaller` connect `.add_components` to `._resolve_alias_dir`, `.check_shadcn_config`, `.test_add_all_components_success`, `.get_installed_components`, `TestShadcnInstaller`, `.add_components`, `.list_installed`, `sys`?**
+  _High betweenness centrality (0.006) - this node is a cross-community bridge._
