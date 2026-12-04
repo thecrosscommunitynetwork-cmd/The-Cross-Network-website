@@ -1,0 +1,190 @@
+// Week of Mon 7 Dec 2026: 3 posts a day on Facebook and Instagram, 2 a day on TikTok.
+// Facts come only from the app's own place and story text (sidequest/map.html).
+// Times are UK time (GMT in December, so the same as UTC).
+const H = {
+  core: '#WiganSideQuest #Wigan',
+  hist: '#WiganSideQuest #Wigan #WiganHistory #Lancashire #LocalHistory',
+  nat: '#WiganSideQuest #Wigan #ThingsToDoInWigan #Lancashire #HiddenGems',
+  canal: '#WiganSideQuest #Wigan #LeedsLiverpoolCanal #WiganPier #WiganHistory',
+  tt: '#WiganSideQuest #Wigan #WiganHistory #fyp #northwest',
+};
+const CTA = 'Comment MAP for early access.';
+const POSTS = [
+// ---------- Monday 7 ----------
+{ id: 'd1a', day: 'Mon 7 Dec', time: '07:45', tt: false, theme: 'brick', art: 'pins',
+  slides: [
+    { t: 'hook', kick: 'Launching in January', h: 'Wigan has a hidden side.', sub: "We've mapped it." },
+    { t: 'list', h: 'Over 60 places', items: ['Pit memorials and canal locks', 'Old mills and Victorian parks', 'Nature reserves and viewpoints', 'Statues, stories and hidden gems'] },
+    { t: 'cta' } ],
+  fb: "Wigan has a hidden side. We've mapped it. 🗺️\n\nOver 60 places across the borough: pit memorials, canal locks, old mills, nature reserves, statues and stories most of us walk straight past. Find them, collect points, and add your own memories of the town.\n\nMade in Wigan by The Cross Community Network CIC. Launching in January.\n\n" + CTA,
+  ig: "Wigan has a hidden side. We've mapped it. 🗺️ Over 60 places, one free map, launching in January. " + CTA + "\n\n" + H.nat },
+{ id: 'd1b', day: 'Mon 7 Dec', time: '12:30', tt: true, theme: 'canal', art: 'pier',
+  slides: [
+    { t: 'hook', kick: '60-second history', h: "There's a pier in Wigan… and no sea.", sub: "Here's why." },
+    { t: 'fact', big: 'Coal', txt: 'Wigan "Pier" was a coal tippler. Wagons from nearby pits tipped coal straight into barges on the Leeds and Liverpool Canal.' },
+    { t: 'fact', big: 'A joke', txt: 'Music-hall comedians made fun of the idea of a seaside pier in industrial Wigan.' },
+    { t: 'fact', big: '1937', txt: "George Orwell's book The Road to Wigan Pier fixed the name in the national memory." },
+    { t: 'fact', big: '1929', txt: 'The original tippler was scrapped. A replica stands at the basin today.' },
+    { t: 'cta', h: "It's a quest site on the map." } ],
+  fb: "There's a pier in Wigan… and no sea. 🌊❌\n\nIt was a coal tippler, where wagons tipped coal into barges on the canal. Music-hall comics joked about Wigan's \"seaside pier\", and Orwell's 1937 book made the name famous. The original was scrapped in 1929, and a replica stands at the basin today.\n\nIt's one of the quest sites on Wigan Side Quest. " + CTA,
+  ig: "There's a pier in Wigan… and no sea. Swipe for the story. 🌊❌ " + CTA + "\n\n" + H.canal,
+  ttc: "There's a pier in Wigan… and no sea 🌊❌ " + CTA + " " + H.tt },
+{ id: 'd1c', day: 'Mon 7 Dec', time: '19:30', tt: true, theme: 'ink', art: 'pins',
+  slides: [
+    { t: 'hook', kick: 'Settle this', h: 'One place in Wigan everyone should see once.', sub: 'Go. 👇' },
+    { t: 'cta', h: 'The best answers go on the map.' } ],
+  fb: "One place in Wigan everyone should see at least once. Go. 👇\n\nWe're putting the best ones on the Wigan Side Quest map, so tell us yours and why.",
+  ig: "One place in Wigan everyone should see at least once. Go. 👇 The best answers go on the map.\n\n" + H.core,
+  ttc: "One place in Wigan everyone should see once. Go 👇 " + H.tt },
+// ---------- Tuesday 8 ----------
+{ id: 'd2a', day: 'Tue 8 Dec', time: '07:45', tt: true, theme: 'canal', art: 'locks',
+  slides: [
+    { t: 'hook', kick: 'You walk past this', h: '21 locks. 200 feet.', sub: 'One canal climbing out of Wigan.' },
+    { t: 'fact', big: '127 miles', txt: 'The Leeds and Liverpool Canal runs across the Pennines. At Wigan, a flight of 21 locks climbs about 200 feet.' },
+    { t: 'fact', big: 'Coal', txt: "Coal from Wigan's pits travelled by barge to mills, homes and the docks at Liverpool." },
+    { t: 'cta', h: 'The lock flight is on the map.' } ],
+  fb: "21 locks. About 200 feet. 🚤\n\nThe Wigan Lock Flight lifts the Leeds and Liverpool Canal out of the town. Coal from Wigan's pits once went by barge to mills, homes and the Liverpool docks. Today it's one of the best towpath walks in the borough.\n\nHave you walked the whole flight? " + CTA,
+  ig: "21 locks. 200 feet. A canal climbing out of Wigan. 🚤 Have you walked the whole flight? " + CTA + "\n\n" + H.canal,
+  ttc: "21 locks. 200 feet. Have you walked them all? 🚤 " + H.tt },
+{ id: 'd2b', day: 'Tue 8 Dec', time: '12:30', tt: true, theme: 'park', art: 'park',
+  slides: [
+    { t: 'hook', kick: 'Wigan tradition', h: 'Rub the shoe for luck.', sub: 'You can see where it shines.' },
+    { t: 'fact', big: '1878', txt: 'Mesnes Park opened on the edge of the town centre, with a pavilion, bandstand and lake.' },
+    { t: 'fact', big: '👞', txt: 'Generations of Wiganers have rubbed the shoe of the Sir Francis Sharp Powell statue for luck.' },
+    { t: 'cta', h: 'Have you rubbed it?' } ],
+  fb: "Have you rubbed the shoe? 👞✨\n\nMesnes Park opened in 1878, and generations of Wiganers have rubbed the shoe of the Sir Francis Sharp Powell statue for luck. You can see where it shines.\n\nTell us: did it work? 😄",
+  ig: "Rub the shoe for luck. 👞✨ Mesnes Park, since 1878. Did it work for you? " + CTA + "\n\n" + H.hist,
+  ttc: "Wigan people know 👞✨ Did it work for you? " + H.tt },
+{ id: 'd2c', day: 'Tue 8 Dec', time: '19:30', tt: false, theme: 'paper', art: 'photos',
+  slides: [
+    { t: 'hook', kick: 'Community archive', h: 'Got an old photo of Wigan in a drawer?', sub: 'It belongs on the map.' },
+    { t: 'list', h: "We'd love", items: ['Mills, pits and the canal', 'Shops and streets', 'Families and days out', 'The story behind it'] },
+    { t: 'cta', h: 'Message us your photo.', sub2: 'Checked by a person. First names only.' } ],
+  fb: "Got an old photo of Wigan in a drawer or an album? 📷\n\nWe're building a community archive of the town: mills, pits, the canal, shops, streets, families and days out. Message us your photo and the story behind it. Every photo is checked by a person before it appears, and only your first name is shown.",
+  ig: "Got an old photo of Wigan? It belongs on the map. 📷 Message us your photo and the story behind it. First names only, checked by a person.\n\n#WiganSideQuest #OldWigan #WiganHistory #Lancashire" },
+// ---------- Wednesday 9 ----------
+{ id: 'd3a', day: 'Wed 9 Dec', time: '07:45', tt: false, theme: 'canal', art: 'water',
+  slides: [
+    { t: 'hook', kick: "It's not the weather", h: 'Why are there "flashes" in Wigan?', sub: '' },
+    { t: 'fact', big: 'Coal', txt: 'Wigan sat on the Lancashire Coalfield. As seams were worked out, the land above sank and filled with water.' },
+    { t: 'fact', big: 'Now', txt: 'Where there were spoil heaps and pit yards, there are reedbeds, woodland and rare birds.' },
+    { t: 'cta', h: 'Wigan Flashes is a quest site.' } ],
+  fb: "Why are there \"flashes\" in Wigan? It's not the weather. 🌧️\n\nAs coal seams were worked out, the land above sank and filled with water. Those lakes are now nature reserves full of birdlife, where pit yards used to be.\n\n" + CTA,
+  ig: "Why are there flashes in Wigan? It's not the weather. Swipe. 🌧️ " + CTA + "\n\n" + H.nat },
+{ id: 'd3b', day: 'Wed 9 Dec', time: '12:30', tt: true, theme: 'brick', art: 'pins',
+  slides: [
+    { t: 'list', h: 'How many have you been to?', items: ['Wigan Pier Basin', 'Wigan Lock Flight', 'Trencherfield Mill', 'Mesnes Park', 'Haigh Hall', 'Wigan Flashes', 'Pennington Flash', 'Three Sisters', 'Billinge Hill'] },
+    { t: 'cta', h: 'Comment your score out of 9.' } ],
+  fb: "How many of these Wigan places have you actually been to? 👇\n\nWigan Pier Basin, Wigan Lock Flight, Trencherfield Mill, Mesnes Park, Haigh Hall, Wigan Flashes, Pennington Flash, Three Sisters, Billinge Hill.\n\nComment your score out of 9.",
+  ig: "How many of these have you been to? Comment your score out of 9. 👇\n\n" + H.nat,
+  ttc: "How many have you been to? Score out of 9 👇 " + H.tt },
+{ id: 'd3c', day: 'Wed 9 Dec', time: '19:30', tt: true, theme: 'ink', art: 'phone',
+  slides: [
+    { t: 'hook', kick: 'Behind the scenes', h: 'We built a whole app for our town.', sub: "Here's why." },
+    { t: 'fact', big: 'Hidden', txt: "Wigan's history is everywhere: on a plaque, down a towpath, in someone's nan's photo album." },
+    { t: 'fact', big: '60+', txt: 'So we put over 60 places on one free map. Go to them and collect points.' },
+    { t: 'fact', big: 'Yours', txt: "Share your old photos and memories so they aren't lost." },
+    { t: 'cta' } ],
+  fb: "We built a whole app for our town. Here's why. 🧡\n\nWigan's history is everywhere: on a plaque, down a towpath, in someone's nan's photo album. So we put over 60 places on one free map. Go to them, collect points, and share your old photos so they aren't lost.\n\nWe're The Cross Community Network CIC, and it launches in January. " + CTA,
+  ig: "We built a whole app for our town. Here's why. 🧡 " + CTA + "\n\n" + H.core + ' #CommunityInterestCompany',
+  ttc: "We built a whole app for our town. Here's why 🧡 " + CTA + " " + H.tt },
+// ---------- Thursday 10 ----------
+{ id: 'd4a', day: 'Thu 10 Dec', time: '07:45', tt: true, theme: 'brick', art: 'mill',
+  slides: [
+    { t: 'hook', kick: 'Built 1907', h: 'One steam engine ran this whole mill.', sub: 'Trencherfield Mill' },
+    { t: 'fact', big: 'Rope', txt: 'One enormous steam engine drove rope races to every floor of the cotton spinning mill.' },
+    { t: 'fact', big: 'Restored', txt: 'The engine is one of the most impressive survivors of the age of cotton and coal.' },
+    { t: 'cta', h: "It's on the map." } ],
+  fb: "One steam engine ran this whole mill. 🏭\n\nTrencherfield Mill was built in 1907 to spin cotton. A single enormous engine drove rope races to every floor. It's been restored, one of the most impressive survivors of the age of cotton and coal.\n\n" + CTA,
+  ig: "One steam engine ran this whole mill. 🏭 Trencherfield, 1907. " + CTA + "\n\n" + H.hist,
+  ttc: "One steam engine ran this whole mill 🏭 " + H.tt },
+{ id: 'd4b', day: 'Thu 10 Dec', time: '12:30', tt: true, theme: 'park', art: 'woods',
+  slides: [
+    { t: 'hook', kick: 'Hidden gem', h: 'Seven carved animals are hiding in Haigh woods.', sub: 'Can you find them all?' },
+    { t: 'list', h: 'Look for', items: ['A fox', 'A badger', 'An owl', 'A hedgehog', 'A mole', 'A mouse', 'A weasel'] },
+    { t: 'cta', h: 'Hidden gems are on the map.' } ],
+  fb: "Seven carved animals are hiding in Haigh Woodland Park. 🦊🦉🦔\n\nA fox, a badger, an owl, a hedgehog, a mole, a mouse and a weasel. How many have you found?\n\nThey're one of the hidden gems on Wigan Side Quest. " + CTA,
+  ig: "Seven carved animals are hiding in Haigh woods. Can you find them all? 🦊🦉🦔 " + CTA + "\n\n" + H.nat + ' #HaighWoodlandPark',
+  ttc: "7 animals are hiding in Haigh woods 🦊🦉🦔 How many have you found? " + H.tt },
+{ id: 'd4c', day: 'Thu 10 Dec', time: '19:30', tt: false, theme: 'paper', art: 'photos',
+  slides: [
+    { t: 'hook', kick: 'Then and now Thursday', h: 'Your nan might be in this photo.', sub: 'Help us start the series.' },
+    { t: 'fact', big: 'How', txt: 'Send us an old photo of a Wigan street or place. We film the same spot today and post them side by side.' },
+    { t: 'cta', h: 'Message us your photo.', sub2: 'Only shared with your OK. First names only.' } ],
+  fb: "Then and now Thursday starts here, and we need your photos. 📷\n\nSend us an old photo of a Wigan street, shop or place. We'll stand in the same spot today, film it, and post them side by side, credited with your first name only and only with your OK.",
+  ig: "Then and now Thursday starts here. Send us your old Wigan photo and we'll film the same spot today. 📷 First names only, only with your OK.\n\n#WiganSideQuest #OldWigan #ThenAndNow #Wigan" },
+// ---------- Friday 11 ----------
+{ id: 'd5a', day: 'Fri 11 Dec', time: '07:45', tt: true, theme: 'park', art: 'hills',
+  slides: [
+    { t: 'hook', kick: 'Look closer', h: "These hills in Ashton aren't natural.", sub: 'Three Sisters' },
+    { t: 'fact', big: 'Spoil', txt: 'The Three Sisters were landscaped from former colliery spoil heaps: waste from the coal mines.' },
+    { t: 'fact', big: 'Now', txt: 'A recreation area to walk, run and look out over the borough.' },
+    { t: 'cta' } ],
+  fb: "These hills in Ashton aren't natural. ⛏️\n\nThe Three Sisters were landscaped from former colliery spoil heaps. Now they're a place to walk, run and look out over the borough.\n\n" + CTA,
+  ig: "These hills aren't natural. ⛏️ Three Sisters, Ashton-in-Makerfield. " + CTA + "\n\n" + H.nat,
+  ttc: "These hills in Wigan aren't natural ⛏️ " + H.tt },
+{ id: 'd5b', day: 'Fri 11 Dec', time: '12:30', tt: false, theme: 'ink', art: 'shop',
+  slides: [
+    { t: 'hook', kick: 'Wigan businesses', h: 'Get your shop on the map before launch.', sub: '' },
+    { t: 'list', h: 'Founding businesses', items: ['First 25 only', '£75 a year, price locked', 'Logo on the map', 'Description and website link'] },
+    { t: 'cta', h: 'Message us to join.', mapcta: false } ],
+  fb: "Wigan businesses: get your shop, café or service on the map before launch. ☕🛍️\n\nThe first 25 founding businesses pay £75 a year, with the price locked while they stay. You get your logo on the map, a description and a link to your website.\n\nMessage us to join.",
+  ig: "Wigan businesses: get on the map before launch. ☕🛍️ First 25 founding businesses: £75 a year, price locked. Message us.\n\n#WiganSideQuest #WiganBusiness #ShopLocal #Wigan" },
+{ id: 'd5c', day: 'Fri 11 Dec', time: '19:30', tt: true, theme: 'canal', art: 'hills',
+  slides: [
+    { t: 'hook', kick: 'Weekend side quest', h: '3 free places to go this weekend.', sub: '' },
+    { t: 'fact', big: '1', txt: 'Pennington Flash, Leigh. A big lake formed by mining subsidence, with bird hides and a country park.' },
+    { t: 'fact', big: '2', txt: 'Haigh Woodland Park. Woods, walks and play around Haigh Hall.' },
+    { t: 'fact', big: '3', txt: 'Wigan Lock Flight. 21 locks and a towpath walk out of town.' },
+    { t: 'cta', h: 'Save this for Saturday.' } ],
+  fb: "3 free places to go this weekend in Wigan. 🥾\n\n1. Pennington Flash: a big lake with bird hides and a country park.\n2. Haigh Woodland Park: woods, walks and play around Haigh Hall.\n3. Wigan Lock Flight: 21 locks and a towpath walk.\n\nWrap up warm. Tag who you're taking. 👇",
+  ig: "3 free places to go this weekend. Save this for Saturday. 🥾\n\n" + H.nat,
+  ttc: "3 free places in Wigan this weekend 🥾 Save this " + H.tt },
+// ---------- Saturday 12 ----------
+{ id: 'd6a', day: 'Sat 12 Dec', time: '09:30', tt: false, theme: 'brick', art: 'pins',
+  slides: [
+    { t: 'hook', kick: 'Comments open', h: "Tell me you're from Wigan without telling me you're from Wigan.", sub: '' } ],
+  fb: "Tell me you're from Wigan without telling me you're from Wigan. 👇",
+  ig: "Tell me you're from Wigan without telling me you're from Wigan. 👇\n\n" + H.core },
+{ id: 'd6b', day: 'Sat 12 Dec', time: '12:30', tt: true, theme: 'ink', art: 'monument',
+  slides: [
+    { t: 'hook', kick: '1651', h: 'Wigan had a Civil War battle.', sub: 'Most people never notice the marker.' },
+    { t: 'fact', big: 'Wigan Lane', txt: 'The Tyldesley Monument marks where the Royalist Sir Thomas Tyldesley fell at the Battle of Wigan Lane in 1651.' },
+    { t: 'cta', h: "It's on the map." } ],
+  fb: "Wigan had a Civil War battle. ⚔️\n\nThe Tyldesley Monument on Wigan Lane marks where the Royalist Sir Thomas Tyldesley fell at the Battle of Wigan Lane in 1651. Have you ever stopped to read it?\n\n" + CTA,
+  ig: "Wigan had a Civil War battle. ⚔️ 1651, Wigan Lane. " + CTA + "\n\n" + H.hist,
+  ttc: "Wigan had a Civil War battle ⚔️ 1651 " + H.tt },
+{ id: 'd6c', day: 'Sat 12 Dec', time: '19:30', tt: true, theme: 'canal', art: 'hill',
+  slides: [
+    { t: 'hook', kick: 'Viewpoint', h: 'One of the highest points around Wigan.', sub: 'Billinge Hill' },
+    { t: 'fact', big: 'View', txt: 'A beacon on top and views right across the plain.' },
+    { t: 'cta' } ],
+  fb: "One of the highest points around Wigan. ⛰️\n\nBillinge Hill has a beacon on top and views right across the plain. Have you been up on a clear day?\n\n" + CTA,
+  ig: "One of the highest points around Wigan. ⛰️ Billinge Hill. " + CTA + "\n\n" + H.nat,
+  ttc: "Best view around Wigan? ⛰️ " + H.tt },
+// ---------- Sunday 13 ----------
+{ id: 'd7a', day: 'Sun 13 Dec', time: '09:30', tt: false, theme: 'ink', art: 'tunnel',
+  slides: [
+    { t: 'hook', kick: '17th century', h: 'There is a tunnel under Haigh.', sub: 'Great Haigh Sough' },
+    { t: 'fact', big: 'Why', txt: 'It was dug in the 1600s to drain the coal mines of the Haigh estate.' },
+    { t: 'fact', big: 'Look', txt: 'You can still find its markers above ground.' },
+    { t: 'cta' } ],
+  fb: "There's a 17th-century tunnel under Haigh. ⛏️\n\nThe Great Haigh Sough was dug to drain the coal mines of the Haigh estate. You can still find its markers above ground, if you know where to look.\n\n" + CTA,
+  ig: "There's a 17th-century tunnel under Haigh. ⛏️ " + CTA + "\n\n" + H.hist },
+{ id: 'd7b', day: 'Sun 13 Dec', time: '12:30', tt: true, theme: 'paper', art: 'pins',
+  slides: [
+    { t: 'hook', kick: 'You choose', h: "What should be next on the map?", sub: 'A pit memorial or a hidden walk?' },
+    { t: 'cta', h: 'Vote in the comments.' } ],
+  fb: "You choose. What should we add next to the map? 🗳️\n\n⛏️ A pit memorial\n🥾 A hidden walk\n\nVote in the comments, and tell us which one.",
+  ig: "You choose: a pit memorial or a hidden walk next? 🗳️ Vote in the comments.\n\n" + H.core,
+  ttc: "Pit memorial or hidden walk? You choose 🗳️ " + H.tt },
+{ id: 'd7c', day: 'Sun 13 Dec', time: '19:30', tt: true, theme: 'brick', art: 'pins',
+  slides: [
+    { t: 'hook', kick: 'Coming in January', h: 'Founding 100.', sub: 'The first 100 members pay £19.99 a year. For good.' },
+    { t: 'list', h: 'Free for everyone', items: ['The map of basic places', "What's on", 'The business directory'] },
+    { t: 'cta' } ],
+  fb: "Thank you for an amazing first week. 🧡\n\nIn January, Wigan Side Quest opens with the Founding 100: the first 100 members pay £19.99 a year, locked in for as long as they stay. The basic map, What's on and the business directory are free for everyone.\n\n" + CTA + " We'll message you first.",
+  ig: "Founding 100 opens in January: the first 100 members pay £19.99 a year, for good. 🧡 " + CTA + "\n\n" + H.core,
+  ttc: "Founding 100 opens in January 🧡 " + CTA + " " + H.tt },
+];
+if (typeof module !== 'undefined') module.exports = { POSTS };

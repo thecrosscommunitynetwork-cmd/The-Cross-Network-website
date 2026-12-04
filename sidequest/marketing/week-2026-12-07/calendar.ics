@@ -1,0 +1,315 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wigan Side Quest//Posting plan//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Wigan Side Quest posts
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:STANDARD
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:wsq-d1a-20261207@wigansidequest
+DTSTAMP:20261204T150000Z
+DTSTART;TZID=Europe/London:20261207T074500
+DTEND;TZID=Europe/London:20261207T080000
+SUMMARY:📣 Wigan has a hidden side. (Facebook + Instagram)
+DESCRIPTION:Facebook + Instagram\n\nWigan has a hidden side.\n\nFacebook
+  caption:\nWigan has a hidden side. We've mapped it. 🗺️\n\nOver 60 
+ places across the borough: pit memorials\, canal locks\, old mills\, nat
+ ure reserves\, statues and stories most of us walk straight past. Find t
+ hem\, collect points\, and add your own memories of the town.\n\nMade in
+  Wigan by The Cross Community Network CIC. Launching in January.\n\nComm
+ ent MAP for early access.\n\nFiles: sidequest/marketing/week-2026-12-07 
+ (post d1a)
+END:VEVENT
+BEGIN:VEVENT
+UID:wsq-d1b-20261207@wigansidequest
+DTSTAMP:20261204T150000Z
+DTSTART;TZID=Europe/London:20261207T123000
+DTEND;TZID=Europe/London:20261207T124500
+SUMMARY:📣 There's a pier in Wigan… and no sea. (Facebook + Instagra
+ m + TikTok)
+DESCRIPTION:Facebook + Instagram + TikTok\n\nThere's a pier in Wigan… 
+ and no sea.\n\nFacebook caption:\nThere's a pier in Wigan… and no sea.
+  🌊❌\n\nIt was a coal tippler\, where wagons tipped coal into barges
+  on the canal. Music-hall comics joked about Wigan's "seaside pier"\, an
+ d Orwell's 1937 book made the name famous. The original was scrapped in 
+ 1929\, and a replica stands at the basin today.\n\nIt's one of the quest
+  sites on Wigan Side Quest. Comment MAP for early access.\n\nFiles: side
+ quest/marketing/week-2026-12-07 (post d1b)
+END:VEVENT
+BEGIN:VEVENT
+UID:wsq-d1c-20261207@wigansidequest
+DTSTAMP:20261204T150000Z
+DTSTART;TZID=Europe/London:20261207T193000
+DTEND;TZID=Europe/London:20261207T194500
+SUMMARY:📣 One place in Wigan everyone should see once. (Facebook + In
+ stagram + TikTok)
+DESCRIPTION:Facebook + Instagram + TikTok\n\nOne place in Wigan everyone
+  should see once.\n\nFacebook caption:\nOne place in Wigan everyone shou
+ ld see at least once. Go. 👇\n\nWe're putting the best ones on the Wig
+ an Side Quest map\, so tell us yours and why.\n\nFiles: sidequest/market
+ ing/week-2026-12-07 (post d1c)
+END:VEVENT
+BEGIN:VEVENT
+UID:wsq-d2a-20261208@wigansidequest
+DTSTAMP:20261204T150000Z
+DTSTART;TZID=Europe/London:20261208T074500
+DTEND;TZID=Europe/London:20261208T080000
+SUMMARY:📣 21 locks. 200 feet. (Facebook + Instagram + TikTok)
+DESCRIPTION:Facebook + Instagram + TikTok\n\n21 locks. 200 feet.\n\nFace
+ book caption:\n21 locks. About 200 feet. 🚤\n\nThe Wigan Lock Flight l
+ ifts the Leeds and Liverpool Canal out of the town. Coal from Wigan's pi
+ ts once went by barge to mills\, homes and the Liverpool docks. Today it
+ 's one of the best towpath walks in the borough.\n\nHave you walked the 
+ whole flight? Comment MAP for early access.\n\nFiles: sidequest/marketin
+ g/week-2026-12-07 (post d2a)
+END:VEVENT
+BEGIN:VEVENT
+UID:wsq-d2b-20261208@wigansidequest
+DTSTAMP:20261204T150000Z
+DTSTART;TZID=Europe/London:20261208T123000
+DTEND;TZID=Europe/London:20261208T124500
+SUMMARY:📣 Rub the shoe for luck. (Facebook + Instagram + TikTok)
+DESCRIPTION:Facebook + Instagram + TikTok\n\nRub the shoe for luck.\n\nF
+ acebook caption:\nHave you rubbed the shoe? 👞✨\n\nMesnes Park opene
+ d in 1878\, and generations of Wiganers have rubbed the shoe of the Sir 
+ Francis Sharp Powell statue for luck. You can see where it shines.\n\nTe
+ ll us: did it work? 😄\n\nFiles: sidequest/marketing/week-2026-12-07 (
+ post d2b)
+END:VEVENT
+BEGIN:VEVENT
+UID:wsq-d2c-20261208@wigansidequest
+DTSTAMP:20261204T150000Z
+DTSTART;TZID=Europe/London:20261208T193000
+DTEND;TZID=Europe/London:20261208T194500
+SUMMARY:📣 Got an old photo of Wigan in a drawer? (Facebook + Instagra
+ m)
+DESCRIPTION:Facebook + Instagram\n\nGot an old photo of Wigan in a drawe
+ r?\n\nFacebook caption:\nGot an old photo of Wigan in a drawer or an alb
+ um? 📷\n\nWe're building a community archive of the town: mills\, pits
+ \, the canal\, shops\, streets\, families and days out. Message us your 
+ photo and the story behind it. Every photo is checked by a person before
+  it appears\, and only your first name is shown.\n\nFiles: sidequest/mar
+ keting/week-2026-12-07 (post d2c)
+END:VEVENT
+BEGIN:VEVENT
+UID:wsq-d3a-20261209@wigansidequest
+DTSTAMP:20261204T150000Z
+DTSTART;TZID=Europe/London:20261209T074500
+DTEND;TZID=Europe/London:20261209T080000
+SUMMARY:📣 Why are there "flashes" in Wigan? (Facebook + Instagram)
+DESCRIPTION:Facebook + Instagram\n\nWhy are there "flashes" in Wigan?\n\
+ nFacebook caption:\nWhy are there "flashes" in Wigan? It's not the weath
+ er. 🌧️\n\nAs coal seams were worked out\, the land above sank and f
+ illed with water. Those lakes are now nature reserves full of birdlife\,
+  where pit yards used to be.\n\nComment MAP for early access.\n\nFiles: 
+ sidequest/marketing/week-2026-12-07 (post d3a)
+END:VEVENT
+BEGIN:VEVENT
+UID:wsq-d3b-20261209@wigansidequest
+DTSTAMP:20261204T150000Z
+DTSTART;TZID=Europe/London:20261209T123000
+DTEND;TZID=Europe/London:20261209T124500
+SUMMARY:📣 How many have you been to? (Facebook + Instagram + TikTok)
+DESCRIPTION:Facebook + Instagram + TikTok\n\nHow many have you been to?\
+ n\nFacebook caption:\nHow many of these Wigan places have you actually b
+ een to? 👇\n\nWigan Pier Basin\, Wigan Lock Flight\, Trencherfield Mil
+ l\, Mesnes Park\, Haigh Hall\, Wigan Flashes\, Pennington Flash\, Three 
+ Sisters\, Billinge Hill.\n\nComment your score out of 9.\n\nFiles: sideq
+ uest/marketing/week-2026-12-07 (post d3b)
+END:VEVENT
+BEGIN:VEVENT
+UID:wsq-d3c-20261209@wigansidequest
+DTSTAMP:20261204T150000Z
+DTSTART;TZID=Europe/London:20261209T193000
+DTEND;TZID=Europe/London:20261209T194500
+SUMMARY:📣 We built a whole app for our town. (Facebook + Instagram + 
+ TikTok)
+DESCRIPTION:Facebook + Instagram + TikTok\n\nWe built a whole app for ou
+ r town.\n\nFacebook caption:\nWe built a whole app for our town. Here's 
+ why. 🧡\n\nWigan's history is everywhere: on a plaque\, down a towpath
+ \, in someone's nan's photo album. So we put over 60 places on one free 
+ map. Go to them\, collect points\, and share your old photos so they are
+ n't lost.\n\nWe're The Cross Community Network CIC\, and it launches in 
+ January. Comment MAP for early access.\n\nFiles: sidequest/marketing/wee
+ k-2026-12-07 (post d3c)
+END:VEVENT
+BEGIN:VEVENT
+UID:wsq-d4a-20261210@wigansidequest
+DTSTAMP:20261204T150000Z
+DTSTART;TZID=Europe/London:20261210T074500
+DTEND;TZID=Europe/London:20261210T080000
+SUMMARY:📣 One steam engine ran this whole mill. (Facebook + Instagram
+  + TikTok)
+DESCRIPTION:Facebook + Instagram + TikTok\n\nOne steam engine ran this w
+ hole mill.\n\nFacebook caption:\nOne steam engine ran this whole mill. 
+ 🏭\n\nTrencherfield Mill was built in 1907 to spin cotton. A single en
+ ormous engine drove rope races to every floor. It's been restored\, one 
+ of the most impressive survivors of the age of cotton and coal.\n\nComme
+ nt MAP for early access.\n\nFiles: sidequest/marketing/week-2026-12-07 (
+ post d4a)
+END:VEVENT
+BEGIN:VEVENT
+UID:wsq-d4b-20261210@wigansidequest
+DTSTAMP:20261204T150000Z
+DTSTART;TZID=Europe/London:20261210T123000
+DTEND;TZID=Europe/London:20261210T124500
+SUMMARY:📣 Seven carved animals are hiding in Haigh woods. (Facebook +
+  Instagram + TikTok)
+DESCRIPTION:Facebook + Instagram + TikTok\n\nSeven carved animals are hi
+ ding in Haigh woods.\n\nFacebook caption:\nSeven carved animals are hidi
+ ng in Haigh Woodland Park. 🦊🦉🦔\n\nA fox\, a badger\, an owl\, a
+  hedgehog\, a mole\, a mouse and a weasel. How many have you found?\n\nT
+ hey're one of the hidden gems on Wigan Side Quest. Comment MAP for early
+  access.\n\nFiles: sidequest/marketing/week-2026-12-07 (post d4b)
+END:VEVENT
+BEGIN:VEVENT
+UID:wsq-d4c-20261210@wigansidequest
+DTSTAMP:20261204T150000Z
+DTSTART;TZID=Europe/London:20261210T193000
+DTEND;TZID=Europe/London:20261210T194500
+SUMMARY:📣 Your nan might be in this photo. (Facebook + Instagram)
+DESCRIPTION:Facebook + Instagram\n\nYour nan might be in this photo.\n\n
+ Facebook caption:\nThen and now Thursday starts here\, and we need your 
+ photos. 📷\n\nSend us an old photo of a Wigan street\, shop or place. 
+ We'll stand in the same spot today\, film it\, and post them side by sid
+ e\, credited with your first name only and only with your OK.\n\nFiles: 
+ sidequest/marketing/week-2026-12-07 (post d4c)
+END:VEVENT
+BEGIN:VEVENT
+UID:wsq-d5a-20261211@wigansidequest
+DTSTAMP:20261204T150000Z
+DTSTART;TZID=Europe/London:20261211T074500
+DTEND;TZID=Europe/London:20261211T080000
+SUMMARY:📣 These hills in Ashton aren't natural. (Facebook + Instagram
+  + TikTok)
+DESCRIPTION:Facebook + Instagram + TikTok\n\nThese hills in Ashton aren'
+ t natural.\n\nFacebook caption:\nThese hills in Ashton aren't natural. 
+ ⛏️\n\nThe Three Sisters were landscaped from former colliery spoil h
+ eaps. Now they're a place to walk\, run and look out over the borough.\n
+ \nComment MAP for early access.\n\nFiles: sidequest/marketing/week-2026-
+ 12-07 (post d5a)
+END:VEVENT
+BEGIN:VEVENT
+UID:wsq-d5b-20261211@wigansidequest
+DTSTAMP:20261204T150000Z
+DTSTART;TZID=Europe/London:20261211T123000
+DTEND;TZID=Europe/London:20261211T124500
+SUMMARY:📣 Get your shop on the map before launch. (Facebook + Instagr
+ am)
+DESCRIPTION:Facebook + Instagram\n\nGet your shop on the map before laun
+ ch.\n\nFacebook caption:\nWigan businesses: get your shop\, café or ser
+ vice on the map before launch. ☕🛍️\n\nThe first 25 founding busin
+ esses pay £75 a year\, with the price locked while they stay. You get y
+ our logo on the map\, a description and a link to your website.\n\nMessa
+ ge us to join.\n\nFiles: sidequest/marketing/week-2026-12-07 (post d5b)
+END:VEVENT
+BEGIN:VEVENT
+UID:wsq-d5c-20261211@wigansidequest
+DTSTAMP:20261204T150000Z
+DTSTART;TZID=Europe/London:20261211T193000
+DTEND;TZID=Europe/London:20261211T194500
+SUMMARY:📣 3 free places to go this weekend. (Facebook + Instagram + T
+ ikTok)
+DESCRIPTION:Facebook + Instagram + TikTok\n\n3 free places to go this we
+ ekend.\n\nFacebook caption:\n3 free places to go this weekend in Wigan. 
+ 🥾\n\n1. Pennington Flash: a big lake with bird hides and a country pa
+ rk.\n2. Haigh Woodland Park: woods\, walks and play around Haigh Hall.\n
+ 3. Wigan Lock Flight: 21 locks and a towpath walk.\n\nWrap up warm. Tag 
+ who you're taking. 👇\n\nFiles: sidequest/marketing/week-2026-12-07 (p
+ ost d5c)
+END:VEVENT
+BEGIN:VEVENT
+UID:wsq-d6a-20261212@wigansidequest
+DTSTAMP:20261204T150000Z
+DTSTART;TZID=Europe/London:20261212T093000
+DTEND;TZID=Europe/London:20261212T094500
+SUMMARY:📣 Tell me you're from Wigan without telling me you're from Wi
+ gan. (Facebook + Instagram)
+DESCRIPTION:Facebook + Instagram\n\nTell me you're from Wigan without te
+ lling me you're from Wigan.\n\nFacebook caption:\nTell me you're from Wi
+ gan without telling me you're from Wigan. 👇\n\nFiles: sidequest/marke
+ ting/week-2026-12-07 (post d6a)
+END:VEVENT
+BEGIN:VEVENT
+UID:wsq-d6b-20261212@wigansidequest
+DTSTAMP:20261204T150000Z
+DTSTART;TZID=Europe/London:20261212T123000
+DTEND;TZID=Europe/London:20261212T124500
+SUMMARY:📣 Wigan had a Civil War battle. (Facebook + Instagram + TikTo
+ k)
+DESCRIPTION:Facebook + Instagram + TikTok\n\nWigan had a Civil War battl
+ e.\n\nFacebook caption:\nWigan had a Civil War battle. ⚔️\n\nThe Tyl
+ desley Monument on Wigan Lane marks where the Royalist Sir Thomas Tyldes
+ ley fell at the Battle of Wigan Lane in 1651. Have you ever stopped to r
+ ead it?\n\nComment MAP for early access.\n\nFiles: sidequest/marketing/w
+ eek-2026-12-07 (post d6b)
+END:VEVENT
+BEGIN:VEVENT
+UID:wsq-d6c-20261212@wigansidequest
+DTSTAMP:20261204T150000Z
+DTSTART;TZID=Europe/London:20261212T193000
+DTEND;TZID=Europe/London:20261212T194500
+SUMMARY:📣 One of the highest points around Wigan. (Facebook + Instagr
+ am + TikTok)
+DESCRIPTION:Facebook + Instagram + TikTok\n\nOne of the highest points a
+ round Wigan.\n\nFacebook caption:\nOne of the highest points around Wiga
+ n. ⛰️\n\nBillinge Hill has a beacon on top and views right across th
+ e plain. Have you been up on a clear day?\n\nComment MAP for early acces
+ s.\n\nFiles: sidequest/marketing/week-2026-12-07 (post d6c)
+END:VEVENT
+BEGIN:VEVENT
+UID:wsq-d7a-20261213@wigansidequest
+DTSTAMP:20261204T150000Z
+DTSTART;TZID=Europe/London:20261213T093000
+DTEND;TZID=Europe/London:20261213T094500
+SUMMARY:📣 There is a tunnel under Haigh. (Facebook + Instagram)
+DESCRIPTION:Facebook + Instagram\n\nThere is a tunnel under Haigh.\n\nFa
+ cebook caption:\nThere's a 17th-century tunnel under Haigh. ⛏️\n\nTh
+ e Great Haigh Sough was dug to drain the coal mines of the Haigh estate.
+  You can still find its markers above ground\, if you know where to look
+ .\n\nComment MAP for early access.\n\nFiles: sidequest/marketing/week-20
+ 26-12-07 (post d7a)
+END:VEVENT
+BEGIN:VEVENT
+UID:wsq-d7b-20261213@wigansidequest
+DTSTAMP:20261204T150000Z
+DTSTART;TZID=Europe/London:20261213T123000
+DTEND;TZID=Europe/London:20261213T124500
+SUMMARY:📣 What should be next on the map? (Facebook + Instagram + Tik
+ Tok)
+DESCRIPTION:Facebook + Instagram + TikTok\n\nWhat should be next on the 
+ map?\n\nFacebook caption:\nYou choose. What should we add next to the ma
+ p? 🗳️\n\n⛏️ A pit memorial\n🥾 A hidden walk\n\nVote in the c
+ omments\, and tell us which one.\n\nFiles: sidequest/marketing/week-2026
+ -12-07 (post d7b)
+END:VEVENT
+BEGIN:VEVENT
+UID:wsq-d7c-20261213@wigansidequest
+DTSTAMP:20261204T150000Z
+DTSTART;TZID=Europe/London:20261213T193000
+DTEND;TZID=Europe/London:20261213T194500
+SUMMARY:📣 Founding 100. (Facebook + Instagram + TikTok)
+DESCRIPTION:Facebook + Instagram + TikTok\n\nFounding 100.\n\nFacebook c
+ aption:\nThank you for an amazing first week. 🧡\n\nIn January\, Wigan
+  Side Quest opens with the Founding 100: the first 100 members pay £19.
+ 99 a year\, locked in for as long as they stay. The basic map\, What's o
+ n and the business directory are free for everyone.\n\nComment MAP for e
+ arly access. We'll message you first.\n\nFiles: sidequest/marketing/week
+ -2026-12-07 (post d7c)
+END:VEVENT
+END:VCALENDAR
