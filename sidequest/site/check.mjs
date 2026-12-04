@@ -14,8 +14,10 @@ const DIST = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist');
 const { chromium } = createRequire(import.meta.url)('playwright');
 const hdrs = {};
 fs.readFileSync(path.join(DIST, '_headers'), 'utf8').split('\n/fonts')[0].split('\n').slice(1).forEach(l => { const m = l.match(/^\s+([\w-]+):\s*(.+)$/); if (m) hdrs[m[1]] = m[2]; });
-const TYPES = { '.html': 'text/html; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.png': 'image/png', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.webmanifest': 'application/manifest+json' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.png': 'image/png', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.webmanifest': 'application/manifest+json' };
 const srv = http.createServer((q, r) => {
+  // no real API here: answer as a signed-out visitor
+  if (q.url.startsWith('/api/me')) { r.writeHead(200, { 'content-type': 'application/json' }); return r.end('{"ok":true,"signedIn":false}'); }
   let f = decodeURIComponent(q.url.split(/[?#]/)[0]); if (f.endsWith('/')) f += 'index.html';
   const p = path.join(DIST, f);
   if (!p.startsWith(DIST) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404, { 'content-type': TYPES['.html'], ...hdrs }); return r.end(fs.readFileSync(path.join(DIST, '404.html'))); }

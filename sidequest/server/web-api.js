@@ -1,0 +1,207 @@
+// Website API for The Magpye Map: email sign-in, sessions, the app's data and photo uploads.
+// Runs inside the Cloudflare Pages worker (see sidequest/site/deploy.mjs). Storage is Cloudflare D1 (env.DB).
+//
+// Env: DB (D1 binding), RESEND_API_KEY (secret, sends sign-in emails), OWNER_EMAILS (comma list of
+// main admins), MAIL_FROM (optional sender), SITE_URL (optional, for links in emails).
+//
+// Access rules mirror the ones the app declares in Claude. Levels: view (anyone), interact (signed in),
+// admin (owner or a staff member), owner (main admin). A "{self}" rule covers the signed-in person's own doc.
+
+const RULES = {
+  inbox: ['admin', 'admin'], 'inbox/{self}': ['interact', 'interact'],
+  reviews: ['view', 'admin'], posts: ['view', 'admin'], jobs: ['view', 'admin'], places: ['view', 'admin'],
+  pois: ['view', 'admin'], comps: ['view', 'admin'], content: ['view', 'admin'],
+  board: ['view', 'owner'], 'board/{self}': ['view', 'interact'],
+  reacts: ['view', 'owner'], 'reacts/{self}': ['view', 'interact'],
+  flags: ['admin', 'admin'], 'flags/{self}': ['interact', 'interact'], fres: ['admin', 'admin'],
+  msgs: ['admin', 'admin'], 'msgs/{self}': ['interact', 'admin'],
+  susp: ['admin', 'admin'], 'susp/{self}': ['interact', 'admin'],
+  biz: ['view', 'admin'], bizapps: ['admin', 'admin'], 'bizapps/{self}': ['interact', 'interact'],
+  stats: ['admin', 'admin'], 'stats/{self}': ['interact', 'interact'],
+  memb: ['admin', 'admin'], 'memb/{self}': ['interact', 'admin'],
+  centry: ['view', 'owner'], 'centry/{self}': ['view', 'interact'],
+  rewards: ['view', 'admin'], redeem: ['admin', 'admin'], 'redeem/{self}': ['interact', 'interact'],
+  rstat: ['view', 'admin'], prof: ['owner', 'owner'], 'prof/{self}': ['interact', 'interact'],
+  mem: ['admin', 'admin'], 'mem/{self}': ['interact', 'interact'],
+  staff: ['view', 'owner'], 'staff/{self}': ['view', 'admin'], events: ['view', 'admin'],
+};
+const RANK = { view: 0, interact: 1, admin: 2, owner: 3 };
+const PATH_RE = /^([a-z]+)\/([A-Za-z0-9_.-]{1,100})$/;
+const MAX_DOC = 256 * 1024, MAX_FILE = 2 * 1024 * 1024;
+const CODE_MS = 15 * 60e3, SESSION_MS = 30 * 864e5, MAX_TRIES = 5;
+const COOKIE = '__Host-mm_sid';
+const EMAIL_RE = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,180}\.[a-z]{2,}$/i;
+
+const json = (o, status = 200, h = {}) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...h } });
+const fail = (status, error) => json({ ok: false, error }, status);
+const enc = new TextEncoder();
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const rand = n => b64u(crypto.getRandomValues(new Uint8Array(n)));
+const sha = async s => b64u(await crypto.subtle.digest('SHA-256', enc.encode(s)));
+function sameStr(a, b) { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
+const owners = env => String(env.OWNER_EMAILS || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean);
+
+// ---------- rate limits ----------
+export async function limit(db, key, max, winMs, now = Date.now()) {
+  const win = Math.floor(now / winMs);
+  const row = await db.prepare('INSERT INTO rate_limits(key,win,n) VALUES(?1,?2,1) ON CONFLICT(key) DO UPDATE SET n=CASE WHEN win=?2 THEN n+1 ELSE 1 END, win=?2 RETURNING n').bind(key, win).first();
+  return (row?.n ?? 1) <= max;
+}
+
+// ---------- who is asking ----------
+async function whoAmI(req, env) {
+  const m = (req.headers.get('cookie') || '').match(new RegExp(COOKIE + '=([A-Za-z0-9_-]{20,})'));
+  if (!m) return null;
+  const row = await env.DB.prepare('SELECT u.id, u.email, s.expires FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.hash=?1').bind(await sha(m[1])).first();
+  if (!row || row.expires < Date.now()) return null;
+  const owner = owners(env).includes(row.email);
+  const staff = await env.DB.prepare("SELECT data FROM docs WHERE path=?1 AND del=0").bind('staff/' + row.id).first();
+  const role = staff ? (JSON.parse(staff.data || '{}').role || '') : '';
+  return { id: row.id, email: row.email, owner, admin: owner || role === 'owner' || role === 'moderator' };
+}
+const levelOf = me => !me ? 0 : me.owner ? 3 : me.admin ? 2 : 1;
+
+export function allowed(path, op, me) {
+  const m = PATH_RE.exec(path); if (!m) return false;
+  const [, coll, id] = m, i = op === 'read' ? 0 : 1, lv = levelOf(me);
+  const base = RULES[coll], self = me && id === me.id ? RULES[coll + '/{self}'] : null;
+  if (!base) return false;
+  return [base, self].some(r => r && lv >= RANK[r[i]]);
+}
+
+// ---------- sign-in ----------
+async function sendMail(env, to, code, link) {
+  if (!env.RESEND_API_KEY) return false;
+  const from = env.MAIL_FROM || 'The Magpye Map <signin@themagpyemap.co.uk>';
+  const text = `Your sign-in code for The Magpye Map is ${code}\n\nOr tap this link to sign in: ${link}\n\nThe code and link work for 15 minutes. If you didn't ask to sign in, you can ignore this email.\n\nThe Magpye Map is a brand of The Cross Community Network CIC.`;
+  const html = `<div style="font-family:Arial,sans-serif;font-size:16px;color:#14181a"><p>Your sign-in code for <b>The Magpye Map</b> is</p><p style="font-size:30px;font-weight:bold;letter-spacing:6px">${code}</p><p><a href="${link}" style="background:#b3261e;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;display:inline-block">Sign in</a></p><p style="color:#555">The code and button work for 15 minutes. If you didn't ask to sign in, you can ignore this email.</p><p style="color:#555;font-size:13px">The Magpye Map is a brand of The Cross Community Network CIC.</p></div>`;
+  const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ from, to: [to], subject: `${code} is your Magpye Map sign-in code`, text, html }) });
+  return r.ok;
+}
+
+async function authStart(req, env, body) {
+  const email = String(body.email || '').trim().toLowerCase();
+  if (!EMAIL_RE.test(email) || email.length > 200) return fail(400, 'Enter a valid email address.');
+  const ip = await sha(req.headers.get('cf-connecting-ip') || 'local');
+  if (!await limit(env.DB, 'start:e:' + email, 5, 3600e3) || !await limit(env.DB, 'start:ip:' + ip, 20, 3600e3)) return fail(429, 'Too many sign-in emails. Please wait an hour and try again.');
+  const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, '0'), token = rand(24);
+  await env.DB.prepare('INSERT INTO login_codes(email,code_hash,link_hash,expires,tries) VALUES(?1,?2,?3,?4,0) ON CONFLICT(email) DO UPDATE SET code_hash=?2, link_hash=?3, expires=?4, tries=0')
+    .bind(email, await sha(email + ':' + code), await sha(token), Date.now() + CODE_MS).run();
+  const site = (env.SITE_URL || new URL(req.url).origin).replace(/\/$/, '');
+  const link = `${site}/api/auth/link?e=${encodeURIComponent(email)}&t=${token}`;
+  if (!await sendMail(env, email, code, link)) return fail(503, 'Email sign-in isn\'t switched on yet. Please try again later.');
+  return json({ ok: true });
+}
+
+async function startSession(env, email) {
+  const now = Date.now();
+  await env.DB.prepare('DELETE FROM login_codes WHERE email=?1').bind(email).run();
+  let u = await env.DB.prepare('SELECT id FROM users WHERE email=?1').bind(email).first();
+  if (!u) { u = { id: 'u' + rand(12).replace(/[-_]/g, 'x') }; await env.DB.prepare('INSERT INTO users(id,email,created_at,last_login) VALUES(?1,?2,?3,?3)').bind(u.id, email, now).run(); }
+  else await env.DB.prepare('UPDATE users SET last_login=?2 WHERE id=?1').bind(u.id, now).run();
+  const sid = rand(32);
+  await env.DB.prepare('INSERT INTO sessions(hash,user_id,expires) VALUES(?1,?2,?3)').bind(await sha(sid), u.id, now + SESSION_MS).run();
+  return `${COOKIE}=${sid}; Path=/; Max-Age=${SESSION_MS / 1000}; HttpOnly; Secure; SameSite=Lax`;
+}
+
+async function checkCode(env, email, field, value) {
+  const row = await env.DB.prepare('SELECT * FROM login_codes WHERE email=?1').bind(email).first();
+  if (!row || row.expires < Date.now() || row.tries >= MAX_TRIES) return 'expired';
+  if (sameStr(row[field], value)) return 'ok';
+  await env.DB.prepare('UPDATE login_codes SET tries=tries+1 WHERE email=?1').bind(email).run();
+  return 'wrong';
+}
+
+async function authVerify(env, body) {
+  const email = String(body.email || '').trim().toLowerCase(), code = String(body.code || '').replace(/\D/g, '');
+  if (!EMAIL_RE.test(email) || code.length !== 6) return fail(400, 'Enter the 6-digit code from the email.');
+  const r = await checkCode(env, email, 'code_hash', await sha(email + ':' + code));
+  if (r === 'expired') return fail(400, 'That code has expired or been tried too many times. Ask for a new one.');
+  if (r === 'wrong') return fail(400, 'That code isn\'t right. Check the email and try again.');
+  return json({ ok: true }, 200, { 'set-cookie': await startSession(env, email) });
+}
+
+async function authLink(env, url) {
+  const email = String(url.searchParams.get('e') || '').toLowerCase(), t = String(url.searchParams.get('t') || '');
+  const back = (hash, cookie) => new Response(null, { status: 302, headers: { location: '/' + hash, 'cache-control': 'no-store', ...(cookie ? { 'set-cookie': cookie } : {}) } });
+  if (!EMAIL_RE.test(email) || !t) return back('#signin-expired');
+  if (await checkCode(env, email, 'link_hash', await sha(t)) !== 'ok') return back('#signin-expired');
+  return back('#me', await startSession(env, email));
+}
+
+async function logout(req, env) {
+  const m = (req.headers.get('cookie') || '').match(new RegExp(COOKIE + '=([A-Za-z0-9_-]{20,})'));
+  if (m) await env.DB.prepare('DELETE FROM sessions WHERE hash=?1').bind(await sha(m[1])).run();
+  return json({ ok: true }, 200, { 'set-cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` });
+}
+
+// ---------- data ----------
+export async function sync(env, me, since) {
+  const lv = levelOf(me), colls = Object.keys(RULES).filter(k => !k.includes('/') && lv >= RANK[RULES[k][0]]);
+  const own = me ? Object.keys(RULES).filter(k => k.endsWith('/{self}') && !colls.includes(k.split('/')[0])).map(k => k.split('/')[0] + '/' + me.id) : [];
+  const q = `SELECT path, data, t, del FROM docs WHERE t > ?1 AND (coll IN (${colls.map(() => '?').join(',') || "''"}) OR path IN (${own.map(() => '?').join(',') || "''"})) ORDER BY t LIMIT 5000`;
+  const { results } = await env.DB.prepare(q).bind(since, ...colls, ...own).all();
+  return results.map(r => ({ p: r.path, t: r.t, d: r.del ? null : JSON.parse(r.data) }));
+}
+
+async function writeDoc(env, me, body, del) {
+  const path = String(body.p || '');
+  if (!me) return fail(401, 'Sign in first.');
+  if (!allowed(path, 'write', me)) return fail(403, 'You can\'t change that.');
+  if (!await limit(env.DB, 'w:' + me.id, 120, 60e3)) return fail(429, 'Too many changes at once. Please wait a minute.');
+  const data = del ? null : JSON.stringify(body.d ?? null);
+  if (data && data.length > MAX_DOC) return fail(413, 'That\'s too big to save.');
+  const t = Date.now();
+  await env.DB.prepare('INSERT INTO docs(path,coll,data,t,del,by_user) VALUES(?1,?2,?3,?4,?5,?6) ON CONFLICT(path) DO UPDATE SET data=?3, t=?4, del=?5, by_user=?6')
+    .bind(path, path.split('/')[0], data, t, del ? 1 : 0, me.id).run();
+  return json({ ok: true, t });
+}
+
+async function upload(req, env, me) {
+  if (!me) return fail(401, 'Sign in first.');
+  const type = (req.headers.get('content-type') || '').split(';')[0];
+  if (!/^image\/(jpeg|png|webp|gif)$/.test(type)) return fail(415, 'Only photos can be uploaded.');
+  if (!await limit(env.DB, 'up:' + me.id, 30, 3600e3)) return fail(429, 'Too many photos this hour. Please try later.');
+  const buf = new Uint8Array(await req.arrayBuffer());
+  if (!buf.length || buf.length > MAX_FILE) return fail(413, 'That photo is too big.');
+  const id = 'f' + rand(12).replace(/[-_]/g, 'x');
+  await env.DB.prepare('INSERT INTO files(id,owner,type,data,created_at) VALUES(?1,?2,?3,?4,?5)').bind(id, me.id, type, buf, Date.now()).run();
+  return json({ ok: true, id, url: '/api/file/' + id });
+}
+
+async function getFile(env, id) {
+  const row = /^f[A-Za-z0-9]{10,20}$/.test(id) && await env.DB.prepare('SELECT type, data FROM files WHERE id=?1').bind(id).first();
+  if (!row) return new Response('Not found', { status: 404 });
+  return new Response(new Uint8Array(row.data), { headers: { 'content-type': row.type, 'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' } });
+}
+
+// ---------- router ----------
+function sameOrigin(req) {
+  if (req.headers.get('x-magpye') !== '1') return false;
+  const o = req.headers.get('origin');
+  return !o || o === new URL(req.url).origin;
+}
+
+export async function handleApi(req, env) {
+  const url = new URL(req.url), p = url.pathname, method = req.method;
+  if (!env.DB) return fail(503, 'The database isn\'t connected yet.');
+  try {
+    if (method === 'GET' && p === '/api/auth/link') return authLink(env, url);
+    if (method === 'GET' && p.startsWith('/api/file/')) return getFile(env, p.slice(10));
+    if (method !== 'GET' && !sameOrigin(req)) return fail(403, 'Request refused.');
+    const me = await whoAmI(req, env);
+    if (method === 'GET' && p === '/api/me') return json(me ? { ok: true, signedIn: true, id: me.id, email: me.email, admin: me.admin, owner: me.owner } : { ok: true, signedIn: false });
+    if (method === 'GET' && p === '/api/sync') { const since = Math.max(0, +url.searchParams.get('since') || 0); return json({ ok: true, now: Date.now(), docs: await sync(env, me, since) }); }
+    if (method === 'POST' && p === '/api/file') return upload(req, env, me);
+    const body = method === 'GET' ? {} : await req.json().catch(() => ({}));
+    if (method === 'POST' && p === '/api/auth/start') return authStart(req, env, body);
+    if (method === 'POST' && p === '/api/auth/verify') return authVerify(env, body);
+    if (method === 'POST' && p === '/api/auth/logout') return logout(req, env);
+    if (method === 'PUT' && p === '/api/doc') return writeDoc(env, me, body, false);
+    if (method === 'DELETE' && p === '/api/doc') return writeDoc(env, me, body, true);
+    return fail(404, 'Not found.');
+  } catch (e) {
+    console.error('api error', p, e && e.message);
+    return fail(500, 'Something went wrong. Please try again.');
+  }
+}

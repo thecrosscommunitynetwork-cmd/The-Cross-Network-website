@@ -4,9 +4,9 @@
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 
-export function openLocal(file = ':memory:') {
+export function openLocal(file = ':memory:', schemas = ['./schema.sql']) {
   const raw = new DatabaseSync(file);
-  raw.exec(fs.readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
+  for (const f of schemas) raw.exec(fs.readFileSync(new URL(f, import.meta.url), 'utf8'));
   const exec = (sql, args) => {
     const st = raw.prepare(sql);
     if (/\bRETURNING\b/i.test(sql) || /^\s*SELECT/i.test(sql)) { const results = st.all(...args); return { results, success: true, meta: { changes: results.length } }; }

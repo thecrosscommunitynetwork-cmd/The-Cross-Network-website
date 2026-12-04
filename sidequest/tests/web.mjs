@@ -1,0 +1,72 @@
+// Browser test of the website with its real worker and API: signed-out soft lock, email sign-in,
+// joining free, data saved to the database, and sign out. Uses a local SQLite stand-in for D1
+// and catches the sign-in email instead of sending it.
+//   node sidequest/site/build.mjs && DRY_RUN=1 node sidequest/site/deploy.mjs && node sidequest/tests/web.mjs
+import http from 'node:http';
+import { createRequire } from 'node:module';
+import { openLocal } from '../server/d1-local.mjs';
+import worker from '../site/_worker.js';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+const env = { DB: openLocal(':memory:', ['./schema-web.sql']), RESEND_API_KEY: 'test', OWNER_EMAILS: 'boss@example.org' };
+const mail = [];
+const realFetch = globalThis.fetch;
+globalThis.fetch = async (url, opt) => {
+  if (String(url).startsWith('https://api.resend.com/')) { mail.push(JSON.parse(opt.body)); return new Response('{}'); }
+  return realFetch(url, opt);
+};
+
+const srv = http.createServer(async (q, r) => {
+  const chunks = []; for await (const c of q) chunks.push(c);
+  const body = chunks.length ? Buffer.concat(chunks) : undefined;
+  const req = new Request('http://localhost:' + srv.address().port + q.url, { method: q.method, headers: q.headers, body: ['GET', 'HEAD'].includes(q.method) ? undefined : body });
+  const res = await worker.fetch(req, env);
+  const h = {}; res.headers.forEach((v, k) => { h[k] = v; });
+  r.writeHead(res.status, h); r.end(Buffer.from(await res.arrayBuffer()));
+});
+await new Promise(ok => srv.listen(0, ok));
+const BASE = 'http://localhost:' + srv.address().port;
+
+const R = []; const log = (id, ok, msg = '') => { R.push(ok); console.log(ok ? 'PASS' : 'FAIL', id, msg); };
+const b = await chromium.launch();
+const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+const errs = []; p.on('pageerror', e => errs.push(e.message));
+const wait = ms => p.waitForTimeout(ms);
+try {
+  // signed out: the map opens and free places can be tapped (soft lock)
+  await p.goto(BASE + '/#map'); await wait(800);
+  log('signed-out-map', await p.isVisible('#v-map'));
+  await p.evaluate(() => peek('pier')); await wait(200);
+  log('signed-out-free-place', (await p.textContent('#peek')).includes('Wigan Pier'));
+  // locked areas ask to sign in, with the email form
+  await p.goto(BASE + '/#me'); await wait(500);
+  log('signed-out-gate-form', await p.isVisible('#wSignIn'));
+  // sign in with the emailed code
+  await p.fill('#wEmail', 'sam@example.org'); await p.click('#wSend'); await wait(500);
+  log('code-emailed', mail.length === 1 && mail[0].to[0] === 'sam@example.org', mail[0] && mail[0].subject);
+  log('code-step-shown', await p.isVisible('#wCode'));
+  await p.fill('#wCode', '000000'); await p.click('#wVerify'); await wait(300);
+  log('wrong-code-message', (await p.textContent('#wMsg')).includes('isn\'t right'));
+  await p.fill('#wCode', mail[0].subject.slice(0, 6)); await p.click('#wVerify');
+  await p.waitForLoadState('load'); await wait(1200);
+  log('signed-in-join-form', await p.isVisible('#regForm'), await p.url());
+  // join free: saved to the database through the API
+  await p.fill('#rgN', 'Sam'); await p.fill('#rgE', 'sam@example.org'); await p.check('input[name=rgAge][value="16"]'); await p.check('#rgOk');
+  await p.click('#rgGo'); await wait(1200);
+  const me = await (await p.request.get(BASE + '/api/me')).json();
+  const row = await env.DB.prepare('SELECT data FROM docs WHERE path=?1').bind('mem/' + me.id).first();
+  log('join-saved-to-db', !!row && JSON.parse(row.data).age === '16');
+  await p.goto(BASE + '/#me'); await wait(800);
+  log('account-shows-email', (await p.textContent('#memberCard')).includes('Signed in as sam@example.org'));
+  // sign out
+  await p.click('[data-wsignout]'); await p.waitForLoadState('load'); await wait(800);
+  log('signed-out-again', !(await (await p.request.get(BASE + '/api/me')).json()).signedIn);
+  // an expired link says so
+  await p.goto(BASE + '/api/auth/link?e=sam%40example.org&t=nope'); await wait(800);
+  log('expired-link-message', (await p.textContent('#toast')).includes('expired'));
+  log('no-js-errors', errs.length === 0, JSON.stringify(errs.slice(0, 5)));
+} finally {
+  await b.close(); srv.close();
+}
+console.log(`${R.filter(Boolean).length}/${R.length} passed`);
+process.exit(R.every(Boolean) ? 0 : 1);

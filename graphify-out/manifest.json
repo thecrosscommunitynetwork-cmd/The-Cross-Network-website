@@ -3060,9 +3060,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1796405664.1105967,
-    "seen": 1796406185.7984126,
-    "ast_hash": "862ec74c35a281d97823bcee4d144a37",
+    "mtime": 1796406620.303166,
+    "seen": 1796406781.7264886,
+    "ast_hash": "2cfe133e971d674de27c41646add1b22",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -3186,15 +3186,15 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1796399893.6213477,
-    "seen": 1796406185.7878168,
-    "ast_hash": "c8f6c7fde5b52f111b9ba4adf4f671af",
+    "mtime": 1796406538.270341,
+    "seen": 1796406781.7199721,
+    "ast_hash": "1d544c5d60fabe2030d590a8a75018f1",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
-    "mtime": 1796361838.358177,
-    "seen": 1796375155.059797,
-    "ast_hash": "5ced7021205b6b7d24a9589737b19661",
+    "mtime": 1796406623.5287673,
+    "seen": 1796406781.7199736,
+    "ast_hash": "50e96c8564b571370c34ea5f9b24b239",
     "semantic_hash": ""
   },
   "sidequest/site/README.md": {
@@ -3210,9 +3210,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/deploy.mjs": {
-    "mtime": 1796398460.1642742,
-    "seen": 1796398739.7862377,
-    "ast_hash": "7faa40cb4da3659d22729e78feeb0af6",
+    "mtime": 1796406683.2381084,
+    "seen": 1796406781.7199755,
+    "ast_hash": "58d3afc55e9194d36cafbe8c5aa1730e",
     "semantic_hash": ""
   },
   "sidequest/basemap/areas.py": {
@@ -3234,9 +3234,9 @@
     "semantic_hash": ""
   },
   "sidequest/server/d1-local.mjs": {
-    "mtime": 1796393599.4212482,
-    "seen": 1796393732.6122448,
-    "ast_hash": "d54cfa58f95a9e54d89ee7a0d37034a0",
+    "mtime": 1796406670.3797228,
+    "seen": 1796406781.7199037,
+    "ast_hash": "b2b080f0ba21455194efe97f97fe0ec3",
     "semantic_hash": ""
   },
   "sidequest/server/ledger.js": {
@@ -3276,9 +3276,9 @@
     "semantic_hash": ""
   },
   "sidequest/server/README.md": {
-    "mtime": 1796393742.5771654,
-    "seen": 1796395277.5001147,
-    "ast_hash": "4984dcf210ab7acba0d4e7dd11bdb99c",
+    "mtime": 1796406758.188138,
+    "seen": 1796406781.726762,
+    "ast_hash": "329d6ca26cb7cd7d95114b8536664ca0",
     "semantic_hash": ""
   },
   "sidequest/docs/agent-map.html": {
@@ -4215,6 +4215,30 @@
     "mtime": 1796402101.906507,
     "seen": 1796406185.7984824,
     "ast_hash": "3cb57e95b67535fb015bcbe8b2a3881c",
+    "semantic_hash": ""
+  },
+  "sidequest/server/web-api.js": {
+    "mtime": 1796406464.260995,
+    "seen": 1796406781.719968,
+    "ast_hash": "3e9293b4a775a4d8f7d769b73cd66b59",
+    "semantic_hash": ""
+  },
+  "sidequest/server/web-api.test.mjs": {
+    "mtime": 1796406675.6967747,
+    "seen": 1796406781.71997,
+    "ast_hash": "6ce2bf74f97766fd2ede6b22eed7319a",
+    "semantic_hash": ""
+  },
+  "sidequest/site/web-db.js": {
+    "mtime": 1796406490.260053,
+    "seen": 1796406781.7199767,
+    "ast_hash": "59325ac34dd5124a7a72ee69baeee116",
+    "semantic_hash": ""
+  },
+  "sidequest/tests/web.mjs": {
+    "mtime": 1796406734.5640674,
+    "seen": 1796406781.7200236,
+    "ast_hash": "519b71c546589432ea364dbb2bb4c8a8",
     "semantic_hash": ""
   },
   "package-lock.json": {

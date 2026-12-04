@@ -28,7 +28,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const app = fs.readFileSync(path.join(ROOT, 'map.html'), 'utf8');
 const a = app.indexOf('const QUEST=['), b = app.indexOf('\nconst ', app.indexOf('const DEF='));
 const data = {};
-vm.runInNewContext(app.slice(a, b) + ';this.EMAIL=CONTACT_EMAIL;this.QUEST=QUEST;this.POIS=POIS;this.STORIES=STORIES;this.DEF=DEF;this.LOCK_DEF=LOCK_DEF;', data);
+vm.runInNewContext(app.slice(a, b) + '\n;this.EMAIL=CONTACT_EMAIL;this.QUEST=QUEST;this.POIS=POIS;this.STORIES=STORIES;this.DEF=DEF;this.LOCK_DEF=LOCK_DEF;', data);
 const { QUEST, POIS, STORIES, DEF } = data;
 const COMMONS = JSON.parse(app.slice(app.indexOf('/*COMMONS*/') + 11, app.indexOf('/*ENDCOMMONS*/')));
 const EMAIL = process.env.CONTACT_EMAIL || data.EMAIL;
@@ -156,7 +156,10 @@ const put = (f, s) => { files[f] = s; };
   s = s.replace('<a href="#about"><svg', `<a href="/places/"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div>Guide to places<span>Every place on the map, with its story, on one page each</span></div></a>
     <a href="/faq/"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.5"/></svg><div>Questions and answers<span>How it works, points, photos and business listings</span></div></a>
     <a href="#about"><svg`);
+  // website sign-in and database: gives the app the same db/user/assets calls it has inside Claude
+  s = s.replace('</head>', '<script src="/web-db.js"></script>\n</head>');
   put('index.html', s);
+  put('web-db.js', fs.readFileSync(path.join(HERE, 'web-db.js'), 'utf8'));
 }
 
 // 2. places

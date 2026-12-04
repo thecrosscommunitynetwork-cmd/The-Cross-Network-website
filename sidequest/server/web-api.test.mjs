@@ -1,0 +1,161 @@
+// Tests for the website API: email sign-in, sessions, access rules, sync and uploads.
+// Run: node --test sidequest/server/web-api.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { openLocal } from './d1-local.mjs';
+import { handleApi, allowed } from './web-api.js';
+
+const ORIGIN = 'https://themagpyemap.co.uk';
+function setup() {
+  const env = { DB: openLocal(':memory:', ['./schema-web.sql']), RESEND_API_KEY: 'test', OWNER_EMAILS: 'boss@example.org' };
+  const mail = [];
+  globalThis.fetch = async (url, opt) => { mail.push(JSON.parse(opt.body)); return new Response('{}', { status: 200 }); };
+  const call = async (method, p, { body, cookie, headers = {} } = {}) => {
+    const h = { 'x-magpye': '1', origin: ORIGIN, ...headers };
+    if (cookie) h.cookie = cookie;
+    if (body !== undefined && !(body instanceof Uint8Array)) h['content-type'] = 'application/json';
+    const r = await handleApi(new Request(ORIGIN + p, { method, headers: h, body: body === undefined ? undefined : body instanceof Uint8Array ? body : JSON.stringify(body) }), env);
+    const text = await r.text();
+    let j = null; try { j = JSON.parse(text); } catch {}
+    return { status: r.status, j, r, cookie: (r.headers.get('set-cookie') || '').split(';')[0] };
+  };
+  const signIn = async email => {
+    await call('POST', '/api/auth/start', { body: { email } });
+    const code = mail.at(-1).subject.slice(0, 6);
+    return (await call('POST', '/api/auth/verify', { body: { email, code } })).cookie;
+  };
+  return { env, mail, call, signIn };
+}
+
+test('sign-in by code creates a session and /api/me knows who you are', async () => {
+  const { call, mail } = setup();
+  assert.equal((await call('GET', '/api/me')).j.signedIn, false);
+  const s = await call('POST', '/api/auth/start', { body: { email: 'Sam@Example.org' } });
+  assert.equal(s.status, 200);
+  assert.equal(mail.length, 1);
+  assert.deepEqual(mail[0].to, ['sam@example.org']);
+  const code = mail[0].subject.slice(0, 6);
+  assert.match(code, /^\d{6}$/);
+  const v = await call('POST', '/api/auth/verify', { body: { email: 'sam@example.org', code } });
+  assert.equal(v.status, 200);
+  assert.match(v.r.headers.get('set-cookie'), /HttpOnly; Secure; SameSite=Lax/);
+  const me = await call('GET', '/api/me', { cookie: v.cookie });
+  assert.equal(me.j.signedIn, true);
+  assert.equal(me.j.email, 'sam@example.org');
+  assert.equal(me.j.admin, false);
+});
+
+test('a wrong code is refused and five wrong tries lock the code', async () => {
+  const { call, mail } = setup();
+  await call('POST', '/api/auth/start', { body: { email: 'a@example.org' } });
+  const code = mail[0].subject.slice(0, 6), wrong = code === '000000' ? '111111' : '000000';
+  for (let i = 0; i < 5; i++) assert.equal((await call('POST', '/api/auth/verify', { body: { email: 'a@example.org', code: wrong } })).status, 400);
+  const late = await call('POST', '/api/auth/verify', { body: { email: 'a@example.org', code } });
+  assert.equal(late.status, 400);
+  assert.match(late.j.error, /expired/);
+});
+
+test('the one-tap link signs in once, then stops working', async () => {
+  const { call, mail } = setup();
+  await call('POST', '/api/auth/start', { body: { email: 'b@example.org' } });
+  const link = new URL(mail[0].text.match(/https:\S+/)[0]);
+  const first = await call('GET', link.pathname + link.search);
+  assert.equal(first.status, 302);
+  assert.equal(first.r.headers.get('location'), '/#me');
+  assert.match(first.cookie, /^__Host-mm_sid=/);
+  const again = await call('GET', link.pathname + link.search);
+  assert.equal(again.r.headers.get('location'), '/#signin-expired');
+});
+
+test('sign-in emails are rate limited per address', async () => {
+  const { call } = setup();
+  for (let i = 0; i < 5; i++) assert.equal((await call('POST', '/api/auth/start', { body: { email: 'c@example.org' } })).status, 200);
+  assert.equal((await call('POST', '/api/auth/start', { body: { email: 'c@example.org' } })).status, 429);
+});
+
+test('without the email key, sign-in says it is not switched on yet', async () => {
+  const { env, call } = setup();
+  delete env.RESEND_API_KEY;
+  const r = await call('POST', '/api/auth/start', { body: { email: 'd@example.org' } });
+  assert.equal(r.status, 503);
+});
+
+test('requests from other sites are refused', async () => {
+  const { call } = setup();
+  assert.equal((await call('POST', '/api/auth/start', { body: { email: 'e@example.org' }, headers: { 'x-magpye': '' } })).status, 403);
+  assert.equal((await call('POST', '/api/auth/start', { body: { email: 'e@example.org' }, headers: { origin: 'https://evil.example' } })).status, 403);
+});
+
+test('access rules: own docs, admin-only docs and public docs', () => {
+  const user = { id: 'u1', owner: false, admin: false }, admin = { id: 'a1', owner: false, admin: true }, owner = { id: 'o1', owner: true, admin: true };
+  assert.equal(allowed('board/u1', 'write', user), true);
+  assert.equal(allowed('board/u2', 'write', user), false);
+  assert.equal(allowed('board/u2', 'read', null), true);
+  assert.equal(allowed('memb/u1', 'read', user), true);
+  assert.equal(allowed('memb/u1', 'write', user), false);
+  assert.equal(allowed('memb/u1', 'write', admin), true);
+  assert.equal(allowed('flags/u2', 'read', user), false);
+  assert.equal(allowed('staff/a1', 'write', admin), true);
+  assert.equal(allowed('staff/u1', 'write', admin), false);
+  assert.equal(allowed('staff/u1', 'write', owner), true);
+  assert.equal(allowed('staff/u1', 'write', user), false);
+  assert.equal(allowed('prof/u9', 'read', admin), false);
+  assert.equal(allowed('prof/u9', 'read', owner), true);
+  assert.equal(allowed('nope/x', 'read', owner), false);
+  assert.equal(allowed('board/../x', 'read', owner), false);
+});
+
+test('writes, deletes and sync respect who can see what', async () => {
+  const { call, signIn } = setup();
+  const sam = await signIn('sam@example.org'), boss = await signIn('boss@example.org');
+  const samId = (await call('GET', '/api/me', { cookie: sam })).j.id;
+  assert.equal((await call('PUT', '/api/doc', { cookie: sam, body: { p: 'board/' + samId, d: { pts: 10 } } })).status, 200);
+  assert.equal((await call('PUT', '/api/doc', { cookie: sam, body: { p: 'memb/' + samId, d: { on: true } } })).status, 403);
+  assert.equal((await call('PUT', '/api/doc', { cookie: sam, body: { p: 'stats/' + samId, d: { v: [1] } } })).status, 200);
+  assert.equal((await call('PUT', '/api/doc', { cookie: boss, body: { p: 'memb/' + samId, d: { on: true } } })).status, 200);
+  assert.equal((await call('PUT', '/api/doc', { body: { p: 'board/x', d: {} } })).status, 401);
+
+  const guest = (await call('GET', '/api/sync?since=0')).j.docs.map(d => d.p);
+  assert.ok(guest.includes('board/' + samId));
+  assert.ok(!guest.includes('stats/' + samId));
+  const own = (await call('GET', '/api/sync?since=0', { cookie: sam })).j.docs.map(d => d.p);
+  assert.ok(own.includes('stats/' + samId) && own.includes('memb/' + samId));
+  const all = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs.map(d => d.p);
+  assert.ok(all.includes('stats/' + samId));
+
+  const t = (await call('GET', '/api/sync?since=0', { cookie: sam })).j.now;
+  assert.equal((await call('DELETE', '/api/doc', { cookie: sam, body: { p: 'board/' + samId } })).status, 200);
+  const later = (await call('GET', '/api/sync?since=' + (t - 1), { cookie: sam })).j.docs;
+  assert.deepEqual(later.find(d => d.p === 'board/' + samId).d, null);
+});
+
+test('an owner can make someone a moderator, who then gets admin access', async () => {
+  const { call, signIn } = setup();
+  const mod = await signIn('mod@example.org'), boss = await signIn('boss@example.org');
+  const modId = (await call('GET', '/api/me', { cookie: mod })).j.id;
+  assert.equal((await call('GET', '/api/me', { cookie: mod })).j.admin, false);
+  assert.equal((await call('PUT', '/api/doc', { cookie: boss, body: { p: 'staff/' + modId, d: { role: 'moderator' } } })).status, 200);
+  assert.equal((await call('GET', '/api/me', { cookie: mod })).j.admin, true);
+  assert.equal((await call('GET', '/api/me', { cookie: mod })).j.owner, false);
+});
+
+test('photo upload stores the image and serves it back', async () => {
+  const { call, signIn } = setup();
+  const sam = await signIn('sam@example.org');
+  const img = new Uint8Array([0xff, 0xd8, 0xff, 1, 2, 3]);
+  assert.equal((await call('POST', '/api/file', { body: img, headers: { 'content-type': 'image/jpeg' } })).status, 401);
+  const up = await call('POST', '/api/file', { cookie: sam, body: img, headers: { 'content-type': 'image/jpeg' } });
+  assert.equal(up.status, 200);
+  const got = await call('GET', up.j.url);
+  assert.equal(got.status, 200);
+  assert.equal(got.r.headers.get('content-type'), 'image/jpeg');
+  const bad = await call('POST', '/api/file', { cookie: sam, body: img, headers: { 'content-type': 'text/html' } });
+  assert.equal(bad.status, 415);
+});
+
+test('sign out ends the session', async () => {
+  const { call, signIn } = setup();
+  const sam = await signIn('sam@example.org');
+  await call('POST', '/api/auth/logout', { cookie: sam });
+  assert.equal((await call('GET', '/api/me', { cookie: sam })).j.signedIn, false);
+});
