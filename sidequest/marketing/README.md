@@ -210,3 +210,17 @@ Post 3 to 4 times a week on each platform, and reply to every comment within a d
 - **Bio:** Wigan has a hidden side. Explore the map, collect points, share old photos. By The Cross Community Network CIC. 👇 [link]
 - **Profile picture:** the red pin logo. Use the square logo in `templates.html` at 400×400.
 - **Facebook cover:** `fb-cover.png`
+
+## Lessons from creators worth copying
+
+From a viral TikTok demo (a hand-gesture screen HUD, about 1,500 likes and 660 saves):
+- **Show the thing working in the first second.** No intro, no logo. Open on your hand tapping a pin and the card popping up.
+- **Put the maker on camera.** A face behind the product builds trust. Film yourself at the canal holding the phone, with the app over the shot.
+- **Big, burned-in captions** for every line, because most people watch muted.
+- **Build in public.** "I'm building a map of Wigan's hidden history, day 12" gets people following along and coming back.
+- **Saves beat likes.** Make videos worth saving: "5 places in Wigan to visit this weekend" is something people keep.
+
+From a YouTube "build it start to finish" tutorial (14 minutes, 50,000 views):
+- **A clear promise in the title:** "start to finish", "from scratch".
+- **One project, one video**, shown from the first step to the live result.
+- For us, that's an episode like "We mapped every quest site on the Leeds and Liverpool Canal in one day".

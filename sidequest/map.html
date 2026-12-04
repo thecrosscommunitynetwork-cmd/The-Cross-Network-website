@@ -235,6 +235,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
     <a href="#jobs"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg><div>Partner jobs<span>Earn points for printing QR posters, research and site checks</span></div></a>
     <a href="#me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><div>Your account<span>Membership, messages, your posts and the leaderboard</span></div></a>
     <a href="#review" id="revLink" class="hide"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><div>Review queue <b id="revN" class="dot" style="position:static">0</b><span>Approve or reject posts before they go public</span></div></a>
+    <a href="#business"><svg viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v2a3 3 0 0 1-5.3 2 3 3 0 0 1-5.4 0A3 3 0 0 1 4 11zM5 13v7h14v-7M10 20v-4h4v4"/></svg><div>Local businesses<span>Places to eat, shop and stay, and how to list yours</span></div></a>
     <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div>About<span>Who runs this and how to take part safely</span></div></a>
     <a href="#privacy"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div>Privacy policy<span>What we collect, why, and your rights</span></div></a>
   </div>
@@ -257,6 +258,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
   <div class="card" id="memberCard"></div>
   <div id="msgBox"></div>
   <div class="card"><form class="row" id="teamForm"><label for="team" style="width:100%">Explorer or team name</label><input id="team" maxlength="30" style="width:auto;flex:1" placeholder="The Pier Pirates"><button class="btn">Save</button></form><p class="note">Shown on the leaderboard. Use a nickname, not your full name.</p></div>
+  <div id="myBizBox"></div>
   <h2 style="margin-top:24px">Your submissions</h2><div id="mySubs"></div>
   <h2 style="margin-top:24px">Leaderboard</h2><p class="note" id="boardNote"></p>
   <table><thead><tr><th class="n">#</th><th>Explorer</th><th class="n">Places</th><th class="n">Points</th></tr></thead><tbody id="board"></tbody></table>
@@ -279,7 +281,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
   <div class="stat" id="stats"></div>
   <div class="g2"><div class="card"><h3>Waiting for review</h3><div id="dashPend" style="margin-top:8px"></div><a class="btn sm" href="#review" style="margin-top:8px">Open review queue</a></div>
   <div class="card"><h3>Reported photos</h3><div id="dashFlags" style="margin-top:8px"></div><a class="btn sm" href="#review" style="margin-top:8px">Check reports</a></div>
-  <div class="card"><h3>Manage</h3><div class="list" style="margin-top:8px"><a class="btn ghost" href="#members">Members and messages</a><a class="btn ghost" href="#aplaces">Places on the map</a><a class="btn ghost" href="#apages">Page text and heritage stories</a><a class="btn ghost" href="#jobs">Partner jobs</a><a class="btn ghost" href="#compete">Competitions</a><a class="btn ghost" href="#me">Leaderboard</a></div></div></div>
+  <div class="card"><h3>Manage</h3><div class="list" style="margin-top:8px"><a class="btn ghost" href="#members">Members and messages</a><a class="btn ghost" href="#abiz">Businesses and payments</a><a class="btn ghost" href="#aplaces">Places on the map</a><a class="btn ghost" href="#apages">Page text and heritage stories</a><a class="btn ghost" href="#jobs">Partner jobs</a><a class="btn ghost" href="#compete">Competitions</a><a class="btn ghost" href="#me">Leaderboard</a></div></div></div>
 </div></section>
 
 <section id="v-aplaces" class="view hide"><div class="page">
@@ -307,6 +309,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
     <label>Text<textarea id="pgAbout" rows="12" maxlength="6000"></textarea></label><p class="note">Leave a blank line between paragraphs. Start a line with ## to make it a heading.</p></div></details>
    <details class="ed"><summary>Privacy policy</summary><div class="f" style="margin-top:12px">
     <label>Text<textarea id="pgPrivacy" rows="16" maxlength="15000"></textarea></label><p class="note">Leave a blank line between paragraphs. ## makes a heading; start lines with "- " for a list.</p></div></details>
+   <details class="ed"><summary>Local businesses</summary><div class="f" style="margin-top:12px">
+    <label>Business page introduction<textarea id="pgBiz" rows="3" maxlength="500"></textarea></label>
+    <label>Listing terms (one per line)<textarea id="pgBizTerms" rows="8" maxlength="3000"></textarea></label></div></details>
    <details class="ed"><summary>Sharing</summary><div class="f" style="margin-top:12px">
     <label>Link people share<input id="pgShare" maxlength="200" placeholder="https://"></label><p class="note">Used by the Share buttons. Must start with https://. Use your public app or website link once it's live.</p></div></details>
    <details class="ed"><summary>Competition rules</summary><div class="f" style="margin-top:12px"><label>One rule per line<textarea id="pgRules" rows="8" maxlength="3000"></textarea></label></div></details>
@@ -325,6 +330,57 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
   <p class="lede">Everyone who has posted, reacted, reported or scored. Message someone, or suspend an account while you look into a concern.</p>
   <div class="row" style="margin:12px 0"><input id="mQ" placeholder="Search name, email or team" style="max-width:360px"><select id="mF" style="width:auto"><option value="">Everyone</option><option value="susp">Suspended</option><option value="mkt">Agreed to marketing emails</option></select></div>
   <div id="memList"></div>
+</div></section>
+
+<section id="v-business" class="view hide"><div class="page">
+  <a href="#more" class="note">← More</a>
+  <h1 style="margin-top:6px">Local businesses</h1>
+  <p class="lede" id="tBiz"></p>
+  <div class="row" style="margin:14px 0"><input id="bQ" placeholder="Search businesses" style="max-width:320px" aria-label="Search businesses"><select id="bT" style="width:auto" aria-label="Type of business"></select></div>
+  <div id="bizList" class="list"></div>
+  <div class="card" style="margin-top:20px"><h3>List your business</h3><p class="note" style="margin-top:4px">Put your logo, website and a short description on the Wigan Side Quest map and business page, in front of people exploring the town.</p><p style="margin:10px 0"><b>£10 a month</b> or <b>£100 a year</b> (two months free).</p><a class="btn sm" href="#bizjoin">List your business</a></div>
+</div></section>
+
+<section id="v-bizjoin" class="view hide"><div class="page" style="max-width:640px">
+  <a href="#business" class="note">← Local businesses</a>
+  <h1 style="margin-top:6px">List your business</h1>
+  <p class="lede">We check every listing before it goes live. Once it's approved and paid, it appears on the map and the business page.</p>
+  <div id="bzSusp"></div>
+  <form class="f" id="bzForm" style="margin-top:16px" novalidate>
+    <fieldset style="border:1px solid var(--line);border-radius:12px;padding:10px 12px"><legend style="font-weight:600;font-size:14px">Plan</legend>
+      <label class="tick"><input type="radio" name="bplan" value="month" checked> <span><b>£10 a month.</b> Cancel any time.</span></label>
+      <label class="tick"><input type="radio" name="bplan" value="year"> <span><b>£100 a year.</b> Two months free.</span></label></fieldset>
+    <label>Business name<input id="bzName" maxlength="80" required></label>
+    <label>Type of business<select id="bzType"></select></label>
+    <label>Short description <span class="note" id="bzCount" style="font-weight:400">0 / 300</span><textarea id="bzDesc" rows="4" maxlength="300" placeholder="What you do and why people should visit"></textarea></label>
+    <label>Website<input id="bzWeb" maxlength="200" inputmode="url" placeholder="www.yourbusiness.co.uk"></label>
+    <label>Address<input id="bzAddr" maxlength="140" placeholder="Street, town and postcode"></label>
+    <label>Logo<input id="bzLogo" type="file" accept="image/*"><span class="note" style="font-weight:400">A square logo works best. PNG or JPEG.</span></label>
+    <div id="bzLogoPrev"></div>
+    <label class="tick"><input type="checkbox" id="bzHere"> I'm at the business now: put the map pin where I am.</label>
+    <p class="note" style="margin-top:-6px">If not, we'll place the pin from your address.</p>
+    <h3 style="margin-top:8px">Your contact details</h3><p class="note" style="margin-top:-6px">Not shown publicly. We use them about your listing and payments.</p>
+    <label>Your name<input id="bzCN" maxlength="60" autocomplete="name"></label>
+    <label>Email<input id="bzCE" type="email" maxlength="120" autocomplete="email"></label>
+    <label>Phone (optional)<input id="bzCP" type="tel" maxlength="30" autocomplete="tel"></label>
+    <details class="ed"><summary>Listing terms</summary><ul id="tBizTerms" style="padding-left:20px;margin:10px 0 0"></ul></details>
+    <label class="tick"><input type="checkbox" id="bz1"> I own or manage this business, or I'm allowed to list it.</label>
+    <label class="tick"><input type="checkbox" id="bz2"> I agree to the listing terms and the <a href="#privacy">privacy policy</a>.</label>
+    <button class="btn" id="bzGo">Send for approval</button><p class="msg" id="bzMsg" aria-live="polite"></p>
+    <div id="bzPay"></div>
+  </form>
+</div></section>
+
+<section id="v-abiz" class="view hide"><div class="page">
+  <h1>Businesses</h1>
+  <p class="lede">Approve applications, set how long each listing is paid for, and manage live listings. A listing shows on the map until its paid-until date.</p>
+  <details class="ed"><summary>Payments with Stripe</summary><form class="f" id="stForm" style="margin-top:12px">
+    <p class="note">When you're ready, create two Payment Links in your Stripe dashboard: a £10 monthly subscription and a £100 yearly one. Paste them here. Applicants then get a Pay button, and you confirm each payment in Stripe before setting the paid-until date. Until then, applicants are told you'll email them a payment link.</p>
+    <label>Monthly link (£10)<input id="stM" maxlength="200" placeholder="https://buy.stripe.com/..."></label>
+    <label>Yearly link (£100)<input id="stY" maxlength="200" placeholder="https://buy.stripe.com/..."></label>
+    <div class="row"><button class="btn sm">Save payment links</button><span class="msg" id="stMsg"></span></div></form></details>
+  <h2 style="margin-top:20px">Applications</h2><div id="bizApps"></div>
+  <h2 style="margin-top:24px">Listings</h2><div id="bizAll"></div>
 </div></section>
 
 <section id="v-about" class="view hide"><div class="page" style="max-width:720px">
@@ -387,7 +443,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 
 <script>
 {
-const CATS={quest:{n:'Quest sites',c:'#b3261e'},heritage:{n:'Heritage',c:'#8a5a2b'},nature:{n:'Parks & nature',c:'#2f7d4f'},museum:{n:'Museums',c:'#3b5b92'},community:{n:'Suggested by locals',c:'#6b4fa0'}};
+const CATS={quest:{n:'Quest sites',c:'#b3261e'},heritage:{n:'Heritage',c:'#8a5a2b'},nature:{n:'Parks & nature',c:'#2f7d4f'},museum:{n:'Museums',c:'#3b5b92'},community:{n:'Suggested by locals',c:'#6b4fa0'},biz:{n:'Local businesses',c:'#b45309'}};
+const BTYPES=[['food','Food and drink'],['shop','Shops'],['things','Things to do'],['stay','Places to stay'],['service','Services'],['other','Other']];
 const QUEST=[
  {id:'pier',addr:'Wigan Pier Quarter, Wallgate, Wigan',name:'Wigan Pier Basin',lat:53.5426,lng:-2.6418,cat:'quest',il:'canal',pts:150,about:'The canal basin where coal was tipped into barges, now the heart of the Wigan Pier Quarter.'},
  {id:'flashes',addr:'Poolstock and Ince, south of Wigan town centre',name:'Wigan Flashes',lat:53.5288,lng:-2.6262,cat:'quest',il:'water',pts:200,about:'Lakes formed where the ground sank over old coal workings. A Local Nature Reserve rich in birdlife.'},
@@ -415,14 +472,17 @@ const DEF={explore:'Places worth the trip, from quest sites to museums, parks an
  about:"## About Wigan Side Quest\n\nWigan Side Quest is run by The Cross Community Network CIC, which is registered with the Information Commissioner's Office. It turns Wigan's overlooked places into destinations and builds a shared archive of local memories.\n\n## Your data\n\nWhen you share a post we keep your name and email so we can contact you about it. Your email is never shown publicly; only your first name appears with approved posts. You can ask us to remove your posts and details at any time.\n\nEvery post is checked by a person before it appears. Under 16s can only take part with an adult, who gives their name, email and consent.\n\n## Taking part safely\n\nStick to paths, respect wildlife and private land, and take litter home. Never trespass to reach a clue.",
  privacy:"## Privacy policy\n\nLast updated 4 December 2026.\n\n## Who we are\n\nWigan Side Quest is run by The Cross Community Network CIC (\"we\" or \"us\"), a community interest company registered with the Information Commissioner's Office (ICO registration number [add number]). We decide how the information described here is used, which makes us the data controller. You can contact us at [add email address].\n\n## What we collect\n\n- Your account: the sign-in identity the app gives us, so we can link your posts, points, reactions, reports and messages to you.\n- When you share something: your name, your email address, whether you're 16 or over and, for under 16s, the accompanying adult's name, email address and agreement.\n- Your photos and what you write with them.\n- Photo details: when the photo was taken, the camera or phone used and any location saved in the photo. We use these to check that photos are genuine. Only our moderators see the camera and location details: they're removed from the photo before anyone else sees it. You'll see the date and time, and a quick check of whether the photo is suitable.\n- Your location when you collect a quest point, send a photo from a place or suggest a new place.\n- Your reactions, reports, points, team name and messages between you and us.\n- How the app is used, such as which pages and features people use.\n\n## How we use it\n\n- To run the app: show approved posts, keep scores and the leaderboard, and run competitions and partner jobs.\n- To check every post before it appears and to keep the app safe.\n- To monitor how the app is used so we can fix problems, improve it and plan new features.\n- To contact you about your posts, competition entries, partner jobs or your account.\n- To email you news, competitions and future promotions, but only if you tick the box to agree. You can unsubscribe at any time.\n- To use your photo on our social media and in our marketing, credited to your first name, but only if you tick the box to agree.\n\n## Our lawful reasons\n\nUnder UK data protection law we rely on your consent (for marketing emails, for using your photo in marketing, and for an adult's agreement for under 16s), on our legitimate interests in running, protecting and improving a community app, and on our legal obligations and the protection of people's vital interests where there is a safeguarding concern.\n\n## What other people can see\n\nApproved posts show the photo, your first name, what you wrote and the place. Your email address, the adult's details, the photo's camera and location details and your exact location are never shown publicly.\n\n## Inappropriate content and safeguarding\n\nWe remove any photo or post we judge inappropriate. Where something raises a safeguarding, child protection, wellbeing or mental health concern, or may involve a crime, we may pass the content and the relevant details to the appropriate third party, such as the police, the local authority's safeguarding team or a health service. We share only what's needed to keep people safe.\n\n## Account suspension\n\nIf we're looking into a concern, we may suspend your account while the investigation takes place. While it's suspended your account is frozen: you can't post, react, or delete or change your posts and details, so that the information is kept for the investigation. You can still read and browse the rest of the app, so information stays accessible. We'll let you know when the investigation has finished. If you ask us to delete information during an investigation, we'll deal with the request when it ends, as the law allows.\n\n## Who we share information with\n\n- The companies that host the app and store its data and photos for us, who act only on our instructions.\n- The third parties described under \"Inappropriate content and safeguarding\", when needed.\n- We never sell your information.\n\n## How long we keep it\n\n- Approved posts and photos: while they're in the app, or until you ask us to remove them.\n- Rejected or withdrawn submissions: up to 12 months.\n- Our marketing email list: until you unsubscribe.\n- Information about a safeguarding concern or investigation: as long as it's needed and the law requires.\n\n## Children\n\nUnder 16s can take part only with an adult who is with them and who gives their name, email address and agreement.\n\n## Your rights\n\nYou can ask to see the information we hold about you, correct it, delete it, limit or object to how we use it, or get a copy of it. You can withdraw your consent at any time. Contact us at [add email address]. If you're unhappy with how we've handled your information, you can complain to the Information Commissioner's Office at ico.org.uk or on 0303 123 1113.\n\n## Changes to this policy\n\nWe'll update this policy when the app changes and show the date at the top.",
  share:'',
+ biz:'Independent places to eat, drink, shop and stay in and around Wigan. Every listing is checked by us.',
+ bizterms:["Listings cost \u00a310 a month or \u00a3100 a year. The price includes VAT if VAT applies.", "We check every listing before it goes live, and may ask you to change it.", "Your listing shows on the map and the business page while it's paid up. If a payment stops, the listing is hidden until you renew.", "Monthly listings can be cancelled at any time and run to the end of the month you've paid for. We don't refund part months or part years.", "Your logo, words and website must be yours to use, accurate and suitable for all ages.", "We may remove a listing that breaks these terms, misleads people or attracts complaints, and will tell you why.", "Being listed isn't an endorsement by The Cross Community Network CIC."],
  rules:['Each competition runs for one calendar month with its own theme.','Photos must be your own, taken in the Wigan borough during that month.','Every entry is checked before it appears. Entries that break the photo rules are removed.','A judging panel picks the winner for creativity, quality and fit with the theme. This is a competition of skill, not a draw.','Entry is per photo: pay the entry fee, or enter free as a member.','Under 16s may enter only with the adult who is with them agreeing.','The winner is contacted by email and the prize paid within 30 days.']};
 let CONTENT={};
 const txt=k=>typeof CONTENT[k]==='string'&&CONTENT[k].trim()?CONTENT[k]:DEF[k];
+const bizTerms=()=>Array.isArray(CONTENT.bizterms)&&CONTENT.bizterms.length?CONTENT.bizterms.map(String):DEF.bizterms;
 const rules=()=>Array.isArray(CONTENT.rules)&&CONTENT.rules.length?CONTENT.rules.map(String):DEF.rules;
 const ILLOS=['canal','mill','water','woods','park','church','museum','mine','hills'];
 const stories=()=>Array.isArray(CONTENT.stories)&&CONTENT.stories.length?CONTENT.stories.map(x=>({when:String(x.when||''),t:String(x.t||''),il:ILLOS.includes(x.il)?x.il:'park',place:String(x.place||''),img:safeUrl(x.img)?x.img:'',p:Array.isArray(x.p)?x.p.map(String):[]})):STORIES;
 function applyContent(){$('tExplore').textContent=txt('explore');$('tHeritage').textContent=txt('heritage');$('tComp').textContent=txt('comp');
-  $('tRules').innerHTML=rules().map(r=>'<li>'+esc(r)+'</li>').join('');
+  $('tRules').innerHTML=rules().map(r=>'<li>'+esc(r)+'</li>').join('');$('tBiz').textContent=txt('biz');$('tBizTerms').innerHTML=bizTerms().map(r=>'<li>'+esc(r)+'</li>').join('');
   $('tAbout').innerHTML='<a href="#more" class="note">← More</a>'+md(txt('about'))+'<p style="margin-top:20px"><a href="#privacy">Read our privacy policy</a></p>';$('tPrivacy').innerHTML=md(txt('privacy'))}
 function md(t){return String(t).split(/\n\s*\n/).map((b,i)=>{b=b.trim();if(b.startsWith('## '))return '<h'+(i?2:1)+' style="margin:'+(i?'22px':'6px')+' 0 6px">'+esc(b.slice(3).trim())+'</h'+(i?2:1)+'>';const ls=b.split('\n');if(ls.every(l=>/^\s*- /.test(l)))return '<ul>'+ls.map(l=>'<li>'+esc(l.replace(/^\s*- /,''))+'</li>').join('')+'</ul>';return '<p>'+esc(b).replace(/\n/g,'<br>')+'</p>'}).join('')}
 const REACH=80,Z=16,TS=256;
@@ -443,12 +503,16 @@ const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({team:S.team,sta
 
 let db=null,user=null,uid=null,assets=null,isAdmin=false;
 let comps=[],posts=[],jobs=[],reviews={},inbox=[],placeFix={},board=[],extra=[],allSubs=[];
-let rxAll={},myRx={},myFlags=[],allFlags=[],fres={},myMsgs=[],allMsgs={},suspended=null,suspMap={},memFocus=null,storyIdx=-1;
-const layers={quest:true,heritage:true,nature:true,museum:true,community:true,photos:true,jobs:true};
+let biz=[],myBiz=[],allBizApps=[],rxAll={},myRx={},myFlags=[],allFlags=[],fres={},myMsgs=[],allMsgs={},suspended=null,suspMap={},memFocus=null,storyIdx=-1;
+const layers={quest:true,heritage:true,nature:true,museum:true,community:true,photos:true,jobs:true,biz:true};
 const fixd=p=>Object.assign({},p,placeFix[p.id]||{});
 const vis=p=>!p.hidden;
+const todayIso=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const bizLive=b=>!b.hidden&&typeof b.paidUntil==='string'&&b.paidUntil>=todayIso();
+const safeWeb=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+\.[^\s"'<>]+$/.test(u)?u:'';
+const bizPlaces=()=>biz.filter(b=>bizLive(b)&&typeof b.lat==='number'&&typeof b.lng==='number').map(b=>({id:'b-'+b.id,rid:b.id,name:String(b.name||'Business'),about:String(b.desc||''),addr:String(b.addr||''),lat:b.lat,lng:b.lng,img:safeUrl(b.logo)?b.logo:'',web:safeWeb(b.web),btype:b.type,cat:'biz',il:'park'}));
 const quests=()=>QUEST.map(fixd).filter(vis);
-const allPlaces=()=>quests().concat(POIS.map(fixd),extra.map(fixd)).filter(vis);
+const allPlaces=()=>quests().concat(POIS.map(fixd),extra.map(fixd)).filter(vis).concat(bizPlaces());
 const P=id=>allPlaces().find(p=>p.id===id);
 const jobPts=j=>+(j&&(j.pts??j.pay))||0;
 
@@ -468,7 +532,7 @@ function illo(k,seed0){let s=(seed0||1)*7919%2147483647||1;const r=()=>(s=s*1680
   else g+=hill;
   return g+'</svg>'}
 const latestPhoto=id=>{const o=posts.find(x=>x.place===id&&safeUrl(x.img));return o?safeUrl(o.img):''};
-const picFor=(p,i)=>{const u=latestPhoto(p.id)||safeUrl(p.img);return u?'<img src="'+esc(u)+'" alt="" loading="lazy">':illo(p.il||'park',i||p.id.length)};
+const picFor=(p,i)=>{if(p.cat==='biz'){const u=safeUrl(p.img);return u?'<img src="'+esc(u)+'" alt="" loading="lazy" style="object-fit:contain;background:#fff;padding:6px">':illo('park',i||3)}const u=latestPhoto(p.id)||safeUrl(p.img);return u?'<img src="'+esc(u)+'" alt="" loading="lazy">':illo(p.il||'park',i||p.id.length)};
 
 const box=$('mapBox'),svg=$('mapSvg'),pins=$('pins');
 let cx=wx(-2.615),cy=wy(53.531),sc=.55,tiles=null,fitted=false,followed=false,sel=null;
@@ -501,7 +565,7 @@ const qMark=(p,i)=>{const got=S.stamps[p.id];return '<svg width="38" height="46"
 const pMark=p=>'<svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#fff" stroke="'+CATS[p.cat].c+'" stroke-width="3"/><circle cx="13" cy="13" r="4.5" fill="'+CATS[p.cat].c+'"/></svg>';
 function drawPins(){let h='';const lab=sc>.45;
   if(layers.photos&&sc>.4)posts.forEach(o=>{if(typeof o.lat!=='number')return;const [x,y]=toScreen(wx(o.lng),wy(o.lat)),u=safeUrl(o.img);h+='<button class="ph" data-post="'+esc(o.id)+'" style="left:'+x+'px;top:'+y+'px;'+(u?'background-image:url(&quot;'+esc(u)+'&quot;)':'')+'" aria-label="Photo: '+esc(o.title)+'"></button>'});
-  POIS.map(fixd).concat(extra.map(fixd)).filter(vis).forEach(p=>{if(!layers[p.cat]||!CATS[p.cat])return;const [x,y]=toScreen(wx(p.lng),wy(p.lat));h+='<button class="mk poi'+(sel===p.id?' sel':'')+'" data-place="'+p.id+'" style="left:'+x+'px;top:'+y+'px" aria-label="'+esc(p.name)+'">'+pMark(p)+(lab||sel===p.id?'<span class="lb">'+esc(p.name)+'</span>':'')+'</button>'});
+  POIS.map(fixd).concat(extra.map(fixd)).filter(vis).concat(bizPlaces()).forEach(p=>{if(!layers[p.cat]||!CATS[p.cat])return;const [x,y]=toScreen(wx(p.lng),wy(p.lat));h+='<button class="mk poi'+(sel===p.id?' sel':'')+'" data-place="'+p.id+'" style="left:'+x+'px;top:'+y+'px" aria-label="'+esc(p.name)+'">'+pMark(p)+(lab||sel===p.id?'<span class="lb">'+esc(p.name)+'</span>':'')+'</button>'});
   if(layers.jobs)jobs.filter(j=>j.status!=='closed').forEach(j=>{const p=P(j.place);if(!p)return;const [x,y]=toScreen(wx(p.lng),wy(p.lat));h+='<button class="mk" data-job="'+esc(j.id)+'" style="left:'+(x+26)+'px;top:'+(y-14)+'px" aria-label="Partner job: '+esc(j.title)+'"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="1.5" y="1.5" width="23" height="23" rx="7" fill="#14181a" stroke="#fff" stroke-width="2"/><path d="M8 11h10v8H8zM11 11V9h4v2" fill="none" stroke="#fff" stroke-width="1.6"/></svg></button>'});
   if(layers.quest)quests().forEach((p,i)=>{const [x,y]=toScreen(wx(p.lng),wy(p.lat)),near=S.me&&dist(S.me.lat,S.me.lng,p.lat,p.lng)<=REACH;h+='<button class="mk'+(near?' near':'')+(sel===p.id?' sel':'')+'" data-place="'+p.id+'" style="left:'+x+'px;top:'+y+'px" aria-label="'+esc(p.name)+(near?', in reach':'')+'">'+qMark(p,i)+'<span class="lb">'+esc(p.name)+'</span></button>'});
   if(S.me){const [x,y]=toScreen(wx(S.me.lng),wy(S.me.lat));h+='<svg class="me" style="left:'+x+'px;top:'+y+'px" width="64" height="64" viewBox="-32 -32 64 64" aria-hidden="true"><circle class="pulse" r="12" fill="#2a6fdb"/><circle r="10" fill="#2a6fdb" stroke="#fff" stroke-width="3.5"/></svg>'}
@@ -534,7 +598,7 @@ function locate(){if(!navigator.geolocation)return startPlacing('Location isn\'t
   catch(e){startPlacing('Location isn\'t available here. Tap the map to set where you are.')}}
 $('loc').onclick=()=>{if(S.me&&S.me.how==='gps')flyTo(S.me.lat,S.me.lng,1.2);else locate()};
 
-const CH=[['quest','Quests','#b3261e'],['heritage','Heritage','#8a5a2b'],['nature','Nature','#2f7d4f'],['museum','Museums','#3b5b92'],['photos','Photos','#2a6fdb'],['jobs','Jobs','#14181a']];
+const CH=[['quest','Quests','#b3261e'],['heritage','Heritage','#8a5a2b'],['nature','Nature','#2f7d4f'],['museum','Museums','#3b5b92'],['biz','Businesses','#b45309'],['photos','Photos','#2a6fdb'],['jobs','Jobs','#14181a']];
 function drawChips(){$('chips').innerHTML=CH.map(([k,n,c])=>'<button class="chip" data-layer="'+k+'" aria-pressed="'+layers[k]+'"><i style="background:'+c+'"></i>'+n+'</button>').join('')}
 $('chips').onclick=e=>{const b=e.target.closest('[data-layer]');if(!b)return;layers[b.dataset.layer]=!layers[b.dataset.layer];if(b.dataset.layer==='heritage')layers.community=layers.heritage;drawChips();drawMap()};
 
@@ -543,7 +607,7 @@ const dirUrl=p=>'https://www.google.com/maps/dir/?api=1&travelmode=driving&desti
 const appleUrl=p=>'https://maps.apple.com/?dirflg=d&daddr='+p.lat.toFixed(5)+','+p.lng.toFixed(5)+'&q='+encodeURIComponent(p.name);
 function peek(id,keep){const p=P(id);if(!p)return;sel=id;$('sheet').classList.add('hide');const d=distTo(p),isQ=p.cat==='quest',near=isQ&&d!=null&&d<=REACH,got=S.stamps[id];
   $('peek').innerHTML='<div class="im">'+picFor(p)+'</div><div><h3>'+esc(p.name)+'</h3><div class="sub">'+esc(CATS[p.cat].n)+(d!=null?' · '+fmtM(d):'')+'</div>'+(p.addr?'<div class="sub">'+esc(p.addr)+'</div>':'')+'<div class="row">'+
-    (isQ&&!got?'<button class="btn sm" data-collect="'+id+'"'+(near?'':' disabled')+'>Collect +'+p.pts+'</button>':isQ?'<span class="tag done">Collected</span>':'')+'<button class="btn sm ghost" data-open="'+id+'">Details</button><a class="btn sm ghost" href="'+esc(dirUrl(p))+'" target="_blank" rel="noopener">Directions</a></div></div>';
+    (isQ&&!got?'<button class="btn sm" data-collect="'+id+'"'+(near?'':' disabled')+'>Collect +'+p.pts+'</button>':isQ?'<span class="tag done">Collected</span>':'')+'<button class="btn sm ghost" data-open="'+id+'">Details</button><a class="btn sm ghost" href="'+esc(dirUrl(p))+'" target="_blank" rel="noopener">Directions</a>'+(p.web?'<a class="btn sm ghost" href="'+esc(p.web)+'" target="_blank" rel="noopener sponsored">Website</a>':'')+'</div></div>';
   $('peek').classList.remove('hide');if(!keep)drawPins()}
 function closePeek(){if(sel){sel=null;$('peek').classList.add('hide');drawPins()}}
 function sheet(html){$('peek').classList.add('hide');$('sheet').innerHTML='<button class="x" data-close aria-label="Close">×</button>'+html;$('sheet').scrollTop=0;$('sheet').classList.remove('hide')}
@@ -551,8 +615,8 @@ function showPlace(id){const p=P(id);if(!p)return;sel=id;const d=distTo(p),isQ=p
   const ps=posts.filter(o=>o.place===id),js=jobs.filter(j=>j.place===id&&j.status!=='closed'),st=stories().find(s=>s.place===id&&s.p.length);
   sheet('<div class="hero">'+picFor(p)+'</div><div class="in"><div class="row" style="margin-bottom:6px"><span class="tag">'+esc(CATS[p.cat].n)+'</span>'+(isQ?(got?'<span class="tag done">Collected</span>':near?'<span class="tag in">In reach</span>':''):'')+(d!=null?'<span class="tag">'+fmtM(d)+' away</span>':'')+'</div><h2>'+esc(p.name)+'</h2><p>'+esc(p.about||'')+'</p>'+
    '<div class="card" style="margin:10px 0"><div class="note" style="font-weight:700">Address</div><p style="margin:2px 0 8px">'+esc(p.addr||'Address not added yet')+'</p><div class="row"><a class="btn sm" href="'+esc(dirUrl(p))+'" target="_blank" rel="noopener">Driving directions</a><a class="btn sm ghost" href="'+esc(appleUrl(p))+'" target="_blank" rel="noopener">Apple Maps</a><button class="btn sm ghost" data-copyaddr="'+id+'">Copy address</button><span class="note" id="cpMsg"></span></div>'+
-   (isAdmin?'<form class="row" data-addrform="'+id+'" style="margin-top:10px"><label class="hide" for="ad-'+id+'">Full address</label><input id="ad-'+id+'" maxlength="140" placeholder="Full address with postcode" value="'+esc(p.addr||'')+'" style="flex:1;width:auto"><button class="btn sm ghost">Save address</button></form>':'')+'</div>'+
-   '<div class="row" style="margin:12px 0">'+(isQ&&!got?'<button class="btn" data-collect="'+id+'"'+(near?'':' disabled')+'>Collect +'+p.pts+'</button>':'')+'<button class="btn ghost" data-share="'+id+'">Share here</button>'+(isAdmin?'<button class="btn ghost" data-movepin="'+id+'">Move pin here</button>':'')+'</div>'+
+   (isAdmin&&p.cat!=='biz'?'<form class="row" data-addrform="'+id+'" style="margin-top:10px"><label class="hide" for="ad-'+id+'">Full address</label><input id="ad-'+id+'" maxlength="140" placeholder="Full address with postcode" value="'+esc(p.addr||'')+'" style="flex:1;width:auto"><button class="btn sm ghost">Save address</button></form>':'')+'</div>'+
+   '<div class="row" style="margin:12px 0">'+(isQ&&!got?'<button class="btn" data-collect="'+id+'"'+(near?'':' disabled')+'>Collect +'+p.pts+'</button>':'')+(p.web?'<a class="btn" href="'+esc(p.web)+'" target="_blank" rel="noopener sponsored">Visit website</a>':'')+'<button class="btn ghost" data-share="'+id+'">Share here</button>'+(isAdmin&&p.cat!=='biz'?'<button class="btn ghost" data-movepin="'+id+'">Move pin here</button>':'')+'</div>'+
    (isQ&&!got&&!near?'<p class="note">Walk within '+REACH+' m to collect this place.</p>':'')+
    (st?'<div class="card"><div class="note" style="font-weight:700">'+esc(st.when)+'</div><b>'+esc(st.t)+'</b><p class="note">'+esc(st.p[0])+'</p><a href="#heritage" class="note">Read more in Heritage</a></div>':'')+
    '<h3 style="margin-top:16px">Photos and memories</h3>'+(ps.length?'<div class="gal" style="margin-top:8px">'+ps.map(tileHtml).join('')+'</div>':'<p class="note">No approved posts yet. Have a photo of '+esc(p.name)+'? Be the first to share it.</p>')+
@@ -742,6 +806,77 @@ $('storyFile').onchange=async e=>{const f=e.target.files[0],i=storyIdx,m=$('sm-'
 $('bellBtn').onclick=()=>go('me');
 function fitHeader(){const xs=['pts','bellBtn','modeBtn'].map($).filter(el=>el&&el.offsetParent).map(el=>el.getBoundingClientRect().left);if(xs.length)document.documentElement.style.setProperty('--hr',Math.round(innerWidth-Math.min(...xs)+12)+'px')}
 window.addEventListener('resize',fitHeader);new ResizeObserver(fitHeader).observe(document.querySelector('header'));
+const normWeb=u=>{u=String(u||'').trim();if(!u)return '';if(/^http:\/\//i.test(u))u='https://'+u.slice(7);if(!/^https:\/\//i.test(u))u='https://'+u;return safeWeb(u)};
+const stripeUrl=plan=>{const u=plan==='year'?CONTENT.stripeY:CONTENT.stripeM;return typeof u==='string'&&/^https:\/\/(buy|checkout)\.stripe\.com\//.test(u)?u:''};
+const payLink=(a)=>{const u=stripeUrl(a.plan);return u?u+(u.includes('?')?'&':'?')+'prefilled_email='+encodeURIComponent(a.email||'')+'&client_reference_id='+encodeURIComponent(a.k):''};
+const planTxt=p=>p==='year'?'£100 a year':'£10 a month';
+const fmtIso=s=>{const d=dParse(s);return d?d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):''};
+const addPlan=(from,plan)=>{const d=dParse(from)||today();const t=dParse(todayIso());const b=d<t?t:d;const n=new Date(b);if(plan==='year')n.setFullYear(n.getFullYear()+1);else n.setMonth(n.getMonth()+1);return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
+function bizCard(b){const u=safeUrl(b.logo),w=safeWeb(b.web),t=(BTYPES.find(x=>x[0]===b.type)||[,'Business'])[1],onMap=typeof b.lat==='number';
+  return '<div class="item" style="cursor:default;grid-template-columns:88px minmax(0,1fr)"><div class="im" style="background:#fff;border:1px solid var(--line)">'+(u?'<img src="'+esc(u)+'" alt="'+esc(b.name)+' logo" style="object-fit:contain;padding:6px">':'')+'</div><div><b>'+esc(b.name)+'</b><span class="note">'+esc(t)+(b.addr?' · '+esc(b.addr):'')+'</span><p style="margin:6px 0">'+esc(b.desc||'')+'</p><div class="row">'+(w?'<a class="btn sm" href="'+esc(w)+'" target="_blank" rel="noopener sponsored">Visit website</a>':'')+(onMap?'<button class="btn sm ghost" data-goto="b-'+esc(b.id)+'">Show on map</button>':'')+'</div></div></div>'}
+function renderBiz(){const ty=$('bT').value;$('bT').innerHTML='<option value="">All types</option>'+BTYPES.map(([k,n])=>'<option value="'+k+'">'+esc(n)+'</option>').join('');$('bT').value=ty;
+  const q=$('bQ').value.trim().toLowerCase(),list=biz.filter(bizLive).filter(b=>(!ty||b.type===ty)&&(!q||(b.name+' '+b.desc+' '+b.addr).toLowerCase().includes(q))).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+  $('bizList').innerHTML=list.length?list.map(bizCard).join(''):'<p class="note">'+(biz.some(bizLive)?'No businesses match.':'No businesses listed yet. Yours could be the first.')+'</p>'}
+$('bQ').oninput=renderBiz;$('bT').onchange=renderBiz;
+let bzLogo=null;
+function renderBizJoin(){$('bzType').innerHTML=BTYPES.map(([k,n])=>'<option value="'+k+'">'+esc(n)+'</option>').join('');$('bzSusp').innerHTML=frozen()?'<div class="banner">'+esc(FROZEN)+'</div>':''}
+$('bzDesc').oninput=()=>{$('bzCount').textContent=$('bzDesc').value.length+' / 300'};
+$('bzLogo').onchange=e=>{const f=e.target.files[0];bzLogo=null;$('bzLogoPrev').innerHTML='';if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{bzLogo=f;$('bzLogoPrev').innerHTML='<img src="'+u+'" alt="Your logo" style="width:96px;height:96px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px">'};im.onerror=()=>{$('bzLogoPrev').innerHTML='<p class="msg bad">That file couldn\'t be opened as an image.</p>'};im.src=u};
+async function upLogo(file){if(!assets)throw {code:'uploads_unavailable'};const im=new Image(),u=URL.createObjectURL(file);await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});
+  const k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,im.width*k|0);c.height=Math.max(1,im.height*k|0);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  return (await assets.upload(await new Promise(r=>c.toBlob(r,'image/png')))).url}
+$('bzForm').onsubmit=async e=>{e.preventDefault();const m=$('bzMsg'),bad=t=>{m.textContent=t;m.className='msg bad'};$('bzPay').innerHTML='';
+  if(frozen())return bad(FROZEN);const name=$('bzName').value.trim(),desc=$('bzDesc').value.trim(),webIn=$('bzWeb').value.trim(),web=normWeb(webIn),cn=$('bzCN').value.trim(),ce=$('bzCE').value.trim();
+  if(!name)return bad('Add your business name.');if(desc.length<20)return bad('Add a short description (at least 20 characters).');if(webIn&&!web)return bad('Check the website address, for example www.yourbusiness.co.uk');
+  if(!bzLogo)return bad('Add your logo.');if(!cn||!okEmail(ce))return bad('Add your name and a valid email so we can contact you.');if(!$('bz1').checked||!$('bz2').checked)return bad('Please tick both boxes.');
+  if(!db||!uid)return bad('Sending needs the hosted app with sign-in. Nothing was sent.');
+  $('bzGo').disabled=true;m.textContent='Sending…';m.className='msg';
+  try{const logo=await upLogo(bzLogo),here=$('bzHere').checked&&S.me,plan=document.querySelector('input[name=bplan]:checked').value;
+    const a={k:newK('b'),name,type:$('bzType').value,desc:desc.slice(0,300),web,addr:$('bzAddr').value.trim(),logo,plan,lat:here?+S.me.lat.toFixed(6):null,lng:here?+S.me.lng.toFixed(6):null,how:here?S.me.how:'',contact:cn,email:ce,phone:$('bzCP').value.trim(),t:Date.now()};
+    const next=myBiz.concat([a]).slice(-20);await db.doc('bizapps/'+uid).set({apps:next});myBiz=next;
+    $('bzForm').reset();bzLogo=null;$('bzLogoPrev').innerHTML='';$('bzCount').textContent='0 / 300';m.textContent='Thanks! We\'ll check your listing and email you.';m.className='msg ok';
+    const pl=payLink(a);$('bzPay').innerHTML=pl?'<div class="card"><b>Pay for your listing</b><p class="note">'+planTxt(plan)+', paid securely through Stripe. Your listing goes live once it\'s approved and paid.</p><a class="btn" href="'+esc(pl)+'" target="_blank" rel="noopener">Pay '+(plan==='year'?'£100':'£10')+' with Stripe</a></div>':'<div class="card"><p class="note">We\'ll email you a secure payment link once your listing is approved. Nothing is charged until then.</p></div>'
+  }catch(err){bad('Couldn\'t send: '+(err&&(err.code||err.message)||'error')+'. Try again.')}$('bzGo').disabled=false};
+function renderMyBiz(){if(!myBiz.length){$('myBizBox').innerHTML='';return}
+  $('myBizBox').innerHTML='<h2 style="margin-top:24px">Your business listings</h2><div class="list" style="margin-top:8px">'+myBiz.slice().reverse().map(a=>{const r=reviews[a.k],b=biz.find(x=>x.id===a.k),live=b&&bizLive(b),pl=payLink(a);
+    const st=r?.status==='rejected'?'<span class="pill rejected">Not approved</span>'+(r.reason?'<div class="note">'+esc(r.reason)+'</div>':''):b?(live?'<span class="pill approved">Live</span> <span class="note">paid until '+esc(fmtIso(b.paidUntil))+'</span>':'<span class="pill">'+(b.hidden?'Hidden':'Waiting for payment')+'</span>'):'<span class="pill">Waiting for approval</span>';
+    return '<div class="ed" style="margin:0"><b>'+esc(a.name)+'</b> <span class="note">· '+planTxt(a.plan)+'</span><div style="margin-top:6px">'+st+'</div>'+(pl&&r?.status!=='rejected'&&!live?'<a class="btn sm" style="margin-top:8px" href="'+esc(pl)+'" target="_blank" rel="noopener">Pay with Stripe</a>':'')+(live&&pl?'<a class="btn sm ghost" style="margin-top:8px" href="'+esc(pl)+'" target="_blank" rel="noopener">Renew</a>':'')+'</div>'}).join('')+'</div>'}
+function bizStatus(b){if(b.hidden)return '<span class="pill">Hidden</span>';if(!bizLive(b))return '<span class="pill rejected">'+(b.paidUntil?'Expired '+esc(fmtIso(b.paidUntil)):'Not paid yet')+'</span>';const days=Math.round((dParse(b.paidUntil)-dParse(todayIso()))/864e5);return '<span class="pill approved">Live</span> <span class="note">paid until '+esc(fmtIso(b.paidUntil))+(days<=7?' · <b style="color:var(--warn)">renews in '+days+' day'+(days===1?'':'s')+'</b>':'')+'</span>'}
+const bizPosFields=(id,lat,lng)=>'<div class="g2"><label>Latitude<input name="lat" inputmode="decimal" value="'+(typeof lat==='number'?lat.toFixed(6):'')+'"></label><label>Longitude<input name="lng" inputmode="decimal" value="'+(typeof lng==='number'?lng.toFixed(6):'')+'"></label></div><div class="row"><button type="button" class="btn sm ghost" data-bcentre>Use map centre</button><span class="note">Leave blank to list it without a map pin.</span></div>';
+function renderABiz(){$('stM').value=typeof CONTENT.stripeM==='string'?CONTENT.stripeM:'';$('stY').value=typeof CONTENT.stripeY==='string'?CONTENT.stripeY:'';
+  const pend=allBizApps.filter(a=>!reviews[a.k]).sort((a,b)=>a.t-b.t),tyOpts=sel=>BTYPES.map(([k,n])=>'<option value="'+k+'"'+(k===sel?' selected':'')+'>'+esc(n)+'</option>').join('');
+  $('bizApps').innerHTML=pend.length?pend.map(a=>{const k=esc(a.k),u=safeUrl(a.logo);return '<div class="rev"><div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px">'+(u?'<img src="'+esc(u)+'" alt="Logo" style="object-fit:contain;max-height:180px">':'')+'</div><div><span class="tag acc">'+planTxt(a.plan)+'</span><p class="note" style="margin-top:6px">'+esc(new Date(a.t).toLocaleString('en-GB'))+' · '+esc(a.contact)+' · '+esc(a.email)+(a.phone?' · '+esc(a.phone):'')+'</p>'+
+    '<form class="f" data-bapp="'+k+'" style="margin-top:8px"><div class="g2"><label>Name<input name="name" maxlength="80" value="'+esc(a.name)+'"></label><label>Type<select name="type">'+tyOpts(a.type)+'</select></label></div><label>Description<textarea name="desc" rows="3" maxlength="300">'+esc(a.desc)+'</textarea></label><div class="g2"><label>Website<input name="web" maxlength="200" value="'+esc(a.web||'')+'"></label><label>Address<input name="addr" maxlength="140" value="'+esc(a.addr||'')+'"></label></div>'+
+    bizPosFields(a.k,a.lat,a.lng)+(a.lat!=null?'<p class="note">Pin set by the applicant '+(a.how==='gps'?'using GPS':'by tapping the map')+'.</p>':'')+
+    '<label>Paid until<input name="paid" type="date" value="'+addPlan(todayIso(),a.plan)+'"></label><p class="note" style="margin-top:-6px">Set this once you\'ve confirmed the payment in Stripe. A past date approves the listing but keeps it hidden until it\'s paid.</p>'+
+    '<div class="row"><button class="btn sm">Approve and publish</button><select name="why" style="width:auto" aria-label="Reason"><option>Couldn\'t confirm the business</option><option>Not suitable for the app</option><option>Not in the Wigan area</option><option>Duplicate listing</option><option>Payment not received</option></select><button type="button" class="btn sm ghost" data-brej="'+k+'">Reject</button></div><p class="msg" id="bm-'+k+'"></p></form></div></div>'}).join(''):'<p class="note">No applications waiting.</p>';
+  const opn=new Set([...document.querySelectorAll('#bizAll details[open]')].map(d=>d.dataset.k));
+  const all=biz.slice().sort((a,b)=>String(a.paidUntil||'').localeCompare(String(b.paidUntil||'')));
+  $('bizAll').innerHTML=all.length?all.map(b=>{const k=esc(b.id),ap=allBizApps.find(a=>a.k===b.id),u=safeUrl(b.logo);return '<details class="ed" data-k="'+k+'"'+(opn.has(b.id)?' open':'')+'><summary><span>'+esc(b.name)+'</span><span>'+bizStatus(b)+'</span></summary><div style="margin-top:10px">'+
+    (ap?'<p class="note">'+esc(planTxt(ap.plan))+' · '+esc(ap.contact)+' · '+esc(ap.email)+(ap.phone?' · '+esc(ap.phone):'')+'</p>':'')+
+    '<div class="row" style="margin:8px 0">'+(u?'<img src="'+esc(u)+'" alt="Logo" style="width:64px;height:64px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px">':'')+'<button type="button" class="btn sm" data-brenew="'+k+'" data-plan="month">+1 month</button><button type="button" class="btn sm" data-brenew="'+k+'" data-plan="year">+1 year</button><button type="button" class="btn sm ghost" data-bhide="'+k+'">'+(b.hidden?'Show':'Hide')+'</button><button type="button" class="btn sm ghost" data-bdel="'+k+'" style="color:var(--bad)">Delete</button>'+(ap?'<a class="btn sm ghost" href="'+esc('mailto:'+ap.email)+'">Email</a>':'')+'</div>'+
+    '<form class="f" data-bedit="'+k+'"><div class="g2"><label>Name<input name="name" maxlength="80" value="'+esc(b.name)+'"></label><label>Type<select name="type">'+tyOpts(b.type)+'</select></label></div><label>Description<textarea name="desc" rows="3" maxlength="300">'+esc(b.desc||'')+'</textarea></label><div class="g2"><label>Website<input name="web" maxlength="200" value="'+esc(b.web||'')+'"></label><label>Address<input name="addr" maxlength="140" value="'+esc(b.addr||'')+'"></label></div>'+
+    bizPosFields(b.id,b.lat,b.lng)+'<label>Paid until<input name="paid" type="date" value="'+esc(b.paidUntil||'')+'"></label><label>New logo (optional)<input name="logo" type="file" accept="image/*"></label><div class="row"><button class="btn sm">Save changes</button><span class="msg" id="be-'+k+'"></span></div></form></div></details>'}).join(''):'<p class="note">No listings yet.</p>'}
+function bizFormBody(f){const lat=parseFloat(f.lat.value),lng=parseFloat(f.lng.value),pos=f.lat.value.trim()||f.lng.value.trim();
+  if(pos&&!(lat>49&&lat<61&&lng>-9&&lng<3))return {err:'Check the coordinates, or leave both blank.'};
+  const web=normWeb(f.web.value);if(f.web.value.trim()&&!web)return {err:'Check the website address.'};if(!f.name.value.trim())return {err:'Add a name.'};
+  return {name:f.name.value.trim(),type:f.type.value,desc:f.desc.value.trim().slice(0,300),web,addr:f.addr.value.trim(),lat:pos?+lat.toFixed(6):null,lng:pos?+lng.toFixed(6):null,paidUntil:dParse(f.paid.value)?f.paid.value:''}}
+document.addEventListener('submit',async e=>{const fa=e.target.closest('[data-bapp]'),fe=e.target.closest('[data-bedit]');if(!fa&&!fe)return;e.preventDefault();if(!db)return;
+  const f=fa||fe,k=fa?fa.dataset.bapp:fe.dataset.bedit,m=$((fa?'bm-':'be-')+k),body=bizFormBody(f);if(body.err){m.textContent=body.err;m.className='msg bad';return}
+  m.textContent='Saving…';m.className='msg';
+  try{if(fa){const a=allBizApps.find(x=>x.k===k);await db.doc('biz/'+k).set(Object.assign(body,{logo:a.logo,plan:a.plan,hidden:false,t:Date.now()}));await db.doc('reviews/'+k).set({status:'approved',reason:'',t:Date.now()})}
+    else{const b=biz.find(x=>x.id===k),lf=f.logo.files[0];const cur=Object.assign({},b);delete cur.id;if(lf)body.logo=await upLogo(lf);await db.doc('biz/'+k).set(Object.assign(cur,body,{t:Date.now()}))}
+    m.textContent='Saved';m.className='msg ok'}catch(err){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}});
+$('stForm').onsubmit=async e=>{e.preventDefault();const m=$('stMsg'),ok=u=>!u||/^https:\/\/(buy|checkout)\.stripe\.com\//.test(u),M=$('stM').value.trim(),Y=$('stY').value.trim();
+  if(!ok(M)||!ok(Y)){m.textContent='Paste Stripe Payment Links (they start https://buy.stripe.com/).';m.className='msg bad';return}if(!db)return;
+  try{await db.doc('content/site').set(Object.assign({},CONTENT,{stripeM:M,stripeY:Y,t:Date.now()}));CONTENT=Object.assign({},CONTENT,{stripeM:M,stripeY:Y});m.textContent='Saved';m.className='msg ok'}catch(err){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}};
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-brej],[data-brenew],[data-bhide],[data-bdel],[data-bcentre]');if(!t||!db)return;const d=t.dataset;
+  if(d.bcentre!=null){const f=t.closest('form');f.lat.value=ilat(cy).toFixed(6);f.lng.value=ilng(cx).toFixed(6);return}
+  try{if(d.brej){const f=t.closest('form');await db.doc('reviews/'+d.brej).set({status:'rejected',reason:f.why.value,t:Date.now()});return}
+    const b=biz.find(x=>x.id===(d.brenew||d.bhide||d.bdel));if(!b)return;const cur=Object.assign({},b);delete cur.id;
+    if(d.brenew)await db.doc('biz/'+b.id).set(Object.assign(cur,{paidUntil:addPlan(b.paidUntil,d.plan),hidden:false,t:Date.now()}));
+    if(d.bhide)await db.doc('biz/'+b.id).set(Object.assign(cur,{hidden:!b.hidden,t:Date.now()}));
+    if(d.bdel){if(d.sure!=='1'){d.sure='1';t.textContent='Tap again to delete';return}await db.doc('biz/'+b.id).delete()}}catch(err){toast('Couldn\'t save: '+(err.code||'error'))}});
 function renderGallery(){fillSelects();const pl=$('gPlace').value,k=$('gKind').value,q=$('gTag').value.trim().toLowerCase().replace('#','');
   const list=posts.filter(o=>(!pl||o.place===pl)&&(!k||o.kind===k)&&(!q||(o.title+' '+(o.story||'')+' '+(o.tags||[]).join(' ')).toLowerCase().includes(q)));
   $('gal').innerHTML=list.length?list.map(tileHtml).join(''):'<p class="note">'+(posts.length?'Nothing matches that search.':'No approved photos yet. The first ones will appear here once checked.')+'</p>'}
@@ -763,6 +898,7 @@ function renderMe(){$('team').value=S.team||'';const fz=frozen(),live=inbox.filt
     '<p class="note"><b>Coming in the phone app:</b> sign in with Google, Apple or Facebook, push notifications, and monthly membership with free competition entry.</p>';
   const seen=S.seen||0;$('msgBox').innerHTML=myMsgs.length?'<h2 style="margin-top:20px">Messages from the team</h2><div class="msgs">'+myMsgs.slice().reverse().map(x=>'<div'+(x.t>seen?' class="new"':'')+'><span class="note">'+esc(new Date(x.t).toLocaleString('en-GB'))+(x.t>seen?' · <b>New</b>':'')+'</span><br>'+esc(x.text)+'</div>').join('')+'</div>':'';
   if(myMsgs.length&&location.hash==='#me'){const last=Math.max(...myMsgs.map(x=>x.t));if(last>seen){S.seen=last;saveLocal();renderBell()}}
+  renderMyBiz();
   const asked=new Set(myFlags.filter(f=>f.type==='removal').map(f=>f.target));
   $('mySubs').innerHTML=inbox.length?(fz?'<p class="note">Your posts are frozen while your account is suspended.</p>':'')+'<table><thead><tr><th>Post</th><th>Status</th><th></th></tr></thead><tbody>'+inbox.slice().reverse().map(s=>{const r=reviews[s.k],k=esc(s.k),act=fz?'':!r?'<button class="btn sm ghost" data-withdraw="'+k+'">Withdraw</button>':r.status==='approved'&&s.kind!=='job'?(asked.has(s.k)?'<span class="note">Removal requested</span>':'<button class="btn sm ghost" data-askremove="'+k+'">Ask to remove</button>'):'';
     return '<tr><td>'+esc(s.title)+'<div class="note">'+esc(P(s.place)?.name||(s.kind==='place'?'New place':''))+'</div></td><td><span class="pill '+esc(r?.status||'')+'">'+esc(r?.status||'pending')+'</span>'+(r?.reason?'<div class="note">'+esc(r.reason)+'</div>':'')+'</td><td class="n">'+act+'</td></tr>'}).join('')+'</tbody></table>':'<p class="note">Nothing sent yet. Tap "Share a photo or memory" on the map.</p>';
@@ -821,7 +957,7 @@ function setMode(on){setTimeout(()=>typeof fitHeader==='function'&&fitHeader(),0
   $('pubTabs').classList.toggle('hide',ADM);$('admTabs').classList.toggle('hide',!ADM)}
 $('modeBtn').onclick=()=>{setMode(!ADM);go(ADM?'admin':'map')};
 function renderAdmin(){renderFlags();const pend=allSubs.filter(s=>!reviews[s.k]).sort((a,b)=>a.t-b.t),openJ=jobs.filter(j=>j.status!=='closed').length,liveC=comps.filter(c=>compState(c)==='open').length;
-  const st=[['#review',pend.length,'Waiting for review'],['#gallery',posts.length,'Photos live'],['#aplaces',allPlaces().length,'Places on the map'],['#jobs',openJ,'Open partner jobs'],['#compete',liveC,'Competitions open'],['#me',board.length,'Players on the board'],['#review',allFlags.filter(x=>!fres[x.k]).length,'Reports to check'],['#members',members().filter(m=>suspMap[m.id]?.on).length,'Suspended accounts']];
+  const st=[['#review',pend.length,'Waiting for review'],['#gallery',posts.length,'Photos live'],['#aplaces',allPlaces().length,'Places on the map'],['#jobs',openJ,'Open partner jobs'],['#compete',liveC,'Competitions open'],['#me',board.length,'Players on the board'],['#review',allFlags.filter(x=>!fres[x.k]).length,'Reports to check'],['#members',members().filter(m=>suspMap[m.id]?.on).length,'Suspended accounts'],['#abiz',allBizApps.filter(a=>!reviews[a.k]).length,'Business applications'],['#abiz',biz.filter(bizLive).length,'Businesses listed']];
   $('stats').innerHTML=st.map(([h,n,l])=>'<a href="'+h+'"><b>'+n+'</b><span>'+l+'</span></a>').join('');
   $('dashPend').innerHTML=pend.length?pend.slice(0,4).map(s=>'<p style="margin:4px 0"><b>'+esc(s.title)+'</b> <span class="note">· '+esc(KIND[s.kind]||s.kind)+' · '+esc(new Date(s.t).toLocaleDateString('en-GB'))+'</span></p>').join(''):'<p class="note">All caught up.</p>';
   $('revDot').textContent=pend.length;$('revDot').classList.toggle('hide',!pend.length)}
@@ -860,24 +996,24 @@ function storyEd(){$('pgStories').innerHTML=pgStories.map((x,i)=>'<div class="ed
   '<div class="row" style="margin-top:8px">'+(safeUrl(x.img)?'<img src="'+esc(x.img)+'" alt="" style="width:96px;height:60px;object-fit:cover;border-radius:8px"><button type="button" class="btn sm ghost" data-simg="'+i+'">Remove photo</button>':'<span class="note">No photo: the illustration is shown.</span>')+'<label class="btn sm ghost" style="display:inline-flex;cursor:pointer">'+(safeUrl(x.img)?'Change photo':'Add a photo')+'<input type="file" accept="image/*" data-sup="'+i+'" class="hide"></label><span class="msg" id="sup-'+i+'"></span></div>'+
   '<label style="margin-top:8px;display:grid;gap:5px">Story (blank line between paragraphs)<textarea data-sf="p" data-i="'+i+'" rows="5" maxlength="3000">'+esc(x.p.join('\n\n'))+'</textarea></label>'+
   '<div class="row" style="margin-top:8px"><button type="button" class="btn sm ghost" data-smove="'+i+'"'+(i?'':' disabled')+'>Move up</button><button type="button" class="btn sm ghost" data-sdel="'+i+'" style="color:var(--bad)">Remove</button></div></div>').join('')}
-function renderAPages(){$('pgExplore').value=txt('explore');$('pgHeritage').value=txt('heritage');$('pgComp').value=txt('comp');$('pgAbout').value=txt('about');$('pgPrivacy').value=txt('privacy');$('pgShare').value=typeof CONTENT.share==='string'?CONTENT.share:'';$('pgRules').value=rules().join('\n');pgStories=stories().map(x=>Object.assign({},x,{p:x.p.slice()}));storyEd()}
+function renderAPages(){$('pgExplore').value=txt('explore');$('pgHeritage').value=txt('heritage');$('pgComp').value=txt('comp');$('pgAbout').value=txt('about');$('pgBiz').value=txt('biz');$('pgBizTerms').value=bizTerms().join('\n');$('pgPrivacy').value=txt('privacy');$('pgShare').value=typeof CONTENT.share==='string'?CONTENT.share:'';$('pgRules').value=rules().join('\n');pgStories=stories().map(x=>Object.assign({},x,{p:x.p.slice()}));storyEd()}
 $('pgStories').addEventListener('input',e=>{const el=e.target,i=+el.dataset.i,f=el.dataset.sf;if(!f||!pgStories[i])return;pgStories[i][f]=f==='p'?el.value.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean):el.value});
 $('pgStories').addEventListener('click',e=>{const m=e.target.closest('[data-smove]'),d=e.target.closest('[data-sdel]');if(m){const i=+m.dataset.smove;[pgStories[i-1],pgStories[i]]=[pgStories[i],pgStories[i-1]];storyEd()}if(d){pgStories.splice(+d.dataset.sdel,1);storyEd()}});
 $('pgStories').addEventListener('change',async e=>{const el=e.target.closest('[data-sup]');if(!el||!el.files[0])return;const i=+el.dataset.sup,m=$('sup-'+i);m.textContent='Uploading…';m.className='msg';
   try{pgStories[i].img=await upImg(el.files[0]);storyEd();const m2=$('sup-'+i);m2.textContent='Added. Save all changes to publish.';m2.className='msg ok'}catch(err){m.textContent='Couldn\'t upload: '+(err&&err.code||'that file isn\'t a photo');m.className='msg bad'}});
 $('pgAdd').onclick=()=>{pgStories.push({when:'',t:'New story',il:'park',place:'',p:[]});storyEd()};
 $('pgForm').onsubmit=async e=>{e.preventDefault();const m=$('pgMsg');if(!db){m.textContent='Saving needs the hosted app.';m.className='msg bad';return}
-  try{await db.doc('content/site').set({explore:$('pgExplore').value.trim(),heritage:$('pgHeritage').value.trim(),comp:$('pgComp').value.trim(),about:$('pgAbout').value.trim(),privacy:$('pgPrivacy').value.trim(),share:/^https:\/\//.test($('pgShare').value.trim())?$('pgShare').value.trim():'',rules:$('pgRules').value.split('\n').map(x=>x.trim()).filter(Boolean),stories:pgStories.filter(x=>x.t.trim()),t:Date.now()});m.textContent='Saved. Live now.';m.className='msg ok'}catch(err){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}};
+  try{await db.doc('content/site').set(Object.assign({},CONTENT,{biz:$('pgBiz').value.trim(),bizterms:$('pgBizTerms').value.split('\n').map(x=>x.trim()).filter(Boolean),explore:$('pgExplore').value.trim(),heritage:$('pgHeritage').value.trim(),comp:$('pgComp').value.trim(),about:$('pgAbout').value.trim(),privacy:$('pgPrivacy').value.trim(),share:/^https:\/\//.test($('pgShare').value.trim())?$('pgShare').value.trim():'',rules:$('pgRules').value.split('\n').map(x=>x.trim()).filter(Boolean),stories:pgStories.filter(x=>x.t.trim()),t:Date.now()}));m.textContent='Saved. Live now.';m.className='msg ok'}catch(err){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}};
 $('pgReset').onclick=async e=>{const b=e.currentTarget;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to restore';return}b.dataset.sure='';b.textContent='Restore original text';if(db)try{await db.doc('content/site').delete();CONTENT={};applyContent();renderAPages();$('pgMsg').textContent='Original text restored.';$('pgMsg').className='msg ok'}catch(err){}};
-const ADMV=['admin','review','aplaces','apages','members'];
-const VIEWS=['map','explore','heritage','compete','gallery','more','jobs','me','review','about','privacy','admin','aplaces','apages','members'],TAB={jobs:'more',me:'more',review:'more',about:'more',privacy:'more',gallery:'more'};
+const ADMV=['admin','review','aplaces','apages','members','abiz'];
+const VIEWS=['map','explore','heritage','compete','gallery','more','jobs','me','review','about','privacy','admin','aplaces','apages','members','business','bizjoin','abiz'],TAB={business:'more',bizjoin:'more',jobs:'more',me:'more',review:'more',about:'more',privacy:'more',gallery:'more'};
 function go(v){if(location.hash!=='#'+v)location.hash=v;else route()}
 function route(){let v=location.hash.slice(1)||'map';if(!VIEWS.includes(v)||(ADMV.includes(v)&&!isAdmin))v='map';
   VIEWS.forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));$('pubTabs').querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(TAB[v]||v)));$('admTabs').querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
   if(v==='admin')renderAdmin();if(v==='aplaces')renderAPlaces();if(v==='apages')renderAPages();
-  if(v==='map')drawMap();if(v==='explore')renderExplore();if(v==='heritage')renderHeritage();if(v==='compete')renderCompete();if(v==='gallery')renderGallery();if(v==='jobs')renderJobs();if(v==='me')renderMe();if(v==='review')renderReview();if(v==='members')renderMembers()}
+  if(v==='map')drawMap();if(v==='explore')renderExplore();if(v==='heritage')renderHeritage();if(v==='compete')renderCompete();if(v==='gallery')renderGallery();if(v==='jobs')renderJobs();if(v==='me')renderMe();if(v==='review')renderReview();if(v==='members')renderMembers();if(v==='business')renderBiz();if(v==='bizjoin')renderBizJoin();if(v==='abiz')renderABiz()}
 window.addEventListener('hashchange',()=>{route();const v=$('v-'+(location.hash.slice(1)||'map'));if(v&&v.id!=='v-map')v.scrollTop=0});
-function refresh(){score();pushScore();const v=location.hash.slice(1)||'map';if(v==='apages'||v==='aplaces')return;if(v==='members'){if(!$('memList').contains(document.activeElement))renderMembers();return}if(v==='map'){drawMap();if(sel&&!$('peek').classList.contains('hide'))peek(sel,true)}else route()}
+function refresh(){score();pushScore();const v=location.hash.slice(1)||'map';if(v==='apages'||v==='aplaces')return;if(v==='members'){if(!$('memList').contains(document.activeElement))renderMembers();return}if(v==='bizjoin')return;if(v==='abiz'){if(!$('v-abiz').contains(document.activeElement)||document.activeElement===document.body)renderABiz();return}if(v==='map'){drawMap();if(sel&&!$('peek').classList.contains('hide'))peek(sel,true)}else route()}
 
 drawChips();applyContent();route();if(S.me)setMe(S.me.lat,S.me.lng,S.me.how);locate();
 
@@ -895,6 +1031,9 @@ drawChips();applyContent();route();if(S.me)setMe(S.me.lat,S.me.lng,S.me.how);loc
   db.collection('board').orderBy('pts','desc').limit(50).onSnapshot(s=>{board=docs(s);if(location.hash==='#me')renderMe()},()=>{});
   if(uid)db.doc('inbox/'+uid).onSnapshot(d=>{gotInbox=true;inbox=d.exists&&Array.isArray(d.data().subs)?d.data().subs:[];refresh()},()=>{});
   if(isAdmin)db.collection('inbox').limit(1000).onSnapshot(s=>{allSubs=s.docs.filter(d=>d.exists).flatMap(d=>(d.data().subs||[]).map(x=>Object.assign({},x,{owner:d.id})));renderReview();renderAdmin()},()=>{});
+  db.collection('biz').limit(500).onSnapshot(s=>{biz=docs(s).filter(b=>typeof b.name==='string');refresh()},()=>{});
+  if(uid)db.doc('bizapps/'+uid).onSnapshot(d=>{myBiz=d.exists&&Array.isArray(d.data().apps)?d.data().apps:[];if(location.hash==='#me')renderMe()},()=>{});
+  if(isAdmin)db.collection('bizapps').limit(1000).onSnapshot(s=>{allBizApps=s.docs.filter(d=>d.exists).flatMap(d=>(d.data().apps||[]).map(x=>Object.assign({},x,{owner:d.id})));refresh();if(location.hash==='#admin')renderAdmin()},()=>{});
   db.collection('reacts').limit(3000).onSnapshot(s=>{rxAll={};s.docs.filter(d=>d.exists).forEach(d=>{const v=d.data();if(v&&v.r&&typeof v.r==='object')rxAll[d.id]=v.r});myRx=Object.assign({},rxAll[uid]||{});paintRx();if(location.hash==='#members')refresh()},()=>{});
   if(uid){db.doc('flags/'+uid).onSnapshot(d=>{myFlags=d.exists&&Array.isArray(d.data().items)?d.data().items:[];if(location.hash==='#me')renderMe()},()=>{});
     db.doc('msgs/'+uid).onSnapshot(d=>{myMsgs=d.exists&&Array.isArray(d.data().list)?d.data().list.filter(x=>x&&typeof x.text==='string'&&typeof x.t==='number'):[];renderBell();if(location.hash==='#me')renderMe()},()=>{});

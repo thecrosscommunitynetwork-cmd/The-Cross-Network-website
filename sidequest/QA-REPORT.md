@@ -68,3 +68,32 @@ Added:
 **Tests:** `tests/flow.js` now runs 86 checks, all passing.
 - The header was checked at 360, 1000, 1280 and 1440 px wide.
 - Tabs move into the header from 1180 px, and are kept clear of the buttons on the right.
+
+## Follow-up 2: business directory
+
+Added:
+- a **Local businesses** page (More → Local businesses), with search and a type filter
+- business pins on the map, with their own "Businesses" layer chip and a "Website" button
+- a **List your business** form:
+  - plan: £10 a month or £100 a year
+  - name, type, description (300 characters), website, address or map position, logo
+  - contact details, and terms to agree to
+- the applicant's account page shows the status (waiting, live until a date, expired) and a pay or renew link
+- **Admin → Businesses** (from the Dashboard):
+  - where to paste the two Stripe Payment Links
+  - approve or reject applications, setting the paid-until date
+  - +1 month and +1 year renewals, hide, edit, replace logo, delete
+- a listing drops off the map and the page by itself after its paid-until date
+
+**Privacy:** the contact name, email and phone stay in the application, which only admin and the applicant can read. They are never copied into the public listing.
+
+**Website links** must be https. They open in a new tab, marked as sponsored.
+
+**Payments:** there is no Stripe connection in the app. Admin checks the payment in Stripe and sets the paid-until date. The pay link fills in the applicant's email and a reference.
+
+**Tests:** `tests/flow.js` now runs 104 checks, all passing. These include:
+- a bad website being refused
+- other Stripe-looking links being refused
+- no contact details in the public record
+- an expired listing being hidden
+- a renewal starting from today

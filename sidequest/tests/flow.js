@@ -146,7 +146,44 @@ await p.click('[data-askremove]');await p.click('[data-askremove]');await p.wait
 // email opt-in stored
 log('emailOk-field',STORE['inbox/visitor1'].subs.every(x=>'emailOk' in x),'');
 
+
+// ---- businesses
+await as(false,'visitor4');await go('business');log('biz-page-empty',(await p.textContent('#bizList')).includes('first'),'');
+await go('bizjoin');await p.fill('#bzName','Pier Cafe');await p.fill('#bzDesc','Breakfasts and brews by the canal at Wigan Pier.');await p.fill('#bzWeb','not a site');
+await p.setInputFiles('#bzLogo',__dirname+'/photo2.jpg');await p.waitForTimeout(400);await p.fill('#bzCN','Alex Owner');await p.fill('#bzCE','alex@example.org');await p.check('#bz1');await p.check('#bz2');
+await p.click('#bzGo');await p.waitForTimeout(200);log('biz-bad-web',(await p.textContent('#bzMsg')).includes('website'),await p.textContent('#bzMsg'));
+await p.fill('#bzWeb','www.pier-cafe.co.uk');await p.check('#bzHere');await p.check('input[name=bplan][value=year]');await p.click('#bzGo');
+for(let i=0;i<30&&!STORE['bizapps/visitor4'];i++)await p.waitForTimeout(100);await p.waitForTimeout(200);
+const app=STORE['bizapps/visitor4']?.apps?.[0];log('biz-app-saved',!!app&&app.web==='https://www.pier-cafe.co.uk'&&app.plan==='year'&&typeof app.lat==='number',JSON.stringify(app&&{web:app.web,plan:app.plan,lat:app.lat}));
+log('biz-no-stripe-msg',(await p.textContent('#bzPay')).includes('email you a secure payment link'),'');
+await p.screenshot({path:D+'/30-bizjoin.png'});
+await go('me');log('biz-account-waiting',(await p.textContent('#myBizBox')).includes('Waiting for approval'),'');
+// admin approve
+await as(true,'admin1');await go('admin');log('dash-biz-stat',(await p.textContent('#stats')).includes('Business applications'),'');
+await go('abiz');await p.waitForTimeout(300);log('abiz-app-shown',(await p.textContent('#bizApps')).includes('alex@example.org'),'');await p.screenshot({path:D+'/31-abiz.png'});
+await p.click('[data-bapp] button.btn:not(.ghost)');for(let i=0;i<20&&!STORE['biz/'+app.k];i++)await p.waitForTimeout(100);
+const bz=STORE['biz/'+app.k];log('biz-published',!!bz&&bz.paidUntil>new Date().toISOString().slice(0,10)&&!('email' in bz)&&!('contact' in bz),JSON.stringify(bz&&{paid:bz.paidUntil,web:bz.web}));
+// stripe links
+await p.click('#v-abiz details summary');await p.fill('#stM','https://example.com/pay');await p.click('#stForm button');await p.waitForTimeout(200);log('stripe-rejects-non-stripe',(await p.textContent('#stMsg')).includes('Payment Links'),'');
+await p.fill('#stM','https://buy.stripe.com/test_month');await p.fill('#stY','https://buy.stripe.com/test_year');await p.click('#stForm button');await p.waitForTimeout(300);log('stripe-saved',STORE['content/site']?.stripeY==='https://buy.stripe.com/test_year'&&!!STORE['content/site']?.privacy,'');
+// visitor sees listing
+await as(false,'visitor5');await go('business');const bl=await p.textContent('#bizList');log('biz-listed',bl.includes('Pier Cafe'),'');
+log('biz-website-link',(await p.getAttribute('#bizList a[rel~=sponsored]','href'))==='https://www.pier-cafe.co.uk','');await p.screenshot({path:D+'/32-business.png'});
+await go('explore');log('explore-biz-cat',(await p.textContent('#cats')).includes('Local businesses'),'');
+await p.click('#bizList [data-goto]').catch(()=>{});await go('business');await p.click('#bizList [data-goto]');await p.waitForTimeout(500);log('biz-peek-website',!!(await p.$('#peek a[rel~=sponsored]')),'');
+await p.screenshot({path:D+'/33-biz-peek.png'});
+// applicant pay link
+await as(false,'visitor4');await go('me');const href=await p.getAttribute('#myBizBox a','href').catch(()=>null);log('biz-account-live-renew',(await p.textContent('#myBizBox')).includes('Live')&&!!href&&href.startsWith('https://buy.stripe.com/test_year?prefilled_email=alex%40example.org&client_reference_id='),href||'');
+// admin: expire, hide, renew
+await as(true,'admin1');await go('abiz');await p.waitForTimeout(300);await p.click('#bizAll details summary');
+await p.fill('[data-bedit] input[name=paid]','2020-01-01');await p.click('[data-bedit] button.btn:not(.ghost)');for(let i=0;i<20&&STORE['biz/'+app.k].paidUntil!=='2020-01-01';i++)await p.waitForTimeout(100);
+await as(false,'visitor5');await go('business');log('biz-expired-hidden',!(await p.textContent('#bizList')).includes('Pier Cafe'),'');
+await as(true,'admin1');await go('abiz');await p.waitForTimeout(300);await p.click('#bizAll details summary');await p.click('[data-brenew][data-plan=month]');await p.waitForTimeout(400);
+log('biz-renew-from-today',STORE['biz/'+app.k].paidUntil>new Date().toISOString().slice(0,10),STORE['biz/'+app.k].paidUntil);
+await p.click('[data-bhide]');await p.waitForTimeout(400);
+await as(false,'visitor5');await go('business');log('biz-hidden',!(await p.textContent('#bizList')).includes('Pier Cafe'),'');
+
 // desktop
-await p.setViewportSize({width:1280,height:800});await as(true,'admin1');for(const v of ['map','explore','heritage','admin','review','members']){await go(v);await p.screenshot({path:D+'/d-'+v+'.png'})}
+await p.setViewportSize({width:1280,height:800});await as(true,'admin1');for(const v of ['map','explore','heritage','admin','review','members','business','abiz']){await go(v);await p.screenshot({path:D+'/d-'+v+'.png'})}
 log('no-js-errors',errs.length===0,JSON.stringify(errs.slice(0,8)));
 fs.writeFileSync(D+'/results.json',JSON.stringify(R,null,1));await b.close()})();
