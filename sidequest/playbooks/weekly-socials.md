@@ -22,6 +22,7 @@
 5. Check everything against **Done means**, fix anything that fails, then show me the week as one table.
 
 ## Rules
+- Post **only** to The Cross Community Network (Facebook Page ID 420313497842997) and the CIC's own Instagram and TikTok. Never to a personal profile or any other Page. See `../marketing/publishing.md`.
 - Facebook first. Only three platforms.
 - One call to action per post, never three.
 - No member of the public is named, tagged or shown without their agreement. No identifiable child without written consent from a parent.
@@ -36,4 +37,5 @@
 - [ ] Every image named exists in `../marketing/graphics/`, or is clearly marked "to make"
 - [ ] Every number in a post came from me this week
 - [ ] The rules above are all met, checked post by post
+- [ ] Every scheduled post targets The Cross Community Network page, checked against `../marketing/publishing.md`
 - [ ] Ready to post as it is, with no placeholders left
