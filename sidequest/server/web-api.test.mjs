@@ -80,6 +80,14 @@ test('without the email key, sign-in says it is not switched on yet', async () =
   assert.equal(r.status, 503);
 });
 
+test('if the email service refuses, the message says so with its code', async () => {
+  const { call } = setup();
+  globalThis.fetch = async () => new Response('{"message":"nope"}', { status: 403 });
+  const r = await call('POST', '/api/auth/start', { body: { email: 'f@example.org' } });
+  assert.equal(r.status, 502);
+  assert.match(r.j.error, /code 403/);
+});
+
 test('requests from other sites are refused', async () => {
   const { call } = setup();
   assert.equal((await call('POST', '/api/auth/start', { body: { email: 'e@example.org' }, headers: { 'x-magpye': '' } })).status, 403);

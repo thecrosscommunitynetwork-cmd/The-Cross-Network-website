@@ -71,12 +71,13 @@ export function allowed(path, op, me) {
 
 // ---------- sign-in ----------
 async function sendMail(env, to, code, link) {
-  if (!env.RESEND_API_KEY) return false;
+  if (!env.RESEND_API_KEY) return { ok: false, status: 0 };
   const from = env.MAIL_FROM || 'The Magpye Map <signin@themagpyemap.co.uk>';
   const text = `Your sign-in code for The Magpye Map is ${code}\n\nOr tap this link to sign in: ${link}\n\nThe code and link work for 15 minutes. If you didn't ask to sign in, you can ignore this email.\n\nThe Magpye Map is a brand of The Cross Community Network CIC.`;
   const html = `<div style="font-family:Arial,sans-serif;font-size:16px;color:#14181a"><p>Your sign-in code for <b>The Magpye Map</b> is</p><p style="font-size:30px;font-weight:bold;letter-spacing:6px">${code}</p><p><a href="${link}" style="background:#b3261e;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;display:inline-block">Sign in</a></p><p style="color:#555">The code and button work for 15 minutes. If you didn't ask to sign in, you can ignore this email.</p><p style="color:#555;font-size:13px">The Magpye Map is a brand of The Cross Community Network CIC.</p></div>`;
   const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ from, to: [to], subject: `${code} is your Magpye Map sign-in code`, text, html }) });
-  return r.ok;
+  if (!r.ok) console.error('resend refused', r.status, (await r.text().catch(() => '')).slice(0, 300));
+  return { ok: r.ok, status: r.status };
 }
 
 async function authStart(req, env, body) {
@@ -89,7 +90,9 @@ async function authStart(req, env, body) {
     .bind(email, await sha(email + ':' + code), await sha(token), Date.now() + CODE_MS).run();
   const site = (env.SITE_URL || new URL(req.url).origin).replace(/\/$/, '');
   const link = `${site}/api/auth/link?e=${encodeURIComponent(email)}&t=${token}`;
-  if (!await sendMail(env, email, code, link)) return fail(503, 'Email sign-in isn\'t switched on yet. Please try again later.');
+  const sent = await sendMail(env, email, code, link);
+  if (!sent.ok && !sent.status) return fail(503, 'Email sign-in isn\'t switched on yet. Please try again later.');
+  if (!sent.ok) return fail(502, `We couldn't send the email just now (code ${sent.status}). Please try again in a few minutes.`);
   return json({ ok: true });
 }
 
