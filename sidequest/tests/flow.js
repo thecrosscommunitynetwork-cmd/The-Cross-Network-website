@@ -83,6 +83,7 @@ await as(false,'visitor2');await go('gallery');await p.waitForTimeout(400);const
 {const pk=Object.keys(STORE).find(k=>k.startsWith('posts/')&&STORE[k].title==='Pier in 1985');log('approved-uses-chosen-main',!!pk&&STORE[pk].img===globalThis.__mainPick&&STORE[pk].more.length===1,'')}
 log('gallery-shows-approved',g.includes('Pier in 1985'),g.slice(0,120));
 await as(false,'visitor1');await go('me');await p.waitForTimeout(300);
+{const t=await p.textContent('#msgBox');log('approve-notifies-member',t.includes('Pier in 1985')&&t.includes('has been approved'),t.slice(0,140))}
 {const h=await p.getAttribute('#mySubs a.gmap','href').catch(()=>'');log('google-maps-link',/^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=.+Wigan/.test(h||''),h)}
 await as(false,'visitor2');await go('gallery');await p.waitForTimeout(300);
 const leak=JSON.stringify(Object.entries(STORE).filter(([k])=>k.startsWith('posts/')));
@@ -202,12 +203,16 @@ log('editor-save-keeps-photo',!!STORE['content/site'].stories[0].img&&!!STORE['c
 // members: message + suspend visitor1
 await go('members');await p.waitForTimeout(300);const mt=await p.textContent('#memList');log('members-list',mt.includes('visitor1@example.org'),'');
 await p.screenshot({path:D+'/24-members.png'});
-await p.fill('#mt-visitor1','Hi Sam, thanks for the photo of the pier!');await p.click('[data-msend=visitor1]');await p.waitForTimeout(300);
-log('message-saved',STORE['msgs/visitor1']?.list?.length===1,'');
+await p.fill('#mt-visitor1','Hi Sam, thanks for the photo of the pier!');await p.setInputFiles('#mi-visitor1',__dirname+'/photo2.jpg');await p.waitForTimeout(700);
+log('admin-attach-shown',(await p.textContent('#mi-visitor1n')).includes('Photo attached'),await p.textContent('#mi-visitor1n'));
+await p.click('[data-msend=visitor1]');await p.waitForTimeout(300);
+{const l=STORE['msgs/visitor1']?.list||[],x=l[l.length-1]||{};log('message-saved',x.text==='Hi Sam, thanks for the photo of the pier!'&&/^data:image\//.test(x.img||''),JSON.stringify(x).slice(0,80))}
+log('attach-cleared-after-send',!(await p.textContent('#mi-visitor1n')).includes('Photo attached'),'');
 await p.click('[data-susp=visitor1]');await p.click('[data-susp=visitor1]');await p.waitForTimeout(300);log('suspend-saved',STORE['susp/visitor1']?.on===true,'');
 // visitor1 sees bell, message, suspension; blocked from posting and reacting
-await as(false,'visitor1');await go('map');await p.waitForTimeout(300);log('bell-visible',await p.isVisible('#bellBtn'),'');log('bell-unread',(await p.textContent('#bellDot'))==='1','');
-await p.click('#bellBtn');await p.waitForTimeout(400);log('message-shown',(await p.textContent('#msgBox')).includes('thanks for the photo'),'');
+await as(false,'visitor1');await go('map');await p.waitForTimeout(300);log('bell-visible',await p.isVisible('#bellBtn'),'');log('bell-unread',+(await p.textContent('#bellDot'))>=1,await p.textContent('#bellDot'));
+await p.click('#bellBtn');await p.waitForTimeout(400);log('message-shown',(await p.textContent('#msgBox')).includes('thanks for the photo'),'');log('message-photo-shown',!!(await p.$('#msgBox img.mimg')),'');
+log('suspended-cannot-reply',await p.isHidden('#replyCard'),'');
 log('suspended-banner',(await p.textContent('#suspBox')).includes('suspended'),'');log('frozen-no-withdraw',!(await p.$('[data-withdraw],[data-askremove]')),'');
 await p.screenshot({path:D+'/25-me-suspended.png',fullPage:false});
 await go('map');await p.click('#postBtn');await p.waitForTimeout(200);log('form-susp-banner',(await p.textContent('#fSusp')).includes('suspended'),'');
@@ -218,6 +223,29 @@ await go('privacy');log('suspended-can-read',(await p.textContent('#tPrivacy')).
 // lift; reload shows bell no unread
 await as(true,'admin1');await go('members');await p.click('[data-unsusp=visitor1]');await p.waitForTimeout(300);log('unsuspend',!STORE['susp/visitor1'],'');
 await as(false,'visitor1');await go('me');await p.waitForTimeout(300);log('bell-read',(await p.isHidden('#bellDot')),'');
+log('reply-card-shown',await p.isVisible('#replyCard'),'');
+await p.click('#rpGo');log('reply-needs-text',(await p.textContent('#rpM')).includes('Write a message'),'');
+await p.fill('#rpT','Thanks! Here is the other side of the pier.');await p.setInputFiles('#rpF',__dirname+'/photo.jpg');await p.waitForTimeout(700);await p.click('#rpGo');await p.waitForTimeout(300);
+{const l=STORE['reply/visitor1']?.list||[];log('reply-saved',l.length===1&&l[0].text.includes('other side')&&/^data:image\//.test(l[0].img||''),JSON.stringify(l).slice(0,80))}
+{const t=await p.textContent('#msgBox');log('reply-in-thread',t.includes('You')&&t.includes('other side'),'')}
+await as(true,'admin1');await go('admin');await p.waitForTimeout(300);
+{const t=await p.textContent('#stats');log('dash-messages-to-answer',/1\s*Messages to answer/.test(t),'')}
+await p.click('#stats a[data-mf=reply]');await p.waitForTimeout(400);
+{const t=await p.textContent('#memList');log('admin-sees-reply',t.includes('other side')&&t.includes('Sent you a message')&&!t.includes('visitor2@'),t.slice(0,120))}
+log('admin-sees-reply-photo',(await p.$$('#memList .msgs .me img.mimg')).length===1,'');
+await p.selectOption('#mF','');await p.waitForTimeout(200);
+await p.click('#bcCard summary');await p.selectOption('#bcTo','memb');await p.waitForTimeout(100);
+{const want=(await p.evaluate(()=>bcList().length));log('broadcast-count',(await p.textContent('#bcGo')).includes('Send to '+want)&&want>0,await p.textContent('#bcGo'))}
+await p.click('#bcGo');log('broadcast-needs-text',(await p.textContent('#bcM')).includes('Write a message'),'');
+await p.fill('#bcT','Photo walk this Saturday at 10am, meet at the pier!');await p.setInputFiles('#bcF',__dirname+'/photo2.jpg');await p.waitForTimeout(700);
+await p.click('#bcGo');log('broadcast-confirm',(await p.textContent('#bcGo')).includes('Tap again'),'');await p.click('#bcGo');await p.waitForTimeout(800);
+{const got=Object.keys(STORE).filter(k=>k.startsWith('msgs/')&&(STORE[k].list||[]).some(x=>x.text.includes('Photo walk'))).map(k=>k.slice(5));
+ log('broadcast-paid-members',got.includes('visitor1')&&!got.includes('visitor4')&&!got.includes('admin1'),got.join(','));
+ log('broadcast-has-photo',(STORE['msgs/visitor1'].list.slice(-1)[0].img||'').startsWith('data:image/'),'');
+ log('broadcast-result',(await p.textContent('#bcM')).includes('Sent to '+got.length),await p.textContent('#bcM'))}
+{const base=Object.values(STORE).find(v=>v&&Array.isArray(v.subs)&&v.subs.length)?.subs[0];STORE['inbox/visitor5']={subs:[Object.assign({},base,{k:'rjx1',title:'Blurry bridge',t:Date.now()})]};}
+await p.reload();await go('review');await p.waitForTimeout(500);await p.selectOption('#why-rjx1','Poor quality');await p.click('[data-reject=rjx1]');await p.waitForTimeout(400);
+{const l=STORE['msgs/visitor5']?.list||[],x=l[l.length-1]||{};log('decline-notifies-member',x.text&&x.text.includes('Blurry bridge')&&x.text.includes('wasn\'t approved')&&x.text.includes('Poor quality'),(x.text||'').slice(0,120))}
 await as(false,'visitor3');await go('me');await p.waitForTimeout(300);log('askremove-available',!!(await p.$('[data-askremove]')),'');
 await go('map');await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(300);log('commons-visitor-sees-shown',(await p.$$('#sheet .cm')).length===2&&!(await p.$('#sheet [data-cmset]')),'');
 await p.click('#sheet [data-cmload]');await p.waitForTimeout(500);log('commons-loads-on-tap',(await p.$$('#sheet .cmimg img, #sheet .cmimg.fail')).length===2,'');

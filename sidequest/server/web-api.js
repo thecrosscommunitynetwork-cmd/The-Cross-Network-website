@@ -16,6 +16,7 @@ const RULES = {
   reacts: ['view', 'owner'], 'reacts/{self}': ['view', 'interact'],
   flags: ['admin', 'admin'], 'flags/{self}': ['interact', 'interact'], fres: ['admin', 'admin'],
   msgs: ['admin', 'admin'], 'msgs/{self}': ['interact', 'admin'],
+  reply: ['admin', 'admin'], 'reply/{self}': ['interact', 'interact'],
   susp: ['admin', 'admin'], 'susp/{self}': ['interact', 'admin'],
   biz: ['view', 'admin'], bizapps: ['admin', 'admin'], 'bizapps/{self}': ['interact', 'interact'],
   stats: ['admin', 'admin'], 'stats/{self}': ['interact', 'interact'],

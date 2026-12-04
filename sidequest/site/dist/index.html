@@ -249,7 +249,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:30;font-weight:600;font-size:15px;max-width:min(90vw,480px);box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .banner{background:color-mix(in srgb,var(--warn) 14%,var(--bg));border:1px solid var(--warn);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:15px}
 .story .im img{width:100%;height:100%;object-fit:cover;display:block}
-.msgs{display:grid;gap:8px;margin-top:8px}.msgs div{background:var(--sf);border-radius:14px;padding:10px 14px}.msgs .new{border-left:4px solid var(--acc)}
+.msgs{display:grid;gap:8px;margin-top:8px}.msgs div{background:var(--sf);border-radius:14px;padding:10px 14px}.msgs .new{border-left:4px solid var(--acc)}.msgs .me{margin-left:28px;border:1px solid var(--acc);background:transparent}.msgs .tm{margin-right:28px}.mimg{display:block;max-width:220px;max-height:220px;border-radius:10px;margin-top:6px}.pill.wait{background:#fde7c2;color:#6a4100}
 .doc h2{margin:24px 0 6px;font-size:20px}.doc ul{padding-left:20px;margin:6px 0}.doc li{margin:4px 0}
 @keyframes bob{50%{transform:translateY(-5px)}}
 @keyframes pulse{from{r:12;opacity:.6}to{r:30;opacity:0}}
@@ -420,6 +420,7 @@ body.guest #pts{display:none}
   <div id="suspBox"></div>
   <div class="card" id="memberCard"></div>
   <div id="msgBox"></div>
+  <div class="card hide" id="replyCard"><h3>Message the team</h3><p class="note">Ask a question or reply to a message. You can add a photo or screenshot.</p><div class="f" style="margin-top:8px"><label>Your message<textarea id="rpT" rows="3" maxlength="1000"></textarea></label><label>Add a photo or screenshot (optional)<input type="file" id="rpF" accept="image/*" data-att></label><p class="note" id="rpFn"></p><div class="row"><button class="btn sm" type="button" id="rpGo">Send to the team</button></div><p class="msg" id="rpM"></p></div></div>
   <div class="card"><form class="row" id="teamForm"><label for="team" style="width:100%">Explorer or team name</label><input id="team" maxlength="30" style="width:auto;flex:1" placeholder="The Pier Pirates"><button class="btn">Save</button></form><p class="note">Shown on the leaderboard. Use a nickname, not your full name.</p></div>
   <div id="myBizBox"></div>
   <h2 style="margin-top:24px">Your submissions</h2><div id="mySubs"></div>
@@ -501,7 +502,8 @@ body.guest #pts{display:none}
   <h1>Members</h1>
   <p class="lede">Everyone who has joined, posted, reacted, reported or scored. Upgrade someone to a member, message them, or freeze or suspend an account while you look into a concern.</p>
   <p class="note" id="memWho"></p>
-  <div class="row" style="margin:12px 0"><input id="mQ" placeholder="Search name, email or team" style="max-width:360px"><select id="mF" style="width:auto"><option value="">Everyone</option><option value="free">Joined free</option><option value="memb">Paid members</option><option value="staff">Admins and moderators</option><option value="susp">Frozen or suspended</option><option value="mkt">Agreed to marketing emails</option><option value="away">Not online for 14+ days</option></select></div>
+  <div class="row" style="margin:12px 0"><input id="mQ" placeholder="Search name, email or team" style="max-width:360px"><select id="mF" style="width:auto"><option value="">Everyone</option><option value="free">Joined free</option><option value="memb">Paid members</option><option value="staff">Admins and moderators</option><option value="susp">Frozen or suspended</option><option value="mkt">Agreed to marketing emails</option><option value="away">Not online for 14+ days</option><option value="reply">Waiting for your reply</option></select></div>
+  <details class="card" id="bcCard" style="margin:0 0 12px"><summary><b>Message all members</b></summary><div class="f" style="margin-top:10px"><label>Send to<select id="bcTo"><option value="all">Everyone who has joined</option><option value="memb">Paid members only</option><option value="free">Free members only</option></select></label><label>Message<textarea id="bcT" rows="3" maxlength="1000" placeholder="Everyone will see it in their account, with a dot on the bell"></textarea></label><label>Add a photo (optional)<input type="file" id="bcF" accept="image/*" data-att></label><p class="note" id="bcFn"></p><div class="row"><button class="btn sm" type="button" id="bcGo">Send</button></div><p class="msg" id="bcM"></p></div></details>
   <div class="row" id="memCsv" style="margin:0 0 12px"><button type="button" class="btn sm ghost" data-csv="mem">Copy this list for Excel or Google Sheets</button><span class="note">Copies the people shown, so pick "Agreed to marketing emails" first for a mailing list.</span></div>
   <div id="memList"></div>
 </div></section>
@@ -965,7 +967,7 @@ const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({team:S.team,sta
 
 let db=null,user=null,uid=null,assets=null,isAdmin=false;
 let comps=[],posts=[],jobs=[],reviews={},inbox=[],placeFix={},board=[],extra=[],allSubs=[];
-let biz=[],myBiz=[],allBizApps=[],rxAll={},myRx={},myFlags=[],allFlags=[],fres={},myMsgs=[],allMsgs={},suspended=null,suspMap={},memFocus=null,storyIdx=-1;
+let biz=[],myBiz=[],allBizApps=[],rxAll={},myRx={},myFlags=[],allFlags=[],fres={},myMsgs=[],allMsgs={},myReplies=[],allReplies={},attach={},suspended=null,suspMap={},memFocus=null,storyIdx=-1;
 const layers={osm:true,quest:true,heritage:true,nature:true,museum:true,community:true,memorial:true,mining:true,art:true,views:true,camp:true,gems:true,photos:true,jobs:true,biz:true};
 let isMember=false,allMemb={};const lockedCats=()=>Array.isArray(CONTENT.locked)?CONTENT.locked.filter(k=>CATS[k]):LOCK_DEF,isLocked=k=>lockedCats().includes(k);
 // Access tiers. guest: not joined yet (business directory, What's on, business pins). free: joined (plus basic map places and any areas the admin opens).
@@ -1450,24 +1452,44 @@ async function resolveFlag(k,take){const f=allFlags.find(x=>x.k===k),m=$('fm-'+k
   if(take){await db.doc('posts/'+f.target).delete();await db.doc('reviews/'+f.target).set({status:'rejected',reason:f.type==='removal'?'Removed at the sender\'s request':'Taken down after a report',t:Date.now()});
     for(const x of allFlags.filter(x=>x.target===f.target&&!fres[x.k]))await db.doc('fres/'+x.k).set({status:'removed',t:Date.now()})}
   else await db.doc('fres/'+k).set({status:'kept',t:Date.now()})}catch(e){if(m){m.textContent='Couldn\'t save: '+(e.code||'error');m.className='msg bad'}}}
+const MSG_CAP=50,MSG_LEN=1000,BC_BATCH=8;
+const okMsg=x=>!!x&&typeof x.t==='number'&&(typeof x.text==='string'||typeof x.img==='string');
+const cleanMsgs=v=>v&&Array.isArray(v.list)?v.list.filter(okMsg):[];
+function thread(team,mine){return (team||[]).filter(okMsg).map(x=>Object.assign({},x,{me:false})).concat((mine||[]).filter(okMsg).map(x=>Object.assign({},x,{me:true}))).sort((a,b)=>a.t-b.t)}
+const awaitingReply=id=>{const th=thread(allMsgs[id],allReplies[id]);return th.length>0&&th[th.length-1].me};
+function msgItem(x,who,isNew){const im=safeUrl(x.img);return '<div class="'+(x.me?'me':'tm')+(isNew?' new':'')+'"><span class="note">'+esc(who)+' · '+esc(new Date(x.t).toLocaleString('en-GB'))+(isNew?' · <b>New</b>':'')+'</span>'+(x.text?'<br>'+esc(x.text):'')+(im?'<a href="'+esc(im)+'" target="_blank" rel="noopener"><img class="mimg" src="'+esc(im)+'" alt="Attached photo" loading="lazy"></a>':'')+'</div>'}
+async function pushMsg(col,id,item,cur){const ref=db.doc(col+'/'+id);let list=cur||[];if(typeof ref.get==='function'){try{const d=await ref.get();list=d.exists?cleanMsgs(d.data()):[]}catch(e){list=cur||[]}}list=list.concat([item]).slice(-MSG_CAP);await ref.set({list});return list}
+async function teamMsg(id,text,img){const list=await pushMsg('msgs',id,{text:String(text||'').slice(0,MSG_LEN),img:safeUrl(img),t:Date.now()},allMsgs[id]);allMsgs[id]=list;return list}
+async function notifySub(s,how,reason){if(!s||!s.owner)return;const t=String(s.title||'').slice(0,80),r=String(reason||'').trim().slice(0,300);
+  const txt=how==='ok'?'Good news! Your photo "'+t+'" has been approved and is now live on The Magpye Map. Thank you for sharing it.':how==='down'?'Your photo "'+t+'" has been taken down from The Magpye Map.'+(r?' Reason: '+r+'.':'')+' Reply here if you have any questions.':'Sorry, your photo "'+t+'" wasn\'t approved this time.'+(r?' Reason: '+r+'.':'')+' You\'re welcome to send another one.';
+  try{await teamMsg(s.owner,txt,'')}catch(e){console.warn('notify failed',e&&e.code)}}
+const attNote=key=>attach[key]?'Photo attached. <button type="button" class="btn sm ghost" data-unattach="'+esc(key)+'">Remove</button>':'';
+function clearAtt(key){delete attach[key];const i=$(key),n=$(key+'n');if(i)i.value='';if(n){n.innerHTML='';n.className='note'}}
+async function pickImg(input){const key=input.id,n=$(key+'n'),f=input.files&&input.files[0];if(!f)return;n.textContent='Adding photo…';n.className='note';
+  try{attach[key]=await upImg(f);n.innerHTML=attNote(key)}catch(e){delete attach[key];input.value='';n.textContent='Couldn\'t add that photo. Try a JPG or PNG.';n.className='msg bad'}}
+document.addEventListener('change',e=>{const t=e.target.closest('[data-att]');if(t)pickImg(t)});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-unattach]');if(t)clearAtt(t.dataset.unattach)});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-mf]');if(t&&$('mF'))$('mF').value=t.dataset.mf});
+function bcList(){const to=$('bcTo').value;return members().filter(m=>m.id!==uid&&!isStaff(m.id)&&(m.joined||allMemb[m.id]?.on)&&(to!=='memb'||allMemb[m.id]?.on)&&(to!=='free'||!allMemb[m.id]?.on))}
+function bcLabel(){const b=$('bcGo'),n=bcList().length;delete b.dataset.sure;b.textContent='Send to '+n+' '+(n===1?'person':'people')}
 function renderBell(){const n=myMsgs.filter(x=>x.t>(S.seen||0)).length;$('bellBtn').classList.toggle('hide',!myMsgs.length);$('bellDot').textContent=n;$('bellDot').classList.toggle('hide',!n);$('bellBtn').setAttribute('aria-label','Messages from the team'+(n?', '+n+' new':''));fitHeader()}
 function members(){const M={},g=id=>M[id]=M[id]||{id,subs:[],flags:0,rx:0};
   allSubs.forEach(x=>{const m=g(x.owner);m.subs.push(x);if(!m.t||x.t>m.t){m.t=x.t;m.name=x.name;m.email=x.email}if(x.emailOk)m.mkt=true});
   board.forEach(b=>{const m=g(b.id);m.team=b.team;m.pts=b.pts});allFlags.forEach(f=>{const m=g(f.owner);if(f.type==='contact'){if(!m.name&&f.name)m.name=f.name;if(!m.email&&f.email)m.email=f.email}else m.flags++});
   Object.entries(allMem).forEach(([id,x])=>{const m=g(id);m.joined=x.t;m.age=x.age;if(!m.t||x.t>m.t)m.t=x.t});Object.keys(staff).forEach(g);
   Object.values(M).forEach(m=>{const p=allProf[m.id],mm=allMem[m.id];if(p){m.name=p.name||p.first||m.name;m.email=p.email||m.email;m.dob=p.dob||''}if(!isOwner){m.name=(mm&&mm.first)||m.team||'';m.email='';m.dob=''}});
-  Object.keys(suspMap).forEach(g);Object.keys(allMsgs).forEach(g);Object.entries(rxAll).forEach(([id,r])=>g(id).rx=Object.keys(r||{}).length);
+  Object.keys(suspMap).forEach(g);Object.keys(allMsgs).forEach(g);Object.keys(allReplies).forEach(g);Object.entries(rxAll).forEach(([id,r])=>g(id).rx=Object.keys(r||{}).length);
   return Object.values(M).sort((a,b)=>(b.t||0)-(a.t||0))}
-function memShown(){const q=$('mQ').value.trim().toLowerCase(),f=$('mF').value;return members().filter(m=>(!memFocus||m.id===memFocus)&&(!q||[m.name,m.email,m.team].join(' ').toLowerCase().includes(q))&&(f!=='susp'||suspOn(suspMap[m.id]))&&(f!=='mkt'||m.mkt)&&(f!=='staff'||isStaff(m.id))&&(f!=='memb'||allMemb[m.id]?.on)&&(f!=='free'||(m.joined&&!allMemb[m.id]?.on))&&(f!=='away'||isAway(m.id)))}
+function memShown(){const q=$('mQ').value.trim().toLowerCase(),f=$('mF').value;return members().filter(m=>(!memFocus||m.id===memFocus)&&(!q||[m.name,m.email,m.team].join(' ').toLowerCase().includes(q))&&(f!=='susp'||suspOn(suspMap[m.id]))&&(f!=='mkt'||m.mkt)&&(f!=='staff'||isStaff(m.id))&&(f!=='memb'||allMemb[m.id]?.on)&&(f!=='free'||(m.joined&&!allMemb[m.id]?.on))&&(f!=='away'||isAway(m.id))&&(f!=='reply'||awaitingReply(m.id)))}
 function memRows(){return [['Name','Email','Team','Points','Photos sent','Photos live','Reactions','Reports made','Marketing emails OK','Suspended','Status','Last online']].concat(memShown().map(m=>[m.name||'',m.email||'',m.team||'',+m.pts||0,m.subs.length,m.subs.filter(x=>reviews[x.k]?.status==='approved').length,m.rx,m.flags,m.mkt?'Yes':'No',suspOn(suspMap[m.id])?'Yes':'No',allMemb[m.id]?.on?'Paid member':m.joined?'Free':'',seenMap[m.id]?new Date(seenMap[m.id]).toLocaleDateString('en-GB'):'']))}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-csv]');if(!t)return;if(t.dataset.csv==='mem'){if(isOwner)copyTable(memRows(),'members')}else copyTable(bizRows(),'businesses')});
 function renderMembers(){const q=$('mQ').value.trim().toLowerCase(),f=$('mF').value;
-  const list=memShown();$('memCsv').classList.toggle('hide',!isOwner);$('memWho').textContent=isOwner?'You\'re the main admin: you see everyone\'s full name, email and date of birth.':'You\'re a moderator: you see first names only. Full names, emails and dates of birth are only shown to the main admin, to protect people\'s details.';
-  $('memList').innerHTML=(memFocus?'<p><button class="btn sm ghost" data-mall>Show everyone</button></p>':'')+(list.length?list.map(m=>{const id=esc(m.id),su=suspOn(suspMap[m.id]),ap=m.subs.filter(x=>reviews[x.k]?.status==='approved').length,ms=(allMsgs[m.id]||[]).slice(-3);
+  const list=memShown();$('memCsv').classList.toggle('hide',!isOwner);bcLabel();$('memWho').textContent=isOwner?'You\'re the main admin: you see everyone\'s full name, email and date of birth.':'You\'re a moderator: you see first names only. Full names, emails and dates of birth are only shown to the main admin, to protect people\'s details.';
+  $('memList').innerHTML=(memFocus?'<p><button class="btn sm ghost" data-mall>Show everyone</button></p>':'')+(list.length?list.map(m=>{const id=esc(m.id),su=suspOn(suspMap[m.id]),ap=m.subs.filter(x=>reviews[x.k]?.status==='approved').length,th=thread(allMsgs[m.id],allReplies[m.id]).slice(-6),wait=awaitingReply(m.id);
     const sx=suspMap[m.id],st=staff[m.id],prot=isStaff(m.id);
-    return '<div class="ed"><b>'+esc(m.name||'Member '+String(m.id).slice(-4))+'</b> '+(st?'<span class="pill approved">'+(st.role==='owner'?'Main admin':'Moderator')+'</span> ':'')+(su?'<span class="pill rejected">'+(sx.until?'Frozen until '+esc(new Date(sx.until).toLocaleDateString('en-GB')):'Suspended')+'</span>':'')+(allMemb[m.id]?.on?' <span class="pill approved">Paid member</span>':m.joined?' <span class="pill">Free</span>':'')+(isAway(m.id)?' <span class="pill rejected">Not online for '+AWAY_DAYS+'+ days</span>':'')+'<div class="note"><b>Last online: '+esc(agoTxt(seenMap[m.id]))+'</b> · '+(m.email?emH(m.email)+' · ':'')+(m.joined?'Joined '+esc(new Date(m.joined).toLocaleDateString('en-GB'))+(m.age==='u16'?' · <b style="color:var(--bad)">Under 16, supervised</b>':' · 16+')+' · ':'')+(m.dob?'Born '+esc(new Date(m.dob+'T12:00:00').toLocaleDateString('en-GB'))+' (age '+ageOn(m.dob)+') · ':'')+(m.team?'Team '+esc(m.team)+' · ':'')+(+m.pts||0).toLocaleString('en-GB')+' points · '+m.subs.length+' sent, '+ap+' live · '+m.rx+' reactions · '+m.flags+' reports made'+(m.mkt?' · <b>news emails OK</b>':'')+'</div>'+
-      (ms.length?'<div class="msgs">'+ms.map(x=>'<div><span class="note">'+esc(new Date(x.t).toLocaleString('en-GB'))+'</span><br>'+esc(x.text)+'</div>').join('')+'</div>':'')+
-      '<div class="f" style="margin-top:10px"><label>Message<textarea id="mt-'+id+'" rows="2" maxlength="1000" placeholder="They\'ll see it in their account, with a dot on the bell"></textarea></label><div class="row"><button class="btn sm" data-msend="'+id+'">Send message</button>'+(isAway(m.id)?'<button class="btn sm ghost" type="button" data-nudge="'+id+'">Nudge</button>':'')+(m.email&&isOwner?'<a class="btn sm ghost" href="'+esc('mailto:'+m.email)+'">Email</a>':'')+
+    return '<div class="ed"><b>'+esc(m.name||'Member '+String(m.id).slice(-4))+'</b> '+(st?'<span class="pill approved">'+(st.role==='owner'?'Main admin':'Moderator')+'</span> ':'')+(su?'<span class="pill rejected">'+(sx.until?'Frozen until '+esc(new Date(sx.until).toLocaleDateString('en-GB')):'Suspended')+'</span>':'')+(allMemb[m.id]?.on?' <span class="pill approved">Paid member</span>':m.joined?' <span class="pill">Free</span>':'')+(isAway(m.id)?' <span class="pill rejected">Not online for '+AWAY_DAYS+'+ days</span>':'')+(wait?' <span class="pill wait">Sent you a message</span>':'')+'<div class="note"><b>Last online: '+esc(agoTxt(seenMap[m.id]))+'</b> · '+(m.email?emH(m.email)+' · ':'')+(m.joined?'Joined '+esc(new Date(m.joined).toLocaleDateString('en-GB'))+(m.age==='u16'?' · <b style="color:var(--bad)">Under 16, supervised</b>':' · 16+')+' · ':'')+(m.dob?'Born '+esc(new Date(m.dob+'T12:00:00').toLocaleDateString('en-GB'))+' (age '+ageOn(m.dob)+') · ':'')+(m.team?'Team '+esc(m.team)+' · ':'')+(+m.pts||0).toLocaleString('en-GB')+' points · '+m.subs.length+' sent, '+ap+' live · '+m.rx+' reactions · '+m.flags+' reports made'+(m.mkt?' · <b>news emails OK</b>':'')+'</div>'+
+      (th.length?'<div class="msgs">'+th.map(x=>msgItem(x,x.me?(m.name||'Member'):'Team',false)).join('')+'</div>':'')+
+      '<div class="f" style="margin-top:10px"><label>Message<textarea id="mt-'+id+'" rows="2" maxlength="1000" placeholder="They\'ll see it in their account, with a dot on the bell"></textarea></label><label>Add a photo or screenshot (optional)<input type="file" accept="image/*" data-att id="mi-'+id+'"></label><p class="note" id="mi-'+id+'n">'+attNote('mi-'+m.id)+'</p><div class="row"><button class="btn sm" data-msend="'+id+'">Send message</button>'+(isAway(m.id)?'<button class="btn sm ghost" type="button" data-nudge="'+id+'">Nudge</button>':'')+(m.email&&isOwner?'<a class="btn sm ghost" href="'+esc('mailto:'+m.email)+'">Email</a>':'')+
       (allMemb[m.id]?.on?'<button class="btn sm ghost" data-memb="'+id+'" data-on="0">End membership</button>':'<button class="btn sm ghost" data-memb="'+id+'" data-on="1">Upgrade to member</button>')+
       (isOwner&&m.id!==uid&&st?.role!=='owner'?(st?'<button class="btn sm ghost" data-role="'+id+'" data-on="0">Remove moderator</button>':'<button class="btn sm ghost" data-role="'+id+'" data-on="1">Make moderator</button>'):'')+
       (prot?'<span class="note">Admin and moderator accounts can\'t be frozen or suspended.</span>':su?'<button class="btn sm ghost" data-unsusp="'+id+'">'+(sx.until?'Unfreeze':'Lift suspension')+'</button>':'<button class="btn sm ghost" data-freeze="'+id+'">Freeze 7 days</button><button class="btn sm ghost" data-susp="'+id+'" style="color:var(--bad)">Suspend</button>')+'<span class="msg" id="mm-'+id+'"></span></div></div></div>'}).join(''):'<p class="note">No members match.</p>')}
@@ -1489,8 +1511,8 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-rx],
   if(d.ftake||d.fdis){if(d.ftake&&d.sure!=='1'){d.sure='1';t.textContent='Tap again to take down';return}resolveFlag(d.ftake||d.fdis,!!d.ftake);return}
   if(d.mfocus){memFocus=d.mfocus;$('mQ').value='';return}
   if(d.mall!=null){memFocus=null;renderMembers();return}
-  if(d.msend){const id=d.msend,ta=$('mt-'+id),m=$('mm-'+id),text=ta.value.trim();if(!text){m.textContent='Write a message first.';m.className='msg bad';return}
-    try{await db.doc('msgs/'+id).set({list:(allMsgs[id]||[]).concat([{text:text.slice(0,1000),t:Date.now()}]).slice(-50)});ta.value='';m.textContent='Sent';m.className='msg ok'}catch(err){m.textContent='Couldn\'t send: '+(err.code||'error');m.className='msg bad'}return}
+  if(d.msend){const id=d.msend,ta=$('mt-'+id),m=$('mm-'+id),text=ta.value.trim(),img=attach['mi-'+id]||'';if(!text&&!img){m.textContent='Write a message or add a photo first.';m.className='msg bad';return}
+    try{await teamMsg(id,text,img);ta.value='';clearAtt('mi-'+id);m.textContent='Sent';m.className='msg ok'}catch(err){m.textContent='Couldn\'t send: '+(err.code||'error');m.className='msg bad'}return}
   if(d.susp){if(isStaff(d.susp))return;if(d.sure!=='1'){d.sure='1';t.textContent='Tap again to suspend';return}try{await db.doc('susp/'+d.susp).set({on:true,t:Date.now()})}catch(err){}return}
   if(d.unsusp){try{await db.doc('susp/'+d.unsusp).delete()}catch(err){}return}});
 async function upImg(file){if(!assets)throw {code:'uploads_unavailable'};const im=new Image(),u=URL.createObjectURL(file);await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});
@@ -1501,6 +1523,20 @@ async function saveStoryImg(i,url){const m=$('sm-'+i);if(!db)return;try{const li
 $('storyFile').onchange=async e=>{const f=e.target.files[0],i=storyIdx,m=$('sm-'+i);if(!f||i<0)return;if(m){m.textContent='Uploading…';m.className='msg'}
   try{await saveStoryImg(i,await upImg(f))}catch(err){if(m){m.textContent='Couldn\'t upload: '+(err&&err.code||'that file isn\'t a photo');m.className='msg bad'}}};
 $('bellBtn').onclick=()=>go('me');
+$('bcTo').onchange=bcLabel;
+$('bcGo').onclick=async()=>{const b=$('bcGo'),m=$('bcM'),text=$('bcT').value.trim(),img=attach.bcF||'',list=bcList();if(!db||!isAdmin)return;
+  if(!text&&!img){m.textContent='Write a message or add a photo first.';m.className='msg bad';return}
+  if(!list.length){m.textContent='No one to send to yet.';m.className='msg bad';return}
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to send to '+list.length;m.textContent='';return}
+  b.disabled=true;m.textContent='Sending…';m.className='note';let ok=0,bad=0;
+  for(let i=0;i<list.length;i+=BC_BATCH){const r=await Promise.allSettled(list.slice(i,i+BC_BATCH).map(x=>teamMsg(x.id,text,img)));r.forEach(x=>x.status==='fulfilled'?ok++:bad++)}
+  b.disabled=false;bcLabel();if(ok){$('bcT').value='';clearAtt('bcF')}
+  m.textContent='Sent to '+ok+(ok===1?' person':' people')+(bad?'. '+bad+' couldn\'t be sent, please try again.':'.');m.className=bad?'msg bad':'msg ok'};
+$('rpGo').onclick=async()=>{const m=$('rpM'),text=$('rpT').value.trim(),img=attach.rpF||'';if(!db||!uid)return;
+  if(frozen()){m.textContent='Your account is suspended, so you can\'t send messages right now.';m.className='msg bad';return}
+  if(!text&&!img){m.textContent='Write a message or add a photo first.';m.className='msg bad';return}
+  try{myReplies=await pushMsg('reply',uid,{text:text.slice(0,MSG_LEN),img:safeUrl(img),t:Date.now()},myReplies);$('rpT').value='';clearAtt('rpF');m.textContent='Sent. The team will reply here.';m.className='msg ok';renderMe()}
+  catch(e){m.textContent='Couldn\'t send: '+(e.code||'error');m.className='msg bad'}};
 $('homeLink').onclick=e=>{e.preventDefault();try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}location.reload()};
 if(WEB)Promise.resolve(WEB.ready).then(()=>{if(WEB.signedIn)return;document.body.classList.add('guest');const b=$('signBtn');b.classList.remove('hide');b.onclick=()=>openSignIn();fitHeader();
   if(WEB.waitingForCode){if(location.hash!=='#me'&&location.hash!=='#gate')openSignIn();else setTimeout(()=>{const c=$('wCode');if(c&&!c.value)c.focus()},0);return}
@@ -1611,7 +1647,8 @@ function renderMe(){$('team').value=S.team||'';const fz=frozen(),live=inbox.filt
   $('memberCard').innerHTML='<h3>Membership</h3><p class="note" style="margin-top:4px">'+(db&&uid?(WEB?'Signed in as '+esc(WEB.email):'Signed in with your Claude account')+(isAdmin?' · admin':'')+' · '+(fz?'<b style="color:var(--bad)">suspended</b>':'active'):'Not signed in. Open the hosted app to take part.')+'</p>'+(WEB&&db&&uid?'<p>'+WEB.signOut()+'</p>':'')+
     '<div class="stat" style="margin:12px 0 8px"><a href="#me"><b>'+score().toLocaleString('en-GB')+'</b><span>Points</span></a><a href="#map"><b>'+Object.keys(S.stamps).length+'</b><span>Places collected</span></a><a href="#gallery"><b>'+live+'</b><span>Posts live</span></a><a href="#gallery"><b>'+Object.keys(myRx).length+'</b><span>Reactions</span></a></div>'+
     '<p style="margin:0 0 8px"><a href="#rewards">'+availPts().toLocaleString('en-GB')+' points to spend in the rewards shop</a></p><p style="margin:0 0 8px">'+(isMember?'<span class="pill approved">Member</span> Thanks for supporting us.':'<a href="#join">Become a member</a> to unlock camping, hidden gems and more on the map.')+'</p><p class="note"><b>Coming in the phone app:</b> sign in with Google, Apple or Facebook, push notifications, and monthly membership with free competition entry.</p>';
-  const seen=S.seen||0;$('msgBox').innerHTML=myMsgs.length?'<h2 style="margin-top:20px">Messages from the team</h2><div class="msgs">'+myMsgs.slice().reverse().map(x=>'<div'+(x.t>seen?' class="new"':'')+'><span class="note">'+esc(new Date(x.t).toLocaleString('en-GB'))+(x.t>seen?' · <b>New</b>':'')+'</span><br>'+esc(x.text)+'</div>').join('')+'</div>':'';
+  const seen=S.seen||0,th=thread(myMsgs,myReplies);$('msgBox').innerHTML=th.length?'<h2 style="margin-top:20px">Messages</h2><div class="msgs">'+th.slice().reverse().map(x=>msgItem(x,x.me?'You':'The Magpye Map team',!x.me&&x.t>seen)).join('')+'</div>':'';
+  $('replyCard').classList.toggle('hide',!(db&&uid&&!fz));
   if(myMsgs.length&&location.hash==='#me'){const last=Math.max(...myMsgs.map(x=>x.t));if(last>seen){S.seen=last;saveLocal();renderBell()}}
   renderMyBiz();
   const asked=new Set(myFlags.filter(f=>f.type==='removal').map(f=>f.target));
@@ -1657,9 +1694,9 @@ $('queue').onclick=async e=>{const b=e.target.closest('[data-pmv],[data-pmain]')
       if(s.kind==='place')await db.doc('pois/'+k).set({name:s.title,about:s.story||'',addr:String(s.addr||''),lat:s.lat,lng:s.lng,img:img0,more:more0,by,t:Date.now()});
       let npId='';if(s.newPlace&&$('np-'+k)?.checked){const np=s.newPlace;await db.doc('pois/'+k+'p').set({name:String(np.name).slice(0,80),about:s.kind==='memory'?'':String(s.story||'').slice(0,300),addr:String(np.addr||''),cat:'community',lat:+np.lat,lng:+np.lng,img:img0,more:more0,by,hidden:false,t:Date.now()});npId='c-'+k+'p'}
       if(s.kind!=='job'&&s.kind!=='place'){const p=P(s.place),jit=()=>(Math.random()-.5)*.0012,hasXY=typeof s.lat==='number';await db.doc('posts/'+k).set({kind:s.kind,place:s.place||npId||'',comp:s.comp||'',task:typeof s.task==='number'?s.task:null,title:s.title,year:s.year||'',story:s.story||'',tags:s.tags||[],by,img:img0,more:more0,hash:s.hash||'',lat:hasXY?s.lat:p?p.lat+jit():null,lng:hasXY?s.lng:p?p.lng+jit():null,t:Date.now()})}
-      await db.doc('reviews/'+k).set({status:'approved',reason:'',t:Date.now()})}
-    else if(a.dataset.reject)await db.doc('reviews/'+k).set({status:'rejected',reason:$('why-'+k).value,t:Date.now()});
-    else{await db.doc((a.dataset.kind==='place'?'pois/':'posts/')+k).delete();await db.doc('reviews/'+k).set({status:'rejected',reason:'Taken down',t:Date.now()})}
+      await db.doc('reviews/'+k).set({status:'approved',reason:'',t:Date.now()});await notifySub(s,'ok')}
+    else if(a.dataset.reject){const why=$('why-'+k).value;await db.doc('reviews/'+k).set({status:'rejected',reason:why,t:Date.now()});await notifySub(s,'no',why)}
+    else{await db.doc((a.dataset.kind==='place'?'pois/':'posts/')+k).delete();await db.doc('reviews/'+k).set({status:'rejected',reason:'Taken down',t:Date.now()});await notifySub(s,'down')}
   }catch(err){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}};
 
 const dParse=s=>{const m=String(s||'').match(/^(\d{4})-(\d\d)-(\d\d)$/);return m?new Date(+m[1],m[2]-1,+m[3]):null};
@@ -1741,8 +1778,8 @@ function setMode(on){setTimeout(()=>typeof fitHeader==='function'&&fitHeader(),0
   $('pubTabs').classList.toggle('hide',ADM);$('admTabs').classList.toggle('hide',!ADM)}
 $('modeBtn').onclick=()=>{setMode(!ADM);go(ADM?'admin':'map')};
 function renderAdmin(){renderFlags();const pend=allSubs.filter(s=>!reviews[s.k]).sort((a,b)=>a.t-b.t),openJ=jobs.filter(j=>j.status!=='closed').length,liveC=comps.filter(c=>compState(c)==='open').length;
-  const st=[['#review',pend.length,'Waiting for review'],['#gallery',posts.length,'Photos live'],['#aplaces',allPlaces().length,'Places on the map'],['#jobs',openJ,'Open partner jobs'],['#compete',liveC,'Competitions open'],['#members',Object.keys(allMem).length,'Members joined'],['#members',Object.values(allMem).filter(x=>x.t>Date.now()-7*864e5).length,'New this week'],['#me',board.length,'Players on the board'],['#review',allFlags.filter(x=>!fres[x.k]).length,'Reports to check'],['#members',members().filter(m=>suspMap[m.id]?.on).length,'Suspended accounts'],['#abiz',allBizApps.filter(a=>!reviews[a.k]).length,'Business applications'],['#abiz',biz.filter(bizLive).length,'Businesses listed'],['#abiz',bizUnpaid().length,'Invoices waiting'],['#abiz',bizDue().length,'Renewals due']];
-  $('stats').innerHTML=st.map(([h,n,l])=>'<a href="'+h+'"><b>'+n+'</b><span>'+l+'</span></a>').join('');
+  const st=[['#review',pend.length,'Waiting for review'],['#gallery',posts.length,'Photos live'],['#aplaces',allPlaces().length,'Places on the map'],['#jobs',openJ,'Open partner jobs'],['#compete',liveC,'Competitions open'],['#members',Object.keys(allMem).length,'Members joined'],['#members',Object.values(allMem).filter(x=>x.t>Date.now()-7*864e5).length,'New this week'],['#members',Object.keys(allReplies).filter(awaitingReply).length,'Messages to answer','reply'],['#me',board.length,'Players on the board'],['#review',allFlags.filter(x=>!fres[x.k]).length,'Reports to check'],['#members',members().filter(m=>suspMap[m.id]?.on).length,'Suspended accounts'],['#abiz',allBizApps.filter(a=>!reviews[a.k]).length,'Business applications'],['#abiz',biz.filter(bizLive).length,'Businesses listed'],['#abiz',bizUnpaid().length,'Invoices waiting'],['#abiz',bizDue().length,'Renewals due']];
+  $('stats').innerHTML=st.map(([h,n,l,mf])=>'<a href="'+h+'"'+(mf?' data-mf="'+mf+'"':'')+'><b>'+n+'</b><span>'+l+'</span></a>').join('');
   $('dashPend').innerHTML=pend.length?pend.slice(0,4).map(s=>'<p style="margin:4px 0"><b>'+esc(s.title)+'</b> <span class="note">· '+esc(KIND[s.kind]||s.kind)+' · '+esc(new Date(s.t).toLocaleDateString('en-GB'))+'</span></p>').join(''):'<p class="note">All caught up.</p>';
   const nm=members().filter(m=>m.joined).sort((a,b)=>b.joined-a.joined).slice(0,5);
   $('dashNew').innerHTML=nm.length?nm.map(m=>'<p style="margin:4px 0"><a href="#members" data-mfocus="'+esc(m.id)+'"><b>'+esc(m.name||'Member '+String(m.id).slice(-4))+'</b></a> <span class="note">· joined '+esc(new Date(m.joined).toLocaleDateString('en-GB'))+(allMemb[m.id]?.on?' · Paid member':' · Free')+'</span></p>').join(''):'<p class="note">No one has joined yet.</p>';
@@ -1993,12 +2030,14 @@ if(S.lyr&&typeof S.lyr==='object')Object.keys(layers).forEach(k=>{if(typeof S.ly
   if(isAdmin)db.collection('stats').limit(5000).onSnapshot(s=>{const raw=docs(s);const was=Object.keys(seenMap).map(k=>k+agoTxt(seenMap[k])).join();seenMap={};raw.forEach(x=>{const v=Array.isArray(x.v)?x.v.filter(n=>typeof n==='number'):[];seenMap[x.id]=Math.max(+x.t||0,...v,0)});if(location.hash==='#members'&&was!==Object.keys(seenMap).map(k=>k+agoTxt(seenMap[k])).join()&&!$('memList').contains(document.activeElement))renderMembers();allStats=raw.map(x=>({v:Array.isArray(x.v)?x.v:[],pv:stObj(x.pv),po:stObj(x.po),sh:stObj(x.sh),col:stObj(x.col)}));if(location.hash==='#admin')renderStats()},()=>{});
   db.collection('reacts').limit(3000).onSnapshot(s=>{rxAll={};s.docs.filter(d=>d.exists).forEach(d=>{const v=d.data();if(v&&v.r&&typeof v.r==='object')rxAll[d.id]=v.r});myRx=Object.assign({},rxAll[uid]||{});paintRx();if(location.hash==='#members')refresh()},()=>{});
   if(uid){db.doc('flags/'+uid).onSnapshot(d=>{myFlags=d.exists&&Array.isArray(d.data().items)?d.data().items:[];if(location.hash==='#me')renderMe()},()=>{});
-    db.doc('msgs/'+uid).onSnapshot(d=>{myMsgs=d.exists&&Array.isArray(d.data().list)?d.data().list.filter(x=>x&&typeof x.text==='string'&&typeof x.t==='number'):[];renderBell();if(location.hash==='#me')renderMe()},()=>{});
+    db.doc('msgs/'+uid).onSnapshot(d=>{myMsgs=d.exists?cleanMsgs(d.data()):[];renderBell();if(location.hash==='#me')renderMe()},()=>{});
+    db.doc('reply/'+uid).onSnapshot(d=>{myReplies=d.exists?cleanMsgs(d.data()):[];if(location.hash==='#me')renderMe()},()=>{});
     db.doc('susp/'+uid).onSnapshot(d=>{suspended=d.exists?d.data():null;if(location.hash==='#me')renderMe()},()=>{})}
   if(isAdmin){const ar=()=>{const v=location.hash.slice(1);if(v==='review'||v==='admin')(v==='review'?renderReview:renderAdmin)();if(v==='members')refresh()};
     db.collection('flags').limit(1000).onSnapshot(s=>{allFlags=s.docs.filter(d=>d.exists).flatMap(d=>(d.data().items||[]).map(x=>Object.assign({},x,{owner:d.id})));ar()},()=>{});
     db.collection('fres').limit(5000).onSnapshot(s=>{fres={};docs(s).forEach(x=>fres[x.id]=x);ar()},()=>{});
-    db.collection('msgs').limit(1000).onSnapshot(s=>{allMsgs={};s.docs.filter(d=>d.exists).forEach(d=>allMsgs[d.id]=Array.isArray(d.data().list)?d.data().list:[]);ar()},()=>{});
+    db.collection('msgs').limit(1000).onSnapshot(s=>{allMsgs={};s.docs.filter(d=>d.exists).forEach(d=>allMsgs[d.id]=cleanMsgs(d.data()));ar()},()=>{});
+    db.collection('reply').limit(1000).onSnapshot(s=>{allReplies={};s.docs.filter(d=>d.exists).forEach(d=>allReplies[d.id]=cleanMsgs(d.data()));ar()},()=>{});
     db.collection('susp').limit(1000).onSnapshot(s=>{suspMap={};docs(s).forEach(x=>suspMap[x.id]=x);ar()},()=>{})}
   pushScore();route()}catch(e){ready=true;if(location.hash==='#signin-expired'){location.hash='#me';toast('That sign-in link has expired or was already used. Ask for a new code.')}route();renderMe()}})();
 }

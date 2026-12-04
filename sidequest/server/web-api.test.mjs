@@ -109,6 +109,14 @@ test('access rules: own docs, admin-only docs and public docs', () => {
   assert.equal(allowed('staff/u1', 'write', user), false);
   assert.equal(allowed('prof/u9', 'read', admin), false);
   assert.equal(allowed('prof/u9', 'read', owner), true);
+  // messages: the team writes to a member; the member replies in their own thread
+  assert.equal(allowed('msgs/u1', 'read', user), true);
+  assert.equal(allowed('msgs/u1', 'write', user), false);
+  assert.equal(allowed('msgs/u1', 'write', admin), true);
+  assert.equal(allowed('reply/u1', 'write', user), true);
+  assert.equal(allowed('reply/u2', 'write', user), false);
+  assert.equal(allowed('reply/u2', 'read', user), false);
+  assert.equal(allowed('reply/u2', 'read', admin), true);
   assert.equal(allowed('nope/x', 'read', owner), false);
   assert.equal(allowed('board/../x', 'read', owner), false);
 });
