@@ -63,7 +63,7 @@ await go('me');log('me-pending',(await p.textContent('body')).match(/pending|Pen
 // admin
 await as(true,'admin1');await go('review');await p.waitForFunction(()=>document.getElementById('queue').textContent.includes('Pier in 1985'),null,{timeout:8000}).catch(()=>{});await p.screenshot({path:D+'/04-review.png'});
 const q=await p.textContent('#queue');log('review-sees-post',q.includes('Pier in 1985'),'');log('review-u16-flag',/16|adult/i.test(q),'');
-log('review-shows-email',q.includes('s...@exxxxxx.org')&&!q.includes('sam@example.org'),'admin sees part-hidden email');
+log('review-shows-email',q.includes('sam@example.org'),'main admin sees the full email');
 await p.click('[data-approve]');await p.waitForTimeout(200);log('approve-needs-tick',(await p.textContent('#queue')).includes('Tick the box'),'');
 // photo viewer: every photo in a submission opens full size, with next/previous
 {const extra=await p.$$('#queue .rev:first-child .po:not(.main) img');log('review-has-extra-photo',extra.length>=1,'');
@@ -175,7 +175,7 @@ await go('heritage');log('heritage-reactions',(await p.$$('#stories [data-rk]'))
 await p.click('#stories [data-rk] [data-rx=smile]');await p.waitForTimeout(300);log('story-reaction-saved',Object.keys(STORE['reacts/visitor2'].r).some(k=>k.startsWith('s_')),'');
 // admin: report shows, take down
 await as(true,'admin1');await go('review');await p.waitForTimeout(400);log('admin-sees-report',(await p.textContent('#flagBox')).includes('Test report'),'');
-{const t=await p.textContent('#flagBox');log('admin-sees-message',t.includes('froze')&&t.includes('Problem report')&&t.includes('s...@exxxxxx.org'),'');log('admin-sees-screenshot',!!(await p.$('#flagBox img[alt="Screenshot sent with the message"]')),'')}
+{const t=await p.textContent('#flagBox');log('admin-sees-message',t.includes('froze')&&t.includes('Problem report')&&t.includes('sam@example.org'),'');log('admin-sees-screenshot',!!(await p.$('#flagBox img[alt="Screenshot sent with the message"]')),'')}
 await p.screenshot({path:D+'/22-reports.png'});
 await p.click('[data-ftake]');await p.click('[data-ftake]');await p.waitForTimeout(500);
 log('takedown-removes-post',!STORE['posts/'+pid],'');log('report-resolved',Object.keys(STORE).some(k=>k.startsWith('fres/')),'');
@@ -200,8 +200,7 @@ log('commons-hide-saved',STORE['content/site']?.commons?.g1116167===false&&!!STO
 await p.keyboard.press('Escape');
 log('editor-save-keeps-photo',!!STORE['content/site'].stories[0].img&&!!STORE['content/site'].privacy,'');
 // members: message + suspend visitor1
-await go('members');await p.waitForTimeout(300);const mt=await p.textContent('#memList');log('members-list',mt.includes('vi....r1@exxxxxx.org')&&!mt.includes('visitor1@example.org'),'');
-{const b=await p.$('#memList .emv[data-em="visitor1@example.org"]');if(b)await b.click();log('owner-reveals-email',!!b&&(await b.textContent())==='visitor1@example.org','')}
+await go('members');await p.waitForTimeout(300);const mt=await p.textContent('#memList');log('members-list',mt.includes('visitor1@example.org'),'');
 await p.screenshot({path:D+'/24-members.png'});
 await p.fill('#mt-visitor1','Hi Sam, thanks for the photo of the pier!');await p.click('[data-msend=visitor1]');await p.waitForTimeout(300);
 log('message-saved',STORE['msgs/visitor1']?.list?.length===1,'');
@@ -389,10 +388,12 @@ await go('map');await p.waitForTimeout(300);log('guest-map-no-places',!(await p.
 await p.click('#postBtn').catch(()=>{});await p.waitForTimeout(300);log('guest-share-gated',(await p.evaluate(()=>location.hash))==='#gate'&&!!(await p.$('#regForm')),await p.evaluate(()=>location.hash));
 await go('heritage');await p.waitForTimeout(300);log('guest-gate-join',(await p.textContent('#gateBox')).includes('Join free')&&!!(await p.$('#regForm')),'');
 await p.screenshot({path:D+'/47-join-free.png'});
-await p.fill('#rgN','Alex Smith');await p.fill('#rgE','alex@example.org');await p.check('input[name=rgAge][value=u16]');await p.check('#rgOk');await p.click('#rgGo');await p.waitForTimeout(200);
-log('join-u16-needs-adult',/adult/i.test(await p.textContent('#rgMsg')),await p.textContent('#rgMsg'));
-await p.fill('#rgAN','Pat Smith');await p.fill('#rgAE','pat@example.org');await p.check('#rgAOk');await p.click('#rgGo');await p.waitForTimeout(500);
-log('join-saved',STORE['prof/guest1']?.first==='Alex'&&STORE['prof/guest1']?.adult?.email==='pat@example.org'&&STORE['mem/guest1']?.age==='u16'&&!('email' in (STORE['mem/guest1']||{})),JSON.stringify(STORE['mem/guest1']));
+await p.fill('#rgN','Alex Smith');await p.fill('#rgE','alex@example.org');await p.fill('#rgD','2015-03-01');await p.check('#rgAge16');await p.check('#rgOk');await p.click('#rgGo');await p.waitForTimeout(200);
+log('join-under-16-refused',/16 or over/.test(await p.textContent('#rgMsg'))&&!STORE['mem/guest1'],await p.textContent('#rgMsg'));
+await p.fill('#rgD','1990-06-15');await p.uncheck('#rgAge16');await p.click('#rgGo');await p.waitForTimeout(200);
+log('join-needs-16-tick',/confirm/i.test(await p.textContent('#rgMsg')),await p.textContent('#rgMsg'));
+await p.check('#rgAge16');await p.click('#rgGo');await p.waitForTimeout(500);
+log('join-saved',STORE['prof/guest1']?.name==='Alex Smith'&&STORE['prof/guest1']?.dob==='1990-06-15'&&STORE['mem/guest1']?.age==='16'&&STORE['mem/guest1']?.first==='Alex'&&!('email' in (STORE['mem/guest1']||{}))&&!('dob' in (STORE['mem/guest1']||{})),JSON.stringify(STORE['mem/guest1']));
 log('free-heritage-members-only',(await p.textContent('#gateBox')).includes('for members'),await p.evaluate(()=>location.hash));
 await go('map');await p.waitForTimeout(300);log('free-sees-basic-places',!!(await p.$('#mapBox [data-place=faceofwigan]')),'');
 await go('explore');await p.waitForTimeout(200);log('free-explore-open',await p.isVisible('#v-explore'),'');
@@ -402,7 +403,7 @@ await as(true,'admin1');await go('join');await p.check('#jAreas input[value=comp
 await as(false,'guest1');await go('compete');await p.waitForTimeout(300);log('free-compete-opened',await p.isVisible('#v-compete'),'');
 // roles: main admin makes a moderator; moderators can't be suspended; only the main admin sees details
 await as(true,'admin1');await go('members');await p.waitForTimeout(400);
-log('members-joined-u16',(await p.textContent('#memList')).includes('Under 16, supervised'),'');
+{const t=await p.textContent('#memList');log('owner-sees-full-details',t.includes('Alex Smith')&&t.includes('alex@example.org')&&t.includes('Born 15/06/1990'),t.slice(0,200))}
 await p.click('[data-role=guest1][data-on="1"]');await p.waitForTimeout(400);log('make-moderator',STORE['staff/guest1']?.role==='mod','');
 log('moderator-protected',!(await p.$('[data-susp=guest1]'))&&!(await p.$('[data-freeze=guest1]')),'');
 await p.click('[data-freeze=free9]').catch(()=>{});
@@ -410,7 +411,7 @@ STORE['mem/free9']={age:'16',t:Date.now()};await p.reload();await p.waitForTimeo
 await p.click('[data-freeze=free9]');await p.click('[data-freeze=free9]');await p.waitForTimeout(300);log('freeze-7-days',STORE['susp/free9']?.until>Date.now()+6*864e5,'');
 log('owner-staff-doc',STORE['staff/admin1']?.role==='owner','');
 await as(true,'mod1');await go('members');await p.waitForTimeout(400);{const t=await p.textContent('#memList');
- log('mod-no-details',!t.includes('@')&&!t.includes('Alex')&&!(await p.$('#memList .emv')),'');
+ log('mod-first-names-only',t.includes('Alex')&&!t.includes('Smith')&&!t.includes('@')&&!t.includes('Born'),t.slice(0,200));
  log('mod-no-role-buttons',!(await p.$('[data-role]'))&&!(await p.isVisible('#memCsv')),'');
  log('mod-cant-suspend-staff',!(await p.$('[data-susp=admin1]'))&&!(await p.$('[data-susp=guest1]')),'');}
 log('mod-staff-doc',STORE['staff/mod1']?.role==='mod','');

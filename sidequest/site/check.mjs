@@ -29,11 +29,13 @@ const urls = [...fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8').matchAl
 
 const R = []; const log = (n, ok, info = '') => { R.push([n, ok ? 'PASS' : 'FAIL', info]); console.log(ok ? 'PASS' : 'FAIL', n, info); };
 const br = await chromium.launch(); const ctx = await br.newContext();
+// the affiliate script comes from Impact's servers, which this offline check can't reach
+await ctx.route(/impactcdn\.com/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
 const links = new Set(); const outside = new Set();
 for (const u of urls) {
   const pg = await ctx.newPage(); const errs = [];
   pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-  pg.on('request', q => { if (!q.url().startsWith(BASE) && !q.url().startsWith('data:') && !q.url().startsWith('blob:')) outside.add(q.url()); });
+  pg.on('request', q => { if (!q.url().startsWith(BASE) && !/^https:\/\/[a-z0-9.-]*impactcdn\.com\//.test(q.url()) && !q.url().startsWith('data:') && !q.url().startsWith('blob:')) outside.add(q.url()); });
   const res = await pg.goto(BASE + u, { waitUntil: 'load' }); await pg.waitForTimeout(u === '/' ? 1500 : 100);
   const info = await pg.evaluate(() => ({
     title: document.title, desc: document.querySelector('meta[name=description]')?.content || '',
@@ -58,6 +60,7 @@ for (const f of ['/robots.txt', '/sitemap.xml', '/llms.txt', '/manifest.webmanif
   log('heritage place links its official listing', h.includes('historicengland.org.uk/listing/the-list/list-entry/1014719') && h.includes('Open Government Licence'));
   const st = fs.readFileSync(path.join(DIST, 'stories', 'index.html'), 'utf8');
   log('heritage stories show their sources', st.includes('Battle of Wigan Lane') && st.includes('Sources: <a href=')); }
+log('ticketmaster affiliate code on every page', ['index.html', 'stories/index.html', 'places/mabs-cross/index.html'].every(f => fs.readFileSync(path.join(DIST, f), 'utf8').includes('utt.impactcdn.com/P-A5746381-251e-4ec2-8f2b-9203920c885a1.js')));
 log('missing page gives 404', (await fetch(BASE + '/nope/')).status === 404);
 log('no requests to other sites', !outside.size, [...outside].slice(0, 5).join(' '));
 // the app: map, places and a deep link

@@ -74,7 +74,7 @@ try {
   await p.waitForLoadState('load'); await wait(1200);
   log('signed-in-join-form', await p.isVisible('#regForm'), await p.url());
   // join free: saved to the database through the API
-  await p.fill('#rgN', 'Sam'); await p.fill('#rgE', 'sam@example.org'); await p.check('input[name=rgAge][value="16"]'); await p.check('#rgOk');
+  await p.fill('#rgN', 'Sam'); await p.fill('#rgE', 'sam@example.org'); await p.fill('#rgD', '1995-02-20'); await p.check('#rgAge16'); await p.check('#rgOk');
   await p.click('#rgGo'); await wait(1200);
   const me = await (await p.request.get(BASE + '/api/me')).json();
   const row = await env.DB.prepare('SELECT data FROM docs WHERE path=?1').bind('mem/' + me.id).first();
@@ -108,6 +108,18 @@ try {
   log('library-filter', (await p.textContent('#evLib')).includes('Rhyme Time') && !(await p.textContent('#evLib')).includes('Lego Club') && (await p.textContent('#evLib')).includes('Leigh Library'));
   await p.setViewportSize({ width: 390, height: 844 });
 
+  // the main admin sees the new member, with their details
+  { const a = await (await b.newContext({ viewport: { width: 1280, height: 900 } })).newPage(); a.on('pageerror', e => errs.push('admin: ' + e.message));
+    await a.addInitScript(() => sessionStorage.setItem('mm-welcome', '1'));
+    await a.goto(BASE + '/#me'); await a.waitForTimeout(800);
+    await a.fill('#wEmail', 'boss@example.org'); await a.click('#wSend'); await a.waitForTimeout(500);
+    await a.fill('#wCode', mail[mail.length - 1].subject.slice(0, 6)); await a.click('#wVerify'); await a.waitForLoadState('load'); await a.waitForTimeout(1500);
+    await a.goto(BASE + '/#admin'); await a.waitForTimeout(1200);
+    log('dashboard-shows-new-member', (await a.textContent('#dashNew')).includes('Sam') && (await a.textContent('#stats')).includes('Members joined'), await a.textContent('#dashNew'));
+    await a.goto(BASE + '/#members'); await a.waitForTimeout(1500);
+    const t = await a.textContent('#memList');
+    log('admin-sees-new-member', t.includes('Sam') && t.includes('sam@example.org') && t.includes('Born 20/02/1995'), t.slice(0, 300));
+    await a.close(); }
   await p.goto(BASE + '/api/auth/link?e=sam%40example.org&t=nope'); await wait(800);
   log('expired-link-message', (await p.textContent('#toast')).includes('expired'));
   log('no-js-errors', errs.length === 0, JSON.stringify(errs.slice(0, 5)));

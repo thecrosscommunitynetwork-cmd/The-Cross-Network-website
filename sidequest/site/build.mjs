@@ -100,12 +100,16 @@ function head({ title, desc, url, type = 'website', extra = '' }) {
 ${extra}`;
 }
 
+// Ticketmaster's affiliate network (Impact): verifies the site and credits ticket sales from our links.
+const IMPACT = `<script type="text/javascript">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A5746381-251e-4ec2-8f2b-9203920c885a1.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>`;
+const IMPACT_HOSTS = 'https://*.impactcdn.com https://*.impactradius-event.com https://*.impact.com https://*.sjv.io https://*.ojrq.net';
 function page({ title, desc, url, body, ld: data = [], crumbs = [] }) {
   const bc = [['Home', '/'], ...crumbs];
   const trail = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: bc.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) };
   return `<!DOCTYPE html>
 <html lang="en-GB">
 <head>
+${IMPACT}
 ${head({ title, desc, url })}
 <style>${SHELL_CSS}</style>
 ${[trail, ...data].map(ld).join('\n')}
@@ -160,6 +164,7 @@ const put = (f, s) => { files[f] = s; };
   // a version number in the address makes browsers fetch the new file after every update
   const webDbVer = (await import('node:crypto')).createHash('sha256').update(fs.readFileSync(path.join(HERE, 'web-db.js'))).digest('hex').slice(0, 10);
   const icalVer = (await import('node:crypto')).createHash('sha256').update(fs.readFileSync(path.join(HERE, 'ical.js'))).digest('hex').slice(0, 10);
+  s = s.replace('<head>', '<head>\n' + IMPACT);
   s = s.replace('</head>', `<script>window.MAGPYE_ICAL='/ical.js?v=${icalVer}'</script>\n<script src="/web-db.js?v=${webDbVer}"></script>\n</head>`);
   put('index.html', s);
   put('web-db.js', fs.readFileSync(path.join(HERE, 'web-db.js'), 'utf8'));
@@ -278,7 +283,7 @@ put('_headers', `/*
   Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=()
   X-Frame-Options: DENY
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://utt.impactcdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org ${IMPACT_HOSTS}; font-src 'self'; connect-src 'self' ${IMPACT_HOSTS}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
