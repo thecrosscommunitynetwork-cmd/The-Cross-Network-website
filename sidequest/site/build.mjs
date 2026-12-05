@@ -75,7 +75,8 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;padding
 footer a{display:inline-block;margin-right:14px;padding:8px 0}nav.crumbs a{display:inline-block;padding:8px 0}`;
 const LOGO = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#b3261e"/><path d="M14 6a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6z" fill="#fff"/><circle cx="14" cy="12" r="2.2" fill="#b3261e"/></svg>';
 
-function head({ title, desc, url, type = 'website', extra = '' }) {
+function head({ title, desc, url, type = 'website', extra = '', geo = null }) {
+  const g = geo || { region: 'GB-WGN', name: 'Wigan', lat: 53.5451, lng: -2.6325 };
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
@@ -93,8 +94,8 @@ function head({ title, desc, url, type = 'website', extra = '' }) {
 <meta property="og:image:alt" content="The Magpye Map: This is your heritage &amp; more">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="geo.region" content="GB-WGN"><meta name="geo.placename" content="Wigan">
-<meta name="geo.position" content="53.5451;-2.6325"><meta name="ICBM" content="53.5451, -2.6325">
+<meta name="geo.region" content="${esc(g.region)}"><meta name="geo.placename" content="${esc(g.name)}">
+<meta name="geo.position" content="${g.lat};${g.lng}"><meta name="ICBM" content="${g.lat}, ${g.lng}">
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 ${extra}`;
@@ -103,14 +104,14 @@ ${extra}`;
 // Ticketmaster's affiliate network (Impact): verifies the site and credits ticket sales from our links.
 const IMPACT = `<script type="text/javascript">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A5746381-251e-4ec2-8f2b-9203920c885a1.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>`;
 const IMPACT_HOSTS = 'https://*.impactcdn.com https://*.impactradius-event.com https://*.impact.com https://*.sjv.io https://*.ojrq.net';
-function page({ title, desc, url, body, ld: data = [], crumbs = [] }) {
+function page({ title, desc, url, body, ld: data = [], crumbs = [], geo = null }) {
   const bc = [['Home', '/'], ...crumbs];
   const trail = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: bc.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) };
   return `<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 ${IMPACT}
-${head({ title, desc, url })}
+${head({ title, desc, url, geo })}
 <style>${SHELL_CSS}</style>
 ${[trail, ...data].map(ld).join('\n')}
 </head>
@@ -181,12 +182,14 @@ put('places/index.html', page({
 <ul class="cards">${PLACES.map(p => `<li><a href="/places/${slug(p)}/">${esc(p.name)}</a><div class="meta">${esc(CAT[p.cat] || '')} · ${esc(p.addr)}</div><p>${esc(p.about)}</p></li>`).join('')}</ul>`,
   ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: PLACES.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/places/' + slug(p) + '/', name: p.name })) }],
 }));
+const COUNTY = { C: 'Cheshire', L: 'Lancashire', M: 'Merseyside' };
 for (const p of PLACES) {
+  const where = COUNTY[p.rg] || 'Wigan';
   const st = STORIES.filter(s => s.place === p.id);
   const near = PLACES.filter(q => q !== p).map(q => [q, Math.hypot((q.lat - p.lat) * 111, (q.lng - p.lng) * 66)]).sort((x, y) => x[1] - y[1]).slice(0, 3);
   put(`places/${slug(p)}/index.html`, page({
-    title: `${p.name}, Wigan | ${NAME}`, url: `/places/${slug(p)}/`,
-    desc: `${p.about} ${p.cat === 'quest' ? `A quest site worth ${p.pts} points on ${NAME}.` : `On ${NAME}, the heritage map of Wigan.`}`.slice(0, 300),
+    title: `${p.name}, ${where} | ${NAME}`, geo: { region: p.rg ? 'GB' : 'GB-WGN', name: where, lat: p.lat, lng: p.lng }, url: `/places/${slug(p)}/`,
+    desc: `${p.about} ${p.cat === 'quest' ? `A quest site worth ${p.pts} points on ${NAME}.` : (p.rg ? `On ${NAME}, the heritage map of Wigan and the North West.` : `On ${NAME}, the heritage map of Wigan.`)}`.slice(0, 300),
     crumbs: [['Places', '/places/'], [p.name, `/places/${slug(p)}/`]],
     body: `<h1>${esc(p.name)}</h1><p class="meta">${esc(CAT[p.cat] || '')} · ${esc(p.addr)}</p><p class="lede">${esc(p.about)}</p>
 ${p.grade && /^https:\/\/historicengland\.org\.uk\//.test(p.ref || '') ? `<p><b>${esc(p.grade)}.</b> <a href="${esc(p.ref)}">Read the official listing at Historic England</a>. Listing information © Historic England, Open Government Licence v3.0.</p>` : ''}

@@ -88,6 +88,174 @@ The Magpye Map is made by The Cross Community Network CIC, a community interest 
 - [Crank Hill](https://themagpyemap.co.uk/places/crank-hill/): A hilltop on the western edge of the borough.
 - [Borsdane Wood](https://themagpyemap.co.uk/places/borsdane-wood/): A Local Nature Reserve of woodland along a brook.
 - [Hope Carr Nature Reserve](https://themagpyemap.co.uk/places/hope-carr-nature-reserve/): Wetland nature reserve near Leigh, good for birds.
+- [Adlington Hall](https://themagpyemap.co.uk/places/adlington-hall/): A country house that mixes a Tudor timber-framed hall with a later Georgian front.
+- [Anderton Boat Lift](https://themagpyemap.co.uk/places/anderton-boat-lift/): A Victorian boat lift from 1875, built to lift boats 50 feet between the River Weaver and the Trent and Mersey Canal.
+- [Beeston Castle](https://themagpyemap.co.uk/places/beeston-castle/): A ruined 13th-century castle high on a sandstone crag, with views across the Cheshire Plain.
+- [Bridgegate](https://themagpyemap.co.uk/places/bridgegate/): An 18th-century gateway in Chester's walls, next to the Old Dee Bridge.
+- [Chester Cathedral](https://themagpyemap.co.uk/places/chester-cathedral/): Chester's cathedral, a former Benedictine abbey church, with medieval cloisters you can walk round.
+- [Chester city walls](https://themagpyemap.co.uk/places/chester-city-walls/): The most complete Roman and medieval city walls in Britain. You can walk the full circuit, about two miles.
+- [Chester Roman Amphitheatre](https://themagpyemap.co.uk/places/chester-roman-amphitheatre/): The excavated remains of the largest Roman amphitheatre found in Britain.
+- [Churche's Mansion](https://themagpyemap.co.uk/places/churches-mansion/): A timber-framed merchant's house from 1577, one of the few to survive Nantwich's great fire.
+- [Crewe Hall](https://themagpyemap.co.uk/places/crewe-hall/): A Jacobean mansion from the early 1600s, now a hotel.
+- [Eastgate and Eastgate Clock](https://themagpyemap.co.uk/places/eastgate-and-eastgate-clock/): Chester's famous city gate, topped by a clock built for Queen Victoria's Diamond Jubilee.
+- [Eddisbury hill fort](https://themagpyemap.co.uk/places/eddisbury-hill-fort/): An Iron Age hillfort above Delamere Forest.
+- [Farndon Bridge](https://themagpyemap.co.uk/places/farndon-bridge/): A medieval sandstone bridge over the River Dee, linking England and Wales.
+- [Gawsworth Old Hall](https://themagpyemap.co.uk/places/gawsworth-old-hall/): A black-and-white Tudor manor house, home of the Fitton family.
+- [Grosvenor Bridge](https://themagpyemap.co.uk/places/grosvenor-bridge/): A single-arch stone bridge over the Dee, opened in 1832. It was the longest single-span stone arch in the world when built.
+- [Hale Duck Decoy](https://themagpyemap.co.uk/places/hale-duck-decoy/): A rare surviving duck decoy pond, now a nature reserve.
+- [Halton Castle](https://themagpyemap.co.uk/places/halton-castle/): Ruins of a medieval castle on Halton Hill, with views over the Mersey.
+- [Helsby hill fort](https://themagpyemap.co.uk/places/helsby-hill-fort/): An Iron Age promontory fort on Helsby Hill, with wide views over the Mersey estuary.
+- [Kelsborrow Castle](https://themagpyemap.co.uk/places/kelsborrow-castle/): An Iron Age hillfort on the edge of the Mid Cheshire Ridge.
+- [Little Moreton Hall](https://themagpyemap.co.uk/places/little-moreton-hall/): A wonky, moated, half-timbered Tudor manor house, one of the best-known in England.
+- [Lovell Telescope](https://themagpyemap.co.uk/places/lovell-telescope/): A giant radio telescope at Jodrell Bank. When finished in 1957 it was the largest steerable dish in the world.
+- [Lymm Cross](https://themagpyemap.co.uk/places/lymm-cross/): A 17th-century market cross on a sandstone outcrop in the middle of Lymm.
+- [Maiden Castle](https://themagpyemap.co.uk/places/maiden-castle/): An Iron Age hillfort on Bickerton Hill, on the Sandstone Trail.
+- [Minerva's Shrine, Chester](https://themagpyemap.co.uk/places/minervas-shrine-chester/): A Roman carving of the goddess Minerva, cut into rock in a Chester park. A rare survivor in its original place.
+- [Norton Priory Museum and Gardens](https://themagpyemap.co.uk/places/norton-priory-museum-and-gardens/): The excavated remains of a medieval priory, with a museum and a walled garden.
+- [Old Dee Bridge](https://themagpyemap.co.uk/places/old-dee-bridge/): Chester's medieval stone bridge over the Dee, for centuries the main way into Wales.
+- [Peckforton Castle](https://themagpyemap.co.uk/places/peckforton-castle/): A Victorian castle built in medieval style in the 1840s, now a hotel.
+- [Phoenix Tower, Chester](https://themagpyemap.co.uk/places/phoenix-tower-chester/): A tower on Chester's walls, also called King Charles's Tower. Tradition says Charles I watched a Civil War battle from it.
+- [Sandbach Crosses](https://themagpyemap.co.uk/places/sandbach-crosses/): Two carved Anglo-Saxon stone crosses in the market square.
+- [Sankey Viaduct](https://themagpyemap.co.uk/places/sankey-viaduct/): A brick railway viaduct from 1830 on the Liverpool and Manchester Railway, one of the earliest major railway viaducts.
+- [Lion Salt Works](https://themagpyemap.co.uk/places/lion-salt-works/): A preserved salt works, now a museum about Cheshire's salt industry.
+- [St Boniface's Church, Bunbury](https://themagpyemap.co.uk/places/st-bonifaces-church-bunbury/): A large medieval sandstone church in a Cheshire village.
+- [St Mary's Church, Nantwich](https://themagpyemap.co.uk/places/st-marys-church-nantwich/): A medieval church in the centre of Nantwich, known for its octagonal tower and carved choir stalls.
+- [St Mary's Church, Astbury](https://themagpyemap.co.uk/places/st-marys-church-astbury/): A medieval church on a village green, with fine carved woodwork inside.
+- [St Oswald's Church](https://themagpyemap.co.uk/places/st-oswalds-church/): A medieval timber-framed church, one of the oldest of its kind in England.
+- [St Oswald's Church, Malpas](https://themagpyemap.co.uk/places/st-oswalds-church-malpas/): A 14th and 15th-century sandstone church on a hill above the village.
+- [Great Budworth Church](https://themagpyemap.co.uk/places/great-budworth-church/): A medieval church in one of Cheshire's prettiest villages.
+- [St James' and St Paul's Church, Marton](https://themagpyemap.co.uk/places/st-james-and-st-pauls-church-marton/): A 14th-century timber-framed church, thought to be among the oldest of its kind still in use in Europe.
+- [St Peter's Church, Prestbury](https://themagpyemap.co.uk/places/st-peters-church-prestbury/): A medieval village church with a Norman chapel in its churchyard.
+- [Tabley House](https://themagpyemap.co.uk/places/tabley-house/): A Palladian country house from the 1760s, with a collection of English paintings.
+- [Tatton Hall](https://themagpyemap.co.uk/places/tatton-hall/): A neoclassical mansion in a huge deer park, with formal gardens and a Japanese garden.
+- [The Bow Stones Anglian cross shafts](https://themagpyemap.co.uk/places/the-bow-stones-anglian-cross-shafts/): The shafts of two Anglo-Saxon crosses on a ridge above Lyme Park.
+- [The Bridestones](https://themagpyemap.co.uk/places/the-bridestones/): The remains of a Neolithic chambered tomb, over 5,000 years old.
+- [Vale Royal Abbey](https://themagpyemap.co.uk/places/vale-royal-abbey/): The site of a Cistercian abbey founded by Edward I. A later country house stands on it.
+- [Golden Gates](https://themagpyemap.co.uk/places/golden-gates/): Ornate cast-iron gates in front of Warrington Town Hall.
+- [Warrington Town Hall](https://themagpyemap.co.uk/places/warrington-town-hall/): A Georgian mansion from 1750, now Warrington's town hall.
+- [Warrington Transporter Bridge](https://themagpyemap.co.uk/places/warrington-transporter-bridge/): A rare transporter bridge over the Mersey, built in 1915 and no longer in use.
+- [Water Tower, Chester](https://themagpyemap.co.uk/places/water-tower-chester/): A 14th-century tower that once stood in the River Dee to guard Chester's port.
+- [Wybunbury Tower](https://themagpyemap.co.uk/places/wybunbury-tower/): The leaning tower of a demolished church, sometimes called Cheshire's leaning tower.
+- [Arley Hall and Gardens (Cheshire)](https://themagpyemap.co.uk/places/arley-hall-and-gardens-cheshire/): A Victorian country house with award-winning gardens.
+- [Capesthorne Hall](https://themagpyemap.co.uk/places/capesthorne-hall/): A Jacobean-style country house with lakes and gardens.
+- [Lyme Park](https://themagpyemap.co.uk/places/lyme-park/): A grand house in a deer park on the edge of the Peak District.
+- [Chester Castle](https://themagpyemap.co.uk/places/chester-castle/): The remains of Chester's medieval castle, next to later Georgian buildings by Thomas Harrison.
+- [Chester Zoo](https://themagpyemap.co.uk/places/chester-zoo/): One of the UK's largest zoos.
+- [Grosvenor Museum](https://themagpyemap.co.uk/places/grosvenor-museum/): Chester's museum, with Roman tombstones, local history and art.
+- [Mow Cop Castle](https://themagpyemap.co.uk/places/mow-cop-castle/): A folly built as a fake ruined castle on a hilltop, with wide views.
+- [Tegg's Nose](https://themagpyemap.co.uk/places/teggs-nose/): A country park on a hill above Macclesfield, with old quarry workings and views.
+- [Shutlingsloe](https://themagpyemap.co.uk/places/shutlingsloe/): A distinctive peak, sometimes called the Matterhorn of Cheshire.
+- [Burton Mere Wetlands](https://themagpyemap.co.uk/places/burton-mere-wetlands/): RSPB wetlands on the Dee estuary, good for birdwatching.
+- [Lindow Common](https://themagpyemap.co.uk/places/lindow-common/): A heath and nature reserve near the moss where the Lindow Man bog body was found.
+- [Catalyst Science Discovery Centre](https://themagpyemap.co.uk/places/catalyst-science-discovery-centre/): A science museum about the chemical industry, with views from a glass rooftop gallery.
+- [Nantwich Museum](https://themagpyemap.co.uk/places/nantwich-museum/): A local museum about Nantwich's history, salt and the Civil War.
+- [Grosvenor Park](https://themagpyemap.co.uk/places/grosvenor-park/): A Victorian park beside the River Dee.
+- [Anson Engine Museum](https://themagpyemap.co.uk/places/anson-engine-museum/): A museum of working engines from many periods.
+- [Ashton Memorial](https://themagpyemap.co.uk/places/ashton-memorial/): A domed folly in Williamson Park, with views over Morecambe Bay.
+- [Astley Hall](https://themagpyemap.co.uk/places/astley-hall/): A Tudor and Jacobean house with fine plaster ceilings, in a public park.
+- [Blackpool Tower](https://themagpyemap.co.uk/places/blackpool-tower/): Blackpool's famous tower, opened in 1894 and inspired by the Eiffel Tower. Home of the Tower Ballroom.
+- [Bremetennacum](https://themagpyemap.co.uk/places/bremetennacum/): The site of Bremetennacum, a Roman fort by the River Ribble, with a small Roman museum.
+- [Browsholme Hall](https://themagpyemap.co.uk/places/browsholme-hall/): A Tudor house in the Forest of Bowland, home of the same family for centuries.
+- [Burscough Priory](https://themagpyemap.co.uk/places/burscough-priory/): The ruins of an Augustinian priory founded around 1190.
+- [Castercliff](https://themagpyemap.co.uk/places/castercliff/): An Iron Age hillfort above Colne.
+- [Church of St Mary and All Saints, Whalley](https://themagpyemap.co.uk/places/church-of-st-mary-and-all-saints-whalley/): A medieval parish church with Anglo-Saxon crosses in the churchyard.
+- [Church of St. Walburge, Preston](https://themagpyemap.co.uk/places/church-of-st-walburge-preston/): A Victorian church with the tallest spire on a parish church in England.
+- [Clitheroe Castle](https://themagpyemap.co.uk/places/clitheroe-castle/): One of England's smallest Norman keeps, on a limestone hill, with a museum.
+- [Cockersand Abbey](https://themagpyemap.co.uk/places/cockersand-abbey/): The ruins of a medieval abbey on the coast at the mouth of the Lune.
+- [Gawthorpe Hall](https://themagpyemap.co.uk/places/gawthorpe-hall/): An Elizabethan house with a textile collection.
+- [Harris Museum](https://themagpyemap.co.uk/places/harris-museum/): Preston's museum and art gallery, in a grand neoclassical building.
+- [Hoghton Tower](https://themagpyemap.co.uk/places/hoghton-tower/): A fortified house on a hilltop. Tradition says James I knighted a loin of beef here, giving us "sirloin".
+- [Hornby Castle](https://themagpyemap.co.uk/places/hornby-castle/): A castle-style country house above the River Wenning.
+- [Judges' Lodgings](https://themagpyemap.co.uk/places/judges-lodgings/): A 17th-century town house that housed judges at the Lancaster Assizes, now a museum.
+- [Lancaster Castle](https://themagpyemap.co.uk/places/lancaster-castle/): A medieval castle that was a court and prison for centuries. The Pendle witches were tried here in 1612.
+- [Lancaster Priory](https://themagpyemap.co.uk/places/lancaster-priory/): A medieval priory church on Castle Hill, next to the castle.
+- [Loyn Bridge](https://themagpyemap.co.uk/places/loyn-bridge/): A 17th-century stone bridge over the Lune.
+- [Lune Aqueduct](https://themagpyemap.co.uk/places/lune-aqueduct/): A Georgian stone aqueduct carrying the Lancaster Canal over the River Lune.
+- [Lytham Hall](https://themagpyemap.co.uk/places/lytham-hall/): A Georgian country house in parkland, open to visitors.
+- [Pikestones](https://themagpyemap.co.uk/places/pikestones/): The remains of a Neolithic chambered cairn on Anglezarke Moor.
+- [Pleasington Priory](https://themagpyemap.co.uk/places/pleasington-priory/): An ornate Catholic church from the early 1800s.
+- [Preston Cenotaph](https://themagpyemap.co.uk/places/preston-cenotaph/): Preston's First World War memorial, designed by Giles Gilbert Scott.
+- [Queen Street Mill](https://themagpyemap.co.uk/places/queen-street-mill/): A preserved weaving mill with a working steam engine and hundreds of looms.
+- [Round Loaf](https://themagpyemap.co.uk/places/round-loaf/): A large prehistoric round barrow on Anglezarke Moor.
+- [Rufford Old Hall](https://themagpyemap.co.uk/places/rufford-old-hall/): A Tudor hall with an elaborate carved great hall.
+- [Samlesbury Hall](https://themagpyemap.co.uk/places/samlesbury-hall/): A black-and-white medieval manor house, famed for its ghost stories.
+- [Sawley Abbey](https://themagpyemap.co.uk/places/sawley-abbey/): The ruins of a Cistercian abbey by the River Ribble.
+- [St Patrick's Chapel, Heysham](https://themagpyemap.co.uk/places/st-patricks-chapel-heysham/): The ruins of an early medieval chapel on the headland, with rock-cut graves.
+- [St Saviour's Church, Stydd](https://themagpyemap.co.uk/places/st-saviours-church-stydd/): A small Norman chapel in the fields near Ribchester.
+- [Stonyhurst College](https://themagpyemap.co.uk/places/stonyhurst-college/): A Catholic school in a grand Elizabethan building. Its grounds inspired parts of Tolkien's Middle-earth.
+- [Towneley Hall Art Gallery and Museum](https://themagpyemap.co.uk/places/towneley-hall-art-gallery-and-museum/): A historic house in a large park, home to Burnley's art gallery and museum.
+- [Turton Tower](https://themagpyemap.co.uk/places/turton-tower/): A medieval pele tower with Tudor additions, now a museum.
+- [Upholland Priory](https://themagpyemap.co.uk/places/upholland-priory/): The remains of a Benedictine priory. Part of it is now the parish church.
+- [Warton Old Rectory](https://themagpyemap.co.uk/places/warton-old-rectory/): The ruins of a 14th-century stone rectory.
+- [Whalley Abbey](https://themagpyemap.co.uk/places/whalley-abbey/): The ruins of a Cistercian abbey, with grounds open to visitors.
+- [Wycoller Hall](https://themagpyemap.co.uk/places/wycoller-hall/): The ruins of a 16th-century hall in a quiet village, linked with the Brontës.
+- [Pendle Hill](https://themagpyemap.co.uk/places/pendle-hill/): A big, lonely hill tied to the Pendle witches. George Fox had a vision here that led to the Quakers.
+- [Forest of Bowland](https://themagpyemap.co.uk/places/forest-of-bowland/): A large area of open moorland and valleys, a National Landscape.
+- [Parlick](https://themagpyemap.co.uk/places/parlick/): A steep fell at the edge of the Bowland hills, popular with walkers and paragliders.
+- [Greenhalgh Castle](https://themagpyemap.co.uk/places/greenhalgh-castle/): A small fragment of a castle built in 1490, damaged after the Civil War.
+- [Leighton Moss RSPB reserve](https://themagpyemap.co.uk/places/leighton-moss-rspb-reserve/): An RSPB reserve with reedbeds, known for bitterns and otters.
+- [Ward's Stone](https://themagpyemap.co.uk/places/wards-stone/): The highest point in the Forest of Bowland.
+- [Rivington Pike](https://themagpyemap.co.uk/places/rivington-pike/): A hilltop tower above Rivington, with views across Lancashire and to the coast.
+- [Mere Sands Wood](https://themagpyemap.co.uk/places/mere-sands-wood/): A nature reserve with woodland and lakes made from old sand quarries.
+- [WWT Martin Mere](https://themagpyemap.co.uk/places/wwt-martin-mere/): A WWT wetland centre, with huge flocks of geese and swans in winter.
+- [Leighton Hall, Lancashire](https://themagpyemap.co.uk/places/leighton-hall-lancashire/): A Gothic-style country house with birds of prey displays.
+- [Haworth Art Gallery](https://themagpyemap.co.uk/places/haworth-art-gallery/): An Edwardian house holding a large collection of Tiffany glass.
+- [Grundy Art Gallery](https://themagpyemap.co.uk/places/grundy-art-gallery/): Blackpool's public art gallery.
+- [Blackburn Museum and Art Gallery](https://themagpyemap.co.uk/places/blackburn-museum-and-art-gallery/): Blackburn's museum and art gallery, with coins, icons and Japanese prints.
+- [Blackpool Zoo](https://themagpyemap.co.uk/places/blackpool-zoo/): A zoo with over 1,000 animals.
+- [Stanley Park (Blackpool)](https://themagpyemap.co.uk/places/stanley-park-blackpool/): A large 1920s park with a lake, an Italian garden and an art deco café.
+- [Heysham hogback](https://themagpyemap.co.uk/places/heysham-hogback/): A Viking-age hogback grave stone, carved with figures and animals.
+- [Birkenhead Priory](https://themagpyemap.co.uk/places/birkenhead-priory/): The oldest standing building in Merseyside, a Benedictine priory founded around 1150.
+- [Brimstage Hall and Tower](https://themagpyemap.co.uk/places/brimstage-hall-and-tower/): A medieval tower house in a Wirral village.
+- [Liverpool Cathedral](https://themagpyemap.co.uk/places/liverpool-cathedral/): Britain's largest cathedral, designed by Giles Gilbert Scott. You can climb the tower.
+- [Liverpool Cenotaph](https://themagpyemap.co.uk/places/liverpool-cenotaph/): Liverpool's war memorial, with bronze relief panels of marching soldiers and mourners.
+- [Liverpool Metropolitan Cathedral](https://themagpyemap.co.uk/places/liverpool-metropolitan-cathedral/): Liverpool's Catholic cathedral, a striking 1960s circular design.
+- [Liverpool Town Hall](https://themagpyemap.co.uk/places/liverpool-town-hall/): Liverpool's Georgian town hall, from the 1750s.
+- [Oriel Chambers](https://themagpyemap.co.uk/places/oriel-chambers/): An office building from 1864 with an early glass and iron facade, ahead of its time.
+- [Philharmonic Dining Rooms](https://themagpyemap.co.uk/places/philharmonic-dining-rooms/): A grand Victorian pub with ornate interiors.
+- [Port Sunlight War Memorial](https://themagpyemap.co.uk/places/port-sunlight-war-memorial/): The village's war memorial, ringed with bronze figures.
+- [Princes Road Synagogue, Liverpool](https://themagpyemap.co.uk/places/princes-road-synagogue-liverpool/): A Victorian synagogue with a rich Moorish-style interior.
+- [Robin Hood's Stone](https://themagpyemap.co.uk/places/robin-hoods-stone/): A standing stone that may date from prehistoric times.
+- [Royal Liver Building](https://themagpyemap.co.uk/places/royal-liver-building/): Liverpool's waterfront landmark, topped by the two Liver Birds.
+- [Sefton Park](https://themagpyemap.co.uk/places/sefton-park/): A big Victorian park with a lake and a glass Palm House.
+- [Speke Hall](https://themagpyemap.co.uk/places/speke-hall/): A Tudor timber-framed manor house near the airport.
+- [St Catherine's Chapel, Lydiate](https://themagpyemap.co.uk/places/st-catherines-chapel-lydiate/): The ruins of a 15th-century chapel.
+- [St George's Hall](https://themagpyemap.co.uk/places/st-georges-hall/): A huge neoclassical concert hall and law court, opened in 1854.
+- [St Helen's Church, Sefton Village](https://themagpyemap.co.uk/places/st-helens-church-sefton-village/): A medieval church with fine carved woodwork.
+- [The Bluecoat](https://themagpyemap.co.uk/places/the-bluecoat/): An arts centre in an early 18th-century former school, the oldest building in Liverpool city centre.
+- [Walker Art Gallery](https://themagpyemap.co.uk/places/walker-art-gallery/): Liverpool's national art gallery, with paintings from medieval to modern.
+- [Lady Lever Art Gallery](https://themagpyemap.co.uk/places/lady-lever-art-gallery/): An art gallery founded by William Lever, the soap maker.
+- [Tate Liverpool](https://themagpyemap.co.uk/places/tate-liverpool/): Tate's gallery in the north, in a converted dock warehouse.
+- [Mendips, Menlove Avenue](https://themagpyemap.co.uk/places/mendips-menlove-avenue/): John Lennon's childhood home, now a National Trust house.
+- [World Museum](https://themagpyemap.co.uk/places/world-museum/): A museum of natural history, world cultures and space, with an aquarium and planetarium.
+- [International Slavery Museum](https://themagpyemap.co.uk/places/international-slavery-museum/): A museum about transatlantic slavery and its legacy.
+- [Merseyside Maritime Museum](https://themagpyemap.co.uk/places/merseyside-maritime-museum/): A museum about Liverpool's ships, docks and people, including the Titanic and emigration.
+- [Titanic Engine Room Memorial](https://themagpyemap.co.uk/places/titanic-engine-room-memorial/): A memorial to engine room staff lost at sea, first planned for the Titanic's engineers.
+- [Museum of Liverpool](https://themagpyemap.co.uk/places/museum-of-liverpool/): A modern museum about the city's history.
+- [20 Forthlin Road](https://themagpyemap.co.uk/places/20-forthlin-road/): Paul McCartney's childhood home, where early Beatles songs were written.
+- [Stanley Park (Liverpool)](https://themagpyemap.co.uk/places/stanley-park-liverpool/): A Victorian park between Anfield and Goodison Park.
+- [Wellington's Column](https://themagpyemap.co.uk/places/wellingtons-column/): A tall column topped by a statue of the Duke of Wellington.
+- [Crosby Beach](https://themagpyemap.co.uk/places/crosby-beach/): A long beach where Antony Gormley's 100 iron figures, Another Place, look out to sea.
+- [Birkenhead Park](https://themagpyemap.co.uk/places/birkenhead-park/): The first publicly funded park in the world, opened in 1847. It inspired New York's Central Park.
+- [Nelson Monument](https://themagpyemap.co.uk/places/nelson-monument/): Liverpool's first public sculpture, a memorial to Lord Nelson.
+- [Eleanor Rigby statue](https://themagpyemap.co.uk/places/eleanor-rigby-statue/): A bronze statue of Eleanor Rigby on a bench, by Tommy Steele.
+- [Croxteth Hall](https://themagpyemap.co.uk/places/croxteth-hall/): A country house and working farm in a big country park.
+- [British Lawnmower Museum](https://themagpyemap.co.uk/places/british-lawnmower-museum/): A quirky museum of lawnmowers, including some owned by famous people.
+- [Knowsley Safari Park](https://themagpyemap.co.uk/places/knowsley-safari-park/): A drive-through safari park.
+- [John Lennon Peace Monument](https://themagpyemap.co.uk/places/john-lennon-peace-monument/): A colourful sculpture dedicated to John Lennon and peace.
+- [Sudley House](https://themagpyemap.co.uk/places/sudley-house/): A Victorian merchant's house with its art collection, free to visit.
+- [Calderstones Park](https://themagpyemap.co.uk/places/calderstones-park/): A park with a set of Neolithic carved stones and an old oak tree.
+- [Williamson Art Gallery and Museum](https://themagpyemap.co.uk/places/williamson-art-gallery-and-museum/): Birkenhead's art gallery and museum.
+- [Victoria Gallery & Museum](https://themagpyemap.co.uk/places/victoria-gallery-and-museum/): The university's museum, in the red-brick building that inspired the phrase "red-brick university".
+- [British Music Experience](https://themagpyemap.co.uk/places/british-music-experience/): A museum of British popular music.
+- [Liverpool Beatles Museum](https://themagpyemap.co.uk/places/liverpool-beatles-museum/): A museum of Beatles memorabilia.
+- [Anfield](https://themagpyemap.co.uk/places/anfield/): Liverpool FC's home ground since 1892. Everton played here before that.
+- [The Cavern Club](https://themagpyemap.co.uk/places/the-cavern-club/): The club where the Beatles played many early gigs. Rebuilt and still putting on live music.
+- [Port Sunlight](https://themagpyemap.co.uk/places/port-sunlight/): A model village built by Lever Brothers for its soap workers, with houses in many styles.
+- [Ness Botanic Gardens](https://themagpyemap.co.uk/places/ness-botanic-gardens/): University of Liverpool botanic gardens, looking out over the Dee estuary.
+- [Lytham Windmill](https://themagpyemap.co.uk/places/lytham-windmill/): A white windmill on the seafront green at Lytham.
+- [Royal Albert Dock](https://themagpyemap.co.uk/places/royal-albert-dock/): Victorian dock warehouses from 1846, the first in Britain built without structural wood. Now museums, shops and cafés.
+- [Formby red squirrels and dunes](https://themagpyemap.co.uk/places/formby-red-squirrels-and-dunes/): National Trust pinewoods and sand dunes, one of the last places in England to see red squirrels.
 - [Heritage stories](https://themagpyemap.co.uk/stories/): The pier that became a joke; Trencherfield Mill and the age of cotton; Coast to coast by canal; Coal, subsidence and the Flashes; A Victorian park and a lucky shoe; Mab's Cross and Lady Mabel; The Battle of Wigan Lane; Haigh Sough: draining the mines; The Holy Hand of St Edmund Arrowsmith; Moats, halls and old families
 - [Questions and answers](https://themagpyemap.co.uk/faq/)
 - [About](https://themagpyemap.co.uk/about/)
