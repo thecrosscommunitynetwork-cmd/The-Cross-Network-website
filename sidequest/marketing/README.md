@@ -226,3 +226,15 @@ From a YouTube "build it start to finish" tutorial (14 minutes, 50,000 views):
 - **A clear promise in the title:** "start to finish", "from scratch".
 - **One project, one video**, shown from the first step to the live result.
 - For us, that's an episode like "We mapped every quest site on the Leeds and Liverpool Canal in one day".
+
+## Week of 6–12 December 2026 (live)
+
+See `week-2026-12-06/`. It has 28 posts: 14 Reels and 14 carousel picture posts, 4 a day at 07:45, 12:15, 17:15 and 19:45 UK time.
+- **Facebook:** all 28 are scheduled on The Cross Community Network page. Their IDs are in `queue.json`.
+- **Instagram:** a scheduled task publishes each post at its slot to @thecrosscommunitynetwork only.
+- **Captions and times:** `schedule.md`. **Media files:** `img/` and `reels/`.
+- **Rebuilding:** `build.js` makes the media and `upload.mjs` uploads it to `/api/file/`.
+- **Tracking:** each link carries `?s=pNN`. Visits are counted per post and per day; admins can read the counts at `GET /api/visits`.
+- **Hashtag test:** three hashtag sets (A, B and C) are rotated evenly across both formats, so the post-week review can compare them.
+
+`week-2026-12-07/` was an earlier draft and is superseded. It was never scheduled.

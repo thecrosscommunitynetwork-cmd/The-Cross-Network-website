@@ -240,7 +240,12 @@ async function upload(req, env, me) {
 async function getFile(env, id) {
   const row = /^f[A-Za-z0-9]{10,20}$/.test(id) && await env.DB.prepare('SELECT type, data FROM files WHERE id=?1').bind(id).first();
   if (!row) return new Response('Not found', { status: 404 });
-  return new Response(new Uint8Array(row.data), { headers: { 'content-type': row.type, 'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' } });
+  // Larger media (our social Reels) is stored in pieces: "<id>.001", "<id>.002"… after the first row.
+  const { results: rest = [] } = row.type.startsWith('video/') ? await env.DB.prepare("SELECT data FROM files WHERE id > ?1 || '.' AND id < ?1 || '/' ORDER BY id").bind(id).all() : {};
+  const parts = [row.data, ...rest.map(r => r.data)].map(d => new Uint8Array(d));
+  const all = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+  parts.reduce((at, p) => (all.set(p, at), at + p.length), 0);
+  return new Response(all, { headers: { 'content-type': row.type, 'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' } });
 }
 
 // ---------- router ----------
@@ -308,6 +313,28 @@ async function feed(env, id) {
   return new Response(r.body, { headers: { 'content-type': 'text/calendar; charset=utf-8', 'cache-control': 'public, max-age=1800' } });
 }
 
+// ---------- social post click counts ----------
+// Links in our social posts carry ?s=<code>. Count one visit per code per day (no cookies, no personal data),
+// then send the visitor on to the clean address. Link-preview robots are not counted.
+const VISIT_RE = /^[a-z0-9]{2,12}$/, BOT_RE = /bot|crawl|spider|facebookexternalhit|preview|slurp|curl|wget/i;
+export async function countVisit(req, env, url) {
+  const s = (url.searchParams.get('s') || '').toLowerCase();
+  if (req.method !== 'GET' || !VISIT_RE.test(s)) return null;
+  const clean = new URL(url); clean.searchParams.delete('s');
+  if (env.DB && !BOT_RE.test(req.headers.get('user-agent') || '')) {
+    try {
+      const ip = await sha(req.headers.get('cf-connecting-ip') || 'local');
+      if (await limit(env.DB, 'hitip:' + ip, 30, 3600e3)) await limit(env.DB, 'hit:' + s + ':' + new Date().toISOString().slice(0, 10), 1e12, 1e15);
+    } catch (e) { await logErr(env, 'visit', e && e.message); }
+  }
+  return new Response(null, { status: 302, headers: { location: clean.pathname + clean.search + clean.hash, 'cache-control': 'no-store' } });
+}
+async function visitCounts(env, me) {
+  if (!me || !me.admin) return fail(403, 'Only staff can see this.');
+  const { results } = await env.DB.prepare("SELECT key, n FROM rate_limits WHERE key LIKE 'hit:%' ORDER BY key").all();
+  return json({ ok: true, visits: (results || []).map(r => { const [, code, day] = r.key.split(':'); return { code, day, n: r.n }; }) });
+}
+
 export async function handleApi(req, env) {
   const url = new URL(req.url), p = url.pathname, method = req.method;
   if (!env.DB) return fail(503, 'The database isn\'t connected yet.');
@@ -319,6 +346,7 @@ export async function handleApi(req, env) {
     if (method !== 'GET' && !sameOrigin(req)) return fail(403, 'Request refused.');
     const me = await whoAmI(req, env);
     if (method === 'GET' && p === '/api/me') return json(me ? { ok: true, signedIn: true, id: me.id, email: me.email, admin: me.admin, owner: me.owner } : { ok: true, signedIn: false });
+    if (method === 'GET' && p === '/api/visits') return visitCounts(env, me);
     if (method === 'GET' && p === '/api/sync') { const since = Math.max(0, +url.searchParams.get('since') || 0); return json({ ok: true, now: Date.now(), docs: await sync(env, me, since) }); }
     if (method === 'POST' && p === '/api/file') return upload(req, env, me);
     const body = method === 'GET' ? {} : await req.json().catch(() => ({}));

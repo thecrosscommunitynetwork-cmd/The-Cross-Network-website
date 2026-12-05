@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { handleApi, allowed, fromTicketmaster, fromSkiddle } from './web-api.js';
+import { handleApi, allowed, fromTicketmaster, fromSkiddle, countVisit } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 function setup() {
@@ -293,4 +293,38 @@ test('hidden layers: only staff and members the main admin approves get them; th
   assert.equal((await call('PUT', '/api/doc', { cookie: mo, body: { p: 'posts/k1', d: { title: 'x' } } })).status, 403);
   assert.equal((await call('PUT', '/api/doc', { cookie: mo, body: { p: 'recs/k1', d: { v: 'ok' } } })).status, 200);
   assert.equal((await call('PUT', '/api/doc', { cookie: boss, body: { p: 'reviews/k1', d: { status: 'approved' } } })).status, 200);
+});
+
+test('social links count one visit per code and day, skip robots, and only staff can read the counts', async () => {
+  const { env, call, signIn } = setup();
+  const go = (q, ua = 'Mozilla/5.0 (iPhone) Instagram 300') => countVisit(new Request(ORIGIN + '/places/mesnes-park/' + q, { headers: { 'user-agent': ua, 'cf-connecting-ip': '1.2.3.4' } }), env, new URL(ORIGIN + '/places/mesnes-park/' + q));
+  const r = await go('?s=p05');
+  assert.equal(r.status, 302);
+  assert.equal(r.headers.get('location'), '/places/mesnes-park/');
+  await go('?s=p05&x=1');
+  await go('?s=p05', 'facebookexternalhit/1.1');
+  assert.equal(await go('?s=bad code!'), null);
+  assert.equal(await go(''), null);
+  assert.equal((await call('GET', '/api/visits')).status, 403);
+  const member = await signIn('someone@example.org');
+  assert.equal((await call('GET', '/api/visits', { cookie: member })).status, 403);
+  const boss = await signIn('boss@example.org');
+  const v = (await call('GET', '/api/visits', { cookie: boss })).j.visits;
+  assert.equal(v.length, 1);
+  assert.equal(v[0].code, 'p05');
+  assert.equal(v[0].n, 2);
+});
+
+test('a video stored in numbered pieces is served whole', async () => {
+  const { env, call } = setup();
+  const ins = (id, type, bytes) => env.DB.prepare("INSERT INTO files(id,owner,type,data,created_at) VALUES(?1,'social',?2,?3,1)").bind(id, type, new Uint8Array(bytes)).run();
+  await ins('fwk1p99reel', 'video/mp4', [1, 2]);
+  await ins('fwk1p99reel.002', 'video/mp4', [5]);
+  await ins('fwk1p99reel.001', 'video/mp4', [3, 4]);
+  await ins('fwk1p99reelx', 'video/mp4', [9]);
+  const r = await handleApi(new Request(ORIGIN + '/api/file/fwk1p99reel'), env);
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get('content-type'), 'video/mp4');
+  assert.deepEqual([...new Uint8Array(await r.arrayBuffer())], [1, 2, 3, 4, 5]);
+  assert.equal((await call('GET', '/api/file/fwk1p99reel.001')).status, 404);
 });
