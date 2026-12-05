@@ -607,6 +607,55 @@ await as(false,'visitor1');await go('map');await p.waitForTimeout(300);
  await go('map');await p.evaluate(()=>peek('church'));await p.waitForTimeout(200);log('peek-add-photo-btn',!!(await p.$('#peek [data-share="church"]')),'');
  await p.evaluate(()=>showPlace('church'));await p.waitForTimeout(200);log('sheet-add-photo-btn',!!(await p.$('#sheet [data-share="church"]')),'');
  await p.evaluate(()=>document.getElementById('sheet').classList.add('hide'));STORE['posts/pchurch'].kind='gone';}
+// admin gives a free month of membership; it ends on its own
+{await as(false,'freefm');await go('map');
+ await as(true,'admin1');await go('members');await p.waitForTimeout(300);await p.fill('#mQ','freefm');await p.waitForTimeout(200);
+ await p.click('[data-freemonth="freefm"]:not([data-span])');for(let i=0;i<20&&!STORE['memb/freefm'];i++)await p.waitForTimeout(100);await p.waitForTimeout(300);
+ const d=new Date(),y=d.getFullYear(),mo=d.getMonth()+1,last=new Date(Date.UTC(y,mo+1,0)).getUTCDate(),want=new Date(Date.UTC(y,mo,Math.min(d.getDate(),last))).toISOString().slice(0,10);
+ const mb=STORE['memb/freefm']||{};log('free-month-saved',mb.on===true&&mb.free===true&&mb.until===want,JSON.stringify(mb)+' want '+want);
+ const row=await p.textContent('#memList');log('free-month-pill',row.includes('Free membership until'),'');
+ log('free-month-message-ready',(await p.inputValue('#mt-freefm')).includes('a FREE MONTH'),'');
+ log('free-month-can-extend',(await p.textContent('[data-freemonth="freefm"]:not([data-span])')).includes('Add another'),'');
+ await p.click('[data-freemonth="freefm"][data-span="14d"]');for(let i=0;i<20&&STORE['memb/freefm'].until===want;i++)await p.waitForTimeout(100);
+ {const [y,m,dd]=want.split('-').map(Number),w14=new Date(Date.UTC(y,m-1,dd+14)).toISOString().slice(0,10);log('gift-14-days-adds-on',STORE['memb/freefm'].until===w14,STORE['memb/freefm'].until+' want '+w14);log('gift-14-days-message',(await p.inputValue('#mt-freefm')).includes('14 DAYS'),'')}
+ await p.screenshot({path:D+'/55-free-month.png'});
+ await as(false,'freefm');await go('join');log('free-month-member-sees',(await p.textContent('#joinState')).includes('free membership'),'');
+ STORE['memb/freefm']={on:true,free:true,until:'2020-01-31',t:1};await p.reload();await p.waitForTimeout(500);{const js=await p.textContent('#joinState');log('free-month-expires',!js.includes('free membership')&&!js.includes('a member.'),js)}}
+// news feed: 16+ only; first posts wait for approval; bulk approve; trust after 2; photos, hashtags, comments, reactions, keep longer, 7-day expiry
+{STORE['mem/kid16']={age:'u16',t:Date.now()};await as(false,'kid16');await go('news');await p.waitForTimeout(300);
+ log('news-under16-blocked',(await p.textContent('#newsGate')).includes('16+')&&await p.evaluate(()=>document.getElementById('newsMain').classList.contains('hide')),'');
+ await as(false,'newsy');await go('news');await p.waitForTimeout(300);
+ log('news-adult-sees-box',await p.evaluate(()=>!document.getElementById('newsMain').classList.contains('hide')),'');
+ await p.click('label:has(input[value="day"])');await p.fill('#nwText','Lovely day at the #WiganPier with the dog');
+ const ph=__dirname+'/photo.jpg';await p.setInputFiles('#nwPics',[ph,ph,ph,ph,ph]);await p.waitForTimeout(200);
+ log('news-max-4-photos',(await p.$$('#nwPrev figure')).length===4&&(await p.textContent('#nwMsg')).includes('Up to 4'),'');
+ await p.click('#nwPost');for(let i=0;i<30&&!(STORE['newsq/newsy']?.subs||[]).length;i++)await p.waitForTimeout(100);await p.waitForTimeout(300);
+ log('news-first-post-pending',(STORE['newsq/newsy']?.subs||[]).length===1&&!Object.keys(STORE).some(k=>k.startsWith('news/')&&STORE[k].uid==='newsy'),'');
+ log('news-pending-message',(await p.textContent('#nwMsg')).includes('waiting for approval'),'');
+ log('news-author-sees-pending',(await p.textContent('#newsQ')).includes('Waiting for approval'),'');
+ await p.fill('#nwText','Second post #hello');await p.click('#nwPost');for(let i=0;i<30&&(STORE['newsq/newsy']?.subs||[]).length<2;i++)await p.waitForTimeout(100);
+ await as(true,'admin1');await go('news');await p.waitForTimeout(400);
+ log('news-admin-queue',(await p.textContent('#newsQ')).includes('Waiting for approval (2)'),'');
+ await p.check('#nselAll');await p.waitForTimeout(100);log('news-select-all',(await p.textContent('#nokSel')).includes('(2)'),'');
+ await p.screenshot({path:D+'/56-news-approve.png'});
+ await p.click('#nokSel');for(let i=0;i<40&&!STORE['trust/newsy'];i++)await p.waitForTimeout(100);await p.waitForTimeout(400);
+ const mine=()=>Object.keys(STORE).filter(k=>k.startsWith('news/')&&STORE[k]&&STORE[k].uid==='newsy');
+ log('news-bulk-approved',mine().length===2&&(STORE['newsq/newsy'].subs||[]).length===0,String(mine().length));
+ log('news-trusted-after-2',STORE['trust/newsy']?.on===true,'');
+ const first=mine().find(k=>(STORE[k].imgs||[]).length);await p.reload();await p.waitForTimeout(600);log('news-4-photos-shown',(await p.$$('#nw-'+first.slice(5)+' .nwi img')).length===4,'');
+ await p.selectOption('[data-nkeep="'+first.slice(5)+'"]','1m');for(let i=0;i<20&&!STORE[first].until;i++)await p.waitForTimeout(100);
+ log('news-keep-longer',STORE[first].until>Date.now()+36*864e5,'');
+ await as(false,'newsy');await go('news');await p.waitForTimeout(300);await p.fill('#nwText','Now I go live #wiganpier');await p.click('#nwPost');
+ for(let i=0;i<30&&mine().length<3;i++)await p.waitForTimeout(100);await p.waitForTimeout(300);log('news-trusted-goes-live',mine().length===3,'');
+ const fid=first.slice(5);await p.fill('#nc-'+fid,'Thanks everyone!');await p.press('#nc-'+fid,'Enter');for(let i=0;i<30&&!Object.keys(STORE).some(k=>k.startsWith('ncom/'));i++)await p.waitForTimeout(100);await p.waitForTimeout(300);
+ log('news-comment',(await p.textContent('#nw-'+fid)).includes('Thanks everyone!'),'');
+ await p.click('#nw-'+fid+' [data-rx=up]');await p.waitForTimeout(300);log('news-react',!!(STORE['reacts/newsy']&&JSON.stringify(STORE['reacts/newsy']).includes('n_'+fid)),JSON.stringify(STORE['reacts/newsy']||{}).slice(0,120));
+ STORE['news/nold1']={uid:'someone',by:'Old',kind:'update',text:'An old post',tags:[],imgs:[],t:Date.now()-8*864e5};await go('news');await p.waitForTimeout(300);
+ log('news-7-day-expiry',!(await p.textContent('#newsList')).includes('An old post'),'');
+ await p.click('#newsList .tagb[data-ntag="wiganpier"]');await p.waitForTimeout(200);log('news-hashtag-filter',(await p.$$('#newsList .nw')).length===2&&(await p.textContent('#nwTags')).includes('#wiganpier'),'');
+ await p.screenshot({path:D+'/57-news-feed.png',fullPage:false});
+ await as(false,'visitor1');await go('news');await p.waitForTimeout(300);await p.click('#nw-'+fid+' [data-nreport]');await p.waitForTimeout(400);
+ log('news-report',JSON.stringify(STORE['flags/visitor1']||{}).includes('news/'+fid),'');}
 // desktop
 await p.setViewportSize({width:1280,height:800});await as(true,'admin1');for(const v of ['map','explore','heritage','admin','review','members','business','abiz']){await go(v);await p.screenshot({path:D+'/d-'+v+'.png'})}
 log('no-js-errors',errs.length===0,JSON.stringify(errs.slice(0,8)));

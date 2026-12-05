@@ -97,6 +97,8 @@
     signOut: () => '<button class="btn sm ghost" type="button" data-wsignout>Sign out</button>',
     // a trusted member's own photo goes live without review (the server checks the trust)
     publish: (k, at = {}) => api('/publish', { method: 'POST', headers: HDR, body: JSON.stringify({ k, lat: at.lat, lng: at.lng }) }),
+    // news feed: post, comment, delete and (admins) review; the server checks age, author, trust and limits
+    news: (op, body) => api('/news/' + op, { method: 'POST', headers: HDR, body: JSON.stringify(body) }),
     esc,
   };
   window.claude = {

@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { handleApi, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid } from './web-api.js';
+import { handleApi, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 function setup() {
@@ -384,4 +384,117 @@ test('extendPaid adds from the paid-until date, or from today once it has run ou
   assert.equal(extendPaid('2027-01-10', 'month', '2026-12-05'), '2027-02-10');
   assert.equal(extendPaid('2026-11-01', 'year', '2026-12-05'), '2027-12-05');
   assert.equal(extendPaid('', 'month', '2026-12-05'), '2027-01-05');
+});
+
+test('news feed: only people 16+ can read, post and comment; authors and admins can remove', async () => {
+  const { call, signIn } = setup();
+  const sam = await signIn('sam@example.org'), kid = await signIn('kid@example.org'), ann = await signIn('ann@example.org'), boss = await signIn('boss@example.org');
+  const id = async c => (await call('GET', '/api/me', { cookie: c })).j.id;
+  const samId = await id(sam), kidId = await id(kid), annId = await id(ann);
+  await call('PUT', '/api/doc', { cookie: sam, body: { p: 'mem/' + samId, d: { age: '16' } } });
+  await call('PUT', '/api/doc', { cookie: sam, body: { p: 'prof/' + samId, d: { first: 'Sam', name: 'Sam Smith', dob: '1990-02-03' } } });
+  await call('PUT', '/api/doc', { cookie: kid, body: { p: 'mem/' + kidId, d: { age: 'u16' } } });
+  // says 16+ but the date of birth says otherwise
+  await call('PUT', '/api/doc', { cookie: ann, body: { p: 'mem/' + annId, d: { age: '16' } } });
+  await call('PUT', '/api/doc', { cookie: ann, body: { p: 'prof/' + annId, d: { first: 'Ann', dob: new Date().getUTCFullYear() - 12 + '-01-01' } } });
+
+  assert.equal((await call('POST', '/api/news/post', { body: { text: 'hi' } })).status, 401);
+  assert.equal((await call('POST', '/api/news/post', { cookie: kid, body: { text: 'hi' } })).status, 403);
+  assert.equal((await call('POST', '/api/news/post', { cookie: ann, body: { text: 'hi' } })).status, 403);
+  assert.equal((await call('POST', '/api/news/post', { cookie: sam, body: { text: '' } })).status, 400);
+  assert.equal((await call('POST', '/api/news/post', { cookie: sam, body: { text: 'x'.repeat(1001) } })).status, 400);
+  assert.equal((await call('POST', '/api/news/post', { cookie: sam, body: { imgs: ['https://evil.example/a.jpg'] } })).status, 400);
+
+  const img = new Uint8Array([0xff, 0xd8, 0xff, 1]);
+  const mine = (await call('POST', '/api/file', { cookie: sam, body: img, headers: { 'content-type': 'image/jpeg' } })).j.url;
+  const theirs = (await call('POST', '/api/file', { cookie: kid, body: img, headers: { 'content-type': 'image/jpeg' } })).j.url;
+  assert.equal((await call('POST', '/api/news/post', { cookie: sam, body: { text: 'a', imgs: [theirs] } })).status, 403);
+  assert.equal((await call('POST', '/api/news/post', { cookie: sam, body: { text: 'a', imgs: [mine, mine, mine, mine, mine] } })).status, 400);
+
+  // the first posts wait for an admin; other members can't see them
+  const r = await call('POST', '/api/news/post', { cookie: sam, body: { kind: 'day', text: 'Lovely walk at the #WiganPier today #Canal #canal', imgs: [mine], uid: 'someoneelse' } });
+  assert.equal(r.status, 200);
+  assert.equal(r.j.pending, true);
+  assert.ok(!(await call('GET', '/api/sync?since=0', { cookie: sam })).j.docs.some(d => d.p === 'news/' + r.j.id));
+  assert.equal((await call('GET', '/api/sync?since=0', { cookie: sam })).j.docs.find(d => d.p === 'newsq/' + samId).d.subs.length, 1);
+  assert.equal((await call('POST', '/api/news/review', { cookie: sam, body: { uid: samId, k: r.j.id, ok: true } })).status, 403);
+  const rv = await call('POST', '/api/news/review', { cookie: boss, body: { uid: samId, k: r.j.id, ok: true } });
+  assert.equal(rv.status, 200);
+  assert.equal(rv.j.trusted, false);
+  // turned down: never appears
+  const no = await call('POST', '/api/news/post', { cookie: sam, body: { text: 'Not this one' } });
+  assert.equal((await call('POST', '/api/news/review', { cookie: boss, body: { uid: samId, k: no.j.id, ok: false } })).status, 200);
+  assert.equal((await call('POST', '/api/news/review', { cookie: boss, body: { uid: samId, k: no.j.id, ok: true } })).status, 404);
+  // second approved post: the member becomes trusted, and the next post goes live straight away
+  const two = await call('POST', '/api/news/post', { cookie: sam, body: { text: 'Second #hello' } });
+  assert.equal((await call('POST', '/api/news/review', { cookie: boss, body: { uid: samId, k: two.j.id, ok: true } })).j.trusted, true);
+  const live = await call('POST', '/api/news/post', { cookie: sam, body: { text: 'Now live' } });
+  assert.equal(live.j.pending, undefined);
+  assert.ok((await call('GET', '/api/sync?since=0', { cookie: sam })).j.docs.some(d => d.p === 'news/' + live.j.id && d.d));
+  const post = (await call('GET', '/api/sync?since=0', { cookie: sam })).j.docs.find(d => d.p === 'news/' + r.j.id).d;
+  assert.equal(post.uid, samId);
+  assert.equal(post.by, 'Sam');
+  assert.equal(post.kind, 'day');
+  assert.deepEqual(post.tags, ['wiganpier', 'canal']);
+  assert.deepEqual(post.imgs, [mine]);
+
+  // under 16s, people not signed in and the 12-year-old never get the feed
+  for (const c of [kid, ann, undefined]) assert.ok(!(await call('GET', '/api/sync?since=0', { cookie: c })).j.docs.some(d => d.p.startsWith('news/')));
+  // writing straight to the collection is refused for members
+  assert.equal((await call('PUT', '/api/doc', { cookie: sam, body: { p: 'news/nfake1', d: { uid: kidId, text: 'x' } } })).status, 403);
+
+  const c = await call('POST', '/api/news/comment', { cookie: sam, body: { post: r.j.id, text: 'Gorgeous!' } });
+  assert.equal(c.status, 200);
+  assert.equal((await call('POST', '/api/news/comment', { cookie: kid, body: { post: r.j.id, text: 'hi' } })).status, 403);
+  assert.equal((await call('POST', '/api/news/comment', { cookie: sam, body: { post: 'nmissing1', text: 'hi' } })).status, 404);
+
+  // a suspended member can't post
+  await call('PUT', '/api/doc', { cookie: boss, body: { p: 'susp/' + samId, d: { on: true } } });
+  assert.equal((await call('POST', '/api/news/post', { cookie: sam, body: { text: 'again' } })).status, 403);
+  await call('PUT', '/api/doc', { cookie: boss, body: { p: 'susp/' + samId, d: { on: false } } });
+
+  // only the author or an admin can remove
+  assert.equal((await call('POST', '/api/news/delete', { cookie: kid, body: { p: 'news/' + r.j.id } })).status, 403);
+  assert.equal((await call('POST', '/api/news/delete', { cookie: sam, body: { p: 'ncom/' + c.j.id } })).status, 200);
+  assert.equal((await call('POST', '/api/news/delete', { cookie: boss, body: { p: 'news/' + r.j.id } })).status, 200);
+  assert.ok(!(await call('GET', '/api/sync?since=0', { cookie: sam })).j.docs.some(d => d.p === 'news/' + r.j.id && d.d));
+});
+
+test('news feed: posts, their photos and comments are deleted after 7 days', async () => {
+  const { env, call, signIn } = setup();
+  const boss = await signIn('boss@example.org');
+  const img = new Uint8Array([0xff, 0xd8, 0xff, 1]);
+  const url = (await call('POST', '/api/file', { cookie: boss, body: img, headers: { 'content-type': 'image/jpeg' } })).j.url;
+  const old = await call('POST', '/api/news/post', { cookie: boss, body: { text: 'old', imgs: [url] } });
+  await call('POST', '/api/news/comment', { cookie: boss, body: { post: old.j.id, text: 'old comment' } });
+  const fresh = await call('POST', '/api/news/post', { cookie: boss, body: { text: 'fresh' } });
+  const { newsCleanup } = await import('./web-api.js');
+  const r = await newsCleanup(env, Date.now() + 7 * 864e5 - 1000);
+  assert.deepEqual(r, { posts: 0, files: 0 });
+  // move the first post back 8 days
+  await env.DB.prepare("UPDATE docs SET data=json_set(data,'$.t',?1) WHERE path=?2").bind(Date.now() - 8 * 864e5, 'news/' + old.j.id).run();
+  assert.deepEqual(await newsCleanup(env), { posts: 1, files: 1 });
+  const docs = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs;
+  assert.equal(docs.find(d => d.p === 'news/' + old.j.id).d, null);
+  assert.ok(!docs.some(d => d.p.startsWith('ncom/') && d.d));
+  assert.ok(docs.find(d => d.p === 'news/' + fresh.j.id).d);
+  assert.equal((await call('GET', url)).status, 404);
+  // an admin can keep a post longer, or for good
+  const kept = await call('POST', '/api/news/post', { cookie: boss, body: { text: 'kept a month' } });
+  const ever = await call('POST', '/api/news/post', { cookie: boss, body: { text: 'kept for good' } });
+  const all = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs;
+  const doc = k => all.find(d => d.p === 'news/' + k).d;
+  await call('PUT', '/api/doc', { cookie: boss, body: { p: 'news/' + kept.j.id, d: { ...doc(kept.j.id), until: Date.now() + 37 * 864e5 } } });
+  await call('PUT', '/api/doc', { cookie: boss, body: { p: 'news/' + ever.j.id, d: { ...doc(ever.j.id), forever: true } } });
+  assert.deepEqual(await newsCleanup(env, Date.now() + 20 * 864e5), { posts: 1, files: 0 });
+  assert.deepEqual(await newsCleanup(env, Date.now() + 40 * 864e5), { posts: 1, files: 0 });
+  assert.deepEqual(await newsCleanup(env, Date.now() + 4000 * 864e5), { posts: 0, files: 0 });
+});
+
+test('news feed helpers: hashtags and age from date of birth', () => {
+  assert.deepEqual(hashtags('#One two #one #Three_3 # #x'), ['one', 'three_3']);
+  const now = new Date(Date.UTC(2026, 11, 5));
+  assert.equal(ageFrom('2010-12-05', now), 16);
+  assert.equal(ageFrom('2010-12-06', now), 15);
+  assert.equal(ageFrom('nonsense', now), null);
 });

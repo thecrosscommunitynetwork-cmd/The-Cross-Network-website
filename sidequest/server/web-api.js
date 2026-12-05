@@ -30,6 +30,9 @@ const RULES = {
   rstat: ['view', 'admin'], prof: ['owner', 'owner'], 'prof/{self}': ['interact', 'interact'],
   mem: ['admin', 'admin'], 'mem/{self}': ['interact', 'interact'],
   passes: ['view', 'admin'], pown: ['admin', 'admin'], 'pown/{self}': ['interact', 'admin'], payev: ['owner', 'owner'],
+  // news feed: a 16+ zone. People post and comment through /api/news/*, which checks age, author and limits.
+  // Posts from members who aren't trusted yet wait in newsq/<member> until an admin approves them.
+  news: ['adult', 'admin'], ncom: ['adult', 'admin'], newsq: ['admin', 'admin'], 'newsq/{self}': ['interact', 'admin'],
   staff: ['view', 'owner'], 'staff/{self}': ['view', 'admin'], events: ['view', 'admin'],
 };
 const RANK = { view: 0, interact: 1, granted: 1.5, admin: 2, owner: 3 };
@@ -70,7 +73,7 @@ async function whoAmI(req, env) {
   const staff = await env.DB.prepare("SELECT data FROM docs WHERE path=?1 AND del=0").bind('staff/' + row.id).first();
   const role = staff ? (JSON.parse(staff.data || '{}').role || '') : '';
   const admin = owner || role === 'owner' || role === 'moderator';
-  return { id: row.id, email: row.email, owner, admin, granted: !admin && await hiddenAccess(env, row.id) };
+  return { id: row.id, email: row.email, owner, admin, granted: !admin && await hiddenAccess(env, row.id), adult: admin || await isAdult(env, row.id) };
 }
 // a member the main admin approved for the hidden layers, and not suspended
 async function hiddenAccess(env, id) {
@@ -79,14 +82,23 @@ async function hiddenAccess(env, id) {
   const acc = get('hacc/' + id), su = get('susp/' + id);
   return !!(acc && acc.on === true) && !(su && su.on && (!su.until || su.until > Date.now()));
 }
+// 16 or over: said so when joining, and the date of birth (if given) agrees
+export const ageFrom = (dob, now = new Date()) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dob || '')); if (!m) return null; let a = now.getUTCFullYear() - +m[1]; if (now.getUTCMonth() + 1 < +m[2] || (now.getUTCMonth() + 1 === +m[2] && now.getUTCDate() < +m[3])) a--; return a; };
+async function isAdult(env, id) {
+  const rows = (await env.DB.prepare("SELECT path, data FROM docs WHERE path IN (?1, ?2) AND del=0").bind('mem/' + id, 'prof/' + id).all()).results || [];
+  const get = p => { const r = rows.find(x => x.path === p); try { return r ? JSON.parse(r.data) : null; } catch { return null; } };
+  const mem = get('mem/' + id), dob = get('prof/' + id)?.dob, age = ageFrom(dob);
+  return !!mem && mem.age === '16' && (age === null || age >= 16);
+}
 const levelOf = me => !me ? 0 : me.owner ? 3 : me.admin ? 2 : me.granted ? 1.5 : 1;
 
+const meets = (need, me, lv) => need === 'adult' ? !!me && (lv >= RANK.admin || me.adult === true) : lv >= RANK[need];
 export function allowed(path, op, me) {
   const m = PATH_RE.exec(path); if (!m) return false;
   const [, coll, id] = m, i = op === 'read' ? 0 : 1, lv = levelOf(me);
   const base = RULES[coll], self = me && id === me.id ? RULES[coll + '/{self}'] : null;
   if (!base) return false;
-  return [base, self].some(r => r && lv >= RANK[r[i]]);
+  return [base, self].some(r => r && meets(r[i], me, lv));
 }
 
 // ---------- sign-in ----------
@@ -163,7 +175,7 @@ async function logout(req, env) {
 
 // ---------- data ----------
 export async function sync(env, me, since) {
-  const lv = levelOf(me), colls = Object.keys(RULES).filter(k => !k.includes('/') && lv >= RANK[RULES[k][0]]);
+  const lv = levelOf(me), colls = Object.keys(RULES).filter(k => !k.includes('/') && meets(RULES[k][0], me, lv));
   const own = me ? Object.keys(RULES).filter(k => k.endsWith('/{self}') && !colls.includes(k.split('/')[0])).map(k => k.split('/')[0] + '/' + me.id) : [];
   const q = `SELECT path, data, t, del FROM docs WHERE t > ?1 AND (coll IN (${colls.map(() => '?').join(',') || "''"}) OR path IN (${own.map(() => '?').join(',') || "''"})) ORDER BY t LIMIT 5000`;
   const { results } = await env.DB.prepare(q).bind(since, ...colls, ...own).all();
@@ -247,6 +259,102 @@ async function getFile(env, id) {
   const all = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
   parts.reduce((at, p) => (all.set(p, at), at + p.length), 0);
   return new Response(all, { headers: { 'content-type': row.type, 'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' } });
+}
+
+// ---------- news feed (16+): status updates, up to 4 photos, hashtags, comments ----------
+const NEWS_KINDS = ['update', 'views', 'day', 'news', 'pics'], NEWS_TEXT = 1000, NEWS_COMMENT = 500, NEWS_PICS = 4;
+// Posts and comments are deleted after 7 days to keep stored data small. After TRUST_AFTER approved posts a member is trusted.
+const NEWS_KEEP_MS = 7 * 864e5, TRUST_AFTER = 2;
+const NEWS_POSTS_HOUR = 10, NEWS_COMMENTS_HOUR = 40, FILE_URL = /^\/api\/file\/(f[A-Za-z0-9]{10,20})$/;
+export const hashtags = text => [...new Set((String(text).match(/#[A-Za-z0-9_]{2,30}/g) || []).map(t => t.slice(1).toLowerCase()))].slice(0, 10);
+async function newsWho(env, me) {
+  if (!me) return [null, fail(401, 'Sign in first.')];
+  if (!me.adult) return [null, fail(403, 'The news feed is for members aged 16 and over.')];
+  const susp = await readDoc(env, 'susp/' + me.id);
+  if (susp && susp.on && (!susp.until || susp.until > Date.now())) return [null, fail(403, 'Your account is suspended.')];
+  const prof = await readDoc(env, 'prof/' + me.id);
+  const by = str(prof?.first || prof?.name || 'Member', 80).trim().split(/\s+/)[0].slice(0, 20) || 'Member';
+  return [by, null];
+}
+const newId = p => p + rand(9).replace(/[-_]/g, 'x');
+// delete news posts, their photos and comments once they are 7 days old,
+// unless an admin kept the post longer (until) or for good (forever)
+const NEWS_EXPIRED = "coll='news' AND del=0 AND COALESCE(json_extract(data,'$.forever'),0) != 1 AND MAX(json_extract(data,'$.t') + ?1, COALESCE(json_extract(data,'$.until'),0)) < ?2";
+export async function newsCleanup(env, now = Date.now()) {
+  const old = (await env.DB.prepare('SELECT path, data FROM docs WHERE ' + NEWS_EXPIRED).bind(NEWS_KEEP_MS, now).all()).results || [];
+  const files = old.flatMap(r => { try { return (JSON.parse(r.data).imgs || []).map(u => FILE_URL.exec(String(u))?.[1]).filter(Boolean); } catch { return []; } });
+  for (const id of files) await env.DB.prepare('DELETE FROM files WHERE id=?1').bind(id).run();
+  const posts = old.map(r => r.path.split('/')[1]);
+  await env.DB.prepare('UPDATE docs SET data=NULL, del=1, t=?2 WHERE ' + NEWS_EXPIRED.replace('?2', '?3')).bind(NEWS_KEEP_MS, now, now).run();
+  // comments go with their post
+  await env.DB.prepare("UPDATE docs SET data=NULL, del=1, t=?1 WHERE coll='ncom' AND del=0 AND json_extract(data,'$.post') NOT IN (SELECT substr(path,6) FROM docs WHERE coll='news' AND del=0)").bind(now).run();
+  return { posts: posts.length, files: files.length };
+}
+const isTrusted = async (env, id) => (await readDoc(env, 'trust/' + id))?.on === true;
+export async function newsPost(env, me, body) {
+  const [by, err] = await newsWho(env, me); if (err) return err;
+  const text = str(body.text, NEWS_TEXT + 1).trim(), kind = NEWS_KINDS.includes(body.kind) ? body.kind : 'update';
+  const imgs = Array.isArray(body.imgs) ? body.imgs.map(String) : [];
+  if (text.length > NEWS_TEXT) return fail(400, 'Keep it under ' + NEWS_TEXT + ' characters.');
+  if (imgs.length > NEWS_PICS) return fail(400, 'Up to ' + NEWS_PICS + ' photos per post.');
+  if (!text && !imgs.length) return fail(400, 'Write something or add a photo.');
+  const ids = imgs.map(u => FILE_URL.exec(u)?.[1]);
+  if (ids.some(x => !x)) return fail(400, 'Those photos weren\'t uploaded here.');
+  if (ids.length) {
+    const { results = [] } = await env.DB.prepare(`SELECT id FROM files WHERE owner=?1 AND id IN (${ids.map((_, i) => '?' + (i + 2)).join(',')})`).bind(me.id, ...ids).all();
+    if (results.length !== new Set(ids).size) return fail(403, 'You can only post your own photos.');
+  }
+  if (!await limit(env.DB, 'news:' + me.id, NEWS_POSTS_HOUR, 3600e3)) return fail(429, 'That\'s a lot of posts this hour. Please try again later.');
+  await newsCleanup(env);
+  const k = newId('n'), t = Date.now(), post = { uid: me.id, by, kind, text, tags: hashtags(text), imgs, t };
+  if (me.admin || await isTrusted(env, me.id)) {
+    await putDoc(env, 'news/' + k, JSON.stringify(post), false, me.id);
+    return json({ ok: true, id: k, t });
+  }
+  const q = (await readDoc(env, 'newsq/' + me.id)) || {};
+  const subs = (Array.isArray(q.subs) ? q.subs : []).filter(x => x && t - x.t < NEWS_KEEP_MS);
+  if (subs.length >= NEWS_POSTS_HOUR) return fail(429, 'You have lots of posts waiting for approval. Please wait for those first.');
+  await putDoc(env, 'newsq/' + me.id, JSON.stringify({ ...q, subs: subs.concat([{ k, ...post }]) }), false, me.id);
+  return json({ ok: true, id: k, t, pending: true });
+}
+export async function newsComment(env, me, body) {
+  const [by, err] = await newsWho(env, me); if (err) return err;
+  const post = str(body.post, 40), text = str(body.text, NEWS_COMMENT + 1).trim();
+  if (!/^n[A-Za-z0-9]{5,30}$/.test(post) || !await readDoc(env, 'news/' + post)) return fail(404, 'That post has gone.');
+  if (!text) return fail(400, 'Write a comment first.');
+  if (text.length > NEWS_COMMENT) return fail(400, 'Keep comments under ' + NEWS_COMMENT + ' characters.');
+  await newsCleanup(env);
+  if (!await limit(env.DB, 'ncom:' + me.id, NEWS_COMMENTS_HOUR, 3600e3)) return fail(429, 'That\'s a lot of comments this hour. Please try again later.');
+  const k = newId('c'), t = Date.now();
+  await putDoc(env, 'ncom/' + k, JSON.stringify({ post, uid: me.id, by, text, t }), false, me.id);
+  return json({ ok: true, id: k, t });
+}
+// an admin approves or turns down a waiting post; after TRUST_AFTER approvals the member is trusted
+export async function newsReview(env, me, body) {
+  if (!me || !me.admin) return fail(403, 'Only admins can approve posts.');
+  const who = str(body.uid, 60), k = str(body.k, 40);
+  if (!/^[A-Za-z0-9_-]{1,60}$/.test(who)) return fail(400, 'Unknown member.');
+  const q = await readDoc(env, 'newsq/' + who), subs = Array.isArray(q?.subs) ? q.subs : [], item = subs.find(x => x && x.k === k);
+  if (!item) return fail(404, 'That post isn\'t waiting any more.');
+  const left = subs.filter(x => x !== item), ok = body.ok === true, approved = (+q.approved || 0) + (ok ? 1 : 0);
+  if (ok) { const { k: _k, ...post } = item; await putDoc(env, 'news/' + k, JSON.stringify(post), false, who); }
+  await putDoc(env, 'newsq/' + who, JSON.stringify({ ...q, subs: left, approved }), false, me.id);
+  let trusted = false;
+  if (ok && approved >= TRUST_AFTER && !await isTrusted(env, who)) {
+    await putDoc(env, 'trust/' + who, JSON.stringify({ on: true, auto: true, by: 'After ' + TRUST_AFTER + ' approved posts', t: Date.now() }), false, me.id);
+    trusted = true;
+  }
+  return json({ ok: true, approved, trusted });
+}
+export async function newsDelete(env, me, body) {
+  if (!me) return fail(401, 'Sign in first.');
+  const path = str(body.p, 60);
+  if (!/^(news|ncom)\/[A-Za-z0-9]{5,40}$/.test(path)) return fail(400, 'Unknown post.');
+  const row = await env.DB.prepare('SELECT by_user, data FROM docs WHERE path=?1 AND del=0').bind(path).first();
+  if (!row) return fail(404, 'That post has gone.');
+  let author = row.by_user; try { author = JSON.parse(row.data).uid || author; } catch {}
+  if (author !== me.id && !me.admin) return fail(403, 'You can only remove your own posts.');
+  return json({ ok: true, t: await putDoc(env, path, null, true, me.id) });
 }
 
 // ---------- Stripe payments: adventure passes and business listings switch on as soon as Stripe confirms ----------
@@ -423,6 +531,10 @@ export async function handleApi(req, env) {
     if (method === 'POST' && p === '/api/auth/verify') return authVerify(env, body);
     if (method === 'POST' && p === '/api/auth/logout') return logout(req, env);
     if (method === 'POST' && p === '/api/publish') return publishOwn(env, me, body);
+    if (method === 'POST' && p === '/api/news/post') return newsPost(env, me, body);
+    if (method === 'POST' && p === '/api/news/comment') return newsComment(env, me, body);
+    if (method === 'POST' && p === '/api/news/delete') return newsDelete(env, me, body);
+    if (method === 'POST' && p === '/api/news/review') return newsReview(env, me, body);
     if (method === 'PUT' && p === '/api/doc') return writeDoc(env, me, body, false);
     if (method === 'DELETE' && p === '/api/doc') return writeDoc(env, me, body, true);
     return fail(404, 'Not found.');
