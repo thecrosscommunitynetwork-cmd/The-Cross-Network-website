@@ -583,6 +583,17 @@ await as(false,'visitor1');await go('map');await p.waitForTimeout(300);
 {log('pie-layer-count',await p.evaluate(()=>lyrCount('pies'))===1,'');
  await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(200);const t=await p.textContent('#sheet');log('stop-nearby-on-place',t.includes('Stop nearby')&&t.includes('Test Pies'),'');
  await p.screenshot({path:D+'/51-stop-nearby.png'});await p.keyboard.press('Escape');}
+// local / region switch
+{await go('map');await p.evaluate(()=>closePeek());await p.waitForTimeout(200);const lbl=await p.textContent('#viewBtn');log('view-starts-local',lbl.includes('Local')&&(await p.getAttribute('#viewBtn','aria-pressed'))==='false',lbl);
+ await p.evaluate(()=>document.getElementById('viewBtn').click());await p.waitForTimeout(250);log('view-region-on',(await p.getAttribute('#viewBtn','aria-pressed'))==='true','');
+ const far=await p.evaluate(()=>document.getElementById('pins').classList.contains('far'));log('region-compact-pins',far,'');
+ const chester=await p.evaluate(()=>!!document.querySelector('[data-place="r-chesterwalls"]'));log('region-shows-chester',chester,'');
+ for(let i=0;i<6;i++)await p.evaluate(()=>document.getElementById('zout').click());const sc1=await p.evaluate(()=>document.getElementById('mapSvg').getAttribute('viewBox').split(' ')[2]/document.getElementById('mapBox').clientWidth);log('region-zooms-beyond-local',1/sc1<.03,String(1/sc1));
+ await p.evaluate(()=>{closePeek();document.getElementById('sheet').classList.add('hide');document.getElementById('all').click()});await p.waitForTimeout(1500);await p.screenshot({path:D+'/52-region.png'});
+ await p.evaluate(()=>document.getElementById('viewBtn').click());await p.waitForTimeout(250);for(let i=0;i<12;i++)await p.evaluate(()=>document.getElementById('zout').click());const sc2=await p.evaluate(()=>document.getElementById('mapSvg').getAttribute('viewBox').split(' ')[2]/document.getElementById('mapBox').clientWidth);
+ log('local-keeps-zoom-limit',(await p.getAttribute('#viewBtn','aria-pressed'))==='false'&&1/sc2>=.0299,String(1/sc2));
+ const kept=await p.evaluate(()=>localStorage.getItem('mm-view'));log('view-choice-saved',kept==='local','');
+ await p.evaluate(()=>showPlace('r-anderton'));await p.waitForTimeout(200);const st=await p.textContent('#sheet');log('region-place-sheet',st.includes('Anderton Boat Lift'),'');await p.keyboard.press('Escape');}
 // desktop
 await p.setViewportSize({width:1280,height:800});await as(true,'admin1');for(const v of ['map','explore','heritage','admin','review','members','business','abiz']){await go(v);await p.screenshot({path:D+'/d-'+v+'.png'})}
 log('no-js-errors',errs.length===0,JSON.stringify(errs.slice(0,8)));
