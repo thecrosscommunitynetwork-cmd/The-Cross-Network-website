@@ -1,7 +1,7 @@
 // Website API for The Magpye Map: email sign-in, sessions, the app's data and photo uploads.
 // Runs inside the Cloudflare Pages worker (see sidequest/site/deploy.mjs). Storage is Cloudflare D1 (env.DB).
 //
-// Env: TICKETMASTER_KEY, SKIDDLE_KEY (optional secrets, live event listings),
+// Env: STRIPE_WEBHOOK_SECRET (optional secret, turns on automatic pass and listing payments), TICKETMASTER_KEY, SKIDDLE_KEY (optional secrets, live event listings),
 // DB (D1 binding), RESEND_API_KEY (secret, sends sign-in emails), OWNER_EMAILS (comma list of
 // main admins), MAIL_FROM (optional sender), SITE_URL (optional, for links in emails).
 //
@@ -29,6 +29,7 @@ const RULES = {
   rewards: ['view', 'admin'], redeem: ['admin', 'admin'], 'redeem/{self}': ['interact', 'interact'],
   rstat: ['view', 'admin'], prof: ['owner', 'owner'], 'prof/{self}': ['interact', 'interact'],
   mem: ['admin', 'admin'], 'mem/{self}': ['interact', 'interact'],
+  passes: ['view', 'admin'], pown: ['admin', 'admin'], 'pown/{self}': ['interact', 'admin'], payev: ['owner', 'owner'],
   staff: ['view', 'owner'], 'staff/{self}': ['view', 'admin'], events: ['view', 'admin'],
 };
 const RANK = { view: 0, interact: 1, granted: 1.5, admin: 2, owner: 3 };
@@ -248,6 +249,73 @@ async function getFile(env, id) {
   return new Response(all, { headers: { 'content-type': row.type, 'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' } });
 }
 
+// ---------- Stripe payments: adventure passes and business listings switch on as soon as Stripe confirms ----------
+// Env: STRIPE_WEBHOOK_SECRET (secret, from the Stripe webhook endpoint for /api/stripe/webhook).
+// Stripe Payment Links carry client_reference_id: "<user id>.p.<pass id>" for an adventure pass,
+// or the business application key ("b...") for a listing. Each Stripe event is handled once (payev/<event id>).
+const STRIPE_TOLERANCE_S = 300, YEAR_PENCE = 5000;
+const hexOf = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+export async function stripeSigOk(raw, header, secret, now = Date.now()) {
+  if (!header || !secret || typeof raw !== 'string') return false;
+  const parts = header.split(',').map(x => x.split('=')), t = parts.find(x => x[0] === 't')?.[1], sigs = parts.filter(x => x[0] === 'v1').map(x => x[1] || '');
+  if (!t || !/^\d+$/.test(t) || !sigs.length || Math.abs(now / 1000 - Number(t)) > STRIPE_TOLERANCE_S) return false;
+  const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const want = hexOf(await crypto.subtle.sign('HMAC', key, enc.encode(t + '.' + raw)));
+  return sigs.some(s => sameStr(s, want));
+}
+// Same rule as the app's addPlan: extend from the paid-until date, or from today if it has run out.
+export function extendPaid(from, plan, today = new Date().toISOString().slice(0, 10)) {
+  const base = /^\d{4}-\d\d-\d\d$/.test(from || '') && from >= today ? from : today;
+  const d = new Date(base + 'T12:00:00Z');
+  if (plan === 'year') d.setUTCFullYear(d.getUTCFullYear() + 1); else d.setUTCMonth(d.getUTCMonth() + 1);
+  return d.toISOString().slice(0, 10);
+}
+async function payBiz(env, key, pence, sub) {
+  const b = await readDoc(env, 'biz/' + key);
+  if (!b) return 'no listing ' + key;
+  const plan = pence >= YEAR_PENCE ? 'year' : 'month';
+  await putDoc(env, 'biz/' + key, JSON.stringify({ ...b, paidUntil: extendPaid(b.paidUntil, plan), hidden: false, ...(sub ? { sub } : {}), t: Date.now() }), false, 'stripe');
+  return 'listing ' + key + ' +1 ' + plan;
+}
+async function payPass(env, uid, passId, pence, ref) {
+  const user = await env.DB.prepare('SELECT id FROM users WHERE id=?1').bind(uid).first();
+  const pass = await readDoc(env, 'passes/' + passId);
+  if (!user || !pass) return 'unknown member or pass';
+  if (+pass.pence > 0 && pence < +pass.pence) return 'paid less than the pass price';
+  const own = (await readDoc(env, 'pown/' + uid)) || {}, list = Array.isArray(own.list) ? own.list : [];
+  if (list.some(x => x && x.id === passId)) return 'already owned ' + passId;
+  await putDoc(env, 'pown/' + uid, JSON.stringify({ list: [...list, { id: passId, t: Date.now(), ref }] }), false, 'stripe');
+  return 'pass ' + passId;
+}
+const PASS_REF = /^(u[A-Za-z0-9]{4,40})\.p\.([A-Za-z0-9_-]{1,60})$/, BIZ_REF = /^b[A-Za-z0-9_.-]{1,99}$/, SUB_RE = /^sub_[A-Za-z0-9]{4,100}$/;
+async function stripeWebhook(req, env) {
+  const raw = await req.text();
+  if (!env.STRIPE_WEBHOOK_SECRET) return fail(503, 'Payments aren\'t switched on yet.');
+  if (!await stripeSigOk(raw, req.headers.get('stripe-signature'), env.STRIPE_WEBHOOK_SECRET)) return fail(400, 'Bad signature.');
+  let ev; try { ev = JSON.parse(raw); } catch { return fail(400, 'Bad request.'); }
+  if (!/^evt_[A-Za-z0-9]{1,100}$/.test(String(ev?.id || ''))) return fail(400, 'Not an event.');
+  const logPath = 'payev/' + ev.id, now = Date.now();
+  const claim = await env.DB.prepare("INSERT INTO docs(path,coll,data,t,del,by_user) VALUES(?1,'payev',?2,?3,0,'stripe') ON CONFLICT(path) DO NOTHING RETURNING path")
+    .bind(logPath, JSON.stringify({ type: String(ev.type).slice(0, 60), result: 'processing', t: now }), now).first();
+  if (!claim) return json({ ok: true, duplicate: true });
+  try {
+    const o = ev.data?.object || {}, sub = SUB_RE.test(String(o.subscription || '')) ? o.subscription : '';
+    let result = 'ignored';
+    if (ev.type === 'checkout.session.completed' && o.payment_status === 'paid') {
+      const ref = String(o.client_reference_id || ''), pence = +o.amount_total || 0, pm = PASS_REF.exec(ref);
+      result = pm ? await payPass(env, pm[1], pm[2], pence, String(o.id || '').slice(0, 100)) : BIZ_REF.test(ref) ? await payBiz(env, ref, pence, sub) : 'no reference';
+    } else if (ev.type === 'invoice.paid' && o.billing_reason === 'subscription_cycle' && sub) {
+      const row = await env.DB.prepare("SELECT path FROM docs WHERE coll='biz' AND del=0 AND json_extract(data,'$.sub')=?1").bind(sub).first();
+      result = row ? await payBiz(env, row.path.slice(4), +o.amount_paid || 0, sub) : 'no listing for subscription';
+    }
+    await putDoc(env, logPath, JSON.stringify({ type: String(ev.type).slice(0, 60), result, pence: +(o.amount_total ?? o.amount_paid) || 0, t: Date.now() }), false, 'stripe');
+    return json({ ok: true, result });
+  } catch (e) {
+    await env.DB.prepare('DELETE FROM docs WHERE path=?1').bind(logPath).run();
+    throw e;
+  }
+}
+
 // ---------- router ----------
 function sameOrigin(req) {
   if (req.headers.get('x-magpye') !== '1') return false;
@@ -343,6 +411,7 @@ export async function handleApi(req, env) {
     if (method === 'GET' && p.startsWith('/api/file/')) return getFile(env, p.slice(10));
     if (method === 'GET' && p === '/api/events') return listEvents(req, env, url);
     if (method === 'GET' && p.startsWith('/api/feed/')) return feed(env, p.slice(10));
+    if (method === 'POST' && p === '/api/stripe/webhook') return stripeWebhook(req, env);
     if (method !== 'GET' && !sameOrigin(req)) return fail(403, 'Request refused.');
     const me = await whoAmI(req, env);
     if (method === 'GET' && p === '/api/me') return json(me ? { ok: true, signedIn: true, id: me.id, email: me.email, admin: me.admin, owner: me.owner } : { ok: true, signedIn: false });

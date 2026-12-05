@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { handleApi, allowed, fromTicketmaster, fromSkiddle, countVisit } from './web-api.js';
+import { handleApi, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 function setup() {
@@ -327,4 +327,61 @@ test('a video stored in numbered pieces is served whole', async () => {
   assert.equal(r.headers.get('content-type'), 'video/mp4');
   assert.deepEqual([...new Uint8Array(await r.arrayBuffer())], [1, 2, 3, 4, 5]);
   assert.equal((await call('GET', '/api/file/fwk1p99reel.001')).status, 404);
+});
+
+// ---------- Stripe webhook: adventure passes and business listings ----------
+async function stripeCall(env, event, secret = 'whsec_test', t = Math.floor(Date.now() / 1000)) {
+  const raw = JSON.stringify(event), k = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = [...new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(t + '.' + raw)))].map(b => b.toString(16).padStart(2, '0')).join('');
+  const r = await handleApi(new Request(ORIGIN + '/api/stripe/webhook', { method: 'POST', headers: { 'stripe-signature': `t=${t},v1=${sig}`, 'content-type': 'application/json' }, body: raw }), env);
+  return { status: r.status, j: await r.json() };
+}
+const doc = async (env, p) => { const r = await env.DB.prepare('SELECT data FROM docs WHERE path=?1 AND del=0').bind(p).first(); return r ? JSON.parse(r.data) : null; };
+const put = (env, p, d) => env.DB.prepare('INSERT INTO docs(path,coll,data,t) VALUES(?1,?2,?3,?4)').bind(p, p.split('/')[0], JSON.stringify(d), Date.now()).run();
+const paid = (id, ref, pence, extra = {}) => ({ id, type: 'checkout.session.completed', data: { object: { id: 'cs_' + id, payment_status: 'paid', client_reference_id: ref, amount_total: pence, ...extra } } });
+
+test('webhook refuses when payments are off or the signature is wrong', async () => {
+  const { env } = setup();
+  assert.equal((await stripeCall(env, paid('evt_a1', 'x', 1))).status, 503);
+  env.STRIPE_WEBHOOK_SECRET = 'whsec_test';
+  assert.equal((await stripeCall(env, paid('evt_a1', 'x', 1), 'whsec_wrong')).status, 400);
+  assert.equal((await stripeCall(env, paid('evt_a1', 'x', 1), 'whsec_test', Math.floor(Date.now() / 1000) - 3600)).status, 400);
+});
+
+test('a paid pass unlocks once, and never for less than its price', async () => {
+  const { env, call, signIn } = setup();
+  env.STRIPE_WEBHOOK_SECRET = 'whsec_test';
+  const c = await signIn('walker@example.org'), me = (await call('GET', '/api/me', { cookie: c })).j.id;
+  await put(env, 'passes/pits', { name: 'Pit Heritage Trail', pence: 300, stops: ['astley'] });
+  assert.equal((await stripeCall(env, paid('evt_p0', me + '.p.pits', 100))).j.result, 'paid less than the pass price');
+  assert.equal(await doc(env, 'pown/' + me), null);
+  assert.equal((await stripeCall(env, paid('evt_p1', me + '.p.pits', 300))).j.result, 'pass pits');
+  assert.equal((await stripeCall(env, paid('evt_p1', me + '.p.pits', 300))).j.duplicate, true);
+  assert.equal((await stripeCall(env, paid('evt_p2', me + '.p.pits', 300))).j.result, 'already owned pits');
+  assert.deepEqual((await doc(env, 'pown/' + me)).list.map(x => x.id), ['pits']);
+  assert.equal((await stripeCall(env, paid('evt_p3', 'unobody.p.pits', 300))).j.result, 'unknown member or pass');
+  // members can read their own passes but can't give themselves one
+  assert.equal((await call('PUT', '/api/doc', { cookie: c, body: { p: 'pown/' + me, d: { list: [{ id: 'free' }] } } })).status, 403);
+  assert.ok((await call('GET', '/api/sync?since=0', { cookie: c })).j.docs.some(d => d.p === 'pown/' + me));
+});
+
+test('a paid listing goes live, and monthly renewals extend it', async () => {
+  const { env } = setup();
+  env.STRIPE_WEBHOOK_SECRET = 'whsec_test';
+  await put(env, 'biz/bcafe1', { name: 'Pier Café', hidden: false, paidUntil: '' });
+  const r = await stripeCall(env, paid('evt_b1', 'bcafe1', 1000, { subscription: 'sub_abc123' }));
+  assert.equal(r.j.result, 'listing bcafe1 +1 month');
+  const b = await doc(env, 'biz/bcafe1');
+  assert.equal(b.sub, 'sub_abc123');
+  assert.ok(b.paidUntil > new Date().toISOString().slice(0, 10));
+  const renew = { id: 'evt_b2', type: 'invoice.paid', data: { object: { billing_reason: 'subscription_cycle', subscription: 'sub_abc123', amount_paid: 1000 } } };
+  assert.equal((await stripeCall(env, renew)).j.result, 'listing bcafe1 +1 month');
+  assert.ok((await doc(env, 'biz/bcafe1')).paidUntil > b.paidUntil);
+  assert.equal((await stripeCall(env, paid('evt_b3', 'bcafe1', 10000))).j.result, 'listing bcafe1 +1 year');
+});
+
+test('extendPaid adds from the paid-until date, or from today once it has run out', () => {
+  assert.equal(extendPaid('2027-01-10', 'month', '2026-12-05'), '2027-02-10');
+  assert.equal(extendPaid('2026-11-01', 'year', '2026-12-05'), '2027-12-05');
+  assert.equal(extendPaid('', 'month', '2026-12-05'), '2027-01-05');
 });

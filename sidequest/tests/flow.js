@@ -556,6 +556,31 @@ await as(true,'admin1');await go('members');await p.waitForTimeout(400);
  log('members-away-filter',ta.includes('20 days ago')&&!ta.includes('Last online: today'),ta.slice(0,200));
  const nb=await p.$('[data-nudge=visitor1]');if(nb)await nb.click();log('members-nudge-fills',!!nb&&(await p.inputValue('#mt-visitor1')).startsWith('We miss you'),'');
  await p.selectOption('#mF','');}
+// adventure passes: admin adds a pass; a buyer's stops become collectable; finishing adds the bonus and a badge
+await as(true,'admin1');await go('passes');await p.waitForTimeout(300);
+await p.evaluate(()=>document.querySelectorAll('#passAdmin details').forEach(d=>d.open=true));
+{const f='[data-pform=""] ';await p.fill(f+'[name=pid]','canal');await p.fill(f+'[name=name]','Canal and Mills Quest');await p.fill(f+'[name=badge]','🚤');await p.fill(f+'[name=price]','£3');await p.fill(f+'[name=pence]','300');
+ await p.fill(f+'[name=link]','https://buy.stripe.com/test_abc');await p.fill(f+'[name=stops]','nowhere, trencherfield');await p.click(f+'button');await p.waitForTimeout(300);
+ log('pass-unknown-stop-refused',!STORE['passes/canal']&&(await p.textContent(f+'.msg')).includes('nowhere'),await p.textContent(f+'.msg'));
+ await p.fill(f+'[name=stops]','trencherfield, bridgewh');await p.fill(f+'[name=stopPts]','30');await p.fill(f+'[name=bonus]','250');await p.click(f+'button');await p.waitForTimeout(400);
+ log('pass-saved',STORE['passes/canal']?.pence===300&&STORE['passes/canal'].stops.length===2,JSON.stringify(STORE['passes/canal']));}
+await as(false,'visitor1');await go('passes');await p.waitForTimeout(300);
+{const h=await p.getAttribute('#passList a.btn','href');log('pass-buy-link-carries-member',!!h&&h.includes('client_reference_id=visitor1.p.canal'),h);
+ const before=await p.evaluate(()=>collectable(P('trencherfield')));log('pass-stop-locked-before-buying',before===false,'');}
+STORE['pown/visitor1']={list:[{id:'canal',t:Date.now()}]};await as(false,'visitor1');await go('passes');await p.waitForTimeout(300);
+{log('pass-owned-progress',(await p.textContent('#passList')).includes('0 of 2 collected'),'');
+ const base=await p.evaluate(()=>score());
+ for(const id of ['trencherfield','bridgewh']){await p.evaluate(id=>{const q=P(id);S.me={lat:q.lat+0.001,lng:q.lng,how:'gps'};showPlace(id)},id);await p.waitForTimeout(150);const b=await p.$('[data-collect='+id+']');if(b)await b.click();await p.waitForTimeout(150);await p.keyboard.press('Escape')}
+ const after=await p.evaluate(()=>score());log('pass-stops-and-bonus-scored',after-base===30+30+250,base+' -> '+after);
+ await go('passes');await p.waitForTimeout(300);log('pass-finished-badge',(await p.textContent('#passList')).includes('Finished'),'');
+ await go('me');await p.waitForTimeout(300);log('pass-badge-on-profile',(await p.textContent('#v-me')).includes('Canal and Mills Quest'),'');
+ await go('passes');await p.screenshot({path:D+'/50-passes.png'});}
+// pie shops: their own map layer, and paid listings show as "Stop nearby" on place pages
+STORE['biz/bpie1']={name:'Test Pies',type:'pies',desc:'Meat and potato, fresh every morning.',paidUntil:'2099-01-01',hidden:false,lat:53.5428,lng:-2.6420,t:1};
+await as(false,'visitor1');await go('map');await p.waitForTimeout(300);
+{log('pie-layer-count',await p.evaluate(()=>lyrCount('pies'))===1,'');
+ await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(200);const t=await p.textContent('#sheet');log('stop-nearby-on-place',t.includes('Stop nearby')&&t.includes('Test Pies'),'');
+ await p.screenshot({path:D+'/51-stop-nearby.png'});await p.keyboard.press('Escape');}
 // desktop
 await p.setViewportSize({width:1280,height:800});await as(true,'admin1');for(const v of ['map','explore','heritage','admin','review','members','business','abiz']){await go(v);await p.screenshot({path:D+'/d-'+v+'.png'})}
 log('no-js-errors',errs.length===0,JSON.stringify(errs.slice(0,8)));
