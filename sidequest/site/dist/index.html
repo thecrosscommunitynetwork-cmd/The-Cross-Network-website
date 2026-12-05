@@ -394,6 +394,7 @@ body.guest #pts{display:none}
     <a href="#business"><svg viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v2a3 3 0 0 1-5.3 2 3 3 0 0 1-5.4 0A3 3 0 0 1 4 11zM5 13v7h14v-7M10 20v-4h4v4"/></svg><div>Local businesses<span>Places to eat, shop and stay, and how to list yours</span></div></a>
     <a href="#bizjoin"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M12 10v6M9 13h6"/></svg><div>Add your business<span>Your logo, website and description on the map, from £10 a month</span></div></a>
     <a href="#join"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><div>Membership<span>Members-only map layers like camping and hidden gems</span></div></a>
+    <a href="#passes"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><div>Adventure passes<span>Themed trails with bonus points and a badge, from £3</span></div></a>
     <a href="#rewards"><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 6h18v4H3zM12 6v14M12 6c-1-3-5-3-5 0M12 6c1-3 5-3 5 0"/></svg><div>Rewards shop<span>Swap your points for merchandise</span></div></a>
     <a href="#services"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM9 7V5h6v2"/><circle cx="12" cy="13" r="3"/></svg><div>Services<span>Photography, drone work, workwear printing and apps. Get a quote</span></div></a>
     <a href="#contact"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><div>Message us<span>Ask a question, flag something or report a problem</span></div></a>
@@ -629,6 +630,15 @@ body.guest #pts{display:none}
    <div class="row"><button class="btn sm">Save</button><span class="msg" id="jMsg"></span></div></form>
 </div></section>
 
+<section id="v-passes" class="view hide"><div class="page">
+  <h1>Adventure passes</h1>
+  <p class="lede">Themed trails across the borough. Buy a pass and every stop on the trail becomes collectable when you get there: points at each stop, bonus points for finishing, and a badge on your profile.</p>
+  <div id="passList"></div>
+  <p class="note">Your pass unlocks by itself as soon as Stripe confirms the payment, usually within a minute. If it hasn't after 10 minutes, <a href="#contact">message us</a> and we'll sort it. Passes are a one-off payment, not a subscription, and they don't run out.</p>
+  <p class="note">The Magpye Map is a brand of <b>The Cross Community Network CIC</b>, so that's the name on the payment page and your bank statement. Please stay on public paths and respect private land at every stop.</p>
+  <div id="passAdmin" class="hide"></div>
+</div></section>
+
 <section id="v-rewards" class="view hide"><div class="page">
   <a href="#more" class="note">← More</a>
   <h1>Rewards shop</h1>
@@ -727,8 +737,8 @@ body.guest #pts{display:none}
 <div class="lb hide" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><img id="lbImg" alt=""><button class="lbp" id="lbP" aria-label="Previous photo">‹</button><button class="lbn" id="lbN" aria-label="Next photo">›</button><button class="lbx" id="lbX" aria-label="Close photo viewer">×</button><div class="lbc" id="lbC" aria-live="polite"></div></div>
 <script>
 {
-const CATS={quest:{n:'Quest sites',c:'#b3261e'},heritage:{n:'Heritage',c:'#8a5a2b'},nature:{n:'Parks & nature',c:'#2f7d4f'},museum:{n:'Museums',c:'#3b5b92'},community:{n:'Suggested by locals',c:'#6b4fa0'},memorial:{n:'Memorials',c:'#5b6470'},mining:{n:'Mining heritage',c:'#3f3a36'},art:{n:'Public art',c:'#c2410c'},views:{n:'Views and hills',c:'#0e7490'},camp:{n:'Camping',c:'#15803d'},gems:{n:'Hidden gems',c:'#a21caf'},biz:{n:'Local businesses',c:'#b45309'}};
-const BTYPES=[['food','Food and drink'],['shop','Shops'],['things','Things to do'],['stay','Places to stay'],['service','Services'],['other','Other']];
+const CATS={quest:{n:'Quest sites',c:'#b3261e'},heritage:{n:'Heritage',c:'#8a5a2b'},nature:{n:'Parks & nature',c:'#2f7d4f'},museum:{n:'Museums',c:'#3b5b92'},community:{n:'Suggested by locals',c:'#6b4fa0'},memorial:{n:'Memorials',c:'#5b6470'},mining:{n:'Mining heritage',c:'#3f3a36'},art:{n:'Public art',c:'#c2410c'},views:{n:'Views and hills',c:'#0e7490'},camp:{n:'Camping',c:'#15803d'},gems:{n:'Hidden gems',c:'#a21caf'},biz:{n:'Local businesses',c:'#b45309'},pies:{n:'Pie shops 🥧',c:'#a16207'}};
+const BTYPES=[['food','Food and drink'],['shop','Shops'],['things','Things to do'],['stay','Places to stay'],['pies','Pie shop'],['service','Services'],['other','Other']];
 const QUEST=[
  {id:'pier',addr:'Wigan Pier Quarter, Wallgate, Wigan',name:'Wigan Pier Basin',lat:53.5426,lng:-2.6418,cat:'quest',il:'canal',pts:150,about:'The canal basin where coal was tipped into barges, now the heart of the Wigan Pier Quarter.'},
  {id:'flashes',addr:'Poolstock and Ince, south of Wigan town centre',name:'Wigan Flashes',lat:53.5288,lng:-2.6262,cat:'quest',il:'water',pts:200,about:'Lakes formed where the ground sank over old coal workings. A Local Nature Reserve rich in birdlife.'},
@@ -970,7 +980,7 @@ const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({team:S.team,sta
 let db=null,user=null,uid=null,assets=null,isAdmin=false;
 let comps=[],posts=[],jobs=[],reviews={},inbox=[],placeFix={},board=[],extra=[],allSubs=[];
 let biz=[],myBiz=[],allBizApps=[],rxAll={},myRx={},myFlags=[],allFlags=[],fres={},myMsgs=[],allMsgs={},myReplies=[],allReplies={},attach={},allNotes={},allTrust={},trustReq={},recs={},hLayers={},hRaw={},hPlaces=[],hAcc={},hReq={},myHAcc=null,myHReq=null,myTrust=null,profLoaded=false,boardP='m',suspended=null,suspMap={},memFocus=null,storyIdx=-1;
-const layers={osm:true,quest:true,heritage:true,nature:true,museum:true,community:true,memorial:true,mining:true,art:true,views:true,camp:true,gems:true,photos:true,jobs:true,biz:true};
+const layers={osm:true,quest:true,heritage:true,nature:true,museum:true,community:true,memorial:true,mining:true,art:true,views:true,camp:true,gems:true,photos:true,jobs:true,biz:true,pies:true};
 let isMember=false,allMemb={};const lockedCats=()=>Array.isArray(CONTENT.locked)?CONTENT.locked.filter(k=>CATS[k]):LOCK_DEF,isLocked=k=>lockedCats().includes(k);
 // Access tiers. guest: not joined yet (business directory, What's on, business pins). free: joined (plus basic map places and any areas the admin opens).
 // member: paid (everything). staff: admins and moderators (everything, and can't be suspended).
@@ -981,7 +991,7 @@ const WEB=window.MAGPYE_WEB||null,SIGN_IN='Sign in first: open Your account in t
 const needSign=t=>WEB?SIGN_IN:t;
 const tier=()=>isAdmin?'staff':!hosted?'free':!myMem?'guest':isMember?'member':'free';
 // website soft lock: signed-out visitors can still open the free places; everything else asks them to sign in
-const canSee=k=>{if(CATS[k]&&CATS[k].hid)return true;const t=tier();return t==='staff'||t==='member'||(t==='free'||(t==='guest'&&WEB)?!isLocked(k):k==='biz')};
+const canSee=k=>{if(CATS[k]&&CATS[k].hid)return true;const t=tier();return t==='staff'||t==='member'||(t==='free'||(t==='guest'&&WEB)?!isLocked(k):k==='biz'||k==='pies')};
 const ZONES=[['explore','Explore'],['heritage','Heritage'],['compete','Competitions'],['gallery','Photos'],['jobs','Partner jobs'],['rewards','Rewards shop']],FREE_DEF=['explore'];
 const freeAreas=()=>Array.isArray(CONTENT.freeAreas)?CONTENT.freeAreas:FREE_DEF;
 function need(v){const t=tier();if(t==='staff'||t==='member')return 'ok';if(v==='me')return t==='guest'?'reg':'ok';if(!ZONES.some(a=>a[0]===v))return 'ok';if(t==='guest')return 'reg';return freeAreas().includes(v)?'ok':'mem'}
@@ -993,9 +1003,61 @@ const emH=e=>{if(!e)return '';return isOwner?esc(e):esc(maskEmail(e))};
 const fixd=p=>Object.assign({},p,placeFix[p.id]||{});
 const vis=p=>!p.hidden;
 const todayIso=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+// ---------- adventure passes: paid themed trails. Owning one makes its stops collectable, with a finishing bonus and a badge ----------
+let passes=[],myPass=[],allPown={},payLog=[];
+const PASS_REACH=200,PASS_STOP_PTS=25,okStripe=u=>/^https:\/\/(buy|checkout)\.stripe\.com\/[A-Za-z0-9_/?=&%.-]+$/.test(String(u||''));
+const ownedPasses=()=>passes.filter(x=>myPass.includes(x.id)&&Array.isArray(x.stops));
+const passFor=id=>ownedPasses().find(x=>x.stops.includes(id));
+const collectable=p=>p.cat==='quest'||!!passFor(p.id);
+const reachOf=p=>p.cat==='quest'?REACH:Math.max(REACH,PASS_REACH);
+const ptsFor=p=>p.cat==='quest'?+p.pts||0:+(passFor(p.id)?.stopPts)||PASS_STOP_PTS;
+const passDone=x=>x.stops.length>0&&x.stops.every(i=>S.stamps[i]);
+function passEvents(){return ownedPasses().filter(passDone).map(x=>({t:Math.max(...x.stops.map(i=>+S.stamps[i].t||0)),p:+x.bonus||0}))}
+const passBonus=()=>passEvents().reduce((a,x)=>a+x.p,0);
+const badgesHtml=()=>{const b=ownedPasses().filter(passDone);return b.length?'<p style="margin:0 0 8px"><b>Badges:</b> '+b.map(x=>'<span class="pill approved" title="'+esc(x.name)+'">'+esc(x.badge||'🏅')+' '+esc(x.name)+'</span>').join(' ')+'</p>':''};
+const passBuy=x=>okStripe(x.link)&&uid?x.link+(x.link.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(uid+'.p.'+x.id):'';
+function passStopRow(p,i){const d=distTo(p),got=S.stamps[p.id];return '<button class="item" data-goto="'+esc(p.id)+'"><div class="im">'+picFor(p,i)+'</div><div><b>'+esc(p.name)+'</b><span class="note">'+(got?'Collected':esc(p.addr||''))+'</span></div><span class="d">'+(got?'✓':d!=null?fmtM(d):'')+'</span></button>'}
+function passCard(x){const own=myPass.includes(x.id),stops=(x.stops||[]).map(P).filter(Boolean),got=stops.filter(p=>S.stamps[p.id]).length,buy=passBuy(x),sp=+x.stopPts||PASS_STOP_PTS;
+  const head='<div class="row" style="align-items:center;gap:12px"><span style="font-size:40px;line-height:1" aria-hidden="true">'+esc(x.badge||'🗺️')+'</span><div><h3 style="margin:0">'+esc(x.name)+(x.on===false?' <span class="pill">Hidden</span>':'')+'</h3><span class="note">'+stops.length+' stops · '+sp+' points a stop · '+(+x.bonus||0)+' bonus points for finishing</span></div></div><p>'+esc(x.blurb||'')+'</p>';
+  const body=own?'<p>'+(got===stops.length&&stops.length?'<span class="pill approved">Finished · badge earned</span>':'<b>'+got+' of '+stops.length+' collected.</b> Go to a stop and press Collect when you\'re within '+PASS_REACH+' m.')+'</p><div style="height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:10px"><div style="height:100%;width:'+(stops.length?Math.round(got/stops.length*100):0)+'%;background:var(--acc,#b3261e)"></div></div><div class="list">'+stops.map(passStopRow).join('')+'</div>'
+    :'<details><summary>See the '+stops.length+' stops</summary><p class="note">'+stops.map(p=>esc(p.name)).join(' · ')+'</p></details><div class="row" style="margin-top:10px">'+(buy?'<a class="btn" href="'+esc(buy)+'" target="_blank" rel="noopener">Buy this pass · '+esc(x.price||'')+'</a>':!uid&&okStripe(x.link)?'<a class="btn" href="#me">Sign in to buy · '+esc(x.price||'')+'</a>':'<span class="pill">Coming soon</span>')+'</div>';
+  return '<div class="card" style="margin-bottom:14px">'+head+body+'</div>'}
+function renderPasses(){const list=passes.filter(x=>Array.isArray(x.stops)&&(x.on!==false||isAdmin)).sort((a,b)=>(+a.order||0)-(+b.order||0));
+  $('passList').innerHTML=list.length?list.map(passCard).join(''):'<p class="note">The first passes are on their way.</p>';
+  $('passAdmin').classList.toggle('hide',!isAdmin);if(isAdmin)renderPassAdmin()}
+function renderPassAdmin(){const owners=id=>Object.values(allPown).filter(o=>(o.list||[]).some(x=>x&&x.id===id)).length;
+  const form=x=>'<form class="f" data-pform="'+esc(x.id||'')+'" style="margin-top:10px">'+(x.id?'':'<label>Short ID (letters and numbers, can\'t change later)<input name="pid" maxlength="40" required></label>')+
+    '<div class="g2"><label>Name<input name="name" maxlength="60" value="'+esc(x.name||'')+'" required></label><label>Badge emoji<input name="badge" maxlength="8" value="'+esc(x.badge||'')+'"></label></div>'+
+    '<label>Description<textarea name="blurb" rows="2" maxlength="300">'+esc(x.blurb||'')+'</textarea></label>'+
+    '<div class="g2"><label>Price shown<input name="price" maxlength="20" value="'+esc(x.price||'')+'" placeholder="£3"></label><label>Price in pence (Stripe must charge at least this)<input name="pence" type="number" min="0" value="'+(+x.pence||0)+'"></label></div>'+
+    '<label>Stripe Payment Link<input name="link" maxlength="200" value="'+esc(x.link||'')+'" placeholder="https://buy.stripe.com/..."></label>'+
+    '<label>Stops (place IDs, separated by commas)<textarea name="stops" rows="2">'+esc((x.stops||[]).join(', '))+'</textarea></label>'+
+    '<div class="g2"><label>Points a stop<input name="stopPts" type="number" min="0" value="'+(+x.stopPts||PASS_STOP_PTS)+'"></label><label>Bonus for finishing<input name="bonus" type="number" min="0" value="'+(+x.bonus||0)+'"></label></div>'+
+    '<div class="g2"><label>Order on the page<input name="order" type="number" value="'+(+x.order||0)+'"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="on"'+(x.on!==false?' checked':'')+'> Show to the public</label></div>'+
+    '<div class="row"><button class="btn sm">Save pass</button><span class="msg"></span></div></form>';
+  $('passAdmin').innerHTML='<h2 style="margin-top:28px">Manage passes</h2>'+
+    '<details class="ed"><summary>How payments work</summary><ol class="note"><li>In Stripe, create a Payment Link for each pass at its price. Under "After payment", choose "Don\'t show confirmation page" and redirect to <b>https://themagpyemap.co.uk/#passes</b>. Paste the link into the pass below.</li><li>Once only: in Stripe, go to Developers → Webhooks → Add endpoint. URL: <b>https://themagpyemap.co.uk/api/stripe/webhook</b>. Events: <b>checkout.session.completed</b> and <b>invoice.paid</b>. Copy the signing secret (whsec_…) into Cloudflare Pages → Settings → Variables and secrets as an encrypted secret called <b>STRIPE_WEBHOOK_SECRET</b>, then redeploy.</li><li>Passes then unlock by themselves seconds after payment, and business listings go live as soon as they\'re paid. Use "Give a pass" below for gifts or if anything goes wrong.</li></ol></details>'+
+    passes.map(x=>'<details class="ed"><summary><span>'+esc((x.badge||'🗺️')+' '+x.name)+'</span><span class="note">'+owners(x.id)+' owner'+(owners(x.id)===1?'':'s')+(okStripe(x.link)?'':' · no payment link yet')+'</span></summary>'+form(x)+'</details>').join('')+
+    '<details class="ed"><summary>Add a new pass</summary>'+form({})+'</details>'+
+    '<form class="f card" id="passGive" style="margin-top:14px"><h3>Give a pass</h3><div class="g2"><label>Pass<select name="pass">'+passes.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('')+'</select></label><label>Member ID<input name="who" maxlength="60" placeholder="u…" required></label></div><p class="note">The member ID is on the Members page.</p><div class="row"><button class="btn sm">Give pass</button><span class="msg" id="pgMsg"></span></div></form>'+
+    (isOwner?'<h3 style="margin-top:20px">Recent Stripe payments</h3>'+(payLog.length?'<table><thead><tr><th>When</th><th>What</th><th class="n">£</th></tr></thead><tbody>'+payLog.slice(0,30).map(e=>'<tr><td>'+esc(new Date(+e.t||0).toLocaleString('en-GB'))+'</td><td>'+esc(e.result||e.type||'')+'</td><td class="n">'+((+e.pence||0)/100).toFixed(2)+'</td></tr>').join('')+'</tbody></table>':'<p class="note">None yet. Payments appear here once the Stripe webhook is set up.</p>'):'')}
+document.addEventListener('submit',async e=>{const f=e.target.closest('[data-pform]');if(!f)return;e.preventDefault();const m=f.querySelector('.msg'),bad=t=>{m.textContent=t;m.className='msg bad'};if(!db||!isAdmin)return;
+  const id=f.dataset.pform||String(f.pid?.value||'').trim().toLowerCase();if(!/^[a-z0-9-]{1,40}$/.test(id))return bad('Use lower-case letters, numbers and dashes for the ID.');
+  const link=f.link.value.trim();if(link&&!okStripe(link))return bad('Paste a Stripe Payment Link (it starts https://buy.stripe.com/).');
+  const stops=f.stops.value.split(/[\s,]+/).map(s=>s.trim()).filter(Boolean),unknown=stops.filter(s=>!P(s));if(unknown.length)return bad('Unknown place IDs: '+unknown.join(', '));
+  const cur=passes.find(x=>x.id===id)||{},d=Object.assign({},cur,{name:f.name.value.trim(),badge:f.badge.value.trim(),blurb:f.blurb.value.trim(),price:f.price.value.trim(),pence:Math.max(0,+f.pence.value|0),link,stops,stopPts:Math.max(0,+f.stopPts.value|0),bonus:Math.max(0,+f.bonus.value|0),order:+f.order.value|0,on:f.on.checked,t:Date.now()});delete d.id;
+  try{await db.doc('passes/'+id).set(d);m.textContent='Saved';m.className='msg ok'}catch(err){bad('Couldn\'t save: '+(err.code||'error'))}});
+document.addEventListener('submit',async e=>{if(e.target.id!=='passGive')return;e.preventDefault();const f=e.target,m=$('pgMsg'),who=f.who.value.trim(),pid=f.pass.value;if(!db||!isAdmin)return;
+  if(!/^u[A-Za-z0-9]{4,40}$/.test(who)){m.textContent='Check the member ID.';m.className='msg bad';return}
+  const list=(allPown[who]?.list||[]).filter(x=>x&&x.id!==pid).concat([{id:pid,t:Date.now(),ref:'given by '+(uid||'admin')}]);
+  try{await db.doc('pown/'+who).set({list});m.textContent='Done';m.className='msg ok';f.who.value=''}catch(err){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}});
+// ---------- what's near a place: paid business listings, so visitors find a café or a pie on the way ----------
+const NEAR_BIZ_M=800;
+function nearBizHtml(p){if(/^(biz|pies)$/.test(p.cat))return '';const near=bizPlaces().map(b=>[b,dist(p.lat,p.lng,b.lat,b.lng)]).filter(([,d])=>d<=NEAR_BIZ_M).sort((a,b)=>a[1]-b[1]).slice(0,3);
+  return near.length?'<div class="ed" style="margin:12px 0"><b>Stop nearby</b><div class="list" style="margin-top:8px">'+near.map(([b,d],i)=>'<button class="item" data-goto="'+esc(b.id)+'"><div class="im">'+picFor(b,i)+'</div><div><b>'+esc(b.name)+'</b><span class="note clamp">'+esc(b.about)+'</span></div><span class="d">'+fmtM(d)+'</span></button>').join('')+'</div></div>':''}
 const bizLive=b=>!b.hidden&&typeof b.paidUntil==='string'&&b.paidUntil>=todayIso();
 const safeWeb=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+\.[^\s"'<>]+$/.test(u)?u:'';
-const bizPlaces=()=>biz.filter(b=>bizLive(b)&&typeof b.lat==='number'&&typeof b.lng==='number').map(b=>({id:'b-'+b.id,rid:b.id,name:String(b.name||'Business'),about:String(b.desc||''),addr:String(b.addr||''),lat:b.lat,lng:b.lng,img:safeUrl(b.logo)?b.logo:'',web:safeWeb(b.web),btype:b.type,cat:'biz',il:'park'}));
+const bizPlaces=()=>biz.filter(b=>bizLive(b)&&typeof b.lat==='number'&&typeof b.lng==='number').map(b=>({id:'b-'+b.id,rid:b.id,name:String(b.name||'Business'),about:String(b.desc||''),addr:String(b.addr||''),lat:b.lat,lng:b.lng,img:safeUrl(b.logo)?b.logo:'',web:safeWeb(b.web),btype:b.type,cat:b.type==='pies'?'pies':'biz',il:'park'}));
 const quests=()=>QUEST.map(fixd).filter(vis);
 const everyPlace=()=>quests().concat(POIS.map(fixd),extra.map(fixd),hPlaces).filter(vis).concat(bizPlaces()),allPlaces=()=>everyPlace().filter(p=>canSee(p.cat));
 const P=id=>everyPlace().find(p=>p.id===id);
@@ -1017,7 +1079,7 @@ function illo(k,seed0){let s=(seed0||1)*7919%2147483647||1;const r=()=>(s=s*1680
   else g+=hill;
   return g+'</svg>'}
 const latestPhoto=id=>{const o=posts.find(x=>x.place===id&&safeUrl(x.img));return o?safeUrl(o.img):''};
-const picFor=(p,i)=>{if(p.cat==='biz'){const u=safeUrl(p.img);return u?'<img src="'+esc(u)+'" alt="" loading="lazy" style="object-fit:contain;background:#fff;padding:6px">':illo('park',i||3)}const u=latestPhoto(p.id)||safeUrl(p.img);return u?'<img src="'+esc(u)+'" alt="" loading="lazy">':illo(p.il||'park',i||p.id.length)};
+const picFor=(p,i)=>{if(/^(biz|pies)$/.test(p.cat)){const u=safeUrl(p.img);return u?'<img src="'+esc(u)+'" alt="" loading="lazy" style="object-fit:contain;background:#fff;padding:6px">':illo('park',i||3)}const u=latestPhoto(p.id)||safeUrl(p.img);return u?'<img src="'+esc(u)+'" alt="" loading="lazy">':illo(p.il||'park',i||p.id.length)};
 
 const BASE=/*BASEMAP*/{"l":[],"a":[],"n":[],"p":[]}/*ENDBASEMAP*/;
 const OSMK={train:['Train station','#14181a','M7 4h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM5 10h14M9 16l-2 3M15 16l2 3'],bus:['Bus station','#0f766e','M6 4h12a1 1 0 0 1 1 1v11H5V5a1 1 0 0 1 1-1zM5 10h14M8 16v2M16 16v2'],police:['Police station','#1d4ed8','M12 3l7 3v5c0 4-3 7-7 9-4-2-7-5-7-9V6z'],hospital:['Hospital','#b91c1c','M12 6v12M6 12h12'],fire:['Fire station','#c2410c','M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-4 2-5 0 2 1 3 2 3 0-3 0-5 1-8z'],library:['Library','#7c3aed','M5 5h5a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H5zM19 5h-5a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h5z'],townhall:['Town hall','#57534e','M4 9l8-5 8 5M6 10v7M10 10v7M14 10v7M18 10v7M4 19h16'],toilets:['Public toilets','#0369a1','M8 4v0M16 4v0M6 8h4l-1 6H7zM8 14v5M14 8h4l1 7h-6zM16 15v4']};
@@ -1114,8 +1176,8 @@ function locate(){if(!navigator.geolocation)return startPlacing('Location isn\'t
   catch(e){startPlacing('Location isn\'t available here. Tap the map to set where you are.')}}
 $('loc').onclick=()=>{if(S.me&&S.me.how==='gps')flyTo(S.me.lat,S.me.lng,1.2);else locate()};
 
-const LYR=[['Places',['quest','heritage','memorial','mining','art','museum','nature','views','community','gems','camp','biz']],['Activity',[['photos','Photos','#2a6fdb'],['jobs','Partner jobs','#14181a']]],['Map',[['osm','Transport and services','#1d4ed8']]]];
-function lyrCount(k){const ps=k==='quest'?quests():k==='biz'?bizPlaces():POIS.map(fixd).concat(extra.map(fixd)).filter(vis).concat(hPlaces);return ps.filter(p=>p.cat===k).length}
+const LYR=[['Places',['quest','heritage','memorial','mining','art','museum','nature','views','community','gems','camp','biz','pies']],['Activity',[['photos','Photos','#2a6fdb'],['jobs','Partner jobs','#14181a']]],['Map',[['osm','Transport and services','#1d4ed8']]]];
+function lyrCount(k){const ps=k==='quest'?quests():k==='biz'||k==='pies'?bizPlaces():POIS.map(fixd).concat(extra.map(fixd)).filter(vis).concat(hPlaces);return ps.filter(p=>p.cat===k).length}
 function drawChips(){const hk=Object.keys(CATS).filter(k=>CATS[k].hid),rows=LYR.concat(hk.length?[['Hidden layers',hk]]:[]).map(([g,ks])=>'<h4>'+g+'</h4>'+ks.map(x=>{const [k,n,c]=typeof x==='string'?[x,CATS[x].n,CATS[x].c]:x,lk=CATS[k]&&isLocked(k),see=CATS[k]?canSee(k):k==='photos'?need('gallery')==='ok'&&tier()!=='guest':k==='jobs'?need('jobs')==='ok':true,cnt=CATS[k]?lyrCount(k):'';if(CATS[k]&&!cnt&&k!=='community'&&!CATS[k].hid)return '';
    return '<label class="lr'+(see?'':' off')+'"><input type="checkbox" data-layer="'+k+'"'+(see&&layers[k]?' checked':'')+(see?'':' disabled')+'><span class="dt" style="background:'+c+'"></span>'+esc(n)+(see?(cnt!==''?'<span class="ct">'+cnt+'</span>':''):(tier()==='guest'&&!lk&&k!=='photos'&&k!=='jobs'?'<a class="lk" href="#gate">Join free</a>':'<a class="lk" href="#join">Members only</a>'))+
    (isAdmin&&CATS[k]&&!CATS[k].hid?'<span class="adm" title="Only members can see this layer"><input type="checkbox" data-lock="'+k+'" aria-label="Members only: '+esc(n)+'"'+(lk?' checked':'')+'>Members</span>':'')+'</label>'}).join('')).join('');
@@ -1133,9 +1195,9 @@ const distTo=p=>S.me?dist(S.me.lat,S.me.lng,p.lat,p.lng):null;
 const dirUrl=p=>'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+p.lat.toFixed(5)+','+p.lng.toFixed(5);
 const appleUrl=p=>'https://maps.apple.com/?dirflg=d&daddr='+p.lat.toFixed(5)+','+p.lng.toFixed(5)+'&q='+encodeURIComponent(p.name);
 function lockedSheet(p){sheet('<div class="hero">'+illo(p.il||'park',3)+'</div><div class="in"><span class="tag">'+esc(CATS[p.cat]?.n||'')+'</span>'+(tier()==='guest'&&!isLocked(p.cat)?'<h2>Join free to see this place</h2><p>Join free to see places on the map, collect stamps and earn points.</p><a class="btn" href="#gate">Join free</a>':'<h2>Members only</h2><p>'+esc(CATS[p.cat]?.n||'This layer')+' are for members. Join to see this place and the rest of the members\' map.</p><a class="btn" href="#join">Become a member</a>')+'</div>')}
-function peek(id,keep){const p=P(id);if(!p)return;if(!guestTap(id))return;if(!canSee(p.cat)){lockedSheet(p);return}sel=id;stBump('pv',id);spot=null;$('peek').classList.remove('spot');$('sheet').classList.add('hide');const d=distTo(p),isQ=p.cat==='quest',near=isQ&&d!=null&&d<=REACH,got=S.stamps[id];
+function peek(id,keep){const p=P(id);if(!p)return;if(!guestTap(id))return;if(!canSee(p.cat)&&!passFor(p.id)){lockedSheet(p);return}sel=id;stBump('pv',id);spot=null;$('peek').classList.remove('spot');$('sheet').classList.add('hide');const d=distTo(p),isQ=collectable(p),near=isQ&&d!=null&&d<=reachOf(p),got=S.stamps[id];
   $('peek').innerHTML='<div class="im">'+picFor(p)+'</div><div><h3>'+esc(p.name)+'</h3><div class="sub">'+esc(CATS[p.cat].n)+(d!=null?' · '+fmtM(d):'')+'</div>'+(p.addr?'<div class="sub">'+esc(p.addr)+'</div>':'')+'<div class="row">'+
-    (isQ&&!got?'<button class="btn sm" data-collect="'+id+'"'+(near?'':' disabled')+'>Collect +'+p.pts+'</button>':isQ?'<span class="tag done">Collected</span>':'')+'<button class="btn sm ghost" data-open="'+id+'">Details</button><a class="btn sm ghost" href="'+esc(dirUrl(p))+'" target="_blank" rel="noopener">Directions</a>'+(p.web?'<a class="btn sm ghost" href="'+esc(p.web)+'" target="_blank" rel="noopener sponsored">Website</a>':'')+'</div></div>';
+    (isQ&&!got?'<button class="btn sm" data-collect="'+id+'"'+(near?'':' disabled')+'>Collect +'+ptsFor(p)+'</button>':isQ?'<span class="tag done">Collected</span>':'')+'<button class="btn sm ghost" data-open="'+id+'">Details</button><a class="btn sm ghost" href="'+esc(dirUrl(p))+'" target="_blank" rel="noopener">Directions</a>'+(p.web?'<a class="btn sm ghost" href="'+esc(p.web)+'" target="_blank" rel="noopener sponsored">Website</a>':'')+'</div></div>';
   $('peek').classList.remove('hide');if(!keep)drawPins()}
 // website: signed-out visitors can look at one place, then we ask them to sign in (free)
 const GUEST_KEY='mm-guest-look';
@@ -1161,12 +1223,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-spotadd],[
   if(b.dataset.spotme!=null){closePeek();setMe(s0.lat,s0.lng,'tap');return}
   closePeek();openForm(null,b.dataset.spotadd!=null?'place':'memory');if(b.dataset.spotshare!=null){$('fPlace').value='__new';syncKind();ddSync()}newSpot={lat:s0.lat,lng:s0.lng,how:'map'};showNewSpot()});
 function sheet(html){$('peek').classList.add('hide');$('sheet').innerHTML='<button class="x" data-close aria-label="Close">×</button>'+html;$('sheet').scrollTop=0;$('sheet').classList.remove('hide')}
-function showPlace(id){const p=P(id);if(!p)return;if(!canSee(p.cat)){lockedSheet(p);return}sel=id;curPost='';stBump('pv',id);const d=distTo(p),isQ=p.cat==='quest',near=isQ&&d!=null&&d<=REACH,got=S.stamps[id];
+function showPlace(id){const p=P(id);if(!p)return;if(!canSee(p.cat)&&!passFor(p.id)){lockedSheet(p);return}sel=id;curPost='';stBump('pv',id);const d=distTo(p),isQ=collectable(p),near=isQ&&d!=null&&d<=reachOf(p),got=S.stamps[id];
   const ps=posts.filter(o=>o.place===id),js=jobs.filter(j=>j.place===id&&j.status!=='closed'),st=stories().find(s=>s.place===id&&s.p.length);
-  sheet('<div class="hero">'+picFor(p)+'</div><div class="in"><div class="row" style="margin-bottom:6px"><span class="tag">'+esc(CATS[p.cat].n)+'</span>'+(isQ?(got?'<span class="tag done">Collected</span>':near?'<span class="tag in">In reach</span>':''):'')+(d!=null?'<span class="tag">'+fmtM(d)+' away</span>':'')+'</div><h2>'+esc(p.name)+'</h2><p>'+esc(p.about||'')+'</p>'+(p.grade&&/^https:\/\/historicengland\.org\.uk\//.test(p.ref||'')?'<p class="note heref"><b>'+esc(p.grade)+'.</b> <a href="'+esc(p.ref)+'" target="_blank" rel="noopener">Read the official listing at Historic England</a></p>':'')+
+  sheet('<div class="hero">'+picFor(p)+'</div><div class="in"><div class="row" style="margin-bottom:6px"><span class="tag">'+esc(CATS[p.cat].n)+'</span>'+(isQ?(got?'<span class="tag done">Collected</span>':near?'<span class="tag in">In reach</span>':''):'')+(d!=null?'<span class="tag">'+fmtM(d)+' away</span>':'')+'</div><h2>'+esc(p.name)+'</h2><p>'+esc(p.about||'')+'</p>'+nearBizHtml(p)+(p.grade&&/^https:\/\/historicengland\.org\.uk\//.test(p.ref||'')?'<p class="note heref"><b>'+esc(p.grade)+'.</b> <a href="'+esc(p.ref)+'" target="_blank" rel="noopener">Read the official listing at Historic England</a></p>':'')+
    '<div class="card" style="margin:10px 0"><div class="note" style="font-weight:700">Address</div><p style="margin:2px 0 8px">'+esc(p.addr||'Address not added yet')+'</p><div class="row"><a class="btn sm" href="'+esc(dirUrl(p))+'" target="_blank" rel="noopener">Driving directions</a><a class="btn sm ghost" href="'+esc(appleUrl(p))+'" target="_blank" rel="noopener">Apple Maps</a><button class="btn sm ghost" data-copyaddr="'+id+'">Copy address</button><span class="note" id="cpMsg"></span></div>'+
-   (isAdmin&&p.cat!=='biz'?'<form class="row" data-addrform="'+id+'" style="margin-top:10px"><label class="hide" for="ad-'+id+'">Full address</label><input id="ad-'+id+'" maxlength="140" placeholder="Full address with postcode" value="'+esc(p.addr||'')+'" style="flex:1;width:auto"><button class="btn sm ghost">Save address</button></form>':'')+'</div>'+
-   '<div class="row" style="margin:12px 0">'+(isQ&&!got?'<button class="btn" data-collect="'+id+'"'+(near?'':' disabled')+'>Collect +'+p.pts+'</button>':'')+(p.web?'<a class="btn" href="'+esc(p.web)+'" target="_blank" rel="noopener sponsored">Visit website</a>':'')+(/^https:\/\//.test(p.site||'')?'<a class="btn" href="'+esc(p.site)+'" target="_blank" rel="noopener">Official website</a>':'')+'<button class="btn ghost" data-share="'+id+'">Share here</button>'+(isAdmin&&p.cat!=='biz'?'<button class="btn ghost" data-movepin="'+id+'">Move pin here</button>':'')+'</div>'+
+   (isAdmin&&!/^(biz|pies)$/.test(p.cat)?'<form class="row" data-addrform="'+id+'" style="margin-top:10px"><label class="hide" for="ad-'+id+'">Full address</label><input id="ad-'+id+'" maxlength="140" placeholder="Full address with postcode" value="'+esc(p.addr||'')+'" style="flex:1;width:auto"><button class="btn sm ghost">Save address</button></form>':'')+'</div>'+
+   '<div class="row" style="margin:12px 0">'+(isQ&&!got?'<button class="btn" data-collect="'+id+'"'+(near?'':' disabled')+'>Collect +'+ptsFor(p)+'</button>':'')+(p.web?'<a class="btn" href="'+esc(p.web)+'" target="_blank" rel="noopener sponsored">Visit website</a>':'')+(/^https:\/\//.test(p.site||'')?'<a class="btn" href="'+esc(p.site)+'" target="_blank" rel="noopener">Official website</a>':'')+'<button class="btn ghost" data-share="'+id+'">Share here</button>'+(isAdmin&&!/^(biz|pies)$/.test(p.cat)?'<button class="btn ghost" data-movepin="'+id+'">Move pin here</button>':'')+'</div>'+
    (isQ&&!got&&!near?'<p class="note">Walk within '+REACH+' m to collect this place.</p>':'')+
    (st?'<div class="card"><div class="note" style="font-weight:700">'+esc(st.when)+'</div><b>'+esc(st.t)+'</b><p class="note">'+esc(st.p[0])+'</p><a href="#heritage" class="note">Read more in Heritage</a></div>':'')+
    '<h3 style="margin-top:16px">Photos and memories</h3>'+(ps.length?'<div class="gal" style="margin-top:8px">'+ps.map(tileHtml).join('')+'</div>':'<p class="note">No approved posts yet. Have a photo of '+esc(p.name)+'? Be the first to share it.</p>')+commonsHtml(id)+
@@ -1181,7 +1243,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-cmlo
     try{await db.doc('content/site').set(Object.assign({},CONTENT,{commons:cm,t:Date.now()}));CONTENT=Object.assign({},CONTENT,{commons:cm});if(sel)showPlace(sel)}catch(err){if(m){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}}}});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-win],[data-place],[data-post],[data-job],[data-close],[data-collect],[data-share],[data-movepin],[data-copyaddr],[data-enter],[data-open],[data-goto],[data-suggest],[data-memory]');if(!t)return;
   if(t.dataset.close!=null){$('sheet').classList.add('hide');if(sel)peek(sel);return}
-  if(t.dataset.collect){const p=P(t.dataset.collect);if(S.me&&dist(S.me.lat,S.me.lng,p.lat,p.lng)<=REACH){S.stamps[p.id]={t:Date.now(),pts:p.pts,how:S.me.how};ST.col[p.id]=Date.now();stSave();saveLocal();pushScore();score();drawMap();$('sheet').classList.contains('hide')?peek(p.id):showPlace(p.id)}return}
+  if(t.dataset.collect){const p=P(t.dataset.collect);if(S.me&&collectable(p)&&dist(S.me.lat,S.me.lng,p.lat,p.lng)<=reachOf(p)){S.stamps[p.id]={t:Date.now(),pts:ptsFor(p),how:S.me.how};ST.col[p.id]=Date.now();stSave();saveLocal();pushScore();score();drawMap();$('sheet').classList.contains('hide')?peek(p.id):showPlace(p.id)}return}
   if(t.dataset.share){openForm(t.dataset.share);return}
   if(t.dataset.suggest!=null){openForm(null,'place');return}
   if(t.dataset.memory!=null){openForm(null,'memory');return}
@@ -1688,10 +1750,11 @@ function ptsEvents(){const ap=inbox.filter(x=>reviews[x.k]?.status==='approved')
   Object.values(S.stamps).forEach(x=>ev.push({t:+x.t||0,p:+x.pts||0}));
   ap.forEach(x=>ev.push({t:+reviews[x.k].t||+x.t||0,p:x.kind==='job'?jobPts(jobs.find(j=>j.id===x.job)):50}));
   comps.filter(c=>c.prizeType==='points').forEach(c=>{if(c.winner&&mine.has(c.winner))ev.push({t:+c.winT||+c.t||0,p:+c.pts||0});Object.entries(c.taskWin||{}).forEach(([i,id])=>{if(id&&mine.has(id))ev.push({t:+(c.taskWinT||{})[i]||+c.winT||+c.t||0,p:+c.pts||0})})});
+  passEvents().forEach(x=>ev.push(x));
   return ev}
 function periodPts(p){const from=p==='all'?0:periodStart(p);return ptsEvents().filter(x=>x.t>=from).reduce((a,x)=>a+x.p,0)}
-function trustHtml(){const life=score(),lv=levelFor(life);return '<p style="margin:0 0 8px"><b>Level: '+esc(lv.n)+'</b> · '+life.toLocaleString('en-GB')+' lifetime points'+(lv.next?' · '+(lv.next[0]-life).toLocaleString('en-GB')+' to '+esc(lv.next[1]):'')+'</p>'+(myTrust?.on?'<p style="margin:0 0 8px"><span class="pill trust">Trusted poster</span> Your memories and "spotted today" photos go live straight away.</p>':'')}
-function score(){const ap=inbox.filter(x=>reviews[x.k]?.status==='approved');const s=Object.values(S.stamps).reduce((a,x)=>a+(+x.pts||0),0)+ap.reduce((a,x)=>a+(x.kind==='job'?jobPts(jobs.find(j=>j.id===x.job)):50),0)+winPts();const pm=periodPts('m');$('pts').textContent=pm.toLocaleString('en-GB')+' points';$('pts').title='This month. Lifetime: '+s.toLocaleString('en-GB')+' points';return s}
+function trustHtml(){const life=score(),lv=levelFor(life);return badgesHtml()+'<p style="margin:0 0 8px"><b>Level: '+esc(lv.n)+'</b> · '+life.toLocaleString('en-GB')+' lifetime points'+(lv.next?' · '+(lv.next[0]-life).toLocaleString('en-GB')+' to '+esc(lv.next[1]):'')+'</p>'+(myTrust?.on?'<p style="margin:0 0 8px"><span class="pill trust">Trusted poster</span> Your memories and "spotted today" photos go live straight away.</p>':'')}
+function score(){const ap=inbox.filter(x=>reviews[x.k]?.status==='approved');const s=Object.values(S.stamps).reduce((a,x)=>a+(+x.pts||0),0)+ap.reduce((a,x)=>a+(x.kind==='job'?jobPts(jobs.find(j=>j.id===x.job)):50),0)+winPts()+passBonus();const pm=periodPts('m');$('pts').textContent=pm.toLocaleString('en-GB')+' points';$('pts').title='This month. Lifetime: '+s.toLocaleString('en-GB')+' points';return s}
 function renderMe(){$('team').value=S.team||'';const fz=frozen(),live=inbox.filter(x=>reviews[x.k]?.status==='approved').length;
   $('suspBox').innerHTML=fz?'<div class="banner"><b>Account suspended.</b> '+esc(FROZEN)+'</div>':'';
   $('memberCard').innerHTML='<h3>Membership</h3><p class="note" style="margin-top:4px">'+(db&&uid?(WEB?'Signed in as '+esc(WEB.email):'Signed in with your Claude account')+(isAdmin?' · admin':'')+' · '+(fz?'<b style="color:var(--bad)">suspended</b>':'active'):'Not signed in. Open the hosted app to take part.')+'</p>'+(WEB&&db&&uid?'<p>'+WEB.signOut()+'</p>':'')+
@@ -2100,13 +2163,13 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-evhi
   if(d.freeze){const id=d.freeze;if(isStaff(id))return;if(d.sure!=='1'){d.sure='1';t.textContent='Tap again to freeze';return}try{await db.doc('susp/'+id).set({on:true,until:Date.now()+7*864e5,t:Date.now()})}catch(err){}return}});
 const ADMV=['admin','review','aplaces','apages','members','abiz'];
 let gateFor='';
-const VIEWS=['whatson','gate','rewards','join','services','contact','map','explore','heritage','compete','gallery','more','jobs','me','review','about','privacy','admin','aplaces','apages','members','business','bizjoin','abiz'],TAB={gate:'more',rewards:'more',join:'more',services:'more',business:'more',bizjoin:'more',jobs:'more',me:'more',review:'more',about:'more',privacy:'more',gallery:'more',contact:'more'};
+const VIEWS=['passes','whatson','gate','rewards','join','services','contact','map','explore','heritage','compete','gallery','more','jobs','me','review','about','privacy','admin','aplaces','apages','members','business','bizjoin','abiz'],TAB={passes:'more',gate:'more',rewards:'more',join:'more',services:'more',business:'more',bizjoin:'more',jobs:'more',me:'more',review:'more',about:'more',privacy:'more',gallery:'more',contact:'more'};
 function go(v){if(location.hash!=='#'+v)location.hash=v;else route()}
 function route(){let v=location.hash.slice(1)||'map';const at=/^at-[a-z0-9-]+$/.test(v)&&P(v.slice(3));if(at)v='map';if(!VIEWS.includes(v)||(ADMV.includes(v)&&!isAdmin))v='map';paintLocks();
   const tab0=v;if(v==='gate'){if(!gateFor)gateFor='me'}else if(need(v)!=='ok'){gateFor=v;v='gate'}else gateFor=v==='gate'?gateFor:'';
   VIEWS.forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));$('pubTabs').querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(TAB[tab0]||tab0)));$('admTabs').querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
   if(v==='admin')renderAdmin();if(v==='aplaces')renderAPlaces();if(v==='apages')renderAPages();
-  if(v==='gate')renderGate();if(v==='whatson')renderEvents();if(v==='rewards')renderRewards();if(v==='join')renderJoin();if(v==='services')renderServices();if(v==='map')drawMap();if(v==='explore')renderExplore();if(v==='heritage')renderHeritage();if(v==='compete')renderCompete();if(v==='gallery')renderGallery();if(v==='jobs')renderJobs();if(v==='me')renderMe();if(v==='review')renderReview();if(v==='members')renderMembers();if(v==='business')renderBiz();if(v==='bizjoin')renderBizJoin();if(v==='abiz')renderABiz();if(v==='contact')renderContact();if(at){flyTo(at.lat,at.lng,1.2);peek(at.id)}}
+  if(v==='gate')renderGate();if(v==='whatson')renderEvents();if(v==='rewards')renderRewards();if(v==='passes')renderPasses();if(v==='join')renderJoin();if(v==='services')renderServices();if(v==='map')drawMap();if(v==='explore')renderExplore();if(v==='heritage')renderHeritage();if(v==='compete')renderCompete();if(v==='gallery')renderGallery();if(v==='jobs')renderJobs();if(v==='me')renderMe();if(v==='review')renderReview();if(v==='members')renderMembers();if(v==='business')renderBiz();if(v==='bizjoin')renderBizJoin();if(v==='abiz')renderABiz();if(v==='contact')renderContact();if(at){flyTo(at.lat,at.lng,1.2);peek(at.id)}}
 window.addEventListener('hashchange',()=>{route();const v=$('v-'+(location.hash.slice(1)||'map'));if(v&&v.id!=='v-map')v.scrollTop=0});
 function refresh(){if(typeof ddOpen==='function'&&ddOpen()){refresh.later=true;return}score();pushScore();const v=location.hash.slice(1)||'map';if(v==='apages'||v==='aplaces')return;if(v==='members'){if(!$('memList').contains(document.activeElement))renderMembers();return}if(v==='bizjoin'||v==='contact')return;if(v==='abiz'){const ae=document.activeElement;if($('v-abiz').contains(ae)&&(/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)||ae.closest('.ddw')))renderDue();else renderABiz();return}if(v==='map'){drawMap();if(sel&&!$('peek').classList.contains('hide'))peek(sel,true)}else route()}
 
@@ -2132,6 +2195,10 @@ if(S.lyr&&typeof S.lyr==='object')Object.keys(layers).forEach(k=>{if(typeof S.ly
   db.collection('board').orderBy('pts','desc').limit(50).onSnapshot(s=>{board=docs(s);if(location.hash==='#me')renderMe()},()=>{});
   if(uid)db.doc('inbox/'+uid).onSnapshot(d=>{gotInbox=true;inbox=d.exists&&Array.isArray(d.data().subs)?d.data().subs:[];refresh()},()=>{});
   if(isAdmin)db.collection('inbox').limit(1000).onSnapshot(s=>{allSubs=s.docs.filter(d=>d.exists).flatMap(d=>(d.data().subs||[]).map(x=>Object.assign({},x,{owner:d.id})));renderReview();renderAdmin()},()=>{});
+  db.collection('passes').limit(100).onSnapshot(s=>{passes=docs(s).filter(x=>typeof x.name==='string');refresh()},()=>{});
+  if(uid)db.doc('pown/'+uid).onSnapshot(d=>{myPass=d.exists&&Array.isArray(d.data().list)?d.data().list.map(x=>x&&x.id).filter(Boolean):[];refresh()},()=>{});
+  if(isAdmin)db.collection('pown').limit(5000).onSnapshot(s=>{allPown={};docs(s).forEach(x=>allPown[x.id]=x);if(location.hash==='#passes')renderPasses()},()=>{});
+  if(isOwner)db.collection('payev').orderBy('t','desc').limit(100).onSnapshot(s=>{payLog=docs(s);if(location.hash==='#passes')renderPasses()},()=>{});
   db.collection('biz').limit(500).onSnapshot(s=>{biz=docs(s).filter(b=>typeof b.name==='string');refresh()},()=>{});
   if(uid)db.doc('bizapps/'+uid).onSnapshot(d=>{myBiz=d.exists&&Array.isArray(d.data().apps)?d.data().apps:[];if(location.hash==='#me')renderMe()},()=>{});
   if(isAdmin)db.collection('bizapps').limit(1000).onSnapshot(s=>{allBizApps=s.docs.filter(d=>d.exists).flatMap(d=>(d.data().apps||[]).map(x=>Object.assign({},x,{owner:d.id})));refresh();if(location.hash==='#admin')renderAdmin()},()=>{});

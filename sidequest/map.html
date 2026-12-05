@@ -994,7 +994,7 @@ function renderPasses(){const list=passes.filter(x=>Array.isArray(x.stops)&&(x.o
   $('passList').innerHTML=list.length?list.map(passCard).join(''):'<p class="note">The first passes are on their way.</p>';
   $('passAdmin').classList.toggle('hide',!isAdmin);if(isAdmin)renderPassAdmin()}
 function renderPassAdmin(){const owners=id=>Object.values(allPown).filter(o=>(o.list||[]).some(x=>x&&x.id===id)).length;
-  const form=x=>'<form class="f" data-pform="'+esc(x.id||'')+'" style="margin-top:10px">'+(x.id?'':'<label>Short ID (letters and numbers, can\'t change later)<input name="pid" maxlength="40" pattern="[a-z0-9-]+" required></label>')+
+  const form=x=>'<form class="f" data-pform="'+esc(x.id||'')+'" style="margin-top:10px">'+(x.id?'':'<label>Short ID (letters and numbers, can\'t change later)<input name="pid" maxlength="40" required></label>')+
     '<div class="g2"><label>Name<input name="name" maxlength="60" value="'+esc(x.name||'')+'" required></label><label>Badge emoji<input name="badge" maxlength="8" value="'+esc(x.badge||'')+'"></label></div>'+
     '<label>Description<textarea name="blurb" rows="2" maxlength="300">'+esc(x.blurb||'')+'</textarea></label>'+
     '<div class="g2"><label>Price shown<input name="price" maxlength="20" value="'+esc(x.price||'')+'" placeholder="£3"></label><label>Price in pence (Stripe must charge at least this)<input name="pence" type="number" min="0" value="'+(+x.pence||0)+'"></label></div>'+

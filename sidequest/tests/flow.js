@@ -566,15 +566,17 @@ await p.evaluate(()=>document.querySelectorAll('#passAdmin details').forEach(d=>
  log('pass-saved',STORE['passes/canal']?.pence===300&&STORE['passes/canal'].stops.length===2,JSON.stringify(STORE['passes/canal']));}
 await as(false,'visitor1');await go('passes');await p.waitForTimeout(300);
 {const h=await p.getAttribute('#passList a.btn','href');log('pass-buy-link-carries-member',!!h&&h.includes('client_reference_id=visitor1.p.canal'),h);
- const before=await p.evaluate(()=>collectable(P('trencherfield')));log('pass-stop-locked-before-buying',before===false,'');}
+ await p.context().setGeolocation({latitude:53.5430,longitude:-2.6440});await go('map');await p.waitForTimeout(400);await p.evaluate(()=>showPlace('trencherfield'));await p.waitForTimeout(200);
+ log('pass-stop-locked-before-buying',!(await p.$('[data-collect=trencherfield]')),'');await p.keyboard.press('Escape');}
 STORE['pown/visitor1']={list:[{id:'canal',t:Date.now()}]};await as(false,'visitor1');await go('passes');await p.waitForTimeout(300);
 {log('pass-owned-progress',(await p.textContent('#passList')).includes('0 of 2 collected'),'');
  const base=await p.evaluate(()=>score());
- for(const id of ['trencherfield','bridgewh']){await p.evaluate(id=>{const q=P(id);S.me={lat:q.lat+0.001,lng:q.lng,how:'gps'};showPlace(id)},id);await p.waitForTimeout(150);const b=await p.$('[data-collect='+id+']');if(b)await b.click();await p.waitForTimeout(150);await p.keyboard.press('Escape')}
+ for(const [id,la,lo] of [['trencherfield',53.5430,-2.6440],['bridgewh',53.5432,-2.6386]]){await p.context().setGeolocation({latitude:la,longitude:lo});await go('map');await p.waitForTimeout(500);await p.evaluate(id=>showPlace(id),id);await p.waitForTimeout(200);const b=await p.$('[data-collect='+id+']');if(b)await b.click();await p.waitForTimeout(150);await p.keyboard.press('Escape')}
  const after=await p.evaluate(()=>score());log('pass-stops-and-bonus-scored',after-base===30+30+250,base+' -> '+after);
  await go('passes');await p.waitForTimeout(300);log('pass-finished-badge',(await p.textContent('#passList')).includes('Finished'),'');
  await go('me');await p.waitForTimeout(300);log('pass-badge-on-profile',(await p.textContent('#v-me')).includes('Canal and Mills Quest'),'');
  await go('passes');await p.screenshot({path:D+'/50-passes.png'});}
+await p.context().setGeolocation({latitude:53.5417,longitude:-2.6375});
 // pie shops: their own map layer, and paid listings show as "Stop nearby" on place pages
 STORE['biz/bpie1']={name:'Test Pies',type:'pies',desc:'Meat and potato, fresh every morning.',paidUntil:'2099-01-01',hidden:false,lat:53.5428,lng:-2.6420,t:1};
 await as(false,'visitor1');await go('map');await p.waitForTimeout(300);
