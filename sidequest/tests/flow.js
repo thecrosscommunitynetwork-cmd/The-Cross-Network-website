@@ -594,6 +594,19 @@ await as(false,'visitor1');await go('map');await p.waitForTimeout(300);
  log('local-keeps-zoom-limit',(await p.getAttribute('#viewBtn','aria-pressed'))==='false'&&1/sc2>=.0299,String(1/sc2));
  const kept=await p.evaluate(()=>localStorage.getItem('mm-view'));log('view-choice-saved',kept==='local','');
  await p.evaluate(()=>showPlace('r-anderton'));await p.waitForTimeout(200);const st=await p.textContent('#sheet');log('region-place-sheet',st.includes('Anderton Boat Lift'),'');await p.keyboard.press('Escape');}
+// a photo added to a place shows in the Heritage list, and every list offers "Add a photo"
+{STORE['posts/pchurch']={kind:'spotted',place:'church',img:'https://example.org/church.jpg',title:'Parish church today',uid:'visitor1',name:'visitor1',t:Date.now()};
+ await as(false,'visitor1');await go('heritage');await p.waitForTimeout(300);
+ log('heritage-shows-place-photo',!!(await p.$('#hProt img[src="https://example.org/church.jpg"]')),'');
+ await (await p.$('#hProt [data-share="church"]')).scrollIntoViewIfNeeded();await p.screenshot({path:D+'/54-heritage-photo.png'});log('heritage-add-photo-btn',!!(await p.$('#hProt [data-share="church"]')),'');
+ const sp=await p.$$('#stories [data-share]');log('stories-add-photo-btn',sp.length>0,String(sp.length));
+ await go('explore');await p.waitForTimeout(300);log('explore-add-photo-btn',(await p.$$('#poiList [data-share]')).length>10,'');
+ await p.screenshot({path:D+'/53-explore-addphoto.png'});log('explore-shows-place-photo',!!(await p.$('#poiList img[src="https://example.org/church.jpg"]')),'');
+ await p.evaluate(()=>document.querySelector('#poiList [data-share="church"]').click());await p.waitForTimeout(300);
+ log('add-photo-presets-place',await p.evaluate(()=>document.getElementById('fPlace').value)==='church','');
+ await go('map');await p.evaluate(()=>peek('church'));await p.waitForTimeout(200);log('peek-add-photo-btn',!!(await p.$('#peek [data-share="church"]')),'');
+ await p.evaluate(()=>showPlace('church'));await p.waitForTimeout(200);log('sheet-add-photo-btn',!!(await p.$('#sheet [data-share="church"]')),'');
+ await p.evaluate(()=>document.getElementById('sheet').classList.add('hide'));STORE['posts/pchurch'].kind='gone';}
 // desktop
 await p.setViewportSize({width:1280,height:800});await as(true,'admin1');for(const v of ['map','explore','heritage','admin','review','members','business','abiz']){await go(v);await p.screenshot({path:D+'/d-'+v+'.png'})}
 log('no-js-errors',errs.length===0,JSON.stringify(errs.slice(0,8)));
