@@ -38,6 +38,9 @@ const RULES = {
   // the networks (IP addresses) and devices each member uses, for fraud and scam checks: main admin only.
   // ban/i<hash> blocks a network, ban/d<hash> a device, until the main admin lifts it.
   seen: ['owner', 'owner'], ban: ['owner', 'owner'],
+  // promotion codes (for example one per batch of flyers): only staff see the list. Members use one through
+  // /api/promo/use, which records it in promouse/<member> so the team can see where people signed up from.
+  promo: ['admin', 'admin'], promouse: ['admin', 'admin'], 'promouse/{self}': ['interact', 'admin'],
   staff: ['view', 'owner'], 'staff/{self}': ['view', 'admin'], events: ['view', 'admin'],
 };
 const RANK = { view: 0, interact: 1, granted: 1.5, admin: 2, owner: 3 };
@@ -325,6 +328,40 @@ async function safetyGate(env, me, where, found, sample) {
   if (!found) return null;
   const frozen = await safetyReport(env, me, where, found, sample);
   return found.level === 'review' && !frozen ? null : safetyFail(found, frozen);
+}
+// ---------- promotion codes ----------
+// what a code can give: a free pass of so many days, or an offer the team honours at checkout (with the note)
+export const PROMO_OFFERS = { d3: { days: 3 }, d7: { days: 7 }, d14: { days: 14 }, d30: { days: 30 }, half12: { days: 0 } };
+export const PROMO_RE = /^[A-Z0-9][A-Z0-9-]{2,19}$/, PROMO_TRIES_HOUR = 10;
+export const promoCode = v => String(v ?? '').toUpperCase().replace(/\s+/g, '').slice(0, 20);
+export async function promoUse(env, me, body) {
+  if (!me) return fail(401, 'Sign in first.');
+  const code = promoCode(body.code);
+  if (!PROMO_RE.test(code)) return fail(400, 'That code doesn\'t look right. Codes are letters and numbers, like WIGAN01.');
+  if (await readDoc(env, 'promouse/' + me.id)) return fail(409, 'You\'ve already used a code. Thanks!');
+  // limited tries, so codes can't be guessed
+  if (!await limit(env.DB, 'promo:' + me.id, PROMO_TRIES_HOUR, 3600e3)) return fail(429, 'Too many tries. Please try again in an hour.');
+  const p = await readDoc(env, 'promo/' + code);
+  if (!p || p.on === false) return fail(404, 'We don\'t recognise that code. Check it against your flyer.');
+  const spots = Math.max(0, Math.floor(+p.spots || 0));
+  if (spots) {
+    const used = (await env.DB.prepare("SELECT count(*) n FROM docs WHERE coll='promouse' AND del=0 AND json_extract(data,'$.code')=?1").bind(code).first())?.n || 0;
+    if (used >= spots) return fail(410, 'Sorry, all ' + spots + ' places for this code have gone.');
+  }
+  const t = Date.now(), offer = PROMO_OFFERS[p.offer] ? p.offer : '', use = { code, where: str(p.where, 120), offer, note: str(p.note, 300), t };
+  // a free pass: free membership for that many days, added on to any free time they already have
+  const days = PROMO_OFFERS[offer]?.days || 0;
+  if (days) {
+    const cur = (await readDoc(env, 'memb/' + me.id)) || {}, today = new Date(t).toISOString().slice(0, 10);
+    const ongoing = cur.on && !cur.until;
+    if (!ongoing) {
+      const from = cur.on && cur.until && cur.until > today ? cur.until : today, [y, m, d] = from.split('-').map(Number);
+      use.until = new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+      await putDoc(env, 'memb/' + me.id, JSON.stringify({ ...cur, on: true, until: use.until, free: true, via: 'promo ' + code, t }), false, 'promo');
+    }
+  }
+  await putDoc(env, 'promouse/' + me.id, JSON.stringify(use), false, me.id);
+  return json({ ok: true, ...use });
 }
 const isFrozen = su => !!(su && su.on && (!su.until || su.until > Date.now()));
 
@@ -730,6 +767,7 @@ async function route(req, env, url, p, method, net) {
     if (method === 'POST' && p === '/api/auth/verify') return authVerify(env, body);
     if (method === 'POST' && p === '/api/auth/logout') return logout(req, env);
     if (method === 'POST' && p === '/api/publish') return publishOwn(env, me, body);
+    if (method === 'POST' && p === '/api/promo/use') return promoUse(env, me, body);
     if (method === 'POST' && p === '/api/news/post') return newsPost(env, me, body);
     if (method === 'POST' && p === '/api/news/comment') return newsComment(env, me, body);
     if (method === 'POST' && p === '/api/news/delete') return newsDelete(env, me, body);

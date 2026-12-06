@@ -612,3 +612,57 @@ test('networks and devices: a new account on the same network as a frozen one is
   assert.match(q.list[0].why, /frozen account/);
   assert.equal(q.open, true);
 });
+
+test('promotion codes: staff make them; a member uses one once; only staff see who came from where', async () => {
+  const { call, signIn } = setup();
+  const sam = await signIn('sam@example.org'), ann = await signIn('ann@example.org'), boss = await signIn('boss@example.org');
+  const samId = (await call('GET', '/api/me', { cookie: sam })).j.id;
+  assert.equal((await call('PUT', '/api/doc', { cookie: sam, body: { p: 'promo/FREE', d: { where: 'me' } } })).status, 403);
+  assert.equal((await call('PUT', '/api/doc', { cookie: boss, body: { p: 'promo/LIB01', d: { where: 'Flyers at Wigan Library', t: 1 } } })).status, 200);
+  await call('PUT', '/api/doc', { cookie: boss, body: { p: 'promo/OLD1', d: { where: 'Old flyers', on: false } } });
+  // members can't list the codes
+  assert.ok(!(await call('GET', '/api/sync?since=0', { cookie: sam })).j.docs.some(d => d.p.startsWith('promo/')));
+  assert.equal((await call('POST', '/api/promo/use', { body: { code: 'LIB01' } })).status, 401);
+  assert.equal((await call('POST', '/api/promo/use', { cookie: sam, body: { code: 'NOPE99' } })).status, 404);
+  assert.equal((await call('POST', '/api/promo/use', { cookie: sam, body: { code: 'OLD1' } })).status, 404);
+  assert.equal((await call('POST', '/api/promo/use', { cookie: sam, body: { code: '<x>' } })).status, 400);
+  const ok = await call('POST', '/api/promo/use', { cookie: sam, body: { code: ' lib01 ' } });
+  assert.equal(ok.status, 200);
+  assert.equal(ok.j.code, 'LIB01');
+  assert.equal((await call('POST', '/api/promo/use', { cookie: sam, body: { code: 'LIB01' } })).status, 409);
+  const use = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs.find(d => d.p === 'promouse/' + samId)?.d;
+  assert.equal(use.where, 'Flyers at Wigan Library');
+  // a member sees only their own
+  assert.ok(!(await call('GET', '/api/sync?since=0', { cookie: ann })).j.docs.some(d => d.p.startsWith('promouse/')));
+  // guessing is limited
+  for (let i = 0; i < 10; i++) await call('POST', '/api/promo/use', { cookie: ann, body: { code: 'GUESS' + i } });
+  assert.equal((await call('POST', '/api/promo/use', { cookie: ann, body: { code: 'LIB01' } })).status, 429);
+});
+
+test('promotion codes: free passes add membership days; limited places run out; other offers carry the team note', async () => {
+  const { call, signIn } = setup();
+  const boss = await signIn('boss@example.org');
+  await call('PUT', '/api/doc', { cookie: boss, body: { p: 'promo/WEEK7', d: { where: 'Market flyers', offer: 'd7', spots: 2 } } });
+  await call('PUT', '/api/doc', { cookie: boss, body: { p: 'promo/HALF', d: { where: 'Library posters', offer: 'half12', note: 'Use HALF50 at checkout' } } });
+  const users = [];
+  for (const e of ['a@example.org', 'b@example.org', 'c@example.org']) { const c = await signIn(e); users.push([c, (await call('GET', '/api/me', { cookie: c })).j.id]); }
+  const day = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+  // someone who already has free time gets the 7 days added on
+  await call('PUT', '/api/doc', { cookie: boss, body: { p: 'memb/' + users[1][1], d: { on: true, until: day(5), free: true } } });
+  const a = await call('POST', '/api/promo/use', { cookie: users[0][0], body: { code: 'WEEK7' } });
+  assert.equal(a.status, 200);
+  assert.equal(a.j.until, day(7));
+  const b = await call('POST', '/api/promo/use', { cookie: users[1][0], body: { code: 'week7' } });
+  assert.equal(b.j.until, day(12));
+  const docs = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs;
+  assert.deepEqual([docs.find(d => d.p === 'memb/' + users[0][1]).d.on, docs.find(d => d.p === 'memb/' + users[0][1]).d.until], [true, day(7)]);
+  // only 2 places
+  const c = await call('POST', '/api/promo/use', { cookie: users[2][0], body: { code: 'WEEK7' } });
+  assert.equal(c.status, 410);
+  assert.match(c.j.error, /all 2 places/);
+  const h = await call('POST', '/api/promo/use', { cookie: users[2][0], body: { code: 'HALF' } });
+  assert.equal(h.status, 200);
+  assert.equal(h.j.offer, 'half12');
+  assert.equal(h.j.note, 'Use HALF50 at checkout');
+  assert.ok(!(await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs.some(d => d.p === 'memb/' + users[2][1]));
+});

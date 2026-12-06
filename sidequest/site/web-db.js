@@ -99,6 +99,7 @@
     publish: (k, at = {}) => api('/publish', { method: 'POST', headers: HDR, body: JSON.stringify({ k, lat: at.lat, lng: at.lng }) }),
     // news feed: post, comment, delete and (admins) review; the server checks age, author, trust and limits
     news: (op, body) => api('/news/' + op, { method: 'POST', headers: HDR, body: JSON.stringify(body) }),
+    promo: code => api('/promo/use', { method: 'POST', headers: HDR, body: JSON.stringify({ code }) }),
     esc,
   };
   window.claude = {

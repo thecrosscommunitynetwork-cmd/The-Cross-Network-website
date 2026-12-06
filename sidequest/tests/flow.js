@@ -454,6 +454,8 @@ await go('business');await p.waitForTimeout(200);log('guest-sees-business',await
 log('guest-tabs-locked',await p.$eval('#pubTabs a[href="#heritage"]',a=>a.classList.contains('lk'))&&await p.$eval('#pubTabs a[href="#explore"]',a=>a.classList.contains('lk'))&&!(await p.$eval('#pubTabs a[href="#whatson"]',a=>a.classList.contains('lk'))),'');
 await go('map');await p.waitForTimeout(300);log('guest-map-no-places',!(await p.$('#mapBox [data-place=faceofwigan]')),'');
 await p.click('#postBtn').catch(()=>{});await p.waitForTimeout(300);log('guest-share-gated',(await p.evaluate(()=>location.hash))==='#gate'&&!!(await p.$('#regForm')),await p.evaluate(()=>location.hash));
+STORE['promo/FLYER1']={where:'Flyers at Wigan Library',offer:'d14',spots:50,note:'Enjoy!',on:true,t:Date.now()};
+await p.reload();await p.waitForTimeout(400);
 await go('heritage');await p.waitForTimeout(300);log('guest-gate-join',(await p.textContent('#gateBox')).includes('Join free')&&!!(await p.$('#regForm')),'');
 await p.screenshot({path:D+'/47-join-free.png'});
 await p.fill('#rgN','Alex');await p.click('#rgGo');await p.waitForTimeout(150);log('join-needs-surname',/surname/.test(await p.textContent('#rgMsg')),await p.textContent('#rgMsg'));
@@ -461,7 +463,13 @@ await p.fill('#rgS','Smith');await p.fill('#rgE','alex@example.org');await p.fil
 log('join-under-16-refused',/16 or over/.test(await p.textContent('#rgMsg'))&&!STORE['mem/guest1'],await p.textContent('#rgMsg'));
 await p.fill('#rgD','1990-06-15');await p.uncheck('#rgAge16');await p.click('#rgGo');await p.waitForTimeout(200);
 log('join-needs-16-tick',/confirm/i.test(await p.textContent('#rgMsg')),await p.textContent('#rgMsg'));
-await p.check('#rgAge16');await p.click('#rgGo');await p.waitForTimeout(500);
+// promo code from a flyer: checked for shape before joining, recorded after
+await p.check('#rgAge16');await p.fill('#rgP','bad code!');await p.click('#rgGo');await p.waitForTimeout(200);log('promo-bad-shape',/promo code/i.test(await p.textContent('#rgMsg'))&&!STORE['mem/guest1'],await p.textContent('#rgMsg'));
+await p.fill('#rgP',' flyer1 ');await p.click('#rgGo');await p.waitForTimeout(500);
+log('promo-used-at-signup',STORE['promouse/guest1']?.code==='FLYER1'&&STORE['promouse/guest1']?.where==='Flyers at Wigan Library',JSON.stringify(STORE['promouse/guest1']||{}));
+{const w=new Date(Date.now()+14*864e5).toISOString().slice(0,10);log('promo-14-day-pass',STORE['memb/guest1']?.on===true&&STORE['memb/guest1']?.until===w,JSON.stringify(STORE['memb/guest1']||{}))}
+// back to a plain free member for the tests below
+delete STORE['memb/guest1'];await p.reload();await p.waitForTimeout(400);
 log('join-saved',STORE['prof/guest1']?.name==='Alex Smith'&&STORE['prof/guest1']?.last==='Smith'&&STORE['prof/guest1']?.dob==='1990-06-15'&&STORE['mem/guest1']?.age==='16'&&STORE['mem/guest1']?.first==='Alex'&&!('email' in (STORE['mem/guest1']||{}))&&!('dob' in (STORE['mem/guest1']||{})),JSON.stringify(STORE['mem/guest1']));
 log('free-heritage-members-only',(await p.textContent('#gateBox')).includes('for members'),await p.evaluate(()=>location.hash));
 await go('map');await p.waitForTimeout(300);log('free-sees-basic-places',!!(await p.$('#mapBox [data-place=faceofwigan]')),'');
@@ -490,6 +498,16 @@ await p.click('[data-freeze=free9]');await p.click('[data-freeze=free9]');await 
  log('safety-block-for-good',!!STORE['ban/iiphashA']&&!!STORE['ban/ddevhashB']&&STORE['susp/free9']?.on===true,'');
  await p.waitForTimeout(300);await p.screenshot({path:D+'/58-safety.png'});
  await p.click('[data-unban=free9]');for(let i=0;i<20&&STORE['ban/ddevhashB'];i++)await p.waitForTimeout(100);log('safety-lift-block',!STORE['ban/iiphashA']&&!STORE['ban/ddevhashB'],'');}
+// promo codes: admin makes one, sees sign-ups per code and on each member; a flyer link fills in the code
+await as(true,'admin1');await go('members');await p.waitForTimeout(300);
+await p.click('#promoCard summary');await p.fill('#pCode','lib02');await p.fill('#pWhere','Posters at the market');await p.selectOption('#pOffer','half12');await p.fill('#pSpots','30');await p.fill('#pNote','Use HALF50 at checkout');await p.click('#promoForm button[type=submit]');for(let i=0;i<20&&!STORE['promo/LIB02'];i++)await p.waitForTimeout(100);
+log('promo-admin-adds',STORE['promo/LIB02']?.where==='Posters at the market'&&STORE['promo/LIB02']?.on===true&&STORE['promo/LIB02']?.offer==='half12'&&STORE['promo/LIB02']?.spots===30,JSON.stringify(STORE['promo/LIB02']||{}));
+await p.waitForTimeout(300);{const t=await p.textContent('#promoList');log('promo-admin-sees-signups',t.includes('FLYER1')&&/FLYER1[\s\S]*1 sign-up/.test(t)&&t.includes('?code=LIB02')&&t.includes('49 of 50 places left')&&t.includes('14 day free pass')&&t.includes('50% off the 12-month plan'),t.slice(0,220))}
+log('promo-member-pill',(await p.textContent('[data-mbox=guest1]')).includes('🎟️ FLYER1'),'');
+await p.click('[data-ptog=LIB02]');for(let i=0;i<20&&STORE['promo/LIB02'].on!==false;i++)await p.waitForTimeout(100);log('promo-turn-off',STORE['promo/LIB02'].on===false,'');
+await p.screenshot({path:D+'/59-promo.png'});
+await as(false,'guest7');await p.goto(F+'?code=lib02#heritage');await p.waitForTimeout(600);log('promo-link-fills-code',(await p.inputValue('#rgP').catch(()=>''))==='LIB02',await p.inputValue('#rgP').catch(()=>'none'));
+await p.goto(F+'#map');await p.waitForTimeout(300);
 log('owner-staff-doc',STORE['staff/admin1']?.role==='owner','');
 await as(true,'mod1');await go('members');await p.waitForTimeout(400);{const t=await p.textContent('#memList');
  log('mod-first-names-only',t.includes('Alex')&&!t.includes('Smith')&&!t.includes('@')&&!t.includes('Born'),t.slice(0,200));
