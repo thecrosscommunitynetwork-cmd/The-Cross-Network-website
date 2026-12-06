@@ -246,6 +246,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 .bell{position:relative;width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--sf);cursor:pointer;display:grid;place-items:center;color:var(--ink);padding:0}
 .bell svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bell .dot{position:absolute;top:-3px;left:auto;right:-3px}
+.bell.hot{background:#ffd60a;border-color:#c9a400;color:#14181a}.bell.hot .dot{background:#14181a;color:#ffd60a}
 .at{fill:#5f6b6f;stroke:#f4f1ea;paint-order:stroke;font-weight:700;text-anchor:middle;letter-spacing:.02em;pointer-events:none}.at0{font-size:1.35em;fill:#3b4447}.at2{font-size:.85em;font-weight:600}
 .z0 .at1,.z0 .at2,.z1 .at2{display:none}.z3 .at0{display:none}
 .spotpin{position:absolute;transform:translate(-50%,-100%);pointer-events:none}
@@ -393,19 +394,19 @@ body.guest #pts{display:none}
 <section id="v-more" class="view hide"><div class="page">
   <h1>More</h1>
   <div class="menu">
-    <a href="#gallery"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><div>Photos<span>Every approved photo, memory and competition entry</span></div></a>
-    <a href="#jobs"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg><div>Partner jobs<span>Earn points for printing QR posters, research and site checks</span></div></a>
-    <a href="#me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><div>Your account<span>Membership, messages, your posts and the leaderboard</span></div></a>
-    <a href="#review" id="revLink" class="hide"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><div>Review queue <b id="revN" class="dot" style="position:static">0</b><span>Approve or reject posts before they go public</span></div></a>
+    <a href="#services"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM9 7V5h6v2"/><circle cx="12" cy="13" r="3"/></svg><div>Services<span>Photography, drone work, workwear printing and apps. Get a quote</span></div></a>
+    <a href="#news"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7M7 17h4"/></svg><div>News feed <b class="pill" style="font-size:11px;padding:1px 6px">16+</b><span>Updates, news and photos from members, with comments and reactions</span></div></a>
+    <a href="#contact"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><div>Message us<span>Ask a question, flag something or report a problem</span></div></a>
     <a href="#whatson"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div>What's on<span>Events, markets and open days around Wigan</span></div></a>
     <a href="#business"><svg viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v2a3 3 0 0 1-5.3 2 3 3 0 0 1-5.4 0A3 3 0 0 1 4 11zM5 13v7h14v-7M10 20v-4h4v4"/></svg><div>Local businesses<span>Places to eat, shop and stay, and how to list yours</span></div></a>
     <a href="#bizjoin"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M12 10v6M9 13h6"/></svg><div>Add your business<span>Your logo, website and description on the map, from £10 a month</span></div></a>
+    <a href="#me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><div>Your account<span>Membership, messages, your posts and the leaderboard</span></div></a>
+    <a href="#review" id="revLink" class="hide"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><div>Review queue <b id="revN" class="dot" style="position:static">0</b><span>Approve or reject posts before they go public</span></div></a>
+    <a href="#gallery"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><div>Photos<span>Every approved photo, memory and competition entry</span></div></a>
+    <a href="#jobs"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg><div>Partner jobs<span>Earn points for printing QR posters, research and site checks</span></div></a>
     <a href="#join"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><div>Membership<span>Members-only map layers like camping and hidden gems</span></div></a>
-    <a href="#news"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7M7 17h4"/></svg><div>News feed <b class="pill" style="font-size:11px;padding:1px 6px">16+</b><span>Updates, news and photos from members, with comments and reactions</span></div></a>
     <a href="#passes"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><div>Adventure passes<span>Themed trails with bonus points and a badge, from £3</span></div></a>
     <a href="#rewards"><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 6h18v4H3zM12 6v14M12 6c-1-3-5-3-5 0M12 6c1-3 5-3 5 0"/></svg><div>Rewards shop<span>Swap your points for merchandise</span></div></a>
-    <a href="#services"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM9 7V5h6v2"/><circle cx="12" cy="13" r="3"/></svg><div>Services<span>Photography, drone work, workwear printing and apps. Get a quote</span></div></a>
-    <a href="#contact"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><div>Message us<span>Ask a question, flag something or report a problem</span></div></a>
     <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div>About<span>Who runs this and how to take part safely</span></div></a>
     <a href="#privacy"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div>Privacy policy<span>What we collect, why, and your rights</span></div></a>
   </div>
@@ -1302,9 +1303,9 @@ function newsCard(o,pend){const id=esc(o.id||o.k),k=NEWS_KINDS[o.kind]||NEWS_KIN
     (!pend&&isAdmin?keepCtl(o):!pend&&mine?'<p class="note" style="margin:6px 0">'+esc(keepNote(o))+'</p>':'')+
     (o.text?'<p class="nwt">'+newsText(o.text)+'</p>':'')+
     (imgs.length?'<div class="nwi n'+imgs.length+'">'+imgs.map((u,i)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener" aria-label="Photo '+(i+1)+' of '+imgs.length+'"><img src="'+esc(u)+'" alt="" loading="lazy"></a>').join('')+'</div>':'')+
-    (pend?(pend==='admin'?'<div class="row"><label style="display:inline-flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" data-nsel="'+esc(o.uid)+'" data-k="'+id+'"> Select</label><button type="button" class="btn sm" data-nok="'+esc(o.uid)+'" data-k="'+id+'">Approve</button><button type="button" class="btn sm ghost" data-nno="'+esc(o.uid)+'" data-k="'+id+'">Turn down</button><span class="note">'+esc(nqApproved(o.uid))+'</span></div>':'')+'</article>':rxHtml('n_'+o.id)+
+    (pend?(pend==='admin'?'<div class="row"><label style="display:inline-flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" data-nsel="'+esc(o.uid)+'" data-k="'+id+'"> Select</label><button type="button" class="btn sm" data-nok="'+esc(o.uid)+'" data-k="'+id+'">Approve</button><button type="button" class="btn sm ghost" data-nno="'+esc(o.uid)+'" data-k="'+id+'">Turn down</button><span class="note">'+esc(nqApproved(o.uid))+'</span></div>':'')+'</article>':rxHtml('n_'+o.id,NEWS_RX)+
     '<div class="ncs">'+cs.map(c=>'<p><b>'+esc(c.by||'Member')+'</b> '+newsText(c.text)+' <span class="note">· '+esc(newsAgo(c.t))+'</span>'+(c.uid===uid||isAdmin?' <button type="button" class="tagb" style="color:var(--bad)" data-ndel="ncom/'+esc(c.id)+'">Remove</button>':'')+'</p>').join('')+
-    '<form class="ncf" data-ncom="'+id+'"><label class="ddsr" for="nc-'+id+'">Write a comment</label><input id="nc-'+id+'" maxlength="500" placeholder="Write a comment…" autocomplete="off"><button class="btn sm">Comment</button></form></div></article>')}
+    '<form class="ncf" data-ncom="'+id+'"><label class="ddsr" for="nc-'+id+'">Write a reply</label><input id="nc-'+id+'" maxlength="500" placeholder="Write a reply…" autocomplete="off"><button class="btn sm">Reply</button></form></div></article>')}
 const nqApproved=u=>{const n=+(allNewsQ[u]||{}).approved||0;return allTrust[u]?.on?'Trusted poster':n+' of '+NEWS_TRUST_AFTER+' approved so far. At '+NEWS_TRUST_AFTER+' they become a trusted poster.'};
 const nSelKeys=()=>[...document.querySelectorAll('#newsQ [data-nsel]:checked')].map(c=>c.dataset.nsel+'/'+c.dataset.k);
 function renderNews(){const g=$('newsGate'),main=$('newsMain');if(!g||!main)return;
@@ -1781,7 +1782,9 @@ function userCheck(ph,k){const c=[],m=String(ph.ex.date||'').match(/^(\d{4}):(\d
   return '<p class="note" style="margin:0;font-weight:600">Quick check</p>'+chkHtml(c)}
 const RX=[['up','👍','Like'],['down','👎','Not for me'],['love','💛','Love it'],['smile','🙂','Made me smile']];
 function rxCount(key){const c={};Object.values(rxAll).forEach(m=>{const v=m&&m[key];if(typeof v==='string')c[v]=(c[v]||0)+1});return c}
-function rxHtml(key){const c=rxCount(key);return '<div class="reacts" data-rk="'+esc(key)+'" role="group" aria-label="Reactions">'+RX.map(([k,e,l])=>'<button type="button" class="rx" data-rx="'+k+'" aria-pressed="'+(myRx[key]===k)+'" title="'+l+'" aria-label="'+l+(c[k]?', '+c[k]:'')+'">'+e+(c[k]?'<b>'+c[k]+'</b>':'')+'</button>').join('')+'</div>'}
+const NEWS_RX=RX.filter(r=>['up','down','love'].includes(r[0]));
+// news feed posts (keys n_...) use 👍 👎 💛; everything else has the full set
+function rxHtml(key,set){const c=rxCount(key);return '<div class="reacts" data-rk="'+esc(key)+'" role="group" aria-label="Reactions">'+(set||(String(key).startsWith('n_')?NEWS_RX:RX)).map(([k,e,l])=>'<button type="button" class="rx" data-rx="'+k+'" aria-pressed="'+(myRx[key]===k)+'" title="'+l+'" aria-label="'+l+(c[k]?', '+c[k]:'')+'">'+e+(c[k]?'<b>'+c[k]+'</b>':'')+'</button>').join('')+'</div>'}
 function paintRx(){document.querySelectorAll('[data-rk]').forEach(el=>{el.outerHTML=rxHtml(el.dataset.rk)})}
 async function toggleRx(key,k){if(!db||!uid)return toast(needSign('Reactions need the hosted app with sign-in.'));if(frozen())return toast(FROZEN);
   const m=Object.assign({},myRx);if(m[key]===k)delete m[key];else m[key]=k;const ks=Object.keys(m);if(ks.length>400)delete m[ks[0]];
@@ -1912,7 +1915,15 @@ function trustCtl(mid,tr,prot){if(prot)return '';const id=esc(mid),rq=trustReq[m
   if(rq)return '<div class="card" style="margin-top:8px"><b>Trust requested</b> by '+esc(rq.by||'a moderator')+' on '+esc(new Date(rq.t).toLocaleDateString('en-GB'))+(rq.why?'<div class="note">'+esc(rq.why)+'</div>':'')+(isOwner?'<div class="row" style="margin-top:6px"><button class="btn sm" data-trust="'+id+'" data-on="1">Approve: post without review</button><button class="btn sm ghost" data-tno="'+id+'">Decline</button></div>':'<p class="note">Waiting for the main admin to confirm.</p>')+'</div>';
   return isOwner?'<div class="row" style="margin-top:8px"><button class="btn sm ghost" data-trust="'+id+'" data-on="1" title="Their memories and spotted-today photos go live without review. Competition entries, job proofs and new places still come to you.">Allow posting without review</button></div>'
     :'<div class="row" style="margin-top:8px"><input id="trw-'+id+'" maxlength="300" placeholder="Why should they be trusted? (optional)" style="flex:1;min-width:180px"><button class="btn sm ghost" data-treq="'+id+'">Ask the main admin to trust them</button></div>'}
-function renderBell(){const n=myMsgs.filter(x=>x.t>(S.seen||0)).length;$('bellBtn').classList.toggle('hide',!myMsgs.length);$('bellDot').textContent=n;$('bellDot').classList.toggle('hide',!n);$('bellBtn').setAttribute('aria-label','Messages from the team'+(n?', '+n+' new':''));fitHeader()}
+// new in the news feed since the member last looked: posts by others, and replies to their own posts
+const NEWS_SEEN_KEY='mm-news-seen';
+const newsSeenAt=()=>{try{const v=+localStorage.getItem(NEWS_SEEN_KEY);if(v)return v;localStorage.setItem(NEWS_SEEN_KEY,String(Date.now()))}catch(e){}return Date.now()};
+function newsNew(){if(!uid||!isAdultMe())return 0;const at=newsSeenAt(),mine=new Set(news.filter(o=>o.uid===uid).map(o=>o.id));
+  return news.filter(o=>o.uid!==uid&&o.t>at&&newsFresh(o)).length+ncom.filter(c=>c.uid!==uid&&c.t>at&&mine.has(c.post)).length}
+function markNewsSeen(){try{localStorage.setItem(NEWS_SEEN_KEY,String(Date.now()))}catch(e){}renderBell()}
+function renderBell(){const m=myMsgs.filter(x=>x.t>(S.seen||0)).length,nw=newsNew(),n=m+nw,b=$('bellBtn');
+  b.classList.toggle('hide',!myMsgs.length&&!(uid&&isAdultMe()));b.classList.toggle('hot',nw>0);$('bellDot').textContent=n>99?'99+':n;$('bellDot').classList.toggle('hide',!n);
+  b.setAttribute('aria-label',(nw?nw+' new in the news feed':'News feed and messages')+(m?', '+m+' new message'+(m>1?'s':'')+' from the team':''));fitHeader()}
 function members(){const M={},g=id=>M[id]=M[id]||{id,subs:[],flags:0,rx:0};
   allSubs.forEach(x=>{const m=g(x.owner);m.subs.push(x);if(!m.t||x.t>m.t){m.t=x.t;m.name=x.name;m.email=x.email}if(x.emailOk)m.mkt=true});
   board.forEach(b=>{const m=g(b.id);m.team=b.team;m.pts=b.pts});allFlags.forEach(f=>{const m=g(f.owner);if(f.type==='contact'){if(!m.name&&f.name)m.name=f.name;if(!m.email&&f.email)m.email=f.email}else m.flags++});
@@ -2013,7 +2024,7 @@ async function saveStoryImg(i,url){const m=$('sm-'+i);if(!db)return;try{const li
   await db.doc('content/site').set(Object.assign({},CONTENT,{stories:list,t:Date.now()}));CONTENT=Object.assign({},CONTENT,{stories:list});renderHeritage()}catch(e){if(m){m.textContent='Couldn\'t save: '+(e.code||'error');m.className='msg bad'}}}
 $('storyFile').onchange=async e=>{const f=e.target.files[0],i=storyIdx,m=$('sm-'+i);if(!f||i<0)return;if(m){m.textContent='Uploading…';m.className='msg'}
   try{await saveStoryImg(i,await upImg(f))}catch(err){if(m){m.textContent='Couldn\'t upload: '+(err&&err.code||'that file isn\'t a photo');m.className='msg bad'}}};
-$('bellBtn').onclick=()=>go('me');
+$('bellBtn').onclick=()=>go(newsNew()?'news':'me');
 $('bcTo').onchange=bcLabel;
 $('bcGo').onclick=async()=>{const b=$('bcGo'),m=$('bcM'),text=$('bcT').value.trim(),img=attach.bcF||'',list=bcList();if(!db||!isAdmin)return;
   if(!text&&!img){m.textContent='Write a message or add a photo first.';m.className='msg bad';return}
@@ -2098,6 +2109,10 @@ function renderABiz(){renderDue();$('stM').value=typeof CONTENT.stripeM==='strin
     '<div class="row" style="margin:8px 0">'+(u?'<img src="'+esc(u)+'" alt="Logo" style="width:64px;height:64px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px">':'')+'<button type="button" class="btn sm" data-brenew="'+k+'" data-plan="month">+1 month</button><button type="button" class="btn sm" data-brenew="'+k+'" data-plan="year">+1 year</button><button type="button" class="btn sm ghost" data-bhide="'+k+'">'+(b.hidden?'Show':'Hide')+'</button><button type="button" class="btn sm ghost" data-bdel="'+k+'" style="color:var(--bad)">Delete</button>'+(ap?'<a class="btn sm ghost" href="'+esc('mailto:'+ap.email)+'">Email</a>':'')+'</div>'+
     '<form class="f" data-bedit="'+k+'"><div class="g2"><label>Name<input name="name" maxlength="80" value="'+esc(b.name)+'"></label><label>Type<select name="type">'+tyOpts(b.type)+'</select></label></div><label>Description<textarea name="desc" rows="3" maxlength="300">'+esc(b.desc||'')+'</textarea></label><div class="g2"><label>Website<input name="web" maxlength="200" value="'+esc(b.web||'')+'"></label><label>Address<input name="addr" maxlength="140" value="'+esc(b.addr||'')+'"></label></div>'+
     bizPosFields(b.id,b.lat,b.lng)+'<label>Paid until<input name="paid" type="date" value="'+esc(b.paidUntil||'')+'"></label><label>New logo (optional)<input name="logo" type="file" accept="image/*"></label><div class="row"><button class="btn sm">Save changes</button><span class="msg" id="be-'+k+'"></span></div></form></div></details>'}).join(''):'<p class="note">No listings yet.</p>'}
+// a newly approved business gets a welcome post on the news feed, so everyone can see it
+async function bizWelcomePost(b){const ty=(BTYPES.find(x=>x[0]===b.type)||[,'Business'])[1];
+  const text='🎉 Welcome to our newest local business: '+b.name+' ('+ty+')!'+(b.desc?' '+b.desc.slice(0,200):'')+(b.addr?' 📍 '+b.addr:'')+(b.web?' '+b.web:'')+' #NewBusiness #SupportLocal';
+  try{await newsSend('post',{kind:'news',text:text.slice(0,1000),imgs:[]});toast('Approved, and a welcome post is on the news feed.')}catch(err){toast('Approved. The news feed post couldn\'t be made: '+(err&&(err.message||err.code)||'error'))}}
 function bizFormBody(f){const lat=parseFloat(f.lat.value),lng=parseFloat(f.lng.value),pos=f.lat.value.trim()||f.lng.value.trim();
   if(pos&&!(lat>49&&lat<61&&lng>-9&&lng<3))return {err:'Check the coordinates, or leave both blank.'};
   const web=normWeb(f.web.value);if(f.web.value.trim()&&!web)return {err:'Check the website address.'};if(!f.name.value.trim())return {err:'Add a name.'};
@@ -2105,7 +2120,7 @@ function bizFormBody(f){const lat=parseFloat(f.lat.value),lng=parseFloat(f.lng.v
 document.addEventListener('submit',async e=>{const fa=e.target.closest('[data-bapp]'),fe=e.target.closest('[data-bedit]');if(!fa&&!fe)return;e.preventDefault();if(!db)return;
   const f=fa||fe,k=fa?fa.dataset.bapp:fe.dataset.bedit,m=$((fa?'bm-':'be-')+k),body=bizFormBody(f);if(body.err){m.textContent=body.err;m.className='msg bad';return}
   m.textContent='Saving…';m.className='msg';
-  try{if(fa){const a=allBizApps.find(x=>x.k===k);await db.doc('biz/'+k).set(Object.assign(body,{logo:a.logo,plan:a.plan,hidden:false,t:Date.now()}));await db.doc('reviews/'+k).set({status:'approved',reason:'',t:Date.now()})}
+  try{if(fa){const a=allBizApps.find(x=>x.k===k);await db.doc('biz/'+k).set(Object.assign(body,{logo:a.logo,plan:a.plan,hidden:false,t:Date.now()}));await db.doc('reviews/'+k).set({status:'approved',reason:'',t:Date.now()});await bizWelcomePost(body)}
     else{const b=biz.find(x=>x.id===k),lf=f.logo.files[0];const cur=Object.assign({},b);delete cur.id;if(lf)body.logo=await upLogo(lf);await db.doc('biz/'+k).set(Object.assign(cur,body,{t:Date.now()}))}
     m.textContent='Saved';m.className='msg ok'}catch(err){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}});
 $('stForm').onsubmit=async e=>{e.preventDefault();const m=$('stMsg'),ok=u=>!u||/^https:\/\/(buy|checkout)\.stripe\.com\//.test(u),M=$('stM').value.trim(),Y=$('stY').value.trim();
@@ -2591,7 +2606,7 @@ function route(){let v=location.hash.slice(1)||'map';const at=/^at-[a-z0-9-]+$/.
   const tab0=v;if(v==='gate'){if(!gateFor)gateFor='me'}else if(need(v)!=='ok'){gateFor=v;v='gate'}else gateFor=v==='gate'?gateFor:'';
   VIEWS.forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));$('pubTabs').querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(TAB[tab0]||tab0)));$('admTabs').querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
   if(v==='admin')renderAdmin();if(v==='aplaces')renderAPlaces();if(v==='apages')renderAPages();
-  if(v==='gate')renderGate();if(v==='whatson')renderEvents();if(v==='rewards')renderRewards();if(v==='passes')renderPasses();if(v==='news')renderNews();if(v==='join')renderJoin();if(v==='services')renderServices();if(v==='map')drawMap();if(v==='explore')renderExplore();if(v==='heritage')renderHeritage();if(v==='compete')renderCompete();if(v==='gallery')renderGallery();if(v==='jobs')renderJobs();if(v==='me')renderMe();if(v==='review')renderReview();if(v==='members')renderMembers();if(v==='business')renderBiz();if(v==='bizjoin')renderBizJoin();if(v==='abiz')renderABiz();if(v==='contact')renderContact();if(at){flyTo(at.lat,at.lng,1.2);peek(at.id)}}
+  if(v==='gate')renderGate();if(v==='whatson')renderEvents();if(v==='rewards')renderRewards();if(v==='passes')renderPasses();if(v==='news'){renderNews();markNewsSeen()}if(v==='join')renderJoin();if(v==='services')renderServices();if(v==='map')drawMap();if(v==='explore')renderExplore();if(v==='heritage')renderHeritage();if(v==='compete')renderCompete();if(v==='gallery')renderGallery();if(v==='jobs')renderJobs();if(v==='me')renderMe();if(v==='review')renderReview();if(v==='members')renderMembers();if(v==='business')renderBiz();if(v==='bizjoin')renderBizJoin();if(v==='abiz')renderABiz();if(v==='contact')renderContact();if(at){flyTo(at.lat,at.lng,1.2);peek(at.id)}}
 window.addEventListener('hashchange',()=>{route();const v=$('v-'+(location.hash.slice(1)||'map'));if(v&&v.id!=='v-map')v.scrollTop=0});
 function refresh(){if(typeof ddOpen==='function'&&ddOpen()){refresh.later=true;return}score();pushScore();const v=location.hash.slice(1)||'map';if(v==='apages'||v==='aplaces')return;if(v==='members'){if(!$('memList').contains(document.activeElement))renderMembers();return}if(v==='bizjoin'||v==='contact')return;if(v==='abiz'){const ae=document.activeElement;if($('v-abiz').contains(ae)&&(/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)||ae.closest('.ddw')))renderDue();else renderABiz();return}if(v==='map'){drawMap();if(sel&&!$('peek').classList.contains('hide'))peek(sel,true)}else route()}
 
@@ -2618,10 +2633,10 @@ if(S.lyr&&typeof S.lyr==='object')Object.keys(layers).forEach(k=>{if(typeof S.ly
   db.collection('board').orderBy('pts','desc').limit(50).onSnapshot(s=>{board=docs(s);if(location.hash==='#me')renderMe()},()=>{});
   if(uid)db.doc('inbox/'+uid).onSnapshot(d=>{gotInbox=true;inbox=d.exists&&Array.isArray(d.data().subs)?d.data().subs:[];refresh()},()=>{});
   if(isAdmin)db.collection('inbox').limit(1000).onSnapshot(s=>{allSubs=s.docs.filter(d=>d.exists).flatMap(d=>(d.data().subs||[]).map(x=>Object.assign({},x,{owner:d.id})));renderReview();renderAdmin()},()=>{});
-  db.collection('news').orderBy('t','desc').limit(300).onSnapshot(s=>{news=docs(s).filter(x=>typeof x.uid==='string'&&typeof x.t==='number');if(location.hash==='#news')renderNews()},()=>{});
+  db.collection('news').orderBy('t','desc').limit(300).onSnapshot(s=>{news=docs(s).filter(x=>typeof x.uid==='string'&&typeof x.t==='number');if(location.hash==='#news'){renderNews();markNewsSeen()}else renderBell()},()=>{});
   db.doc('newsq/'+uid).onSnapshot(d=>{myNewsQ=d.exists?d.data():null;if(location.hash==='#news')renderNews()},()=>{});
   if(isAdmin)db.collection('newsq').limit(2000).onSnapshot(s=>{allNewsQ={};s.docs.filter(d=>d.exists).forEach(d=>allNewsQ[d.id]=d.data());if(location.hash==='#news')renderNews()},()=>{});
-  db.collection('ncom').orderBy('t','asc').limit(3000).onSnapshot(s=>{ncom=docs(s).filter(x=>typeof x.post==='string'&&typeof x.text==='string');if(location.hash==='#news')renderNews()},()=>{});
+  db.collection('ncom').orderBy('t','asc').limit(3000).onSnapshot(s=>{ncom=docs(s).filter(x=>typeof x.post==='string'&&typeof x.text==='string');if(location.hash==='#news'){renderNews();markNewsSeen()}else renderBell()},()=>{});
   db.collection('passes').limit(100).onSnapshot(s=>{passes=docs(s).filter(x=>typeof x.name==='string');refresh()},()=>{});
   if(uid)db.doc('pown/'+uid).onSnapshot(d=>{myPass=d.exists&&Array.isArray(d.data().list)?d.data().list.map(x=>x&&x.id).filter(Boolean):[];refresh()},()=>{});
   if(isAdmin)db.collection('pown').limit(5000).onSnapshot(s=>{allPown={};docs(s).forEach(x=>allPown[x.id]=x);if(location.hash==='#passes')renderPasses()},()=>{});

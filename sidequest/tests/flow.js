@@ -307,6 +307,8 @@ await as(true,'admin1');await go('admin');log('dash-biz-stat',(await p.textConte
 await go('abiz');await p.waitForTimeout(300);log('abiz-app-shown',(await p.textContent('#bizApps')).includes('alex@example.org'),'');await p.screenshot({path:D+'/31-abiz.png'});
 await p.click('[data-bapp] button.btn:not(.ghost)');for(let i=0;i<20&&!STORE['biz/'+app.k];i++)await p.waitForTimeout(100);
 let bz=STORE['biz/'+app.k];log('biz-approved-unpaid',!!bz&&bz.paidUntil===''&&!('email' in bz)&&!('contact' in bz),JSON.stringify(bz&&{paid:bz.paidUntil,web:bz.web}));
+for(let i=0;i<30&&!Object.keys(STORE).some(k=>k.startsWith('news/')&&String(STORE[k]?.text).includes('Pier Cafe'));i++)await p.waitForTimeout(100);
+{const k=Object.keys(STORE).find(k=>k.startsWith('news/')&&String(STORE[k]?.text).includes('Pier Cafe'));log('biz-welcome-news-post',!!k&&STORE[k].kind==='news'&&STORE[k].text.includes('#NewBusiness'),k?STORE[k].text.slice(0,80):'none')}
 await p.waitForTimeout(300);log('unpaid-listed',(await p.textContent('#bizUnpaid')).includes('Pier Cafe'),'');
 await go('admin');await p.waitForTimeout(200);log('dash-invoices-stat',/1\s*Invoices waiting/.test(await p.textContent('#stats')),'');
 await as(false,'visitor5');await go('business');log('unpaid-not-listed',!(await p.textContent('#bizList')).includes('Pier Cafe'),'');
@@ -708,6 +710,16 @@ await as(false,'visitor1');await go('map');await p.waitForTimeout(300);
  await p.screenshot({path:D+'/57-news-feed.png',fullPage:false});
  await as(false,'visitor1');await go('news');await p.waitForTimeout(300);await p.click('#nw-'+fid+' [data-nreport]');await p.waitForTimeout(400);
  log('news-report',JSON.stringify(STORE['flags/visitor1']||{}).includes('news/'+fid),'');}
+// the bell turns yellow with a number when there's something new in the feed; the feed has 3 reactions and replies
+{await as(false,'visitor2');await go('news');await p.waitForTimeout(300);
+ log('news-three-reactions',await p.evaluate(()=>document.querySelectorAll('#newsList .nw')[0].querySelectorAll('[data-rx]').length)===3&&!!(await p.$('#newsList [data-rx=love]'))&&!(await p.$('#newsList [data-rx=smile]')),'');
+ log('news-reply-wording',(await p.textContent('#newsList form[data-ncom] button')).trim()==='Reply','');
+ await go('map');await p.waitForTimeout(50);STORE['news/nbell1']={uid:'someone2',by:'Sue',kind:'update',text:'Fresh news for the bell',tags:[],imgs:[],t:Date.now()};await p.reload();await p.waitForTimeout(600);
+ log('bell-yellow-with-number',await p.evaluate(()=>document.getElementById('bellBtn').classList.contains('hot'))&&(await p.textContent('#bellDot')).trim()==='1'&&await p.isVisible('#bellBtn'),await p.textContent('#bellDot'));
+ await p.screenshot({path:D+'/61-bell.png'});
+ await p.click('#bellBtn');await p.waitForTimeout(400);
+ log('bell-opens-feed-and-clears',(await p.evaluate(()=>location.hash))==='#news'&&!(await p.evaluate(()=>document.getElementById('bellBtn').classList.contains('hot'))),'');
+ Reflect.deleteProperty(STORE,'news/nbell1')}
 // desktop
 await p.setViewportSize({width:1280,height:800});await as(true,'admin1');for(const v of ['map','explore','heritage','admin','review','members','business','abiz']){await go(v);await p.screenshot({path:D+'/d-'+v+'.png'})}
 log('no-js-errors',errs.length===0,JSON.stringify(errs.slice(0,8)));
