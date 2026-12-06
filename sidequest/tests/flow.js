@@ -508,6 +508,27 @@ await p.click('[data-ptog=LIB02]');for(let i=0;i<20&&STORE['promo/LIB02'].on!==f
 await p.screenshot({path:D+'/59-promo.png'});
 await as(false,'guest7');await p.goto(F+'?code=lib02#heritage');await p.waitForTimeout(600);log('promo-link-fills-code',(await p.inputValue('#rgP').catch(()=>''))==='LIB02',await p.inputValue('#rgP').catch(()=>'none'));
 await p.goto(F+'#map');await p.waitForTimeout(300);
+// place details: every photo shows, duplicates marked; the main admin deletes, copies and removes duplicates
+{const px=c=>'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==#'+c;
+ STORE['posts/phA']={kind:'spotted',place:'haigh',title:'Hall in the sun',by:'Ann',img:px('AAA'),more:[px('BBB')],hash:'h1',story:'',t:Date.now()-5000};
+ STORE['posts/phB']={kind:'spotted',place:'haigh',title:'Same again',by:'Bob',img:px('CCC'),more:[px('BBB')],hash:'h1',story:'',t:Date.now()-1000};
+ await as(true,'admin1');await go('map');await p.reload();await p.waitForTimeout(600);await p.evaluate(()=>showPlace('haigh'));await p.waitForTimeout(300);
+ log('allpics-shows-every-photo',(await p.$$('#sheet .allpics figure')).length===4&&(await p.textContent('#sheet')).includes('All photos (4)'),String((await p.$$('#sheet .allpics figure')).length));
+ log('allpics-duplicates-marked',(await p.$$('#sheet .apic.dup')).length===2,'');
+ await p.screenshot({path:D+'/60-allpics.png'});
+ // copy Ann's second photo to Wigan Pier
+ await p.click('#sheet [data-phcopy="phA|1"]');await p.selectOption('#sheet .apcopy select','pier');await p.click('#sheet [data-phcopygo]');
+ for(let i=0;i<20&&!Object.keys(STORE).some(k=>STORE[k]?.copiedFrom==='phA');i++)await p.waitForTimeout(100);
+ {const k=Object.keys(STORE).find(k=>STORE[k]?.copiedFrom==='phA');log('allpics-copy-to-place',!!k&&STORE[k].place==='pier'&&STORE[k].img===px('BBB'),k||'none')}
+ p.once('dialog',d=>d.accept());await p.click('#sheet [data-phdedupe=haigh]');for(let i=0;i<20&&STORE['posts/phB'];i++)await p.waitForTimeout(100);
+ log('allpics-remove-duplicates',!STORE['posts/phB']&&STORE['posts/phA']?.more?.length===1,JSON.stringify(Object.keys(STORE['posts/phB']||{})));
+ await p.reload();await p.waitForTimeout(600);await p.evaluate(()=>showPlace('haigh'));await p.waitForTimeout(300);
+ p.once('dialog',d=>d.accept());await p.click('#sheet [data-phdel="phA|1"]');for(let i=0;i<20&&STORE['posts/phA']?.more?.length;i++)await p.waitForTimeout(100);
+ log('allpics-delete-one',STORE['posts/phA']?.img===px('AAA')&&STORE['posts/phA'].more.length===0,'');
+ await as(false,'visitor1');await p.reload();await p.waitForTimeout(600);await p.evaluate(()=>showPlace('haigh'));await p.waitForTimeout(300);
+ log('allpics-visitor-no-controls',(await p.$$('#sheet .allpics figure')).length===1&&!(await p.$('#sheet [data-phdel]')),'');
+ await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(300);log('allpics-copy-shows-on-other-place',(await p.$$('#sheet .allpics img[src*="BBB"]')).length===1,'');
+ for(const k of Object.keys(STORE))if(STORE[k]?.copiedFrom==='phA')Reflect.deleteProperty(STORE,k);Reflect.deleteProperty(STORE,'posts/phA');await p.keyboard.press('Escape')}
 log('owner-staff-doc',STORE['staff/admin1']?.role==='owner','');
 await as(true,'mod1');await go('members');await p.waitForTimeout(400);{const t=await p.textContent('#memList');
  log('mod-first-names-only',t.includes('Alex')&&!t.includes('Smith')&&!t.includes('@')&&!t.includes('Born'),t.slice(0,200));

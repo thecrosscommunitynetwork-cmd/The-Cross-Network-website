@@ -56,6 +56,11 @@ body.adm header{background:var(--ink);color:var(--bg);border-color:var(--ink)}bo
 .mbox[open]>summary{border-bottom:1px solid var(--line)}.mbox[open]>summary .mchev::after{content:'Close ▲'}.mbox:not([open])>summary .mchev::after{content:'Open ▼'}
 .mbox>summary:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px;border-radius:12px}
 .mbox .mbody>.ed{border:0;margin:0;border-radius:0}
+.allpics{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:8px 0 4px}
+.apic{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.apic>button{display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer}.apic img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.apic figcaption{padding:6px 8px;font-size:12px}.apic .apctl{display:flex;flex-wrap:wrap;gap:6px;padding:0 8px 8px}
+.apic.dup{outline:3px solid #ef6c00;outline-offset:-3px}
 .mbox .mbody>.ed.safe{border-bottom:1px solid var(--line);background:rgba(198,40,40,.05)}.mbox .mbody>.ed.safe.ok{background:none}
 .seclist{margin:6px 0 8px;padding-left:20px}.seclist li{margin:4px 0;font-size:14px}
 .ed summary{cursor:pointer;font-weight:700;display:flex;justify-content:space-between;gap:10px;align-items:center;list-style:none}
@@ -1377,6 +1382,7 @@ function illo(k,seed0){let s=(seed0||1)*7919%2147483647||1;const r=()=>(s=s*1680
   else g+=hill;
   return g+'</svg>'}
 const canAddPic=p=>!!p&&!/^(biz|pies)$/.test(p.cat),addPicBtn=(id,cls)=>'<button type="button" class="btn ghost '+(cls||'sm')+'" data-share="'+esc(id)+'">📷 Add a photo</button>';
+const POSTS_KEEP=20000;
 const latestPhoto=id=>{const o=posts.find(x=>x.place===id&&safeUrl(x.img));return o?safeUrl(o.img):''};
 const picFor=(p,i)=>{if(/^(biz|pies)$/.test(p.cat)){const u=safeUrl(p.img);return u?'<img src="'+esc(u)+'" alt="" loading="lazy" style="object-fit:contain;background:#fff;padding:6px">':illo('park',i||3)}const u=latestPhoto(p.id)||safeUrl(p.img);return u?'<img src="'+esc(u)+'" alt="" loading="lazy">':illo(p.il||'park',i||p.id.length)};
 
@@ -1537,12 +1543,41 @@ function showPlace(id){const p=P(id);if(!p)return;if(!canSee(p.cat)&&!passFor(p.
    '<div class="row" style="margin:12px 0">'+(isQ&&!got?'<button class="btn" data-collect="'+id+'"'+(near?'':' disabled')+'>Collect +'+ptsFor(p)+'</button>':'')+(p.web?'<a class="btn" href="'+esc(p.web)+'" target="_blank" rel="noopener sponsored">Visit website</a>':'')+(/^https:\/\//.test(p.site||'')?'<a class="btn" href="'+esc(p.site)+'" target="_blank" rel="noopener">Official website</a>':'')+(canAddPic(p)?addPicBtn(id,' '):'')+(isAdmin&&!/^(biz|pies)$/.test(p.cat)?'<button class="btn ghost" data-movepin="'+id+'">Move pin here</button>':'')+'</div>'+
    (isQ&&!got&&!near?'<p class="note">Walk within '+REACH+' m to collect this place.</p>':'')+
    (st?'<div class="card"><div class="note" style="font-weight:700">'+esc(st.when)+'</div><b>'+esc(st.t)+'</b><p class="note">'+esc(st.p[0])+'</p><a href="#heritage" class="note">Read more in Heritage</a></div>':'')+
-   '<h3 style="margin-top:16px">Photos and memories</h3>'+(ps.length?'<div class="gal" style="margin-top:8px">'+ps.map(tileHtml).join('')+'</div>':'<p class="note">No approved posts yet. Have a photo of '+esc(p.name)+'? Be the first to share it.</p>')+commonsHtml(id)+
+   allPicsHtml(p)+'<h3 style="margin-top:16px">Posts and memories</h3>'+(ps.length?'<div class="gal" style="margin-top:8px">'+ps.map(tileHtml).join('')+'</div>':'<p class="note">No approved posts yet. Have a photo of '+esc(p.name)+'? Be the first to share it.</p>')+commonsHtml(id)+
    (js.length?'<h3 style="margin-top:16px">Partner jobs here</h3>'+js.map(j=>'<p><b>'+esc(j.title)+'</b> · '+jobPts(j)+' points</p>').join('')+'<a class="btn ghost sm" href="#jobs">See jobs</a>':'')+'</div>')}
+// every photo of a place: each picture in each approved post (newest first). A photo already shown,
+// the same file or the same picture uploaded twice, is marked as a duplicate.
+function placePhotos(id){const out=[],seen=new Set();
+  posts.filter(o=>o.place===id).slice().sort((a,b)=>(a.t||0)-(b.t||0)).forEach(o=>[safeUrl(o.img)].concat(moreOf(o)).forEach((u,i)=>{if(!u)return;const k=i===0&&o.hash?'h'+o.hash:'u'+u,dup=seen.has(k)||seen.has('u'+u);seen.add(k);seen.add('u'+u);out.push({u,post:o.id,i,o,dup})}));
+  return out.reverse()}
+const placeChoices=except=>everyPlace().filter(p=>p.id!==except&&!p.hidden&&!/^(biz|pies)$/.test(p.cat)).sort((a,b)=>a.name.localeCompare(b.name));
+function allPicsHtml(p){const ph=placePhotos(p.id),dups=ph.filter(x=>x.dup).length,id=esc(p.id);if(!ph.length)return '';
+  return '<h3 style="margin-top:16px">All photos ('+ph.length+')</h3>'+(isOwner&&dups?'<div class="row" style="align-items:center"><span class="note">'+dups+' duplicate photo'+(dups>1?'s are':' is')+' marked in orange.</span><button type="button" class="btn sm ghost" data-phdedupe="'+id+'">Remove duplicates</button></div>':'')+
+    '<div class="allpics">'+ph.map(x=>{const ref=esc(x.post)+'|'+x.i;return '<figure class="apic'+(isOwner&&x.dup?' dup':'')+'"><button type="button" data-post="'+esc(x.post)+'" aria-label="Open photo by '+esc(x.o.by||'someone')+'"><img src="'+esc(x.u)+'" alt="Photo of '+esc(p.name)+(x.o.by?' by '+esc(x.o.by):'')+'" loading="lazy"></button>'+
+      '<figcaption>'+esc(x.o.by||'Someone')+(x.o.t?' · '+esc(new Date(x.o.t).toLocaleDateString('en-GB')):'')+(isOwner&&x.dup?' · <b style="color:#b45309">Duplicate</b>':'')+'</figcaption>'+
+      (isOwner?'<div class="apctl"><button type="button" class="btn sm ghost" data-phdel="'+ref+'" style="color:var(--bad)">🗑 Delete</button><button type="button" class="btn sm ghost" data-phcopy="'+ref+'">⧉ Copy to another place</button></div>':'')+'</figure>'}).join('')+'</div>'}
+// remove one picture from a post; a post left with no pictures is removed
+async function deletePhotos(postId,idx){const o=posts.find(x=>x.id===postId);if(!o)return;const gone=new Set(idx),all=[o.img].concat(Array.isArray(o.more)?o.more:[]),pics=all.filter((u,i)=>u&&!gone.has(i));
+  if(!pics.length&&!(o.story||'').trim())return db.doc('posts/'+postId).delete();const next=Object.assign({},o,{img:pics[0]||'',more:pics.slice(1)});delete next.id;if(gone.has(0))delete next.hash;await db.doc('posts/'+postId).set(next);
+  posts=posts.map(x=>x.id===postId?Object.assign({id:postId},next):x)}
+const reshow=()=>{if(sel&&!$('sheet').classList.contains('hide'))showPlace(sel)};
+// copy a picture to another place as its own post, so it shows there too
+async function copyPhoto(postId,i,to){const o=posts.find(x=>x.id===postId),p=P(to);if(!o||!p)return;const u=[o.img].concat(Array.isArray(o.more)?o.more:[])[i];if(!u)return;
+  const k='cp'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  return db.doc('posts/'+k).set({kind:o.kind==='comp'?'spotted':o.kind,place:to,comp:'',task:null,title:o.title||('Photo of '+p.name),year:o.year||'',story:'',tags:o.tags||[],by:o.by||'',img:u,more:[],hash:i===0?(o.hash||''):'',lat:p.lat,lng:p.lng,copiedFrom:postId,t:Date.now()})}
 function tileHtml(o){const u=safeUrl(o.img);return '<button class="tile" data-post="'+esc(o.id)+'">'+(u?'<img alt="" src="'+esc(u)+'" loading="lazy">':'<img alt="">')+'<div><b>'+esc(o.title)+'</b>'+esc(o.kind==='memory'?(o.year?o.year+' · ':'')+'Memory':o.kind==='comp'?'Competition':'Spotted')+' · '+esc(o.by||'Someone')+'</div></button>'}
 function showPost(id){const o=posts.find(x=>x.id===id);if(!o)return;curPost=id;stBump('po',id);const u=safeUrl(o.img),p=P(o.place);
   const mo=moreOf(o);sheet((u?'<div class="hero" style="height:auto"><img src="'+esc(u)+'" alt="" style="height:auto;max-height:60vh;object-fit:contain;background:#000"></div>':'')+'<div class="in">'+(mo.length?'<div class="morepics">'+mo.map((m,i)=>'<a href="'+esc(m)+'" target="_blank" rel="noopener"><img src="'+esc(m)+'" alt="More photo '+(i+2)+' of '+esc(o.title)+'" loading="lazy"></a>').join('')+'</div>':'')+'<h2>'+esc(o.title)+'</h2><p class="note">'+esc(o.kind==='memory'?'Memory'+(o.year?', '+o.year:''):o.kind==='comp'?'Competition entry: '+(comps.find(c=>c.id===o.comp)?.title||'')+(typeof o.task==='number'&&cTasks(comps.find(c=>c.id===o.comp)||{})[o.task]?', '+cTasks(comps.find(c=>c.id===o.comp))[o.task].n:''):'Spotted')+(p?' · '+esc(p.name):'')+' · shared by '+esc(o.by||'someone')+'</p>'+(o.story?'<p style="white-space:pre-wrap">'+esc(o.story)+'</p>':'')+(o.tags&&o.tags.length?'<p style="color:var(--acc);font-weight:600">'+o.tags.map(t=>'#'+esc(t)).join(' ')+'</p>':'')+rxHtml('p_'+o.id)+shareHtml(o.title)+(p?'<button class="btn ghost sm" data-open="'+esc(o.place)+'">Open '+esc(p.name)+'</button>':'')+
     '<details class="ed" style="margin-top:14px"><summary class="flagbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Flag this post</summary><div class="f" style="margin-top:10px"><label>What\'s wrong?<select id="repWhy">'+REPORTS.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></label><label>Anything else we should know? (optional)<textarea id="repNote" rows="2" maxlength="500"></textarea></label><div><button type="button" class="btn sm" data-report="'+esc(o.id)+'">Send report</button></div><p class="msg" id="repMsg" aria-live="polite"></p></div></details></div>')}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-phdel],[data-phcopy],[data-phdedupe],[data-phcopygo]');if(!t||!isOwner||!db)return;e.preventDefault();e.stopPropagation();const d=t.dataset;
+  try{if(d.phdel){const [k,i]=d.phdel.split('|');if(!confirm('Delete this photo from the site? This can\'t be undone.'))return;t.disabled=true;await deletePhotos(k,[+i]);toast('Photo deleted.');reshow()}
+  else if(d.phcopy){const f=t.closest('figure');if(f.querySelector('.apcopy'))return;const box=document.createElement('div');box.className='apcopy';box.style.padding='0 8px 8px';
+    box.innerHTML='<label class="note" for="apc-'+esc(d.phcopy.replace('|','-'))+'">Copy to</label><select id="apc-'+esc(d.phcopy.replace('|','-'))+'" style="width:100%">'+placeChoices(sel).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('')+'</select><button type="button" class="btn sm" style="margin-top:6px" data-phcopygo="'+esc(d.phcopy)+'">Copy here</button>';f.appendChild(box)}
+  else if(d.phcopygo){const [k,i]=d.phcopygo.split('|'),to=t.parentNode.querySelector('select').value;t.disabled=true;await copyPhoto(k,+i,to);toast('Copied to '+(P(to)?.name||'that place')+'.');t.parentNode.remove()}
+  else if(d.phdedupe){const dups=placePhotos(d.phdedupe).filter(x=>x.dup);if(!dups.length||!confirm('Remove '+dups.length+' duplicate photo'+(dups.length>1?'s':'')+'? The first copy of each stays.'))return;t.disabled=true;
+    // remove from the highest picture number down so the others keep their place in each post
+    const by={};dups.forEach(x=>(by[x.post]=by[x.post]||[]).push(x.i));for(const [k,idx] of Object.entries(by))await deletePhotos(k,idx);reshow();toast('Removed '+dups.length+' duplicate'+(dups.length>1?'s':'')+'.')}}
+  catch(err){toast('Couldn\'t do that: '+(err&&(err.code||err.message)||'error'));t.disabled=false}},true);
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-cmload],[data-cmset]');if(!t)return;
   if(t.dataset.cmload){t.remove();document.querySelectorAll('#cms-'+CSS.escape(t.dataset.cmload)+' .cmimg').forEach(d=>{if(!d.dataset.src)return;const im=new Image();im.alt=d.dataset.alt;im.loading='lazy';im.onerror=()=>{d.innerHTML='<p class="note">This photo can\'t load here. Use the Wikimedia Commons link below to see it.</p>';d.classList.add('fail')};im.src=d.dataset.src;d.replaceChildren(im)});return}
   if(t.dataset.cmset&&isAdmin&&db){const m=$('cmMsg'),v=t.dataset.v==='1',cm=Object.assign({},CONTENT.commons,{[t.dataset.cmset]:v});
@@ -2573,7 +2608,7 @@ if(S.lyr&&typeof S.lyr==='object')Object.keys(layers).forEach(k=>{if(typeof S.ly
   db.collection('events').limit(300).onSnapshot(s=>{events=docs(s).filter(e=>typeof e.title==='string'&&/^\d{4}-\d\d-\d\d$/.test(e.date||''));if(location.hash==='#whatson')renderEvents()},()=>{});
   if(isAdmin)db.collection('mem').limit(5000).onSnapshot(s=>{allMem={};docs(s).forEach(x=>allMem[x.id]=x);if(location.hash==='#members')renderMembers()},()=>{});
   if(isOwner)db.collection('prof').limit(5000).onSnapshot(s=>{allProf={};docs(s).forEach(x=>allProf[x.id]=x);if(location.hash==='#members')renderMembers()},()=>{});
-  db.collection('posts').orderBy('t','desc').limit(500).onSnapshot(s=>{posts=docs(s).filter(o=>['memory','spotted','comp'].includes(o.kind));refresh()},()=>{});
+  db.collection('posts').orderBy('t','desc').limit(POSTS_KEEP).onSnapshot(s=>{posts=docs(s).filter(o=>['memory','spotted','comp'].includes(o.kind));refresh()},()=>{});
   db.collection('pois').limit(300).onSnapshot(s=>{poiRaw=Object.fromEntries(docs(s).map(d=>[d.id,d]));extra=docs(s).filter(p=>num(p.lat)&&num(p.lng)).map(p=>({id:'c-'+p.id,rid:p.id,name:String(p.name||'Local place'),about:String(p.about||''),addr:typeof p.addr==='string'?p.addr:'',lat:p.lat,lng:p.lng,img:p.img,cat:CATS[p.cat]&&p.cat!=='quest'?p.cat:'community',il:ILLOS.includes(p.il)?p.il:'park',hidden:p.hidden===true}));refresh()},()=>{});
   db.doc('content/site').onSnapshot(d=>{CONTENT=d.exists?d.data():{};applyContent();if(location.hash==='#heritage')renderHeritage()},()=>{});
   db.collection('comps').limit(100).onSnapshot(s=>{comps=docs(s);refresh()},()=>{});
