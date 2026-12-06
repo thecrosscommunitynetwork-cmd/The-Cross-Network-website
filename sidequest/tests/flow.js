@@ -715,6 +715,13 @@ await as(false,'visitor1');await go('map');await p.waitForTimeout(300);
   await p.evaluate(()=>showPlace('r-n-hardknottromanfort'));await p.waitForTimeout(200);const sh=await p.textContent('#sheet');
   log('place-shows-record',sh.includes('Scheduled monument')&&sh.includes('Ancient Britain')&&sh.includes('Roman (2nd century)'),'');
   await p.screenshot({path:D+'/58-place-record.png'});await p.keyboard.press('Escape');await p.evaluate(()=>setView('local'));}
+ {await p.evaluate(()=>{setView('e');showPlace('r-e-maunsellseaforts')});await p.waitForTimeout(250);const sh=await p.textContent('#sheet');
+  log('unconfirmed-place-warns',sh.includes('Location not confirmed')&&sh.includes('accepts no responsibility'),'');await p.screenshot({path:D+'/59-unconfirmed.png'});await p.keyboard.press('Escape');
+  log('unconfirmed-pin-marked',await p.evaluate(()=>{const m=document.querySelector('[data-place="r-e-maunsellseaforts"]');return !!m&&m.classList.contains('unv')}),'');
+  await p.evaluate(()=>{showPlace('r-n-hardknottromanfort')});await p.waitForTimeout(200);const s2=await p.textContent('#sheet');
+  log('confirmed-place-no-warning',!s2.includes('Location not confirmed')&&s2.includes('before you travel'),'');await p.keyboard.press('Escape');
+  await go('privacy');await p.waitForTimeout(250);{const t=await p.textContent('#tPrivacy');log('privacy-has-travel-section',t.includes('Map locations and visiting places')&&t.includes('at your own risk')&&t.indexOf('Map locations')<t.indexOf('How long we keep it'),'')}await go('map');
+  await p.evaluate(()=>setView('local'));}
  const sp=await p.$$('#stories [data-share]');log('stories-add-photo-btn',sp.length>0,String(sp.length));
  await go('explore');await p.waitForTimeout(300);log('explore-add-photo-btn',(await p.$$('#poiList [data-share]')).length>10,'');
  await p.screenshot({path:D+'/53-explore-addphoto.png'});log('explore-shows-place-photo',!!(await p.$('#poiList img[src="https://example.org/church.jpg"]')),'');

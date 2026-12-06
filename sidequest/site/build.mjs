@@ -57,6 +57,7 @@ const FAQ = [
   ['Why does Wigan have a pier?', 'Wigan Pier was a coal tippler on the Leeds and Liverpool Canal, where wagons tipped coal into barges. Music-hall comedians joked about Wigan’s “seaside pier”, and George Orwell’s 1937 book The Road to Wigan Pier made the name famous.'],
   ['How do I list my business on the map?', 'Choose More, then Add your business. Send your logo, website and a short description. We check it and email an invoice for £10 a month or £100 a year, and your logo goes live on the map once it is paid.'],
   ['Who runs the Magpye Map?', `${ORG}, a community interest company registered with the Information Commissioner’s Office.`],
+  ['Are the map locations exact?', 'Most pins are checked against official records or open data, and each place page says when. Some places are marked “Location not confirmed” or “Location approximate”: their pins may not be in the exact spot. Always check a place on a map, and check access and opening times, before you travel. The Magpye Map accepts no responsibility for anyone who travels without checking first. If a pin is wrong, please tell us.'],
   ['How do I contact the Magpye Map?', 'Use the Message us form in the app (More, then Message us). You can ask a question, flag a post, place or business, or report a problem with a screenshot. We aim to reply within five working days.'],
   ['How is my data used?', 'We use what you send to run and improve the app. Emails are never shown publicly, and marketing emails are only sent if you tick the box to agree. Read the privacy policy for full details.'],
 ];
@@ -73,6 +74,7 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.08;margin:32px 0 8px;text-wrap:b
 .btn{display:inline-block;background:var(--acc);color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none;margin:12px 0}
 ul.cards{list-style:none;padding:0;display:grid;gap:12px}ul.cards li{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 ul.cards a{font-weight:700;font-size:18px}nav.crumbs{font-size:15px;margin-top:20px}
+p.warn{background:#fff4d6;border:1px solid #e6b84c;color:#4d3800;border-radius:12px;padding:12px 14px}
 table.rec{border-collapse:collapse;width:100%;margin:8px 0 12px}table.rec th,table.rec td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}table.rec th{width:38%;font-weight:600}
 footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;padding-bottom:40px;color:var(--mut);font-size:15px}
 footer a{display:inline-block;margin-right:14px;padding:8px 0}nav.crumbs a{display:inline-block;padding:8px 0}`;
@@ -135,7 +137,7 @@ const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', '@id'
 const COUNTY = { C: 'Cheshire', L: 'Lancashire', M: 'Merseyside', N: 'Northern England', W: 'West Midlands', CY: 'Wales', S: 'Scotland', LN: 'London', E: 'East and South East England' };
 // the research record of a place: the fields from the heritage database
 const COUNTRY = { CY: 'Wales', S: 'Scotland' };
-const recRows = p => [['Country', COUNTRY[p.rg] || 'England'], ['County', p.cty || (p.rg ? '' : 'Greater Manchester')], ['Town', p.town || (p.rg ? '' : 'Wigan borough')], ['Type', p.sub], ['Historical period', p.period], ['Designation', p.desig || p.grade], ['Current condition', p.cond], ['Access', p.access], ['Verification', p.ver === 'approximate' ? 'Location approximate: research required' : p.ver === 'confirmed' ? 'Location confirmed' : ''], ['Last checked', p.chk]].filter(r => r[1]);
+const recRows = p => [['Country', COUNTRY[p.rg] || 'England'], ['County', p.cty || (p.rg ? '' : 'Greater Manchester')], ['Town', p.town || (p.rg ? '' : 'Wigan borough')], ['Type', p.sub], ['Historical period', p.period], ['Designation', p.desig || p.grade], ['Current condition', p.cond], ['Access', p.access], ['Verification', p.ver === 'unverified' ? 'Location not confirmed: research required' : p.ver === 'approximate' ? 'Location approximate: research required' : p.ver === 'confirmed' ? 'Location confirmed' : ''], ['Last checked', p.chk]].filter(r => r[1]);
 const placeLd = p => ({
   '@context': 'https://schema.org', '@type': p.cat === 'museum' ? 'Museum' : p.cat === 'nature' ? 'Park' : 'TouristAttraction',
   '@id': SITE + '/places/' + slug(p) + '/#place', name: p.name, description: p.about, url: SITE + '/places/' + slug(p) + '/',
@@ -202,13 +204,14 @@ for (const p of PLACES) {
     crumbs: [['Places', '/places/'], [p.name, `/places/${slug(p)}/`]],
     body: `<h1>${esc(p.name)}</h1><p class="meta">${esc(CAT[p.cat] || '')} · ${esc(p.addr)}</p><p class="lede">${esc(p.about)}</p>
 ${p.grade && /^https:\/\/historicengland\.org\.uk\//.test(p.ref || '') ? `<p><b>${esc(p.grade)}.</b> <a href="${esc(p.ref)}">Read the official listing at Historic England</a>. Listing information © Historic England, Open Government Licence v3.0.</p>` : ''}
+${p.ver === 'unverified' || p.ver === 'approximate' ? `<p class="warn" role="note"><b>⚠️ ${p.ver === 'unverified' ? 'Location not confirmed' : 'Location approximate'}.</b> The map pin for ${esc(p.name)} may not be in the exact place. Please check it on a map before travelling to this site. ${NAME} accepts no responsibility for anyone who travels without checking first.</p>` : ''}
 ${recRows(p).length > 3 ? `<h2>Heritage record</h2><table class="rec">${recRows(p).map(([n, v]) => `<tr><th scope="row">${esc(n)}</th><td>${esc(v)}</td></tr>`).join('')}</table>${/^https:\/\/www\.wikidata\.org\//.test(p.wiki || '') ? `<p class="meta">Historical source: <a href="${esc(p.wiki)}">Wikidata record</a>. See also <a href="/sources/">where our heritage information comes from</a>.</p>` : ''}` : ''}
 ${colsOf(p).length ? `<p class="meta">Part of the discovery collection${colsOf(p).length > 1 ? 's' : ''}: ${colsOf(p).map(k => `<a href="/collections/${COL_SLUG[k]}/">${esc(COLS[k].n)}</a>`).join(', ')}</p>` : ''}
 ${p.cat === 'quest' ? `<p>This is a quest site. Get within 80 metres of it with the app open and tap <b>Collect</b> to earn <b>${p.pts} points</b>.</p>` : ''}
 <a class="btn" href="/#at-${esc(p.id)}">See it on the map</a>${/^https:\/\//.test(p.site || '') ? ` <a class="btn" href="${esc(p.site)}">Official website</a>` : ''}
 ${st.map(s => `<h2>${esc(s.t)}</h2><p class="meta">${esc(s.when)}</p>${s.p.map(x => `<p>${esc(x)}</p>`).join('')}`).join('')}
 ${(COMMONS[p.id] || []).length ? `<h2>Free photos</h2><p>Open-licence photos of ${esc(p.name)} on Wikimedia Commons:</p><ul>${COMMONS[p.id].map(x => `<li><a href="${esc(x.u)}">${esc(x.t)}</a> by ${esc(x.a)}, <a href="${esc(x.lu)}" rel="license">${esc(x.l)}</a></li>`).join('')}</ul>` : ''}
-<h2>Getting there</h2><p>${esc(p.name)} is at ${esc(p.addr)} (${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}). <a href="https://www.openstreetmap.org/?mlat=${p.lat}&amp;mlon=${p.lng}#map=17/${p.lat}/${p.lng}">Open in OpenStreetMap</a>.${p.src === "osm" ? " Location data © OpenStreetMap contributors (ODbL)." : ""}</p>
+<h2>Getting there</h2><p>${esc(p.name)} is at ${esc(p.addr)} (${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}). <a href="https://www.openstreetmap.org/?mlat=${p.lat}&amp;mlon=${p.lng}#map=17/${p.lat}/${p.lng}">Open in OpenStreetMap</a>. Always check the location, access and opening times on a map before you travel: ${NAME} accepts no responsibility for journeys made without checking first.${p.src === "osm" ? " Location data © OpenStreetMap contributors (ODbL)." : ""}</p>
 <h2>Nearby</h2><ul>${near.map(([q, km]) => `<li><a href="/places/${slug(q)}/">${esc(q.name)}</a>, about ${km < 1 ? Math.round(km * 1000 / 50) * 50 + ' m' : km.toFixed(1) + ' km'} away</li>`).join('')}</ul>`,
     ld: [placeLd(p)],
   }));
