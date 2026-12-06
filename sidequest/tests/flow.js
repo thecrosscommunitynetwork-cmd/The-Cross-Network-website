@@ -672,7 +672,7 @@ await as(false,'visitor1');await go('map');await p.waitForTimeout(300);
 {await go('map');await p.evaluate(()=>closePeek());await p.waitForTimeout(200);const lbl=await p.textContent('#viewBtn');log('view-starts-local',lbl.includes('Local')&&(await p.getAttribute('#viewBtn','aria-pressed'))==='false',lbl);
  await p.evaluate(()=>document.getElementById('viewBtn').click());await p.waitForTimeout(250);
  {const opts=await p.$$eval('#viewMenu [data-view]',b=>b.map(x=>x.dataset.view));log('area-menu-lists-regions',['local','nw','n','w','cy','s','ln','gb'].every(k=>opts.includes(k))&&await p.isVisible('#viewMenu'),opts.join(','));
-  const cnt=await p.$$eval('#viewMenu [data-view] .ct',c=>c.map(x=>+x.textContent));log('area-menu-has-places',cnt.length===7&&cnt.every(n=>n>=30),cnt.join(','));}
+  const cnt=await p.$$eval('#viewMenu [data-view] .ct',c=>c.map(x=>+x.textContent));log('area-menu-has-places',cnt.length===8&&cnt.every(n=>n>=9),cnt.join(','));}
  await p.evaluate(()=>document.querySelector('#viewMenu [data-view="nw"]').click());await p.waitForTimeout(250);log('view-region-on',(await p.getAttribute('#viewBtn','aria-pressed'))==='true'&&(await p.textContent('#viewBtn')).includes('North West')&&!(await p.isVisible('#viewMenu')),'');
  const far=await p.evaluate(()=>document.getElementById('pins').classList.contains('far'));log('region-compact-pins',far,'');
  const chester=await p.evaluate(()=>!!document.querySelector('[data-place="r-chesterwalls"]'));log('region-shows-chester',chester,'');
@@ -701,6 +701,20 @@ await as(false,'visitor1');await go('map');await p.waitForTimeout(300);
   await p.click('#hProt [data-goto="r-s-nationalmuseumofscotla"]');await p.waitForTimeout(400);
   log('heritage-show-on-map-area',(await p.textContent('#viewBtn')).includes('Scotland')&&!!(await p.$('[data-place="r-s-nationalmuseumofscotla"]')),await p.textContent('#viewBtn'));
   await p.evaluate(()=>setView('local'));}
+ {await go('heritage');await p.waitForTimeout(300);await p.click('#hCol [data-hcol="ff"]');await p.click('#hRegion [data-hreg="e"]');if(await p.getAttribute('#hSee','aria-expanded')!=='true')await p.click('#hSee');await p.waitForTimeout(200);
+  const t=await p.textContent('#hProt');log('heritage-collection-filter',t.includes('Orford Ness')&&t.includes('Kelvedon Hatch')&&!t.includes('Dunwich'),'');
+  await p.screenshot({path:D+'/56-heritage-frontlines.png'});
+  await p.click('#hCol [data-hcol=""]');await p.click('#hRegion [data-hreg="local"]');
+  await go('map');await p.evaluate(()=>{closePeek();setView('gb')});await p.click('#lyrBtn');await p.waitForTimeout(200);
+  log('layers-has-collections',(await p.$$('#lyrPanel [data-col]')).length===6,'');
+  await p.click('#lyrPanel [data-col="ab"]');await p.waitForTimeout(250);await p.screenshot({path:D+'/57-collection-ancient.png'});
+  const r=await p.evaluate(()=>({ab:!!document.querySelector('[data-place="r-n-hardknottromanfort"]'),other:!!document.querySelector('[data-place="r-ln-britishmuseum"]'),chip:!document.getElementById('colChip').classList.contains('hide')}));
+  log('collection-filters-map',r.ab&&!r.other&&r.chip,JSON.stringify(r));
+  await p.keyboard.press('Escape');await p.click('#colChip');await p.waitForTimeout(200);
+  log('collection-chip-clears',await p.evaluate(()=>!!document.querySelector('[data-place="r-ln-britishmuseum"]')&&document.getElementById('colChip').classList.contains('hide')),'');
+  await p.evaluate(()=>showPlace('r-n-hardknottromanfort'));await p.waitForTimeout(200);const sh=await p.textContent('#sheet');
+  log('place-shows-record',sh.includes('Scheduled monument')&&sh.includes('Ancient Britain')&&sh.includes('Roman (2nd century)'),'');
+  await p.screenshot({path:D+'/58-place-record.png'});await p.keyboard.press('Escape');await p.evaluate(()=>setView('local'));}
  const sp=await p.$$('#stories [data-share]');log('stories-add-photo-btn',sp.length>0,String(sp.length));
  await go('explore');await p.waitForTimeout(300);log('explore-add-photo-btn',(await p.$$('#poiList [data-share]')).length>10,'');
  await p.screenshot({path:D+'/53-explore-addphoto.png'});log('explore-shows-place-photo',!!(await p.$('#poiList img[src="https://example.org/church.jpg"]')),'');

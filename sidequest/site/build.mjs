@@ -28,8 +28,10 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const app = fs.readFileSync(path.join(ROOT, 'map.html'), 'utf8');
 const a = app.indexOf('const QUEST=['), b = app.indexOf('\nconst ', app.indexOf('const DEF='));
 const data = {};
-vm.runInNewContext(app.slice(a, b) + '\n;this.EMAIL=CONTACT_EMAIL;this.QUEST=QUEST;this.POIS=POIS;this.STORIES=STORIES;this.DEF=DEF;this.LOCK_DEF=LOCK_DEF;', data);
-const { QUEST, POIS, STORIES, DEF } = data;
+vm.runInNewContext(app.slice(a, b) + '\n;this.EMAIL=CONTACT_EMAIL;this.QUEST=QUEST;this.POIS=POIS;this.STORIES=STORIES;this.DEF=DEF;this.LOCK_DEF=LOCK_DEF;this.COLS=COLS;this.COL_OF=COL_OF;', data);
+const { QUEST, POIS, STORIES, DEF, COLS, COL_OF } = data;
+const colsOf = p => p.col || COL_OF[p.id] || [];
+const COL_SLUG = { fh: 'forgotten-heritage', ff: 'forgotten-frontlines', ab: 'ancient-britain', fl: 'folklore-and-legends', lp: 'lost-and-disappearing-places' };
 const COMMONS = JSON.parse(app.slice(app.indexOf('/*COMMONS*/') + 11, app.indexOf('/*ENDCOMMONS*/')));
 const EMAIL = process.env.CONTACT_EMAIL || data.EMAIL;
 // members-only layers (camping, hidden gems) stay in the app, not on the public site
@@ -71,6 +73,7 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.08;margin:32px 0 8px;text-wrap:b
 .btn{display:inline-block;background:var(--acc);color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none;margin:12px 0}
 ul.cards{list-style:none;padding:0;display:grid;gap:12px}ul.cards li{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 ul.cards a{font-weight:700;font-size:18px}nav.crumbs{font-size:15px;margin-top:20px}
+table.rec{border-collapse:collapse;width:100%;margin:8px 0 12px}table.rec th,table.rec td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}table.rec th{width:38%;font-weight:600}
 footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;padding-bottom:40px;color:var(--mut);font-size:15px}
 footer a{display:inline-block;margin-right:14px;padding:8px 0}nav.crumbs a{display:inline-block;padding:8px 0}`;
 const LOGO = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#b3261e"/><path d="M14 6a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6z" fill="#fff"/><circle cx="14" cy="12" r="2.2" fill="#b3261e"/></svg>';
@@ -121,7 +124,7 @@ ${[trail, ...data].map(ld).join('\n')}
 <nav class="crumbs" aria-label="Breadcrumb">${bc.map(([n, u], i) => i < bc.length - 1 ? `<a href="${u}">${esc(n)}</a> › ` : esc(n)).join('')}</nav>
 ${body}
 </main>
-<footer><p><a href="/">Open the map</a><a href="/places/">Places</a><a href="/stories/">Heritage stories</a><a href="/services/">Services</a><a href="/faq/">Questions</a><a href="/privacy/">Privacy</a></p>
+<footer><p><a href="/">Open the map</a><a href="/places/">Places</a><a href="/stories/">Heritage stories</a><a href="/collections/">Collections</a><a href="/sources/">Sources</a><a href="/services/">Services</a><a href="/faq/">Questions</a><a href="/privacy/">Privacy</a></p>
 <p>${NAME} is made by ${ORG}. <a href="/#contact">Message us</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p></footer>
 </body>
 </html>
@@ -129,13 +132,19 @@ ${body}
 }
 
 const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#org', name: ORG, url: SITE + '/', logo: SITE + '/icon-512.png', contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: SITE + '/#contact', areaServed: 'GB', availableLanguage: 'en-GB' }, areaServed: { '@type': 'City', name: 'Wigan' } };
+const COUNTY = { C: 'Cheshire', L: 'Lancashire', M: 'Merseyside', N: 'Northern England', W: 'West Midlands', CY: 'Wales', S: 'Scotland', LN: 'London', E: 'East and South East England' };
+// the research record of a place: the fields from the heritage database
+const COUNTRY = { CY: 'Wales', S: 'Scotland' };
+const recRows = p => [['Country', COUNTRY[p.rg] || 'England'], ['County', p.cty || (p.rg ? '' : 'Greater Manchester')], ['Town', p.town || (p.rg ? '' : 'Wigan borough')], ['Type', p.sub], ['Historical period', p.period], ['Designation', p.desig || p.grade], ['Current condition', p.cond], ['Access', p.access], ['Verification', p.ver === 'approximate' ? 'Location approximate: research required' : p.ver === 'confirmed' ? 'Location confirmed' : ''], ['Last checked', p.chk]].filter(r => r[1]);
 const placeLd = p => ({
   '@context': 'https://schema.org', '@type': p.cat === 'museum' ? 'Museum' : p.cat === 'nature' ? 'Park' : 'TouristAttraction',
   '@id': SITE + '/places/' + slug(p) + '/#place', name: p.name, description: p.about, url: SITE + '/places/' + slug(p) + '/',
-  address: { '@type': 'PostalAddress', streetAddress: p.addr, addressLocality: 'Wigan', addressRegion: 'Greater Manchester', addressCountry: 'GB' },
+  address: { '@type': 'PostalAddress', streetAddress: p.addr, addressLocality: p.town || (p.rg ? undefined : 'Wigan'), addressRegion: p.cty || (p.rg ? COUNTY[p.rg] : 'Greater Manchester'), addressCountry: 'GB' },
   geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lng }, isAccessibleForFree: true, publicAccess: !/Private/.test(p.about || ''),
-  ...([p.site, p.ref].filter(u => /^https:\/\//.test(u || '')).length ? { sameAs: [p.site, p.ref].filter(u => /^https:\/\//.test(u || '')) } : {}),
-  containedInPlace: { '@type': 'City', name: 'Wigan' },
+  ...([p.site, p.ref, p.wiki].filter(u => /^https:\/\//.test(u || '')).length ? { sameAs: [p.site, p.ref, p.wiki].filter(u => /^https:\/\//.test(u || '')) } : {}),
+  containedInPlace: p.rg ? { '@type': 'AdministrativeArea', name: p.cty || COUNTY[p.rg] } : { '@type': 'City', name: 'Wigan' },
+  ...(recRows(p).length ? { additionalProperty: recRows(p).map(([n, v]) => ({ '@type': 'PropertyValue', name: n, value: v })) } : {}),
+  ...(colsOf(p).length ? { isPartOf: colsOf(p).map(k => ({ '@type': 'CollectionPage', name: COLS[k].n, url: SITE + '/collections/' + COL_SLUG[k] + '/' })) } : {}),
 });
 
 const files = {};
@@ -182,7 +191,6 @@ put('places/index.html', page({
 <ul class="cards">${PLACES.map(p => `<li><a href="/places/${slug(p)}/">${esc(p.name)}</a><div class="meta">${esc(CAT[p.cat] || '')} · ${esc(p.addr)}</div><p>${esc(p.about)}</p></li>`).join('')}</ul>`,
   ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: PLACES.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/places/' + slug(p) + '/', name: p.name })) }],
 }));
-const COUNTY = { C: 'Cheshire', L: 'Lancashire', M: 'Merseyside', N: 'Northern England', W: 'West Midlands', CY: 'Wales', S: 'Scotland', LN: 'London' };
 const NW = ['C', 'L', 'M'];
 for (const p of PLACES) {
   const where = COUNTY[p.rg] || 'Wigan';
@@ -194,6 +202,8 @@ for (const p of PLACES) {
     crumbs: [['Places', '/places/'], [p.name, `/places/${slug(p)}/`]],
     body: `<h1>${esc(p.name)}</h1><p class="meta">${esc(CAT[p.cat] || '')} · ${esc(p.addr)}</p><p class="lede">${esc(p.about)}</p>
 ${p.grade && /^https:\/\/historicengland\.org\.uk\//.test(p.ref || '') ? `<p><b>${esc(p.grade)}.</b> <a href="${esc(p.ref)}">Read the official listing at Historic England</a>. Listing information © Historic England, Open Government Licence v3.0.</p>` : ''}
+${recRows(p).length > 3 ? `<h2>Heritage record</h2><table class="rec">${recRows(p).map(([n, v]) => `<tr><th scope="row">${esc(n)}</th><td>${esc(v)}</td></tr>`).join('')}</table>${/^https:\/\/www\.wikidata\.org\//.test(p.wiki || '') ? `<p class="meta">Historical source: <a href="${esc(p.wiki)}">Wikidata record</a>. See also <a href="/sources/">where our heritage information comes from</a>.</p>` : ''}` : ''}
+${colsOf(p).length ? `<p class="meta">Part of the discovery collection${colsOf(p).length > 1 ? 's' : ''}: ${colsOf(p).map(k => `<a href="/collections/${COL_SLUG[k]}/">${esc(COLS[k].n)}</a>`).join(', ')}</p>` : ''}
 ${p.cat === 'quest' ? `<p>This is a quest site. Get within 80 metres of it with the app open and tap <b>Collect</b> to earn <b>${p.pts} points</b>.</p>` : ''}
 <a class="btn" href="/#at-${esc(p.id)}">See it on the map</a>${/^https:\/\//.test(p.site || '') ? ` <a class="btn" href="${esc(p.site)}">Official website</a>` : ''}
 ${st.map(s => `<h2>${esc(s.t)}</h2><p class="meta">${esc(s.when)}</p>${s.p.map(x => `<p>${esc(x)}</p>`).join('')}`).join('')}
@@ -203,6 +213,59 @@ ${(COMMONS[p.id] || []).length ? `<h2>Free photos</h2><p>Open-licence photos of 
     ld: [placeLd(p)],
   }));
 }
+
+// 2b. discovery collections and sources
+const AREA_OF = p => p.rg ? (COUNTY[p.rg] === 'Cheshire' || COUNTY[p.rg] === 'Lancashire' || COUNTY[p.rg] === 'Merseyside' ? 'North West' : COUNTY[p.rg]) : 'Wigan borough';
+put('collections/index.html', page({
+  title: `Discovery collections | ${NAME}`, url: '/collections/',
+  desc: 'Five themed heritage trails across Britain: forgotten industry, forgotten frontlines, ancient Britain, folklore and legends, and lost and disappearing places.',
+  crumbs: [['Collections', '/collections/']],
+  body: `<h1>Discovery collections</h1><p class="lede">Themed trails that cross every area of the map, from Wigan to Scotland, Wales, London and the east coast. Pick one to follow in the app, or browse the places below.</p>
+<ul class="cards">${Object.keys(COLS).map(k => `<li><a href="/collections/${COL_SLUG[k]}/">${COLS[k].ic} ${esc(COLS[k].n)}</a><div class="meta">${PLACES.filter(p => colsOf(p).includes(k)).length} places</div><p>${esc(COLS[k].d)}.</p></li>`).join('')}</ul>`,
+  ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Discovery collections', itemListElement: Object.keys(COLS).map((k, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/collections/' + COL_SLUG[k] + '/', name: COLS[k].n })) }],
+}));
+for (const k of Object.keys(COLS)) {
+  const ps = PLACES.filter(p => colsOf(p).includes(k)), areas = [...new Set(ps.map(AREA_OF))].sort((a, b) => a === 'Wigan borough' ? -1 : b === 'Wigan borough' ? 1 : a.localeCompare(b));
+  put(`collections/${COL_SLUG[k]}/index.html`, page({
+    title: `${COLS[k].n}: heritage trail | ${NAME}`, url: `/collections/${COL_SLUG[k]}/`,
+    desc: `${COLS[k].d}. ${ps.length} places on ${NAME}, grouped by area, with their history, condition and access.`.slice(0, 300),
+    crumbs: [['Collections', '/collections/'], [COLS[k].n, `/collections/${COL_SLUG[k]}/`]],
+    body: `<h1>${COLS[k].ic} ${esc(COLS[k].n)}</h1><p class="lede">${esc(COLS[k].d)}. Open the map, choose Layers and pick ${esc(COLS[k].n)} to see only these places.</p>
+${areas.map(a => `<h2>${esc(a)}</h2><ul class="cards">${ps.filter(p => AREA_OF(p) === a).sort((x, y) => x.name.localeCompare(y.name)).map(p => `<li><a href="/places/${slug(p)}/">${esc(p.name)}</a><div class="meta">${esc([p.period, p.desig || p.grade, p.cond].filter(Boolean).join(' · ') || CAT[p.cat] || '')}</div><p>${esc(p.about)}</p></li>`).join('')}</ul>`).join('\n')}
+<p><a class="btn" href="/">Open the map</a> <a class="btn" href="/collections/">All collections</a></p>`,
+    ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: COLS[k].n, description: COLS[k].d, url: SITE + `/collections/${COL_SLUG[k]}/`, mainEntity: { '@type': 'ItemList', itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/places/' + slug(p) + '/', name: p.name })) } }],
+  }));
+}
+const SOURCES = [
+  ['Official heritage records', [
+    ['Historic England: National Heritage List for England', 'https://historicengland.org.uk/listing/the-list/', 'Listed buildings, scheduled monuments, registered parks and registered battlefields.'],
+    ['Historic England Open Data', 'https://opendata-historicengland.hub.arcgis.com/', 'Downloadable mapping of protected sites.'],
+    ['Heritage Gateway', 'https://historicengland.org.uk/listing/heritage-gateway/', 'Historic Environment Records from across England in one search, including the Greater Manchester Historic Environment Record.'],
+    ['Lancashire Historic Environment Record', 'https://www.lancashire.gov.uk/environment-and-planning/planning/historic-environment-record/', 'More than 40,000 sites across Lancashire, including lesser-known places.'],
+    ['Cadw', 'https://cadw.gov.wales/', 'Protected monuments and historic buildings in Wales.'],
+    ['Historic Environment Scotland', 'https://www.historicenvironment.scot/', 'Protected monuments and historic buildings in Scotland.'],
+    ['Wikidata', 'https://www.wikidata.org/', 'Open data we use to check the location of every regional place.'],
+  ]],
+  ['Battlefields and military history', [
+    ['The Battlefields Trust', 'https://www.battlefieldstrust.com/', 'Historic battlefields across Britain.'],
+    ['Imperial War Museums collections', 'https://www.iwm.org.uk/collections', 'Military history, photographs and archives.'],
+    ['RAF Museum', 'https://www.rafmuseum.org.uk/', 'RAF history and aviation.'],
+    ['Commonwealth War Graves Commission', 'https://www.cwgc.org/', 'Military graves and memorials.'],
+    ['US National Archives: military records', 'https://www.archives.gov/research/military', 'Supplementary international military records.'],
+  ]],
+  ['Wigan', [
+    ['Archives: Wigan and Leigh', 'https://archives.wigan.gov.uk/', 'Thousands of photographs and digitised documents from the borough.'],
+    ['Wigan Local History and Heritage Society', 'https://wiganlocalhistoryandheritagesociety.org/', 'Talks, research and Wigan history.'],
+  ]],
+];
+put('sources/index.html', page({
+  title: `Heritage sources | ${NAME}`, url: '/sources/',
+  desc: `Where the heritage information on ${NAME} comes from: Historic England, Heritage Gateway, county records, the Battlefields Trust, military archives and Wigan Archives.`,
+  crumbs: [['Sources', '/sources/']],
+  body: `<h1>Where our heritage information comes from</h1><p class="lede">We write every description ourselves. Locations, dates and designations are checked against these official records and archives, and each place page says when it was last checked.</p>
+${SOURCES.map(([h, l]) => `<h2>${esc(h)}</h2><ul>${l.map(([n, u, d]) => `<li><a href="${esc(u)}">${esc(n)}</a>. ${esc(d)}</li>`).join('')}</ul>`).join('\n')}
+<p class="meta">Listing information contains public sector information licensed under the Open Government Licence v3.0. © Historic England. Wikidata is available under CC0.</p>`,
+}));
 
 // 3. heritage stories
 put('stories/index.html', page({
@@ -256,7 +319,7 @@ put('about/index.html', page({
 put('404.html', page({ title: `Page not found | ${NAME}`, url: '/404', desc: 'This page could not be found.', body: '<h1>Page not found</h1><p>That page isn’t here. <a href="/">Open the map</a> or browse <a href="/places/">places in Wigan</a>.</p>' }).replace('index, follow', 'noindex'));
 
 // 6. crawler files
-const urls = ['/', '/places/', ...PLACES.map(p => `/places/${slug(p)}/`), '/stories/', '/services/', '/faq/', '/about/', '/privacy/'];
+const urls = ['/', '/places/', ...PLACES.map(p => `/places/${slug(p)}/`), '/collections/', ...Object.keys(COLS).map(k => `/collections/${COL_SLUG[k]}/`), '/sources/', '/stories/', '/services/', '/faq/', '/about/', '/privacy/'];
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 put('robots.txt', `# ${NAME}\n# Search engines and AI assistants are welcome to read and cite these pages.\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 put('llms.txt', `# ${NAME}
@@ -274,6 +337,8 @@ ${NAME} is made by ${ORG}, a community interest company in Wigan, Greater Manche
 ## Pages
 - [Places to explore in Wigan](${SITE}/places/): every place on the map, with address, coordinates and story
 ${PLACES.map(p => `- [${p.name}](${SITE}/places/${slug(p)}/): ${p.about}`).join('\n')}
+- [Discovery collections](${SITE}/collections/): ${Object.keys(COLS).map(k => `[${COLS[k].n}](${SITE}/collections/${COL_SLUG[k]}/)`).join('; ')}
+- [Heritage sources](${SITE}/sources/): the official records and archives behind the map
 - [Heritage stories](${SITE}/stories/): ${STORIES.map(s => s.t).join('; ')}
 - [Questions and answers](${SITE}/faq/)
 - [About](${SITE}/about/)
