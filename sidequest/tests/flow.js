@@ -7,7 +7,8 @@ const ctx=await b.newContext({viewport:{width:390,height:844},geolocation:{latit
 const STORE={};global.STORE=STORE;await ctx.exposeFunction('__dbGet',()=>STORE);await ctx.exposeFunction('__dbPut',(k,v)=>{if(v===null)delete STORE[k];else STORE[k]=v});await ctx.addInitScript(MOCK+';window.__mockInit()');
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>{if(!/localStorage/.test(e.message)||!p.url().startsWith('about:'))errs.push(e.message)});p.on('console',m=>{if(m.type()==='error'&&!/ERR_TUNNEL|ERR_PROXY|ERR_NAME/.test(m.text()))errs.push('console: '+m.text())});
 const msg=async()=>(await p.textContent('#fMsg')).trim();
-const go=async h=>{await p.goto(F+'#'+h);await p.waitForTimeout(500)};
+// the members page shows closed boxes; tests open them all, as an admin would with Open all
+const go=async h=>{await p.goto(F+'#'+h);await p.waitForTimeout(500);if(h==='members')await p.evaluate(()=>{const b=document.getElementById('mOpenAll');if(b)b.click()}).catch(()=>{})};
 // Everyone but 'guest*' has joined free; visitors are paid members except visitor4 and 'free*' (free tier). admin1 is the main admin.
 const as=async(admin,uid)=>{await p.waitForTimeout(200);STORE.__who={admin,uid,owner:admin&&uid==='admin1'};if(!/^guest/.test(uid)&&!STORE['mem/'+uid]){STORE['mem/'+uid]={age:'16',t:Date.now()};STORE['prof/'+uid]={first:uid,last:'Tester',name:uid+' Tester',dob:'1990-01-01',email:uid+'@example.org',age:'16',t:Date.now()}}if(!admin&&!/^(guest|free)/.test(uid)&&uid!=='visitor4'&&!STORE['memb/'+uid])STORE['memb/'+uid]={on:true,t:Date.now()};await p.reload();await p.waitForTimeout(300)};
 await p.goto(F);await as(false,'visitor1');await go('map');
@@ -235,7 +236,7 @@ await p.click('#stats a[data-mf=reply]');await p.waitForTimeout(400);
 log('admin-sees-reply-photo',(await p.$$('#memList .msgs .me img.mimg')).length===1,'');
 await p.selectOption('#mF','');await p.waitForTimeout(200);
 await p.click('#bcCard summary');await p.selectOption('#bcTo','memb');await p.waitForTimeout(100);
-{const want=(await p.evaluate(()=>bcList().length));log('broadcast-count',(await p.textContent('#bcGo')).includes('Send to '+want)&&want>0,await p.textContent('#bcGo'))}
+{const want=(await p.evaluate(()=>bcList().length));log('broadcast-count',(await p.textContent('#bcGo')).includes('Send to all paid members ('+want+' ')&&want>0,await p.textContent('#bcGo'))}
 await p.click('#bcGo');log('broadcast-needs-text',(await p.textContent('#bcM')).includes('Write a message'),'');
 await p.fill('#bcT','Photo walk this Saturday at 10am, meet at the pier!');await p.setInputFiles('#bcF',__dirname+'/photo2.jpg');await p.waitForTimeout(700);
 await p.click('#bcGo');log('broadcast-confirm',(await p.textContent('#bcGo')).includes('Tap again'),'');await p.click('#bcGo');await p.waitForTimeout(800);
@@ -475,7 +476,7 @@ await as(true,'admin1');await go('members');await p.waitForTimeout(400);
 await p.click('[data-role=guest1][data-on="1"]');await p.waitForTimeout(400);log('make-moderator',STORE['staff/guest1']?.role==='mod','');
 log('moderator-protected',!(await p.$('[data-susp=guest1]'))&&!(await p.$('[data-freeze=guest1]')),'');
 await p.click('[data-freeze=free9]').catch(()=>{});
-STORE['mem/free9']={age:'16',t:Date.now()};await p.reload();await p.waitForTimeout(500);
+STORE['mem/free9']={age:'16',t:Date.now()};await p.reload();await p.waitForTimeout(500);await p.click('#mOpenAll');
 await p.click('[data-freeze=free9]');await p.click('[data-freeze=free9]');await p.waitForTimeout(300);log('freeze-7-days',STORE['susp/free9']?.until>Date.now()+6*864e5,'');
 log('owner-staff-doc',STORE['staff/admin1']?.role==='owner','');
 await as(true,'mod1');await go('members');await p.waitForTimeout(400);{const t=await p.textContent('#memList');
