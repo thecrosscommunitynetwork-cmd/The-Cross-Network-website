@@ -629,8 +629,9 @@ await as(true,'admin1');await go('members');await p.waitForTimeout(400);
  log('refer-code-made',/^FR[A-Z2-9]{6}$/.test(code)&&STORE['refc/'+code]?.uid==='free9'&&(await p.textContent('#refCode')).trim()===code,code);
  log('refer-card-offer',(await p.textContent('#refCard')).includes('3 new friends = 30 days FREE membership for you')&&(await p.textContent('#refCard')).includes('7 days free'),'');
  await p.$eval('#refCard',e=>e.scrollIntoView());await p.screenshot({path:D+'/63-refer.png'});
- const own=await p.evaluate(c=>promoApply(c).then(()=>'ok',e=>e.message),code);log('refer-own-code-refused',/own code/.test(own),own);
- for(const f of ['frnd1','frnd2','frnd3']){await as(false,'free'+f);await p.evaluate(c=>promoApply(c),code.toLowerCase().toUpperCase());await p.waitForTimeout(150)}
+ const useCode=async c=>{await go('me');await p.waitForTimeout(300);await p.fill('#pmCode',c);await p.click('#pmGo');await p.waitForTimeout(500);return await p.textContent('#pmMsg')};
+ const own=await useCode(code);log('refer-own-code-refused',/own code/.test(own)&&!STORE['refuse/free9'],own);
+ for(const f of ['frnd1','frnd2','frnd3']){await as(false,'free'+f);await useCode(code.toLowerCase())}
  log('refer-friend-7-days',STORE['memb/freefrnd1']?.until===day(7)&&STORE['refuse/freefrnd1']?.by==='free9',JSON.stringify(STORE['memb/freefrnd1']||{}));
  log('refer-3-friends-30-days',STORE['refme/free9']?.friends.length===3&&STORE['refme/free9']?.rewards===1&&STORE['memb/free9']?.until===day(30),JSON.stringify(STORE['memb/free9']||{}));
  await as(false,'free9');await go('me');await p.waitForTimeout(300);log('refer-progress-shown',/3 friends have joined/.test(await p.textContent('#refStat'))&&/1 free month/.test(await p.textContent('#refStat')),await p.textContent('#refStat'));
