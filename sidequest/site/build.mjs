@@ -182,14 +182,15 @@ put('places/index.html', page({
 <ul class="cards">${PLACES.map(p => `<li><a href="/places/${slug(p)}/">${esc(p.name)}</a><div class="meta">${esc(CAT[p.cat] || '')} · ${esc(p.addr)}</div><p>${esc(p.about)}</p></li>`).join('')}</ul>`,
   ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: PLACES.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/places/' + slug(p) + '/', name: p.name })) }],
 }));
-const COUNTY = { C: 'Cheshire', L: 'Lancashire', M: 'Merseyside' };
+const COUNTY = { C: 'Cheshire', L: 'Lancashire', M: 'Merseyside', N: 'Northern England', W: 'West Midlands', CY: 'Wales', S: 'Scotland', LN: 'London' };
+const NW = ['C', 'L', 'M'];
 for (const p of PLACES) {
   const where = COUNTY[p.rg] || 'Wigan';
   const st = STORIES.filter(s => s.place === p.id);
   const near = PLACES.filter(q => q !== p).map(q => [q, Math.hypot((q.lat - p.lat) * 111, (q.lng - p.lng) * 66)]).sort((x, y) => x[1] - y[1]).slice(0, 3);
   put(`places/${slug(p)}/index.html`, page({
-    title: `${p.name}, ${where} | ${NAME}`, geo: { region: p.rg ? 'GB' : 'GB-WGN', name: where, lat: p.lat, lng: p.lng }, url: `/places/${slug(p)}/`,
-    desc: `${p.about} ${p.cat === 'quest' ? `A quest site worth ${p.pts} points on ${NAME}.` : (p.rg ? `On ${NAME}, the heritage map of Wigan and the North West.` : `On ${NAME}, the heritage map of Wigan.`)}`.slice(0, 300),
+    title: `${p.name}, ${where} | ${NAME}`.length <= 70 ? `${p.name}, ${where} | ${NAME}` : `${p.name} | ${NAME}`, geo: { region: p.rg ? 'GB' : 'GB-WGN', name: where, lat: p.lat, lng: p.lng }, url: `/places/${slug(p)}/`,
+    desc: `${p.about} ${p.cat === 'quest' ? `A quest site worth ${p.pts} points on ${NAME}.` : (p.rg ? (NW.includes(p.rg) ? `On ${NAME}, the heritage map of Wigan and the North West.` : `On ${NAME}, the heritage map of Wigan and beyond.`) : `On ${NAME}, the heritage map of Wigan.`)}`.slice(0, 300),
     crumbs: [['Places', '/places/'], [p.name, `/places/${slug(p)}/`]],
     body: `<h1>${esc(p.name)}</h1><p class="meta">${esc(CAT[p.cat] || '')} · ${esc(p.addr)}</p><p class="lede">${esc(p.about)}</p>
 ${p.grade && /^https:\/\/historicengland\.org\.uk\//.test(p.ref || '') ? `<p><b>${esc(p.grade)}.</b> <a href="${esc(p.ref)}">Read the official listing at Historic England</a>. Listing information © Historic England, Open Government Licence v3.0.</p>` : ''}
