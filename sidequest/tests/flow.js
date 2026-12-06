@@ -689,8 +689,18 @@ await as(false,'visitor1');await go('map');await p.waitForTimeout(300);
 // a photo added to a place shows in the Heritage list, and every list offers "Add a photo"
 {STORE['posts/pchurch']={kind:'spotted',place:'church',img:'https://example.org/church.jpg',title:'Parish church today',uid:'visitor1',name:'visitor1',t:Date.now()};
  await as(false,'visitor1');await go('heritage');await p.waitForTimeout(300);
+ {const regs=await p.$$eval('#hRegion [data-hreg]',b=>b.map(x=>x.dataset.hreg));log('heritage-region-picker',['local','nw','n','w','cy','s','ln'].every(k=>regs.includes(k)),regs.join(','));
+  log('heritage-list-starts-closed',await p.getAttribute('#hSee','aria-expanded')==='false'&&!(await p.isVisible('#hProt')),await p.textContent('#hSee'));
+  await p.click('#hRegion [data-hreg="local"]');await p.click('#hSee');await p.waitForTimeout(200);}
  log('heritage-shows-place-photo',!!(await p.$('#hProt img[src="https://example.org/church.jpg"]')),'');
  await (await p.$('#hProt [data-share="church"]')).scrollIntoViewIfNeeded();await p.screenshot({path:D+'/54-heritage-photo.png'});log('heritage-add-photo-btn',!!(await p.$('#hProt [data-share="church"]')),'');
+ {log('heritage-photo-count',(await p.textContent('#hProt [data-hplace="church"]')).includes('📷'),'');
+  await p.click('#hRegion [data-hreg="s"]');await p.waitForTimeout(200);const t=await p.textContent('#hProt');log('heritage-region-only',t.includes('National Museum of Scotland')&&!t.includes('British Museum')&&!t.includes('Trencherfield'),'');
+  log('heritage-region-saved',await p.evaluate(()=>localStorage.getItem('mm-hreg'))==='s','');
+  await p.screenshot({path:D+'/55-heritage-scotland.png'});
+  await p.click('#hProt [data-goto="r-s-nationalmuseumofscotla"]');await p.waitForTimeout(400);
+  log('heritage-show-on-map-area',(await p.textContent('#viewBtn')).includes('Scotland')&&!!(await p.$('[data-place="r-s-nationalmuseumofscotla"]')),await p.textContent('#viewBtn'));
+  await p.evaluate(()=>setView('local'));}
  const sp=await p.$$('#stories [data-share]');log('stories-add-photo-btn',sp.length>0,String(sp.length));
  await go('explore');await p.waitForTimeout(300);log('explore-add-photo-btn',(await p.$$('#poiList [data-share]')).length>10,'');
  await p.screenshot({path:D+'/53-explore-addphoto.png'});log('explore-shows-place-photo',!!(await p.$('#poiList img[src="https://example.org/church.jpg"]')),'');

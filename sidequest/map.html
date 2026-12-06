@@ -210,6 +210,7 @@ nav.tabs a.lk{opacity:.42}nav.tabs a.lk::after,.menu a.lk div::after{content:'馃
 .nwtags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
 .story{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;padding:24px 0;border-top:1px solid var(--line)}
 .story .im{border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:var(--sf)}
+.hreg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}.hreg button{padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card,#fff);color:inherit;font:inherit;font-weight:600;cursor:pointer;min-height:44px}.hreg button[aria-checked=true]{border-color:#b3261e;background:#fdecea;color:#7a1712}.hreg button:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}.hreg .ct{opacity:.7;font-weight:500;margin-left:6px}.hgrp{margin:22px 0 2px;font-size:15px;letter-spacing:.04em;text-transform:uppercase;opacity:.75}.story.prot .pc{font-weight:600}
 .story.prot{grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;padding:18px 0}.story.prot h3{margin:4px 0 6px;font-size:20px}.story.prot p{margin:0 0 6px}
 @media(max-width:700px){.story.prot{grid-template-columns:96px minmax(0,1fr);gap:12px}.story.prot .im{aspect-ratio:1/1}}
 .hsrc{padding-left:20px;line-height:1.6}.hsrc li{margin:6px 0}.heref{margin:6px 0 10px}
@@ -356,9 +357,11 @@ body.guest #pts{display:none}
   <h1>Wigan's heritage</h1>
   <p class="lede" id="tHeritage"></p>
   <div id="stories"></div>
-  <h2 style="margin-top:28px">Protected places in the borough</h2>
-  <p class="note">Listed buildings, scheduled monuments and registered parks on the map. Many old halls are private homes: please enjoy them from public roads and paths.</p>
-  <div id="hProt" style="margin-top:4px"></div>
+  <h2 style="margin-top:28px" id="hRegHead">Heritage places by region</h2>
+  <p class="note">Choose a region, then open its list. Each place shows its newest photo, links to its spot on the map and takes your photos. Many old halls are private homes: please enjoy them from public roads and paths.</p>
+  <div class="hreg" id="hRegion" role="radiogroup" aria-labelledby="hRegHead"></div>
+  <button type="button" class="btn" id="hSee" aria-expanded="false" aria-controls="hProt"></button>
+  <div id="hProt" class="hide" style="margin-top:4px"></div>
   <h2 style="margin-top:28px">Sources and further reading</h2>
   <ul class="hsrc">
    <li><a href="https://historicengland.org.uk/listing/the-list/" target="_blank" rel="noopener">Historic England: the National Heritage List for England</a>. Official records of every listed building and scheduled monument.</li>
@@ -1901,7 +1904,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-win],[data
   if(t.dataset.win){pickWinner(t.dataset.win);return}
   if(t.dataset.open){showPlace(t.dataset.open);return}
   if(t.dataset.place){peek(t.dataset.place);return}
-  if(t.dataset.goto){const p=P(t.dataset.goto);if(!p)return;go('map');setTimeout(()=>{flyTo(p.lat,p.lng,.9);peek(p.id)},0);return}
+  if(t.dataset.goto){const p=P(t.dataset.goto);if(!p)return;go('map');if(p.rg&&vKey!==areaOf(p))setView(areaOf(p));else if(!p.rg&&region&&POIS.includes(p))setView('local');setTimeout(()=>{flyTo(p.lat,p.lng,.9);peek(p.id)},0);return}
   if(t.dataset.post){const id=t.dataset.post,o=posts.find(x=>x.id===id);if(location.hash&&location.hash!=='#map'){go('map');setTimeout(()=>{if(o&&typeof o.lat==='number')flyTo(o.lat,o.lng,1);showPost(id)},0)}else showPost(id);return}
   if(t.dataset.job)go('jobs')});
 async function savePlace(id,patch){if(!db)return;const body=Object.assign({},placeFix[id]||{},patch);try{await db.doc('places/'+id).set(body);placeFix[id]=body;drawMap();showPlace(id)}catch(e){setStatus('Couldn\'t save: '+(e.code||'error'))}}
@@ -1917,13 +1920,30 @@ function renderExplore(){const cs=[['','All']].concat(Object.entries(CATS).filte
   $('poiList').innerHTML=list.map(([p,d],i)=>'<div class="item" role="button" tabindex="0" data-goto="'+p.id+'"><div class="im">'+picFor(p,i+3)+'</div><div><b>'+esc(p.name)+'</b><span class="note">'+esc(CATS[p.cat].n)+(p.cat==='quest'&&S.stamps[p.id]?' 路 Collected':'')+'</span><p class="note clamp">'+esc(p.about||'')+'</p>'+(canAddPic(p)?addPicBtn(p.id,'sm pic'):'')+'</div><span class="d">'+fmtM(d)+'</span></div>').join('')}
 $('cats').onchange=e=>{cat=e.target.value;renderExplore()};
 $('poiList').addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.key===' ')&&t.matches('.item[data-goto]')){e.preventDefault();t.click()}});
+// Heritage places by region: the member picks a region, then opens its list. Photos are posts saved against each place id, so the same photos show here, on the map, in Explore and on the place sheet.
+const HER_CATS=['heritage','mining','memorial','museum'];
+let herReg=(()=>{try{const v=localStorage.getItem('mm-hreg');return v==='local'||MAPS[v]?v:'local'}catch(e){return 'local'}})(),herOpen=false;
+const herName=k=>k==='local'?'Wigan borough':MAPS[k].n;
+const herAll=k=>POIS.filter(p=>!p.hidden&&(HER_CATS.includes(p.cat)||(p.grade&&p.ref))&&(k==='local'?!p.rg:!!p.rg&&(!MAPS[k].rg||MAPS[k].rg.includes(p.rg))));
+const areaOf=p=>p&&p.rg?Object.keys(MAPS).find(k=>MAPS[k].rg&&MAPS[k].rg.includes(p.rg)):'local';
+function herCard(p,i){const n=placePhotos(p.id).length,wiki=/^https:\/\/www\.wikidata\.org\/wiki\/Q\d+$/.test(p.wiki||'')?p.wiki:'';
+  return '<article class="story prot" data-hplace="'+esc(p.id)+'"><div class="im">'+picFor(p,i+31)+'</div><div><div class="when">'+esc(p.grade||(CATS[p.cat]?CATS[p.cat].n:''))+'</div><h3>'+esc(p.name)+'</h3><p>'+esc(p.about||'')+'</p><p class="note">'+esc(p.addr||'')+(n?' 路 <span class="pc">馃摲 '+n+' photo'+(n>1?'s':'')+'</span>':'')+'</p>'+
+  '<div class="row" style="margin-top:8px"><button class="btn ghost sm" data-goto="'+esc(p.id)+'">Show on map</button>'+(canAddPic(p)?addPicBtn(p.id):'')+(/^https:\/\//.test(p.site||'')?'<a class="btn ghost sm" href="'+esc(p.site)+'" target="_blank" rel="noopener">Official website</a>':'')+(/^https:\/\/historicengland\.org\.uk\//.test(p.ref||'')?'<a class="btn ghost sm" href="'+esc(p.ref)+'" target="_blank" rel="noopener">Historic England listing</a>':'')+(wiki?'<a class="btn ghost sm" href="'+esc(wiki)+'" target="_blank" rel="noopener">More facts</a>':'')+'</div></div></article>'}
+function herGroups(vis){let i=0;return HER_CATS.map(c=>{const g=vis.filter(p=>c==='heritage'?!HER_CATS.includes(p.cat)||p.cat===c:p.cat===c);return g.length?'<h3 class="hgrp">'+esc(CATS[c].n)+' 路 '+g.length+'</h3>'+g.map(p=>herCard(p,i++)).join(''):''}).join('')}
+function drawHerList(){const keys=['local'].concat(Object.keys(MAPS).filter(k=>MAPS[k].rg));
+  $('hRegion').innerHTML=keys.map(k=>'<button type="button" role="radio" aria-checked="'+(herReg===k)+'" tabindex="'+(herReg===k?0:-1)+'" data-hreg="'+k+'">'+esc(herName(k))+'<span class="ct">'+herAll(k).length+'</span></button>').join('');
+  const all=herAll(herReg),vis=all.filter(p=>canSee(p.cat)).sort((a,b)=>a.name.localeCompare(b.name)),hid=all.length-vis.length,b=$('hSee');
+  b.setAttribute('aria-expanded',String(herOpen));b.textContent=herOpen?'Hide the places in '+herName(herReg):'See '+vis.length+' place'+(vis.length===1?'':'s')+' in '+herName(herReg);$('hProt').classList.toggle('hide',!herOpen);
+  if(!herOpen){$('hProt').innerHTML='';return}
+  $('hProt').innerHTML=(vis.length?herGroups(vis):'<p class="note">No places to show here yet.</p>')+
+    (hid?'<p class="note" style="margin-top:12px">Members can see '+hid+' more heritage place'+(hid>1?'s':'')+' in '+esc(herName(herReg))+'. <a href="#join">Become a member</a>.</p>':'')}
+$('hRegion').onclick=e=>{const b=e.target.closest('[data-hreg]');if(!b)return;herReg=b.dataset.hreg;try{localStorage.setItem('mm-hreg',herReg)}catch(err){}drawHerList();const f=$('hRegion').querySelector('[aria-checked=true]');if(f)f.focus()};
+$('hRegion').onkeydown=e=>{const bs=[...$('hRegion').querySelectorAll('[data-hreg]')],i=bs.findIndex(x=>x.dataset.hreg===herReg),d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;if(!d)return;e.preventDefault();bs[(i+d+bs.length)%bs.length].click()};
+$('hSee').onclick=()=>{herOpen=!herOpen;drawHerList()};
 function renderHeritage(){$('stories').innerHTML=stories().map((s,i)=>{const u=safeUrl(s.img)||(s.place?latestPhoto(s.place):'');return '<article class="story"><div><div class="im">'+(u?'<img src="'+esc(u)+'" alt="'+esc(s.t)+'">':illo(s.il,i+11))+'</div>'+
     (isAdmin?'<div class="row" style="margin-top:8px"><button class="btn sm ghost" data-supload="'+i+'">'+(u?'Change photo':'Upload a photo')+'</button>'+(u?'<button class="btn sm ghost" data-sremove="'+i+'">Remove photo</button>':'')+'</div><p class="msg" id="sm-'+i+'"></p>':'')+'</div>'+
     '<div><div class="when">'+esc(s.when)+'</div><h2 style="margin:4px 0 8px">'+esc(s.t)+'</h2>'+s.p.map(x=>'<p>'+esc(x)+'</p>').join('')+((s.src||[]).length?'<p class="note">Sources: '+s.src.map(r=>'<a href="'+esc(r[1])+'" target="_blank" rel="noopener">'+esc(r[0])+'</a>').join(' 路 ')+'</p>':'')+(P(s.place)?'<div class="row" style="margin-top:8px"><button class="btn ghost sm" data-goto="'+esc(s.place)+'">Show on map</button>'+(canAddPic(P(s.place))?addPicBtn(s.place):'')+'</div>':'')+rxHtml('s_'+hk(s.t))+shareHtml(s.t)+'</div></article>'}).join('');
-  const pr=POIS.filter(p=>p.grade&&p.ref&&canSee(p.cat)).sort((a,b)=>a.name.localeCompare(b.name)),prHid=POIS.filter(p=>p.grade&&p.ref&&!canSee(p.cat)).length;
-  $('hProt').innerHTML=pr.map((p,i)=>'<article class="story prot"><div class="im">'+picFor(p,i+31)+'</div><div><div class="when">'+esc(p.grade)+'</div><h3>'+esc(p.name)+'</h3><p>'+esc(p.about||'')+'</p><p class="note">'+esc(p.addr)+'</p>'+
-    '<div class="row" style="margin-top:8px"><button class="btn ghost sm" data-goto="'+esc(p.id)+'">Show on map</button>'+addPicBtn(p.id)+(/^https:\/\//.test(p.site||'')?'<a class="btn ghost sm" href="'+esc(p.site)+'" target="_blank" rel="noopener">Official website</a>':'')+'<a class="btn ghost sm" href="'+esc(p.ref)+'" target="_blank" rel="noopener">Historic England listing</a></div></div></article>').join('')+
-    (prHid?'<p class="note" style="margin-top:12px">Members can see '+prHid+' more protected places here, with links to their official listings. <a href="#join">Become a member</a>.</p>':'');
+  drawHerList();
   const m=posts.filter(o=>o.kind==='memory');$('arch').innerHTML=m.length?m.map(tileHtml).join(''):'<p class="note">No memories approved yet. Yours could be the first.</p>'}
 
 function exif(buf){const v=new DataView(buf),o={};try{if(v.getUint16(0)!==0xFFD8)return o;let i=2;
@@ -2950,7 +2970,7 @@ function route(){let v=location.hash.slice(1)||'map';const at=/^at-[a-z0-9-]+$/.
   const tab0=v;if(v==='gate'){if(!gateFor)gateFor='me'}else if(need(v)!=='ok'){gateFor=v;v='gate'}else gateFor=v==='gate'?gateFor:'';
   VIEWS.forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));$('pubTabs').querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(TAB[tab0]||tab0)));$('admTabs').querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
   if(v==='admin')renderAdmin();if(v==='aplaces')renderAPlaces();if(v==='apages')renderAPages();
-  if(v==='gate')renderGate();if(v==='whatson')renderEvents();if(v==='rewards')renderRewards();if(v==='passes')renderPasses();if(v==='news'){renderNews();markNewsSeen()}if(v==='join')renderJoin();if(v==='services')renderServices();if(v==='map')drawMap();if(v==='explore')renderExplore();if(v==='heritage')renderHeritage();if(v==='compete')renderCompete();if(v==='gallery')renderGallery();if(v==='jobs')renderJobs();if(v==='me')renderMe();if(v==='review')renderReview();if(v==='members')renderMembers();if(v==='business')renderBiz();if(v==='bizjoin')renderBizJoin();if(v==='abiz')renderABiz();if(v==='contact')renderContact();if(at){flyTo(at.lat,at.lng,1.2);peek(at.id)}}
+  if(v==='gate')renderGate();if(v==='whatson')renderEvents();if(v==='rewards')renderRewards();if(v==='passes')renderPasses();if(v==='news'){renderNews();markNewsSeen()}if(v==='join')renderJoin();if(v==='services')renderServices();if(v==='map')drawMap();if(v==='explore')renderExplore();if(v==='heritage')renderHeritage();if(v==='compete')renderCompete();if(v==='gallery')renderGallery();if(v==='jobs')renderJobs();if(v==='me')renderMe();if(v==='review')renderReview();if(v==='members')renderMembers();if(v==='business')renderBiz();if(v==='bizjoin')renderBizJoin();if(v==='abiz')renderABiz();if(v==='contact')renderContact();if(at){if(at.rg&&vKey!==areaOf(at))setView(areaOf(at));flyTo(at.lat,at.lng,1.2);peek(at.id)}}
 window.addEventListener('hashchange',()=>{route();const v=$('v-'+(location.hash.slice(1)||'map'));if(v&&v.id!=='v-map')v.scrollTop=0});
 function refresh(){if(typeof ddOpen==='function'&&ddOpen()){refresh.later=true;return}score();pushScore();const v=location.hash.slice(1)||'map';if(v==='apages'||v==='aplaces')return;if(v==='members'){if(!$('memList').contains(document.activeElement))renderMembers();return}if(v==='bizjoin'||v==='contact')return;if(v==='abiz'){const ae=document.activeElement;if($('v-abiz').contains(ae)&&(/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)||ae.closest('.ddw')))renderDue();else renderABiz();return}if(v==='map'){drawMap();if(sel&&!$('peek').classList.contains('hide'))peek(sel,true)}else route()}
 
