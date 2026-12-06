@@ -100,6 +100,8 @@
     // news feed: post, comment, delete and (admins) review; the server checks age, author, trust and limits
     news: (op, body) => api('/news/' + op, { method: 'POST', headers: HDR, body: JSON.stringify(body) }),
     promo: code => api('/promo/use', { method: 'POST', headers: HDR, body: JSON.stringify({ code }) }),
+    refCode: () => api('/ref/code', { method: 'POST', headers: HDR, body: '{}' }),
+    remind: id => api('/remind', { method: 'POST', headers: HDR, body: JSON.stringify({ id }) }),
     esc,
   };
   window.claude = {

@@ -605,11 +605,37 @@ await as(true,'admin1');await go('admin');await p.waitForTimeout(500);
 STORE['stats/visitor1']={v:[Date.now()-20*864e5],pv:{},po:{},sh:{},col:{},t:Date.now()-20*864e5};
 await as(true,'admin1');await go('members');await p.waitForTimeout(400);
 {const t=await p.textContent('#memList');log('members-last-online',t.includes('Last online: 20 days ago'),t.slice(0,200));
- log('members-away-pill',t.includes('Not online for 14+ days'),'');
+ log('members-away-pill',t.includes('Not online for 7+ days'),'');
  await p.selectOption('#mF','away');await p.waitForTimeout(150);const ta=await p.textContent('#memList');
  log('members-away-filter',ta.includes('20 days ago')&&!ta.includes('Last online: today'),ta.slice(0,200));
  const nb=await p.$('[data-nudge=visitor1]');if(nb)await nb.click();log('members-nudge-fills',!!nb&&(await p.inputValue('#mt-visitor1')).startsWith('We miss you'),'');
- await p.selectOption('#mF','');}
+ await p.selectOption('#mF','');
+ // online lights: green if on today, red if 7+ days away; away members can be sent a sign-in reminder email
+ STORE['stats/visitor3']={v:[Date.now()-60e3],pv:{},po:{},sh:{},col:{},t:Date.now()-60e3};STORE['remind/visitor1']={t:Date.now()-864e5,n:1,via:'auto'};await p.reload();await p.waitForTimeout(500);
+ log('members-green-light-today',!!(await p.$('[data-mbox=visitor3] summary .olight.g'))&&(await p.textContent('[data-mbox=visitor3]')).includes('Online today'),'');
+ log('members-red-light-away',!!(await p.$('[data-mbox=visitor1] summary .olight.r')),'');
+ log('members-online-summary',/\d+ online today · \d+ not online for 7\+ days/.test(await p.textContent('#memOnline')),await p.textContent('#memOnline'));
+ log('members-reminder-shown',(await p.textContent('[data-mbox=visitor1]')).includes('Sign-in reminders: last sent')&&(await p.textContent('[data-mbox=visitor1]')).includes('(automatic)'),'');
+ await p.evaluate(()=>document.querySelectorAll('[data-mbox=visitor1]').forEach(d=>d.open=true));
+ const rb=await p.$('[data-remind=visitor1]');if(rb)await rb.click();await p.waitForTimeout(200);
+ log('members-reminder-button',!!rb&&/live website/.test(await p.textContent('#mm-visitor1')),rb?await p.textContent('#mm-visitor1'):'no button');
+ await p.selectOption('#mF','today');await p.waitForTimeout(150);{const tt=await p.textContent('#memList');log('members-online-today-filter',tt.includes('Online today')&&!tt.includes('20 days ago'),'')}
+ await p.selectOption('#mF','');await p.$eval('[data-mbox=visitor1]',e=>e.scrollIntoView());await p.screenshot({path:D+'/62-online-lights.png'});
+ Reflect.deleteProperty(STORE,'remind/visitor1');}
+// recommend a friend: every member has a code; 3 new friends earn 30 days free, each friend gets 7 days
+{const day=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
+ await as(false,'free9');await go('me');for(let i=0;i<20&&!STORE['refme/free9'];i++)await p.waitForTimeout(100);await p.waitForTimeout(200);
+ const code=STORE['refme/free9']?.code||'';
+ log('refer-code-made',/^FR[A-Z2-9]{6}$/.test(code)&&STORE['refc/'+code]?.uid==='free9'&&(await p.textContent('#refCode')).trim()===code,code);
+ log('refer-card-offer',(await p.textContent('#refCard')).includes('3 new friends = 30 days FREE membership for you')&&(await p.textContent('#refCard')).includes('7 days free'),'');
+ await p.$eval('#refCard',e=>e.scrollIntoView());await p.screenshot({path:D+'/63-refer.png'});
+ const own=await p.evaluate(c=>promoApply(c).then(()=>'ok',e=>e.message),code);log('refer-own-code-refused',/own code/.test(own),own);
+ for(const f of ['frnd1','frnd2','frnd3']){await as(false,'free'+f);await p.evaluate(c=>promoApply(c),code.toLowerCase().toUpperCase());await p.waitForTimeout(150)}
+ log('refer-friend-7-days',STORE['memb/freefrnd1']?.until===day(7)&&STORE['refuse/freefrnd1']?.by==='free9',JSON.stringify(STORE['memb/freefrnd1']||{}));
+ log('refer-3-friends-30-days',STORE['refme/free9']?.friends.length===3&&STORE['refme/free9']?.rewards===1&&STORE['memb/free9']?.until===day(30),JSON.stringify(STORE['memb/free9']||{}));
+ await as(false,'free9');await go('me');await p.waitForTimeout(300);log('refer-progress-shown',/3 friends have joined/.test(await p.textContent('#refStat'))&&/1 free month/.test(await p.textContent('#refStat')),await p.textContent('#refStat'));
+ await as(true,'admin1');await go('members');await p.waitForTimeout(400);log('refer-staff-pills',(await p.textContent('[data-mbox=free9]')).includes('Brought 3 friends')&&(await p.textContent('[data-mbox=freefrnd1]')).includes('Recommended by'),'');
+ for(const k of Object.keys(STORE))if(/^(memb|refme|refuse|refc|mem|prof)\/(free9|freefrnd\d|FR)/.test(k))Reflect.deleteProperty(STORE,k)}
 // adventure passes: admin adds a pass; a buyer's stops become collectable; finishing adds the bonus and a badge
 await as(true,'admin1');await go('passes');await p.waitForTimeout(300);
 await p.evaluate(()=>document.querySelectorAll('#passAdmin details').forEach(d=>d.open=true));
@@ -715,7 +741,9 @@ await as(false,'visitor1');await go('map');await p.waitForTimeout(300);
  log('news-three-reactions',await p.evaluate(()=>document.querySelectorAll('#newsList .nw')[0].querySelectorAll('[data-rx]').length)===3&&!!(await p.$('#newsList [data-rx=love]'))&&!(await p.$('#newsList [data-rx=smile]')),'');
  log('news-reply-wording',(await p.textContent('#newsList form[data-ncom] button')).trim()==='Reply','');
  await go('map');await p.waitForTimeout(50);STORE['news/nbell1']={uid:'someone2',by:'Sue',kind:'update',text:'Fresh news for the bell',tags:[],imgs:[],t:Date.now()};await p.reload();await p.waitForTimeout(600);
- log('bell-yellow-with-number',await p.evaluate(()=>document.getElementById('bellBtn').classList.contains('hot'))&&(await p.textContent('#bellDot')).trim()==='1'&&await p.isVisible('#bellBtn'),await p.textContent('#bellDot'));
+ log('more-news-first',await p.evaluate(()=>document.querySelector('#v-more .menu a').getAttribute('href'))==='#news','');
+ log('news-dot-green-in-more',(await p.textContent('#newsDot')).trim()==='1'&&await p.evaluate(()=>!document.getElementById('newsDot').classList.contains('hide')&&getComputedStyle(document.getElementById('newsDot')).backgroundColor==='rgb(46, 125, 50)'),'');
+ log('bell-green-with-number',await p.evaluate(()=>getComputedStyle(document.getElementById('bellBtn')).backgroundColor)==='rgb(46, 125, 50)'&&await p.evaluate(()=>document.getElementById('bellBtn').classList.contains('hot'))&&(await p.textContent('#bellDot')).trim()==='1'&&await p.isVisible('#bellBtn'),await p.textContent('#bellDot'));
  await p.screenshot({path:D+'/61-bell.png'});
  await p.click('#bellBtn');await p.waitForTimeout(400);
  log('bell-opens-feed-and-clears',(await p.evaluate(()=>location.hash))==='#news'&&!(await p.evaluate(()=>document.getElementById('bellBtn').classList.contains('hot'))),'');

@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { handleApi, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta } from './web-api.js';
+import { handleApi, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -665,4 +665,85 @@ test('promotion codes: free passes add membership days; limited places run out; 
   assert.equal(h.j.offer, 'half12');
   assert.equal(h.j.note, 'Use HALF50 at checkout');
   assert.ok(!(await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs.some(d => d.p === 'memb/' + users[2][1]));
+});
+
+test('recommend a friend: friends get 7 days; every 3 friends earn the sharer 30 days; own code, old accounts and the same network are refused', async () => {
+  const { env, call, signIn } = setup();
+  const boss = await signIn('boss@example.org'), sam = await signIn('sam@example.org');
+  const samId = (await call('GET', '/api/me', { cookie: sam })).j.id;
+  assert.equal((await call('POST', '/api/ref/code')).status, 401);
+  const c1 = await call('POST', '/api/ref/code', { cookie: sam });
+  assert.equal(c1.status, 200);
+  assert.match(c1.j.code, /^FR[A-Z2-9]{6}$/);
+  assert.equal((await call('POST', '/api/ref/code', { cookie: sam })).j.code, c1.j.code, 'the same code every time');
+  const code = c1.j.code, day = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+  // members can't write their own friend records or other people's codes
+  assert.equal((await call('PUT', '/api/doc', { cookie: sam, body: { p: 'refme/' + samId, d: { code, friends: [1, 2, 3], rewards: 0 } } })).status, 403);
+  assert.equal((await call('POST', '/api/promo/use', { cookie: sam, body: { code } })).status, 400);
+  // an account older than two weeks can't use a friend code
+  const old = await signIn('old@example.org'), oldId = (await call('GET', '/api/me', { cookie: old })).j.id;
+  await env.DB.prepare('UPDATE users SET created_at=?1 WHERE id=?2').bind(Date.now() - 30 * 864e5, oldId).run();
+  assert.equal((await call('POST', '/api/promo/use', { cookie: old, body: { code } })).status, 403);
+  // the same network as the person who shared it
+  await call('GET', '/api/sync?since=0', { cookie: sam, headers: { 'cf-connecting-ip': '198.51.100.9' } });
+  const twin = await signIn('twin@example.org');
+  const tw = await call('POST', '/api/promo/use', { cookie: twin, body: { code }, headers: { 'cf-connecting-ip': '198.51.100.9' } });
+  assert.equal(tw.status, 403);
+  assert.match(tw.j.error, /same device or network/);
+  // three real friends
+  const ids = [];
+  for (const e of ['f1@example.org', 'f2@example.org', 'f3@example.org']) {
+    const f = await signIn(e), r = await call('POST', '/api/promo/use', { cookie: f, body: { code: code.toLowerCase() } });
+    assert.equal(r.status, 200);
+    assert.equal(r.j.until, day(7));
+    assert.equal(r.j.ref, true);
+    assert.equal((await call('POST', '/api/promo/use', { cookie: f, body: { code } })).status, 409, 'one code each');
+    ids.push((await call('GET', '/api/me', { cookie: f })).j.id);
+  }
+  const docs = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs, get = p => docs.find(d => d.p === p)?.d;
+  assert.equal(get('memb/' + ids[0]).until, day(7));
+  assert.equal(get('refme/' + samId).friends.length, 3);
+  assert.equal(get('refme/' + samId).rewards, 1);
+  assert.equal(get('memb/' + samId).until, day(30));
+  assert.equal(get('refuse/' + ids[2]).by, samId);
+  // the member sees their own progress, other members don't
+  assert.ok((await call('GET', '/api/sync?since=0', { cookie: sam })).j.docs.some(d => d.p === 'refme/' + samId));
+  assert.ok(!(await call('GET', '/api/sync?since=0', { cookie: old })).j.docs.some(d => d.p.startsWith('refme/') || d.p.startsWith('refc/')));
+});
+
+test('sign-in reminders: members away 7+ days get one email with an opt-out; not again for 14 days; staff can send one', async () => {
+  const { env, call, signIn, mail } = setup();
+  const boss = await signIn('boss@example.org'), sam = await signIn('sam@example.org'), ann = await signIn('ann@example.org'), mod = await signIn('mod@example.org');
+  const id = async c => (await call('GET', '/api/me', { cookie: c })).j.id;
+  const samId = await id(sam), annId = await id(ann), modId = await id(mod);
+  await call('PUT', '/api/doc', { cookie: boss, body: { p: 'staff/' + modId, d: { role: 'moderator' } } });
+  const away = Date.now() - 10 * 864e5;
+  // Sam and the moderator have been away 10 days; Ann was here today
+  for (const u of [samId, modId]) await env.DB.prepare('UPDATE users SET created_at=?1, last_login=?1 WHERE id=?2').bind(away, u).run();
+  await env.DB.prepare("DELETE FROM docs WHERE path IN (?1, ?2)").bind('seen/' + samId, 'seen/' + modId).run();
+  mail.length = 0;
+  assert.equal(await remindSweep(env), 1);
+  assert.equal(mail.length, 1);
+  assert.deepEqual(mail[0].to, ['sam@example.org']);
+  assert.match(mail[0].subject, /miss you/);
+  assert.match(mail[0].text, /10 days/);
+  const off = mail[0].text.match(/https?:\/\/\S+\/api\/remind\/off\?\S+/)[0];
+  // the next round (after 6 hours) doesn't send again within 14 days
+  assert.equal(await remindSweep(env, Date.now() + 7 * 3600e3), 0);
+  const r = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs.find(d => d.p === 'remind/' + samId).d;
+  assert.equal(r.n, 1);
+  assert.equal(r.via, 'auto');
+  // staff can send one by hand, once a day; members can't
+  assert.equal((await call('POST', '/api/remind', { cookie: ann, body: { id: samId } })).status, 403);
+  assert.equal((await call('POST', '/api/remind', { cookie: mod, body: { id: samId } })).status, 200);
+  assert.equal((await call('POST', '/api/remind', { cookie: boss, body: { id: samId } })).status, 429);
+  // the opt-out link works and stops reminders
+  const u = new URL(off);
+  assert.equal((await call('GET', '/api/remind/off?u=' + samId + '&k=wrong')).status, 200);
+  assert.ok(!(await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs.some(d => d.p === 'remoff/' + samId), 'a wrong key does nothing');
+  await call('GET', u.pathname + u.search);
+  assert.equal((await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs.find(d => d.p === 'remoff/' + samId).d.on, true);
+  assert.equal((await call('POST', '/api/remind', { cookie: boss, body: { id: annId } })).status, 200);
+  assert.equal((await call('POST', '/api/remind', { cookie: mod, body: { id: samId } })).status, 409);
+  assert.equal(await remindSweep(env, Date.now() + 30 * 864e5), 1, 'only Ann (now away) is reminded, Sam opted out');
 });

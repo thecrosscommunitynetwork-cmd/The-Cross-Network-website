@@ -47,8 +47,8 @@ const F=${JSON.stringify(files)};
 const H=${JSON.stringify(H)};
 const R=${JSON.stringify(REDIRECTS)};
 const bin={};const body=f=>{if(!f.b)return f.d;if(!bin[f.d.length+f.t])bin[f.d.length+f.t]=Uint8Array.from(atob(f.d),c=>c.charCodeAt(0));return bin[f.d.length+f.t]};
-export default{async fetch(req,env){const u=new URL(req.url);let p=decodeURIComponent(u.pathname);
-  if(p.startsWith('/api/')){let r;try{r=await handleApi(req,env||{})}catch(e){r=new Response(JSON.stringify({ok:false,error:'Something went wrong. Please try again.'}),{status:500,headers:{'content-type':'application/json'}})}const h=new Headers(r.headers);for(const[k,v]of Object.entries(H.all))if(!h.has(k))h.set(k,v);return new Response(r.body,{status:r.status,headers:h})}
+export default{async fetch(req,env,ctx){const u=new URL(req.url);let p=decodeURIComponent(u.pathname);
+  if(p.startsWith('/api/')){let r;try{r=await handleApi(req,env||{},ctx)}catch(e){r=new Response(JSON.stringify({ok:false,error:'Something went wrong. Please try again.'}),{status:500,headers:{'content-type':'application/json'}})}const h=new Headers(r.headers);for(const[k,v]of Object.entries(H.all))if(!h.has(k))h.set(k,v);return new Response(r.body,{status:r.status,headers:h})}
   if(u.searchParams.has('s')){const v=await countVisit(req,env||{},u);if(v)return v}
   if(R[p])return Response.redirect(new URL(R[p][0],u).toString(),R[p][1]);
   if(req.method!=='GET'&&req.method!=='HEAD')return new Response('Method not allowed',{status:405,headers:{...H.all,allow:'GET, HEAD'}});

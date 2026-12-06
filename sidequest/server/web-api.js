@@ -38,6 +38,11 @@ const RULES = {
   // the networks (IP addresses) and devices each member uses, for fraud and scam checks: main admin only.
   // ban/i<hash> blocks a network, ban/d<hash> a device, until the main admin lifts it.
   seen: ['owner', 'owner'], ban: ['owner', 'owner'],
+  // sign-in reminders sent to members who have been away (server only), and members who asked not to get them
+  remind: ['admin', 'owner'], remoff: ['admin', 'owner'], 'remoff/{self}': ['interact', 'interact'],
+  // recommend a friend: each member's own code and the friends who joined with it (written by the server only)
+  refme: ['admin', 'owner'], 'refme/{self}': ['interact', 'owner'], refc: ['owner', 'owner'],
+  refuse: ['admin', 'owner'], 'refuse/{self}': ['interact', 'owner'],
   // promotion codes (for example one per batch of flyers): only staff see the list. Members use one through
   // /api/promo/use, which records it in promouse/<member> so the team can see where people signed up from.
   promo: ['admin', 'admin'], promouse: ['admin', 'admin'], 'promouse/{self}': ['interact', 'admin'],
@@ -338,10 +343,11 @@ export async function promoUse(env, me, body) {
   if (!me) return fail(401, 'Sign in first.');
   const code = promoCode(body.code);
   if (!PROMO_RE.test(code)) return fail(400, 'That code doesn\'t look right. Codes are letters and numbers, like WIGAN01.');
-  if (await readDoc(env, 'promouse/' + me.id)) return fail(409, 'You\'ve already used a code. Thanks!');
+  if (await readDoc(env, 'promouse/' + me.id) || await readDoc(env, 'refuse/' + me.id)) return fail(409, 'You\'ve already used a code. Thanks!');
   // limited tries, so codes can't be guessed
   if (!await limit(env.DB, 'promo:' + me.id, PROMO_TRIES_HOUR, 3600e3)) return fail(429, 'Too many tries. Please try again in an hour.');
   const p = await readDoc(env, 'promo/' + code);
+  if (!p) { const rc = await readDoc(env, 'refc/' + code); if (rc && rc.uid) return refUse(env, me, code, rc.uid); }
   if (!p || p.on === false) return fail(404, 'We don\'t recognise that code. Check it against your flyer.');
   const spots = Math.max(0, Math.floor(+p.spots || 0));
   if (spots) {
@@ -351,17 +357,133 @@ export async function promoUse(env, me, body) {
   const t = Date.now(), offer = PROMO_OFFERS[p.offer] ? p.offer : '', use = { code, where: str(p.where, 120), offer, note: str(p.note, 300), t };
   // a free pass: free membership for that many days, added on to any free time they already have
   const days = PROMO_OFFERS[offer]?.days || 0;
-  if (days) {
-    const cur = (await readDoc(env, 'memb/' + me.id)) || {}, today = new Date(t).toISOString().slice(0, 10);
-    const ongoing = cur.on && !cur.until;
-    if (!ongoing) {
-      const from = cur.on && cur.until && cur.until > today ? cur.until : today, [y, m, d] = from.split('-').map(Number);
-      use.until = new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
-      await putDoc(env, 'memb/' + me.id, JSON.stringify({ ...cur, on: true, until: use.until, free: true, via: 'promo ' + code, t }), false, 'promo');
-    }
-  }
+  if (days) { const until = await addFreeDays(env, me.id, days, 'promo ' + code, t); if (until) use.until = until; }
   await putDoc(env, 'promouse/' + me.id, JSON.stringify(use), false, me.id);
   return json({ ok: true, ...use });
+}
+// free membership for so many days, added on to any free time already there. Members with an ongoing
+// paid membership are left alone (returns null), as their membership already covers it.
+async function addFreeDays(env, id, days, via, t = Date.now()) {
+  const cur = (await readDoc(env, 'memb/' + id)) || {}, today = new Date(t).toISOString().slice(0, 10);
+  if (cur.on && !cur.until) return null;
+  const from = cur.on && cur.until && cur.until > today ? cur.until : today, [y, m, d] = from.split('-').map(Number);
+  const until = new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+  await putDoc(env, 'memb/' + id, JSON.stringify({ ...cur, on: true, until, free: true, via: str(via, 60), t }), false, 'promo');
+  return until;
+}
+
+// ---------- recommend a friend ----------
+// Every member gets a code. A new member who signs up with it gets REF_FRIEND_DAYS free; every REF_PER_REWARD
+// friends who join earn the member who shared it REF_REWARD_DAYS free (up to REF_MAX_REWARDS times).
+// Codes only work for new accounts, and not from the same device or network as the member who shared it.
+export const REF_FRIEND_DAYS = 7, REF_REWARD_DAYS = 30, REF_PER_REWARD = 3, REF_MAX_REWARDS = 12, REF_NEW_MS = 14 * 864e5;
+const REF_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+export async function refCode(env, me) {
+  if (!me) return fail(401, 'Sign in first.');
+  const cur = (await readDoc(env, 'refme/' + me.id)) || {};
+  if (cur.code) return json({ ok: true, ...cur });
+  let code = '';
+  for (let i = 0; i < 8 && !code; i++) {
+    const b = crypto.getRandomValues(new Uint8Array(6)), c = 'FR' + [...b].map(x => REF_CHARS[x % REF_CHARS.length]).join('');
+    if (!await readDoc(env, 'refc/' + c) && !await readDoc(env, 'promo/' + c)) code = c;
+  }
+  if (!code) return fail(500, 'Something went wrong. Please try again.');
+  const mine = { code, friends: [], rewards: 0, t: Date.now() };
+  await putDoc(env, 'refc/' + code, JSON.stringify({ uid: me.id, t: mine.t }), false, me.id);
+  await putDoc(env, 'refme/' + me.id, JSON.stringify(mine), false, 'ref');
+  return json({ ok: true, ...mine });
+}
+async function sameNetOrDevice(env, a, net) {
+  const s = (await readDoc(env, 'seen/' + a)) || {};
+  return (s.list || []).some(x => x && ((net.ipH && x.ipH === net.ipH) || x.devH === net.devH));
+}
+async function refUse(env, me, code, owner) {
+  if (owner === me.id) return fail(400, 'That\'s your own code. Share it with friends so they can join.');
+  const u = await env.DB.prepare('SELECT created_at FROM users WHERE id=?1').bind(me.id).first();
+  if (!u || Date.now() - u.created_at > REF_NEW_MS) return fail(403, 'Friend codes are for new members, in their first two weeks.');
+  if (me.net && await sameNetOrDevice(env, owner, me.net)) {
+    await safetyReport(env, me, 'friend code', { level: 'review', why: 'Tried a friend code from the same device or network as the member who shared it (' + owner + ')' }, code);
+    return fail(403, 'This code can\'t be used from the same device or network as the person who shared it.');
+  }
+  const t = Date.now(), use = { code, by: owner, offer: 'd' + REF_FRIEND_DAYS, where: 'Recommended by a friend', ref: true, t };
+  const until = await addFreeDays(env, me.id, REF_FRIEND_DAYS, 'friend code ' + code, t); if (until) use.until = until;
+  await putDoc(env, 'refuse/' + me.id, JSON.stringify(use), false, 'ref');
+  // count the friend for the member who shared the code, and reward every REF_PER_REWARD friends
+  const r = (await readDoc(env, 'refme/' + owner)) || { code, friends: [], rewards: 0 };
+  const friends = (Array.isArray(r.friends) ? r.friends : []).filter(f => f && f.id !== me.id).concat([{ id: me.id, t }]);
+  const due = Math.min(REF_MAX_REWARDS, Math.floor(friends.length / REF_PER_REWARD));
+  let rewards = +r.rewards || 0, owed = +r.owed || 0, last = r.last || null;
+  while (rewards < due) {
+    rewards++;
+    const got = await addFreeDays(env, owner, REF_REWARD_DAYS, 'recommended ' + REF_PER_REWARD + ' friends', t);
+    if (got) last = got; else owed++; // a paying member: the team honours it another way
+  }
+  await putDoc(env, 'refme/' + owner, JSON.stringify({ ...r, friends: friends.slice(-REF_PER_REWARD * REF_MAX_REWARDS - 10), rewards, owed, last, t }), false, 'ref');
+  return json({ ok: true, ...use });
+}
+
+// ---------- sign-in reminders ----------
+// Members not online for REMIND_AWAY_MS get a friendly email, at most every REMIND_EVERY_MS and REMIND_MAX times
+// in a row (it starts again once they come back). Staff can send one by hand. Every email has a one-tap opt-out.
+// The automatic round runs at most every REMIND_SWEEP_MS, started by ordinary visits to the site.
+export const REMIND_AWAY_MS = 7 * 864e5, REMIND_EVERY_MS = 14 * 864e5, REMIND_MAX = 3, REMIND_SWEEP_MS = 6 * 3600e3, REMIND_BATCH = 40;
+async function mailTo(env, to, subject, text, html) {
+  const key = String(env.RESEND_API_KEY || '').replace(/[\s"'​-‍﻿]/g, '');
+  if (!key) return false;
+  const from = env.MAIL_FROM || 'The Magpye Map <signin@themagpyemap.co.uk>';
+  try { const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + key, 'content-type': 'application/json' }, body: JSON.stringify({ from, to: [to], subject, text, html }) }); if (!r.ok) await logErr(env, 'remind-mail ' + r.status, ''); return r.ok; }
+  catch (e) { await logErr(env, 'remind-mail', e && e.message); return false; }
+}
+const remindToken = async (env, id) => (await sha('remoff:' + id + ':' + String(env.IP_SALT || '') + ':' + String(env.RESEND_API_KEY || ''))).slice(0, 24);
+// when each member was last online: the app's own visit record, the last network check, or the last sign-in
+export async function lastOnline(env) {
+  const { results: us = [] } = await env.DB.prepare('SELECT id, email, created_at, last_login FROM users').all();
+  const { results: ds = [] } = await env.DB.prepare("SELECT path, data FROM docs WHERE del=0 AND coll IN ('stats','seen','remind','remoff','susp','staff')").all();
+  const D = {};
+  for (const r of ds) { const [c, id] = r.path.split('/'); try { (D[id] = D[id] || {})[c] = JSON.parse(r.data || 'null'); } catch { /* skip a damaged doc */ } }
+  return us.map(u => {
+    const d = D[u.id] || {}, st = d.stats || {}, v = Array.isArray(st.v) ? st.v.filter(n => typeof n === 'number') : [];
+    const last = Math.max(+u.last_login || 0, +u.created_at || 0, +st.t || 0, ...v, +(d.seen && d.seen.t) || 0);
+    return { id: u.id, email: u.email, last, remind: d.remind || null, off: !!(d.remoff && d.remoff.on), frozen: isFrozen(d.susp), staff: !!d.staff };
+  });
+}
+async function sendReminder(env, m, via, t = Date.now()) {
+  const site = (env.SITE_URL || 'https://themagpyemap.co.uk').replace(/\/$/, ''), off = site + '/api/remind/off?u=' + encodeURIComponent(m.id) + '&k=' + await remindToken(env, m.id);
+  const days = Math.max(1, Math.floor((t - m.last) / 864e5));
+  const text = `Hello from The Magpye Map!\n\nWe haven't seen you for ${days} days. There are new places on the map, this week's photo challenges and news from members.\n\nSign in here: ${site}/#me\n\nDon't want these reminders? Turn them off here: ${off}\n\nThe Magpye Map is a brand of The Cross Community Network CIC.`;
+  const html = `<div style="font-family:Arial,sans-serif;font-size:16px;color:#14181a"><p>Hello from <b>The Magpye Map</b>!</p><p>We haven't seen you for ${days} days. There are new places on the map, this week's photo challenges and news from members.</p><p><a href="${site}/#me" style="background:#b3261e;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Sign in</a></p><p style="font-size:13px;color:#555">Don't want these reminders? <a href="${off}">Turn them off</a>.<br>The Magpye Map is a brand of The Cross Community Network CIC.</p></div>`;
+  if (!await mailTo(env, m.email, 'We miss you on The Magpye Map', text, html)) return false;
+  const r = m.remind || {}, fresh = !r.t || r.t < m.last;
+  await putDoc(env, 'remind/' + m.id, JSON.stringify({ t, n: fresh ? 1 : (+r.n || 0) + 1, via, away: m.last }), false, 'remind');
+  return true;
+}
+export async function remindSweep(env, now = Date.now()) {
+  if (!await limit(env.DB, 'remind-sweep', 1, REMIND_SWEEP_MS, now)) return 0;
+  const owners_ = owners(env);
+  let sent = 0;
+  for (const m of await lastOnline(env)) {
+    if (sent >= REMIND_BATCH) break;
+    if (m.off || m.frozen || m.staff || owners_.includes(m.email) || now - m.last < REMIND_AWAY_MS) continue;
+    const r = m.remind, fresh = !r || !r.t || r.t < m.last;
+    if (!fresh && (now - r.t < REMIND_EVERY_MS || (+r.n || 0) >= REMIND_MAX)) continue;
+    if (await sendReminder(env, m, 'auto', now)) sent++;
+  }
+  return sent;
+}
+async function remindOne(env, me, body) {
+  if (!me || !me.admin) return fail(403, 'Only staff can send reminders.');
+  const id = str(body.id, 40), m = (await lastOnline(env)).find(x => x.id === id);
+  if (!m) return fail(404, 'We can\'t find that member.');
+  if (m.off) return fail(409, 'This member has turned off sign-in reminders.');
+  if (!await limit(env.DB, 'remind1:' + id, 1, 864e5)) return fail(429, 'A reminder already went to this member today.');
+  return await sendReminder(env, m, 'staff:' + me.id) ? json({ ok: true }) : fail(502, 'The email couldn\'t be sent. Check the email settings.');
+}
+async function remindOff(env, url) {
+  const id = str(url.searchParams.get('u'), 40), k = str(url.searchParams.get('k'), 40);
+  const page = msg => new Response(`<!doctype html><meta name="viewport" content="width=device-width"><title>The Magpye Map</title><body style="font-family:Arial,sans-serif;max-width:520px;margin:40px auto;padding:0 16px"><h1>The Magpye Map</h1><p>${msg}</p><p><a href="/">Open the map</a></p>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+  if (!id || k !== await remindToken(env, id)) return page('That link didn\'t work. You can turn reminders off from your account page.');
+  await putDoc(env, 'remoff/' + id, JSON.stringify({ on: true, t: Date.now() }), false, id);
+  return page('Done. We won\'t send you any more sign-in reminders.');
 }
 const isFrozen = su => !!(su && su.on && (!su.until || su.until > Date.now()));
 
@@ -731,13 +853,13 @@ async function visitCounts(env, me) {
   return json({ ok: true, visits: (results || []).map(r => { const [, code, day] = r.key.split(':'); return { code, day, n: r.n }; }) });
 }
 
-export async function handleApi(req, env) {
+export async function handleApi(req, env, ctx) {
   const url = new URL(req.url), p = url.pathname, method = req.method;
   if (!env.DB) return fail(503, 'The database isn\'t connected yet.');
   let net = null;
   try {
     if (!(method === 'GET' && /^\/api\/(file|feed)\//.test(p)) && p !== '/api/stripe/webhook') net = await netOf(req, env);
-    const res = await route(req, env, url, p, method, net);
+    const res = await route(req, env, url, p, method, net, ctx);
     if (net && net.newDev && !res.headers.has('set-cookie')) res.headers.append('set-cookie', `${DEVICE}=${net.dev}; Path=/; Max-Age=${DEVICE_MAX_AGE}; HttpOnly; Secure; SameSite=Lax`);
     return res;
   } catch (e) {
@@ -745,9 +867,10 @@ export async function handleApi(req, env) {
     return fail(500, 'Something went wrong. Please try again.');
   }
 }
-async function route(req, env, url, p, method, net) {
+async function route(req, env, url, p, method, net, ctx) {
   {
     if (method === 'GET' && p === '/api/auth/link') return authLink(env, url);
+    if (method === 'GET' && p === '/api/remind/off') return remindOff(env, url);
     if (method === 'GET' && p.startsWith('/api/file/')) return getFile(env, p.slice(10));
     if (method === 'GET' && p === '/api/events') return listEvents(req, env, url);
     if (method === 'GET' && p.startsWith('/api/feed/')) return feed(env, p.slice(10));
@@ -758,6 +881,8 @@ async function route(req, env, url, p, method, net) {
     // a blocked network or device can't sign in or change anything (the main admin is never locked out)
     if (net && !me?.owner && p !== '/api/me' && await isBanned(env, net)) return fail(403, 'Access from this device or network has been blocked. Contact us if you think this is a mistake.');
     if (me && net && (method !== 'GET' || p === '/api/sync')) await noteSeen(env, me, net);
+    // the automatic sign-in reminders ride along on ordinary visits (Pages has no timer), after the reply is sent
+    if (p === '/api/sync' && ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(remindSweep(env).catch(e => logErr(env, 'remind-sweep', e && e.message)));
     if (method === 'GET' && p === '/api/me') return json(me ? { ok: true, signedIn: true, id: me.id, email: me.email, admin: me.admin, owner: me.owner } : { ok: true, signedIn: false });
     if (method === 'GET' && p === '/api/visits') return visitCounts(env, me);
     if (method === 'GET' && p === '/api/sync') { const since = Math.max(0, +url.searchParams.get('since') || 0); return json({ ok: true, now: Date.now(), docs: await sync(env, me, since) }); }
@@ -768,6 +893,8 @@ async function route(req, env, url, p, method, net) {
     if (method === 'POST' && p === '/api/auth/logout') return logout(req, env);
     if (method === 'POST' && p === '/api/publish') return publishOwn(env, me, body);
     if (method === 'POST' && p === '/api/promo/use') return promoUse(env, me, body);
+    if (method === 'POST' && p === '/api/ref/code') return refCode(env, me);
+    if (method === 'POST' && p === '/api/remind') return remindOne(env, me, body);
     if (method === 'POST' && p === '/api/news/post') return newsPost(env, me, body);
     if (method === 'POST' && p === '/api/news/comment') return newsComment(env, me, body);
     if (method === 'POST' && p === '/api/news/delete') return newsDelete(env, me, body);
