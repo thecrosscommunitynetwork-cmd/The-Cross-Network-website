@@ -807,7 +807,9 @@ const QUEST=[
  {id:'amber',addr:'Between Ince-in-Makerfield and Hindley, Wigan',name:'Amberswood',lat:53.5338,lng:-2.5862,cat:'quest',il:'woods',pts:200,about:'Woodland, wetland and open common on former industrial land. Wildlife and mystery objects.'},
  {id:'lowhall',addr:'Platt Bridge, Wigan',name:'Low Hall Nature Reserve',lat:53.5168,lng:-2.5938,cat:'quest',il:'water',pts:200,about:'Ponds, reedbeds and meadows. Nature spotting, hidden clues and photography challenges.'}];
 // Map layers only members can open. Admins change this from the Layers menu on the map (saved as content/site.locked).
-const LOCK_DEF=['heritage','memorial','mining','camp','gems'];
+const LOCK_DEF=['heritage','mining','camp','gems'];
+// Dec 2026: public art, parks and memorials were made free for everyone. Older saved lists (before lockedV 2) drop them; later admin choices are kept.
+const FREE_V2=['art','nature','memorial'];
 const POIS=[
  {id:'trencherfield',addr:'Wigan Pier Quarter, Wigan',name:'Trencherfield Mill',lat:53.5421,lng:-2.6440,cat:'heritage',il:'mill',about:'A cotton spinning mill built in 1907. Its giant steam engine, which once drove the whole mill, has been restored.',site:'https://www.wigan.gov.uk/resident/museums-archives/trencherfield-mill-engine.aspx'},
  {id:'locks',addr:'Leeds and Liverpool Canal towpath, Wigan',name:'Wigan Lock Flight',lat:53.5508,lng:-2.6125,cat:'heritage',il:'canal',about:'Twenty-one locks lift the Leeds and Liverpool Canal about 200 feet out of Wigan. A good towpath walk.'},
@@ -1211,7 +1213,7 @@ let db=null,user=null,uid=null,assets=null,isAdmin=false;
 let comps=[],posts=[],jobs=[],reviews={},inbox=[],placeFix={},board=[],extra=[],allSubs=[];
 let biz=[],myBiz=[],allBizApps=[],rxAll={},myRx={},myFlags=[],allFlags=[],fres={},myMsgs=[],allMsgs={},myReplies=[],allReplies={},attach={},allNotes={},allTrust={},trustReq={},recs={},hLayers={},hRaw={},hPlaces=[],hAcc={},hReq={},myHAcc=null,myHReq=null,myTrust=null,profLoaded=false,boardP='m',suspended=null,suspMap={},memFocus=null,storyIdx=-1;
 const layers={osm:true,quest:true,heritage:true,nature:true,museum:true,community:true,memorial:true,mining:true,art:true,views:true,camp:true,gems:true,photos:true,jobs:true,biz:true,pies:true};
-let isMember=false,allMemb={};const lockedCats=()=>Array.isArray(CONTENT.locked)?CONTENT.locked.filter(k=>CATS[k]):LOCK_DEF,isLocked=k=>lockedCats().includes(k);
+let isMember=false,allMemb={};const lockedCats=()=>Array.isArray(CONTENT.locked)?CONTENT.locked.filter(k=>CATS[k]&&((CONTENT.lockedV||0)>=2||!FREE_V2.includes(k))):LOCK_DEF,isLocked=k=>lockedCats().includes(k);
 // Access tiers. guest: not joined yet (business directory, What's on, business pins). free: joined (plus basic map places and any areas the admin opens).
 // member: paid (everything). staff: admins and moderators (everything, and can't be suspended).
 let isOwner=false,ready=false,myMem=null,myProf=null,allMem={},allProf={},staff={},events=[];
@@ -1526,7 +1528,7 @@ $('lyrBtn').onclick=()=>{const o=$('lyrPanel').classList.toggle('hide');$('lyrBt
 document.addEventListener('click',e=>{if(!$('lyrPanel').classList.contains('hide')&&!e.target.closest('#lyrPanel,#lyrBtn')){$('lyrPanel').classList.add('hide');$('lyrBtn').setAttribute('aria-expanded','false')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lyrPanel').classList.contains('hide')){$('lyrPanel').classList.add('hide');$('lyrBtn').setAttribute('aria-expanded','false');$('lyrBtn').focus()}});
 $('lyrPanel').onchange=async e=>{const t=e.target;if(t.dataset.layer){layers[t.dataset.layer]=t.checked;S.lyr=Object.assign({},layers);saveLocal();drawChips();drawMap();return}
-  if(t.dataset.lock&&isAdmin&&db){const cur=lockedCats().filter(k=>k!==t.dataset.lock),nx=t.checked?cur.concat(t.dataset.lock):cur;try{await db.doc('content/site').set(Object.assign({},CONTENT,{locked:nx,t:Date.now()}));CONTENT=Object.assign({},CONTENT,{locked:nx});drawChips();renderExplore()}catch(err){const m=$('lyrMsg');if(m){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}}}};
+  if(t.dataset.lock&&isAdmin&&db){const cur=lockedCats().filter(k=>k!==t.dataset.lock),nx=t.checked?cur.concat(t.dataset.lock):cur;try{await db.doc('content/site').set(Object.assign({},CONTENT,{locked:nx,lockedV:2,t:Date.now()}));CONTENT=Object.assign({},CONTENT,{locked:nx,lockedV:2});drawChips();renderExplore()}catch(err){const m=$('lyrMsg');if(m){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}}}};
 $('lyrPanel').onclick=e=>{const b=e.target.closest('[data-lall]');if(!b)return;const v=b.dataset.lall==='1';Object.keys(layers).forEach(k=>layers[k]=v);S.lyr=Object.assign({},layers);saveLocal();drawChips();drawMap()};
 
 const distTo=p=>S.me?dist(S.me.lat,S.me.lng,p.lat,p.lng):null;

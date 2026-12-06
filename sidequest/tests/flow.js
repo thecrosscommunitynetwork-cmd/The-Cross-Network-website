@@ -412,6 +412,10 @@ await as(false,'visitor4');await go('map');await p.waitForTimeout(300);
 await p.click('#lyrBtn');await p.waitForTimeout(150);log('layers-menu-opens',await p.isVisible('#lyrPanel'),'');
 log('layers-has-new-cats',(await p.textContent('#lyrPanel')).includes('Mining heritage')&&(await p.textContent('#lyrPanel')).includes('Public art'),'');
 await p.screenshot({path:D+'/43-layers.png'});log('layers-grouped',(await p.textContent('#lyrPanel')).includes('Free for everyone')&&(await p.textContent('#lyrPanel')).includes('Members only'),'');log('layers-camp-locked',await p.isDisabled('#lyrPanel input[data-layer=camp]')&&(await p.textContent('#lyrPanel')).includes('Members only'),'');
+log('free-art-nature-memorial',!(await p.isDisabled('#lyrPanel input[data-layer=memorial]'))&&!(await p.isDisabled('#lyrPanel input[data-layer=art]'))&&!(await p.isDisabled('#lyrPanel input[data-layer=nature]')),'');
+{const prev=STORE['content/site'];STORE['content/site']=Object.assign({},prev||{},{locked:['memorial','camp']});Reflect.deleteProperty(STORE['content/site'],'lockedV');await as(false,'visitor4');await go('map');await p.waitForTimeout(300);await p.click('#lyrBtn');await p.waitForTimeout(150);
+log('old-saved-list-frees-memorial',!(await p.isDisabled('#lyrPanel input[data-layer=memorial]'))&&(await p.isDisabled('#lyrPanel input[data-layer=camp]')),'');
+if(prev)STORE['content/site']=prev;else Reflect.deleteProperty(STORE,'content/site');await as(false,'visitor4');await go('map');await p.waitForTimeout(300);await p.click('#lyrBtn');await p.waitForTimeout(150)}
 log('locked-not-on-map',!(await p.$('#mapBox [data-place=charityfarm]'))&&!!(await p.$('#mapBox [data-place=faceofwigan],#mapBox .mk')),'');
 await p.uncheck('#lyrPanel input[data-layer=art]');await p.waitForTimeout(100);log('layer-toggle-hides',!(await p.$('#mapBox [data-place=faceofwigan]')),'');
 await p.check('#lyrPanel input[data-layer=art]');await p.keyboard.press('Escape');await p.waitForTimeout(100);log('layers-esc-closes',!(await p.isVisible('#lyrPanel')),'');
