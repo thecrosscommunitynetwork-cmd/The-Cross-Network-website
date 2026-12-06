@@ -3,9 +3,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { handleApi, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom } from './web-api.js';
+import { handleApi, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
+// the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
+const JPG = [0xff, 0xd8, 0xff, 0xe0, 0, 4, 0, 0, 0xff, 0xda, 0, 2, 1, 2, 3, 0xff, 0xd9];
 function setup() {
   const env = { DB: openLocal(':memory:', ['./schema-web.sql']), RESEND_API_KEY: 'test', OWNER_EMAILS: 'boss@example.org' };
   const mail = [];
@@ -158,7 +160,7 @@ test('an owner can make someone a moderator, who then gets admin access', async 
 test('photo upload stores the image and serves it back', async () => {
   const { call, signIn } = setup();
   const sam = await signIn('sam@example.org');
-  const img = new Uint8Array([0xff, 0xd8, 0xff, 1, 2, 3]);
+  const img = new Uint8Array(JPG);
   assert.equal((await call('POST', '/api/file', { body: img, headers: { 'content-type': 'image/jpeg' } })).status, 401);
   const up = await call('POST', '/api/file', { cookie: sam, body: img, headers: { 'content-type': 'image/jpeg' } });
   assert.equal(up.status, 200);
@@ -405,7 +407,7 @@ test('news feed: only people 16+ can read, post and comment; authors and admins 
   assert.equal((await call('POST', '/api/news/post', { cookie: sam, body: { text: 'x'.repeat(1001) } })).status, 400);
   assert.equal((await call('POST', '/api/news/post', { cookie: sam, body: { imgs: ['https://evil.example/a.jpg'] } })).status, 400);
 
-  const img = new Uint8Array([0xff, 0xd8, 0xff, 1]);
+  const img = new Uint8Array(JPG);
   const mine = (await call('POST', '/api/file', { cookie: sam, body: img, headers: { 'content-type': 'image/jpeg' } })).j.url;
   const theirs = (await call('POST', '/api/file', { cookie: kid, body: img, headers: { 'content-type': 'image/jpeg' } })).j.url;
   assert.equal((await call('POST', '/api/news/post', { cookie: sam, body: { text: 'a', imgs: [theirs] } })).status, 403);
@@ -463,7 +465,7 @@ test('news feed: only people 16+ can read, post and comment; authors and admins 
 test('news feed: posts, their photos and comments are deleted after 7 days', async () => {
   const { env, call, signIn } = setup();
   const boss = await signIn('boss@example.org');
-  const img = new Uint8Array([0xff, 0xd8, 0xff, 1]);
+  const img = new Uint8Array(JPG);
   const url = (await call('POST', '/api/file', { cookie: boss, body: img, headers: { 'content-type': 'image/jpeg' } })).j.url;
   const old = await call('POST', '/api/news/post', { cookie: boss, body: { text: 'old', imgs: [url] } });
   await call('POST', '/api/news/comment', { cookie: boss, body: { post: old.j.id, text: 'old comment' } });
@@ -497,4 +499,116 @@ test('news feed helpers: hashtags and age from date of birth', () => {
   assert.equal(ageFrom('2010-12-05', now), 16);
   assert.equal(ageFrom('2010-12-06', now), 15);
   assert.equal(ageFrom('nonsense', now), null);
+});
+
+test('safety check: phishing links, scam wording and code are caught; ordinary posts pass', () => {
+  assert.equal(scanText('Lovely walk at Haigh Hall today, see https://www.wigan.gov.uk/parks'), null);
+  assert.equal(scanText('See you at https://themagpyemap.co.uk/#news'), null);
+  for (const bad of ['win here https://bit.ly/abc', 'go to http://192.168.1.4/login', 'https://xn--mgpye-map-9za.com', 'login at https://themagpyemap-login.com',
+    'get it https://files.example.com/free.apk', 'https://user:pw@example.com', 'click <script>alert(1)</script>', 'javascript:alert(1)',
+    'Verify your account now https://example.com/x']) assert.equal(scanText(bad)?.level, 'block', bad);
+  assert.equal(scanText('Anyone else get a message saying you have won a gift card?')?.level, 'review');
+  assert.equal(scanText('I learnt JavaScript: great fun'), null);
+});
+
+test('safety check: photos must be real photos with no code hidden inside; GPS details are removed', () => {
+  assert.equal(scanImage('image/jpeg', new Uint8Array(JPG)), null);
+  assert.equal(scanImage('image/jpeg', new TextEncoder().encode('<html><script>steal()</script></html>'))?.level, 'danger');
+  const hidden = new Uint8Array([...JPG.slice(0, 8), ...new TextEncoder().encode('<?php system($_GET[1]); ?>'), ...JPG.slice(8)]);
+  assert.equal(scanImage('image/jpeg', hidden)?.level, 'danger');
+  assert.equal(scanImage('image/svg+xml', new Uint8Array(JPG))?.level, 'block');
+  // an EXIF block (where cameras keep GPS) is taken out, the picture stays
+  const exif = [0xff, 0xe1, 0, 6, 0x45, 0x78, 0x69, 0x66];
+  const withGps = new Uint8Array([...JPG.slice(0, 2), ...exif, ...JPG.slice(2)]);
+  assert.deepEqual([...stripJpegMeta(withGps)], JPG);
+  assert.equal(scanDoc({ list: [{ text: 'hi', img: 'data:text/html;base64,PHNjcmlwdD4=' }] })?.level, 'block');
+  assert.equal(scanDoc({ img: 'data:image/jpeg;base64,' + btoa(String.fromCharCode(...JPG)) }), null);
+});
+
+test('safety check: unsafe things are refused, logged for admins and emailed; repeat or dangerous tries freeze the account', async () => {
+  const { call, signIn, mail } = setup();
+  const sam = await signIn('sam@example.org'), eve = await signIn('eve@example.org'), boss = await signIn('boss@example.org');
+  const id = async c => (await call('GET', '/api/me', { cookie: c })).j.id;
+  const samId = await id(sam), eveId = await id(eve);
+  for (const [c, i] of [[sam, samId], [eve, eveId]]) await call('PUT', '/api/doc', { cookie: c, body: { p: 'mem/' + i, d: { age: '16' } } });
+  const sent = mail.length;
+
+  // a phishing link in a news post is refused, logged and the main admin is emailed
+  const r = await call('POST', '/api/news/post', { cookie: sam, body: { text: 'Free membership! https://bit.ly/x' } });
+  assert.equal(r.status, 400);
+  assert.match(r.j.error, /shortened link/);
+  const log = async who => (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs.find(d => d.p === 'secq/' + who)?.d;
+  assert.equal((await log(samId)).list.length, 1);
+  assert.equal(mail.length, sent + 1);
+  assert.deepEqual(mail.at(-1).to, ['boss@example.org']);
+  // members can't read the safety log
+  assert.ok(!(await call('GET', '/api/sync?since=0', { cookie: sam })).j.docs.some(d => d.p.startsWith('secq/')));
+  // scam wording without a link is let through but flagged
+  assert.equal((await call('PUT', '/api/doc', { cookie: sam, body: { p: 'reply/' + samId, d: { list: [{ text: 'someone said I have won a gift card, is that you?' }] } } })).status, 200);
+  assert.equal((await log(samId)).list.at(-1).level, 'review');
+  // three refusals in a day freeze the account for review
+  await call('PUT', '/api/doc', { cookie: sam, body: { p: 'reply/' + samId, d: { list: [{ text: 'http://10.0.0.1/pay' }] } } });
+  const third = await call('POST', '/api/news/comment', { cookie: sam, body: { post: 'nabcdef', text: 'x https://tinyurl.com/y' } });
+  assert.equal(third.status, 404); // the post doesn't exist, so nothing was checked
+  await call('PUT', '/api/doc', { cookie: sam, body: { p: 'reply/' + samId, d: { list: [{ text: 'enter your bank details at https://pay.example.net' }] } } });
+  const susp = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs.find(d => d.p === 'susp/' + samId)?.d;
+  assert.equal(susp.on, true);
+  assert.equal(susp.auto, true);
+  assert.ok(susp.until > Date.now() + 6 * 864e5);
+  assert.equal((await call('POST', '/api/file', { cookie: sam, body: new Uint8Array(JPG), headers: { 'content-type': 'image/jpeg' } })).status, 403);
+
+  // a fake photo with code inside freezes straight away
+  const fake = await call('POST', '/api/file', { cookie: eve, body: new TextEncoder().encode('<script>x</script>'), headers: { 'content-type': 'image/png' } });
+  assert.equal(fake.status, 403);
+  assert.equal((await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs.find(d => d.p === 'susp/' + eveId)?.d.on, true);
+  assert.equal((await log(eveId)).list[0].level, 'danger');
+});
+
+test('networks and devices: recorded for the main admin only; dangerous uploads block them for good until lifted', async () => {
+  const { call, signIn } = setup();
+  const sam = await signIn('sam@example.org'), boss = await signIn('boss@example.org'), mod = await signIn('mod@example.org');
+  const id = async c => (await call('GET', '/api/me', { cookie: c })).j.id;
+  const samId = await id(sam), modId = await id(mod);
+  await call('PUT', '/api/doc', { cookie: boss, body: { p: 'staff/' + modId, d: { role: 'moderator' } } });
+  // a new device gets its own long-lived id
+  const first = await call('GET', '/api/me', { headers: { 'cf-connecting-ip': '203.0.113.7' } });
+  assert.match(first.r.headers.get('set-cookie'), /^__Host-mm_dev=[A-Za-z0-9_-]{16,}; .*HttpOnly; Secure/);
+  const dev = first.r.headers.get('set-cookie').split(';')[0];
+  const samHere = { cookie: sam + '; ' + dev, headers: { 'cf-connecting-ip': '203.0.113.7' } };
+  await call('PUT', '/api/doc', { ...samHere, body: { p: 'mem/' + samId, d: { age: '16' } } });
+  const seen = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs.find(d => d.p === 'seen/' + samId)?.d;
+  assert.equal(seen.list[0].ip, '203.0.113.7');
+  assert.ok(seen.list[0].ipH && seen.list[0].devH);
+  // moderators and members can't see it
+  for (const c of [sam, mod]) assert.ok(!(await call('GET', '/api/sync?since=0', { cookie: c })).j.docs.some(d => d.p.startsWith('seen/') || d.p.startsWith('ban/')));
+  // a fake photo with code inside: frozen, and the network and device are blocked
+  await call('POST', '/api/file', { ...samHere, body: new TextEncoder().encode('<script>x</script>'), headers: { ...samHere.headers, 'content-type': 'image/png' } });
+  const bans = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs.filter(d => d.p.startsWith('ban/') && d.d);
+  assert.equal(bans.length, 2);
+  // a new account from the same network can't even sign in; another device on another network is fine
+  const again = await call('POST', '/api/auth/start', { body: { email: 'sam2@example.org' }, headers: { 'cf-connecting-ip': '203.0.113.7' } });
+  assert.equal(again.status, 403);
+  assert.match(again.j.error, /blocked/);
+  assert.equal((await call('POST', '/api/auth/start', { body: { email: 'other@example.org' }, headers: { 'cf-connecting-ip': '198.51.100.2' } })).status, 200);
+  // the blocked device is blocked on any network
+  assert.equal((await call('GET', '/api/sync?since=0', { cookie: sam + '; ' + dev, headers: { 'cf-connecting-ip': '198.51.100.9' } })).status, 403);
+  // the main admin is never locked out, and can lift the block
+  assert.equal((await call('GET', '/api/sync?since=0', { cookie: boss + '; ' + dev, headers: { 'cf-connecting-ip': '203.0.113.7' } })).status, 200);
+  for (const b of bans) assert.equal((await call('DELETE', '/api/doc', { cookie: boss, body: { p: b.p } })).status, 200);
+  assert.equal((await call('POST', '/api/auth/start', { body: { email: 'sam2@example.org' }, headers: { 'cf-connecting-ip': '203.0.113.7' } })).status, 200);
+});
+
+test('networks and devices: a new account on the same network as a frozen one is flagged for the team', async () => {
+  const { call, signIn } = setup();
+  const sam = await signIn('sam@example.org'), boss = await signIn('boss@example.org');
+  const id = async c => (await call('GET', '/api/me', { cookie: c })).j.id;
+  const samId = await id(sam);
+  const net = { headers: { 'cf-connecting-ip': '203.0.113.50' } };
+  await call('PUT', '/api/doc', { cookie: sam, ...net, body: { p: 'mem/' + samId, d: { age: '16' } } });
+  await call('PUT', '/api/doc', { cookie: boss, body: { p: 'susp/' + samId, d: { on: true, why: 'scam' } } });
+  const sam2 = await signIn('sam2@example.org'), sam2Id = await id(sam2);
+  assert.equal((await call('PUT', '/api/doc', { cookie: sam2, ...net, body: { p: 'mem/' + sam2Id, d: { age: '16' } } })).status, 200);
+  const q = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs.find(d => d.p === 'secq/' + sam2Id)?.d;
+  assert.match(q.list[0].why, /frozen account/);
+  assert.equal(q.open, true);
 });

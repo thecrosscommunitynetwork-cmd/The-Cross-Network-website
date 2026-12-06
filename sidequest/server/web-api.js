@@ -33,6 +33,11 @@ const RULES = {
   // news feed: a 16+ zone. People post and comment through /api/news/*, which checks age, author and limits.
   // Posts from members who aren't trusted yet wait in newsq/<member> until an admin approves them.
   news: ['adult', 'admin'], ncom: ['adult', 'admin'], newsq: ['admin', 'admin'], 'newsq/{self}': ['interact', 'admin'],
+  // safety check log: what was blocked or flagged for each member (written by the server only)
+  secq: ['admin', 'admin'],
+  // the networks (IP addresses) and devices each member uses, for fraud and scam checks: main admin only.
+  // ban/i<hash> blocks a network, ban/d<hash> a device, until the main admin lifts it.
+  seen: ['owner', 'owner'], ban: ['owner', 'owner'],
   staff: ['view', 'owner'], 'staff/{self}': ['view', 'admin'], events: ['view', 'admin'],
 };
 const RANK = { view: 0, interact: 1, granted: 1.5, admin: 2, owner: 3 };
@@ -193,6 +198,178 @@ async function readDoc(env, path) {
   return r ? JSON.parse(r.data || 'null') : null;
 }
 
+// ---------- safety: everything people send is checked before the site keeps it ----------
+// Photos must really be photos (their first bytes match the type), with no hidden code inside.
+// Text is checked for phishing: disguised or shortened links, links to raw IP addresses or look-alike
+// domains, download links to programs, and scam wording. Anything refused, or worth a look, is written
+// to secq/<member> (admins only) and emailed to the main admins. A member is frozen for 7 days, pending
+// review, straight away for hidden code, or after SAFETY_STRIKES refusals in a day. Staff are never frozen.
+const SAFETY_STRIKES = 3, SAFETY_FREEZE_MS = 7 * 864e5, SAFETY_LOG = 50;
+const IMG_MAGIC = {
+  'image/jpeg': b => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff,
+  'image/png': b => b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47,
+  'image/gif': b => b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x38,
+  'image/webp': b => b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50,
+};
+const HIDDEN_CODE = /<script|<\?php|<iframe|<html|<svg|<object|<embed|javascript:|vbscript:/i;
+export function scanImage(type, buf) {
+  const check = IMG_MAGIC[type];
+  if (!check) return { level: 'block', why: 'Not a photo type we accept (' + String(type).slice(0, 30) + ')' };
+  if (buf.length < 12 || !check(buf)) return { level: 'danger', why: 'The file says it is a photo but it isn\'t one' };
+  // read the bytes as text in pieces to look for code hidden inside the picture
+  for (let i = 0; i < buf.length; i += 65536) {
+    if (HIDDEN_CODE.test(String.fromCharCode.apply(null, buf.subarray(i, Math.min(buf.length, i + 65600))))) return { level: 'danger', why: 'Hidden code found inside a photo' };
+  }
+  return null;
+}
+// remove camera details and GPS location from JPEG photos (EXIF, XMP and IPTC blocks)
+export function stripJpegMeta(buf) {
+  if (!IMG_MAGIC['image/jpeg'](buf)) return buf;
+  const keep = [buf.subarray(0, 2)];
+  let i = 2;
+  while (i + 4 <= buf.length && buf[i] === 0xff) {
+    const m = buf[i + 1];
+    if (m === 0xda) break; // the picture itself starts here
+    const len = (buf[i + 2] << 8) | buf[i + 3];
+    if (len < 2 || i + 2 + len > buf.length) return buf;
+    if (m !== 0xe1 && m !== 0xed) keep.push(buf.subarray(i, i + 2 + len));
+    i += 2 + len;
+  }
+  keep.push(buf.subarray(i));
+  const out = new Uint8Array(keep.reduce((n, p) => n + p.length, 0));
+  keep.reduce((at, p) => (out.set(p, at), at + p.length), 0);
+  return out;
+}
+const LINK_RE = /\b(?:https?:\/\/|www\.)[^\s<>"'()]+/gi;
+const SHORTENERS = /^(bit\.ly|tinyurl\.com|t\.co|goo\.gl|is\.gd|cutt\.ly|rb\.gy|shorturl\.at|ow\.ly|tiny\.cc|buff\.ly|rebrand\.ly|s\.id|t\.ly|lnkd\.in|shorte\.st|adf\.ly|bl\.ink|v\.gd|qrco\.de|linktr\.ee)$/i;
+const RISKY_FILES = /\.(exe|apk|scr|bat|cmd|msi|vbs|jar|dmg|iso|ps1|hta|com|pif|zip|rar|7z)(?:[?#]|$)/i;
+const SCAM_WORDS = /verify (?:your )?(?:account|identity|login|email)|confirm (?:your )?(?:password|bank|card|details|account)|(?:enter|send|share|update) (?:your )?(?:password|pin|login|card details|bank details|payment details)|account (?:has been |will be )?(?:suspended|locked|closed|disabled)|claim (?:your )?(?:prize|reward|refund|gift)|you(?:'ve| have) won|gift ?cards?|seed phrase|recovery phrase|crypto ?wallet|western union|wire transfer|investment opportunity|double your money|whatsapp me on|dm me for (?:the )?link/i;
+const OUR_HOSTS = /^(?:www\.)?themagpyemap\.co\.uk$/i;
+export function scanText(text) {
+  const s = String(text || '');
+  if (!s) return null;
+  if (/(?:java|vb)script:[\w(\/]|data:\s*text\/html/i.test(s)) return { level: 'block', why: 'Contains a script link' };
+  if (/<\s*(?:script|iframe|object|embed|form)\b/i.test(s)) return { level: 'block', why: 'Contains web page code' };
+  const links = s.match(LINK_RE) || [];
+  for (const raw of links) {
+    let u; try { u = new URL(/^www\./i.test(raw) ? 'https://' + raw : raw); } catch { return { level: 'block', why: 'A broken or disguised link' }; }
+    const host = u.hostname.toLowerCase();
+    if (OUR_HOSTS.test(host)) continue;
+    if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) || host.startsWith('[')) return { level: 'block', why: 'A link to a raw IP address (' + host + ')' };
+    if (host.split('.').some(p => p.startsWith('xn--'))) return { level: 'block', why: 'A link with disguised letters (' + host + ')' };
+    if (/magpye|magpie-?map|crosscommunity/i.test(host)) return { level: 'block', why: 'A link pretending to be us (' + host + ')' };
+    if (SHORTENERS.test(host)) return { level: 'block', why: 'A shortened link that hides where it goes (' + host + ')' };
+    if (u.username || u.password) return { level: 'block', why: 'A link hiding its real address' };
+    if (RISKY_FILES.test(u.pathname)) return { level: 'block', why: 'A link to download a program or archive' };
+  }
+  const scam = s.match(SCAM_WORDS);
+  if (scam && links.length) return { level: 'block', why: 'Scam wording with a link ("' + scam[0] + '")' };
+  if (scam) return { level: 'review', why: 'Possible scam wording ("' + scam[0] + '")' };
+  return null;
+}
+// every string in a saved doc, and any photo embedded in it as a data: address
+export function scanDoc(d) {
+  const texts = [];
+  const walk = (v, depth) => {
+    if (depth > 8 || texts.length > 2000) return;
+    if (typeof v === 'string') texts.push(v);
+    else if (Array.isArray(v)) v.forEach(x => walk(x, depth + 1));
+    else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => { texts.push(k); walk(x, depth + 1); });
+  };
+  walk(d, 0);
+  let worst = null;
+  const rank = { review: 1, block: 2, danger: 3 };
+  for (const t of texts) {
+    let r = null;
+    if (/^data:/i.test(t)) {
+      const m = /^data:(image\/(?:jpeg|png|webp|gif));base64,([A-Za-z0-9+/=]+)$/.exec(t);
+      if (!m) r = { level: 'block', why: 'An attachment that isn\'t a photo' };
+      else { try { const bin = atob(m[2]); const b = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); r = scanImage(m[1], b); } catch { r = { level: 'block', why: 'A damaged photo' }; } }
+    } else r = scanText(t);
+    if (r && (!worst || rank[r.level] > rank[worst.level])) worst = r;
+    if (worst && worst.level === 'danger') break;
+  }
+  return worst;
+}
+async function sendAlert(env, subject, text) {
+  const key = String(env.RESEND_API_KEY || '').replace(/[\s"'​-‍﻿]/g, ''), to = owners(env);
+  if (!key || !to.length) return;
+  const from = env.MAIL_FROM || 'The Magpye Map <signin@themagpyemap.co.uk>';
+  try { await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + key, 'content-type': 'application/json' }, body: JSON.stringify({ from, to, subject, text }) }); }
+  catch (e) { await logErr(env, 'alert-mail', e && e.message); }
+}
+// record what was found; freeze the account when it's dangerous or keeps happening. Returns true if frozen.
+export async function safetyReport(env, me, where, found, sample) {
+  const t = Date.now(), q = (await readDoc(env, 'secq/' + me.id)) || {};
+  const list = (Array.isArray(q.list) ? q.list : []).concat([{ t, where: str(where, 40), level: found.level, why: str(found.why, 160), sample: str(sample, 200) }]).slice(-SAFETY_LOG);
+  const strikes = list.filter(x => x.level !== 'review' && t - x.t < 864e5).length;
+  let frozen = false;
+  if (!me.admin && (found.level === 'danger' || strikes >= SAFETY_STRIKES)) {
+    const su = await readDoc(env, 'susp/' + me.id);
+    if (!(su && su.on && (!su.until || su.until > t))) {
+      await putDoc(env, 'susp/' + me.id, JSON.stringify({ on: true, until: t + SAFETY_FREEZE_MS, auto: true, why: 'Frozen automatically by the safety check, pending review by the team: ' + str(found.why, 120), t }), false, 'safety');
+    }
+    frozen = true;
+    if (found.level === 'danger' && me.net) await banNet(env, me.id, me.net, found.why);
+  }
+  await putDoc(env, 'secq/' + me.id, JSON.stringify({ list, open: true, frozen: frozen || !!q.frozen, t }), false, 'safety');
+  await sendAlert(env, (frozen ? '🔒 Account frozen' : found.level === 'review' ? '👀 Worth a look' : '⚠️ Blocked') + ' - Magpye Map safety check',
+    `The safety check ${found.level === 'review' ? 'flagged' : 'blocked'} something from member ${me.id} (${where}).\n\nWhy: ${found.why}\nStart of it: ${str(sample, 200)}\n\n${frozen ? 'The account has been frozen for 7 days, pending your review.' + (found.level === 'danger' ? ' Their network and device are now blocked for good; you can lift this on the Members page.' : '') : found.level === 'review' ? 'It was allowed through. Please take a look.' : 'It was refused and not saved.'}\n\nOpen the Members page to review: ${env.SITE_URL || 'https://themagpyemap.co.uk'}/#members`);
+  return frozen;
+}
+const safetyFail = (found, frozen) => fail(frozen ? 403 : 400, frozen
+  ? 'For everyone\'s safety this account has been frozen while the team takes a look. Contact us if you think this is a mistake.'
+  : 'That couldn\'t be saved: ' + found.why.replace(/ \(.*\)$/, '').toLowerCase() + '. The team has been told. Contact us if you think this is a mistake.');
+// check something before it is saved: returns a refusal, or null to carry on
+async function safetyGate(env, me, where, found, sample) {
+  if (!found) return null;
+  const frozen = await safetyReport(env, me, where, found, sample);
+  return found.level === 'review' && !frozen ? null : safetyFail(found, frozen);
+}
+const isFrozen = su => !!(su && su.on && (!su.until || su.until > Date.now()));
+
+// ---------- networks and devices: kept so fraud and scams can be blocked for good ----------
+// The network is the IP address Cloudflare reports. The device is a random id in a long-lived cookie.
+// Both are stored as hashes for blocking; the IP itself is kept for the main admin only (SEEN_KEEP entries).
+const DEVICE = '__Host-mm_dev', DEVICE_MAX_AGE = 2 * 365 * 864e2, SEEN_KEEP = 10, SEEN_EVERY_MS = 864e5;
+async function netOf(req, env) {
+  const ip = str(req.headers.get('cf-connecting-ip') || '', 60).trim();
+  const m = (req.headers.get('cookie') || '').match(new RegExp(DEVICE + '=([A-Za-z0-9_-]{16,40})'));
+  const dev = m ? m[1] : rand(18), salt = String(env.IP_SALT || 'magpye-map');
+  return { ip, dev, newDev: !m, ipH: ip ? (await sha('ip:' + salt + ':' + ip)).slice(0, 32) : '', devH: (await sha('dev:' + dev)).slice(0, 32), ua: str(req.headers.get('user-agent') || '', 120) };
+}
+async function isBanned(env, net) {
+  const keys = [net.ipH && 'ban/i' + net.ipH, 'ban/d' + net.devH].filter(Boolean);
+  const r = await env.DB.prepare(`SELECT path FROM docs WHERE del=0 AND path IN (${keys.map((_, i) => '?' + (i + 1)).join(',')})`).bind(...keys).first();
+  return !!r;
+}
+async function noteSeen(env, me, net) {
+  if (!await limit(env.DB, 'seen:' + me.id + ':' + net.ipH + ':' + net.devH, 1, SEEN_EVERY_MS)) return;
+  const t = Date.now(), cur = (await readDoc(env, 'seen/' + me.id)) || {};
+  const list = (Array.isArray(cur.list) ? cur.list : []).filter(x => x && !(x.ipH === net.ipH && x.devH === net.devH));
+  const was = (cur.list || []).find(x => x && x.ipH === net.ipH && x.devH === net.devH);
+  list.unshift({ ip: net.ip, ipH: net.ipH, devH: net.devH, ua: net.ua, first: was?.first || t, last: t });
+  await putDoc(env, 'seen/' + me.id, JSON.stringify({ list: list.slice(0, SEEN_KEEP), t }), false, 'safety');
+  if (!was && !me.admin) await linkedToFrozen(env, me, net);
+}
+// a member on a network or device that a frozen or suspended account used is flagged for the team
+// (not blocked: families and workplaces share wifi). Blocked networks and devices can't sign in at all.
+async function linkedToFrozen(env, me, net) {
+  const { results = [] } = await env.DB.prepare("SELECT path FROM docs WHERE coll='seen' AND del=0 AND path != ?1 AND ((?2 != '' AND instr(data, char(34) || ?2 || char(34)) > 0) OR instr(data, char(34) || ?3 || char(34)) > 0) LIMIT 20")
+    .bind('seen/' + me.id, net.ipH, net.devH).all();
+  for (const r of results) {
+    const other = r.path.slice(5);
+    if (!isFrozen(await readDoc(env, 'susp/' + other))) continue;
+    await safetyReport(env, me, 'sign-in', { level: 'review', why: 'Uses the same network or device as a frozen account (' + other + ')' }, net.ip);
+    return;
+  }
+}
+async function banNet(env, uid, net, why) {
+  const t = Date.now(), d = JSON.stringify({ uid, why: str(why, 160), auto: true, t });
+  if (net.ipH) await putDoc(env, 'ban/i' + net.ipH, d, false, 'safety');
+  await putDoc(env, 'ban/d' + net.devH, d, false, 'safety');
+}
+
 // ---------- trusted members publish their own photo posts without waiting for review ----------
 // Only memories and "spotted today" photos from people 16+ that don't suggest a new place.
 // Competition entries, job proofs and new places always go to the team (payments, points, map changes).
@@ -235,6 +412,7 @@ async function writeDoc(env, me, body, del) {
   if (!await limit(env.DB, 'w:' + me.id, 120, 60e3)) return fail(429, 'Too many changes at once. Please wait a minute.');
   const data = del ? null : JSON.stringify(body.d ?? null);
   if (data && data.length > MAX_DOC) return fail(413, 'That\'s too big to save.');
+  if (data && !me.admin) { const bad = await safetyGate(env, me, path.split('/')[0], scanDoc(body.d), data.replace(/data:[^"]{60,}/g, '[photo]')); if (bad) return bad; }
   return json({ ok: true, t: await putDoc(env, path, data, del, me.id) });
 }
 
@@ -245,8 +423,11 @@ async function upload(req, env, me) {
   if (!await limit(env.DB, 'up:' + me.id, 30, 3600e3)) return fail(429, 'Too many photos this hour. Please try later.');
   const buf = new Uint8Array(await req.arrayBuffer());
   if (!buf.length || buf.length > MAX_FILE) return fail(413, 'That photo is too big.');
+  if (isFrozen(await readDoc(env, 'susp/' + me.id))) return fail(403, 'Your account is suspended.');
+  { const bad = await safetyGate(env, me, 'photo upload', scanImage(type, buf), type + ', ' + buf.length + ' bytes'); if (bad) return bad; }
+  const clean = type === 'image/jpeg' ? stripJpegMeta(buf) : buf;
   const id = 'f' + rand(12).replace(/[-_]/g, 'x');
-  await env.DB.prepare('INSERT INTO files(id,owner,type,data,created_at) VALUES(?1,?2,?3,?4,?5)').bind(id, me.id, type, buf, Date.now()).run();
+  await env.DB.prepare('INSERT INTO files(id,owner,type,data,created_at) VALUES(?1,?2,?3,?4,?5)').bind(id, me.id, type, clean, Date.now()).run();
   return json({ ok: true, id, url: '/api/file/' + id });
 }
 
@@ -298,6 +479,7 @@ export async function newsPost(env, me, body) {
   if (text.length > NEWS_TEXT) return fail(400, 'Keep it under ' + NEWS_TEXT + ' characters.');
   if (imgs.length > NEWS_PICS) return fail(400, 'Up to ' + NEWS_PICS + ' photos per post.');
   if (!text && !imgs.length) return fail(400, 'Write something or add a photo.');
+  { const bad = await safetyGate(env, me, 'news post', scanText(text), text); if (bad) return bad; }
   const ids = imgs.map(u => FILE_URL.exec(u)?.[1]);
   if (ids.some(x => !x)) return fail(400, 'Those photos weren\'t uploaded here.');
   if (ids.length) {
@@ -323,6 +505,7 @@ export async function newsComment(env, me, body) {
   if (!/^n[A-Za-z0-9]{5,30}$/.test(post) || !await readDoc(env, 'news/' + post)) return fail(404, 'That post has gone.');
   if (!text) return fail(400, 'Write a comment first.');
   if (text.length > NEWS_COMMENT) return fail(400, 'Keep comments under ' + NEWS_COMMENT + ' characters.');
+  { const bad = await safetyGate(env, me, 'news comment', scanText(text), text); if (bad) return bad; }
   await newsCleanup(env);
   if (!await limit(env.DB, 'ncom:' + me.id, NEWS_COMMENTS_HOUR, 3600e3)) return fail(429, 'That\'s a lot of comments this hour. Please try again later.');
   const k = newId('c'), t = Date.now();
@@ -514,7 +697,19 @@ async function visitCounts(env, me) {
 export async function handleApi(req, env) {
   const url = new URL(req.url), p = url.pathname, method = req.method;
   if (!env.DB) return fail(503, 'The database isn\'t connected yet.');
+  let net = null;
   try {
+    if (!(method === 'GET' && /^\/api\/(file|feed)\//.test(p)) && p !== '/api/stripe/webhook') net = await netOf(req, env);
+    const res = await route(req, env, url, p, method, net);
+    if (net && net.newDev && !res.headers.has('set-cookie')) res.headers.append('set-cookie', `${DEVICE}=${net.dev}; Path=/; Max-Age=${DEVICE_MAX_AGE}; HttpOnly; Secure; SameSite=Lax`);
+    return res;
+  } catch (e) {
+    await logErr(env, 'api ' + p, e && (e.stack || e.message));
+    return fail(500, 'Something went wrong. Please try again.');
+  }
+}
+async function route(req, env, url, p, method, net) {
+  {
     if (method === 'GET' && p === '/api/auth/link') return authLink(env, url);
     if (method === 'GET' && p.startsWith('/api/file/')) return getFile(env, p.slice(10));
     if (method === 'GET' && p === '/api/events') return listEvents(req, env, url);
@@ -522,6 +717,10 @@ export async function handleApi(req, env) {
     if (method === 'POST' && p === '/api/stripe/webhook') return stripeWebhook(req, env);
     if (method !== 'GET' && !sameOrigin(req)) return fail(403, 'Request refused.');
     const me = await whoAmI(req, env);
+    if (me) me.net = net;
+    // a blocked network or device can't sign in or change anything (the main admin is never locked out)
+    if (net && !me?.owner && p !== '/api/me' && await isBanned(env, net)) return fail(403, 'Access from this device or network has been blocked. Contact us if you think this is a mistake.');
+    if (me && net && (method !== 'GET' || p === '/api/sync')) await noteSeen(env, me, net);
     if (method === 'GET' && p === '/api/me') return json(me ? { ok: true, signedIn: true, id: me.id, email: me.email, admin: me.admin, owner: me.owner } : { ok: true, signedIn: false });
     if (method === 'GET' && p === '/api/visits') return visitCounts(env, me);
     if (method === 'GET' && p === '/api/sync') { const since = Math.max(0, +url.searchParams.get('since') || 0); return json({ ok: true, now: Date.now(), docs: await sync(env, me, since) }); }
@@ -538,8 +737,5 @@ export async function handleApi(req, env) {
     if (method === 'PUT' && p === '/api/doc') return writeDoc(env, me, body, false);
     if (method === 'DELETE' && p === '/api/doc') return writeDoc(env, me, body, true);
     return fail(404, 'Not found.');
-  } catch (e) {
-    await logErr(env, 'api ' + p, e && (e.stack || e.message));
-    return fail(500, 'Something went wrong. Please try again.');
   }
 }

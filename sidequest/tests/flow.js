@@ -478,6 +478,18 @@ log('moderator-protected',!(await p.$('[data-susp=guest1]'))&&!(await p.$('[data
 await p.click('[data-freeze=free9]').catch(()=>{});
 STORE['mem/free9']={age:'16',t:Date.now()};await p.reload();await p.waitForTimeout(500);await p.click('#mOpenAll');
 await p.click('[data-freeze=free9]');await p.click('[data-freeze=free9]');await p.waitForTimeout(300);log('freeze-7-days',STORE['susp/free9']?.until>Date.now()+6*864e5,'');
+// safety check: an alert shows red on the member's box; the main admin sees networks and devices and can block them for good
+{const now=Date.now();STORE['secq/free9']={open:true,t:now,list:[{t:now,where:'news post',level:'block',why:'A shortened link that hides where it goes (bit.ly)',sample:'Free stuff https://bit.ly/x'}]};
+ STORE['seen/free9']={t:now,list:[{ip:'203.0.113.7',ipH:'iphashA',devH:'devhashB',ua:'Test browser',first:now,last:now}]};
+ await p.reload();await p.waitForTimeout(500);await p.click('#mOpenAll');
+ const box=await p.textContent('[data-mbox=free9] summary');log('safety-red-status',box.includes('Safety alert')&&await p.evaluate(()=>document.querySelector('[data-mbox=free9]').classList.contains('red')),box.slice(0,120));
+ log('safety-panel',(await p.textContent('[data-mbox=free9]')).includes('shortened link')&&(await p.textContent('[data-mbox=free9]')).includes('203.0.113.7'),'');
+ log('safety-dashboard-filter',await p.evaluate(()=>[...document.querySelectorAll('#mF option')].some(o=>o.value==='safety')),'');
+ await p.click('[data-secok=free9]');for(let i=0;i<20&&STORE['secq/free9'].open;i++)await p.waitForTimeout(100);log('safety-mark-reviewed',STORE['secq/free9'].open===false,'');
+ p.once('dialog',d=>d.accept());await p.click('[data-ban=free9]');for(let i=0;i<20&&!STORE['ban/ddevhashB'];i++)await p.waitForTimeout(100);
+ log('safety-block-for-good',!!STORE['ban/iiphashA']&&!!STORE['ban/ddevhashB']&&STORE['susp/free9']?.on===true,'');
+ await p.waitForTimeout(300);await p.screenshot({path:D+'/58-safety.png'});
+ await p.click('[data-unban=free9]');for(let i=0;i<20&&STORE['ban/ddevhashB'];i++)await p.waitForTimeout(100);log('safety-lift-block',!STORE['ban/iiphashA']&&!STORE['ban/ddevhashB'],'');}
 log('owner-staff-doc',STORE['staff/admin1']?.role==='owner','');
 await as(true,'mod1');await go('members');await p.waitForTimeout(400);{const t=await p.textContent('#memList');
  log('mod-first-names-only',t.includes('Alex')&&!t.includes('Smith')&&!t.includes('@')&&!t.includes('Born'),t.slice(0,200));
