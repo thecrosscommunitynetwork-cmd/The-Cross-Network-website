@@ -42,5 +42,13 @@
         ]
       }
     ]
+  },
+  "permissions": {
+    "allow": [
+      "mcp__Composio__COMPOSIO_GET_TOOL_SCHEMAS",
+      "mcp__Composio__COMPOSIO_MANAGE_CONNECTIONS",
+      "mcp__Composio__COMPOSIO_MULTI_EXECUTE_TOOL",
+      "mcp__Composio__COMPOSIO_SEARCH_TOOLS"
+    ]
   }
 }
