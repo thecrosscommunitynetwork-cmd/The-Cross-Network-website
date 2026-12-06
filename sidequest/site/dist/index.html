@@ -153,10 +153,22 @@ nav.tabs a.lk{opacity:.42}nav.tabs a.lk::after,.menu a.lk div::after{content:'�
 .tasks{display:grid;gap:8px;margin:12px 0}.task{border:1px solid rgba(127,127,127,.35);border-radius:12px;padding:10px 12px}.task.now{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}.task .row{justify-content:space-between}
 .tiers{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.tiers span{border:1px solid rgba(127,127,127,.35);border-radius:999px;padding:4px 10px;font-size:14px}
 .lyr{position:absolute;top:56px;left:12px;z-index:6;width:min(320px,calc(100% - 24px));max-height:calc(100% - 80px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.2);padding:10px 12px}
-.lyr h4{margin:10px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.lyr h4:first-of-type{margin-top:4px}
-.lyr label.lr{display:flex;align-items:center;gap:10px;padding:7px 2px;font-size:15px;cursor:pointer;border-radius:8px}.lyr label.lr input{width:20px;height:20px;margin:0;flex:none}
-.lyr .dt{width:11px;height:11px;border-radius:50%;flex:none}.lyr .ct{margin-left:auto;color:var(--mut);font-size:13px}.lyr .lk{font-size:12px;font-weight:700;color:var(--acc);margin-left:auto;text-decoration:none}
-.lyr label.lr.off{color:var(--mut)}.lyr .adm{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mut);margin-left:6px}.lyr .adm input{width:16px;height:16px}
+.lyr .lyrtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px}
+.lyr .lgrp{margin-top:10px;padding:8px;border-radius:12px;border:1px solid var(--line)}
+.lyr .lgrp.mem{border-color:#d9a400;background:rgba(255,193,7,.10)}.lyr .lgrp.hid{border-color:#6b4fa0;background:rgba(107,79,160,.08)}
+.lyr .lgh{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 2px 7px}
+.lyr h4{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.lyr .lgrp.mem h4{color:#8a6500}
+.lyr .lbadge{font-size:12px;font-weight:800;border-radius:99px;padding:3px 9px;text-decoration:none;white-space:nowrap}.lyr .lbadge.ok{background:#2e7d32;color:#fff}.lyr .lbadge.join{background:#14181a;color:#ffd60a}
+.lyr .lgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lyr label.lt{position:relative;display:flex;align-items:center;gap:7px;min-height:42px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--sf);font-size:13.5px;line-height:1.2;cursor:pointer}
+.lyr label.lt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.lyr label.lt .dt{width:12px;height:12px;border-radius:50%;flex:none;background:var(--lc);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--lc)}
+.lyr label.lt .nm{flex:1;min-width:0}.lyr label.lt .ct{color:var(--mut);font-size:12px;font-weight:700}.lyr label.lt .lock{font-size:12px}
+.lyr label.lt.on{border-color:var(--lc);box-shadow:inset 0 0 0 1.5px var(--lc);font-weight:700}
+.lyr label.lt:not(.on):not(.off) .dt{background:transparent}
+.lyr label.lt.off{opacity:.6;cursor:default}.lyr label.lt.off input{cursor:default}
+.lyr label.lt:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.lyr .lmore{margin:10px 2px 2px}.lyr .ladm{margin-top:10px;font-size:14px}.lyr .ladm summary{cursor:pointer;font-weight:700}.lyr .lchk{display:flex;gap:6px;align-items:center;font-size:13px}.lyr .lchk input{width:16px;height:16px}
 .chips{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:6px;overflow-x:auto;pointer-events:none;scrollbar-width:none}
 .chip{pointer-events:auto;flex:none;font:600 14px "Plus Jakarta Sans",sans-serif;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:36px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12);display:inline-flex;align-items:center;gap:6px}
 .chip .vs{opacity:.55;font-weight:500}
@@ -1529,12 +1541,19 @@ $('loc').onclick=()=>{if(S.me&&S.me.how==='gps')flyTo(S.me.lat,S.me.lng,1.2);els
 
 const LYR=[['Places',['quest','heritage','memorial','mining','art','museum','nature','views','community','gems','camp','biz','pies']],['Activity',[['photos','Photos','#2a6fdb'],['jobs','Partner jobs','#14181a']]],['Map',[['osm','Transport and services','#1d4ed8']]]];
 function lyrCount(k){const ps=k==='quest'?quests():k==='biz'||k==='pies'?bizPlaces():POIS.map(fixd).concat(extra.map(fixd)).filter(vis).concat(hPlaces);return ps.filter(p=>p.cat===k).length}
-function drawChips(){const hk=Object.keys(CATS).filter(k=>CATS[k].hid),rows=LYR.concat(hk.length?[['Hidden layers',hk]]:[]).map(([g,ks])=>'<h4>'+g+'</h4>'+ks.map(x=>{const [k,n,c]=typeof x==='string'?[x,CATS[x].n,CATS[x].c]:x,lk=CATS[k]&&isLocked(k),see=CATS[k]?canSee(k):k==='photos'?need('gallery')==='ok'&&tier()!=='guest':k==='jobs'?need('jobs')==='ok':true,cnt=CATS[k]?lyrCount(k):'';if(CATS[k]&&!cnt&&k!=='community'&&!CATS[k].hid)return '';
-   return '<label class="lr'+(see?'':' off')+'"><input type="checkbox" data-layer="'+k+'"'+(see&&layers[k]?' checked':'')+(see?'':' disabled')+'><span class="dt" style="background:'+c+'"></span>'+esc(n)+(see?(cnt!==''?'<span class="ct">'+cnt+'</span>':''):(tier()==='guest'&&!lk&&k!=='photos'&&k!=='jobs'?'<a class="lk" href="#gate">Join free</a>':'<a class="lk" href="#join">Members only</a>'))+
-   (isAdmin&&CATS[k]&&!CATS[k].hid?'<span class="adm" title="Only members can see this layer"><input type="checkbox" data-lock="'+k+'" aria-label="Members only: '+esc(n)+'"'+(lk?' checked':'')+'>Members</span>':'')+'</label>'}).join('')).join('');
+// the layers panel: free layers, members-only layers, extras and hidden layers, each as a group of toggles
+function lyrItem(x){const [k,n,c]=typeof x==='string'?[x,CATS[x].n,CATS[x].c]:x,lk=CATS[k]&&isLocked(k),see=CATS[k]?canSee(k):k==='photos'?need('gallery')==='ok'&&tier()!=='guest':k==='jobs'?need('jobs')==='ok':true,cnt=CATS[k]?lyrCount(k):'';
+  if(CATS[k]&&!cnt&&k!=='community'&&!CATS[k].hid)return '';
+  const on=see&&!!layers[k],tag=see?(cnt!==''?'<span class="ct">'+cnt+'</span>':''):lk?'<span class="lock" aria-hidden="true">🔒</span>':'<span class="ct">Sign in</span>';
+  return '<label class="lt'+(on?' on':'')+(see?'':' off')+'" style="--lc:'+c+'"'+(see?'':' title="'+(lk?'For members':'Sign in free to see this')+'"')+'><input type="checkbox" data-layer="'+k+'"'+(on?' checked':'')+(see?'':' disabled')+' aria-label="'+esc(n)+(see?'':lk?' (members only)':' (sign in free)')+'"><span class="dt"></span><span class="nm">'+esc(n)+'</span>'+tag+'</label>'}
+function lyrGroup(title,items,cls,head){const h=items.map(lyrItem).join('');return h?'<section class="lgrp'+(cls?' '+cls:'')+'"><div class="lgh"><h4>'+title+'</h4>'+(head||'')+'</div><div class="lgrid">'+h+'</div></section>':''}
+function drawChips(){const places=LYR[0][1],free=places.filter(k=>!isLocked(k)),mem=places.filter(k=>isLocked(k)),hk=Object.keys(CATS).filter(k=>CATS[k].hid),memOn=isMember||isAdmin;
+  const memHead=memOn?'<span class="lbadge ok">✓ Unlocked</span>':'<a class="lbadge join" href="'+(tier()==='guest'?'#gate':'#join')+'">⭐ Join to unlock</a>';
+  const rows=lyrGroup('Free for everyone',free,'free')+lyrGroup('⭐ Members only',mem,'mem',memHead)+lyrGroup('More on the map',LYR[1][1].concat(LYR[2][1]),'more')+(hk.length?lyrGroup('🔐 Hidden layers',hk,'hid','<span class="lbadge ok">Approved access</span>'):'');
   const on=Object.keys(layers).filter(k=>layers[k]&&(!CATS[k]||canSee(k))).length;$('lyrN').textContent=on+' on';
-  $('lyrPanel').innerHTML='<div class="row" style="justify-content:space-between"><b>Show on the map</b><span><button type="button" class="btn sm ghost" data-lall="1">All</button> <button type="button" class="btn sm ghost" data-lall="0">None</button></span></div>'+rows+
-   (!isMember&&!isAdmin&&lockedCats().length?'<p class="note" style="margin:10px 0 2px">Members also see '+lockedCats().map(k=>CATS[k].n.toLowerCase()).join(' and ')+'. <a href="#join">Become a member</a></p>':'')+(isAdmin?'<p class="note" style="margin:10px 0 2px">Tick <b>Members</b> to put a layer behind membership.</p><p class="msg" id="lyrMsg"></p>':'')+hidAskHtml()}
+  const admOpen=!!document.querySelector('#lyrPanel details.ladm[open]');const adm=isAdmin?'<details class="ladm"'+(admOpen?' open':'')+'><summary>Admin: choose members-only layers</summary><p class="note">Tick a layer to put it behind membership. It moves to the members-only group.</p><div class="lgrid">'+places.filter(k=>CATS[k]&&(lyrCount(k)||k==='community')).map(k=>'<label class="lchk"><input type="checkbox" data-lock="'+k+'"'+(isLocked(k)?' checked':'')+'> '+esc(CATS[k].n)+'</label>').join('')+'</div><p class="msg" id="lyrMsg"></p></details>':'';
+  $('lyrPanel').innerHTML='<div class="lyrtop"><b>Show on the map</b><span><button type="button" class="btn sm ghost" data-lall="1">All</button> <button type="button" class="btn sm ghost" data-lall="0">None</button></span></div>'+rows+
+   (!memOn&&mem.length?'<p class="note lmore">Members see '+mem.length+' more layer'+(mem.length>1?'s':'')+', including '+mem.slice(0,3).map(k=>CATS[k].n.toLowerCase()).join(', ')+'. <a href="#join">Become a member</a></p>':'')+adm+hidAskHtml()}
 $('lyrBtn').onclick=()=>{const o=$('lyrPanel').classList.toggle('hide');$('lyrBtn').setAttribute('aria-expanded',String(!o));if(!o)drawChips()};
 document.addEventListener('click',e=>{if(!$('lyrPanel').classList.contains('hide')&&!e.target.closest('#lyrPanel,#lyrBtn')){$('lyrPanel').classList.add('hide');$('lyrBtn').setAttribute('aria-expanded','false')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lyrPanel').classList.contains('hide')){$('lyrPanel').classList.add('hide');$('lyrBtn').setAttribute('aria-expanded','false');$('lyrBtn').focus()}});

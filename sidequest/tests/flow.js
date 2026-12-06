@@ -411,7 +411,7 @@ await p.evaluate(()=>{document.getElementById('mF').value=''});await p.waitForTi
 await as(false,'visitor4');await go('map');await p.waitForTimeout(300);
 await p.click('#lyrBtn');await p.waitForTimeout(150);log('layers-menu-opens',await p.isVisible('#lyrPanel'),'');
 log('layers-has-new-cats',(await p.textContent('#lyrPanel')).includes('Mining heritage')&&(await p.textContent('#lyrPanel')).includes('Public art'),'');
-await p.screenshot({path:D+'/43-layers.png'});log('layers-camp-locked',await p.isDisabled('#lyrPanel input[data-layer=camp]')&&(await p.textContent('#lyrPanel')).includes('Members only'),'');
+await p.screenshot({path:D+'/43-layers.png'});log('layers-grouped',(await p.textContent('#lyrPanel')).includes('Free for everyone')&&(await p.textContent('#lyrPanel')).includes('Members only'),'');log('layers-camp-locked',await p.isDisabled('#lyrPanel input[data-layer=camp]')&&(await p.textContent('#lyrPanel')).includes('Members only'),'');
 log('locked-not-on-map',!(await p.$('#mapBox [data-place=charityfarm]'))&&!!(await p.$('#mapBox [data-place=faceofwigan],#mapBox .mk')),'');
 await p.uncheck('#lyrPanel input[data-layer=art]');await p.waitForTimeout(100);log('layer-toggle-hides',!(await p.$('#mapBox [data-place=faceofwigan]')),'');
 await p.check('#lyrPanel input[data-layer=art]');await p.keyboard.press('Escape');await p.waitForTimeout(100);log('layers-esc-closes',!(await p.isVisible('#lyrPanel')),'');
@@ -421,7 +421,7 @@ await p.selectOption('#cats','art');await p.waitForTimeout(150);log('explore-fil
 await go('join');await p.waitForTimeout(200);log('join-page',(await p.textContent('#joinPerks')).includes('camping'),await p.textContent('#joinPerks'));
 // admin makes visitor4 a member and locks the art layer
 await as(true,'admin1');await go('members');await p.waitForTimeout(300);await p.fill('#mQ','');await p.waitForTimeout(100);const mb=await p.$$eval('[data-memb]',a=>a.map(x=>x.dataset.memb));globalThis.__mb=mb.includes('visitor4')?'visitor4':mb[0];await p.click('[data-memb="'+globalThis.__mb+'"]').catch(()=>{});await p.waitForTimeout(300);log('admin-make-member',STORE['memb/'+globalThis.__mb]?.on===true,mb.join(','));
-await go('map');await p.waitForTimeout(200);await p.click('#lyrBtn');await p.check('#lyrPanel input[data-lock=art]');await p.waitForTimeout(300);log('admin-lock-layer',(STORE['content/site']?.locked||[]).includes('art'),JSON.stringify(STORE['content/site']?.locked));
+await go('map');await p.waitForTimeout(200);await p.click('#lyrBtn');await p.click('#lyrPanel details.ladm summary');await p.check('#lyrPanel input[data-lock=art]');await p.waitForTimeout(300);log('admin-lock-layer',(STORE['content/site']?.locked||[]).includes('art'),JSON.stringify(STORE['content/site']?.locked));
 await p.uncheck('#lyrPanel input[data-lock=art]');await p.waitForTimeout(300);await p.keyboard.press('Escape');
 await go('join');await p.fill('#jM','https://buy.stripe.com/test_month');await p.fill('#jMP','£4.99 a month');await p.click('#joinAdmin button');await p.waitForTimeout(300);log('membership-link-saved',STORE['content/site']?.memM==='https://buy.stripe.com/test_month','');
 await as(false,globalThis.__mb);await go('map');await p.waitForTimeout(300);await p.click('#lyrBtn');log('member-sees-camping',!(await p.isDisabled('#lyrPanel input[data-layer=camp]')),'');await p.keyboard.press('Escape');
