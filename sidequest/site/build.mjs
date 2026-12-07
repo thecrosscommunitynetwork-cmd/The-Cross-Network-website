@@ -32,6 +32,14 @@ vm.runInNewContext(app.slice(a, b) + '\n;this.EMAIL=CONTACT_EMAIL;this.QUEST=QUE
 const { QUEST, POIS, STORIES, DEF, COLS, COL_OF } = data;
 const colsOf = p => p.col || COL_OF[p.id] || [];
 const COL_SLUG = { fh: 'forgotten-heritage', ff: 'forgotten-frontlines', ab: 'ancient-britain', fl: 'folklore-and-legends', lp: 'lost-and-disappearing-places' };
+// history and folklore for each place, written in our own words (sidequest/lore.json): served to the app as
+// /lore.json and written into each place page so it can be read without the app
+const LORE = JSON.parse(fs.readFileSync(path.join(ROOT, 'lore.json'), 'utf8'));
+const loreOf = p => { const l = Object.prototype.hasOwnProperty.call(LORE, p.id) ? LORE[p.id] : null; if (!l) return null; const arr = x => Array.isArray(x) ? x.filter(t => typeof t === 'string' && t.trim()) : []; return { h: arr(l.h), f: arr(l.f), w: typeof l.w === 'string' ? l.w : '' }; };
+const loreHtml = p => { const l = loreOf(p); if (!l) return '';
+  return (l.h.length ? `<h2>History</h2>${l.h.map(t => `<p>${esc(t)}</p>`).join('')}` : '') +
+    (l.f.length ? `<h2>Folklore and legend</h2>${l.f.map(t => `<p>${esc(t)}</p>`).join('')}<p class="meta">Legends are stories handed down over the years. They are part of a place’s character, not proven history.</p>` : '') +
+    (l.w ? `<p class="meta">Further reading: <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(l.w.replace(/ /g, '_'))}">${esc(l.w)} on Wikipedia</a></p>` : ''); };
 const COMMONS = JSON.parse(app.slice(app.indexOf('/*COMMONS*/') + 11, app.indexOf('/*ENDCOMMONS*/')));
 const EMAIL = process.env.CONTACT_EMAIL || data.EMAIL;
 // members-only layers (camping, hidden gems) stay in the app, not on the public site
@@ -184,6 +192,7 @@ const put = (f, s) => { files[f] = s; };
   put('index.html', s);
   put('web-db.js', fs.readFileSync(path.join(HERE, 'web-db.js'), 'utf8'));
   put('ical.js', fs.readFileSync(path.join(HERE, 'ical.js'), 'utf8'));
+  put('lore.json', JSON.stringify(LORE));
 }
 
 // 2. places
@@ -216,6 +225,7 @@ ${p.cat === 'quest' ? `<p>This is a quest site. Get within 80 metres of it with 
 <a class="btn" href="/#at-${esc(p.id)}">See it on the map</a>${/^https:\/\//.test(p.site || '') ? ` <a class="btn" href="${esc(p.site)}">Official website</a>` : ''}
 ${st.map(s => `<h2>${esc(s.t)}</h2><p class="meta">${esc(s.when)}</p>${s.p.map(x => `<p>${esc(x)}</p>`).join('')}`).join('')}
 ${(COMMONS[p.id] || []).length ? `<h2>Free photos</h2><p>Open-licence photos of ${esc(p.name)} on Wikimedia Commons:</p><ul>${COMMONS[p.id].map(x => `<li><a href="${esc(x.u)}">${esc(x.t)}</a> by ${esc(x.a)}, <a href="${esc(x.lu)}" rel="license">${esc(x.l)}</a></li>`).join('')}</ul>` : ''}
+${loreHtml(p)}
 <section id="cph" data-place="${esc(p.id)}" data-name="${esc(p.name)}" hidden><h2>Community photos</h2><p class="meta">Photos of ${esc(p.name)} shared by ${NAME} members and checked by our team. <a href="/#at-${esc(p.id)}">Add your own in the app</a>.</p><div class="cph"></div></section>
 <script>${PHOTOS_JS}</script>
 <h2>Getting there</h2><p>${esc(p.name)} is at ${esc(p.addr)} (${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}). <a href="https://www.openstreetmap.org/?mlat=${p.lat}&amp;mlon=${p.lng}#map=17/${p.lat}/${p.lng}">Open in OpenStreetMap</a>. Always check the location, access and opening times on a map before you travel: ${NAME} accepts no responsibility for journeys made without checking first.${p.src === "osm" ? " Location data © OpenStreetMap contributors (ODbL)." : ""}</p>

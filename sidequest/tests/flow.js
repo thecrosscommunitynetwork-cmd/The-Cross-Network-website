@@ -5,6 +5,8 @@ const R=[];const log=(id,ok,msg)=>{R.push([id,ok?'PASS':'FAIL',msg]);console.log
 (async()=>{const b=await chromium.launch();
 const ctx=await b.newContext({viewport:{width:390,height:844},geolocation:{latitude:53.5417,longitude:-2.6375},permissions:['geolocation']});
 const STORE={};global.STORE=STORE;await ctx.exposeFunction('__dbGet',()=>STORE);await ctx.exposeFunction('__dbPut',(k,v)=>{if(v===null)delete STORE[k];else STORE[k]=v});await ctx.addInitScript(MOCK+';window.__mockInit()');
+// the app loads history and folklore from /lore.json; the tests open map.html from disk, so serve it here
+await ctx.addInitScript('(()=>{const L='+fs.readFileSync(__dirname+'/../lore.json','utf8')+';const f=window.fetch.bind(window);window.fetch=(u,o)=>String(u)==="/lore.json"?Promise.resolve(new Response(JSON.stringify(L),{headers:{"content-type":"application/json"}})):f(u,o)})()');
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>{if(!/localStorage/.test(e.message)||!p.url().startsWith('about:'))errs.push(e.message)});p.on('console',m=>{if(m.type()==='error'&&!/ERR_TUNNEL|ERR_PROXY|ERR_NAME/.test(m.text()))errs.push('console: '+m.text())});
 const msg=async()=>(await p.textContent('#fMsg')).trim();
 // the members page shows closed boxes; tests open them all, as an admin would with Open all
@@ -791,6 +793,14 @@ await as(false,'visitor1');await go('map');await p.waitForTimeout(300);
  await p.click('#bellBtn');await p.waitForTimeout(400);
  log('bell-opens-feed-and-clears',(await p.evaluate(()=>location.hash))==='#news'&&!(await p.evaluate(()=>document.getElementById('bellBtn').classList.contains('hot'))),'');
  Reflect.deleteProperty(STORE,'news/nbell1')}
+// history and folklore: the place sheet and the heritage cards tell each place's story
+{await as(true,'admin1');await go('map');await p.evaluate(()=>showPlace('mabscross'));await p.waitForFunction(()=>/History/.test((document.getElementById('loreBox')||{}).textContent||''),null,{timeout:4000}).catch(()=>{});
+ const t=await p.textContent('#loreBox').catch(()=>'');log('lore-sheet-history',/scheduled monument/.test(t)&&/History/.test(t),t.slice(0,80));
+ log('lore-sheet-folklore',/Folklore/.test(t)&&/barefoot/.test(t)&&/not proven history/.test(t),'');
+ log('lore-sheet-wiki',!!(await p.$('#loreBox a[href="https://en.wikipedia.org/wiki/Mab\'s_Cross"]'))||!!(await p.$('#loreBox a[href^="https://en.wikipedia.org/wiki/Mab"]')),'');
+ await p.screenshot({path:D+'/lore-sheet.png'});
+ await go('heritage');await p.waitForTimeout(300);if(await p.getAttribute('#hSee','aria-expanded')!=='true')await p.click('#hSee');await p.waitForTimeout(400);const n=await p.$$eval('#v-heritage .lore-t',a=>a.length).catch(()=>0);log('lore-heritage-cards',n>20,String(n));
+ const btn=await p.$('#v-heritage .lore-t.folk');if(btn){await btn.click();await p.waitForTimeout(300);log('lore-card-opens-story',/Folklore/.test(await p.textContent('#loreBox').catch(()=>'')),'')}else log('lore-card-opens-story',false,'no folklore button')}
 // desktop
 await p.setViewportSize({width:1280,height:800});await as(true,'admin1');for(const v of ['map','explore','heritage','admin','review','members','business','abiz']){await go(v);await p.screenshot({path:D+'/d-'+v+'.png'})}
 log('no-js-errors',errs.length===0,JSON.stringify(errs.slice(0,8)));

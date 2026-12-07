@@ -3060,9 +3060,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1796599177.3007152,
-    "seen": 1796600092.9414623,
-    "ast_hash": "88f5e998c93b115dc1712fb0a8020b2a",
+    "mtime": 1796648041.242892,
+    "seen": 1796649108.4397836,
+    "ast_hash": "f1e33d6c18a751ae9f31ffe98181601b",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -3072,9 +3072,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/flow.js": {
-    "mtime": 1796599668.0484505,
-    "seen": 1796600092.9323542,
-    "ast_hash": "aa201a56e6f190a11a2f254a71e20d0c",
+    "mtime": 1796648581.9970717,
+    "seen": 1796649108.433183,
+    "ast_hash": "15c64c19312956eb8cef2be3967868c5",
     "semantic_hash": ""
   },
   "sidequest/tests/mock.js": {
@@ -3186,15 +3186,15 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1796636524.790035,
-    "seen": 1796636990.6485255,
-    "ast_hash": "9ecdff7e008c187d3c31be71579051fa",
+    "mtime": 1796648050.5857852,
+    "seen": 1796649108.4331076,
+    "ast_hash": "4ef489ca3b30df746bf227284d3cfb8d",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
-    "mtime": 1796636866.3536637,
-    "seen": 1796636990.6485267,
-    "ast_hash": "f2266fe0435447cb74a06f4a74e6555f",
+    "mtime": 1796648980.0084703,
+    "seen": 1796649108.4331095,
+    "ast_hash": "e212e4935f6c6d93a23f42392ba23ecd",
     "semantic_hash": ""
   },
   "sidequest/site/README.md": {
@@ -4278,9 +4278,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-06/queue.json": {
-    "mtime": 1796636319.1003938,
-    "seen": 1796636990.6483655,
-    "ast_hash": "1b82a9e688e26dab2bd0c93dddc56fe6",
+    "mtime": 1796646332.2365084,
+    "seen": 1796649108.4328544,
+    "ast_hash": "a4a3c5972f7a17fcd49a40b68eb352ad",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-06/upload.mjs": {
@@ -4629,6 +4629,12 @@
     "mtime": 1796467468.5547435,
     "seen": 1796470194.3332164,
     "ast_hash": "fbb1a1b97894a58b0e7b5c9f22cbbf16",
+    "semantic_hash": ""
+  },
+  "sidequest/lore.json": {
+    "mtime": 1796647945.7495596,
+    "seen": 1796649108.4327345,
+    "ast_hash": "7231edce978cda550b2a389702c4dbe0",
     "semantic_hash": ""
   },
   "package-lock.json": {
