@@ -194,6 +194,7 @@ const put = (f, s) => { files[f] = s; };
   put('ical.js', fs.readFileSync(path.join(HERE, 'ical.js'), 'utf8'));
   put('lore.json', JSON.stringify(LORE));
   put('maggie.webp', fs.readFileSync(path.join(ROOT, 'maggie.webp')));
+  put('ccn-logo.webp', fs.readFileSync(path.join(ROOT, 'ccn-logo.webp')));
 }
 
 // 2. places

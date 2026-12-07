@@ -321,7 +321,7 @@ await p.screenshot({path:D+'/31b-unpaid.png'});
 await p.click('#bizUnpaid [data-brenew][data-plan=year]');for(let i=0;i<20&&!STORE['biz/'+app.k].paidUntil;i++)await p.waitForTimeout(100);
 bz=STORE['biz/'+app.k];log('biz-published',bz.paidUntil>new Date().toISOString().slice(0,10),bz.paidUntil);await p.waitForTimeout(300);
 // stripe links
-await p.click('#v-abiz details summary');await p.fill('#stM','https://example.com/pay');await p.click('#stForm button');await p.waitForTimeout(200);log('stripe-rejects-non-stripe',(await p.textContent('#stMsg')).includes('Payment Links'),'');
+await p.click('#v-abiz details:has(#stForm) summary');await p.fill('#stM','https://example.com/pay');await p.click('#stForm button');await p.waitForTimeout(200);log('stripe-rejects-non-stripe',(await p.textContent('#stMsg')).includes('Payment Links'),'');
 await p.fill('#stM','https://buy.stripe.com/test_month');await p.fill('#stY','https://buy.stripe.com/test_year');await p.click('#stForm button');await p.waitForTimeout(300);log('stripe-saved',STORE['content/site']?.stripeY==='https://buy.stripe.com/test_year'&&!!STORE['content/site']?.privacy,'');
 // visitor sees listing
 await as(false,'visitor5');await go('business');const bl=await p.textContent('#bizList');log('biz-listed',bl.includes('Pier Cafe'),'');
@@ -353,8 +353,33 @@ await p.click('#bizDue [data-copytext]');await p.waitForTimeout(200);let c=await
 log('reminder-email-text',c.includes('Pier Cafe')&&c.includes('https://buy.stripe.com/test_year')&&c.includes('Hello Alex'),c.slice(0,160));
 await p.click('[data-csv=biz]');await p.waitForTimeout(200);c=await p.evaluate(()=>window.__clip.pop()||'');const ln=c.split('\n');
 log('biz-export',ln.length===2&&ln[0].startsWith('Business\tType\tStatus')&&ln[1].includes('Pier Cafe')&&ln[1].includes('alex@example.org')&&ln[1].split('\t').length===14,JSON.stringify(ln[1]||''));
-await p.click('#bizDue [data-brenew][data-plan=year]');for(let i=0;i<20&&STORE['biz/'+app.k].paidUntil===iso;i++)await p.waitForTimeout(100);log('renew-from-due',STORE['biz/'+app.k].paidUntil>iso,STORE['biz/'+app.k].paidUntil);
+await go('admin');await p.waitForTimeout(300);{const t=await p.textContent('#dashBiz');log('dash-biz-clients',/Pier Cafe/.test(t)&&/Yearly/.test(t)&&/need/.test(t)&&/Runs out in/.test(t)&&!!(await p.$('#dashBiz tr.flag'))&&!!(await p.$('#v-admin a[href="#abiz"]')),t.slice(0,160))}
+await p.screenshot({path:D+'/34a-dash-biz.png'});await go('abiz');await p.waitForTimeout(300);await p.click('#bizDue [data-brenew][data-plan=year]');for(let i=0;i<20&&STORE['biz/'+app.k].paidUntil===iso;i++)await p.waitForTimeout(100);log('renew-from-due',STORE['biz/'+app.k].paidUntil>iso,STORE['biz/'+app.k].paidUntil);
 await go('admin');await p.waitForTimeout(200);log('dash-renewals-stat',(await p.textContent('#stats')).includes('Renewals due'),'');
+// business clients on the admin dashboard: how each pays, when it comes off, and a flag on any that need updating
+// admin adds a business straight onto the business page: logo, website and a description of up to 200 characters
+await go('abiz');await p.waitForTimeout(300);log('ab-desc-limit',(await p.getAttribute('#abDesc','maxlength'))==='200','');
+await p.setInputFiles('#abLogo',__dirname+'/photo2.jpg');await p.fill('#abName','Corner Bakery');await p.fill('#abWeb','www.cornerbakery.co.uk');await p.fill('#abDesc','Fresh bread, barm cakes and pies baked every morning.');await p.selectOption('#abPlan','perm');
+await p.click('#abGo');let cb=null;for(let i=0;i<40&&!cb;i++){await p.waitForTimeout(100);cb=Object.entries(STORE).find(([k,v])=>k.startsWith('biz/')&&v&&v.name==='Corner Bakery')}
+log('ab-added',!!cb&&cb[1].perm===true&&cb[1].web==='https://www.cornerbakery.co.uk'&&!!cb[1].logo&&typeof cb[1].ord==='number'&&!cb[1].hidden,JSON.stringify(cb&&cb[1]).slice(0,200));
+await p.waitForTimeout(500);await p.screenshot({path:D+'/34-abiz-add.png'});
+// order on the business page: the arrows move a business
+{const first=async()=>(await p.textContent('#bizOrd li span')).trim();const f0=await first();await p.click('#bizOrd li [data-dir="1"]');await p.waitForTimeout(800);const f1=await first();log('biz-reorder',f0!==f1,f0+' -> '+f1)}
+// the business page: the two logos, squares 2 across, the logo opens the website in a new tab, the arrow drops the description, sharing
+await as(false,'visitor5');await go('business');await p.waitForTimeout(400);
+log('ccn-logo-on-business',await p.$eval('#v-business img[src="ccn-logo.webp"]',i=>i.complete&&i.naturalWidth===400&&/Cross Community Network/.test(i.alt)&&i.closest('figure').querySelector('a').getAttribute('href')==='https://thecrossnetwork.co.uk'&&i.closest('figure').querySelector('a').textContent==='https://Thecrossnetwork.co.uk'),'');
+log('biz-permanent-listed',(await p.textContent('#bizList')).includes('Corner Bakery'),'');
+log('biz-two-across',await p.$eval('#bizList',g=>getComputedStyle(g).gridTemplateColumns.split(' ').length)===2,'');
+log('biz-logo-new-tab',await p.$$eval('#bizList a.bsq-im',a=>a.length>0&&a.every(x=>x.target==='_blank'&&/^https:\/\//.test(x.href))),'');
+{const bt=await p.$('#bizList [data-bmore]'),id=await bt.getAttribute('data-bmore');log('biz-desc-hidden',!(await p.isVisible('#bd-'+id)),'');await bt.click();await p.waitForTimeout(200);
+ log('biz-desc-dropdown',await p.isVisible('#bd-'+id)&&(await bt.getAttribute('aria-expanded'))==='true',(await p.textContent('#bd-'+id)).slice(0,60));
+ await p.evaluate(()=>{window.__clip=[];Object.defineProperty(navigator,'share',{value:undefined,configurable:true});navigator.clipboard.writeText=t=>{window.__clip.push(t);return Promise.resolve()}});
+ await p.click('#bd-'+id+' [data-bshare]');await p.waitForTimeout(200);let c=await p.evaluate(()=>window.__clip.pop()||'');log('biz-share-one',c==='https://themagpyemap.co.uk/#biz-'+id,c);
+ await p.click('#v-business [data-bshare=""]');await p.waitForTimeout(200);c=await p.evaluate(()=>window.__clip.pop()||'');log('biz-share-page',c==='https://themagpyemap.co.uk/#business',c);
+ await p.screenshot({path:D+'/35-business-squares.png',fullPage:true});
+ await go('biz-'+id);await p.waitForTimeout(600);log('biz-shared-link-opens',await p.isVisible('#bizDlg')&&(await p.textContent('#bizDlg h2')).length>0,'');await p.click('#bizDlg [data-bizclose]').catch(()=>{})}
+await p.setViewportSize({width:1280,height:800});await go('business');await p.waitForTimeout(300);log('biz-three-across',await p.$eval('#bizList',g=>getComputedStyle(g).gridTemplateColumns.split(' ').length)===3,'');await p.screenshot({path:D+'/36-business-desktop.png',fullPage:true});await p.setViewportSize({width:390,height:844});
+if(cb)Reflect.deleteProperty(STORE,cb[0]);await p.waitForTimeout(400);await as(true,'admin1');
 await go('members');await p.waitForTimeout(300);await p.evaluate(()=>{window.__clip=[];navigator.clipboard.writeText=t=>{window.__clip.push(t);return Promise.resolve()}});
 await p.click('[data-csv=mem]');await p.waitForTimeout(200);c=await p.evaluate(()=>window.__clip.pop()||'');const ml=c.split('\n');
 log('members-export',ml[0].startsWith('Name\tEmail\tTeam')&&ml.length>2&&ml.slice(1).every(r=>r.split('\t').length===12),ml.length+' rows');
