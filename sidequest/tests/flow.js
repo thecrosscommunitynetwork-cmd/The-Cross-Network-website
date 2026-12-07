@@ -325,9 +325,12 @@ await p.click('#v-abiz details summary');await p.fill('#stM','https://example.co
 await p.fill('#stM','https://buy.stripe.com/test_month');await p.fill('#stY','https://buy.stripe.com/test_year');await p.click('#stForm button');await p.waitForTimeout(300);log('stripe-saved',STORE['content/site']?.stripeY==='https://buy.stripe.com/test_year'&&!!STORE['content/site']?.privacy,'');
 // visitor sees listing
 await as(false,'visitor5');await go('business');const bl=await p.textContent('#bizList');log('biz-listed',bl.includes('Pier Cafe'),'');
-log('biz-website-link',(await p.getAttribute('#bizList a[rel~=sponsored]','href'))==='https://www.pier-cafe.co.uk','');await p.screenshot({path:D+'/32-business.png'});
+log('biz-squares',await p.$$eval('#bizList .bsq',a=>a.length>0&&a.every(x=>x.querySelector('.bsq-im')&&/^VIEW$/.test(x.querySelector('[data-bizview]').textContent.trim()))),'');
+log('maggie-on-business',await p.$eval('#v-business .maggie',m=>{const i=m.querySelector('img'),a=m.querySelector('figcaption a');return i.getAttribute('src')==='maggie.webp'&&i.complete&&i.naturalWidth>0&&/Maggie/.test(i.alt)&&i.naturalWidth===520&&i.naturalHeight===520&&a.getAttribute('href')==='https://themagpyemap.co.uk'&&a.textContent==='https://Themagpyemap.co.uk'}),'');
+await p.screenshot({path:D+'/32-business.png'});await p.click('#bizList [data-bizview]');await p.waitForTimeout(300);
+log('biz-website-link',await p.isVisible('#bizDlg a[rel~=sponsored]')&&(await p.getAttribute('#bizDlg a[rel~=sponsored]','href'))==='https://www.pier-cafe.co.uk','');await p.screenshot({path:D+'/32b-business-view.png'});await p.click('#bizDlg [data-bizclose]');await p.waitForTimeout(150);log('biz-view-closes',!(await p.isVisible('#bizDlg')),'');
 await go('explore');log('explore-biz-cat',(await p.textContent('#cats')).includes('Local businesses'),'');
-await p.click('#bizList [data-goto]').catch(()=>{});await go('business');await p.click('#bizList [data-goto]');await p.waitForTimeout(500);log('biz-peek-website',!!(await p.$('#peek a[rel~=sponsored]')),'');
+await go('business');await p.click('#bizList [data-bizview]');await p.waitForTimeout(300);await p.click('#bizDlg [data-goto]');await p.waitForTimeout(500);log('biz-peek-website',!!(await p.$('#peek a[rel~=sponsored]')),'');
 await p.screenshot({path:D+'/33-biz-peek.png'});
 // applicant pay link
 await as(false,'visitor4');await go('me');const href=await p.getAttribute('#myBizBox a','href').catch(()=>null);log('biz-account-live-renew',(await p.textContent('#myBizBox')).includes('Live')&&!!href&&href.startsWith('https://buy.stripe.com/test_year?prefilled_email=alex%40example.org&client_reference_id='),href||'');

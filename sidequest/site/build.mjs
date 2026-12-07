@@ -193,6 +193,7 @@ const put = (f, s) => { files[f] = s; };
   put('web-db.js', fs.readFileSync(path.join(HERE, 'web-db.js'), 'utf8'));
   put('ical.js', fs.readFileSync(path.join(HERE, 'ical.js'), 'utf8'));
   put('lore.json', JSON.stringify(LORE));
+  put('maggie.webp', fs.readFileSync(path.join(ROOT, 'maggie.webp')));
 }
 
 // 2. places
