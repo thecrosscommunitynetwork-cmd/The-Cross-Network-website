@@ -74,6 +74,8 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.08;margin:32px 0 8px;text-wrap:b
 .btn{display:inline-block;background:var(--acc);color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none;margin:12px 0}
 ul.cards{list-style:none;padding:0;display:grid;gap:12px}ul.cards li{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 ul.cards a{font-weight:700;font-size:18px}nav.crumbs{font-size:15px;margin-top:20px}
+
+.cph{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:10px 0}.cph a{position:relative;display:block}.cph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;background:#eee}.cph span{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:1px 6px;border-radius:6px}
 p.warn{background:#fff4d6;border:1px solid #e6b84c;color:#4d3800;border-radius:12px;padding:12px 14px}
 table.rec{border-collapse:collapse;width:100%;margin:8px 0 12px}table.rec th,table.rec td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}table.rec th{width:38%;font-weight:600}
 footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;padding-bottom:40px;color:var(--mut);font-size:15px}
@@ -193,6 +195,9 @@ put('places/index.html', page({
 <ul class="cards">${PLACES.map(p => `<li><a href="/places/${slug(p)}/">${esc(p.name)}</a><div class="meta">${esc(CAT[p.cat] || '')} · ${esc(p.addr)}</div><p>${esc(p.about)}</p></li>`).join('')}</ul>`,
   ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: PLACES.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/places/' + slug(p) + '/', name: p.name })) }],
 }));
+// Community photos: the page asks /api/photos/<place id> for the approved member photos and shows them.
+// Built with DOM calls (no HTML strings), and only our own /api/file/ addresses are used.
+const PHOTOS_JS = `(()=>{const s=document.getElementById('cph');if(!s||!window.fetch)return;fetch('/api/photos/'+encodeURIComponent(s.dataset.place)).then(r=>r.ok?r.json():null).then(j=>{const g=s.querySelector('.cph');(j&&Array.isArray(j.photos)?j.photos:[]).forEach(x=>{if(!/^\\/api\\/file\\/f[A-Za-z0-9]{10,20}$/.test(x.u))return;const a=document.createElement('a'),i=document.createElement('img');a.href=x.u;i.src=x.u;i.loading='lazy';i.decoding='async';i.alt=(x.title||'Photo of '+s.dataset.name)+(x.by?', shared by '+x.by:'');a.append(i);if(x.by){const c=document.createElement('span');c.textContent=x.by;a.append(c)}g.append(a)});if(g.children.length)s.hidden=false}).catch(()=>{})})()`;
 const NW = ['C', 'L', 'M'];
 for (const p of PLACES) {
   const where = COUNTY[p.rg] || 'Wigan';
@@ -211,6 +216,8 @@ ${p.cat === 'quest' ? `<p>This is a quest site. Get within 80 metres of it with 
 <a class="btn" href="/#at-${esc(p.id)}">See it on the map</a>${/^https:\/\//.test(p.site || '') ? ` <a class="btn" href="${esc(p.site)}">Official website</a>` : ''}
 ${st.map(s => `<h2>${esc(s.t)}</h2><p class="meta">${esc(s.when)}</p>${s.p.map(x => `<p>${esc(x)}</p>`).join('')}`).join('')}
 ${(COMMONS[p.id] || []).length ? `<h2>Free photos</h2><p>Open-licence photos of ${esc(p.name)} on Wikimedia Commons:</p><ul>${COMMONS[p.id].map(x => `<li><a href="${esc(x.u)}">${esc(x.t)}</a> by ${esc(x.a)}, <a href="${esc(x.lu)}" rel="license">${esc(x.l)}</a></li>`).join('')}</ul>` : ''}
+<section id="cph" data-place="${esc(p.id)}" data-name="${esc(p.name)}" hidden><h2>Community photos</h2><p class="meta">Photos of ${esc(p.name)} shared by ${NAME} members and checked by our team. <a href="/#at-${esc(p.id)}">Add your own in the app</a>.</p><div class="cph"></div></section>
+<script>${PHOTOS_JS}</script>
 <h2>Getting there</h2><p>${esc(p.name)} is at ${esc(p.addr)} (${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}). <a href="https://www.openstreetmap.org/?mlat=${p.lat}&amp;mlon=${p.lng}#map=17/${p.lat}/${p.lng}">Open in OpenStreetMap</a>. Always check the location, access and opening times on a map before you travel: ${NAME} accepts no responsibility for journeys made without checking first.${p.src === "osm" ? " Location data © OpenStreetMap contributors (ODbL)." : ""}</p>
 <h2>Nearby</h2><ul>${near.map(([q, km]) => `<li><a href="/places/${slug(q)}/">${esc(q.name)}</a>, about ${km < 1 ? Math.round(km * 1000 / 50) * 50 + ' m' : km.toFixed(1) + ' km'} away</li>`).join('')}</ul>`,
     ld: [placeLd(p)],

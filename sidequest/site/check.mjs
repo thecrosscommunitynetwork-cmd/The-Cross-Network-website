@@ -31,6 +31,11 @@ const R = []; const log = (n, ok, info = '') => { R.push([n, ok ? 'PASS' : 'FAIL
 const br = await chromium.launch(); const ctx = await br.newContext();
 // the affiliate script comes from Impact's servers, which this offline check can't reach
 await ctx.route(/impactcdn\.com/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+// the site's API isn't here either: place pages get no community photos, except Mesnes Park, which gets two
+const PIXEL = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+const SAMPLE = [{ u: '/api/file/fAAAAAAAAAAAA', title: 'The lucky shoe', by: 'Sam', t: 2 }, { u: '/api/file/fBBBBBBBBBBBB', title: '', by: '', t: 1 }, { u: 'https://evil.example/x.jpg', title: 'x', by: 'x', t: 0 }];
+await ctx.route(/\/api\/photos\//, r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, photos: r.request().url().endsWith('/api/photos/mesnes') ? SAMPLE : [] }) }));
+await ctx.route(/\/api\/file\//, r => r.fulfill({ status: 200, contentType: 'image/png', body: PIXEL }));
 const links = new Set(); const outside = new Set();
 for (const u of urls) {
   const pg = await ctx.newPage(); const errs = [];
@@ -46,7 +51,7 @@ for (const u of urls) {
     imgsNoAlt: [...document.querySelectorAll('img:not([alt])')].length,
   }));
   let ldOk = true; for (const t of info.ld) { try { const o = JSON.parse(t); if (!o['@context'] || !o['@type']) ldOk = false; } catch { ldOk = false; } }
-  info.links.forEach(l => links.add(l.split('#')[0]));
+  info.links.forEach(l => { if (!l.startsWith('/api/')) links.add(l.split('#')[0]); }); // /api/ files are served by the worker, not this check
   const bad = [res.status() === 200 ? '' : 'status ' + res.status(), info.title.length >= 10 && info.title.length <= 70 ? '' : 'title length ' + info.title.length,
     info.desc.length >= 50 && info.desc.length <= 300 ? '' : 'description length ' + info.desc.length, info.canon === SITE + u ? '' : 'canonical ' + info.canon,
     u === '/' || info.h1 === 1 ? '' : info.h1 + ' h1s', info.og ? '' : 'no social tags', info.lang === 'en-GB' ? '' : 'lang', ldOk && info.ld.length ? '' : 'structured data',
@@ -62,6 +67,11 @@ for (const f of ['/robots.txt', '/sitemap.xml', '/llms.txt', '/manifest.webmanif
   log('heritage stories show their sources', st.includes('Battle of Wigan Lane') && st.includes('Sources: <a href=')); }
 log('ticketmaster affiliate code on every page', ['index.html', 'stories/index.html', 'places/mabs-cross/index.html'].every(f => fs.readFileSync(path.join(DIST, f), 'utf8').includes('utt.impactcdn.com/P-A5746381-251e-4ec2-8f2b-9203920c885a1.js')));
 { const h = fs.readFileSync(path.join(DIST, 'places', 'damhouse', 'index.html'), 'utf8'); log('heritage place links its own website', h.includes('href="https://www.damhouse.net/"') && h.includes('"sameAs"')); }
+{ const pg = await ctx.newPage(); await pg.goto(BASE + '/places/mesnes-park/'); await pg.waitForTimeout(300);
+  const c = await pg.evaluate(() => { const s = document.getElementById('cph'); return { shown: !s.hidden, n: s.querySelectorAll('.cph img').length, alt: s.querySelector('.cph img')?.alt || '' }; });
+  log('place page shows community photos', c.shown && c.n === 2 && c.alt === 'The lucky shoe, shared by Sam', JSON.stringify(c));
+  await pg.goto(BASE + '/places/haigh-hall/'); await pg.waitForTimeout(300);
+  log('place with no photos hides the section', await pg.evaluate(() => document.getElementById('cph').hidden)); await pg.close(); }
 log('missing page gives 404', (await fetch(BASE + '/nope/')).status === 404);
 log('no requests to other sites', !outside.size, [...outside].slice(0, 5).join(' '));
 // the app: map, places and a deep link

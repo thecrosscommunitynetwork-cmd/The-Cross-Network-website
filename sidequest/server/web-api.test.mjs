@@ -747,3 +747,22 @@ test('sign-in reminders: members away 7+ days get one email with an opt-out; not
   assert.equal((await call('POST', '/api/remind', { cookie: mod, body: { id: samId } })).status, 409);
   assert.equal(await remindSweep(env, Date.now() + 30 * 864e5), 1, 'only Ann (now away) is reminded, Sam opted out');
 });
+
+test('a place page can list the approved community photos for that place, and nothing else', async () => {
+  const { env, call } = setup();
+  const put = (path, d, del = 0) => env.DB.prepare('INSERT INTO docs(path,coll,data,t,del,by_user) VALUES(?1,?2,?3,?4,?5,?6)').bind(path, path.split('/')[0], JSON.stringify(d), Date.now(), del, 'u1').run();
+  await put('posts/k1', { kind: 'spotted', place: 'mesnes-park', title: 'The shoe', by: 'Sam', img: '/api/file/fAAAAAAAAAAAA', more: ['/api/file/fBBBBBBBBBBBB', 'https://evil.example/x.jpg'], t: 2 });
+  await put('posts/k2', { kind: 'memory', place: 'haigh-hall', title: 'Other place', by: 'Jo', img: '/api/file/fCCCCCCCCCCCC', t: 3 });
+  await put('posts/k3', { kind: 'memory', place: 'mesnes-park', title: 'Taken down', by: 'Al', img: '/api/file/fDDDDDDDDDDDD', t: 4 }, 1);
+  await put('posts/k4', { kind: 'memory', place: 'mesnes-park', title: 'Story only', by: 'Al', img: '', t: 5 });
+  const r = await call('GET', '/api/photos/mesnes-park', { headers: { origin: '', 'x-magpye': '' } });
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.j.photos.map(x => x.u), ['/api/file/fAAAAAAAAAAAA', '/api/file/fBBBBBBBBBBBB']);
+  assert.equal(r.j.photos[0].by, 'Sam');
+  assert.equal(r.j.photos[0].title, 'The shoe');
+  assert.match(r.r.headers.get('cache-control'), /public/);
+  await put('hpois/secret', { name: 'Hidden' });
+  await put('posts/k5', { kind: 'memory', place: 'secret', title: 'x', by: 'Al', img: '/api/file/fEEEEEEEEEEEE', t: 6 });
+  assert.deepEqual((await call('GET', '/api/photos/secret')).j.photos, []);
+  assert.equal((await call('GET', '/api/photos/bad%20id')).status, 400);
+});

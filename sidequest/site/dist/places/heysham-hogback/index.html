@@ -35,6 +35,8 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.08;margin:32px 0 8px;text-wrap:b
 .btn{display:inline-block;background:var(--acc);color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none;margin:12px 0}
 ul.cards{list-style:none;padding:0;display:grid;gap:12px}ul.cards li{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 ul.cards a{font-weight:700;font-size:18px}nav.crumbs{font-size:15px;margin-top:20px}
+
+.cph{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:10px 0}.cph a{position:relative;display:block}.cph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;background:#eee}.cph span{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:1px 6px;border-radius:6px}
 p.warn{background:#fff4d6;border:1px solid #e6b84c;color:#4d3800;border-radius:12px;padding:12px 14px}
 table.rec{border-collapse:collapse;width:100%;margin:8px 0 12px}table.rec th,table.rec td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}table.rec th{width:38%;font-weight:600}
 footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;padding-bottom:40px;color:var(--mut);font-size:15px}
@@ -55,6 +57,8 @@ footer a{display:inline-block;margin-right:14px;padding:8px 0}nav.crumbs a{displ
 <a class="btn" href="/#at-r-hogback">See it on the map</a>
 
 
+<section id="cph" data-place="r-hogback" data-name="Heysham hogback" hidden><h2>Community photos</h2><p class="meta">Photos of Heysham hogback shared by The Magpye Map members and checked by our team. <a href="/#at-r-hogback">Add your own in the app</a>.</p><div class="cph"></div></section>
+<script>(()=>{const s=document.getElementById('cph');if(!s||!window.fetch)return;fetch('/api/photos/'+encodeURIComponent(s.dataset.place)).then(r=>r.ok?r.json():null).then(j=>{const g=s.querySelector('.cph');(j&&Array.isArray(j.photos)?j.photos:[]).forEach(x=>{if(!/^\/api\/file\/f[A-Za-z0-9]{10,20}$/.test(x.u))return;const a=document.createElement('a'),i=document.createElement('img');a.href=x.u;i.src=x.u;i.loading='lazy';i.decoding='async';i.alt=(x.title||'Photo of '+s.dataset.name)+(x.by?', shared by '+x.by:'');a.append(i);if(x.by){const c=document.createElement('span');c.textContent=x.by;a.append(c)}g.append(a)});if(g.children.length)s.hidden=false}).catch(()=>{})})()</script>
 <h2>Getting there</h2><p>Heysham hogback is at St Peter&#39;s Church, Heysham, Lancashire (54.0474, -2.9019). <a href="https://www.openstreetmap.org/?mlat=54.0474&amp;mlon=-2.9019#map=17/54.0474/-2.9019">Open in OpenStreetMap</a>. Always check the location, access and opening times on a map before you travel: The Magpye Map accepts no responsibility for journeys made without checking first.</p>
 <h2>Nearby</h2><ul><li><a href="/places/st-patricks-chapel-heysham/">St Patrick&#39;s Chapel, Heysham</a>, about 50 m away</li><li><a href="/places/midland-hotel-morecambe/">Midland Hotel, Morecambe</a>, about 3.3 km away</li><li><a href="/places/morecambe-winter-gardens/">Morecambe Winter Gardens</a>, about 3.4 km away</li></ul>
 </main>

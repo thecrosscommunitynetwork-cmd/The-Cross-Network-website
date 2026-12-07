@@ -816,6 +816,27 @@ async function listEvents(req, env, url) {
   return json({ ok: true, events: list, sources });
 }
 
+// ---------- community photos for one place, for the public place pages ----------
+// Only approved posts live in posts/ (a take-down deletes them), and posts/ is already readable by everyone
+// through /api/sync. This returns just the photos for one place, newest first, with the first name the
+// member chose to show. Places on hidden layers return nothing. Only our own stored files are listed.
+const PLACE_ID_RE = /^[A-Za-z0-9_.-]{1,60}$/, PLACE_PHOTOS_MAX = 24;
+async function placePhotos(env, id) {
+  if (!PLACE_ID_RE.test(id)) return fail(400, 'Unknown place.');
+  const headers = { 'cache-control': 'public, max-age=300' };
+  if (await readDoc(env, 'hpois/' + id)) return json({ ok: true, photos: [] }, 200, headers);
+  const { results = [] } = await env.DB.prepare("SELECT data FROM docs WHERE coll='posts' AND del=0 AND json_extract(data,'$.place')=?1 ORDER BY t DESC LIMIT 100").bind(id).all();
+  const photos = [];
+  for (const r of results) {
+    const o = JSON.parse(r.data || 'null');
+    if (!o) continue;
+    for (const u of [o.img, ...(Array.isArray(o.more) ? o.more : [])]) {
+      if (typeof u === 'string' && FILE_URL.test(u) && photos.length < PLACE_PHOTOS_MAX) photos.push({ u, title: str(o.title, 120), by: str(o.by, 20), t: +o.t || 0 });
+    }
+  }
+  return json({ ok: true, photos }, 200, headers);
+}
+
 // ---------- public calendar feeds: passed through untouched (cached), the visitor's browser reads them ----------
 // Only these feeds are allowed, so this can't be used to fetch anything else.
 export const FEEDS = {
@@ -858,7 +879,7 @@ export async function handleApi(req, env, ctx) {
   if (!env.DB) return fail(503, 'The database isn\'t connected yet.');
   let net = null;
   try {
-    if (!(method === 'GET' && /^\/api\/(file|feed)\//.test(p)) && p !== '/api/stripe/webhook') net = await netOf(req, env);
+    if (!(method === 'GET' && /^\/api\/(file|feed|photos)\//.test(p)) && p !== '/api/stripe/webhook') net = await netOf(req, env);
     const res = await route(req, env, url, p, method, net, ctx);
     if (net && net.newDev && !res.headers.has('set-cookie')) res.headers.append('set-cookie', `${DEVICE}=${net.dev}; Path=/; Max-Age=${DEVICE_MAX_AGE}; HttpOnly; Secure; SameSite=Lax`);
     return res;
@@ -874,6 +895,7 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'GET' && p.startsWith('/api/file/')) return getFile(env, p.slice(10));
     if (method === 'GET' && p === '/api/events') return listEvents(req, env, url);
     if (method === 'GET' && p.startsWith('/api/feed/')) return feed(env, p.slice(10));
+    if (method === 'GET' && p.startsWith('/api/photos/')) { let id = ''; try { id = decodeURIComponent(p.slice(12)); } catch { id = ''; } return placePhotos(env, id); }
     if (method === 'POST' && p === '/api/stripe/webhook') return stripeWebhook(req, env);
     if (method !== 'GET' && !sameOrigin(req)) return fail(403, 'Request refused.');
     const me = await whoAmI(req, env);
