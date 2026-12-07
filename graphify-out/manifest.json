@@ -4278,9 +4278,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-06/queue.json": {
-    "mtime": 1796665259.8471427,
-    "seen": 1796667410.511681,
-    "ast_hash": "0c7e3b89f0bc503db3309c917581e6fc",
+    "mtime": 1796677066.6974096,
+    "seen": 1796686403.2748497,
+    "ast_hash": "80a52bef9b782a90f45e42c0769a58f2",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-06/upload.mjs": {
@@ -4647,6 +4647,354 @@
     "mtime": 1796666165.2961285,
     "seen": 1796667410.5193646,
     "ast_hash": "fea173d67c5cad0bf2dc5b15ad74259e",
+    "semantic_hash": ""
+  },
+  "tccn/content/faqs.json": {
+    "mtime": 1796685519.4840405,
+    "seen": 1796686403.275164,
+    "ast_hash": "d0a51f6bca817f87e19a27f07ca14579",
+    "semantic_hash": ""
+  },
+  "tccn/site/app.js": {
+    "mtime": 1796686015.6966846,
+    "seen": 1796686403.275166,
+    "ast_hash": "4e32f946d1af2b20e4e8096856dfab8b",
+    "semantic_hash": ""
+  },
+  "tccn/site/build.mjs": {
+    "mtime": 1796685901.4406805,
+    "seen": 1796686403.2751675,
+    "ast_hash": "07b775e723ac2453eb55a20abbfc83d0",
+    "semantic_hash": ""
+  },
+  "tccn/site/check.mjs": {
+    "mtime": 1796686331.7601712,
+    "seen": 1796686403.2751694,
+    "ast_hash": "e73d426fa50d59bfcf2745dc44ab0657",
+    "semantic_hash": ""
+  },
+  "tccn/site/deploy.mjs": {
+    "mtime": 1796686045.3486857,
+    "seen": 1796686403.2751703,
+    "ast_hash": "7ba51b985ad3fe3f2506c82b3ad5fa53",
+    "semantic_hash": ""
+  },
+  "tccn/site/lib.mjs": {
+    "mtime": 1796686216.2999165,
+    "seen": 1796686403.2751718,
+    "ast_hash": "d040530da0ba16bc93e0019940530fa0",
+    "semantic_hash": ""
+  },
+  "tccn/site/pages-main.mjs": {
+    "mtime": 1796686221.8591018,
+    "seen": 1796686403.2751734,
+    "ast_hash": "61cf16a122540087568bc2dcbbf4100f",
+    "semantic_hash": ""
+  },
+  "tccn/site/pages-services.mjs": {
+    "mtime": 1796686216.3005972,
+    "seen": 1796686403.2751746,
+    "ast_hash": "2b85657b3620a18cd70bddf7bb04d631",
+    "semantic_hash": ""
+  },
+  "tccn/site/serve.mjs": {
+    "mtime": 1796686052.332686,
+    "seen": 1796686403.2751756,
+    "ast_hash": "c7d29b8ce83665f0b99cfc29e31a62e5",
+    "semantic_hash": ""
+  },
+  "tccn/site/style.css": {
+    "mtime": 1796686349.1632893,
+    "seen": 1796686403.275177,
+    "ast_hash": "66be767907b121f57d2a660a01808b8a",
+    "semantic_hash": ""
+  },
+  "tccn/README.md": {
+    "mtime": 1796686392.9926982,
+    "seen": 1796686403.280491,
+    "ast_hash": "1fa98957fee189f877c5ce37ad70c3b1",
+    "semantic_hash": ""
+  },
+  "tccn/content/journal/community-support-dog-haigh-hall-gates-huts-opening.md": {
+    "mtime": 1796685562.4246686,
+    "seen": 1796686403.2804923,
+    "ast_hash": "1f3f1f2e3d7fded01f7b6e366be0b5a2",
+    "semantic_hash": ""
+  },
+  "tccn/content/journal/drone-mapping-explained.md": {
+    "mtime": 1796685603.33267,
+    "seen": 1796686403.2804933,
+    "ast_hash": "9d0e2f3d7c0f5f230294dc77dbbdaff4",
+    "semantic_hash": ""
+  },
+  "tccn/content/journal/drone-roof-survey-guide.md": {
+    "mtime": 1796685558.9286683,
+    "seen": 1796686403.2804945,
+    "ast_hash": "d92482fe3dcce4bc52362d3b29ad2ec3",
+    "semantic_hash": ""
+  },
+  "tccn/content/journal/one-year-in-and-were-only-just-getting-started.md": {
+    "mtime": 1796685579.4726691,
+    "seen": 1796686403.2804956,
+    "ast_hash": "b9d97c5adf0e43e05d90bbd5a5c90c7a",
+    "semantic_hash": ""
+  },
+  "tccn/content/legal/cookies-lovable-original.html": {
+    "mtime": 1796685538.7749505,
+    "seen": 1796686403.2804968,
+    "ast_hash": "60955938909dd1f4f1f56a64fd8583e1",
+    "semantic_hash": ""
+  },
+  "tccn/content/legal/cookies.html": {
+    "mtime": 1796685538.795171,
+    "seen": 1796686403.280498,
+    "ast_hash": "b117549a73ad1e1b3b08b7a910d0b324",
+    "semantic_hash": ""
+  },
+  "tccn/content/legal/privacy-lovable-original.html": {
+    "mtime": 1796685538.7725923,
+    "seen": 1796686403.280499,
+    "ast_hash": "aabf36095c3d4e8496b5bef42f2ac410",
+    "semantic_hash": ""
+  },
+  "tccn/content/legal/privacy.html": {
+    "mtime": 1796685546.28135,
+    "seen": 1796686403.2805,
+    "ast_hash": "7a070cfa24d8b766fe1c286848774075",
+    "semantic_hash": ""
+  },
+  "tccn/assets/ccn-logo.webp": {
+    "mtime": 1796685633.3403232,
+    "seen": 1796686403.2845657,
+    "ast_hash": "fea173d67c5cad0bf2dc5b15ad74259e",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-github/courses.jpg": {
+    "mtime": 1796679611.0927942,
+    "seen": 1796686403.2845674,
+    "ast_hash": "089fe5efacf7c2a7ed8982b4db2fa442",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-github/drone-aerial.jpg": {
+    "mtime": 1796679611.0948164,
+    "seen": 1796686403.2845683,
+    "ast_hash": "64e230d95f970273b87c85b4f80a33d0",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-github/drone-pilot.jpg": {
+    "mtime": 1796679611.0718763,
+    "seen": 1796686403.2845697,
+    "ast_hash": "b58a0cabfebe1fa5cfb3f005df799673",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-github/drone-rooftop.jpg": {
+    "mtime": 1796679611.0661907,
+    "seen": 1796686403.284571,
+    "ast_hash": "49e63d546552e4c98176e765f801fe26",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-github/hero.jpg": {
+    "mtime": 1796679611.0759997,
+    "seen": 1796686403.2845726,
+    "ast_hash": "ff5bfc17e772b810b0f4093d9869b6b3",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-github/hero.webp": {
+    "mtime": 1796679611.0780568,
+    "seen": 1796686403.284574,
+    "ast_hash": "892d9c80474af65a065cb325a5ba0dba",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-github/logo.jpeg": {
+    "mtime": 1796679611.0835948,
+    "seen": 1796686403.284575,
+    "ast_hash": "cfb29c4d00f7aa85f8137406d1d2206a",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-github/logo.webp": {
+    "mtime": 1796679611.079785,
+    "seen": 1796686403.2845757,
+    "ast_hash": "7102b9fbc46d7916b364fd954362dea5",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-github/og-default.jpg": {
+    "mtime": 1796679611.087186,
+    "seen": 1796686403.2845767,
+    "ast_hash": "eb38c0e222ff03e81db0ff958d7bfd0a",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-github/services-design.jpg": {
+    "mtime": 1796679611.0702784,
+    "seen": 1796686403.284578,
+    "ast_hash": "9a54d10ece38e2972089d4601ab3f448",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-github/services-inspection.jpg": {
+    "mtime": 1796679611.0909564,
+    "seen": 1796686403.284579,
+    "ast_hash": "b4e5646bd143634b954b864212404b2a",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-github/site-sketch-1.jpeg": {
+    "mtime": 1796679611.0889978,
+    "seen": 1796686403.2845805,
+    "ast_hash": "9f94e4ece02541f68677646a94ec44bc",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-github/site-sketch-2.jpeg": {
+    "mtime": 1796679611.0815153,
+    "seen": 1796686403.2845814,
+    "ast_hash": "0787eea61d3845d3c0c3eb201c1cd1c9",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-github/site-sketch-3.jpeg": {
+    "mtime": 1796679611.0684135,
+    "seen": 1796686403.2845826,
+    "ast_hash": "4a0cead3430c3f0c352a3f9911a2f046",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-github/techmates-poster.jpeg": {
+    "mtime": 1796679611.0854428,
+    "seen": 1796686403.2845836,
+    "ast_hash": "cf3803304dd1d72c83b266f9df36d6f4",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-github/therapy-dog.jpg": {
+    "mtime": 1796679611.073892,
+    "seen": 1796686403.284585,
+    "ast_hash": "b16f6b9579f53974629a33f6cb005d83",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-lovable/c-ste-handyman-print.jpeg": {
+    "mtime": 1796679523.0880983,
+    "seen": 1796686403.2845862,
+    "ast_hash": "7bafa60531237f4328eb169aff7decc3",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-lovable/c-ste-print-workshop.jpeg": {
+    "mtime": 1796679523.8720984,
+    "seen": 1796686403.2845876,
+    "ast_hash": "d6aa330c3bc94fb7e6442aa11e2743c9",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-lovable/community-support-dog-haigh-hall.jpeg": {
+    "mtime": 1796679524.6840985,
+    "seen": 1796686403.2845886,
+    "ast_hash": "18451cde8c12c54adf32373d5962f2ce",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-lovable/elise-wildoria-happy-customer.jpeg": {
+    "mtime": 1796679525.0960984,
+    "seen": 1796686403.2845898,
+    "ast_hash": "6b99eb4cbc06108a3ad114ee135e9aab",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-lovable/growth-company.png": {
+    "mtime": 1796679525.43338,
+    "seen": 1796686403.2845905,
+    "ast_hash": "5e294f5b546e4a04e9559bd10b3b0e41",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-lovable/hailstone-holistics.png": {
+    "mtime": 1796679526.0440984,
+    "seen": 1796686403.2845917,
+    "ast_hash": "148db4f4289290ef903a9c86ab98952c",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-lovable/project-independence-veterans.png": {
+    "mtime": 1796679526.4080985,
+    "seen": 1796686403.2845929,
+    "ast_hash": "2465a12627cd9ad1f44a3c8b8703ef73",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-lovable/project-independence.jpeg": {
+    "mtime": 1796679526.9000986,
+    "seen": 1796686403.2845936,
+    "ast_hash": "a555e1ad87624c1d8fe183a0d8409d08",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-lovable/snakes-lions.png": {
+    "mtime": 1796679527.3360984,
+    "seen": 1796686403.2845948,
+    "ast_hash": "9b152d095dfc9b0f4af579ce8bf5ceba",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-lovable/tccn-print-work-2533.jpeg": {
+    "mtime": 1796679527.7760985,
+    "seen": 1796686403.2845957,
+    "ast_hash": "12131aab378a7c72cc7bf0302fcc44c9",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-lovable/techmates-hindley-poster.jpeg": {
+    "mtime": 1796679528.4800985,
+    "seen": 1796686403.284597,
+    "ast_hash": "7a3b261407fafb66d8ca81d4ac8c9a38",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-lovable/the-girls-club.png": {
+    "mtime": 1796679528.9699259,
+    "seen": 1796686403.2845984,
+    "ast_hash": "2c119c6cbb79ca7d03067e70ddd6f335",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-lovable/the-wigan.png": {
+    "mtime": 1796679529.4400985,
+    "seen": 1796686403.284599,
+    "ast_hash": "2b342f96357a3c806c33b7d7305a9e6c",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-lovable/therapy-dog-tower.jpg": {
+    "mtime": 1796679529.9320986,
+    "seen": 1796686403.2846003,
+    "ast_hash": "8925f2d068d3bb1d32d8ede6f42fd15e",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-lovable/thrive-cic.png": {
+    "mtime": 1796679530.376675,
+    "seen": 1796686403.2846014,
+    "ast_hash": "c3ac43e8758c90314b8a6f9d8af800cd",
+    "semantic_hash": ""
+  },
+  "tccn/assets/from-lovable/wigan-council.png": {
+    "mtime": 1796679530.6743712,
+    "seen": 1796686403.2846024,
+    "ast_hash": "75ec50b956b165fca218365fdc45b8a4",
+    "semantic_hash": ""
+  },
+  "tccn/assets/maggie.webp": {
+    "mtime": 1796685633.432671,
+    "seen": 1796686403.2846034,
+    "ast_hash": "59ab87a1e76b77ea28a31c8596a76ddd",
+    "semantic_hash": ""
+  },
+  "tccn/assets/portfolio/tote-adhd.jpg": {
+    "mtime": 1796685497.7397664,
+    "seen": 1796686403.284604,
+    "ast_hash": "375968867f31a784c02b3836db15c10a",
+    "semantic_hash": ""
+  },
+  "tccn/assets/portfolio/tote-coffee-in-hand.jpg": {
+    "mtime": 1796685497.7341664,
+    "seen": 1796686403.284605,
+    "ast_hash": "71e24743a8115296568b01de5ca9b543",
+    "semantic_hash": ""
+  },
+  "tccn/assets/portfolio/tote-emotional-baggage.jpg": {
+    "mtime": 1796685497.7372231,
+    "seen": 1796686403.2846057,
+    "ast_hash": "d1c0090251e6b1125b2ca1f053a1132b",
+    "semantic_hash": ""
+  },
+  "tccn/assets/portfolio/tote-im-fine.jpg": {
+    "mtime": 1796685497.738486,
+    "seen": 1796686403.2846067,
+    "ast_hash": "43d162bc4d27549aedeff8b7f24a4b1d",
+    "semantic_hash": ""
+  },
+  "tccn/assets/portfolio/tote-mum-heart.jpg": {
+    "mtime": 1796685497.7359343,
+    "seen": 1796686403.2846074,
+    "ast_hash": "0169cd6ec26856aa71961ffc250fd9e7",
     "semantic_hash": ""
   },
   "package-lock.json": {

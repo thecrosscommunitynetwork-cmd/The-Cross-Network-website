@@ -1,0 +1,190 @@
+// Service pages: drone, web design, media, design & print, courses.
+import { esc, icon, img, hero, btn, waBtn, ctaBand, faqBlock, faqLd, crumbs, EMAIL } from './lib.mjs';
+
+const card = (h, p, list = [], note = '') => `<article class="card"><h3>${h}</h3><p>${p}</p>${list.length ? `<ul class="ticks">${list.map(x => `<li>${icon('check')}${x}</li>`).join('')}</ul>` : ''}${note ? `<p class="note">${note}</p>` : ''}</article>`;
+const quick = (h, p) => `<section class="sec alt"><div class="wrap narrow"><p class="eyebrow">In short</p><h2>${h}</h2><p class="lead">${p}</p></div></section>`;
+const impact = (h, p, link = ['/about', 'See where the money goes']) => `<section class="sec"><div class="wrap split"><div><p class="eyebrow">Community impact</p><h2>${h}</h2><p>${p}</p>${btn(link[0], link[1], 'ghost')}</div>
+<ul class="stack">${['Digital skills & TechMates sessions', 'SEND, carer & wellbeing projects', 'Veteran and mental health support', 'Wigan heritage recording'].map(x => `<li>${icon('heart')}${x}</li>`).join('')}</ul></div></section>`;
+
+// ---------------- Drone
+export const DRONE_PRICES = {
+  offer: { title: 'Terraced roof check', price: 99, was: 129, badge: 'Christmas & New Year sale' },
+  core: [['Semi-detached property', 175], ['Detached / large property', 220], ['Land surveys', 349]],
+  commercial: [['Commercial roof inspection imagery', 295, ''], ['Industrial property documentation', 395, ''], ['Small-site mapping', 450, ''], ['Medium-site mapping', 750, ''], ['Large-site mapping', 1250, ''], ['3D photogrammetry modelling', 450, ''], ['Heritage documentation', 350, ''], ['Construction progress monitoring', 250, 'per visit']],
+  repeat: [['Construction progress monitoring', 'From £450', 'per month', 'Starting package with two scheduled visits, aerial photographs and progress comparison.'], ['Heritage preservation contracts', '£500–£1,500', 'per project', 'Historic buildings, industrial remains, churches, mills and archaeological documentation.'], ['Landowner mapping agreements', '£350–£750', 'per visit', 'Repeat mapping, land documentation and visual change monitoring.']],
+};
+const gbp = n => '£' + n.toLocaleString('en-GB');
+
+function estimator() {
+  const opts = [['terraced', 'Terraced house roof check', DRONE_PRICES.offer.price], ...DRONE_PRICES.core.map(([t, p]) => [t.toLowerCase().replace(/[^a-z]+/g, '-'), t, p]), ...DRONE_PRICES.commercial.map(([t, p, c]) => [t.toLowerCase().replace(/[^a-z0-9]+/g, '-'), t + (c ? ` (${c})` : ''), p])];
+  return `<section class="sec alt" id="estimate"><div class="wrap split">
+<div><p class="eyebrow">Price guide</p><h2>Work out a starting price</h2><p>Pick the job and how far it is from Wigan. You’ll see the starting price straight away, and you can send the details to us on WhatsApp in one tap.</p>
+<p class="note">Starting prices only. Your final price depends on the site, access, visits and deliverables, and is confirmed in your quote before any work begins.</p></div>
+<form class="est" data-est novalidate>
+<label>What do you need?<select name="job">${opts.map(([v, t, p]) => `<option value="${v}" data-p="${p}">${esc(t)}</option>`).join('')}</select></label>
+<label>Roughly how far from Wigan town centre?<select name="miles"><option value="0">Within 10 miles (travel included)</option><option value="1">More than 10 miles</option></select></label>
+<label>Postcode or area (optional)<input name="where" autocomplete="postal-code" maxlength="40" placeholder="e.g. WN1 or Leigh"></label>
+<output class="est-out" aria-live="polite"><span>Starting from</span><b data-est-price>£99</b><small data-est-note>Travel within 10 miles of Wigan is included.</small></output>
+<button class="btn" type="submit">${icon('chat')} Send this to us on WhatsApp</button>
+</form></div></section>`;
+}
+
+export function dronePage(faqs) {
+  const P = DRONE_PRICES;
+  const body = hero({
+    eyebrow: 'Drone & aerial services', trail: [[null, 'Drone Services']],
+    h1: 'Drone & aerial services across Wigan & the North West',
+    lead: 'Aerial photography, video, roof checks, mapping and heritage documentation for homes, land, businesses and community projects. Flown responsibly from our base in Wigan.',
+    ctas: btn('#estimate', 'Get a starting price') + waBtn('Book on WhatsApp', 'Hi TCCN, I’d like to book some drone work.'),
+    image: 'drone-aerial', alt: 'Aerial drone photograph of land near Wigan, Greater Manchester',
+  }) + `
+<section class="trust"><div class="wrap">${['Flown responsibly, within CAA rules', 'Insured for commercial work', 'Quick, clear replies', 'A Community Interest Company'].map(t => `<span>${icon('shield')}${t}</span>`).join('')}</div></section>
+<section class="sec"><div class="wrap"><p class="eyebrow">What we do</p><h2>Aerial work for property, land, heritage and projects</h2>
+<div class="grid3">
+${card('Roof inspections & visual assessments', 'A clear view of roofs and hard-to-reach areas, with no scaffolding or cherry picker needed.', ['Roof condition checks', 'Gutters, rooflines and chimneys', 'Before and after work photos'], 'These are visual aerial assessments. They don’t replace a structural, engineering or specialist inspection where one is needed.')}
+${card('Aerial photography', 'Properties, businesses, land, events and community projects, from angles you can’t get on the ground.', ['Property & business imagery', 'Land and landscapes', 'Events and promotional material'])}
+${card('Aerial videography', 'Drone video made to look good, not just to prove we flew.', ['Promotional campaigns', 'Property marketing', 'Social and digital content'])}
+${card('Heritage documentation', 'A visual record of historic buildings, monuments, industrial heritage and landscapes for research, education and the future.', ['Historic buildings & monuments', 'Industrial heritage', 'Sites of local importance'])}
+${card('Archaeology & landscape', 'Imagery that supports archaeological projects, landscape features and site records.', ['Site documentation', 'Research imagery', 'Project monitoring'], 'Drone imagery supports archaeological work. On its own it isn’t an authoritative archaeological assessment.')}
+${card('Woodland, land & construction', 'Visual survey imagery of woodland, fields, estates and building sites, including change over time.', ['Estates and large land parcels', 'Construction progress', 'Before and after records'], 'This is visual survey imagery, not a certified or statutory survey.')}
+</div></div></section>
+<section class="sec alt" id="prices"><div class="wrap"><p class="eyebrow">Prices</p><h2>Clear starting prices</h2>
+<div class="prices">
+<article class="price hot"><p class="tag">${P.offer.badge}</p><h3>${P.offer.title}</h3><p class="amt"><b>${gbp(P.offer.price)}</b> <s>${gbp(P.offer.was)}</s></p><p>Clear aerial photos of your roof, chimney, gutters and slates to show your roofer, landlord or insurer.</p>${waBtn('Book on WhatsApp', 'Hi TCCN, I’d like to book the terraced roof check.', '')}</article>
+${P.core.map(([t, p]) => `<article class="price"><h3>${t}</h3><p class="amt"><small>From</small> <b>${gbp(p)}</b></p></article>`).join('')}
+</div>
+<div class="tables">
+<div><h3>Commercial & specialist</h3><table class="pt"><tbody>${P.commercial.map(([t, p, c]) => `<tr><th scope="row">${t}</th><td>From ${gbp(p)}${c ? ` ${c}` : ''}</td></tr>`).join('')}</tbody></table></div>
+<div><h3>Repeat work & agreements</h3><table class="pt"><tbody>${P.repeat.map(([t, p, c, d]) => `<tr><th scope="row">${t}<small>${d}</small></th><td>${p} ${c}</td></tr>`).join('')}</tbody></table></div>
+</div>
+<p class="note">Travel up to 10 miles from Wigan is included. Further afield costs extra, so ask when booking. We also take on filming, photography, editing and hyperlapse work. Infrared services are coming later.</p>
+</div></section>
+${estimator()}
+<section class="sec"><div class="wrap"><p class="eyebrow">Why aerial imaging?</p><h2>A camera where a ladder can’t go</h2>
+<div class="grid3 mini">${[['Access difficult areas', 'Roofs, towers, steep land and awkward corners, viewed safely.'], ['A different perspective', 'Context and scale you can’t get from the ground.'], ['Detailed documentation', 'High-resolution stills and video to file, share and revisit.'], ['Efficient coverage', 'Large sites covered quickly in a single visit.'], ['Before-and-after records', 'Repeat flights to compare across weeks, months or seasons.'], ['Material that lands', 'Strong enough for reports, websites, funding bids and socials.']].map(([h, p]) => `<div><h3>${icon('spark')}${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>
+<section class="sec alt"><div class="wrap"><p class="eyebrow">Our aerial work</p><h2>Our own imagery, never stock</h2>
+<div class="gallery" data-gallery>${[['drone-aerial', 'Aerial photography over land near Wigan'], ['drone-rooftop', 'Drone view of a residential roof in Wigan'], ['drone-pilot', 'Drone pilot preparing a flight in Greater Manchester'], ['site-sketch-1', 'Aerial line drawing site study'], ['site-sketch-2', 'Aerial line drawing site study'], ['site-sketch-3', 'Aerial line drawing site study']].map(([n, a]) => `<button type="button" class="g-it" data-full="/img/${n}.webp" aria-label="View larger: ${esc(a)}">${img(n, a)}</button>`).join('')}</div>
+<p class="note">Site planning: we turn drone captures into clean line studies for sketching out land use, access routes and building placement.</p></div></section>
+<section class="sec"><div class="wrap split"><div><p class="eyebrow">Coverage</p><h2>Based in Wigan. Working across the North West.</h2><p>We fly regularly around Wigan and travel across Greater Manchester, Lancashire, Merseyside and Cheshire for the right project. Tell us where you are and we’ll be straight with you about whether it works.</p>
+<p><b>Who we help:</b> homeowners, landowners, businesses, property professionals, construction companies, heritage organisations, archaeological projects, community groups, charities, event organisers, estate managers, developers and marketing teams.</p></div>
+<ul class="stack">${['Drone operations follow aviation rules and airspace restrictions', 'Every location is checked before we commit', 'Weather can affect when, and whether, we fly', 'If you need a qualified surveyor or engineer, we’ll say so'].map(x => `<li>${icon('check')}${x}</li>`).join('')}</ul></div></section>
+${faqBlock(faqs, 'Drone services: questions & answers')}
+${ctaBand('Have a project that could use aerial imagery?', 'Roof checks, land, heritage sites, photography or video: tell us what you need.')}`;
+  return {
+    path: '/drone-services', title: 'Drone & Aerial Services in Wigan', image: 'drone-aerial',
+    desc: 'Drone roof checks from £99, aerial photography, video, mapping and heritage documentation across Wigan, Greater Manchester and the North West. A Wigan Community Interest Company.',
+    body, ld: [faqLd(faqs), crumbs([['/drone-services', 'Drone Services']]), { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Drone and aerial photography services', provider: { '@id': 'https://thecrossnetwork.co.uk/#org' }, areaServed: 'North West England', offers: { '@type': 'Offer', price: String(P.offer.price), priceCurrency: 'GBP', description: P.offer.title } }],
+  };
+}
+
+// ---------------- Web design
+export function webPage(faqs) {
+  const body = hero({
+    eyebrow: 'Web & digital', trail: [[null, 'Web Design']], h1: 'Bespoke web design in Wigan',
+    lead: 'Hand-built websites, local SEO and branding for businesses, charities and community groups across Wigan and the North West, built by a Community Interest Company.',
+    ctas: btn('/contact?s=web', 'Get a website quote') + waBtn('WhatsApp us', 'Hi TCCN, I’d like a quote for a website.'),
+    image: 'services-design', alt: 'Bespoke web design and brand artwork being produced in Wigan',
+  }) + `
+<section class="sec"><div class="wrap"><p class="eyebrow">What we build</p><h2>We start with a conversation, not a template</h2><p class="lead">You get a site that loads fast, reads well on a phone and is set up to be found by people searching in Wigan.</p>
+<div class="grid3">
+${card('Bespoke design & build', 'Hand-built around your business, not a drag-and-drop template with your logo dropped in. Fast, accessible and easy to update.')}
+${card('Local SEO for Wigan', 'Structured data, clean page titles, service-area pages and Google Business Profile setup so people nearby actually find you.')}
+${card('Mobile-first & accessible', 'Most visitors are on a phone. Every build is responsive, keyboard-friendly and checked for contrast and readability.')}
+${card('Shops, bookings & forms', 'Take payments, bookings, enquiries and newsletter sign-ups, connected to the tools you already use.')}
+${card('Branding & digital media', 'Logos, brand kits, social templates, photography and video to match the site, all made in-house in Wigan.')}
+${card('Hosting, care & updates', 'Hosting, backups, security updates and content changes, with a real person to talk to when something needs doing.')}
+</div></div></section>
+<section class="sec alt"><div class="wrap"><p class="eyebrow">How it works</p><h2>From first chat to launch</h2>
+<ol class="steps">${[['Chat', 'We talk through what you need, who it’s for and what you want people to do.'], ['Fixed quote', 'A clear, fixed price before any work starts. 50% deposit to begin.'], ['Design & build', 'Usually 3–5 weeks for a brochure site. You see progress as we go.'], ['Launch & care', 'We go live, set up search tools and stay on hand for updates.']].map(([h, p], i) => `<li><span>${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></div></section>
+${impact('Your website helps fund local projects', 'TCCN is a Community Interest Company with an asset lock, so the surplus from every website is reinvested locally: digital skills sessions, SEND and youth workshops, mental health and veteran support, and heritage projects across the Wigan borough.')}
+${quick('Web design in Wigan: the quick answer', 'TCCN (The Cross Community Network CIC) designs and builds bespoke websites for businesses, charities and community groups in Wigan, Greater Manchester and the North West. Services include custom design and build, mobile-first layouts, local SEO, branding, e-commerce and booking, plus hosting and care.')}
+${faqBlock(faqs, 'Web design: questions & answers')}
+${ctaBand('Tell us about your website', 'We’ll reply with a fixed quote. Free, with no obligation.')}`;
+  return { path: '/web-design', title: 'Web Design in Wigan', image: 'services-design', desc: 'Bespoke, fast, mobile-first websites with local SEO for Wigan businesses, charities and community groups. Fixed quotes from a Wigan Community Interest Company.', body, ld: [faqLd(faqs), crumbs([['/web-design', 'Web Design']])] };
+}
+
+// ---------------- Media
+export function mediaPage(faqs) {
+  const body = hero({
+    eyebrow: 'Media production', trail: [[null, 'Media']], h1: 'Media production in Wigan',
+    lead: 'Filming, editing, photography, podcasting and storytelling for businesses, community groups and heritage projects across Wigan and the North West.',
+    ctas: btn('/contact?s=media', 'Get a quote') + waBtn('WhatsApp us', 'Hi TCCN, I’d like to talk about some filming or photography.'),
+    image: 'hero', alt: 'The Cross Community Network team at work in Wigan',
+  }) + `
+<section class="sec"><div class="wrap"><p class="eyebrow">What we produce</p><h2>Stories told properly</h2><div class="grid3">
+${card('Video production & filming', 'Promos, case-study films, event coverage and documentary work, scripted, filmed and edited end to end.')}
+${card('Photography', 'Commercial, product, portrait, event and heritage photography, ready for web and print.')}
+${card('Podcasting', 'Recording, editing, artwork and distribution for business and community podcasts.')}
+${card('Editing & post-production', 'Colour, sound, subtitles, motion graphics and social cut-downs in every format you need.')}
+${card('Heritage & community storytelling', 'Archive-led films and photo essays capturing Wigan’s people, places and history.')}
+${card('Social content packages', 'Monthly shoots giving you a steady stream of reels, stills and captions.')}
+</div></div></section>
+${impact('How media work funds local projects', 'Every commercial shoot is priced fairly, and the surplus goes into community work: inclusive workshops, SEND and carer projects, mental health and veteran support, and heritage recording across the Wigan borough.')}
+${quick('Media services in Wigan: the quick answer', 'TCCN (The Cross Community Network CIC) is a Wigan-based media producer offering photography, video, filming, editing, podcasting and storytelling for businesses, community groups and heritage projects across Greater Manchester and the North West. Profits are reinvested in community projects.')}
+${faqBlock(faqs, 'Media: questions & answers')}
+${ctaBand()}`;
+  return { path: '/media', title: 'Media Production in Wigan', image: 'hero', desc: 'Video production, photography, podcasting and editing for businesses, charities and heritage projects in Wigan and the North West.', body, ld: [faqLd(faqs), crumbs([['/media', 'Media']])] };
+}
+
+// ---------------- Design & print
+const PORTFOLIO = [
+  ['tote-coffee-in-hand', 'Yellow tote bag printed with “Coffee in hand, chaos in tote”', 'Totes'],
+  ['tote-mum-heart', 'Yellow tote bag with a floral heart and “Mum” design', 'Totes'],
+  ['tote-emotional-baggage', 'Black tote printed with “I carry emotional baggage and groceries”', 'Totes'],
+  ['tote-im-fine', 'Red tote printed with “I’m fine, but the rest of you need therapy”', 'Totes'],
+  ['tote-adhd', 'Pink tote printed with “Maybe she’s born with it, maybe it’s ADHD”', 'Totes'],
+  ['elise-wildoria-happy-customer', 'Elise from Wildoria CIC holding a custom printed tote bag', 'Totes'],
+  ['project-independence', 'Project Independence clothing supporting disabled UK veterans', 'Clothing'],
+  ['the-wigan', 'The Wigan branded clothing', 'Clothing'],
+  ['tccn-print-work-2533', 'Ataraxia CIC fundraisers at the Wigan 10K 2026 in race-day tops printed by TCCN', 'Clothing'],
+  ['c-ste-print-workshop', 'C Ste community handyman workwear printed in Wigan', 'Workwear'],
+  ['c-ste-handyman-print', 'C Ste community handyman print', 'Workwear'],
+  ['snakes-lions', 'The Snakes and The Lions design', 'Design'],
+];
+export function printPage(faqs) {
+  const cats = [...new Set(PORTFOLIO.map(p => p[2]))];
+  const body = hero({
+    eyebrow: 'Design & print', trail: [[null, 'Design & Print']], h1: 'We design. We print. The community wins.',
+    lead: 'Clothing, tote bags, signage, posters, flyers and branding, designed and printed in Wigan. Profits go back into our Art, Media and Heritage projects.',
+    ctas: btn('/contact?s=print', 'Get a print quote') + btn('#work', 'See our work', 'ghost'),
+    image: 'tote-coffee-in-hand', alt: 'Yellow tote bag printed by TCCN with “Coffee in hand, chaos in tote”', whole: true,
+  }) + `
+<section class="sec"><div class="wrap grid3 mini">${[['Designed in-house', 'Logos, layouts and artwork, never templated. We listen first, design second.'], ['Printed properly', 'From a single tee or tote to a full signage rollout. Real materials, real finish.'], ['Every penny reinvested', 'Profits fund Art, Media and Heritage work across Wigan.']].map(([h, p]) => `<div><h3>${icon('spark')}${h}</h3><p>${p}</p></div>`).join('')}</div></section>
+<section class="sec alt" id="work"><div class="wrap"><p class="eyebrow">Recent work</p><h2>A look at what we make</h2>
+<div class="chips" role="group" aria-label="Filter work"><button type="button" aria-pressed="true" data-filter="">All</button>${cats.map(c => `<button type="button" aria-pressed="false" data-filter="${c}">${c}</button>`).join('')}</div>
+<div class="gallery" data-gallery>${PORTFOLIO.map(([n, a, c]) => `<button type="button" class="g-it" data-cat="${c}" data-full="/img/${n}.webp" aria-label="View larger: ${esc(a)}">${img(n, a)}</button>`).join('')}</div></div></section>
+<section class="sec"><div class="wrap"><p class="eyebrow">Services</p><h2>Tell us what you need. We quote within one working day.</h2><p>Supplier prices change, so every job is quoted individually.</p>
+<div class="grid3">${[['Bespoke clothing & totes', 'T-shirts, hoodies, workwear and tote bags printed in-house. Single items or batches.'], ['Logo & brand mark', 'A custom logo with two rounds of changes and final files for web and print.'], ['Full branding pack', 'Logo, colours, fonts, business cards and a one-page brand sheet.'], ['Posters & flyers', 'Designed and printed, A6 to A2, full colour, fast turnaround.'], ['Signage & banners', 'Indoor and outdoor signs, roll-ups and pull-up banners.'], ['Vehicle graphics', 'Van lettering, decals and full wraps, designed and applied.']].map(([h, p]) => `<article class="card"><h3>${h}</h3><p>${p}</p><p class="price-tag">Price on enquiry</p><a class="link" href="/contact?s=print">Enquire ${icon('arrow')}</a></article>`).join('')}
+<article class="card"><h3>Digital products on Etsy</h3><p>Printable planners, templates and community-made designs to download.</p><a class="link" href="https://thecrossmedia.etsy.com" rel="noopener">Shop on Etsy ${icon('arrow')}</a></article>
+</div></div></section>
+${impact('Buy a tee, fund a workshop', 'There are no shareholders and no dividends. Every penny our Design & Print work makes goes into art workshops for SEND young people and carers, media kit and training for community storytellers, heritage projects, and free design support for grassroots groups.')}
+${quick('Printing in Wigan: the quick answer', 'TCCN (The Cross Community Network CIC) runs a community-owned design and print service in Wigan: custom clothing, workwear, tote bags, t-shirts and hoodies, flyers, posters, banners, signage, vehicle graphics, business cards and branding packs. Profits are reinvested in local Art, Media and Heritage projects.')}
+${faqBlock(faqs, 'Design & print: questions & answers')}
+${ctaBand('Got a print job in mind?', 'Tell us what you need. We’ll quote, design and print.')}`;
+  return { path: '/design-print', title: 'Design & Print in Wigan', image: 'tote-coffee-in-hand', desc: 'Custom tote bags, t-shirts, workwear, signage, flyers and branding designed and printed in Wigan by a Community Interest Company.', body, ld: [faqLd(faqs), crumbs([['/design-print', 'Design & Print']])] };
+}
+
+// ---------------- Courses
+export function coursesPage(faqs) {
+  const body = hero({
+    eyebrow: 'Courses & workshops', trail: [[null, 'Courses']], h1: 'Workshops with hands, hearts and history',
+    lead: 'Creative and heritage-led sessions that bring people together, build confidence and make space for connection. Built around your group, never off the shelf.',
+    ctas: btn('/contact?s=course', 'Enquire about a workshop') + waBtn('WhatsApp us', 'Hi TCCN, I’d like to ask about a workshop.'),
+    image: 'courses', alt: 'People taking part in a creative workshop',
+  }) + `
+<section class="sec"><div class="wrap"><div class="two">
+<div><p class="eyebrow">For individuals & community groups</p><h2>Make, learn and connect</h2><div class="grid1">
+${card('Art projects', 'Painting, illustration, mixed media and mural-making. All abilities welcome.')}
+${card('Media projects', 'Filming, editing, podcasting and photography. Tell the story only you can tell.')}
+${card('Wigan heritage', 'Archive-led, hands-on sessions rooted in Wigan’s mining, mill and folk history.')}
+</div></div>
+<div><p class="eyebrow">For companies</p><h2>Team sessions with substance</h2><div class="grid1">
+${card('Team-building', 'Bespoke half and full-day sessions. Real making and real conversation, not awkward trust falls.')}
+${card('Mental health at work', 'Practical workshops on stress, burnout and resilience, delivered with care and lived experience.')}
+${card('Digital confidence', 'From TechMates-style drop-ins to design and creative technology sessions for your team.')}
+</div></div></div></div></section>
+<section class="sec alt"><div class="wrap narrow"><p class="eyebrow">Accessibility</p><h2>Everyone deserves to feel included</h2><p class="lead">Our community work is grounded in lived experience. Tell us about any barriers to taking part and we’ll talk through how to make your session welcoming: format, pace, location and support.</p>${btn('/about', 'About our community purpose', 'ghost')}</div></section>
+${faqBlock(faqs, 'Courses: questions & answers')}
+${ctaBand('Plan a session with us', `Tell us about your group and we’ll shape the session around you. Or email ${EMAIL}.`)}`;
+  return { path: '/courses', title: 'Courses & Community Workshops in Wigan', image: 'courses', desc: 'Art, media, heritage, team-building and wellbeing workshops in Wigan, shaped around your group by a Community Interest Company.', body, ld: [faqLd(faqs), crumbs([['/courses', 'Courses']])] };
+}

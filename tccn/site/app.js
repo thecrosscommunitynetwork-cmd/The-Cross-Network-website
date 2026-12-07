@@ -1,0 +1,135 @@
+// TCCN site behaviour: menus, gallery, price guide, contact, Q&A search, share.
+(() => {
+  'use strict';
+  const WA = '447863617999', EMAIL = 'info@thecrossnetwork.com';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const waUrl = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+  document.documentElement.classList.add('js');
+
+  // ---- mobile menu
+  const mb = $('.menu-b'), mn = $('#mnav');
+  if (mb && mn) mb.addEventListener('click', () => {
+    const open = mb.getAttribute('aria-expanded') !== 'true';
+    mb.setAttribute('aria-expanded', open); mn.hidden = !open;
+    mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+
+  // ---- services dropdown (click, hover on desktop, Escape to close)
+  $$('.dd').forEach(dd => {
+    const b = $('.dd-b', dd);
+    const set = on => { dd.classList.toggle('open', on); b.setAttribute('aria-expanded', on); };
+    b.addEventListener('click', () => set(!dd.classList.contains('open')));
+    dd.addEventListener('mouseenter', () => matchMedia('(hover:hover)').matches && set(true));
+    dd.addEventListener('mouseleave', () => matchMedia('(hover:hover)').matches && set(false));
+    dd.addEventListener('focusout', e => { if (!dd.contains(e.relatedTarget)) set(false); });
+    dd.addEventListener('keydown', e => { if (e.key === 'Escape') { set(false); b.focus(); } });
+  });
+
+  // ---- gallery: filters + lightbox with arrows and swipe
+  $$('.chips [data-filter]').forEach(c => c.addEventListener('click', () => {
+    const f = c.dataset.filter, box = c.closest('.wrap');
+    $$('[data-filter]', box).forEach(x => x.setAttribute('aria-pressed', x === c));
+    $$('.g-it', box).forEach(it => { it.hidden = !!f && it.dataset.cat !== f; });
+  }));
+  let lb, items = [], idx = 0;
+  const show = i => {
+    idx = (i + items.length) % items.length;
+    const it = items[idx], im = $('img', lb), src = $('img', it);
+    im.src = it.dataset.full; im.alt = src.alt; $('p', lb).textContent = src.alt;
+  };
+  const lightbox = () => {
+    if (lb) return lb;
+    lb = document.createElement('dialog'); lb.className = 'lb'; lb.setAttribute('aria-label', 'Image viewer');
+    const img = document.createElement('img'), p = document.createElement('p');
+    const mk = (cls, label, txt, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'lb-b ' + cls; b.setAttribute('aria-label', label); b.textContent = txt; b.addEventListener('click', fn); return b; };
+    lb.append(img, p, mk('lb-prev', 'Previous image', '‹', () => show(idx - 1)), mk('lb-next', 'Next image', '›', () => show(idx + 1)), mk('lb-x', 'Close', '×', () => lb.close()));
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+    lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
+    let x0 = null;
+    lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); x0 = null; });
+    document.body.append(lb); return lb;
+  };
+  $$('[data-gallery]').forEach(g => g.addEventListener('click', e => {
+    const it = e.target.closest('.g-it'); if (!it) return;
+    items = $$('.g-it', g).filter(x => !x.hidden); lightbox(); show(items.indexOf(it)); lb.showModal();
+  }));
+
+  // ---- drone price guide
+  const est = $('[data-est]');
+  if (est) {
+    const fmt = n => '£' + Number(n).toLocaleString('en-GB');
+    const upd = () => {
+      const o = est.job.selectedOptions[0], far = est.miles.value === '1';
+      $('[data-est-price]', est).textContent = fmt(o.dataset.p) + (far ? ' + travel' : '');
+      $('[data-est-note]', est).textContent = far ? 'Travel beyond 10 miles is quoted separately when you book.' : 'Travel within 10 miles of Wigan is included.';
+    };
+    est.addEventListener('change', upd); upd();
+    est.addEventListener('submit', e => {
+      e.preventDefault();
+      const o = est.job.selectedOptions[0], where = est.where.value.trim().slice(0, 40);
+      const t = `Hi TCCN, I'd like a quote for: ${o.textContent} (from ${fmt(o.dataset.p)}).` + (where ? ` Location: ${where}.` : '') + (est.miles.value === '1' ? ' It is more than 10 miles from Wigan.' : '');
+      location.href = waUrl(t);
+    });
+  }
+
+  // ---- contact form: builds a WhatsApp or email message; nothing is stored here
+  const cf = $('[data-contact]');
+  if (cf) {
+    const pre = new URLSearchParams(location.search).get('s');
+    const r = pre && $(`input[name=topic][value="${CSS.escape(pre)}"]`, cf); if (r) r.checked = true;
+    cf.addEventListener('submit', e => {
+      e.preventDefault();
+      const err = $('.form-err', cf), topic = $('input[name=topic]:checked', cf);
+      const name = cf.name.value.trim(), msg = cf.msg.value.trim(), where = cf.where.value.trim();
+      const miss = !topic ? 'Please choose what we can help with.' : !name ? 'Please add your name.' : msg.length < 5 ? 'Please tell us a little about what you need.' : '';
+      err.hidden = !miss; err.textContent = miss;
+      if (miss) { (!topic ? $('input[name=topic]', cf) : !name ? cf.name : cf.msg).focus(); return; }
+      const label = topic.nextElementSibling.textContent;
+      const text = `Hi TCCN, my name is ${name}.\nI'm getting in touch about: ${label}.` + (where ? `\nLocation: ${where}` : '') + `\n\n${msg}`;
+      location.href = (e.submitter && e.submitter.value === 'mail')
+        ? `mailto:${EMAIL}?subject=${encodeURIComponent('Enquiry: ' + label)}&body=${encodeURIComponent(text)}`
+        : waUrl(text);
+    });
+  }
+
+  // ---- Q&A search and topic filter (also reads ?q= so searches can be shared)
+  const qs = $('[data-qsearch]');
+  if (qs) {
+    let topic = '';
+    const run = () => {
+      const words = qs.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
+      $$('[data-qgroup]').forEach(g => {
+        let shown = 0;
+        $$('[data-q]', g).forEach(d => {
+          const ok = (!topic || g.dataset.qgroup === topic) && words.every(w => d.textContent.toLowerCase().includes(w));
+          d.hidden = !ok; if (ok) { shown++; if (words.length) d.open = true; }
+        });
+        g.hidden = !shown; n += shown;
+      });
+      $('[data-qcount]').textContent = n === 1 ? '1 question' : `${n} questions`;
+      $('[data-qnone]').hidden = n > 0;
+      const u = new URL(location); words.length ? u.searchParams.set('q', qs.value.trim()) : u.searchParams.delete('q'); history.replaceState(null, '', u);
+    };
+    $$('[data-qfilter]').forEach(c => c.addEventListener('click', () => {
+      topic = c.dataset.qfilter; $$('[data-qfilter]').forEach(x => x.setAttribute('aria-pressed', x === c)); run();
+    }));
+    qs.addEventListener('input', run);
+    const q0 = new URLSearchParams(location.search).get('q'); if (q0) { qs.value = q0.slice(0, 80); run(); }
+  }
+
+  // ---- share buttons
+  $$('[data-share]').forEach(b => b.addEventListener('click', async () => {
+    const data = { title: b.dataset.title, url: location.href.split('#')[0] };
+    try {
+      if (navigator.share) await navigator.share(data);
+      else { await navigator.clipboard.writeText(data.url); b.lastChild.textContent = ' Link copied'; }
+    } catch (_) { /* the person closed the share sheet */ }
+  }));
+
+  // ---- gentle reveal of sections as they scroll in
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    $$('main .sec .wrap > *').forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('rv'); io.observe(el); } });
+  }
+})();

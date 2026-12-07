@@ -1,0 +1,120 @@
+// Checks the built TCCN site: links, images, SEO tags, redirects and the interactive parts.
+//   node tccn/site/build.mjs && DRY_RUN=1 node tccn/site/deploy.mjs && node tccn/site/check.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const { default: W } = await import(pathToFileURL(path.join(HERE, '_worker.js')).href);
+const get = (u, host = 'thecrossnetwork.co.uk') => W.fetch(new Request(`https://${host}${u}`));
+let pass = 0, fail = 0;
+const ok = (c, name) => { if (c) pass++; else { fail++; console.log('FAIL', name); } };
+
+// ---- every page: title, description, canonical, one h1, JSON-LD parses, internal links and images resolve
+const pages = [];
+(function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith('.html')) pages.push(p); } })(path.join(HERE, 'dist'));
+const seen = new Set();
+for (const file of pages) {
+  const rel = '/' + path.relative(path.join(HERE, 'dist'), file).replace(/index\.html$/, '').replace(/\/$/, '');
+  const h = fs.readFileSync(file, 'utf8');
+  ok(/<title>[^<]{10,}<\/title>/.test(h), `${rel} has a title`);
+  const d = h.match(/<meta name="description" content="([^"]*)"/);
+  if (!rel.endsWith('404.html')) ok(d && d[1].length >= 30 && d[1].length <= 200, `${rel} has a 30-200 char description`);
+  ok((h.match(/<h1[ >]/g) || []).length === 1, `${rel} has exactly one h1`);
+  if (!rel.endsWith('404.html')) ok(h.includes(`<link rel="canonical" href="https://thecrossnetwork.co.uk${rel || '/'}">`), `${rel} canonical`);
+  for (const m of h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)) { try { JSON.parse(m[1]); pass++; } catch { ok(false, `${rel} JSON-LD parses`); } }
+  ok(!/<img(?![^>]*\balt=)[^>]*>/.test(h), `${rel} every image has alt`);
+  ok(!/<script(?![^>]*(src=|application\/ld\+json))/.test(h) && !/ on[a-z]+="/.test(h) && !/ style="/.test(h), `${rel} no inline script or style (CSP)`);
+  for (const m of h.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
+    const u = m[1]; if (seen.has(u)) continue; seen.add(u);
+    const r = await get(u);
+    ok(r.status === 200, `${rel} links to ${u} (${r.status})`);
+  }
+}
+ok(pages.length >= 22, 'at least 22 pages built');
+
+// ---- worker behaviour
+ok((await get('/nope')).status === 404, 'unknown page is 404');
+const red = await get('/blog'); ok(red.status === 301 && red.headers.get('location') === '/journal', '/blog redirects to /journal');
+ok((await get('/services/drone')).headers.get('location') === '/drone-services', 'old drone address redirects');
+ok((await get('/journal/')).headers.get('location') === '/journal', 'trailing slash redirects');
+ok((await get('/x', 'www.thecrossnetwork.co.uk')).headers.get('location') === 'https://thecrossnetwork.co.uk/x', 'www redirects to bare domain');
+ok(!(await get('/')).headers.get('x-robots-tag'), 'live domain can be indexed');
+ok(/noindex/.test((await get('/', 'tccn-preview.wigan-side-quest.pages.dev')).headers.get('x-robots-tag')), 'test address is noindex');
+ok(/frame-ancestors 'none'/.test((await get('/')).headers.get('content-security-policy')), 'CSP header set');
+ok((await get('/img/hero.webp')).headers.get('content-type') === 'image/webp', 'images served as webp');
+const sm = await (await get('/sitemap.xml')).text();
+ok(sm.includes('/journal/drone-mapping-explained') && sm.includes('/questions') && !sm.includes('404'), 'sitemap lists pages, not the 404');
+ok((await (await get('/rss.xml')).text()).split('<item>').length === 5, 'RSS has 4 posts');
+const q = await (await get('/questions')).text();
+ok((q.match(/data-q>/g) || []).length >= 30, 'Q&A page has 30+ questions');
+ok(q.includes('"@type":"FAQPage"'), 'Q&A page marked up for search engines');
+ok((await (await get('/design-print')).text()).includes('/img/tote-adhd.webp'), 'new tote photos in the portfolio');
+for (const s of ['drone-roof-survey-guide', 'community-support-dog-haigh-hall-gates-huts-opening', 'one-year-in-and-were-only-just-getting-started', 'drone-mapping-explained'])
+  ok((await get('/journal/' + s)).status === 200, `journal post ${s} kept at its old address`);
+const yr = await (await get('/journal/one-year-in-and-were-only-just-getting-started')).text();
+ok(yr.includes('Here’s to year two') && yr.includes('~ Steven'), 'journal post text carried over in full');
+
+// ---- interactive parts in a real browser
+const require = createRequire(import.meta.url);
+let chromium; try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require(path.join(process.execPath, '../../lib/node_modules/playwright'))); }
+const http = await import('node:http');
+const srv = http.createServer(async (req, res) => { const r = await W.fetch(new Request('http://localhost' + req.url)); res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(Buffer.from(await r.arrayBuffer())); }).listen(0);
+const base = `http://localhost:${srv.address().port}`;
+const browser = await chromium.launch();
+const pg = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const errs = []; pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => m.type() === 'error' && errs.push(m.text()));
+const nav = []; await pg.route(/wa\.me|^mailto:/, r => { nav.push(r.request().url()); r.abort(); });
+
+await pg.goto(base + '/drone-services');
+ok(await pg.isHidden('#mnav'), 'mobile menu starts closed');
+await pg.click('.menu-b'); ok(await pg.isVisible('#mnav'), 'mobile menu opens');
+await pg.click('.menu-b');
+ok(await pg.textContent('[data-est-price]') === '£99', 'estimator starts at £99');
+await pg.selectOption('[data-est] select[name=job]', { label: 'Large-site mapping' });
+ok(await pg.textContent('[data-est-price]') === '£1,250', 'estimator updates price');
+await pg.selectOption('[data-est] select[name=miles]', '1');
+ok((await pg.textContent('[data-est-price]')).includes('travel'), 'estimator adds travel beyond 10 miles');
+await pg.fill('[data-est] input[name=where]', 'WN2');
+await pg.click('[data-est] button[type=submit]'); await pg.waitForTimeout(200);
+ok(nav.some(u => decodeURIComponent(u).includes('Large-site mapping') && decodeURIComponent(u).includes('WN2')), 'estimator sends details to WhatsApp');
+await pg.goto(base + '/drone-services');
+await pg.click('[data-gallery] .g-it >> nth=1');
+ok(await pg.isVisible('dialog.lb'), 'gallery opens a large view');
+const s1 = await pg.getAttribute('dialog.lb img', 'src'); await pg.keyboard.press('ArrowRight');
+ok(await pg.getAttribute('dialog.lb img', 'src') !== s1, 'arrow key moves to next photo');
+await pg.keyboard.press('Escape'); ok(!(await pg.isVisible('dialog.lb')), 'Escape closes the large view');
+
+await pg.goto(base + '/design-print');
+await pg.click('[data-filter="Totes"]');
+ok((await pg.$$('.g-it:not([hidden])')).length === 6, 'portfolio filter shows the 6 tote photos');
+
+await pg.goto(base + '/contact?s=print');
+ok(await pg.isChecked('input[value=print]'), 'contact form picks the topic from the link');
+await pg.click('button[value=wa]');
+ok(await pg.isVisible('.form-err'), 'contact form asks for missing details');
+await pg.fill('input[name=name]', 'Sam'); await pg.fill('textarea[name=msg]', '20 tote bags for a fundraiser');
+nav.length = 0; await pg.click('button[value=wa]'); await pg.waitForTimeout(200);
+ok(nav.some(u => decodeURIComponent(u).includes('Sam') && decodeURIComponent(u).includes('Design, clothing or print')), 'contact form opens WhatsApp with the message');
+
+await pg.goto(base + '/questions');
+await pg.fill('[data-qsearch]', 'roof');
+const shown = await pg.$$eval('[data-q]', ds => ds.filter(d => !d.hidden).length);
+ok(shown >= 1 && shown < 10, 'Q&A search narrows the list');
+ok(pg.url().includes('q=roof'), 'Q&A search is shareable in the address');
+await pg.fill('[data-qsearch]', 'zzzzqqq'); ok(await pg.isVisible('[data-qnone]'), 'Q&A shows "no matches" help');
+await pg.fill('[data-qsearch]', ''); await pg.click('[data-qfilter="print"]');
+ok(await pg.$$eval('[data-qgroup]', gs => gs.filter(g => !g.hidden).map(g => g.dataset.qgroup).join()) === 'print', 'Q&A topic filter');
+
+for (const w of [320, 768, 1440]) {
+  await pg.setViewportSize({ width: w, height: 900 });
+  for (const u of ['/', '/drone-services', '/design-print', '/contact', '/journal/drone-mapping-explained']) {
+    await pg.goto(base + u);
+    ok(await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${u} fits at ${w}px`);
+  }
+}
+ok(errs.length === 0, 'no browser errors: ' + errs.join(' | '));
+await browser.close(); srv.close();
+console.log(`${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);
