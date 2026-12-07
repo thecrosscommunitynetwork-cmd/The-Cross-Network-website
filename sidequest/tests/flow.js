@@ -368,6 +368,8 @@ await p.waitForTimeout(500);await p.screenshot({path:D+'/34-abiz-add.png'});
 // the business page: the two logos, squares 2 across, the logo opens the website in a new tab, the arrow drops the description, sharing
 await as(false,'visitor5');await go('business');await p.waitForTimeout(400);
 log('ccn-logo-on-business',await p.$eval('#v-business img[src="ccn-logo.webp"]',i=>i.complete&&i.naturalWidth===400&&/Cross Community Network/.test(i.alt)&&i.closest('figure').querySelector('a').getAttribute('href')==='https://thecrossnetwork.co.uk'&&i.closest('figure').querySelector('a').textContent==='https://Thecrossnetwork.co.uk'),'');
+{const r=await p.$$eval('#v-business .maggie figcaption a',a=>a.map(x=>Math.round(x.getBoundingClientRect().top)));log('brand-links-level',r.length===2&&r[0]===r[1],JSON.stringify(r));
+ await p.click('[data-bmore=ccn]');await p.waitForTimeout(150);log('brand-more-dropdown',await p.isVisible('#bd-ccn')&&/community interest company/.test(await p.textContent('#bd-ccn')),'')}
 log('biz-permanent-listed',(await p.textContent('#bizList')).includes('Corner Bakery'),'');
 log('biz-two-across',await p.$eval('#bizList',g=>getComputedStyle(g).gridTemplateColumns.split(' ').length)===2,'');
 log('biz-logo-new-tab',await p.$$eval('#bizList a.bsq-im',a=>a.length>0&&a.every(x=>x.target==='_blank'&&/^https:\/\//.test(x.href))),'');
