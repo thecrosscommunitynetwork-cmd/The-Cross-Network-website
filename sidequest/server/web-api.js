@@ -845,6 +845,58 @@ async function tccnReviews(req, env) {
   const origin = req.headers.get('origin') || '', cors = TCCN_ORIGIN.test(origin) ? { 'access-control-allow-origin': origin, vary: 'Origin' } : { vary: 'Origin' };
   return json({ ok: true, reviews }, 200, cors);
 }
+// ---------- joining the network from TheCrossNetwork site ----------
+// One membership covers the whole network: a confirmed join makes a Magpye Map member (users + prof + mem),
+// marked src "tccn". The details wait in tjp/<email hash> (not readable through the API) until the code is confirmed.
+const TJ_INTERESTS = ['heritage', 'business', 'community', 'media', 'roots', 'volunteering'];
+const tccnCors = req => { const o = req.headers.get('origin') || ''; return TCCN_ORIGIN.test(o) ? { 'access-control-allow-origin': o, vary: 'Origin' } : null; };
+const cleanName = v => str(v, 60).replace(/[^\p{L}\p{M}' .-]/gu, '').replace(/\s+/g, ' ').trim();
+async function tccnJoin(req, env, cors) {
+  const b = await req.json().catch(() => ({})), email = String(b.email || '').trim().toLowerCase(), first = cleanName(b.first), last = cleanName(b.last);
+  const out = (st, e) => json({ ok: false, error: e }, st, cors);
+  if (first.length < 2) return out(400, 'Please add your first name.');
+  if (last.length < 2) return out(400, 'Please add your surname.');
+  if (!EMAIL_RE.test(email) || email.length > 200) return out(400, 'Please add a valid email address.');
+  if (b.age16 !== true) return out(400, 'Please confirm you’re 16 or over.');
+  if (b.agree !== true) return out(400, 'Please agree to the privacy policy to join.');
+  const ip = await sha(req.headers.get('cf-connecting-ip') || 'local');
+  if (!await limit(env.DB, 'start:e:' + email, 5, 3600e3) || !await limit(env.DB, 'tjoin:ip:' + ip, 15, 3600e3)) return out(429, 'Too many tries. Please wait an hour and try again.');
+  const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, '0');
+  await env.DB.prepare('INSERT INTO login_codes(email,code_hash,link_hash,expires,tries) VALUES(?1,?2,?3,?4,0) ON CONFLICT(email) DO UPDATE SET code_hash=?2, link_hash=?3, expires=?4, tries=0')
+    .bind(email, await sha(email + ':' + code), await sha(rand(24)), Date.now() + CODE_MS).run();
+  const interests = (Array.isArray(b.interests) ? b.interests : []).filter(x => TJ_INTERESTS.includes(x)).slice(0, 6);
+  await putDoc(env, 'tjp/' + await sha('tjp:' + email), JSON.stringify({ first, last, email, mkt: b.mkt === true, interests, agreed: Date.now(), t: Date.now() }), false, 'tccn');
+  const text = ['Hello ' + first + ',', '', 'Your code to join The Cross Network is: ' + code, 'Type it on the website to finish joining. It works for 15 minutes.', '',
+    'Joining is free. You’re not just leaving an email address: you’re joining our network of heritage, business support, community and more, run by The Cross Community Network CIC in Wigan.',
+    'Your membership includes The Magpye Map (themagpyemap.co.uk), our free interactive heritage map. Sign in there any time with this email address.', '',
+    'If you didn’t ask to join, you can ignore this email.', '', 'The Cross Community Network CIC', 'info@thecrossnetwork.com'].join('\n');
+  const html = '<p>Hello ' + escHtml(first) + ',</p><p>Your code to join The Cross Network is:</p><p style="font-size:30px;font-weight:800;letter-spacing:6px;margin:10px 0">' + code + '</p><p>Type it on the website to finish joining. It works for 15 minutes.</p>' +
+    '<p>Joining is free. You’re not just leaving an email address: you’re joining our network of <b>heritage, business support, community and more</b>, run by The Cross Community Network CIC in Wigan.</p>' +
+    '<p>Your membership includes <a href="https://themagpyemap.co.uk">The Magpye Map</a>, our free interactive heritage map. Sign in there any time with this email address.</p><p style="color:#666">If you didn’t ask to join, you can ignore this email.</p>';
+  const ok = await sendFrom(env, tccnFrom(env), email, code + ' is your code to join The Cross Network', text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.com');
+  return ok ? json({ ok: true }, 200, cors) : out(502, 'We couldn’t send the email just now. Please try again in a few minutes.');
+}
+async function tccnVerify(req, env, cors) {
+  const b = await req.json().catch(() => ({})), email = String(b.email || '').trim().toLowerCase(), code = String(b.code || '').replace(/\D/g, '');
+  const out = (st, e) => json({ ok: false, error: e }, st, cors);
+  if (!EMAIL_RE.test(email) || code.length !== 6) return out(400, 'Please type the 6-digit code from the email.');
+  const pend = await readDoc(env, 'tjp/' + await sha('tjp:' + email));
+  if (!pend) return out(400, 'That code has expired. Please start again.');
+  const r = await checkCode(env, email, 'code_hash', await sha(email + ':' + code));
+  if (r === 'expired') return out(400, 'That code has expired or been tried too many times. Please ask for a new one.');
+  if (r === 'wrong') return out(400, 'That code isn’t right. Please check the email and try again.');
+  const now = Date.now();
+  await env.DB.prepare('DELETE FROM login_codes WHERE email=?1').bind(email).run();
+  let u = await env.DB.prepare('SELECT id FROM users WHERE email=?1').bind(email).first();
+  if (!u) { u = { id: 'u' + rand(12).replace(/[-_]/g, 'x') }; await env.DB.prepare('INSERT INTO users(id,email,created_at,last_login) VALUES(?1,?2,?3,?3)').bind(u.id, email, now).run(); }
+  const mem = await readDoc(env, 'mem/' + u.id), prof = (await readDoc(env, 'prof/' + u.id)) || {};
+  if (!mem) await putDoc(env, 'mem/' + u.id, JSON.stringify({ age: '16', first: pend.first, t: now, src: 'tccn' }), false, 'tccn');
+  const name = (pend.first + ' ' + pend.last).trim();
+  await putDoc(env, 'prof/' + u.id, JSON.stringify({ ...prof, name: prof.name || name, first: prof.first || pend.first, last: prof.last || pend.last, email, mask: prof.mask || email.replace(/^(.).*(@.*)$/, '$1***$2'),
+    age: prof.age || '16', agreed: prof.agreed || pend.agreed, mkt: !!(prof.mkt || pend.mkt), interests: [...new Set([...(prof.interests || []), ...pend.interests])], src: prof.src || 'tccn', t: now }), false, 'tccn');
+  await env.DB.prepare('DELETE FROM docs WHERE path=?1').bind('tjp/' + await sha('tjp:' + email)).run();
+  return json({ ok: true, first: pend.first, already: !!mem }, 200, cors);
+}
 const PASS_REF = /^(u[A-Za-z0-9]{4,40})\.p\.([A-Za-z0-9_-]{1,60})$/, BIZ_REF = /^b[A-Za-z0-9_.-]{1,99}$/, SUB_RE = /^sub_[A-Za-z0-9]{4,100}$/;
 async function stripeWebhook(req, env) {
   const raw = await req.text();
@@ -1006,6 +1058,12 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'GET' && p.startsWith('/api/feed/')) return feed(env, p.slice(10));
     if (method === 'GET' && p.startsWith('/api/photos/')) { let id = ''; try { id = decodeURIComponent(p.slice(12)); } catch { id = ''; } return placePhotos(env, id); }
     if (method === 'POST' && p === '/api/stripe/webhook') return stripeWebhook(req, env);
+    if (p === '/api/tccn/join' || p === '/api/tccn/verify') {
+      const cors = tccnCors(req);
+      if (!cors) return fail(403, 'Request refused.');
+      if (method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' } });
+      if (method === 'POST') return p === '/api/tccn/join' ? tccnJoin(req, env, cors) : tccnVerify(req, env, cors);
+    }
     if (method === 'GET' && p === '/api/tccn/status') return tccnStatus(req, env);
     if (method === 'GET' && p === '/api/tccn/reviews') return tccnReviews(req, env);
     if (method === 'GET' && p === '/api/feedback/check') return feedbackCheck(req, env, url);

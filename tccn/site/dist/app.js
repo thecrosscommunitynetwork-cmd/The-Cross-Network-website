@@ -108,6 +108,69 @@
     $$('[data-holdnote]').forEach(n => { n.hidden = !onHold; });
   }).catch(() => {});
 
+  // ---- "Join our network": the page a visitor lands on is always open; their first click asks them to join.
+  // They can skip (we ask again on a later visit, at most every SKIP_DAYS days). Members are never asked again.
+  const jd = $('[data-join]');
+  if (jd && typeof jd.showModal === 'function') {
+    const KEY = 'tccn-join', SKIP_DAYS = 3, API = 'https://themagpyemap.co.uk/api/tccn/';
+    const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
+    const asked = v => { try { if (v) sessionStorage.setItem(KEY, '1'); return sessionStorage.getItem(KEY) === '1'; } catch { return true; } };
+    const shouldAsk = () => {
+      const s = store(KEY) || '';
+      if (s === 'member' || asked()) return false;
+      const t = +(s.split(':')[1] || 0);
+      return !(s.startsWith('skip:') && Date.now() - t < SKIP_DAYS * 864e5);
+    };
+    const f1 = $('[data-join-1]', jd), f2 = $('[data-join-2]', jd), f3 = $('[data-join-3]', jd);
+    let pending = null, bypass = false, email = '';
+    const step = n => { [f1, f2, f3].forEach((f, i) => { f.hidden = i !== n - 1; }); const first = $('input:not([type=checkbox]), button', [f1, f2, f3][n - 1]); if (first) first.focus(); };
+    const err = (f, m) => { const e = $('[data-join-err]', f); e.textContent = m || ''; e.hidden = !m; };
+    const carryOn = () => {
+      const p = pending; pending = null; if (jd.open) jd.close();
+      if (!p) return;
+      if (p.href) { if (p.newTab) window.open(p.href, '_blank', 'noopener'); else location.href = p.href; }
+      else if (p.el && document.contains(p.el)) { bypass = true; p.el.click(); bypass = false; }
+    };
+    const skip = () => { if (store(KEY) !== 'member') store(KEY, 'skip:' + Date.now()); carryOn(); };
+    document.addEventListener('click', e => {
+      if (bypass || e.defaultPrevented || e.button !== 0) return;
+      const el = e.target.closest('a[href], button, [role=button], .g-it');
+      if (!el || jd.contains(el) || el.closest('.menu-b, summary, .skip') || el.hasAttribute('aria-expanded') || !shouldAsk()) return;
+      e.preventDefault(); e.stopPropagation();
+      asked(true);
+      pending = el.matches('a[href]') ? { href: el.href, newTab: el.target === '_blank' || e.ctrlKey || e.metaKey } : { el };
+      err(f1, ''); step(1); jd.showModal();
+    }, true);
+    jd.addEventListener('cancel', e => { e.preventDefault(); skip(); });
+    $$('[data-join-skip]', jd).forEach(b => b.addEventListener('click', skip));
+    $('[data-join-back]', jd).addEventListener('click', () => step(1));
+    $('[data-join-done]', jd).addEventListener('click', carryOn);
+    const post = (path, body) => fetch(API + path, { method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      .then(r => r.json().catch(() => ({})).then(d => (r.ok && d.ok ? d : Promise.reject(new Error(d.error || 'Something went wrong. Please try again.')))));
+    f1.addEventListener('submit', e => {
+      e.preventDefault();
+      const v = { first: f1.first.value.trim(), last: f1.last.value.trim(), email: f1.email.value.trim(), age16: f1.age16.checked, agree: f1.agree.checked, mkt: f1.mkt.checked,
+        interests: $$('input[name=interests]:checked', f1).map(i => i.value) };
+      const miss = v.first.length < 2 ? 'Please add your first name.' : v.last.length < 2 ? 'Please add your surname.' : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email) ? 'Please add a valid email address.'
+        : !v.age16 ? 'Please confirm you’re 16 or over.' : !v.agree ? 'Please agree to the privacy policy to join.' : '';
+      if (miss) return err(f1, miss);
+      const b = $('button[value=join]', f1); b.disabled = true; err(f1, '');
+      post('join', v).then(() => { email = v.email; $('[data-join-email]', f2).textContent = email; f2.code.value = ''; err(f2, ''); step(2); })
+        .catch(x => err(f1, x.message)).finally(() => { b.disabled = false; });
+    });
+    f2.addEventListener('submit', e => {
+      e.preventDefault();
+      const code = f2.code.value.replace(/\D/g, '');
+      if (code.length !== 6) return err(f2, 'Please type the 6-digit code from the email.');
+      const b = $('button[value=verify]', f2); b.disabled = true; err(f2, '');
+      post('verify', { email, code }).then(d => {
+        store(KEY, 'member');
+        $('[data-join-welcome]', f3).textContent = d.already ? 'Welcome back, ' + d.first + '!' : 'Welcome to the network, ' + d.first + '!';
+        step(3);
+      }).catch(x => err(f2, x.message)).finally(() => { b.disabled = false; });
+    });
+  }
+
   // ---- published customer feedback (staff choose which ones in the Magpye Map admin). Built as text, never HTML.
   const rv = $('[data-reviews]');
   if (rv) {

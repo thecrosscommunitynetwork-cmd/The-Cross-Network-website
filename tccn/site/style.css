@@ -229,3 +229,19 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:14px}legend{font-weight:80
 .review{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--sh);margin:0;display:flex;flex-direction:column;gap:10px}
 .review .stars{color:#e0a100;letter-spacing:3px;font-size:1.1rem}.review .stars span{color:#d6d0c5}
 .review blockquote{margin:0;color:var(--text);font-size:1.02rem}.review figcaption{color:var(--mut);font-size:.9rem}.review figcaption b{color:var(--ink)}
+/* "Join our network" pop-up */
+dialog.join{border:0;border-radius:24px;padding:0;width:min(560px,94vw);max-height:92vh;overflow:auto;box-shadow:0 30px 80px -20px rgba(6,10,18,.6);background:#fff;color:var(--text)}
+dialog.join::backdrop{background:rgba(6,10,18,.7);backdrop-filter:blur(3px)}
+.join-step{padding:30px 28px 26px;display:grid;gap:14px}.join-step h2{margin:0}.join-step .eyebrow{margin:0}
+.join-lead{font-size:1.05rem;margin:0}
+.join-perks{list-style:none;margin:0;padding:14px 16px;background:var(--bg);border-radius:16px;display:grid;gap:10px}
+.join-perks li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;font-size:.95rem}.join-perks .ic{color:var(--ember);margin-top:2px}
+.join-int{display:flex;flex-wrap:wrap;gap:8px}.join-int legend{font-weight:700;color:var(--ink);font-size:.95rem;margin-bottom:6px}.join-int small{font-weight:400;color:var(--mut)}
+.join-int label{display:block;cursor:pointer}.join-int input{position:absolute;opacity:0;width:1px}
+.join-int span{display:block;padding:.45em .85em;border:1.5px solid var(--line);border-radius:999px;font-weight:600;font-size:.88rem;transition:.15s}
+.join-int input:checked+span{border-color:var(--ember);background:var(--emberbg);color:var(--ink)}.join-int input:focus-visible+span{outline:3px solid var(--ember);outline-offset:2px}
+.join-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:480px){.join-two{grid-template-columns:1fr}}
+label.tick{display:flex;gap:.6em;align-items:flex-start;font-weight:500;font-size:.95rem}label.tick input{width:auto;margin-top:.3em;accent-color:var(--ember)}
+.link-btn{background:none;border:0;box-shadow:none;color:var(--mut);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:.5em .2em}.link-btn:hover{background:none;color:var(--ink);transform:none}
+.join-x{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:1.5rem;cursor:pointer;line-height:1}
+dialog.join{position:fixed}

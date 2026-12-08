@@ -855,3 +855,46 @@ test('staff ask for feedback, the customer leaves it once, and only published fe
   assert.equal(pub.j.reviews[0].email, undefined);
   assert.equal(pub.r.headers.get('access-control-allow-origin'), 'https://thecrossnetwork.co.uk');
 });
+
+// ---------- joining the network from TheCrossNetwork site: a real Magpye Map membership, confirmed by email code ----------
+test('joining from TheCrossNetwork site makes a confirmed Magpye Map member', async () => {
+  const { env, mail, call } = setup();
+  const TC = { origin: 'https://thecrossnetwork.co.uk' };
+  const pre = await call('OPTIONS', '/api/tccn/join', { headers: { ...TC, 'access-control-request-method': 'POST', 'access-control-request-headers': 'content-type' } });
+  assert.equal(pre.status, 204);
+  assert.equal(pre.r.headers.get('access-control-allow-origin'), 'https://thecrossnetwork.co.uk');
+  const tc = (p, body, h = TC) => call('POST', p, { body, headers: { ...h, 'x-magpye': '' } });
+  assert.equal((await tc('/api/tccn/join', { first: 'Jo', last: 'Pye', email: 'jo@example.org', age16: true, agree: true }, { origin: 'https://evil.example' })).status, 403);
+  assert.equal((await tc('/api/tccn/join', { first: 'Jo', last: 'Pye', email: 'jo@example.org', age16: false, agree: true })).status, 400);
+  assert.equal((await tc('/api/tccn/join', { first: 'Jo', last: 'Pye', email: 'jo@example.org', age16: true, agree: false })).status, 400);
+  mail.length = 0;
+  const j = await tc('/api/tccn/join', { first: 'Jo', last: 'Pye', email: 'Jo@Example.org', age16: true, agree: true, mkt: true, interests: ['heritage', 'business', 'nonsense'] });
+  assert.equal(j.status, 200);
+  assert.equal(j.r.headers.get('access-control-allow-origin'), 'https://thecrossnetwork.co.uk');
+  assert.deepEqual(mail[0].to, ['jo@example.org']);
+  assert.match(mail[0].subject, /^\d{6} is your code to join The Cross Network/);
+  assert.match(mail[0].text, /The Magpye Map/);
+  const code = mail[0].subject.slice(0, 6);
+  assert.equal((await tc('/api/tccn/verify', { email: 'jo@example.org', code: '000000' === code ? '111111' : '000000' })).status, 400);
+  const v = await tc('/api/tccn/verify', { email: 'jo@example.org', code });
+  assert.equal(v.status, 200);
+  assert.deepEqual([v.j.ok, v.j.first, v.j.already], [true, 'Jo', false]);
+  assert.equal(v.r.headers.get('set-cookie'), null);
+  const u = await env.DB.prepare("SELECT id FROM users WHERE email='jo@example.org'").first();
+  const mem = await doc(env, 'mem/' + u.id), prof = await doc(env, 'prof/' + u.id);
+  assert.deepEqual([mem.first, mem.age, mem.src], ['Jo', '16', 'tccn']);
+  assert.deepEqual([prof.name, prof.email, prof.mkt, prof.src], ['Jo Pye', 'jo@example.org', true, 'tccn']);
+  assert.deepEqual(prof.interests, ['heritage', 'business']);
+  // the same code can't be used twice, and joining again says welcome back without losing anything
+  assert.equal((await tc('/api/tccn/verify', { email: 'jo@example.org', code })).status, 400);
+  mail.length = 0;
+  await tc('/api/tccn/join', { first: 'Joanna', last: 'Pye', email: 'jo@example.org', age16: true, agree: true });
+  const again = await tc('/api/tccn/verify', { email: 'jo@example.org', code: mail[0].subject.slice(0, 6) });
+  assert.equal(again.j.already, true);
+  assert.equal((await doc(env, 'mem/' + u.id)).t, mem.t);
+  // and they can sign in to the Magpye Map with the same email
+  const s = await call('POST', '/api/auth/start', { body: { email: 'jo@example.org' } });
+  const c = (await call('POST', '/api/auth/verify', { body: { email: 'jo@example.org', code: mail.at(-1).subject.slice(0, 6) } })).cookie;
+  assert.equal(s.status, 200);
+  assert.equal((await call('GET', '/api/me', { cookie: c })).j.id, u.id);
+});

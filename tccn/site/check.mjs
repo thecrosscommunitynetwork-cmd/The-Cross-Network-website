@@ -68,7 +68,49 @@ const http = await import('node:http');
 const srv = http.createServer(async (req, res) => { const r = await W.fetch(new Request('http://localhost' + req.url)); res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(Buffer.from(await r.arrayBuffer())); }).listen(0);
 const base = `http://localhost:${srv.address().port}`;
 const browser = await chromium.launch();
+// ---- "Join our network" pop-up (in a fresh browser, as a first-time visitor)
+{
+  const jp = await browser.newPage({ viewport: { width: 390, height: 844 } }), jerrs = []; jp.on('pageerror', e => jerrs.push(e.message));
+  const sent = [];
+  await jp.route('https://themagpyemap.co.uk/api/tccn/**', async r => {
+    const u = r.request().url(), cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' };
+    if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
+    if (u.endsWith('/join')) { sent.push(JSON.parse(r.request().postData())); return r.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: '{"ok":true}' }); }
+    if (u.endsWith('/verify')) { const b = JSON.parse(r.request().postData()); return r.fulfill({ status: b.code === '123456' ? 200 : 400, contentType: 'application/json', headers: cors, body: b.code === '123456' ? '{"ok":true,"first":"Jo","already":false}' : '{"ok":false,"error":"That code isn’t right."}' }); }
+    return r.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: '{"ok":true,"hold":false,"pay":{},"reviews":[]}' });
+  });
+  await jp.goto(base + '/'); await jp.waitForTimeout(300);
+  ok(!(await jp.isVisible('dialog.join')) && await jp.isVisible('h1'), 'the first page is open without joining');
+  await jp.click('footer a[href="/drone-services"]'); await jp.waitForTimeout(300);
+  ok(await jp.isVisible('dialog.join') && new URL(jp.url()).pathname === '/', 'first click asks to join, and waits');
+  ok((await jp.textContent('dialog.join')).includes('not just leaving an email') && (await jp.textContent('dialog.join')).includes('TheMagpyeMap.co.uk'), 'pop-up explains it is a network, including The Magpye Map');
+  await jp.click('dialog.join [data-join-1] [data-join-skip]'); await jp.waitForURL('**/drone-services');
+  ok(new URL(jp.url()).pathname === '/drone-services', '"Not now" carries on to where they clicked');
+  await jp.click('footer a[href="/events"]'); await jp.waitForURL('**/events');
+  ok(!(await jp.isVisible('dialog.join')), 'asked once per visit, not on every click');
+  // a new visitor joins
+  await jp.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+  await jp.goto(base + '/'); await jp.click('footer a[href="/roots"]'); await jp.waitForTimeout(200);
+  await jp.click('dialog.join button[value=join]');
+  ok(await jp.isVisible('dialog.join [data-join-1] [data-join-err]'), 'join form asks for missing details');
+  await jp.fill('dialog.join input[name=first]', 'Jo'); await jp.fill('dialog.join input[name=last]', 'Pye'); await jp.fill('dialog.join input[name=email]', 'jo@example.org');
+  await jp.check('dialog.join input[name=age16]'); await jp.check('dialog.join input[name=agree]'); await jp.click('dialog.join .join-int label:has(input[value=heritage])');
+  await jp.click('dialog.join button[value=join]'); await jp.waitForTimeout(300);
+  ok(await jp.isVisible('dialog.join [data-join-2]') && sent.at(-1).email === 'jo@example.org' && sent.at(-1).interests.join() === 'heritage' && sent.at(-1).mkt === false, 'join sends details and asks for the email code');
+  await jp.fill('dialog.join input[name=code]', '000000'); await jp.click('dialog.join button[value=verify]'); await jp.waitForTimeout(300);
+  ok(await jp.isVisible('dialog.join [data-join-2] [data-join-err]'), 'a wrong code is explained');
+  await jp.fill('dialog.join input[name=code]', '123456'); await jp.click('dialog.join button[value=verify]'); await jp.waitForTimeout(300);
+  ok((await jp.textContent('[data-join-welcome]')).includes('Welcome to the network, Jo'), 'confirmed members are welcomed');
+  await jp.click('[data-join-done]'); await jp.waitForURL('**/roots');
+  ok(new URL(jp.url()).pathname === '/roots', 'members carry on to where they clicked');
+  await jp.evaluate(() => sessionStorage.clear()); await jp.goto(base + '/'); await jp.click('footer a[href="/events"]'); await jp.waitForURL('**/events');
+  ok(await jp.evaluate(() => localStorage.getItem('tccn-join')) === 'member', 'members are never asked again');
+  ok(jerrs.length === 0, 'no errors in the join pop-up: ' + jerrs.join(' | '));
+  await jp.close();
+}
+
 const pg = await browser.newPage({ viewport: { width: 390, height: 844 } });
+await pg.addInitScript(() => { try { localStorage.setItem('tccn-join', 'member'); } catch {} });
 const errs = []; pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => m.type() === 'error' && errs.push(m.text()));
 const nav = []; await pg.route(/wa\.me|^mailto:/, r => { nav.push(r.request().url()); r.abort(); });
 // HOLD status and Stripe Payment Link come from the Magpye Map API: stand in for it here

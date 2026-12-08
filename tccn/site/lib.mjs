@@ -46,6 +46,7 @@ const NAV = [
 
 const ICONS = {
   card: '<path d="M3 6h18v12H3zM3 10h18M7 15h4"/>',
+  handshake: '<path d="M2 12l4-4 4 2 3-2 3 1 6 3M2 12l5 5 2-1 2 2 2-1 2 1 3-3M9 14l2 2m1-3 2 2"/>',
   drone: '<path d="M7 7h3m4 0h3M5 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0m10 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M9 12h6v4H9zM12 7v5M9 16l-2 3m8-3 2 3"/>',
   web: '<path d="M3 5h18v13H3zM3 9h18M7 7h.01M10 7h.01M8 13l-2 2 2 2m8-4 2 2-2 2m-3-5-2 6"/>',
   media: '<path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/>',
@@ -143,7 +144,7 @@ export function page({ path, title, desc, body, ld = [], image = 'og-default', t
 <link rel="preload" href="/fonts/PlusJakartaSans.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/style.css?v=__V__"><script src="/app.js?v=__V__" defer></script>
 ${[ORG_LD, ...ld].map(jsonLd).join('\n')}
-</head><body${bodyClass ? ` class="${bodyClass}"` : ''}><div class="hold-bar" data-holdbar role="status" hidden><div class="wrap"><b>We’re very busy right now.</b> <span data-holdmsg>New jobs will take a little longer, but please send us a message: we reply to every one as soon as we can.</span> <a href="/contact">Send a message</a></div></div>${header(path)}<main id="main">${body}</main>${footer()}
+</head><body${bodyClass ? ` class="${bodyClass}"` : ''}><div class="hold-bar" data-holdbar role="status" hidden><div class="wrap"><b>We’re very busy right now.</b> <span data-holdmsg>New jobs will take a little longer, but please send us a message: we reply to every one as soon as we can.</span> <a href="/contact">Send a message</a></div></div>${header(path)}<main id="main">${body}</main>${footer()}${joinDialog()}
 <a class="wa-float" href="${wa('Hi TCCN, ')}" rel="noopener" aria-label="Message us on WhatsApp">${icon('chat')}</a>
 </body></html>`;
 }
@@ -161,6 +162,45 @@ export const btn = (href, text, cls = '') => `<a class="btn ${cls}" href="${href
 export const waBtn = (text, msg, cls = 'ghost') => btn(wa(msg), `${icon('chat')} ${text}`, cls);
 
 // Published customer feedback, filled in by app.js from the Magpye Map API. Stays hidden when there is none.
+// "Join our network" pop-up, opened by app.js on a visitor's first click. Joining makes a free member of the whole
+// network, including The Magpye Map (checked by a 6-digit email code). Skippable: it never blocks the site.
+const JOIN_INTERESTS = [['heritage', 'Heritage & history'], ['business', 'Business support'], ['community', 'Community & events'], ['media', 'Media, web & print'], ['roots', 'Roots: family history'], ['volunteering', 'Volunteering']];
+export function joinDialog() {
+  return `<dialog class="join" data-join aria-labelledby="join-h">
+<form class="join-step" data-join-1 novalidate>
+<p class="eyebrow">Free to join</p><h2 id="join-h">Join The Cross Network</h2>
+<p class="join-lead">You’re not just leaving an email address. You’re joining our network of <b>heritage, business support, community and more</b>, run by The Cross Community Network CIC in Wigan.</p>
+<ul class="join-perks">
+<li>${icon('pin')}<span><b>The Magpye Map membership included.</b> You’re added automatically to <a href="https://themagpyemap.co.uk" target="_blank" rel="noopener">TheMagpyeMap.co.uk</a>: explore Wigan’s heritage, collect points and enter competitions.</span></li>
+<li>${icon('handshake')}<span><b>Business support</b>, partners and opportunities across our network.</span></li>
+<li>${icon('heart')}<span><b>Community news</b>, events and first word on new projects like Roots family history.</span></li>
+</ul>
+<fieldset class="join-int"><legend>What interests you? <small>(optional)</small></legend>${JOIN_INTERESTS.map(([v, l]) => `<label><input type="checkbox" name="interests" value="${v}"><span>${l}</span></label>`).join('')}</fieldset>
+<div class="join-two"><label>First name<input name="first" autocomplete="given-name" maxlength="60" required></label><label>Surname<input name="last" autocomplete="family-name" maxlength="60" required></label></div>
+<label>Email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+<label class="tick"><input type="checkbox" name="age16"> I’m 16 or over</label>
+<label class="tick"><input type="checkbox" name="agree"> I agree to the <a href="/privacy" target="_blank">privacy policy</a></label>
+<label class="tick"><input type="checkbox" name="mkt"> Send me news and offers from the network (stop any time)</label>
+<p class="form-err" data-join-err hidden></p>
+<div class="ctas"><button class="btn" value="join">Join free</button><button class="btn link-btn" type="button" data-join-skip>Not now, continue</button></div>
+</form>
+<form class="join-step" data-join-2 novalidate hidden>
+<p class="eyebrow">Nearly there</p><h2>Check your email</h2>
+<p>We’ve sent a 6-digit code to <b data-join-email></b>. Type it here to finish joining.</p>
+<label>Your code<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label>
+<p class="form-err" data-join-err hidden></p>
+<div class="ctas"><button class="btn" value="verify">Finish joining</button><button class="btn ghost" type="button" data-join-back>Use a different email</button></div>
+<p class="note">Can’t see it? Check your junk folder. <button class="link-btn" type="button" data-join-skip>Not now, continue</button></p>
+</form>
+<div class="join-step" data-join-3 hidden>
+<p class="eyebrow">Welcome</p><h2 data-join-welcome>Welcome to the network!</h2>
+<p>You’re now a member of The Cross Network, including <b>The Magpye Map</b>. Sign in there any time with the same email address.</p>
+<div class="ctas"><button class="btn" type="button" data-join-done>Continue</button><a class="btn ghost" href="https://themagpyemap.co.uk" target="_blank" rel="noopener">Open The Magpye Map</a></div>
+</div>
+<button class="join-x" type="button" data-join-skip aria-label="Close">×</button>
+</dialog>`;
+}
+
 export const reviewsBlock = (h = 'What our customers say') => `<section class="sec alt" data-reviews hidden><div class="wrap"><p class="eyebrow">Customer feedback</p><h2>${h}</h2><div class="reviews" data-reviewlist></div></div></section>`;
 
 export function ctaBand(h = 'Got a project in mind?', p = 'Tell us what you need. A real person replies, usually within one working day.') {
