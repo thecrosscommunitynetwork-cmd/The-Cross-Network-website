@@ -250,6 +250,23 @@ try {
       await a.fill('#netEd .neted:last-child [data-f=url]', 'https://roots.example'); await a.click('#netSave'); await a.waitForTimeout(800);
       const nj = await (await fetch(BASE + '/api/tccn/network')).json();
       log('switch-editor-saves', nj.sites.length === 4 && nj.sites[3].id === 'roots' && nj.sites[3].url === 'https://roots.example/', JSON.stringify(nj.sites.map(x => x.id)));
+      // admin boxes can be closed to their title (remembered) and opened full screen
+      await a.goto(BASE + '/#admin'); await a.waitForTimeout(900);
+      log('boxes-have-close-and-expand', await a.isVisible('#netCard .cardtb [data-cx]') && await a.isVisible('#holdCard .cardtb [data-cf]') && await a.isVisible('#v-admin .cardtb'));
+      await a.click('#netCard [data-cx]'); await a.waitForTimeout(200);
+      log('box-closes-to-title', !(await a.isVisible('#netEd')) && await a.isVisible('#netCard h3'));
+      await a.reload(); await a.waitForTimeout(1500);
+      log('closed-box-remembered', !(await a.isVisible('#netEd')) && (await a.getAttribute('#netCard [data-cx]', 'aria-expanded')) === 'false');
+      await a.click('#netCard [data-cx]'); await a.waitForTimeout(200);
+      log('box-opens-again', await a.isVisible('#netEd'));
+      await a.click('#holdCard [data-cf]'); await a.waitForTimeout(200);
+      const fb = await a.$eval('#holdCard', el => { const r = el.getBoundingClientRect(); return { full: el.classList.contains('cfull'), w: r.width, bw: document.body.clientWidth, h: r.height, vh: innerHeight }; });
+      log('box-expands-full-screen', fb.full && fb.w >= fb.bw - 30 && fb.h >= fb.vh - 30, JSON.stringify(fb));
+      await a.click('[data-hold="1"]'); await a.waitForTimeout(700);
+      log('expanded-box-keeps-buttons-after-update', await a.isVisible('#holdCard .cardtb [data-cf]') && await a.$eval('#holdCard', el => el.classList.contains('cfull')));
+      await a.click('[data-hold="0"]'); await a.waitForTimeout(700);
+      await a.keyboard.press('Escape'); await a.waitForTimeout(200);
+      log('escape-shrinks-box', !(await a.$eval('#holdCard', el => el.classList.contains('cfull'))) && !(await a.$('.cfback')));
       // on a phone: pages only scroll up and down, keep their size, and photos can't be saved by press-and-hold
       await a.setViewportSize({ width: 360, height: 760 });
       const wideViews = [];

@@ -89,6 +89,7 @@ nav.tabs a[aria-current=page]{color:var(--acc)}
 #pubTabs{grid-template-columns:repeat(7,minmax(0,1fr))}
 .pjl{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:-3px;background:#2e9d4f;box-shadow:0 0 0 3px rgba(46,157,79,.18),inset 0 -2px 3px rgba(0,0,0,.2)}.pjl.amber{background:#f0a020;box-shadow:0 0 0 3px rgba(240,160,32,.22),inset 0 -2px 3px rgba(0,0,0,.2)}.pjl.red{background:#d8152b;box-shadow:0 0 0 3px rgba(216,21,43,.2),inset 0 -2px 3px rgba(0,0,0,.2);animation:pjp 1.6s ease-in-out infinite}
 @keyframes pjp{50%{box-shadow:0 0 0 7px rgba(216,21,43,.08),inset 0 -2px 3px rgba(0,0,0,.2)}}@media(prefers-reduced-motion:reduce){.pjl.red{animation:none}}
+@media(min-width:1180px){body nav.tabs a{padding:8px 9px;gap:6px}body nav.tabs{gap:2px}}
 .pjk{margin:2px 0 0}.pjt.red{color:#c8102e}.pjt.amber{color:#b46d00}.pjt.green{color:#237a3c}
 nav.tabs .netsw{border:0;background:none;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:0 2px 6px;color:#c8102e;font-size:12px;font-weight:800;min-height:54px;position:relative}
 .netsw-b{width:60px;height:60px;margin-top:-24px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ff6a5c,#d8152b 52%,#9e0b1c);border:4px solid var(--bg);box-shadow:0 7px 18px rgba(158,11,28,.45),inset 0 -4px 7px rgba(0,0,0,.25),inset 0 3px 5px rgba(255,255,255,.35);display:grid;place-items:center;transition:transform .15s}
@@ -102,14 +103,14 @@ a.netc:hover{border-color:#c8102e;box-shadow:0 4px 14px rgba(200,16,46,.15)}
 .netc em{font-style:normal;font-size:13px;font-weight:700;color:#c8102e;white-space:nowrap}.netc.on{border-color:#c8102e;background:#fff3f4}.netc.on em{color:var(--ink)}.netc.soon,.netc.lkd{opacity:.6}
 .neti{width:44px;height:44px;border-radius:12px;background:#fde8ea;display:grid;place-items:center;font-size:22px;flex:none}
 .neted{display:grid;grid-template-columns:52px 1fr 1.4fr;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.neted:first-child{border-top:0}
-.neted input{min-width:0}.neted .about{grid-column:2/4}.neted .acts{grid-column:1/4;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.neted input{min-width:0}.neted .acts label{display:inline-flex;align-items:center;gap:6px}.neted .acts input[type=checkbox]{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--acc);flex:none}.neted .about{grid-column:2/4}.neted .acts{grid-column:1/4;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
 nav.tabs a.lk{opacity:.42}nav.tabs a.lk::after,.menu a.lk div::after{content:'🔒';font-size:11px;position:absolute;top:4px;right:calc(50% - 22px)}.menu a.lk{opacity:.55}.menu a.lk div{position:relative}.menu a.lk div::after{position:static;margin-left:6px}
 .ev{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}.ev .dt{background:var(--sf);border-radius:12px;text-align:center;padding:8px 4px;font-weight:700;line-height:1.1}.ev .dt b{display:block;font-size:24px}.ev .dt span{font-size:12px;color:var(--mut);text-transform:uppercase}
 .emv{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline dotted;cursor:pointer}
 .gateform .tick{display:flex;gap:10px;align-items:flex-start;font-weight:600}.gateform .tick input{width:auto;margin-top:4px}
 .dot{position:absolute;top:6px;left:calc(50% + 8px);background:var(--acc);color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:0 5px;line-height:16px}
 @media(min-width:1180px){nav.tabs{position:fixed;top:env(safe-area-inset-top);right:var(--hr,150px);height:56px;border:0;background:none;display:flex;gap:4px;padding:0;align-items:center}
- nav.tabs .netsw{flex-direction:row;justify-content:center;font-size:15px;min-height:40px;padding:0 12px 0 4px;gap:8px}.netsw-b{width:42px;height:42px;margin:0;border-width:2px}nav.tabs .netsw-b svg{width:20px;height:20px}.netsw.lk::after{top:-4px;right:-2px}body.adm nav.tabs .netsw{color:#ff8a8a}
+ nav.tabs .netsw{flex-direction:row;justify-content:center;font-size:0;min-height:40px;padding:0 6px;gap:0}.netsw-b{width:42px;height:42px;margin:0;border-width:2px}nav.tabs .netsw-b svg{width:20px;height:20px}.netsw.lk::after{top:-4px;right:-2px}body.adm nav.tabs .netsw{color:#ff8a8a}
  nav.tabs a{flex-direction:row;font-size:15px;min-height:40px;padding:8px 14px;border-radius:99px;gap:8px}nav.tabs a svg{width:19px;height:19px}nav.tabs a[aria-current=page]{background:var(--sf)}.dot{position:static}body.adm nav.tabs a{color:#c9d0ce}body.adm nav.tabs a[aria-current=page]{background:rgba(255,255,255,.14);color:#fff}}
 #mapSvg path{vector-effect:non-scaling-stroke;fill:none;stroke-linecap:round;stroke-linejoin:round}
 #mapSvg .ag{fill:var(--park);stroke:none}#mapSvg .af{fill:var(--park2);stroke:none}#mapSvg .aw{fill:var(--water);stroke:none}
@@ -246,6 +247,16 @@ nav.tabs a.lk{opacity:.42}nav.tabs a.lk::after,.menu a.lk div::after{content:'�
 .story .when{font-size:13px;font-weight:700;color:var(--acc)}
 @media(max-width:700px){.story{grid-template-columns:1fr;gap:12px}}
 .card{background:var(--sf);border-radius:16px;padding:16px;margin:12px 0}
+/* admin boxes: close to the title, or open full screen */
+.card.ctool{position:relative}.card.ctool>.cardh{padding-right:84px}
+.cardtb{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:2}
+.cardtb button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 17px/1 "Plus Jakarta Sans";cursor:pointer;display:grid;place-items:center;padding:0}
+.cardtb button:hover{border-color:var(--acc);color:var(--acc)}.cardtb button:focus-visible{outline:3px solid #2a6fdb;outline-offset:1px}
+.card.cx>:not(.cardtb):not(.cardh){display:none!important}.card.cx{padding-bottom:12px}.card.cx>.cardh{margin-bottom:0}
+.card.cx.ctool:not(:has(>.cardh)){min-height:34px}
+.card.cfull{position:fixed!important;inset:12px;z-index:60;margin:0;overflow:auto;max-width:none;box-shadow:0 20px 60px rgba(0,0,0,.35);background:var(--bg)}
+.cfback{position:fixed;inset:0;background:rgba(10,12,13,.55);z-index:59}
+body.adm .card.cfull{background:var(--bg)}
 .menu{display:grid;gap:10px;margin-top:16px}
 .menu a{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-weight:700}
 .menu a span{font-weight:400;font-size:14px;color:var(--mut);display:block}
@@ -3294,6 +3305,37 @@ const VIEWS=['news','passes','whatson','gate','rewards','join','services','conta
 const mmStatsOff=()=>{try{if(localStorage.getItem('mm-nostats')==='1')return true}catch(e){}return navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'};
 let mmLastStat='';
 function mmStat(o){if(!window.MAGPYE_WEB||!MAGPYE_WEB.hit||mmStatsOff())return;if(o.path){if(o.path===mmLastStat)return;mmLastStat=o.path;let first=false;try{first=!sessionStorage.getItem('mm-visit');sessionStorage.setItem('mm-visit','1')}catch(e){first=true}const w=innerWidth;o=Object.assign({first,ref:first?document.referrer:'',dev:w<700?'mobile':w<1100?'tablet':'desktop'},o)}MAGPYE_WEB.hit(o)}
+// ---- admin boxes: each box has a "close" button (shrinks it to its title, remembered on this device) and an
+// "expand" button (opens it full screen; Escape or the button shrinks it back). Boxes are redrawn often, so a
+// watcher puts the buttons back whenever a box's contents change.
+const CT_KEY='mm-boxes';
+let ctShut={};try{ctShut=JSON.parse(localStorage.getItem(CT_KEY)||'{}')||{}}catch(e){ctShut={}}
+const ctSave=()=>{try{localStorage.setItem(CT_KEY,JSON.stringify(ctShut))}catch(e){}};
+function ctKey(c,v,i){return c.id||(v+':'+i)}
+function ctTools(v){const sec=$('v-'+v);if(!sec)return;
+  [...sec.querySelectorAll('.card')].filter(c=>c.tagName!=='DETAILS'&&c.tagName!=='FORM'&&!c.parentElement.closest('.card')).forEach((c,i)=>{
+    const k=c.dataset.ck||(c.dataset.ck=ctKey(c,v,i)),h=[...c.children].find(x=>/^H[234]$/.test(x.tagName));
+    c.classList.add('ctool');[...c.children].forEach(x=>x.classList.toggle('cardh',x===h));
+    const shut=!!ctShut[k]&&!!h;c.classList.toggle('cx',shut&&!c.classList.contains('cfull'));
+    let tb=[...c.children].find(x=>x.classList.contains('cardtb'));
+    if(!tb){tb=document.createElement('div');tb.className='cardtb';c.prepend(tb)}
+    const t=(h?h.textContent:'this box').replace(/\s+/g,' ').trim().slice(0,60),full=c.classList.contains('cfull');
+    const want=(h?'<button type="button" data-cx aria-expanded="'+!shut+'" aria-label="'+(shut?'Open ':'Close ')+esc(t)+'" title="'+(shut?'Open':'Close')+'">'+(shut?'+':'–')+'</button>':'')+'<button type="button" data-cf aria-label="'+(full?'Shrink ':'Expand ')+esc(t)+'" title="'+(full?'Shrink back':'Full screen')+'">'+(full?'⤡':'⤢')+'</button>';
+    if(tb.innerHTML!==want)tb.innerHTML=want})}
+let ctBusy=false;
+const ctAll=()=>{ctBusy=true;ADMV.forEach(ctTools);ctObs.takeRecords();ctBusy=false};
+const ctObs=new MutationObserver(()=>{if(!ctBusy)requestAnimationFrame(ctAll)});
+ADMV.forEach(v=>{const sec=$('v-'+v);if(sec)ctObs.observe(sec,{childList:true,subtree:true})});
+function ctFull(c,on){document.querySelectorAll('.cfback').forEach(b=>b.remove());document.querySelectorAll('.card.cfull').forEach(x=>{if(x!==c||!on)x.classList.remove('cfull')});
+  if(on&&c){c.classList.add('cfull');c.classList.remove('cx');const b=document.createElement('div');b.className='cfback';b.addEventListener('click',()=>ctFull(null,false));document.body.appendChild(b)}ctAll();
+  const f=c&&c.querySelector('[data-cf]');if(f)f.focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('.cardtb button');if(!b)return;const c=b.closest('.card');
+  if(b.hasAttribute('data-cx')){const k=c.dataset.ck;ctShut[k]=!ctShut[k];if(!ctShut[k])delete ctShut[k];ctSave();ctAll();const n=c.querySelector('[data-cx]');if(n)n.focus()}
+  else ctFull(c,!c.classList.contains('cfull'))});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.card.cfull'))ctFull(null,false)});
+window.addEventListener('hashchange',()=>{if(document.querySelector('.card.cfull'))ctFull(null,false)});
+ctAll();
+
 function paintNoStats(){const b=$('noStats');if(!b)return;const off=mmStatsOff();b.textContent=off?'Statistics are off on this device. Turn them back on':'Turn website statistics off on this device';b.setAttribute('aria-pressed',off)}
 $('noStats')&&$('noStats').addEventListener('click',()=>{try{localStorage.setItem('mm-nostats',mmStatsOff()?'0':'1')}catch(e){}paintNoStats()});paintNoStats();
 // searches: counted once the visitor stops typing, with whether anything was found
