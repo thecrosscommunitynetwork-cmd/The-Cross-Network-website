@@ -250,6 +250,20 @@ try {
       await a.fill('#netEd .neted:last-child [data-f=url]', 'https://roots.example'); await a.click('#netSave'); await a.waitForTimeout(800);
       const nj = await (await fetch(BASE + '/api/tccn/network')).json();
       log('switch-editor-saves', nj.sites.length === 4 && nj.sites[3].id === 'roots' && nj.sites[3].url === 'https://roots.example/', JSON.stringify(nj.sites.map(x => x.id)));
+      // on a phone: pages only scroll up and down, keep their size, and photos can't be saved by press-and-hold
+      await a.setViewportSize({ width: 360, height: 760 });
+      const wideViews = [];
+      for (const v of await a.evaluate(() => [...document.querySelectorAll('section.view')].map(x => x.id.slice(2)))) {
+        await a.evaluate(v => { location.hash = '#' + v; }, v); await a.waitForTimeout(250);
+        const w = await a.evaluate(v => { const el = document.getElementById('v-' + v); return el && !el.classList.contains('hide') ? el.scrollWidth - el.clientWidth : 0; }, v);
+        if (w > 0) wideViews.push(v + ':' + w);
+      }
+      log('phone-no-sideways-scroll', wideViews.length === 0, wideViews.join(' '));
+      log('phone-size-fixed', /maximum-scale=1/.test(await a.getAttribute('meta[name=viewport]', 'content')));
+      await a.evaluate(() => { location.hash = '#news'; }); await a.waitForTimeout(300);
+      const blocked = await a.evaluate(() => { const i = document.createElement('img'); i.src = '/icon.svg'; document.getElementById('v-news').appendChild(i); const e = new MouseEvent('contextmenu', { bubbles: true, cancelable: true }); i.dispatchEvent(e); const d = new Event('dragstart', { bubbles: true, cancelable: true }); i.dispatchEvent(d); i.remove(); return e.defaultPrevented && d.defaultPrevented; });
+      log('photos-no-right-click-save', blocked);
+      await a.setViewportSize({ width: 1280, height: 900 });
       // a member can't open Insights
       log('insights-staff-only', (await (await fetch(BASE + '/api/insights')).json()).ok === false);
     }

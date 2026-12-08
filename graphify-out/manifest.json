@@ -3060,9 +3060,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1796734976.9966033,
-    "seen": 1796735755.9600348,
-    "ast_hash": "e770aa3a71142dfc6f88ffe3a9ff046d",
+    "mtime": 1796736412.7883184,
+    "seen": 1796737485.6160002,
+    "ast_hash": "2840c9eeeed6c6c6de4aa5fb4032e21b",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -3186,9 +3186,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1796725391.595877,
-    "seen": 1796725985.2527452,
-    "ast_hash": "b9bc071c2ce51b64345c9be3f585d727",
+    "mtime": 1796737285.3278043,
+    "seen": 1796737485.6106124,
+    "ast_hash": "0376cfc4acf9b57cff53b7ceac117d66",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
@@ -4236,9 +4236,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1796734903.788417,
-    "seen": 1796735755.9552016,
-    "ast_hash": "66817c64e7476740da871160a58fcadf",
+    "mtime": 1796736465.3859084,
+    "seen": 1796737485.6107326,
+    "ast_hash": "76de2524cd3569792bf2060620eac827",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -4704,9 +4704,9 @@
     "semantic_hash": ""
   },
   "tccn/site/style.css": {
-    "mtime": 1796735687.4045448,
-    "seen": 1796735755.9553614,
-    "ast_hash": "595636922915c0c9f1de27034ca8ac67",
+    "mtime": 1796736569.975155,
+    "seen": 1796737485.6109037,
+    "ast_hash": "eee6ce08b85a37caa4c05190de525321",
     "semantic_hash": ""
   },
   "tccn/README.md": {
@@ -5007,6 +5007,36 @@
     "mtime": 1796725399.8302128,
     "seen": 1796725985.2602937,
     "ast_hash": "f4d7585812022b9279435f84d8e15540",
+    "semantic_hash": ""
+  },
+  "docs/screens/mm-switch-bar.png": {
+    "mtime": 1796735761.9174044,
+    "seen": 1796737485.6166134,
+    "ast_hash": "fc2ef4d8b2cbca08b13562f6fd1eb643",
+    "semantic_hash": ""
+  },
+  "docs/screens/mm-switch-locked.png": {
+    "mtime": 1796735761.9174502,
+    "seen": 1796737485.6166146,
+    "ast_hash": "3a620d0e35c579c0a80b7df8c5fe61aa",
+    "semantic_hash": ""
+  },
+  "docs/screens/paid-jobs-light.png": {
+    "mtime": 1796735761.9177558,
+    "seen": 1796737485.6166155,
+    "ast_hash": "6298591d0ca7aefa46fb7f6a98c776f5",
+    "semantic_hash": ""
+  },
+  "docs/screens/tccn-switch-open.png": {
+    "mtime": 1796735761.9176767,
+    "seen": 1796737485.6166172,
+    "ast_hash": "21beca185e14f12e87ffc37c526d252d",
+    "semantic_hash": ""
+  },
+  "docs/screens/tccn-switch.png": {
+    "mtime": 1796735761.917555,
+    "seen": 1796737485.6166182,
+    "ast_hash": "b491b79ec479eb8ecc69b16b9eef9325",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -1,7 +1,7 @@
 # Graph Report - The-Cross-Network-website  (2026-12-08)
 
 ## Corpus Check
-- 488 files · ~721,705 words
+- 488 files · ~721,907 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 131 file(s) not represented in the graph (top: .ttf 55, .csv 54, (none) 11)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8f560aec`
+- Built from commit: `54c29fd1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1720,17 +1720,17 @@ Nodes (6): Build, check, deploy, Folders, Going live (later), Insights: website 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `TailwindConfigGenerator` connect `TailwindConfigGenerator` to `.validate_config`, `.add_plugins`, `TestTailwindConfigGenerator`, `main`, `.generate_config_string`, `._base_config`, `shutil`, `.test_node_check_parses_generated_config`, `argparse`, `.write_config`, `.add_colors`?**
-  _High betweenness centrality (0.009) - this node is a cross-community bridge._
+- **Why does `DesignSystemGenerator` connect `DesignSystemGenerator` to `._find_reasoning_rule`, `format_ascii_box`, `design_system.py`, `test_data_contracts.py`, `ArabicSynonymsAndRtlPreviewTest`, `.generate`, `test_design_system_mode.py`, `read_rows`, `sys`, `._multi_domain_search`?**
+  _High betweenness centrality (0.007) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `TailwindConfigGenerator` (e.g. with `TestGeneratedConfigIsValidJs` and `TestTailwindConfigGenerator`) actually correct?**
   _`TailwindConfigGenerator` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `PATH` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ref_node_fs` be split into smaller, more focused modules?**
   _Cohesion score 0.043094496365524405 - nodes in this community are weakly interconnected._
-- **Why does `ShadcnInstaller` connect `.add_components` to `._resolve_alias_dir`, `.check_shadcn_config`, `.test_add_all_components_success`, `.get_installed_components`, `TestShadcnInstaller`, `.add_components`, `.list_installed`, `sys`, `argparse`?**
-  _High betweenness centrality (0.004) - this node is a cross-community bridge._
+- **Why does `TailwindConfigGenerator` connect `TailwindConfigGenerator` to `.validate_config`, `.add_plugins`, `TestTailwindConfigGenerator`, `main`, `.generate_config_string`, `._base_config`, `shutil`, `.test_node_check_parses_generated_config`, `argparse`, `.write_config`, `.add_colors`?**
+  _High betweenness centrality (0.006) - this node is a cross-community bridge._
 - **Should `Posts: Sun 6 to Sat 12 December 2026` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
-- **Should `validate_data.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.050140056022408966 - nodes in this community are weakly interconnected._
+- **Why does `generate_design_system()` connect `design_system.py` to `design_system.py`, `format_ascii_box`, `DesignSystemGenerator`, `.generate`, `sys`, `scripts/search.py`?**
+  _High betweenness centrality (0.006) - this node is a cross-community bridge._
