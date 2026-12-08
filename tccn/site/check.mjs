@@ -34,7 +34,7 @@ for (const file of pages) {
 }
 ok(pages.length >= 23, 'at least 23 pages built');
 const rt = await (await get('/roots')).text();
-ok(rt.includes('Furness Abbey') && rt.includes('10th century') && rt.includes('Find a Grave') && rt.includes('FamilySearch'), 'Roots page tells the family history story');
+ok(rt.includes('The Cross family') && rt.includes('Furness Abbey') && rt.includes('10th century') && rt.includes('Find a Grave') && rt.includes('FamilySearch'), 'Roots page tells the family history story');
 ok(rt.includes('isn’t affiliated'), 'Roots page says TCCN is independent of Ancestry and FamilySearch');
 ok((await (await get('/')).text()).includes('href="/roots"'), 'home page links to Roots');
 
