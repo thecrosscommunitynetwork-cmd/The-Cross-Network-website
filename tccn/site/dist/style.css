@@ -211,7 +211,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:14px}legend{font-weight:80
 .cert{margin:0;position:sticky;top:110px}
 .cert-in{background:#fbf7ee;border:10px solid #3b2a1a;outline:2px solid #c9a24b;outline-offset:-22px;padding:30px 48px;text-align:center;box-shadow:var(--sh2);aspect-ratio:297/210;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px}
 .cert-in small{letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;color:#8a6a2f;font-weight:700}
-.cert-in b{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.6rem,6vw,4rem);color:#2b1d10;font-weight:700;line-height:1}
+.cert-in b{font-family:Georgia,'Times New Roman',serif;text-transform:uppercase;letter-spacing:.12em;padding-left:.12em;font-size:clamp(2.4rem,5.5vw,3.8rem);color:#2b1d10;font-weight:700;line-height:1}
 .cert-rule{width:60%;height:2px;background:linear-gradient(90deg,transparent,#c9a24b,transparent)}
 .cert-in p{font-family:Georgia,serif;color:#5b4630;font-size:.95rem;margin:0;max-width:34ch}
 .cert-in em{font-family:Georgia,serif;color:#8a6a2f;font-size:.85rem;margin-top:10px}
