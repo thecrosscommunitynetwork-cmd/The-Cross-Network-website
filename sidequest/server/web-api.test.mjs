@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep } from './web-api.js';
+import { handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -982,4 +982,53 @@ test('community needs and suggestions: anyone on TheCrossNetwork site can send, 
   assert.equal((await call('PUT', '/api/doc', { cookie: boss, body: { p: 'intel/x1', d: { type: 'fund', name: 'Heritage Fund' } } })).status, 200);
   for (let i = 0; i < 4; i++) await send({ text: 'Another idea for the town number ' + i });
   assert.equal((await send({ text: 'One too many ideas this hour' })).status, 429);
+});
+
+test('insights emails: weekly summary once a week, funding reminders 14 and 3 days before, both can be turned off', async () => {
+  const { env, mail, call, signIn } = setup();
+  const DAY = 864e5, ymd = ms => new Date(ms).toISOString().slice(0, 10);
+  // next Monday 09:00 UTC, within the coming week
+  const d = new Date(); d.setUTCHours(9, 0, 0, 0); do d.setUTCDate(d.getUTCDate() + 1); while (d.getUTCDay() !== 1);
+  const mon = d.getTime();
+  assert.match(isoWeek(Date.UTC(2026, 11, 7)), /^2026-W50$/);
+  assert.equal(isoWeek(Date.UTC(2027, 0, 1)), '2026-W53');
+  const boss = await signIn('boss@example.org'), mem = await signIn('m@example.org');
+  const put = (p, dd, cookie = boss) => call('PUT', '/api/doc', { cookie, body: { p, d: dd } });
+  await put('intel/f1', { type: 'fund', name: 'Heritage Grant', funder: 'Example Fund', deadline: ymd(mon + 10 * DAY), status: 'Checking', web: 'https://example.org/g' });
+  await put('intel/f2', { type: 'fund', name: 'Far Away Fund', deadline: ymd(mon + 40 * DAY) });
+  await put('intel/f3', { type: 'fund', name: 'Closed Fund', deadline: ymd(mon + 5 * DAY), status: 'Closed' });
+  const yday = ymd(mon - DAY);
+  for (const [k, n] of [['tc:' + yday + ':v:', 12], ['tc:' + yday + ':pv:', 30], ['mm:' + yday + ':v:', 5], ['tc:' + yday + ':n:grants for churches', 3], ['tc:' + yday + ':q:drone survey', 4], ['tc:' + yday + ':p:/roots', 9]])
+    await env.DB.prepare('INSERT INTO rate_limits(key,win,n) VALUES(?1,0,?2)').bind('an:' + k, n).run();
+  await handleApi(new Request(ORIGIN + '/api/tccn/suggest', { method: 'POST', headers: { origin: 'https://thecrossnetwork.co.uk', 'content-type': 'application/json', 'cf-connecting-ip': '5.6.7.9' }, body: JSON.stringify({ area: 'Ince', text: 'A youth club in Ince would help a lot' }) }), env);
+  const before = mail.length;
+  const r1 = await insightsSweep(env, mon);
+  assert.deepEqual(r1, { fund: 1, digest: true });
+  const sent = mail.slice(before);
+  assert.equal(sent.length, 2);
+  assert.ok(sent.every(m => JSON.stringify(m.to).includes('info@thecrossnetwork.com')));
+  const fund = sent.find(m => m.subject.includes('Funding deadline')), dig = sent.find(m => m.subject.includes('Weekly Insights'));
+  assert.match(fund.text, /Heritage Grant \(Example Fund\): deadline .* \(in 10 days\)/);
+  assert.ok(!fund.text.includes('Far Away') && !fund.text.includes('Closed Fund'));
+  assert.match(dig.subject, /17 visits, 1 unanswered searches, 1 suggestions/);
+  for (const s of ['12 visits, 30 pages viewed', 'grants for churches (3×)', 'drone survey (4×)', '/roots (9 views)', 'Ince: A youth club', 'Heritage Grant', '/map#insights']) assert.ok(dig.text.includes(s), s);
+  assert.ok(!dig.text.includes('5.6.7.9'));
+  // at most one check an hour, and each email only once
+  assert.equal(await insightsSweep(env, mon + 1800e3), null);
+  assert.deepEqual(await insightsSweep(env, mon + 2 * 3600e3), { fund: 0, digest: false });
+  // the next week: the 3-day reminder and the next summary
+  assert.deepEqual(await insightsSweep(env, mon + 8 * DAY), { fund: 1, digest: true });
+  assert.match(mail.find(m => m.subject.includes('Funding') && m.text.includes('(in 2 days)')).text, /Heritage Grant/);
+  assert.deepEqual(await insightsSweep(env, mon + 8 * DAY + 2 * 3600e3), { fund: 0, digest: false });
+  // staff can turn both off; members can't
+  assert.equal((await put('inset/site', { digest: false, fund: false }, mem)).status, 403);
+  assert.equal((await put('inset/site', { digest: false, fund: false })).status, 200);
+  await put('intel/f4', { type: 'fund', name: 'Soon Fund', deadline: ymd(mon + 17 * DAY) });
+  const n = mail.length;
+  assert.deepEqual(await insightsSweep(env, mon + 15 * DAY), { fund: 0, digest: false });
+  assert.equal(mail.length, n);
+  // "send now" is staff only
+  assert.equal((await call('POST', '/api/insights/digest', { cookie: mem, body: {} })).status, 403);
+  assert.equal((await call('POST', '/api/insights/digest', { cookie: boss, body: {} })).status, 200);
+  assert.ok(mail.at(-1).subject.includes('Weekly Insights'));
 });

@@ -107,6 +107,7 @@
     // our own website statistics (totals only, no cookies) and, for staff, reading them back
     hit: o => { try { fetch('/api/hit', { method: 'POST', credentials: 'omit', keepalive: true, headers: { 'content-type': 'text/plain' }, body: JSON.stringify(Object.assign({ site: 'mm' }, o)) }).catch(() => {}); } catch (e) { /* never let statistics break the app */ } },
     insights: days => api('/insights?days=' + (+days || 30)),
+    digestNow: () => api('/insights/digest', { method: 'POST', headers: HDR, body: '{}' }),
     esc,
   };
   window.claude = {

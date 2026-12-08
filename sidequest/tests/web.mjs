@@ -209,6 +209,14 @@ try {
       log('register-saved-with-deadline-warning', rg.includes('Community Heritage Grant') && rg.includes('Deadline soon'), rg.slice(0, 200));
       await a.reload(); await a.waitForTimeout(1800);
       log('register-kept-after-reload', (await a.textContent('#rgBox')).includes('Community Heritage Grant') && /1\s*Funding deadlines/.test(await a.textContent('#inStats')));
+      // team emails: both on by default, can be turned off, and the summary can be sent now
+      log('emails-on-by-default', await a.isChecked('#setDigest') && await a.isChecked('#setFund'));
+      await a.uncheck('#setFund'); await a.waitForTimeout(600);
+      const set = await env.DB.prepare("SELECT data FROM docs WHERE path='inset/site'").first();
+      log('reminders-turned-off', set && JSON.parse(set.data).fund === false && JSON.parse(set.data).digest === true, set && set.data);
+      await a.check('#setFund'); await a.waitForTimeout(400);
+      const before = mail.length; await a.click('#digestNow'); await a.waitForTimeout(800);
+      log('summary-sent-now', mail.length === before + 1 && mail.at(-1).subject.includes('Weekly Insights') && (await a.textContent('#digestNote')).includes('Sent to'), await a.textContent('#digestNote'));
       // a member can't open Insights
       log('insights-staff-only', (await (await fetch(BASE + '/api/insights')).json()).ok === false);
     }

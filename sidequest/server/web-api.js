@@ -56,6 +56,8 @@ const RULES = {
   // community needs and suggestions sent from TheCrossNetwork site (/api/tccn/suggest), and the team's research
   // registers: organisations, funding, heritage records, planning, market demand, industry news and project outcomes
   need: ['admin', 'admin'], intel: ['admin', 'admin'],
+  // Insights emails: inset/site turns the weekly summary and funding deadline reminders on or off (both on by default)
+  inset: ['admin', 'admin'],
 };
 const RANK = { view: 0, interact: 1, granted: 1.5, admin: 2, owner: 3 };
 const PATH_RE = /^([a-z]+)\/([A-Za-z0-9_.-]{1,100})$/;
@@ -1108,6 +1110,93 @@ async function needSend(req, env, cors) {
   return out({ ok: true }, 200);
 }
 
+// ---------- Insights emails: a weekly summary and funding deadline reminders, to the team inbox ----------
+// Pages has no timer, so these ride along on ordinary visits (at most one check an hour). Each email is sent once:
+// the weekly summary once per week from Monday 08:00 UTC, a funding reminder 14 days and 3 days before each deadline.
+export const FUND_REMIND_DAYS = [14, 3], INS_SWEEP_MS = 3600e3;
+const FUND_DONE = /Closed|Won|Not successful/i;
+export const isoWeek = ms => { const d = new Date(ms); d.setUTCHours(0, 0, 0, 0); d.setUTCDate(d.getUTCDate() + 3 - (d.getUTCDay() + 6) % 7); const y = d.getUTCFullYear(), w1 = new Date(Date.UTC(y, 0, 4)); return y + '-W' + String(1 + Math.round(((d - w1) / 864e5 - 3 + (w1.getUTCDay() + 6) % 7) / 7)).padStart(2, '0'); };
+const daysTo = (ymd, now) => Math.round((Date.parse(ymd + 'T12:00:00Z') - now) / 864e5);
+async function insEmail(env, subject, lines, htmlBody) {
+  const site = (env.SITE_URL || 'https://themagpyemap.co.uk').replace(/\/$/, ''), link = site + '/map#insights';
+  const text = lines.concat(['', 'Open Insights: ' + link, '', 'You can turn these emails off on the Insights page.']).join('\n');
+  const html = htmlBody + '<p><a href="' + link + '">Open Insights</a></p><p style="color:#777;font-size:13px">You can turn these emails off on the Insights page.</p>';
+  return sendFrom(env, tccnFrom(env), env.JOBS_EMAIL || 'info@thecrossnetwork.com', subject, text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.com');
+}
+async function fundList(env) {
+  const { results = [] } = await env.DB.prepare("SELECT path, data FROM docs WHERE coll='intel' AND del=0 LIMIT 5000").all();
+  return results.map(r => { try { return Object.assign({ id: r.path.slice(6) }, JSON.parse(r.data)); } catch { return null; } })
+    .filter(x => x && x.type === 'fund' && /^\d{4}-\d\d-\d\d$/.test(x.deadline || '') && !FUND_DONE.test(x.status || ''));
+}
+const fundLine = (f, d) => (f.name || 'A fund') + (f.funder ? ' (' + f.funder + ')' : '') + ': deadline ' + f.deadline + (d === 0 ? ' (today)' : d === 1 ? ' (tomorrow)' : ' (in ' + d + ' days)') + (f.amount ? ', ' + f.amount : '') + (f.status ? ', ' + f.status : '');
+export async function fundReminders(env, now = Date.now()) {
+  const due = [];
+  for (const f of await fundList(env)) {
+    const d = daysTo(f.deadline, now);
+    if (d < 0) continue;
+    // the nearest reminder point already reached; each is sent once per fund and deadline
+    const at = FUND_REMIND_DAYS.filter(n => d <= n).sort((a, b) => a - b)[0];
+    if (at === undefined) continue;
+    if (await limit(env.DB, 'fundrem:' + f.id + ':' + f.deadline + ':' + at, 1, 1e15, now)) due.push([f, d]);
+  }
+  if (!due.length) return 0;
+  due.sort((a, b) => a[1] - b[1]);
+  const lines = ['Funding deadlines coming up:', ''].concat(due.map(([f, d]) => '- ' + fundLine(f, d) + (/^https:\/\//.test(f.web || '') ? '\n  ' + f.web : '')));
+  const html = '<p><b>Funding deadlines coming up:</b></p><ul>' + due.map(([f, d]) => '<li>' + escHtml(fundLine(f, d)) + (/^https:\/\//.test(f.web || '') ? ' <a href="' + escHtml(f.web) + '">link</a>' : '') + '</li>').join('') + '</ul>';
+  await insEmail(env, '⏰ Funding deadline' + (due.length > 1 ? 's' : '') + ': ' + due.map(([f]) => f.name).join(', ').slice(0, 120), lines, html);
+  return due.length;
+}
+export async function weeklyDigest(env, now = Date.now()) {
+  const from = new Date(now - 6 * 864e5).toISOString().slice(0, 10);
+  const { results = [] } = await env.DB.prepare("SELECT key, n FROM rate_limits WHERE key >= 'an:' AND key < 'an;' AND substr(key, 7, 10) >= ?1 LIMIT 20000").bind(from).all();
+  const sum = {}, top = {};
+  for (const r of results) {
+    const m = /^an:([a-z]{2}):\d{4}-\d\d-\d\d:([a-z]{1,2}):(.*)$/.exec(r.key); if (!m) continue;
+    const [, site, k, v] = m;
+    if (k === 'v' || k === 'pv') { sum[site + k] = (sum[site + k] || 0) + r.n; continue; }
+    const key = k + '|' + (k === 'p' ? (site === 'mm' ? 'Magpye Map ' : '') + v : v);
+    top[key] = (top[key] || 0) + r.n;
+  }
+  const list = (k, n) => Object.entries(top).filter(([x]) => x.startsWith(k + '|')).sort((a, b) => b[1] - a[1]).slice(0, n).map(([x, c]) => [x.slice(k.length + 1), c]);
+  const { results: nds = [] } = await env.DB.prepare("SELECT data FROM docs WHERE coll='need' AND del=0 AND t >= ?1 ORDER BY t DESC LIMIT 50").bind(now - 7 * 864e5).all();
+  const needs = nds.map(r => { try { return JSON.parse(r.data); } catch { return null; } }).filter(Boolean);
+  const funds = (await fundList(env)).map(f => [f, daysTo(f.deadline, now)]).filter(([, d]) => d >= 0 && d <= 30).sort((a, b) => a[1] - b[1]);
+  const sec = [
+    ['Visitors', [['TheCrossNetwork.co.uk', (sum.tcv || 0) + ' visits, ' + (sum.tcpv || 0) + ' pages viewed'], ['The Magpye Map', (sum.mmv || 0) + ' visits, ' + (sum.mmpv || 0) + ' pages viewed']]],
+    ['Searches with no answer (add these next)', list('n', 15).map(([q, c]) => [q, c + '×'])],
+    ['Most searched for', list('q', 8).map(([q, c]) => [q, c + '×'])],
+    ['Most popular pages', list('p', 8).map(([q, c]) => [q === '/' ? 'Home page' : q, c + ' views'])],
+    ['Enquiries, joins and orders', list('a', 10).map(([q, c]) => [q, String(c)])],
+    ['New community suggestions', needs.slice(0, 8).map(x => [(x.area ? x.area + ': ' : '') + str(x.text, 160), ''])],
+    ['Funding deadlines in the next 30 days', funds.map(([f, d]) => [fundLine(f, d), ''])],
+  ];
+  const lines = ['Your weekly Insights summary, ' + from + ' to ' + new Date(now).toISOString().slice(0, 10) + '. Totals only: no personal details.', ''];
+  let html = '<p>Your weekly Insights summary, ' + from + ' to ' + new Date(now).toISOString().slice(0, 10) + '. Totals only: no personal details.</p>';
+  for (const [h, rows] of sec) {
+    lines.push(h + ':'); html += '<h3 style="margin:16px 0 4px">' + escHtml(h) + '</h3>';
+    if (!rows.length) { lines.push('- None this week'); html += '<p style="color:#777">None this week</p>'; }
+    else { for (const [a, b] of rows) lines.push('- ' + a + (b ? ' (' + b + ')' : '')); html += '<ul>' + rows.map(([a, b]) => '<li>' + escHtml(a) + (b ? ' <b>' + escHtml(b) + '</b>' : '') + '</li>').join('') + '</ul>'; }
+    lines.push('');
+  }
+  const ok = await insEmail(env, '📊 Weekly Insights: ' + ((sum.tcv || 0) + (sum.mmv || 0)) + ' visits, ' + list('n', 1000).length + ' unanswered searches, ' + needs.length + ' suggestions', lines, html);
+  return { ok, text: lines.join('\n') };
+}
+export async function insightsSweep(env, now = Date.now()) {
+  if (!await limit(env.DB, 'ins-sweep', 1, INS_SWEEP_MS, now)) return null;
+  const set = (await readDoc(env, 'inset/site')) || {};
+  const out = { fund: 0, digest: false };
+  if (set.fund !== false) out.fund = await fundReminders(env, now);
+  const d = new Date(now), monday8 = (d.getUTCDay() + 6) % 7 > 0 || d.getUTCHours() >= 8;
+  if (set.digest !== false && monday8 && await limit(env.DB, 'digest:' + isoWeek(now), 1, 1e15, now)) out.digest = (await weeklyDigest(env, now)).ok;
+  return out;
+}
+async function digestNow(env, me) {
+  if (!me || !me.admin) return fail(403, 'Only staff can do this.');
+  if (!await limit(env.DB, 'digestnow:' + me.id, 5, 3600e3)) return fail(429, 'That’s a few already this hour. Please try later.');
+  const r = await weeklyDigest(env);
+  return r.ok ? json({ ok: true, to: env.JOBS_EMAIL || 'info@thecrossnetwork.com' }) : fail(502, 'The email couldn’t be sent. Please try again.');
+}
+
 async function visitCounts(env, me) {
   if (!me || !me.admin) return fail(403, 'Only staff can see this.');
   const { results } = await env.DB.prepare("SELECT key, n FROM rate_limits WHERE key LIKE 'hit:%' ORDER BY key").all();
@@ -1148,6 +1237,7 @@ async function route(req, env, url, p, method, net, ctx) {
       const cors = tccnCors(req), own = !req.headers.get('origin') || req.headers.get('origin') === url.origin;
       if (!cors && !(p === '/api/hit' && own)) return fail(403, 'Request refused.');
       if (method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' } });
+      if (method === 'POST' && p === '/api/hit' && ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(insightsSweep(env).catch(e => logErr(env, 'insights-sweep', e && e.message)));
       if (method === 'POST') return p === '/api/hit' ? anHit(req, env, cors) : needSend(req, env, cors);
     }
     if (method === 'GET' && p === '/api/tccn/status') return tccnStatus(req, env);
@@ -1160,10 +1250,11 @@ async function route(req, env, url, p, method, net, ctx) {
     if (net && !me?.owner && p !== '/api/me' && await isBanned(env, net)) return fail(403, 'Access from this device or network has been blocked. Contact us if you think this is a mistake.');
     if (me && net && (method !== 'GET' || p === '/api/sync')) await noteSeen(env, me, net);
     // the automatic sign-in reminders ride along on ordinary visits (Pages has no timer), after the reply is sent
-    if (p === '/api/sync' && ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(remindSweep(env).catch(e => logErr(env, 'remind-sweep', e && e.message)));
+    if (p === '/api/sync' && ctx && typeof ctx.waitUntil === 'function') { ctx.waitUntil(remindSweep(env).catch(e => logErr(env, 'remind-sweep', e && e.message))); ctx.waitUntil(insightsSweep(env).catch(e => logErr(env, 'insights-sweep', e && e.message))); }
     if (method === 'GET' && p === '/api/me') return json(me ? { ok: true, signedIn: true, id: me.id, email: me.email, admin: me.admin, owner: me.owner } : { ok: true, signedIn: false });
     if (method === 'GET' && p === '/api/visits') return visitCounts(env, me);
     if (method === 'GET' && p === '/api/insights') return insights(env, me, url);
+    if (method === 'POST' && p === '/api/insights/digest') return digestNow(env, me);
     if (method === 'GET' && p === '/api/sync') { const since = Math.max(0, +url.searchParams.get('since') || 0); return json({ ok: true, now: Date.now(), docs: await sync(env, me, since) }); }
     if (method === 'POST' && p === '/api/file') return upload(req, env, me);
     const body = method === 'GET' ? {} : await req.json().catch(() => ({}));
