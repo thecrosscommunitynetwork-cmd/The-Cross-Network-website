@@ -267,6 +267,26 @@ try {
       await a.click('[data-hold="0"]'); await a.waitForTimeout(700);
       await a.keyboard.press('Escape'); await a.waitForTimeout(200);
       log('escape-shrinks-box', !(await a.$eval('#holdCard', el => el.classList.contains('cfull'))) && !(await a.$('.cfback')));
+      // weekly social posts: a planned week shows in the Dashboard, can be edited, approved and paused
+      await a.evaluate(async () => {
+        const F = 'https://themagpyemap.co.uk/api/file/', t = Date.now() + 864e5;
+        const put = (p, d) => fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p, d }) });
+        await put('spost/w1a', { week: '2099-W01', when: t, kind: 'post', title: 'Test picture post', ig: 'IG words', fb: 'FB words', images: [F + 'fimg01'], on: { ig: true, fb: true } });
+        await put('spost/w1b', { week: '2099-W01', when: t + 3600e3, kind: 'reel', title: 'Test reel', ig: 'Reel words', fb: 'Reel fb', video: F + 'fvid01', cover: F + 'fimg02', on: { ig: true, fb: true } });
+        await put('snote/w0-ig', { t: Date.now(), plat: 'ig', ok: true, title: 'Earlier post', msg: 'Posted on Instagram', link: 'https://www.instagram.com/p/x/' });
+      });
+      await a.reload(); await a.waitForTimeout(1500);
+      log('social-card-shows-week', (await a.$$('#socList .socp')).length === 2 && /Not approved/.test(await a.textContent('#socState')) && /thecrosscommunitynetwork/.test(await a.textContent('#socCard')));
+      log('social-notice-shows', /Posted on Instagram: Earlier post/.test(await a.textContent('#socNotes')) && await a.isVisible('#socNew'));
+      await a.fill('[data-sp="w1a"] [data-sf="igt"]', 'Changed words'); await a.click('#socCard h3'); await a.waitForTimeout(700);
+      await a.click('#socApprove'); await a.waitForTimeout(1200);
+      const sp = await a.evaluate(async () => (await (await fetch('/api/sync?since=0')).json()).docs.filter(x => x.p.startsWith('spost/w1')).map(x => x.d));
+      log('social-edit-and-approve-saved', sp.length === 2 && sp.every(x => x.ok === true) && sp.some(x => x.ig === 'Changed words'), JSON.stringify(sp.map(x => [x.ok, x.ig])));
+      log('social-approved-state', /Approved: 2 posts/.test(await a.textContent('#socState')));
+      await a.click('#socPause'); await a.waitForTimeout(1200);
+      log('social-pause', /Not approved yet/.test(await a.textContent('#socState')));
+      await a.click('#socSeenBtn'); await a.waitForTimeout(300);
+      log('social-mark-seen', !(await a.isVisible('#socNew')));
       // on a phone: pages only scroll up and down, keep their size, and photos can't be saved by press-and-hold
       await a.setViewportSize({ width: 360, height: 760 });
       const wideViews = [];

@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT } from './web-api.js';
+import { handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -1055,4 +1055,73 @@ test('network switch: staff edit the list, every site reads a clean copy', async
     { id: 'ok', name: 'Fine', url: 'https://ok.example/', about: 'x'.repeat(200), icon: '🙂🙂🙂' }, { id: 'ok', name: 'Duplicate', url: 'https://d.example' },
   ]), [{ id: 'ok', name: 'Fine', url: 'https://ok.example/', about: 'x'.repeat(90), icon: '🙂🙂', soon: false }]);
   assert.equal(netSites(Array.from({ length: 20 }, (_, i) => ({ id: 's' + i, name: 'Site ' + i, url: 'https://s' + i + '.example' }))).length, 12);
+});
+
+test('weekly social posts: only approved posts go out, on time, and only to The Cross Community Network', async () => {
+  const { env, call, signIn } = setup();
+  const boss = await signIn('boss@example.org'), mem = await signIn('m@example.org');
+  const calls = [];
+  let status = 'IN_PROGRESS';
+  globalThis.fetch = async (u, o) => {
+    const slug = String(u).split('/').pop(), a = JSON.parse(o.body).arguments;
+    calls.push({ slug, a, key: o.headers['x-api-key'] });
+    const data = slug === 'INSTAGRAM_GET_POST_STATUS' ? { status_code: status }
+      : slug === 'INSTAGRAM_CREATE_POST' ? { id: 'igm1' }
+      : slug === 'INSTAGRAM_GET_USER_MEDIA' ? { data: [{ id: 'igm1', permalink: 'https://www.instagram.com/p/abc/' }] }
+      : slug.startsWith('FACEBOOK') ? { response_data: { id: SOC_FB + '_99' } } : { id: 'c' + calls.length };
+    return new Response(JSON.stringify({ successful: true, data }), { status: 200 });
+  };
+  const F = 'https://themagpyemap.co.uk/api/file/';
+  const put = (p, d, cookie = boss) => call('PUT', '/api/doc', { cookie, body: { p, d } });
+  const now = Date.now();
+  const post = { week: '2026-W51', when: now - 60e3, kind: 'post', title: 'Mab', ig: 'ig text', fb: 'fb text', images: [F + 'fimg01', F + 'fimg02'], on: { ig: true, fb: true } };
+  assert.equal(socCheck(post), '');
+  assert.match(socCheck({ ...post, images: ['https://evil.example/x.jpg'] }), /our pictures/);
+  assert.match(socCheck({ ...post, kind: 'reel' }), /no video/);
+  // members can't see or plan posts
+  assert.equal((await put('spost/p1', post, mem)).status, 403);
+  await put('spost/p1', post);
+  await put('spost/p2', { ...post, title: 'Later', when: now + 3600e3, ok: true });
+  // no key: nothing happens
+  assert.deepEqual(await socialSweep(env, now), { off: true });
+  env.COMPOSIO_API_KEY = 'ak_test';
+  // not approved yet: nothing is posted
+  await socialSweep(env, now);
+  assert.equal(calls.length, 0);
+  await put('spost/p1', { ...post, ok: true });
+  const r1 = await socialSweep(env, now + 61e3);
+  assert.equal(r1.did, 2);
+  const ig = calls.filter(c => c.slug.startsWith('INSTAGRAM')), fb = calls.filter(c => c.slug.startsWith('FACEBOOK'));
+  assert.ok(ig.every(c => !('ig_user_id' in c.a) || c.a.ig_user_id === SOC_IG));
+  assert.ok(fb.length === 1 && fb[0].a.page_id === SOC_FB && fb[0].a.url === F + 'fimg01' && fb[0].a.message === 'fb text');
+  assert.equal(ig.filter(c => c.slug === 'INSTAGRAM_CREATE_MEDIA_CONTAINER' && c.a.is_carousel_item).length, 2);
+  assert.ok(calls.every(c => c.key === 'ak_test'));
+  // the later post isn't touched, and Instagram is still processing
+  assert.ok(!calls.some(c => JSON.stringify(c.a).includes('Later')));
+  let d = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs;
+  let p1 = d.find(x => x.p === 'spost/p1').d;
+  assert.equal(p1.res.ig.st, 'wait');
+  assert.equal(p1.res.fb.st, 'done');
+  assert.ok(d.some(x => x.p === 'snote/p1-fb' && x.d.ok && /facebook\.com/.test(x.d.link)));
+  // next tick: Instagram finished, so it publishes; Facebook isn't posted twice
+  status = 'FINISHED';
+  const before = calls.length;
+  await socialSweep(env, now + 125e3);
+  const more = calls.slice(before);
+  assert.ok(more.some(c => c.slug === 'INSTAGRAM_CREATE_POST' && c.a.ig_user_id === SOC_IG));
+  assert.ok(!more.some(c => c.slug.startsWith('FACEBOOK')));
+  d = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs;
+  p1 = d.find(x => x.p === 'spost/p1').d;
+  assert.equal(p1.res.ig.st, 'done');
+  assert.equal(d.find(x => x.p === 'snote/p1-ig').d.link, 'https://www.instagram.com/p/abc/');
+  // a failing platform is retried, then marked failed with a notice
+  await put('spost/p3', { ...post, title: 'Broken', kind: 'reel', video: F + 'fvid01', images: [], ok: true, on: { ig: false, fb: true } });
+  globalThis.fetch = async () => new Response(JSON.stringify({ successful: false, error: 'Page not allowed' }), { status: 200 });
+  for (let i = 1; i <= 3; i++) await socialSweep(env, now + 200e3 + i * 61e3);
+  d = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs;
+  assert.equal(d.find(x => x.p === 'spost/p3').d.res.fb.st, 'fail');
+  assert.match(d.find(x => x.p === 'snote/p3-fb').d.msg, /Facebook post failed: Page not allowed/);
+  // the clock endpoint works from outside, without a sign-in
+  const t = await handleApi(new Request(ORIGIN + '/api/social/tick', { method: 'POST' }), env);
+  assert.equal(t.status, 200);
 });

@@ -4,7 +4,8 @@
 // Env: STRIPE_WEBHOOK_SECRET (optional secret, turns on automatic pass and listing payments), TICKETMASTER_KEY, SKIDDLE_KEY (optional secrets, live event listings),
 // DB (D1 binding), RESEND_API_KEY (secret, sends sign-in emails), OWNER_EMAILS (comma list of
 // main admins), MAIL_FROM (optional sender), SITE_URL (optional, for links in emails), JOBS_EMAIL (optional,
-// where paid-job emails go; default info@thecrossnetwork.com).
+// where paid-job emails go; default info@thecrossnetwork.com), COMPOSIO_API_KEY (optional secret, turns on the
+// weekly Instagram and Facebook posting from the admin panel).
 //
 // Access rules mirror the ones the app declares in Claude. Levels: view (anyone), interact (signed in),
 // admin (owner or a staff member), owner (main admin). A "{self}" rule covers the signed-in person's own doc.
@@ -58,6 +59,8 @@ const RULES = {
   need: ['admin', 'admin'], intel: ['admin', 'admin'],
   // Insights emails: inset/site turns the weekly summary and funding deadline reminders on or off (both on by default)
   inset: ['admin', 'admin'],
+  // weekly social posts (spost/<id>) staff approve in the admin panel, and the notices the site leaves after posting
+  spost: ['admin', 'admin'], snote: ['admin', 'admin'],
 };
 const RANK = { view: 0, interact: 1, granted: 1.5, admin: 2, owner: 3 };
 const PATH_RE = /^([a-z]+)\/([A-Za-z0-9_.-]{1,100})$/;
@@ -1227,6 +1230,115 @@ async function digestNow(env, me) {
   return r.ok ? json({ ok: true, to: env.JOBS_EMAIL || 'info@thecrossnetwork.com' }) : fail(502, 'The email couldn’t be sent. Please try again.');
 }
 
+// ---------- weekly social posts: approved once in the admin panel, then posted on time by the site ----------
+// spost/<id> is one planned post: { week, when (ms), kind 'reel'|'post', title, ig, fb (captions), images[], video,
+// cover, on:{ig,fb}, ok (approved), res:{ig,fb} }. snote/<id> is a notice for the admin panel. The site posts through
+// Composio (env.COMPOSIO_API_KEY) and ONLY ever to The Cross Community Network: the Instagram and Facebook Page ids
+// below are fixed here and never read from a post. A clock worker calls /api/social/tick every few minutes.
+export const SOC_IG = '29599481219692744', SOC_FB = '420313497842997', SOC_USER = 'magpye-site';
+export const SOC_LATE_MS = 12 * 3600e3, SOC_WAIT_MS = 45 * 60e3, SOC_TRIES = 3, SOC_TICK_MS = 60e3;
+const SOC_URL = /^https:\/\/themagpyemap\.co\.uk\/api\/file\/[A-Za-z0-9_-]{4,60}$/;
+
+async function composio(env, slug, args) {
+  const r = await fetch('https://backend.composio.dev/api/v3.1/tools/execute/' + slug, {
+    method: 'POST', headers: { 'x-api-key': env.COMPOSIO_API_KEY, 'content-type': 'application/json' },
+    body: JSON.stringify({ user_id: SOC_USER, arguments: args }),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.successful === false) throw new Error(String(j.error?.message || j.error || 'Composio ' + r.status).slice(0, 200));
+  return j.data || {};
+}
+const socId = d => String(d?.id || d?.response_data?.id || d?.response_data?.post_id || d?.post_id || '');
+
+// what a post may contain before it goes anywhere: our own file links only, captions within the platforms' limits
+export function socCheck(s) {
+  if (!s || typeof s !== 'object') return 'Missing post.';
+  if (!['reel', 'post'].includes(s.kind)) return 'Unknown kind of post.';
+  if (!(+s.when > 0)) return 'No date and time.';
+  const imgs = Array.isArray(s.images) ? s.images : [];
+  if (s.kind === 'reel' && !SOC_URL.test(String(s.video || ''))) return 'The reel has no video.';
+  if (s.kind === 'reel' && s.cover && !SOC_URL.test(String(s.cover))) return 'The cover isn’t one of our files.';
+  if (s.kind === 'post' && (!imgs.length || imgs.length > 10 || !imgs.every(u => SOC_URL.test(String(u))))) return 'A picture post needs 1 to 10 of our pictures.';
+  if (String(s.ig || '').length > 2200 || String(s.fb || '').length > 5000) return 'A caption is too long.';
+  return '';
+}
+
+async function socNote(env, id, plat, ok, s, msg, link) {
+  await putDoc(env, 'snote/' + id + '-' + plat, JSON.stringify({ t: Date.now(), plat, ok, title: String(s.title || '').slice(0, 120), msg: String(msg || '').slice(0, 200), link: link || '', when: +s.when || 0 }), false, 'social');
+}
+
+// Instagram: make the container, wait until Instagram has processed it, then publish it
+async function socIg(env, s, r) {
+  if (!r.cid) {
+    let cid;
+    if (s.kind === 'reel') cid = socId(await composio(env, 'INSTAGRAM_CREATE_MEDIA_CONTAINER', { ig_user_id: SOC_IG, media_type: 'REELS', content_type: 'reel', video_url: s.video, ...(s.cover ? { cover_url: s.cover } : {}), caption: s.ig || '' }));
+    else if (s.images.length === 1) cid = socId(await composio(env, 'INSTAGRAM_CREATE_MEDIA_CONTAINER', { ig_user_id: SOC_IG, content_type: 'photo', image_url: s.images[0], caption: s.ig || '' }));
+    else {
+      const kids = [];
+      for (const u of s.images) kids.push(socId(await composio(env, 'INSTAGRAM_CREATE_MEDIA_CONTAINER', { ig_user_id: SOC_IG, content_type: 'carousel_item', is_carousel_item: true, image_url: u })));
+      cid = socId(await composio(env, 'INSTAGRAM_CREATE_CAROUSEL_CONTAINER', { ig_user_id: SOC_IG, children: kids, caption: s.ig || '' }));
+    }
+    if (!cid) throw new Error('Instagram didn’t accept the post.');
+    r = { ...r, cid, st: 'wait', since: Date.now() };
+  }
+  const st = String((await composio(env, 'INSTAGRAM_GET_POST_STATUS', { creation_id: r.cid })).status_code || '');
+  if (st === 'ERROR' || st === 'EXPIRED') throw new Error('Instagram couldn’t process the ' + (s.kind === 'reel' ? 'video' : 'pictures') + '.');
+  if (st !== 'FINISHED') { if (Date.now() - (r.since || 0) > SOC_WAIT_MS) throw new Error('Instagram took too long to process it.'); return r; }
+  const id = socId(await composio(env, 'INSTAGRAM_CREATE_POST', { ig_user_id: SOC_IG, creation_id: r.cid }));
+  if (!id) throw new Error('Instagram didn’t publish it.');
+  let link = '';
+  try { const m = await composio(env, 'INSTAGRAM_GET_USER_MEDIA', { ig_user_id: SOC_IG, limit: 10 }); link = ((m.data || m.media || []).find(x => String(x.id) === id) || {}).permalink || ''; } catch { link = ''; }
+  return { ...r, st: 'done', id, link: link || 'https://www.instagram.com/thecrosscommunitynetwork/' };
+}
+
+// Facebook: always The Cross Community Network Page (SOC_FB), never a profile or another Page
+async function socFb(env, s, r) {
+  const d = s.kind === 'reel'
+    ? await composio(env, 'FACEBOOK_CREATE_VIDEO_POST', { page_id: SOC_FB, file_url: s.video, description: s.fb || '', published: true })
+    : await composio(env, 'FACEBOOK_CREATE_PHOTO_POST', { page_id: SOC_FB, url: s.images[0], message: s.fb || '', published: true });
+  const id = socId(d);
+  if (!id) throw new Error('Facebook didn’t publish it.');
+  return { ...r, st: 'done', id, link: 'https://www.facebook.com/' + (id.includes('_') ? id : SOC_FB + '/posts/' + id) };
+}
+
+async function socStep(env, path, s, plat, now) {
+  const r = (s.res && s.res[plat]) || {};
+  if (r.st === 'done' || r.st === 'fail') return false;
+  let next;
+  try { next = plat === 'ig' ? await socIg(env, s, r) : await socFb(env, s, r); }
+  catch (e) { const n = (r.n || 0) + 1; next = { ...r, n, err: String(e && e.message || e).slice(0, 200), ...(n >= SOC_TRIES ? { st: 'fail' } : {}) }; }
+  const cur = (await readDoc(env, path)) || s;
+  await putDoc(env, path, JSON.stringify({ ...cur, res: { ...(cur.res || {}), [plat]: { ...next, at: now } } }), false, 'social');
+  const name = plat === 'ig' ? 'Instagram' : 'Facebook';
+  if (next.st === 'done') await socNote(env, path.slice(6), plat, true, s, 'Posted on ' + name, next.link);
+  if (next.st === 'fail') await socNote(env, path.slice(6), plat, false, s, name + ' post failed: ' + next.err);
+  return true;
+}
+
+export async function socialSweep(env, now = Date.now()) {
+  if (!env.COMPOSIO_API_KEY) return { off: true };
+  if (!await limit(env.DB, 'soc-tick', 1, SOC_TICK_MS, now)) return null;
+  const { results } = await env.DB.prepare("SELECT path, data FROM docs WHERE coll='spost' AND del=0 AND json_extract(data,'$.ok')=1 AND CAST(json_extract(data,'$.when') AS INTEGER) BETWEEN ?1 AND ?2 ORDER BY CAST(json_extract(data,'$.when') AS INTEGER) LIMIT 20")
+    .bind(now - SOC_LATE_MS, now).all();
+  let did = 0;
+  for (const row of results || []) {
+    const s = JSON.parse(row.data || '{}'), bad = socCheck(s);
+    const on = { ig: s.on?.ig !== false, fb: s.on?.fb !== false };
+    if (bad) {
+      if (!s.res?.check) { await putDoc(env, row.path, JSON.stringify({ ...s, res: { ...(s.res || {}), check: bad } }), false, 'social'); await socNote(env, row.path.slice(6), 'all', false, s, 'Not posted: ' + bad); }
+      continue;
+    }
+    for (const plat of ['ig', 'fb']) if (on[plat] && await socStep(env, row.path, (await readDoc(env, row.path)) || s, plat, now)) did++;
+  }
+  return { did };
+}
+
+async function socialTick(req, env, ctx) {
+  if (!await limit(env.DB, 'soc-ping', 30, 3600e3)) return fail(429, 'Too many.');
+  const r = await socialSweep(env).catch(e => { logErr(env, 'social-sweep', e && e.message); return { error: true }; });
+  return json({ ok: true, ...(r || { skipped: true }) });
+}
+
 async function visitCounts(env, me) {
   if (!me || !me.admin) return fail(403, 'Only staff can see this.');
   const { results } = await env.DB.prepare("SELECT key, n FROM rate_limits WHERE key LIKE 'hit:%' ORDER BY key").all();
@@ -1238,7 +1350,7 @@ export async function handleApi(req, env, ctx) {
   if (!env.DB) return fail(503, 'The database isn\'t connected yet.');
   let net = null;
   try {
-    if (!(method === 'GET' && /^\/api\/(file|feed|photos)\//.test(p)) && p !== '/api/stripe/webhook' && p !== '/api/hit' && !p.startsWith('/api/tccn/')) net = await netOf(req, env);
+    if (!(method === 'GET' && /^\/api\/(file|feed|photos)\//.test(p)) && p !== '/api/stripe/webhook' && p !== '/api/social/tick' && p !== '/api/hit' && !p.startsWith('/api/tccn/')) net = await netOf(req, env);
     const res = await route(req, env, url, p, method, net, ctx);
     if (net && net.newDev && !res.headers.has('set-cookie')) res.headers.append('set-cookie', `${DEVICE}=${net.dev}; Path=/; Max-Age=${DEVICE_MAX_AGE}; HttpOnly; Secure; SameSite=Lax`);
     return res;
@@ -1256,6 +1368,7 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'GET' && p.startsWith('/api/feed/')) return feed(env, p.slice(10));
     if (method === 'GET' && p.startsWith('/api/photos/')) { let id = ''; try { id = decodeURIComponent(p.slice(12)); } catch { id = ''; } return placePhotos(env, id); }
     if (method === 'POST' && p === '/api/stripe/webhook') return stripeWebhook(req, env);
+    if (method === 'POST' && p === '/api/social/tick') return socialTick(req, env, ctx);
     if (p === '/api/tccn/join' || p === '/api/tccn/verify') {
       const cors = tccnCors(req);
       if (!cors) return fail(403, 'Request refused.');
@@ -1281,7 +1394,7 @@ async function route(req, env, url, p, method, net, ctx) {
     if (net && !me?.owner && p !== '/api/me' && await isBanned(env, net)) return fail(403, 'Access from this device or network has been blocked. Contact us if you think this is a mistake.');
     if (me && net && (method !== 'GET' || p === '/api/sync')) await noteSeen(env, me, net);
     // the automatic sign-in reminders ride along on ordinary visits (Pages has no timer), after the reply is sent
-    if (p === '/api/sync' && ctx && typeof ctx.waitUntil === 'function') { ctx.waitUntil(remindSweep(env).catch(e => logErr(env, 'remind-sweep', e && e.message))); ctx.waitUntil(insightsSweep(env).catch(e => logErr(env, 'insights-sweep', e && e.message))); }
+    if (p === '/api/sync' && ctx && typeof ctx.waitUntil === 'function') { ctx.waitUntil(remindSweep(env).catch(e => logErr(env, 'remind-sweep', e && e.message))); ctx.waitUntil(insightsSweep(env).catch(e => logErr(env, 'insights-sweep', e && e.message))); ctx.waitUntil(socialSweep(env).catch(e => logErr(env, 'social-sweep', e && e.message))); }
     if (method === 'GET' && p === '/api/me') return json(me ? { ok: true, signedIn: true, id: me.id, email: me.email, admin: me.admin, owner: me.owner } : { ok: true, signedIn: false });
     if (method === 'GET' && p === '/api/visits') return visitCounts(env, me);
     if (method === 'GET' && p === '/api/insights') return insights(env, me, url);

@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   ".claude/settings.json": {
-    "mtime": 1796562610.9285235,
-    "seen": 1796577995.8705645,
-    "ast_hash": "1d6df4c62bce03582dfb17dde0a59ab8",
+    "mtime": 1796754514.3227627,
+    "seen": 1796774282.3366408,
+    "ast_hash": "a7e4b649c7944bba6c5a45ad58775402",
     "semantic_hash": ""
   },
   ".claude/skills/brand/scripts/extract-colors.cjs": {
@@ -3060,9 +3060,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1796746525.1954446,
-    "seen": 1796747342.4625962,
-    "ast_hash": "f8ad0f41d62dbf259d039c7e40209bd3",
+    "mtime": 1796774008.5236564,
+    "seen": 1796774282.3469868,
+    "ast_hash": "dd1f20938b60baf0d0807d1837fc37cd",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -4218,15 +4218,15 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1796734721.1604297,
-    "seen": 1796735755.9550683,
-    "ast_hash": "dd931c355101ae45129a89ff8d7682b6",
+    "mtime": 1796773915.0101137,
+    "seen": 1796774282.341913,
+    "ast_hash": "9deab656c33a954a51bce59458e088e9",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1796734877.0708346,
-    "seen": 1796735755.955071,
-    "ast_hash": "dfd91340c09ceb9605d4bdf33f0e60e9",
+    "mtime": 1796773947.1786993,
+    "seen": 1796774282.3419151,
+    "ast_hash": "a00947a24d0cb6df40a0b0d5d54b561b",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
@@ -4236,9 +4236,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1796745510.9701774,
-    "seen": 1796747342.4555037,
-    "ast_hash": "148bcd2f567e6ba7eabce4ba25326a22",
+    "mtime": 1796774183.7521968,
+    "seen": 1796774282.3420482,
+    "ast_hash": "4031493440995a0106c887f893d97d17",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -4278,9 +4278,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-06/queue.json": {
-    "mtime": 1796732907.7273052,
-    "seen": 1796733888.5263467,
-    "ast_hash": "f3e4c1f8201ec55108aa8edd001c395b",
+    "mtime": 1796771658.7086294,
+    "seen": 1796774282.341754,
+    "ast_hash": "96f01a93c2bf49c9eddcff40b924fca7",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-06/upload.mjs": {
@@ -5049,6 +5049,12 @@
     "mtime": 1796746108.74342,
     "seen": 1796747342.463333,
     "ast_hash": "ab435bcd585aec42ec7b625f7d05f626",
+    "semantic_hash": ""
+  },
+  ".claude/hooks/social-auto-allow.sh": {
+    "mtime": 1796754514.3180783,
+    "seen": 1796774282.3366358,
+    "ast_hash": "2f0e771dcf863c1f79f265a869c7844b",
     "semantic_hash": ""
   },
   "package-lock.json": {
