@@ -110,12 +110,30 @@ nav.tabs{flex:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));bo
 nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 6px;text-decoration:none;color:var(--mut);font-size:12px;font-weight:600;min-height:54px;position:relative}
 nav.tabs a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs a[aria-current=page]{color:var(--acc)}
+#pubTabs{grid-template-columns:repeat(7,minmax(0,1fr))}
+.pjl{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:-3px;background:#2e9d4f;box-shadow:0 0 0 3px rgba(46,157,79,.18),inset 0 -2px 3px rgba(0,0,0,.2)}.pjl.amber{background:#f0a020;box-shadow:0 0 0 3px rgba(240,160,32,.22),inset 0 -2px 3px rgba(0,0,0,.2)}.pjl.red{background:#d8152b;box-shadow:0 0 0 3px rgba(216,21,43,.2),inset 0 -2px 3px rgba(0,0,0,.2);animation:pjp 1.6s ease-in-out infinite}
+@keyframes pjp{50%{box-shadow:0 0 0 7px rgba(216,21,43,.08),inset 0 -2px 3px rgba(0,0,0,.2)}}@media(prefers-reduced-motion:reduce){.pjl.red{animation:none}}
+.pjk{margin:2px 0 0}.pjt.red{color:#c8102e}.pjt.amber{color:#b46d00}.pjt.green{color:#237a3c}
+nav.tabs .netsw{border:0;background:none;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:0 2px 6px;color:#c8102e;font-size:12px;font-weight:800;min-height:54px;position:relative}
+.netsw-b{width:60px;height:60px;margin-top:-24px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ff6a5c,#d8152b 52%,#9e0b1c);border:4px solid var(--bg);box-shadow:0 7px 18px rgba(158,11,28,.45),inset 0 -4px 7px rgba(0,0,0,.25),inset 0 3px 5px rgba(255,255,255,.35);display:grid;place-items:center;transition:transform .15s}
+nav.tabs .netsw-b svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.netsw:active .netsw-b{transform:scale(.93)}.netsw:focus-visible{outline:none}.netsw:focus-visible .netsw-b{outline:3px solid var(--ink);outline-offset:2px}
+.netsw.lk::after{content:'🔒';font-size:12px;position:absolute;top:-22px;right:calc(50% - 34px)}
+.netl{display:grid;gap:10px;margin-top:14px}
+.netc{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);background:var(--bg)}
+a.netc:hover{border-color:#c8102e;box-shadow:0 4px 14px rgba(200,16,46,.15)}
+.netc b{display:block;font-size:16px}.netc small{display:block;color:var(--mut);font-size:13px;margin-top:1px}.netc span:nth-child(2){flex:1;min-width:0}
+.netc em{font-style:normal;font-size:13px;font-weight:700;color:#c8102e;white-space:nowrap}.netc.on{border-color:#c8102e;background:#fff3f4}.netc.on em{color:var(--ink)}.netc.soon,.netc.lkd{opacity:.6}
+.neti{width:44px;height:44px;border-radius:12px;background:#fde8ea;display:grid;place-items:center;font-size:22px;flex:none}
+.neted{display:grid;grid-template-columns:52px 1fr 1.4fr;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.neted:first-child{border-top:0}
+.neted input{min-width:0}.neted .about{grid-column:2/4}.neted .acts{grid-column:1/4;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
 nav.tabs a.lk{opacity:.42}nav.tabs a.lk::after,.menu a.lk div::after{content:'🔒';font-size:11px;position:absolute;top:4px;right:calc(50% - 22px)}.menu a.lk{opacity:.55}.menu a.lk div{position:relative}.menu a.lk div::after{position:static;margin-left:6px}
 .ev{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}.ev .dt{background:var(--sf);border-radius:12px;text-align:center;padding:8px 4px;font-weight:700;line-height:1.1}.ev .dt b{display:block;font-size:24px}.ev .dt span{font-size:12px;color:var(--mut);text-transform:uppercase}
 .emv{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline dotted;cursor:pointer}
 .gateform .tick{display:flex;gap:10px;align-items:flex-start;font-weight:600}.gateform .tick input{width:auto;margin-top:4px}
 .dot{position:absolute;top:6px;left:calc(50% + 8px);background:var(--acc);color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:0 5px;line-height:16px}
 @media(min-width:1180px){nav.tabs{position:fixed;top:env(safe-area-inset-top);right:var(--hr,150px);height:56px;border:0;background:none;display:flex;gap:4px;padding:0;align-items:center}
+ nav.tabs .netsw{flex-direction:row;justify-content:center;font-size:15px;min-height:40px;padding:0 12px 0 4px;gap:8px}.netsw-b{width:42px;height:42px;margin:0;border-width:2px}nav.tabs .netsw-b svg{width:20px;height:20px}.netsw.lk::after{top:-4px;right:-2px}body.adm nav.tabs .netsw{color:#ff8a8a}
  nav.tabs a{flex-direction:row;font-size:15px;min-height:40px;padding:8px 14px;border-radius:99px;gap:8px}nav.tabs a svg{width:19px;height:19px}nav.tabs a[aria-current=page]{background:var(--sf)}.dot{position:static}body.adm nav.tabs a{color:#c9d0ce}body.adm nav.tabs a[aria-current=page]{background:rgba(255,255,255,.14);color:#fff}}
 #mapSvg path{vector-effect:non-scaling-stroke;fill:none;stroke-linecap:round;stroke-linejoin:round}
 #mapSvg .ag{fill:var(--park);stroke:none}#mapSvg .af{fill:var(--park2);stroke:none}#mapSvg .aw{fill:var(--water);stroke:none}
@@ -518,7 +536,11 @@ body.guest #pts{display:none}
 <section id="v-admin" class="view hide"><div class="page">
   <h1>Dashboard</h1>
   <p class="lede">The back end of the Magpye Map. Only you and your editors can see this.</p>
-  <div class="g2" style="margin-bottom:16px"><div class="card holdc" id="holdCard"></div><div class="card"><h3>🔴 Paid jobs <span class="note">from TheCrossNetwork site</span></h3><div id="pjList" style="margin-top:8px"></div></div></div>
+  <div class="g2" style="margin-bottom:16px"><div class="card holdc" id="holdCard"></div><div class="card"><h3><span class="pjl" id="pjLight" role="img" aria-label="No paid jobs waiting"></span> Paid jobs <span class="note">from TheCrossNetwork site</span></h3><p class="note pjk" id="pjKey"></p><div id="pjList" style="margin-top:8px"></div></div></div>
+  <div class="card" id="netCard" style="margin-bottom:16px"><h3>🔴 Network switch <span class="note">the big red button on every site, for signed-in members</span></h3>
+    <p class="note">Sites in the order members see them. Tick “Coming soon” to show a site before it opens.</p>
+    <div id="netEd" style="margin-top:8px"></div>
+    <p style="margin:10px 0 0"><button class="btn ghost" id="netAdd" type="button">+ Add a site</button> <button class="btn" id="netSave" type="button">Save</button> <span class="note" id="netMsg"></span></p></div>
   <div class="stat" id="stats"></div>
   <div class="g2"><div class="card"><h3>Waiting for review</h3><div id="dashPend" style="margin-top:8px"></div><a class="btn sm" href="#review" style="margin-top:8px">Open review queue</a></div>
   <div class="card"><h3>Newest members</h3><div id="dashNew" style="margin-top:8px"></div><a class="btn sm" href="#members" style="margin-top:8px">See all members</a></div>
@@ -847,6 +869,7 @@ body.guest #pts{display:none}
   <a href="#map"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Map</a>
   <a href="#explore"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Explore</a>
   <a href="#whatson"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/></svg>What's on</a>
+  <button type="button" class="netsw" id="netSw" aria-haspopup="dialog" aria-label="Switch to another of our sites (members)"><span class="netsw-b"><svg viewBox="0 0 24 24"><path d="M5 8h13l-3.5-3.5M19 16H6l3.5 3.5"/></svg></span>Switch</button>
   <a href="#heritage"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>Heritage</a>
   <a href="#compete"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M9 17h6v4H9z"/></svg>Compete</a>
   <a href="#more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>More<b class="dot hide" id="moreDot"></b><b class="dot green hide" id="moreNewsDot"></b></a>
@@ -859,6 +882,14 @@ body.guest #pts{display:none}
   <a href="#apages"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>Pages</a>
   <a href="#members"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .6 3.1 2.4 3.5 5.2"/></svg>Members</a>
 </nav>
+
+<div class="dlg" id="netDlg" role="dialog" aria-modal="true" aria-labelledby="netT"><div>
+  <button class="x" id="netX" aria-label="Close">×</button>
+  <p class="note" style="margin:0;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#c8102e">The Cross Network</p>
+  <h2 id="netT" style="margin-top:4px">Switch site</h2>
+  <p class="note" id="netLead"></p>
+  <div class="netl" id="netList"></div>
+</div></div>
 
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dT"><div>
   <button class="x" id="dX" aria-label="Close">×</button>
@@ -2471,7 +2502,7 @@ function safetyPanel(m){const q=secQ[m.id],sn=isOwner?netMap[m.id]:null,id=esc(m
     (blocked?'<button class="btn sm ghost" data-unban="'+id+'">Lift the block</button>':'<button class="btn sm ghost" style="border-color:#c62828;color:#c62828" data-ban="'+id+'">⛔ Block their devices and networks for good</button>');
   return h+'</div>'}
 function memStatus(m){const red=[],orange=[];
-  openJobsOf(m.id).forEach(j=>red.push('PAID JOB: '+(j.item||'job')+(j.surname?' ('+j.surname+')':'')+(j.status==='working'?', in progress':'')));
+  openJobsOf(m.id).forEach(j=>(j.status==='working'?orange:red).push('PAID JOB: '+(j.item||'job')+(j.surname?' ('+j.surname+')':'')+(j.status==='working'?', accepted, in progress':', new')));
   const sq=secQ[m.id];if(sq&&sq.open){const last=(sq.list||[]).slice(-1)[0];red.push('Safety alert'+(last?': '+last.why:''))}
   if(awaitingReply(m.id))red.push('Sent you a message');
   const mine=new Set(m.subs.map(x=>x.k)),myNews=new Set(news.filter(o=>o.uid===m.id).map(o=>'news/'+o.id));
@@ -2894,6 +2925,9 @@ function renderFeedback(){const el=$('fbList');if(!el)return;const all=Object.va
   $('fbCount').textContent=all.length?' · '+all.filter(x=>!x.pub).length+' hidden, '+all.filter(x=>x.pub).length+' published':'';
   el.innerHTML=shown.length?shown.map(fbItem).join(''):'<p class="note">No feedback '+(f?'here ':'')+'yet.</p>'}
 function renderPaid(){const el=$('pjList');if(!el)return;const all=Object.values(pjobs).sort((a,b)=>(+b.t||0)-(+a.t||0)),needFb=j=>j.status==='done'&&j.email&&!j.fbAsked&&!fbacks[j.id],open=all.filter(j=>j.status!=='done'||needFb(j)),done=all.filter(j=>j.status==='done'&&!needFb(j));
+  const nNew=all.filter(j=>j.status==='paid').length,nWork=all.filter(j=>j.status==='working').length,lt=nNew?'red':nWork?'amber':'green',lb=$('pjLight');
+  if(lb){lb.className='pjl '+lt;lb.setAttribute('aria-label',nNew?nNew+' new paid job'+(nNew>1?'s':''):nWork?nWork+' job'+(nWork>1?'s':'')+' accepted, in progress':'No paid jobs waiting')}
+  $('pjKey').innerHTML=nNew||nWork?[nNew?'<b class="pjt red">'+nNew+' new</b>':'',nWork?'<b class="pjt amber">'+nWork+' in progress</b>':''].filter(Boolean).join(' · '):'<b class="pjt green">All clear</b>';
   el.innerHTML=(open.length?open.map(pjCard).join(''):'<p class="note">No paid jobs waiting. When someone pays with Stripe on TheCrossNetwork site, the job appears here, a red marker goes on their name in Members (if they\'re a member), and an email goes to info@thecrossnetwork.com.</p>')+
     (done.length?'<details style="margin-top:8px"><summary class="note">Done ('+done.length+')</summary>'+done.slice(0,30).map(pjCard).join('')+'</details>':'');
   const h=holdDoc||{},on=!!h.on,pay=h.pay&&typeof h.pay==='object'?h.pay:{};$('holdCard').classList.toggle('on',on);
@@ -2917,6 +2951,40 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-pjse
 document.addEventListener('submit',e=>{if(e.target.id!=='holdForm')return;e.preventDefault();const f=e.target,cert=f.cert.value.trim(),m=$('holdMsg');
   if(cert&&!/^https:\/\/(buy|donate)\.stripe\.com\/[A-Za-z0-9_]{4,80}$/.test(cert)){m.textContent='That doesn\'t look like a Stripe Payment Link (https://buy.stripe.com/…).';m.className='msg bad';return}
   saveHold({msg:f.msg.value.trim().slice(0,300),pay:Object.assign({},(holdDoc&&holdDoc.pay)||{},{cert})})});
+// ---- the network switch: the big red button. Signed-in members jump between our sites; visitors see the list locked.
+const NET_ME='mm';
+let NETS=[{id:'tc',name:'The Cross Network',url:'https://thecrossnetwork.co.uk',about:'Services, community & journal',icon:'✚'},{id:'mm',name:'The Magpye Map',url:'https://themagpyemap.co.uk',about:'Wigan heritage & side quests',icon:'🗺️'}],netGot=false,netDoc=null,netEdit=null,netDirty=false;
+const netIn=()=>WEB?!!WEB.signedIn:!!uid;
+function netPaint(){const b=$('netSw');if(b)b.classList.toggle('lk',!netIn())}
+function renderNet(){const inn=netIn();netPaint();$('netLead').textContent=inn?'Jump to any of our sites. You’re a member across the whole network.':'The network switch is for members. Sign in free to use it: it takes a minute and needs no password.';
+  $('netList').innerHTML=NETS.map(x=>{const here=x.id===NET_ME,go=inn&&!here&&!x.soon&&/^https:\/\//.test(x.url||''),inner='<span class="neti" aria-hidden="true">'+esc(x.icon||'•')+'</span><span><b>'+esc(x.name)+'</b><small>'+esc(x.about||'')+'</small></span><em>'+(here?'You’re here':x.soon?'Coming soon':inn?'Open ↗':'🔒 Members')+'</em>';
+    return go?'<a class="netc" href="'+esc(x.url)+'" data-net="'+esc(x.id)+'" rel="noopener">'+inner+'</a>':'<div class="netc'+(here?' on':'')+(x.soon?' soon':!inn&&!here?' lkd':'')+'">'+inner+'</div>'}).join('')+(inn?'':'<button class="btn" type="button" id="netJoin" style="width:100%;margin-top:4px">Sign in or join free</button>')}
+function netOpen(){renderNet();$('netDlg').classList.add('on');setTimeout(()=>$('netX').focus(),30);netFetch()}
+function netFetch(){if(!WEB||netGot)return;fetch('/api/tccn/network').then(r=>r.json()).then(j=>{if(j&&j.ok&&Array.isArray(j.sites)&&j.sites.length&&!netGot){NETS=j.sites;netGot=true;renderNet();if(!netDoc)renderNetEd()}}).catch(()=>{})}
+function netClose(){$('netDlg').classList.remove('on');$('netSw').focus()}
+$('netSw').addEventListener('click',netOpen);$('netX').addEventListener('click',netClose);
+$('netDlg').addEventListener('click',e=>{if(e.target===$('netDlg'))return netClose();const a=e.target.closest('[data-net]');if(a)mmStat({ev:'act',a:'switch:'+a.dataset.net});if(e.target.id==='netJoin'){$('netDlg').classList.remove('on');openSignIn()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('netDlg').classList.contains('on'))netClose()});
+if(WEB)Promise.resolve(WEB.ready).then(netPaint);
+// staff: edit the list
+const netSlug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,20);
+function renderNetEd(force){const box=$('netEd');if(!box||(!force&&(netDirty||box.contains(document.activeElement))))return;netEdit=(netDoc&&Array.isArray(netDoc.sites)?netDoc.sites:NETS).map(x=>Object.assign({},x));
+  box.innerHTML=netEdit.map((x,i)=>'<div class="neted" data-i="'+i+'"><input aria-label="Icon" maxlength="4" data-f="icon" value="'+esc(x.icon||'')+'"><input aria-label="Site name" maxlength="40" data-f="name" value="'+esc(x.name||'')+'" placeholder="Site name"><input aria-label="Web address" maxlength="200" data-f="url" value="'+esc(x.url||'')+'" placeholder="https://"><input class="about" aria-label="Short description" maxlength="90" data-f="about" value="'+esc(x.about||'')+'" placeholder="Short description"><div class="acts"><label><input type="checkbox" data-f="soon"'+(x.soon?' checked':'')+'> Coming soon</label>'+(x.id===NET_ME?'<span class="note">This site</span>':'')+'<button type="button" class="tagb" data-netmv="-1"'+(i?'':' disabled')+'>↑ Up</button><button type="button" class="tagb" data-netmv="1"'+(i<netEdit.length-1?'':' disabled')+'>↓ Down</button><button type="button" class="tagb" style="color:var(--bad)" data-netdel>Remove</button></div></div>').join('')}
+$('netEd').addEventListener('input',e=>{const r=e.target.closest('[data-i]'),f=e.target.dataset.f;if(!r||!f)return;netEdit[+r.dataset.i][f]=f==='soon'?e.target.checked:e.target.value;netDirty=true;$('netMsg').textContent='Not saved yet'});
+$('netEd').addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(!r)return;const i=+r.dataset.i,mv=e.target.dataset.netmv;
+  if(mv){const j=i+(+mv);if(j<0||j>=netEdit.length)return;const n=netEdit.slice();[n[i],n[j]]=[n[j],n[i]];netDoc={sites:n};netDirty=false;renderNetEd(true);netDirty=true;$('netMsg').textContent='Not saved yet'}
+  else if(e.target.hasAttribute('data-netdel')){if(netEdit[i].id===NET_ME)return toast('This is the Magpye Map itself, so it stays on the list.');netDoc={sites:netEdit.filter((_,k)=>k!==i)};netDirty=false;renderNetEd(true);netDirty=true;$('netMsg').textContent='Not saved yet'}});
+$('netAdd').addEventListener('click',()=>{if(netEdit.length>=12)return toast('Up to 12 sites.');netDoc={sites:netEdit.concat([{id:'',name:'',url:'',about:'',icon:'',soon:true}])};netDirty=false;renderNetEd(true);netDirty=true;const l=$('netEd').lastElementChild;if(l)l.querySelector('[data-f=name]').focus()});
+$('netSave').addEventListener('click',async()=>{const used=new Set(),out=[];
+  for(const x of netEdit){const name=String(x.name||'').trim(),url=String(x.url||'').trim(),soon=!!x.soon;
+    if(!name&&!url)continue;
+    if(name.length<2)return $('netMsg').textContent='Each site needs a name.';
+    if(url&&!/^https:\/\/[^\s/$.?#].[^\s]*$/i.test(url))return $('netMsg').textContent=name+': the address must start with https://';
+    if(!url&&!soon)return $('netMsg').textContent=name+': add its web address, or tick Coming soon.';
+    let id=x.id||netSlug(name)||'site';if(!/^[a-z0-9-]{2,20}$/.test(id))id='site';const base=id;let n=2;while(used.has(id))id=(base.slice(0,17)+'-'+n++);used.add(id);
+    out.push({id,name,url,about:String(x.about||'').trim(),icon:[...String(x.icon||'').trim()].slice(0,2).join(''),soon})}
+  try{await db.doc('content/network').set({sites:out,t:Date.now()});netDoc={sites:out};NETS=out;netGot=true;netDirty=false;renderNetEd(true);$('netMsg').textContent='Saved. Every site shows the new list within 5 minutes.'}catch(err){$('netMsg').textContent='Couldn’t save: '+(err.message||'error')}});
+
 function renderAdmin(){renderFlags();renderBizQuick();renderPaid();const pend=allSubs.filter(s=>!reviews[s.k]).sort((a,b)=>a.t-b.t),openJ=jobs.filter(j=>j.status!=='closed').length,liveC=comps.filter(c=>compState(c)==='open').length;
   const st=[['#review',pend.length,'Waiting for review'],['#gallery',posts.length,'Photos live'],['#aplaces',allPlaces().length,'Places on the map'],['#jobs',openJ,'Open partner jobs'],['#compete',liveC,'Competitions open'],['#members',Object.keys(allMem).length,'Members joined'],['#members',Object.values(allMem).filter(x=>x.t>Date.now()-7*864e5).length,'New this week'],['#members',Object.keys(allReplies).filter(awaitingReply).length,'Messages to answer','reply'],['#members',Object.values(allTrust).filter(x=>x&&x.on).length,'Trusted posters','trust'],['#members',Object.keys(trustReq).filter(id=>!allTrust[id]?.on).length,'Trust requests','treq'],['#members',Object.values(secQ).filter(q=>q&&q.open).length,'Safety alerts','safety'],['#members',Object.keys(hReq).filter(id=>!hAcc[id]?.on).length,'Hidden layer requests','hreq'],['#review',Object.keys(recs).length,'Moderator recommendations'],['#me',board.length,'Players on the board'],['#review',allFlags.filter(x=>!fres[x.k]).length,'Reports to check'],['#members',members().filter(m=>suspMap[m.id]?.on).length,'Suspended accounts'],['#abiz',allBizApps.filter(a=>!reviews[a.k]).length,'Business applications'],['#abiz',biz.filter(bizLive).length,'Businesses listed'],['#abiz',bizUnpaid().length,'Invoices waiting'],['#abiz',bizDue().length,'Renewals due']];
   $('stats').innerHTML=st.map(([h,n,l,mf])=>'<a href="'+h+'"'+(mf?' data-mf="'+mf+'"':'')+'><b>'+n+'</b><span>'+l+'</span></a>').join('');
@@ -3394,7 +3462,7 @@ if(S.lyr&&typeof S.lyr==='object')Object.keys(layers).forEach(k=>{if(typeof S.ly
   db.doc('redeem/'+uid).onSnapshot(d=>{myRedeem=d.exists&&Array.isArray(d.data().list)?d.data().list:[];rwR()},()=>{});
   if(isAdmin)db.collection('redeem').limit(5000).onSnapshot(s=>{allRedeem=s.docs.filter(d=>d.exists).flatMap(d=>(d.data().list||[]).map(x=>Object.assign({},x,{owner:d.id})));rwR()},()=>{});
   db.doc('memb/'+uid).onSnapshot(d=>{const was=isMember;myMemb=d.exists?d.data():null;isMember=membOn(myMemb);if(was!==isMember){paintLocks();if(location.hash&&need(location.hash.slice(1))==='ok'&&$('v-gate')&&!$('v-gate').classList.contains('hide'))route();drawChips();drawMap();if(location.hash==='#join')renderJoin();if(location.hash==='#explore')renderExplore();if(location.hash==='#me')renderMe()}},()=>{});
-  if(isAdmin){db.collection('need').limit(3000).onSnapshot(s=>{needs={};docs(s).forEach(x=>needs[x.id]=x);if(location.hash==='#insights')renderInsights()},()=>{});db.doc('inset/site').onSnapshot(d=>{inSet=d.exists?d.data():{};renderInSet()},()=>{});db.collection('intel').limit(5000).onSnapshot(s=>{intel={};docs(s).forEach(x=>intel[x.id]=x);if(location.hash==='#insights'&&!document.activeElement?.closest?.('#rgForm'))renderInsights()},()=>{})}
+  if(isAdmin){db.collection('need').limit(3000).onSnapshot(s=>{needs={};docs(s).forEach(x=>needs[x.id]=x);if(location.hash==='#insights')renderInsights()},()=>{});db.doc('content/network').onSnapshot(d=>{if(netDirty)return;netDoc=d.exists?d.data():null;if(netDoc&&Array.isArray(netDoc.sites)&&netDoc.sites.length){NETS=netDoc.sites;netGot=true}renderNetEd();netFetch()},()=>{});db.doc('inset/site').onSnapshot(d=>{inSet=d.exists?d.data():{};renderInSet()},()=>{});db.collection('intel').limit(5000).onSnapshot(s=>{intel={};docs(s).forEach(x=>intel[x.id]=x);if(location.hash==='#insights'&&!document.activeElement?.closest?.('#rgForm'))renderInsights()},()=>{})}
   if(isAdmin)db.collection('fback').limit(2000).onSnapshot(s=>{fbacks={};docs(s).forEach(x=>fbacks[x.id]=x);renderPaid();if(location.hash==='#members')renderMembers()},()=>{});
   if(isAdmin){db.collection('pjob').limit(2000).onSnapshot(s=>{pjobs={};docs(s).forEach(x=>pjobs[x.id]=x);renderPaid();if(location.hash==='#members')renderMembers()},()=>{});
     db.collection('hold').limit(5).onSnapshot(s=>{holdDoc=docs(s).find(x=>x.id==='site')||{};holdLoaded=true;renderPaid()},()=>{holdLoaded=true;renderPaid()})}

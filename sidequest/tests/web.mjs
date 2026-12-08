@@ -57,6 +57,14 @@ try {
   // the welcome screen isn't shown again in the same visit; the logo reloads to the map
   await p.click('#homeLink'); await p.waitForLoadState('load'); await wait(800);
   log('logo-goes-home', !(await p.url()).includes('#') && await p.isVisible('#v-map') && !(await p.isVisible('#welcome')), await p.url());
+  // the big red network switch: visitors see it locked
+  log('switch-in-middle-of-menu', await p.evaluate(() => { const t = [...document.querySelectorAll('#pubTabs > *')]; return t.length === 7 && t[3].id === 'netSw'; }));
+  log('switch-locked-for-visitors', await p.evaluate(() => document.getElementById('netSw').classList.contains('lk')));
+  await p.click('#netSw'); await wait(300);
+  const lockedT = await p.textContent('#netList');
+  log('switch-list-locked', lockedT.includes('The Cross Network') && lockedT.includes('🔒 Members') && !(await p.$('#netList a[data-net]')) && await p.isVisible('#netJoin'), lockedT.slice(0, 160));
+  await p.click('#netJoin'); await wait(400);
+  log('switch-join-opens-sign-in', (await p.url()).endsWith('#me') && !(await p.isVisible('#netDlg')));
   // the top button opens the sign-in form
   await p.click('#signBtn'); await wait(500);
   log('signed-out-gate-form', await p.isVisible('#wSignIn'));
@@ -146,6 +154,14 @@ try {
       await a.goto(BASE + '/#admin'); await a.waitForTimeout(1000);
       const pj = await a.textContent('#pjList');
       log('dashboard-lists-paid-job', pj.includes('PAID JOB') && pj.includes('PYE') && pj.includes('£34.99') && pj.includes('1 Pier St'), pj.slice(0, 200));
+      const light = () => a.$eval('#pjLight', el => el.className + ' ' + document.getElementById('pjKey').textContent);
+      log('light-red-for-new-job', /\bred\b/.test(await light()) && (await light()).includes('1 new'), await light());
+      await a.click('[data-pjset="cs_test_1"][data-v="working"]'); await a.waitForTimeout(800);
+      log('light-amber-when-accepted', /\bamber\b/.test(await light()) && (await light()).includes('1 in progress'), await light());
+      await a.goto(BASE + '/#members'); await a.waitForTimeout(1000);
+      const ob = await a.$eval('[data-mbox="' + sam.id + '"]', el => ({ red: el.classList.contains('red'), t: el.textContent }));
+      log('accepted-job-amber-marker-on-member', !ob.red && ob.t.includes('accepted, in progress'), JSON.stringify(ob).slice(0, 200));
+      await a.goto(BASE + '/#admin'); await a.waitForTimeout(800);
       await a.click('[data-hold="1"]'); await a.waitForTimeout(800);
       let st = await (await fetch(BASE + '/api/tccn/status')).json();
       log('hold-button-puts-site-on-hold', st.hold === true && (await a.textContent('#holdCard')).includes('ON HOLD'), JSON.stringify(st));
@@ -155,6 +171,9 @@ try {
       log('resume-and-payment-link-saved', st.hold === false && st.pay.cert === 'https://buy.stripe.com/test_abc123', JSON.stringify(st));
       await a.click('[data-pjset="cs_test_1"][data-v="done"]'); await a.waitForTimeout(800);
       await a.goto(BASE + '/#members'); await a.waitForTimeout(1200);
+      await a.goto(BASE + '/#admin'); await a.waitForTimeout(600);
+      log('light-green-when-all-done', /\bgreen\b/.test(await a.$eval('#pjLight', el => el.className)) && (await a.textContent('#pjKey')).includes('All clear'));
+      await a.goto(BASE + '/#members'); await a.waitForTimeout(1000);
       log('done-job-clears-red-marker', !(await a.$eval('[data-mbox="' + sam.id + '"]', el => el.textContent)).includes('PAID JOB'));
       // ask for feedback, the customer leaves it on the private page, staff publish it
       await a.goto(BASE + '/#admin'); await a.waitForTimeout(800);
@@ -217,6 +236,20 @@ try {
       await a.check('#setFund'); await a.waitForTimeout(400);
       const before = mail.length; await a.click('#digestNow'); await a.waitForTimeout(800);
       log('summary-sent-now', mail.length === before + 1 && mail.at(-1).subject.includes('Weekly Insights') && (await a.textContent('#digestNote')).includes('Sent to'), await a.textContent('#digestNote'));
+      // the network switch for a signed-in member, and the staff editor on the dashboard
+      await a.goto(BASE + '/#map'); await a.waitForTimeout(600); await a.click('#netSw'); await a.waitForTimeout(500);
+      const nl = await a.textContent('#netList');
+      log('switch-open-for-members', !(await a.evaluate(() => document.getElementById('netSw').classList.contains('lk'))) && await a.getAttribute('#netList a[data-net="tc"]', 'href') === 'https://thecrossnetwork.co.uk' && nl.includes('You’re here') && nl.includes('Coming soon'), nl.slice(0, 200));
+      await a.keyboard.press('Escape'); await a.waitForTimeout(200);
+      log('switch-closes', !(await a.isVisible('#netDlg')));
+      await a.goto(BASE + '/#admin'); await a.waitForTimeout(800);
+      log('switch-editor-lists-sites', (await a.$$('#netEd .neted')).length === 3);
+      await a.click('#netAdd'); await a.fill('#netEd .neted:last-child [data-f=name]', 'Roots'); await a.uncheck('#netEd .neted:last-child [data-f=soon]');
+      await a.fill('#netEd .neted:last-child [data-f=url]', 'http://roots.example'); await a.click('#netSave'); await a.waitForTimeout(300);
+      log('switch-editor-needs-https', (await a.textContent('#netMsg')).includes('https://'));
+      await a.fill('#netEd .neted:last-child [data-f=url]', 'https://roots.example'); await a.click('#netSave'); await a.waitForTimeout(800);
+      const nj = await (await fetch(BASE + '/api/tccn/network')).json();
+      log('switch-editor-saves', nj.sites.length === 4 && nj.sites[3].id === 'roots' && nj.sites[3].url === 'https://roots.example/', JSON.stringify(nj.sites.map(x => x.id)));
       // a member can't open Insights
       log('insights-staff-only', (await (await fetch(BASE + '/api/insights')).json()).ok === false);
     }

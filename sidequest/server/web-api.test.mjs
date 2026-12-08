@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek } from './web-api.js';
+import { handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -1031,4 +1031,25 @@ test('insights emails: weekly summary once a week, funding reminders 14 and 3 da
   assert.equal((await call('POST', '/api/insights/digest', { cookie: mem, body: {} })).status, 403);
   assert.equal((await call('POST', '/api/insights/digest', { cookie: boss, body: {} })).status, 200);
   assert.ok(mail.at(-1).subject.includes('Weekly Insights'));
+});
+
+test('network switch: staff edit the list, every site reads a clean copy', async () => {
+  const { env, call, signIn } = setup();
+  const get = async origin => { const r = await handleApi(new Request(ORIGIN + '/api/tccn/network', { headers: origin ? { origin } : {} }), env); return { j: await r.json(), cors: r.headers.get('access-control-allow-origin') }; };
+  const first = await get('https://thecrossnetwork.co.uk');
+  assert.deepEqual(first.j.sites, NET_DEFAULT);
+  assert.equal(first.cors, 'https://thecrossnetwork.co.uk');
+  assert.equal((await get('https://evil.example')).cors, null);
+  const mem = await signIn('m@example.org'), boss = await signIn('boss@example.org');
+  const sites = [{ id: 'mm', name: 'The Magpye Map', url: 'https://themagpyemap.co.uk', icon: '🗺️' }, { id: 'new', name: 'New Site', url: '', soon: true }];
+  assert.equal((await call('PUT', '/api/doc', { cookie: mem, body: { p: 'content/network', d: { sites } } })).status, 403);
+  assert.equal((await call('PUT', '/api/doc', { cookie: boss, body: { p: 'content/network', d: { sites } } })).status, 200);
+  assert.deepEqual((await get()).j.sites.map(x => [x.id, x.soon]), [['mm', false], ['new', true]]);
+  // anything unsafe or broken is left out
+  assert.deepEqual(netSites([
+    { id: 'a1', name: 'Bad link', url: 'javascript:alert(1)' }, { id: 'a2', name: 'Plain http', url: 'http://x.example' },
+    { id: 'a3', name: 'No link, not soon', url: '' }, { id: 'BAD ID', name: 'Bad id', url: 'https://x.example' },
+    { id: 'ok', name: 'Fine', url: 'https://ok.example/', about: 'x'.repeat(200), icon: '🙂🙂🙂' }, { id: 'ok', name: 'Duplicate', url: 'https://d.example' },
+  ]), [{ id: 'ok', name: 'Fine', url: 'https://ok.example/', about: 'x'.repeat(90), icon: '🙂🙂', soon: false }]);
+  assert.equal(netSites(Array.from({ length: 20 }, (_, i) => ({ id: 's' + i, name: 'Site ' + i, url: 'https://s' + i + '.example' }))).length, 12);
 });

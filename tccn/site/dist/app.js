@@ -132,6 +132,7 @@
   // ---- "Join our network": the page a visitor lands on is always open; their first click asks them to join.
   // They can skip (we ask again on a later visit, at most every SKIP_DAYS days). Members are never asked again.
   const jd = $('[data-join]');
+  let openJoin = null;
   if (jd && typeof jd.showModal === 'function') {
     const KEY = 'tccn-join', SKIP_DAYS = 3, API = 'https://themagpyemap.co.uk/api/tccn/';
     const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
@@ -162,6 +163,7 @@
       pending = el.matches('a[href]') ? { href: el.href, newTab: el.target === '_blank' || e.ctrlKey || e.metaKey } : { el };
       err(f1, ''); step(1); jd.showModal();
     }, true);
+    openJoin = () => { pending = null; asked(true); err(f1, ''); step(1); jd.showModal(); };
     jd.addEventListener('cancel', e => { e.preventDefault(); skip(); });
     $$('[data-join-skip]', jd).forEach(b => b.addEventListener('click', skip));
     $('[data-join-back]', jd).addEventListener('click', () => step(1));
@@ -191,6 +193,40 @@
         step(3);
       }).catch(x => err(f2, x.message)).finally(() => { b.disabled = false; });
     });
+  }
+
+  // ---- the network switch: the big red button. Members (joined with their email code) jump between our sites;
+  // everyone else sees the list locked with a "Join free" button. The list comes from the Magpye Map, staff edit it there.
+  const nd = $('[data-netd]'), nb = $('[data-netsw]');
+  if (nd && nb && typeof nd.showModal === 'function') {
+    const ME = 'tc', list = $('[data-netlist]', nd), lead = $('[data-netlead]', nd), jb = $('[data-netjoin]', nd);
+    const member = () => { try { return localStorage.getItem('tccn-join') === 'member'; } catch (_) { return false; } };
+    let sites = []; try { sites = JSON.parse(nd.dataset.fb || '[]'); } catch (_) { sites = []; }
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+    const paint = () => {
+      const inn = member();
+      nb.classList.toggle('lk', !inn);
+      lead.textContent = inn ? 'Jump to any of our sites. You’re a member across the whole network.' : 'The network switch is for members. Join free to use it: it takes a minute.';
+      list.replaceChildren(...sites.map(x => {
+        const here = x.id === ME, go = inn && !here && !x.soon && /^https:\/\//.test(x.url || '');
+        const c = el(go ? 'a' : 'div', 'nsc' + (here ? ' on' : '') + (x.soon ? ' soon' : !inn && !here ? ' lkd' : ''));
+        if (go) { c.href = x.url; c.rel = 'noopener'; c.dataset.net = x.id; }
+        const t = el('span'); t.append(el('b', '', x.name), el('small', '', x.about || ''));
+        const i = el('span', 'neti', x.icon || '•'); i.setAttribute('aria-hidden', 'true');
+        c.append(i, t, el('em', '', here ? 'You’re here' : x.soon ? 'Coming soon' : inn ? 'Open ↗' : '🔒 Members'));
+        return c;
+      }));
+      jb.hidden = inn;
+    };
+    paint();
+    fetch(API + '/tccn/network', { credentials: 'omit' }).then(r => (r.ok ? r.json() : null)).then(d => { if (d && Array.isArray(d.sites) && d.sites.length) { sites = d.sites; paint(); } }).catch(() => {});
+    nb.addEventListener('click', () => { paint(); nd.showModal(); });
+    $('[data-netx]', nd).addEventListener('click', () => nd.close());
+    nd.addEventListener('click', e => {
+      if (e.target === nd) return nd.close();
+      const a = e.target.closest('[data-net]'); if (a) stat({ ev: 'act', a: 'switch:' + a.dataset.net });
+    });
+    jb.addEventListener('click', () => { nd.close(); if (openJoin) openJoin(); });
   }
 
   // ---- published customer feedback (staff choose which ones in the Magpye Map admin). Built as text, never HTML.

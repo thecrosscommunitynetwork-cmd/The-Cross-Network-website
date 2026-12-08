@@ -89,6 +89,17 @@ const browser = await chromium.launch();
   ok(new URL(jp.url()).pathname === '/drone-services', '"Not now" carries on to where they clicked');
   await jp.click('footer a[href="/events"]'); await jp.waitForURL('**/events');
   ok(!(await jp.isVisible('dialog.join')), 'asked once per visit, not on every click');
+  // the big red network switch: visitors see the list locked, with a way to join
+  ok(await jp.isVisible('[data-netsw]') && await jp.evaluate(() => document.querySelector('[data-netsw]').classList.contains('lk')), 'network switch shows, locked, for visitors');
+  const sb = await jp.$eval('[data-netsw]', el => { const r = el.getBoundingClientRect(); return { mid: Math.abs(r.left + r.width / 2 - innerWidth / 2), bottom: innerHeight - r.bottom }; });
+  ok(sb.mid < 2 && sb.bottom < 40, 'network switch sits in the middle at the bottom: ' + JSON.stringify(sb));
+  await jp.click('[data-netsw]'); await jp.waitForTimeout(200);
+  const lt = await jp.textContent('[data-netlist]');
+  ok(await jp.isVisible('dialog.netd') && lt.includes('The Magpye Map') && lt.includes('🔒 Members') && lt.includes('You’re here') && !(await jp.$('[data-netlist] a')), 'locked list for visitors: ' + lt.slice(0, 120));
+  await jp.click('[data-netjoin]'); await jp.waitForTimeout(200);
+  ok(!(await jp.isVisible('dialog.netd')) && await jp.isVisible('dialog.join [data-join-1]'), '"Join free" opens the join form');
+  await jp.click('dialog.join [data-join-1] [data-join-skip]'); await jp.waitForTimeout(200);
+  ok(!(await jp.isVisible('dialog.join')) && new URL(jp.url()).pathname === '/events', 'closing the join form stays on the page');
   // a new visitor joins
   await jp.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
   await jp.goto(base + '/'); await jp.click('footer a[href="/roots"]'); await jp.waitForTimeout(200);
@@ -106,6 +117,11 @@ const browser = await chromium.launch();
   ok(new URL(jp.url()).pathname === '/roots', 'members carry on to where they clicked');
   await jp.evaluate(() => sessionStorage.clear()); await jp.goto(base + '/'); await jp.click('footer a[href="/events"]'); await jp.waitForURL('**/events');
   ok(await jp.evaluate(() => localStorage.getItem('tccn-join')) === 'member', 'members are never asked again');
+  // members: the switch opens the other sites
+  await jp.click('[data-netsw]'); await jp.waitForTimeout(200);
+  ok(!(await jp.evaluate(() => document.querySelector('[data-netsw]').classList.contains('lk'))) && await jp.getAttribute('[data-netlist] a[data-net="mm"]', 'href') === 'https://themagpyemap.co.uk' && (await jp.textContent('[data-netlist]')).includes('Coming soon') && !(await jp.isVisible('[data-netjoin]')), 'members can switch to the other sites');
+  await jp.keyboard.press('Escape'); await jp.waitForTimeout(150);
+  ok(!(await jp.isVisible('dialog.netd')), 'switch closes with Escape');
   ok(jerrs.length === 0, 'no errors in the join pop-up: ' + jerrs.join(' | '));
   await jp.close();
 }
@@ -121,6 +137,7 @@ let reviews = [];
 const hits = [], ideas = [];
 await pg.route('https://themagpyemap.co.uk/api/hit', r => { hits.push(JSON.parse(r.request().postData())); return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' }); });
 await pg.route('https://themagpyemap.co.uk/api/tccn/suggest', r => { ideas.push(JSON.parse(r.request().postData())); return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' }); });
+await pg.route('https://themagpyemap.co.uk/api/tccn/network', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ ok: true, sites: [{ id: 'tc', name: 'The Cross Network', url: 'https://thecrossnetwork.co.uk', about: 'Home', icon: '✚' }, { id: 'roots', name: 'Roots', url: 'https://roots.example', about: 'Family history', icon: '🌳' }] }) }));
 await pg.route('https://themagpyemap.co.uk/api/tccn/reviews', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ ok: true, reviews }) }));
 await pg.goto(base + '/'); await pg.waitForTimeout(300);
 ok(await pg.isHidden('[data-reviews]'), 'no feedback section until something is published');
@@ -194,6 +211,12 @@ await pg.fill('[data-qsearch]', 'zzzzqqq'); ok(await pg.isVisible('[data-qnone]'
 await pg.fill('[data-qsearch]', ''); await pg.click('[data-qfilter="print"]');
 ok(await pg.$$eval('[data-qgroup]', gs => gs.filter(g => !g.hidden).map(g => g.dataset.qgroup).join()) === 'print', 'Q&A topic filter');
 
+// ---- the network switch uses the live list staff edit on the Magpye Map
+{
+  await pg.goto(base + '/about'); await pg.waitForTimeout(400); await pg.click('[data-netsw]'); await pg.waitForTimeout(200);
+  ok(await pg.getAttribute('[data-netlist] a[data-net="roots"]', 'href') === 'https://roots.example' && !(await pg.$('[data-netlist] a[data-net="tc"]')), 'switch shows the live list, with this site marked');
+  await pg.keyboard.press('Escape');
+}
 // ---- our own website statistics: totals only, opt-out on the privacy page, and the community suggestions form
 {
   hits.length = 0;

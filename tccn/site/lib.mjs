@@ -11,10 +11,12 @@ export const SOCIALS = [
   ['TikTok', 'https://www.tiktok.com/@the.cross.network'],
 ];
 // The family of linked sites.
+// [name, address, short description, id, icon, coming soon]. The network switch reads the live list (staff edit it on
+// the Magpye Map dashboard); this one is used if that can't be reached.
 export const NETWORK = [
-  ['The Cross Network', SITE, 'Services, community & journal'],
-  ['The Magpye Map', 'https://themagpyemap.co.uk', 'Wigan heritage & side quests'],
-  ['VCFSE Wigan Hub', 'https://vcfse.co.uk', 'For community groups'],
+  ['The Cross Network', SITE, 'Services, community & journal', 'tc', '✚', false],
+  ['The Magpye Map', 'https://themagpyemap.co.uk', 'Wigan heritage & side quests', 'mm', '🗺️', false],
+  ['VCFSE Wigan Hub', 'https://vcfse.co.uk', 'For community groups', 'vcfse', '🤝', true],
 ];
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -144,7 +146,7 @@ export function page({ path, title, desc, body, ld = [], image = 'og-default', t
 <link rel="preload" href="/fonts/PlusJakartaSans.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/style.css?v=__V__"><script src="/app.js?v=__V__" defer></script>
 ${[ORG_LD, ...ld].map(jsonLd).join('\n')}
-</head><body${bodyClass ? ` class="${bodyClass}"` : ''}><div class="hold-bar" data-holdbar role="status" hidden><div class="wrap"><b>We’re very busy right now.</b> <span data-holdmsg>New jobs will take a little longer, but please send us a message: we reply to every one as soon as we can.</span> <a href="/contact">Send a message</a></div></div>${header(path)}<main id="main">${body}</main>${footer()}${joinDialog()}
+</head><body${bodyClass ? ` class="${bodyClass}"` : ''}><div class="hold-bar" data-holdbar role="status" hidden><div class="wrap"><b>We’re very busy right now.</b> <span data-holdmsg>New jobs will take a little longer, but please send us a message: we reply to every one as soon as we can.</span> <a href="/contact">Send a message</a></div></div>${header(path)}<main id="main">${body}</main>${footer()}${netSwitch()}${joinDialog()}
 <a class="wa-float" href="${wa('Hi TCCN, ')}" rel="noopener" aria-label="Message us on WhatsApp">${icon('chat')}</a>
 </body></html>`;
 }
@@ -160,6 +162,20 @@ ${image ? `<figure class="phero-img">${img(image, alt, { eager: true, cls: whole
 
 export const btn = (href, text, cls = '') => `<a class="btn ${cls}" href="${href}"${href.startsWith('http') ? ' rel="noopener"' : ''}>${text}</a>`;
 export const waBtn = (text, msg, cls = 'ghost') => btn(wa(msg), `${icon('chat')} ${text}`, cls);
+
+// The network switch: a big red button in the middle at the bottom of every page. Signed-up members use it to jump
+// between our sites; visitors see the list locked with a "Join free" button. Filled in by app.js.
+export function netSwitch() {
+  const fb = NETWORK.map(([name, url, about, id, icon, soon]) => ({ id, name, url, about, icon, soon }));
+  return `<button class="netsw" type="button" data-netsw aria-haspopup="dialog" aria-label="Switch to another of our sites (members)"><span class="netsw-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h13l-3.5-3.5M19 16H6l3.5 3.5"/></svg></span><span class="netsw-l">Switch</span></button>
+<dialog class="netd" data-netd aria-labelledby="netd-h" data-fb="${esc(JSON.stringify(fb))}">
+<p class="eyebrow">The Cross Network</p><h2 id="netd-h">Switch site</h2>
+<p class="netd-lead" data-netlead></p>
+<div class="netl" data-netlist></div>
+<button class="btn" type="button" data-netjoin hidden>Join free</button>
+<button class="join-x" type="button" data-netx aria-label="Close">×</button>
+</dialog>`;
+}
 
 // Published customer feedback, filled in by app.js from the Magpye Map API. Stays hidden when there is none.
 // "Join our network" pop-up, opened by app.js on a visitor's first click. Joining makes a free member of the whole

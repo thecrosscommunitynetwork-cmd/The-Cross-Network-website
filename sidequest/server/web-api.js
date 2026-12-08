@@ -784,6 +784,33 @@ async function tccnStatus(req, env) {
   const origin = req.headers.get('origin') || '', cors = TCCN_ORIGIN.test(origin) ? { 'access-control-allow-origin': origin, vary: 'Origin' } : { vary: 'Origin' };
   return json({ ok: true, hold: !!h.on, msg: str(h.msg, 300), pay }, 200, cors);
 }
+// ---------- the network switch: the big red button on every one of our sites (members only) ----------
+// Staff edit the list on the Magpye Map dashboard (content/network). Each site knows its own id to show "You're here".
+export const NET_MAX = 12;
+export const NET_DEFAULT = [
+  { id: 'tc', name: 'The Cross Network', url: 'https://thecrossnetwork.co.uk', about: 'Services, community & journal', icon: '✚', soon: false },
+  { id: 'mm', name: 'The Magpye Map', url: 'https://themagpyemap.co.uk', about: 'Wigan heritage & side quests', icon: '🗺️', soon: false },
+  { id: 'vcfse', name: 'VCFSE Wigan Hub', url: 'https://vcfse.co.uk', about: 'For community groups', icon: '🤝', soon: true },
+];
+export function netSites(list) {
+  if (!Array.isArray(list)) return NET_DEFAULT;
+  const seen = new Set(), out = [];
+  for (const x of list.slice(0, NET_MAX)) {
+    if (!x || typeof x !== 'object') continue;
+    const id = String(x.id || ''), name = str(x.name, 40).trim(), soon = x.soon === true;
+    let url = '';
+    try { const u = new URL(String(x.url || '')); if (u.protocol === 'https:' && !u.username && !u.password) url = u.href.slice(0, 200); } catch { url = ''; }
+    if (!/^[a-z0-9-]{2,20}$/.test(id) || seen.has(id) || name.length < 2 || (!url && !soon)) continue;
+    seen.add(id);
+    out.push({ id, name, url, about: str(x.about, 90).trim(), icon: [...String(x.icon || '')].slice(0, 2).join(''), soon });
+  }
+  return out;
+}
+async function netList(req, env) {
+  const origin = req.headers.get('origin') || '', cors = TCCN_ORIGIN.test(origin) ? { 'access-control-allow-origin': origin, vary: 'Origin' } : { vary: 'Origin' };
+  const d = await readDoc(env, 'content/network');
+  return json({ ok: true, sites: netSites(d && d.sites) }, 200, { ...cors, 'cache-control': 'public, max-age=300' });
+}
 // ---------- customer feedback: staff email a private link after a job; the customer rates it once ----------
 const JOB_ID = /^[A-Za-z0-9_.-]{4,100}$/, FB_TOKEN = /^[A-Za-z0-9_-]{20,40}$/;
 const tccnFrom = env => 'The Cross Community Network CIC <' + ((/<([^>]+)>/.exec(env.MAIL_FROM || '') || [])[1] || 'signin@themagpyemap.co.uk') + '>';
@@ -1242,6 +1269,7 @@ async function route(req, env, url, p, method, net, ctx) {
     }
     if (method === 'GET' && p === '/api/tccn/status') return tccnStatus(req, env);
     if (method === 'GET' && p === '/api/tccn/reviews') return tccnReviews(req, env);
+    if (method === 'GET' && p === '/api/tccn/network') return netList(req, env);
     if (method === 'GET' && p === '/api/feedback/check') return feedbackCheck(req, env, url);
     if (method !== 'GET' && !sameOrigin(req)) return fail(403, 'Request refused.');
     const me = await whoAmI(req, env);
