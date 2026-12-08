@@ -178,6 +178,40 @@ try {
       await a.evaluate(() => { document.getElementById('fbCard').open = true; }); await a.click('#fbList [data-fbpub="cs_test_1"]'); await a.waitForTimeout(800);
       const pubd = (await (await fetch(BASE + '/api/tccn/reviews')).json()).reviews;
       log('published-feedback-is-public', pubd.length === 1 && pubd[0].text === 'Lovely certificate, thank you!' && pubd[0].stars === 5, JSON.stringify(pubd)); }
+    // Insights: statistics from TheCrossNetwork site, a community suggestion and a research register
+    { const TC = { origin: 'http://localhost:4321', 'content-type': 'text/plain' }, post = (u, o) => fetch(BASE + u, { method: 'POST', headers: TC, body: JSON.stringify(o) });
+      await post('/api/hit', { site: 'tc', path: '/roots', first: true, ref: 'https://www.google.com/', dev: 'mobile' });
+      await post('/api/hit', { site: 'tc', ev: 'search', q: 'grants for churches', hits: 0 });
+      await post('/api/hit', { site: 'tc', ev: 'act', a: 'enquiry:drone' });
+      const sg = await post('/api/tccn/suggest', { kind: 'need', area: 'Ince', text: 'A youth club in Ince would help a lot', name: 'Sam', email: 'sam@example.org', reply: true });
+      log('suggestion-accepted', sg.status === 200, String(sg.status));
+      await a.goto(BASE + '/#admin'); await a.reload(); await a.waitForTimeout(1500);
+      log('dashboard-links-insights', await a.isVisible('#v-admin a.inlink[href="#insights"]'));
+      await a.click('#v-admin a.inlink'); await a.waitForTimeout(1500); await a.selectOption('#inSite', 'tc'); await a.waitForTimeout(300);
+      const st = await a.textContent('#inStats');
+      log('insights-shows-visits', /1\s*Visits/.test(st) && /1\s*Searches with no answer/.test(st) && /1\s*Enquiries started/.test(st), st.slice(0, 200));
+      log('insights-pages-and-sources', (await a.textContent('#inPages')).includes('/roots') && (await a.textContent('#inRef')).includes('google.com') && (await a.textContent('#inDev')).includes('Phone'));
+      log('insights-unanswered-search', (await a.textContent('#inNo')).includes('grants for churches'));
+      log('insights-checklist-15', (await a.$$('#inPlan tr')).length === 15);
+      log('insights-tools', (await a.textContent('#inTools')).includes('Airtable') && (await a.textContent('#inTools')).includes('n8n') && (await a.textContent('#inTools')).includes('Google Analytics'));
+      const nd = await a.textContent('#ndList');
+      log('suggestion-in-admin', nd.includes('youth club') && nd.includes('Ince') && nd.includes('sam@example.org'), nd.slice(0, 160));
+      await a.click('#ndList [data-st="read"]'); await a.waitForTimeout(600);
+      log('suggestion-marked-read', (await a.textContent('#ndList')).includes('Read'));
+      // add a funding opportunity with a deadline next week
+      await a.click('[data-rg="fund"]'); await a.click('#rgBox summary');
+      const soon = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+      await a.fill('#rgForm [name=name]', 'Community Heritage Grant'); await a.fill('#rgForm [name=amount]', '£500 to £10,000'); await a.fill('#rgForm [name=deadline]', soon); await a.fill('#rgForm [name=web]', 'http://not-secure.example');
+      await a.click('#rgForm button[type=submit]'); await a.waitForTimeout(300);
+      log('register-needs-https', (await a.textContent('#rgMsg')).includes('https://'));
+      await a.fill('#rgForm [name=web]', 'https://example.org/grant'); await a.click('#rgForm button[type=submit]'); await a.waitForTimeout(800);
+      const rg = await a.textContent('#rgBox');
+      log('register-saved-with-deadline-warning', rg.includes('Community Heritage Grant') && rg.includes('Deadline soon'), rg.slice(0, 200));
+      await a.reload(); await a.waitForTimeout(1800);
+      log('register-kept-after-reload', (await a.textContent('#rgBox')).includes('Community Heritage Grant') && /1\s*Funding deadlines/.test(await a.textContent('#inStats')));
+      // a member can't open Insights
+      log('insights-staff-only', (await (await fetch(BASE + '/api/insights')).json()).ok === false);
+    }
     // a photo sent from the website shows in the review queue
     const jpg = require('node:fs').readFileSync(new URL('./photo2.jpg', import.meta.url)).toString('base64');
     const url = await a.evaluate(async b64 => { const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));

@@ -53,6 +53,9 @@ const RULES = {
   pjob: ['admin', 'admin'], hold: ['view', 'admin'],
   // customer feedback on a paid job (written through /api/feedback with the link we emailed): hidden until staff publish it
   fback: ['admin', 'admin'],
+  // community needs and suggestions sent from TheCrossNetwork site (/api/tccn/suggest), and the team's research
+  // registers: organisations, funding, heritage records, planning, market demand, industry news and project outcomes
+  need: ['admin', 'admin'], intel: ['admin', 'admin'],
 };
 const RANK = { view: 0, interact: 1, granted: 1.5, admin: 2, owner: 3 };
 const PATH_RE = /^([a-z]+)\/([A-Za-z0-9_.-]{1,100})$/;
@@ -1029,6 +1032,82 @@ export async function countVisit(req, env, url) {
   }
   return new Response(null, { status: 302, headers: { location: clean.pathname + clean.search + clean.hash, 'cache-control': 'no-store' } });
 }
+// ---------- insights: privacy-first website statistics (both sites) ----------
+// Only totals are kept: no cookies, no IP addresses, no IDs, nothing that identifies a person.
+// Each count is a row in rate_limits keyed an:<site>:<YYYY-MM-DD>:<kind>:<value>, added to atomically.
+// Kinds: v visits, pv page views, p pages, r where visitors came from (site name only), g country, rg region,
+// d device type, q searches, n searches with no results, a actions (e.g. enquiry sent, joined).
+export const AN_SITES = ['mm', 'tc'], AN_KINDS = ['v', 'pv', 'p', 'r', 'g', 'rg', 'd', 'q', 'n', 'a'], AN_KEEP_DAYS = 400;
+// a search that looks like an email, phone number or card number is never recorded
+export const anClean = s => String(s ?? '').toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N} /._#&'-]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+export const anPrivate = s => /@|\d[\d\s-]{5,}\d/.test(String(s || ''));
+async function anCount(env, keys) {
+  if (!keys.length) return;
+  const st = env.DB.prepare('INSERT INTO rate_limits(key,win,n) VALUES(?1,0,1) ON CONFLICT(key) DO UPDATE SET n=n+1');
+  await env.DB.batch(keys.map(k => st.bind(k)));
+}
+async function anHit(req, env, cors) {
+  const out = (o, s = 200) => json(o, s, cors || {});
+  if (BOT_RE.test(req.headers.get('user-agent') || '')) return out({ ok: true });
+  const b = await req.json().catch(() => ({}));
+  const site = AN_SITES.includes(b.site) ? b.site : '';
+  if (!site) return out({ ok: false, error: 'Unknown site.' }, 400);
+  const ip = await sha('an:' + (req.headers.get('cf-connecting-ip') || 'local'));
+  if (!await limit(env.DB, 'anip:' + ip, 300, 3600e3)) return out({ ok: true });
+  const day = new Date().toISOString().slice(0, 10), pre = 'an:' + site + ':' + day + ':', keys = [];
+  if (b.ev === 'search') {
+    const q = anClean(b.q);
+    if (q.length >= 2 && !anPrivate(b.q)) { keys.push(pre + 'q:' + q); if (+b.hits === 0) keys.push(pre + 'n:' + q); }
+  } else if (b.ev === 'act') {
+    const a = String(b.a || '').toLowerCase();
+    if (/^[a-z]{2,20}(:[a-z0-9-]{1,30})?$/.test(a)) keys.push(pre + 'a:' + a);
+  } else {
+    const path = String(b.path || '');
+    if (!/^[\/#][a-z0-9\/_.#-]{0,80}$/i.test(path)) return out({ ok: false, error: 'Bad page.' }, 400);
+    keys.push(pre + 'pv:', pre + 'p:' + path.toLowerCase());
+    if (b.first === true) {
+      keys.push(pre + 'v:');
+      let host = ''; try { host = new URL(String(b.ref || '')).hostname.replace(/^www\./, '').toLowerCase(); } catch { host = ''; }
+      if (host && /^[a-z0-9.-]{3,80}$/.test(host) && !/(thecrossnetwork\.co\.uk|themagpyemap\.co\.uk|pages\.dev|localhost)$/.test(host)) keys.push(pre + 'r:' + host);
+      else if (!host) keys.push(pre + 'r:(direct)');
+      const cf = req.cf || {}, c = /^[A-Z]{2}$/.test(cf.country || '') ? cf.country : '';
+      if (c) keys.push(pre + 'g:' + c);
+      const rg = anClean(cf.region || '');
+      if (c && rg) keys.push(pre + 'rg:' + c + ' ' + rg);
+      if (['mobile', 'tablet', 'desktop'].includes(b.dev)) keys.push(pre + 'd:' + b.dev);
+    }
+  }
+  await anCount(env, keys);
+  return out({ ok: true });
+}
+async function insights(env, me, url) {
+  if (!me || !me.admin) return fail(403, 'Only staff can see this.');
+  const days = Math.min(AN_KEEP_DAYS, Math.max(1, +url.searchParams.get('days') || 30));
+  const from = new Date(Date.now() - (days - 1) * 864e5).toISOString().slice(0, 10);
+  const old = new Date(Date.now() - AN_KEEP_DAYS * 864e5).toISOString().slice(0, 10);
+  await env.DB.prepare("DELETE FROM rate_limits WHERE key >= 'an:' AND key < 'an;' AND substr(key, 7, 10) < ?1").bind(old).run();
+  const { results = [] } = await env.DB.prepare("SELECT key, n FROM rate_limits WHERE key >= 'an:' AND key < 'an;' AND substr(key, 7, 10) >= ?1 LIMIT 20000").bind(from).all();
+  const rows = results.map(r => { const m = /^an:([a-z]{2}):(\d{4}-\d\d-\d\d):([a-z]{1,2}):(.*)$/.exec(r.key); return m && { s: m[1], day: m[2], k: m[3], v: m[4], n: r.n }; }).filter(Boolean);
+  return json({ ok: true, days, from, rows });
+}
+
+// ---------- community needs and suggestions (TheCrossNetwork site): kept for staff only ----------
+export const NEED_KINDS = ['need', 'idea', 'problem', 'praise', 'other'];
+async function needSend(req, env, cors) {
+  const b = await req.json().catch(() => ({})), out = (o, s) => json(o, s, cors);
+  const kind = NEED_KINDS.includes(b.kind) ? b.kind : 'other', text = str(b.text, 1500).trim(), area = cleanName(b.area), name = cleanName(b.name);
+  const email = String(b.email || '').trim().toLowerCase();
+  if (text.length < 10) return out({ ok: false, error: 'Please tell us a little more (at least a sentence).' }, 400);
+  if (email && (!EMAIL_RE.test(email) || email.length > 200)) return out({ ok: false, error: 'Please check your email address, or leave it empty.' }, 400);
+  const bad = scanText(text + ' ' + area + ' ' + name);
+  if (bad && bad.level === 'block') return out({ ok: false, error: 'Please remove links or code from your message.' }, 400);
+  const ip = await sha('need:' + (req.headers.get('cf-connecting-ip') || 'local'));
+  if (!await limit(env.DB, 'need:' + ip, 5, 3600e3)) return out({ ok: false, error: 'Thanks, we’ve had a few from you already. Please try again in an hour.' }, 429);
+  const id = 'n' + Date.now().toString(36) + rand(4).replace(/[-_]/g, 'x');
+  await putDoc(env, 'need/' + id, JSON.stringify({ kind, text, area, name, email: email || '', reply: !!email && b.reply === true, flag: bad ? bad.why : '', status: 'new', t: Date.now() }), false, 'tccn');
+  return out({ ok: true }, 200);
+}
+
 async function visitCounts(env, me) {
   if (!me || !me.admin) return fail(403, 'Only staff can see this.');
   const { results } = await env.DB.prepare("SELECT key, n FROM rate_limits WHERE key LIKE 'hit:%' ORDER BY key").all();
@@ -1040,7 +1119,7 @@ export async function handleApi(req, env, ctx) {
   if (!env.DB) return fail(503, 'The database isn\'t connected yet.');
   let net = null;
   try {
-    if (!(method === 'GET' && /^\/api\/(file|feed|photos)\//.test(p)) && p !== '/api/stripe/webhook' && !p.startsWith('/api/tccn/')) net = await netOf(req, env);
+    if (!(method === 'GET' && /^\/api\/(file|feed|photos)\//.test(p)) && p !== '/api/stripe/webhook' && p !== '/api/hit' && !p.startsWith('/api/tccn/')) net = await netOf(req, env);
     const res = await route(req, env, url, p, method, net, ctx);
     if (net && net.newDev && !res.headers.has('set-cookie')) res.headers.append('set-cookie', `${DEVICE}=${net.dev}; Path=/; Max-Age=${DEVICE_MAX_AGE}; HttpOnly; Secure; SameSite=Lax`);
     return res;
@@ -1064,6 +1143,13 @@ async function route(req, env, url, p, method, net, ctx) {
       if (method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' } });
       if (method === 'POST') return p === '/api/tccn/join' ? tccnJoin(req, env, cors) : tccnVerify(req, env, cors);
     }
+    if (p === '/api/hit' || p === '/api/tccn/suggest') {
+      // statistics come from both sites; suggestions from TheCrossNetwork site
+      const cors = tccnCors(req), own = !req.headers.get('origin') || req.headers.get('origin') === url.origin;
+      if (!cors && !(p === '/api/hit' && own)) return fail(403, 'Request refused.');
+      if (method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' } });
+      if (method === 'POST') return p === '/api/hit' ? anHit(req, env, cors) : needSend(req, env, cors);
+    }
     if (method === 'GET' && p === '/api/tccn/status') return tccnStatus(req, env);
     if (method === 'GET' && p === '/api/tccn/reviews') return tccnReviews(req, env);
     if (method === 'GET' && p === '/api/feedback/check') return feedbackCheck(req, env, url);
@@ -1077,6 +1163,7 @@ async function route(req, env, url, p, method, net, ctx) {
     if (p === '/api/sync' && ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(remindSweep(env).catch(e => logErr(env, 'remind-sweep', e && e.message)));
     if (method === 'GET' && p === '/api/me') return json(me ? { ok: true, signedIn: true, id: me.id, email: me.email, admin: me.admin, owner: me.owner } : { ok: true, signedIn: false });
     if (method === 'GET' && p === '/api/visits') return visitCounts(env, me);
+    if (method === 'GET' && p === '/api/insights') return insights(env, me, url);
     if (method === 'GET' && p === '/api/sync') { const since = Math.max(0, +url.searchParams.get('since') || 0); return json({ ok: true, now: Date.now(), docs: await sync(env, me, since) }); }
     if (method === 'POST' && p === '/api/file') return upload(req, env, me);
     const body = method === 'GET' ? {} : await req.json().catch(() => ({}));

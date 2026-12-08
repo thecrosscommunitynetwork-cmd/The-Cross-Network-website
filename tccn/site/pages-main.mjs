@@ -155,7 +155,7 @@ export function contactPage() {
 <label>Where is it? (town or postcode, optional)<input name="where" maxlength="60"></label>
 <label>What do you need?<textarea name="msg" rows="5" maxlength="1500" required placeholder="A few lines is plenty: what, roughly when, and anything we should know."></textarea></label>
 </fieldset>
-<fieldset><legend>3. Send it</legend><p class="note">Your message opens in WhatsApp or your email app, ready to send. Nothing is stored on this website.</p>
+<fieldset><legend>3. Send it</legend><p class="note">Your message opens in WhatsApp or your email app, ready to send. Nothing you write is stored on this website.</p>
 <div class="ctas"><button class="btn" type="submit" value="wa">${icon('chat')} Send on WhatsApp</button><button class="btn ghost" type="submit" value="mail">${icon('mail')} Send by email</button></div>
 <p class="form-err" role="alert" hidden></p></fieldset>
 </form>
@@ -163,7 +163,22 @@ export function contactPage() {
 <p>${icon('mail')} <a href="mailto:${EMAIL}">${EMAIL}</a></p><p>${icon('chat')} <a href="${wa('Hi TCCN, ')}" rel="noopener">WhatsApp</a></p><p>${icon('pin')} Wigan, Greater Manchester. Site visits across the North West.</p>
 <h3>Not sure where to start?</h3><p>As a Community Interest Company we adapt to what the community needs. If your idea isn’t listed, tell us anyway: we can help, point you to someone who can, or build something new around it.</p>
 <p><a href="/questions">Browse questions &amp; answers ${icon('arrow')}</a></p></aside>
-</div></section>`;
+</div></section>
+<section class="sec alt" id="ideas"><div class="wrap two">
+<div><p class="eyebrow">Have your say</p><h2>What does your community need?</h2>
+<p class="lead">A missing service, a problem nobody is fixing, an idea for your street or a project that’s working well. Tell us: we read every one and use them to decide what we do next.</p>
+<p class="note">Only our team sees what you send. We never publish it with your name. Leave your email only if you’d like a reply.</p></div>
+<form class="cform" data-suggest novalidate>
+<fieldset><legend>Your suggestion</legend>
+<div class="topics">${[['need', 'Something we need'], ['idea', 'An idea'], ['problem', 'A problem to fix'], ['praise', 'Something that works'], ['other', 'Something else']].map(([v, t], i) => `<label><input type="radio" name="kind" value="${v}"${i === 0 ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>
+<label>Where? (area or town, optional)<input name="area" maxlength="60" placeholder="e.g. Ince, Pemberton, all of Wigan"></label>
+<label>Tell us about it<textarea name="text" rows="4" maxlength="1500" required></textarea></label>
+<label>Your first name (optional)<input name="name" maxlength="60" autocomplete="given-name"></label>
+<label>Email (optional, only if you’d like a reply)<input name="email" type="email" maxlength="200" autocomplete="email"></label>
+<label class="tick"><input type="checkbox" name="reply"> Yes, please reply to me</label>
+<div class="ctas"><button class="btn" type="submit">${icon('arrow')} Send suggestion</button></div>
+<p class="form-err" role="alert" hidden></p><p class="form-ok" role="status" hidden>Thank you. Your suggestion has reached our team.</p></fieldset>
+</form></div></section>`;
   return { path: '/contact', title: 'Contact Us', desc: 'Contact The Cross Community Network CIC in Wigan by WhatsApp or email about drone work, websites, media, print, courses or community projects.', body, ld: [crumbs([['/contact', 'Contact']])] };
 }
 

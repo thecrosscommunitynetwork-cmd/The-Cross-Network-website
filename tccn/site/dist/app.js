@@ -6,6 +6,26 @@
   const waUrl = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
   document.documentElement.classList.add('js');
 
+  // ---- website statistics, run by us (no Google, no cookies, no IP addresses kept).
+  // We only count totals: pages viewed, searches, the country and region a visit comes from, phone or computer.
+  // Visitors can turn it off on the privacy page; it is also off when the browser asks not to be tracked.
+  const API = 'https://themagpyemap.co.uk/api';
+  const statsOff = () => { try { if (localStorage.getItem('tccn-nostats') === '1') return true; } catch (_) { /* storage blocked */ } return navigator.globalPrivacyControl === true || navigator.doNotTrack === '1'; };
+  const stat = body => {
+    if (statsOff()) return;
+    try { fetch(API + '/hit', { method: 'POST', credentials: 'omit', keepalive: true, headers: { 'content-type': 'text/plain' }, body: JSON.stringify(Object.assign({ site: 'tc' }, body)) }).catch(() => {}); } catch (_) { /* never let statistics break the page */ }
+  };
+  {
+    let first = false; try { first = !sessionStorage.getItem('tccn-visit'); sessionStorage.setItem('tccn-visit', '1'); } catch (_) { first = true; }
+    const w = innerWidth, dev = w < 700 ? 'mobile' : w < 1100 ? 'tablet' : 'desktop';
+    stat({ path: location.pathname.replace(/\/+$/, '') || '/', first, ref: first ? document.referrer : '', dev });
+  }
+  $$('[data-nostats]').forEach(b => {
+    const paint = () => { const off = statsOff(); b.textContent = off ? 'Statistics are off on this device. Turn them back on' : 'Turn statistics off on this device'; b.setAttribute('aria-pressed', off); };
+    paint();
+    b.addEventListener('click', () => { try { if (statsOff()) localStorage.setItem('tccn-nostats', '0'); else localStorage.setItem('tccn-nostats', '1'); } catch (_) { /* storage blocked */ } paint(); });
+  });
+
   // ---- mobile menu
   const mb = $('.menu-b'), mn = $('#mnav');
   if (mb && mn) mb.addEventListener('click', () => {
@@ -86,6 +106,7 @@
       err.hidden = !miss; err.textContent = miss;
       if (miss) { (!topic ? $('input[name=topic]', cf) : !name ? cf.name : cf.msg).focus(); return; }
       const label = topic.nextElementSibling.textContent;
+      stat({ ev: 'act', a: 'enquiry:' + topic.value.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30) });
       const text = `Hi TCCN, my name is ${name}.\nI'm getting in touch about: ${label}.` + (where ? `\nLocation: ${where}` : '') + `\n\n${msg}`;
       location.href = (e.submitter && e.submitter.value === 'mail')
         ? `mailto:${EMAIL}?subject=${encodeURIComponent('Enquiry: ' + label)}&body=${encodeURIComponent(text)}`
@@ -165,6 +186,7 @@
       const b = $('button[value=verify]', f2); b.disabled = true; err(f2, '');
       post('verify', { email, code }).then(d => {
         store(KEY, 'member');
+        stat({ ev: 'act', a: d.already ? 'joined:back' : 'joined' });
         $('[data-join-welcome]', f3).textContent = d.already ? 'Welcome back, ' + d.first + '!' : 'Welcome to the network, ' + d.first + '!';
         step(3);
       }).catch(x => err(f2, x.message)).finally(() => { b.disabled = false; });
@@ -203,11 +225,13 @@
       if (e.submitter && e.submitter.value === 'pay') {
         const link = payLinks.cert;
         if (!link || onHold) return;
+        stat({ ev: 'act', a: 'certificate:pay' });
         // the reference tells our admin which surname the payment is for (letters, numbers and dashes only)
         const slug = surname.normalize('NFKD').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40).toLowerCase() || 'name';
         location.href = link + '?client_reference_id=' + encodeURIComponent('jcert-' + slug + '-' + Date.now().toString(36));
         return;
       }
+      stat({ ev: 'act', a: 'certificate:ask' });
       const text = `Hi TCCN, I'd like to order a surname history certificate.\nSurname: ${surname}` + (who ? `\nName for the certificate: ${who}` : '') + `\n\nPlease let me know the price and postage.`;
       location.href = (e.submitter && e.submitter.value === 'mail')
         ? `mailto:${EMAIL}?subject=${encodeURIComponent('Surname certificate: ' + surname)}&body=${encodeURIComponent(text)}`
@@ -218,7 +242,7 @@
   // ---- Q&A search and topic filter (also reads ?q= so searches can be shared)
   const qs = $('[data-qsearch]');
   if (qs) {
-    let topic = '';
+    let topic = '', qTimer = 0, qSent = '';
     const run = () => {
       const words = qs.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
       $$('[data-qgroup]').forEach(g => {
@@ -232,6 +256,9 @@
       $('[data-qcount]').textContent = n === 1 ? '1 question' : `${n} questions`;
       $('[data-qnone]').hidden = n > 0;
       const u = new URL(location); words.length ? u.searchParams.set('q', qs.value.trim()) : u.searchParams.delete('q'); history.replaceState(null, '', u);
+      // count the search once the visitor stops typing (searches with no answer show us what to add)
+      clearTimeout(qTimer); const q = qs.value.trim();
+      if (q.length >= 2 && q !== qSent) qTimer = setTimeout(() => { qSent = q; stat({ ev: 'search', q, hits: n }); }, 1500);
     };
     $$('[data-qfilter]').forEach(c => c.addEventListener('click', () => {
       topic = c.dataset.qfilter; $$('[data-qfilter]').forEach(x => x.setAttribute('aria-pressed', x === c)); run();
@@ -239,6 +266,25 @@
     qs.addEventListener('input', run);
     const q0 = new URLSearchParams(location.search).get('q'); if (q0) { qs.value = q0.slice(0, 80); run(); }
   }
+
+  // ---- community needs and suggestions: sent to our team only
+  const sg = $('[data-suggest]');
+  if (sg) sg.addEventListener('submit', async e => {
+    e.preventDefault();
+    const err = $('.form-err', sg), ok = $('.form-ok', sg), btn = $('button[type=submit]', sg);
+    const text = sg.text.value.trim(), email = sg.email.value.trim();
+    const miss = text.length < 10 ? 'Please tell us a little more (at least a sentence).' : email && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email) ? 'Please check your email address, or leave it empty.' : '';
+    ok.hidden = true; err.hidden = !miss; err.textContent = miss;
+    if (miss) { (text.length < 10 ? sg.text : sg.email).focus(); return; }
+    btn.disabled = true;
+    try {
+      const r = await fetch(API + '/tccn/suggest', { method: 'POST', credentials: 'omit', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ kind: ($('input[name=kind]:checked', sg) || {}).value, area: sg.area.value.trim(), text, name: sg.name.value.trim(), email, reply: sg.reply.checked }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || 'We couldn’t send that just now. Please try again, or message us on WhatsApp.');
+      sg.reset(); ok.hidden = false; stat({ ev: 'act', a: 'suggestion' });
+    } catch (x) { err.textContent = x.message; err.hidden = false; }
+    btn.disabled = false;
+  });
 
   // ---- share buttons
   $$('[data-share]').forEach(b => b.addEventListener('click', async () => {

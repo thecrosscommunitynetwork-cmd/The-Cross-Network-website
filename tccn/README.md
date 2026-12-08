@@ -55,3 +55,16 @@ When Stripe reports a paid checkout (`checkout.session.completed` to `https://th
 the Magpye Map saves a **PAID JOB** (admin Dashboard), puts a red marker on the member with the same email, and emails
 `info@thecrossnetwork.com` (change with the `JOBS_EMAIL` setting). It needs `STRIPE_WEBHOOK_SECRET` set on the
 Cloudflare Pages project.
+
+## Insights: website statistics, suggestions and research registers
+
+Staff open **Insights** from the bottom of the Magpye Map Dashboard (`/#insights`).
+
+- **Statistics** for both sites are counted by our own server (`POST /api/hit`, read by staff at `GET /api/insights`).
+  Only totals are kept: pages, visits, country and region, referring site, device type, searches, searches with
+  no results, and actions such as enquiries or joins. No cookies, no IP addresses and no identifiers. A search that
+  looks like an email or phone number is dropped. Totals older than 400 days are deleted.
+- Visitors can turn statistics off on the privacy page (`data-nostats`). Do Not Track and Global Privacy Control also turn them off.
+- **Community suggestions** come from the form on `/contact#ideas` (`POST /api/tccn/suggest`, stored in `need/`, staff only).
+- **Research registers** (`intel/`, staff only): organisations, funding, heritage, planning, market, industry and outcomes.
+  Each can be downloaded as a CSV for Excel or Airtable.

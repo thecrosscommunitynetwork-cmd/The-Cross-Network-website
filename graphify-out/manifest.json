@@ -3060,9 +3060,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1796727071.1419098,
-    "seen": 1796727457.1511133,
-    "ast_hash": "9edb9cf158e429f7364958d5cadbc475",
+    "mtime": 1796729964.5154653,
+    "seen": 1796730087.2460253,
+    "ast_hash": "67bd5e8fe28b3a1871c0c9e070dbf463",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -3192,9 +3192,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
-    "mtime": 1796648980.0084703,
-    "seen": 1796649108.4331095,
-    "ast_hash": "e212e4935f6c6d93a23f42392ba23ecd",
+    "mtime": 1796728502.092017,
+    "seen": 1796730087.2381537,
+    "ast_hash": "3f13df43cccceeb352b7fe3510156c33",
     "semantic_hash": ""
   },
   "sidequest/site/README.md": {
@@ -4218,27 +4218,27 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1796727061.2039304,
-    "seen": 1796727457.14605,
-    "ast_hash": "116808914ca564f843b4d9e5bf6fb9ee",
+    "mtime": 1796727990.4279416,
+    "seen": 1796730087.238118,
+    "ast_hash": "0293aadfcc2fd6d71566e19324faee55",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1796727031.2925692,
-    "seen": 1796727457.1460526,
-    "ast_hash": "f50e5e6fd98cdf1024c7c7bd770c16ba",
+    "mtime": 1796728014.3417938,
+    "seen": 1796730087.2381222,
+    "ast_hash": "21ab60d8d5d141cb0012236e55cab862",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
-    "mtime": 1796725447.660873,
-    "seen": 1796725985.2528172,
-    "ast_hash": "1eed9fd9ed43865b0cdeda761451bee7",
+    "mtime": 1796728286.8575385,
+    "seen": 1796730087.2382097,
+    "ast_hash": "7f781ca8c650fc4f84b9d5b2cf565aef",
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1796725732.4807699,
-    "seen": 1796725985.2529273,
-    "ast_hash": "d8e7016d3bab30581a6462a2f55cd2ab",
+    "mtime": 1796728977.9134288,
+    "seen": 1796730087.2382805,
+    "ast_hash": "5d51385c53a8132510b46469a141efd7",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -4656,9 +4656,9 @@
     "semantic_hash": ""
   },
   "tccn/site/app.js": {
-    "mtime": 1796727133.1377623,
-    "seen": 1796727457.1462438,
-    "ast_hash": "80ac4e1cf4b22822066cee21a780378b",
+    "mtime": 1796728081.6638095,
+    "seen": 1796730087.238309,
+    "ast_hash": "889dcbb1c1eda52763c5ab14557bb732",
     "semantic_hash": ""
   },
   "tccn/site/build.mjs": {
@@ -4668,9 +4668,9 @@
     "semantic_hash": ""
   },
   "tccn/site/check.mjs": {
-    "mtime": 1796727266.3715749,
-    "seen": 1796727457.1462626,
-    "ast_hash": "f2e2f68410d79d8101e4854dc13b0d8f",
+    "mtime": 1796729056.829071,
+    "seen": 1796730087.2383363,
+    "ast_hash": "7b8395aecf21209a7532197a9f72e01e",
     "semantic_hash": ""
   },
   "tccn/site/deploy.mjs": {
@@ -4680,15 +4680,15 @@
     "semantic_hash": ""
   },
   "tccn/site/lib.mjs": {
-    "mtime": 1796727103.2817612,
-    "seen": 1796727457.14628,
-    "ast_hash": "2e226d550566f9b62a8abb2f7f5e3165",
+    "mtime": 1796728040.3739705,
+    "seen": 1796730087.2383623,
+    "ast_hash": "14acb5a191b4546c73000bd6fe09d715",
     "semantic_hash": ""
   },
   "tccn/site/pages-main.mjs": {
-    "mtime": 1796725803.3585503,
-    "seen": 1796725985.253011,
-    "ast_hash": "22fcd3a9b93f529cd5face7aca15ca02",
+    "mtime": 1796728040.3737056,
+    "seen": 1796730087.2383654,
+    "ast_hash": "e294e5047f55db886f4169883aead16f",
     "semantic_hash": ""
   },
   "tccn/site/pages-services.mjs": {
@@ -4704,15 +4704,15 @@
     "semantic_hash": ""
   },
   "tccn/site/style.css": {
-    "mtime": 1796727112.3097615,
-    "seen": 1796727457.1463447,
-    "ast_hash": "9881ef927c635daa4d2e10885270a3b5",
+    "mtime": 1796728075.333209,
+    "seen": 1796730087.2384439,
+    "ast_hash": "281825f54b51f53c7fb68a9ce2a77c4c",
     "semantic_hash": ""
   },
   "tccn/README.md": {
-    "mtime": 1796724528.9727192,
-    "seen": 1796724538.779127,
-    "ast_hash": "972185ca86224cec2631329a9fd2b346",
+    "mtime": 1796730071.5858674,
+    "seen": 1796730087.2466142,
+    "ast_hash": "867dca1e74e409b62e6d974a7be088d0",
     "semantic_hash": ""
   },
   "tccn/content/journal/community-support-dog-haigh-hall-gates-huts-opening.md": {
@@ -4746,9 +4746,9 @@
     "semantic_hash": ""
   },
   "tccn/content/legal/cookies.html": {
-    "mtime": 1796685538.795171,
-    "seen": 1796686403.280498,
-    "ast_hash": "b117549a73ad1e1b3b08b7a910d0b324",
+    "mtime": 1796728102.160477,
+    "seen": 1796730087.246857,
+    "ast_hash": "9d60e6454215742f6f390094d4ef6779",
     "semantic_hash": ""
   },
   "tccn/content/legal/privacy-lovable-original.html": {
@@ -4758,9 +4758,9 @@
     "semantic_hash": ""
   },
   "tccn/content/legal/privacy.html": {
-    "mtime": 1796727288.8262093,
-    "seen": 1796727457.151592,
-    "ast_hash": "c942dfe217948779549ff4007ba2e3bd",
+    "mtime": 1796728096.1371615,
+    "seen": 1796730087.246891,
+    "ast_hash": "d8e9c7da9929417281686e040ac9eae6",
     "semantic_hash": ""
   },
   "tccn/assets/ccn-logo.webp": {

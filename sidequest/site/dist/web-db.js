@@ -104,6 +104,9 @@
     remind: id => api('/remind', { method: 'POST', headers: HDR, body: JSON.stringify({ id }) }),
     // staff: email a customer the private link to leave feedback on a paid job
     askFeedback: id => api('/job/feedback-ask', { method: 'POST', headers: HDR, body: JSON.stringify({ id }) }),
+    // our own website statistics (totals only, no cookies) and, for staff, reading them back
+    hit: o => { try { fetch('/api/hit', { method: 'POST', credentials: 'omit', keepalive: true, headers: { 'content-type': 'text/plain' }, body: JSON.stringify(Object.assign({ site: 'mm' }, o)) }).catch(() => {}); } catch (e) { /* never let statistics break the app */ } },
+    insights: days => api('/insights?days=' + (+days || 30)),
     esc,
   };
   window.claude = {

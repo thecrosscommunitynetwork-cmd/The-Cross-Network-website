@@ -72,6 +72,7 @@ const browser = await chromium.launch();
 {
   const jp = await browser.newPage({ viewport: { width: 390, height: 844 } }), jerrs = []; jp.on('pageerror', e => jerrs.push(e.message));
   const sent = [];
+  await jp.route('https://themagpyemap.co.uk/api/hit', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' }));
   await jp.route('https://themagpyemap.co.uk/api/tccn/**', async r => {
     const u = r.request().url(), cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' };
     if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
@@ -117,6 +118,9 @@ const nav = []; await pg.route(/wa\.me|^mailto:/, r => { nav.push(r.request().ur
 let status = { ok: true, hold: false, msg: '', pay: {} };
 await pg.route('https://themagpyemap.co.uk/api/tccn/status', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(status) }));
 let reviews = [];
+const hits = [], ideas = [];
+await pg.route('https://themagpyemap.co.uk/api/hit', r => { hits.push(JSON.parse(r.request().postData())); return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' }); });
+await pg.route('https://themagpyemap.co.uk/api/tccn/suggest', r => { ideas.push(JSON.parse(r.request().postData())); return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' }); });
 await pg.route('https://themagpyemap.co.uk/api/tccn/reviews', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ ok: true, reviews }) }));
 await pg.goto(base + '/'); await pg.waitForTimeout(300);
 ok(await pg.isHidden('[data-reviews]'), 'no feedback section until something is published');
@@ -189,6 +193,43 @@ ok(pg.url().includes('q=roof'), 'Q&A search is shareable in the address');
 await pg.fill('[data-qsearch]', 'zzzzqqq'); ok(await pg.isVisible('[data-qnone]'), 'Q&A shows "no matches" help');
 await pg.fill('[data-qsearch]', ''); await pg.click('[data-qfilter="print"]');
 ok(await pg.$$eval('[data-qgroup]', gs => gs.filter(g => !g.hidden).map(g => g.dataset.qgroup).join()) === 'print', 'Q&A topic filter');
+
+// ---- our own website statistics: totals only, opt-out on the privacy page, and the community suggestions form
+{
+  hits.length = 0;
+  await pg.evaluate(() => sessionStorage.clear());
+  await pg.goto(base + '/roots'); await pg.waitForTimeout(300);
+  ok(hits.some(h => h.site === 'tc' && h.path === '/roots' && h.first === true && ['mobile', 'tablet', 'desktop'].includes(h.dev)), 'page view counted as a new visit');
+  await pg.goto(base + '/contact'); await pg.waitForTimeout(300);
+  ok(hits.some(h => h.path === '/contact' && h.first === false), 'next page in the same visit is not a new visit');
+  ok(!hits.some(h => JSON.stringify(h).match(/cookie|userAgent|email/i)), 'statistics carry no personal details');
+  await pg.goto(base + '/questions?q=zzqqxx'); await pg.waitForTimeout(2000);
+  ok(hits.some(h => h.ev === 'search' && h.q === 'zzqqxx' && h.hits === 0), 'Q&A search with no answer is counted');
+  // suggestions form on the Contact page
+  await pg.goto(base + '/contact#ideas'); await pg.waitForTimeout(200);
+  ok(await pg.isVisible('form[data-suggest]'), 'community suggestions form on the Contact page');
+  await pg.click('form[data-suggest] button[type=submit]');
+  ok(await pg.isVisible('form[data-suggest] .form-err'), 'suggestion needs a sentence');
+  await pg.click('form[data-suggest] label:has(input[value=idea])');
+  await pg.fill('form[data-suggest] [name=area]', 'Ince'); await pg.fill('form[data-suggest] [name=text]', 'A youth club in Ince would help a lot');
+  await pg.fill('form[data-suggest] [name=email]', 'bad'); await pg.click('form[data-suggest] button[type=submit]');
+  ok((await pg.textContent('form[data-suggest] .form-err')).includes('email'), 'suggestion checks the email if given');
+  await pg.fill('form[data-suggest] [name=email]', ''); await pg.click('form[data-suggest] button[type=submit]'); await pg.waitForTimeout(400);
+  ok(await pg.isVisible('form[data-suggest] .form-ok') && ideas.length === 1 && ideas[0].kind === 'idea' && ideas[0].area === 'Ince' && ideas[0].email === '', 'suggestion sent to the team: ' + JSON.stringify(ideas));
+  ok(hits.some(h => h.ev === 'act' && h.a === 'suggestion'), 'suggestion counted as an action');
+  ok(await pg.isVisible('footer a[href="/contact#ideas"]'), 'footer links to suggestions');
+  // privacy page explains it and lets visitors turn it off
+  await pg.goto(base + '/privacy');
+  const pt = await pg.textContent('main');
+  ok(pt.includes('don’t collect private information') && pt.includes('no Google Analytics') && pt.includes('country and region'), 'privacy page explains what we count');
+  await pg.click('[data-nostats]');
+  ok((await pg.textContent('[data-nostats]')).includes('off on this device'), 'statistics can be turned off');
+  hits.length = 0; await pg.goto(base + '/about'); await pg.waitForTimeout(300);
+  ok(hits.length === 0, 'nothing is counted after turning statistics off');
+  await pg.goto(base + '/privacy'); await pg.click('[data-nostats]'); await pg.goto(base + '/about'); await pg.waitForTimeout(300);
+  ok(hits.length === 1, 'statistics can be turned back on');
+  ok((await (await pg.goto(base + '/cookies')).text()).includes('tccn-nostats'), 'cookie page lists what is kept in the browser');
+}
 
 for (const w of [320, 768, 1440]) {
   await pg.setViewportSize({ width: w, height: 900 });

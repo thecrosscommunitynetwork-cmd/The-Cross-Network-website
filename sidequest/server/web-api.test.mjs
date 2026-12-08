@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { handleApi, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep } from './web-api.js';
+import { handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -897,4 +897,89 @@ test('joining from TheCrossNetwork site makes a confirmed Magpye Map member', as
   const c = (await call('POST', '/api/auth/verify', { body: { email: 'jo@example.org', code: mail.at(-1).subject.slice(0, 6) } })).cookie;
   assert.equal(s.status, 200);
   assert.equal((await call('GET', '/api/me', { cookie: c })).j.id, u.id);
+});
+
+test('insights: cookie-free statistics from both sites, totals only, staff can read them', async () => {
+  const { env, call, signIn } = setup();
+  const TC = 'https://tccn-preview.wigan-side-quest.pages.dev';
+  const hit = async (body, origin = TC, ua = 'Mozilla/5.0') => {
+    const req = new Request(ORIGIN + '/api/hit', { method: 'POST', headers: { origin, 'content-type': 'application/json', 'user-agent': ua, 'cf-connecting-ip': '1.2.3.4' }, body: JSON.stringify(body) });
+    Object.defineProperty(req, 'cf', { value: { country: 'GB', region: 'England', city: 'Wigan' } });
+    return handleApi(req, env);
+  };
+  // the TheCrossNetwork site may send; other sites may not
+  const pre = await handleApi(new Request(ORIGIN + '/api/hit', { method: 'OPTIONS', headers: { origin: TC } }), env);
+  assert.equal(pre.status, 204);
+  assert.equal(pre.headers.get('access-control-allow-origin'), TC);
+  assert.equal((await hit({ site: 'tc', path: '/' }, 'https://evil.example')).status, 403);
+  const r = await hit({ site: 'tc', path: '/roots', first: true, ref: 'https://www.google.com/search?q=x', dev: 'mobile' });
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get('access-control-allow-origin'), TC);
+  assert.equal(r.headers.get('set-cookie'), null, 'no cookie is ever set');
+  await hit({ site: 'tc', path: '/contact' });
+  await hit({ site: 'tc', ev: 'search', q: 'Drone survey', hits: 3 });
+  await hit({ site: 'tc', ev: 'search', q: 'grants for churches', hits: 0 });
+  await hit({ site: 'tc', ev: 'search', q: 'jo@example.org', hits: 0 });
+  await hit({ site: 'tc', ev: 'search', q: 'call 07700 900123', hits: 0 });
+  await hit({ site: 'tc', ev: 'act', a: 'enquiry:drone' });
+  await hit({ site: 'tc', path: '/', first: true }, TC, 'Googlebot/2.1');
+  assert.equal((await hit({ site: 'xx', path: '/' })).status, 400);
+  assert.equal((await hit({ site: 'tc', path: 'javascript:alert(1)' })).status, 400);
+  // the Magpye Map itself (same site, no cross-site headers needed)
+  const own = new Request(ORIGIN + '/api/hit', { method: 'POST', headers: { origin: ORIGIN, 'content-type': 'application/json' }, body: JSON.stringify({ site: 'mm', path: '#heritage', first: true, dev: 'desktop' }) });
+  assert.equal((await handleApi(own, env)).status, 200);
+  // nothing personal is stored: no IP address, city, email or phone number anywhere
+  const all = JSON.stringify((await env.DB.prepare("SELECT key FROM rate_limits WHERE key LIKE 'an:%'").all()).results);
+  for (const bad of ['1.2.3.4', 'Wigan', 'jo@', '07700', 'googlebot']) assert.ok(!all.toLowerCase().includes(bad.toLowerCase()), 'stored ' + bad);
+  // members can't read the statistics; staff can
+  const mem = await signIn('m@example.org');
+  assert.equal((await call('GET', '/api/insights', { cookie: mem })).status, 403);
+  const boss = await signIn('boss@example.org');
+  const ins = (await call('GET', '/api/insights?days=7', { cookie: boss })).j;
+  const n = (s, k, v) => ins.rows.filter(x => x.s === s && x.k === k && x.v === v).reduce((a, x) => a + x.n, 0);
+  assert.equal(n('tc', 'v', ''), 1);
+  assert.equal(n('tc', 'pv', ''), 2);
+  assert.equal(n('tc', 'p', '/roots'), 1);
+  assert.equal(n('tc', 'r', 'google.com'), 1);
+  assert.equal(n('tc', 'g', 'GB'), 1);
+  assert.equal(n('tc', 'rg', 'GB england'), 1);
+  assert.equal(n('tc', 'd', 'mobile'), 1);
+  assert.equal(n('tc', 'q', 'drone survey'), 1);
+  assert.equal(n('tc', 'n', 'grants for churches'), 1);
+  assert.equal(n('tc', 'n', 'drone survey'), 0);
+  assert.equal(n('tc', 'a', 'enquiry:drone'), 1);
+  assert.equal(n('mm', 'p', '#heritage'), 1);
+  assert.equal(n('mm', 'd', 'desktop'), 1);
+  assert.equal(anClean('  Wigan   PIER!! <b>'), 'wigan pier b');
+  assert.ok(anPrivate('me@x.org') && anPrivate('07700 900123') && !anPrivate('haigh hall 1840'));
+});
+
+test('community needs and suggestions: anyone on TheCrossNetwork site can send, only staff can read', async () => {
+  const { env, call, signIn } = setup();
+  const TC = 'https://thecrossnetwork.co.uk';
+  const send = async (body, origin = TC) => {
+    const r = await handleApi(new Request(ORIGIN + '/api/tccn/suggest', { method: 'POST', headers: { origin, 'content-type': 'application/json', 'cf-connecting-ip': '5.6.7.8' }, body: JSON.stringify(body) }), env);
+    return { status: r.status, j: await r.json(), cors: r.headers.get('access-control-allow-origin') };
+  };
+  assert.equal((await send({ text: 'We need more benches' }, 'https://evil.example')).status, 403);
+  assert.equal((await send({ text: 'short' })).status, 400);
+  assert.equal((await send({ text: 'A youth club in Ince would help a lot', email: 'not-an-email' })).status, 400);
+  assert.equal((await send({ text: 'Look at javascript:alert(1) here please' })).status, 400);
+  const ok = await send({ kind: 'need', area: 'Ince', text: 'A youth club in Ince would help a lot', name: 'Sam', email: 'Sam@Example.org', reply: true });
+  assert.equal(ok.status, 200);
+  assert.equal(ok.cors, TC);
+  const mem = await signIn('m@example.org');
+  assert.ok(!(await call('GET', '/api/sync?since=0', { cookie: mem })).j.docs.some(d => d.p.startsWith('need/')));
+  const boss = await signIn('boss@example.org');
+  const need = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs.find(d => d.p.startsWith('need/'));
+  assert.equal(need.d.kind, 'need');
+  assert.equal(need.d.area, 'Ince');
+  assert.equal(need.d.email, 'sam@example.org');
+  assert.equal(need.d.reply, true);
+  assert.equal(need.d.status, 'new');
+  // staff keep research registers; members can't write them
+  assert.equal((await call('PUT', '/api/doc', { cookie: mem, body: { p: 'intel/x1', d: { type: 'fund', name: 'Test' } } })).status, 403);
+  assert.equal((await call('PUT', '/api/doc', { cookie: boss, body: { p: 'intel/x1', d: { type: 'fund', name: 'Heritage Fund' } } })).status, 200);
+  for (let i = 0; i < 4; i++) await send({ text: 'Another idea for the town number ' + i });
+  assert.equal((await send({ text: 'One too many ideas this hour' })).status, 429);
 });
