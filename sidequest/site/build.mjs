@@ -381,6 +381,8 @@ put('_headers', `/*
   Cache-Control: public, max-age=31536000, immutable
 `);
 put('_redirects', `/map / 301\n/index.html / 301\n`);
+// the private page customers reach from the feedback email (not in the sitemap, never indexed)
+put('feedback/index.html', fs.readFileSync(new URL('./feedback.html', import.meta.url), 'utf8'));
 put('icon.svg', LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"'));
 
 fs.rmSync(OUT, { recursive: true, force: true });

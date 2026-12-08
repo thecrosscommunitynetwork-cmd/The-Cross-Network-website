@@ -102,6 +102,8 @@
     promo: code => api('/promo/use', { method: 'POST', headers: HDR, body: JSON.stringify({ code }) }),
     refCode: () => api('/ref/code', { method: 'POST', headers: HDR, body: '{}' }),
     remind: id => api('/remind', { method: 'POST', headers: HDR, body: JSON.stringify({ id }) }),
+    // staff: email a customer the private link to leave feedback on a paid job
+    askFeedback: id => api('/job/feedback-ask', { method: 'POST', headers: HDR, body: JSON.stringify({ id }) }),
     esc,
   };
   window.claude = {

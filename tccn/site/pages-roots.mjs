@@ -1,5 +1,5 @@
 // Roots: family history pathway (coming soon).
-import { icon, hero, btn, waBtn, ctaBand, faqBlock, faqLd, crumbs, EMAIL } from './lib.mjs';
+import { icon, hero, btn, waBtn, ctaBand, faqBlock, faqLd, crumbs, reviewsBlock, EMAIL } from './lib.mjs';
 
 export const CERT = { price: 29.99, from: '£29.99' };
 
@@ -81,6 +81,7 @@ export function rootsPage() {
 <p>Tell us a name, a place, or a family story you’ve always wondered about. We’ll let you know as soon as Roots opens, and share the prices first.</p>
 <div class="ctas">${waBtn('Join on WhatsApp', 'Hi TCCN, please add me to the Roots family history waiting list. The family I’d love to trace is: ', '')}${btn(`mailto:${EMAIL}?subject=${encodeURIComponent('Roots waiting list')}`, 'Join by email', 'ghost')}</div></div>
 <ul class="stack">${['A grandparent’s name and town is enough to start', 'Old photos, certificates and family stories all help', 'Workshops on starting your own family tree are planned too'].map(x => `<li>${icon('heart')}${x}</li>`).join('')}</ul></div></section>
+${reviewsBlock()}
 ${faqBlock(ROOTS_FAQ, 'Roots: questions & answers')}
 ${ctaBand('Where does your story begin?', 'Join the waiting list and we’ll help you find out.')}`;
   return {

@@ -160,6 +160,9 @@ ${image ? `<figure class="phero-img">${img(image, alt, { eager: true, cls: whole
 export const btn = (href, text, cls = '') => `<a class="btn ${cls}" href="${href}"${href.startsWith('http') ? ' rel="noopener"' : ''}>${text}</a>`;
 export const waBtn = (text, msg, cls = 'ghost') => btn(wa(msg), `${icon('chat')} ${text}`, cls);
 
+// Published customer feedback, filled in by app.js from the Magpye Map API. Stays hidden when there is none.
+export const reviewsBlock = (h = 'What our customers say') => `<section class="sec alt" data-reviews hidden><div class="wrap"><p class="eyebrow">Customer feedback</p><h2>${h}</h2><div class="reviews" data-reviewlist></div></div></section>`;
+
 export function ctaBand(h = 'Got a project in mind?', p = 'Tell us what you need. A real person replies, usually within one working day.') {
   return `<section class="band"><div class="wrap band-in"><div><h2>${h}</h2><p>${p}</p></div><div class="ctas">${btn('/contact', 'Start a project')}${waBtn('WhatsApp us', 'Hi TCCN, I have a project I’d like to talk about.', 'light')}</div></div></section>`;
 }

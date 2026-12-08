@@ -108,6 +108,26 @@
     $$('[data-holdnote]').forEach(n => { n.hidden = !onHold; });
   }).catch(() => {});
 
+  // ---- published customer feedback (staff choose which ones in the Magpye Map admin). Built as text, never HTML.
+  const rv = $('[data-reviews]');
+  if (rv) {
+    fetch('https://themagpyemap.co.uk/api/tccn/reviews', { credentials: 'omit' }).then(r => r.ok ? r.json() : null).then(d => {
+      const list = d && Array.isArray(d.reviews) ? d.reviews.filter(x => x && x.text).slice(0, 6) : [];
+      if (!list.length) return;
+      const box = $('[data-reviewlist]', rv), el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+      list.forEach(x => {
+        const n = Math.max(1, Math.min(5, Math.round(+x.stars) || 5)), f = el('figure', 'review'), st = el('div', 'stars', '★'.repeat(n));
+        st.setAttribute('role', 'img'); st.setAttribute('aria-label', n + ' out of 5 stars');
+        if (n < 5) st.appendChild(el('span', '', '★'.repeat(5 - n)));
+        const cap = el('figcaption'); cap.appendChild(el('b', '', String(x.name || 'A customer').slice(0, 40)));
+        if (x.item) cap.appendChild(document.createTextNode(' · ' + String(x.item).slice(0, 60)));
+        f.append(st, el('blockquote', '', '“' + String(x.text).slice(0, 1000) + '”'), cap);
+        box.appendChild(f);
+      });
+      rv.hidden = false;
+    }).catch(() => {});
+  }
+
   // ---- surname certificate order: builds a WhatsApp or email message; nothing is stored here
   const sf = $('[data-surname]');
   if (sf) {

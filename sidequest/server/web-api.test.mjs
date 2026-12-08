@@ -814,3 +814,44 @@ test('the HOLD status and payment link are public, for TheCrossNetwork site only
   const member = await signIn('jo@example.org');
   assert.equal((await call('PUT', '/api/doc', { cookie: member, body: { p: 'hold/site', d: { on: false } } })).status, 403);
 });
+
+// ---------- customer feedback after a paid job: asked by email, hidden until staff publish it ----------
+test('staff ask for feedback, the customer leaves it once, and only published feedback is public', async () => {
+  const { env, mail, call, signIn } = setup();
+  env.STRIPE_WEBHOOK_SECRET = 'whsec_test';
+  await stripeCall(env, paid('evt_f1', 'jcert-pye-m1abc', 3499, { payment_link: 'plink_1', customer_details: { name: 'Jo Pye', email: 'jo@example.org' } }));
+  const member = await signIn('jo@example.org'), boss = await signIn('boss@example.org');
+  mail.length = 0;
+  assert.equal((await call('POST', '/api/job/feedback-ask', { cookie: member, body: { id: 'cs_evt_f1' } })).status, 403);
+  const ask = await call('POST', '/api/job/feedback-ask', { cookie: boss, body: { id: 'cs_evt_f1' } });
+  assert.equal(ask.status, 200);
+  assert.equal(mail.length, 1);
+  assert.deepEqual(mail[0].to, ['jo@example.org']);
+  assert.equal(mail[0].reply_to, 'info@thecrossnetwork.com');
+  assert.match(mail[0].subject, /How did we do\?/);
+  const link = mail[0].text.match(/https:\/\/themagpyemap\.co\.uk\/feedback\/\?j=([\w.-]+)&t=([\w-]+)/);
+  assert.ok(link, mail[0].text);
+  assert.ok((await doc(env, 'pjob/cs_evt_f1')).fbAsked > 0);
+  // the form greets them, and refuses a wrong link
+  assert.equal((await call('GET', '/api/feedback/check?j=cs_evt_f1&t=wrong')).status, 404);
+  const chk = await call('GET', `/api/feedback/check?j=${link[1]}&t=${link[2]}`);
+  assert.deepEqual([chk.j.ok, chk.j.item, chk.j.first, chk.j.sent], [true, 'Surname certificate', 'Jo', false]);
+  // sending: needs stars, keeps the text, and is hidden
+  assert.equal((await call('POST', '/api/feedback', { body: { j: link[1], t: link[2], stars: 9, text: 'x' } })).status, 400);
+  const sent = await call('POST', '/api/feedback', { body: { j: link[1], t: link[2], stars: 5, text: 'Beautiful certificate, framed it the same day!', name: 'Jo P.' } });
+  assert.equal(sent.status, 200);
+  const fb = await doc(env, 'fback/cs_evt_f1');
+  assert.deepEqual([fb.stars, fb.pub, fb.name, fb.item, fb.uid.length > 0], [5, false, 'Jo P.', 'Surname certificate', true]);
+  assert.equal((await call('POST', '/api/feedback', { body: { j: link[1], t: link[2], stars: 1, text: 'changed my mind' } })).status, 409);
+  assert.equal((await call('GET', `/api/feedback/check?j=${link[1]}&t=${link[2]}`)).j.sent, true);
+  assert.ok(mail.some(m => m.to.includes('info@thecrossnetwork.com') && /New feedback: 5 stars/.test(m.subject)));
+  // hidden from the public and from members until published
+  assert.deepEqual((await call('GET', '/api/tccn/reviews')).j.reviews, []);
+  assert.ok(!(await call('GET', '/api/sync?since=0', { cookie: member })).j.docs.some(d => d.p.startsWith('fback/')));
+  assert.equal((await call('PUT', '/api/doc', { cookie: member, body: { p: 'fback/cs_evt_f1', d: { ...fb, pub: true } } })).status, 403);
+  assert.equal((await call('PUT', '/api/doc', { cookie: boss, body: { p: 'fback/cs_evt_f1', d: { ...fb, pub: true } } })).status, 200);
+  const pub = await call('GET', '/api/tccn/reviews', { headers: { origin: 'https://thecrossnetwork.co.uk' } });
+  assert.deepEqual(pub.j.reviews.map(r => [r.name, r.stars, r.text, r.item]), [['Jo P.', 5, 'Beautiful certificate, framed it the same day!', 'Surname certificate']]);
+  assert.equal(pub.j.reviews[0].email, undefined);
+  assert.equal(pub.r.headers.get('access-control-allow-origin'), 'https://thecrossnetwork.co.uk');
+});

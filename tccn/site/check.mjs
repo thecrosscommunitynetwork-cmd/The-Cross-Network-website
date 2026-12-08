@@ -74,6 +74,14 @@ const nav = []; await pg.route(/wa\.me|^mailto:/, r => { nav.push(r.request().ur
 // HOLD status and Stripe Payment Link come from the Magpye Map API: stand in for it here
 let status = { ok: true, hold: false, msg: '', pay: {} };
 await pg.route('https://themagpyemap.co.uk/api/tccn/status', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(status) }));
+let reviews = [];
+await pg.route('https://themagpyemap.co.uk/api/tccn/reviews', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ ok: true, reviews }) }));
+await pg.goto(base + '/'); await pg.waitForTimeout(300);
+ok(await pg.isHidden('[data-reviews]'), 'no feedback section until something is published');
+reviews = [{ name: 'Jo P.', stars: 4, text: 'Lovely <b>work</b>, framed it!', item: 'Surname certificate', t: 1 }];
+await pg.goto(base + '/roots'); await pg.waitForTimeout(300);
+ok(await pg.isVisible('[data-reviews]') && (await pg.textContent('.review blockquote')) === '“Lovely <b>work</b>, framed it!”' && (await pg.getAttribute('.review .stars', 'aria-label')) === '4 out of 5 stars', 'published feedback shows, as plain text');
+reviews = [];
 
 
 await pg.goto(base + '/drone-services');

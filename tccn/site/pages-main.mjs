@@ -1,5 +1,5 @@
 // Home, about, community and the other main pages.
-import { esc, icon, img, hero, btn, waBtn, ctaBand, faqBlock, faqLd, crumbs, SERVICES, NETWORK, SITE, EMAIL, ORG, wa } from './lib.mjs';
+import { esc, icon, img, hero, btn, waBtn, ctaBand, reviewsBlock, faqBlock, faqLd, crumbs, SERVICES, NETWORK, SITE, EMAIL, ORG, wa } from './lib.mjs';
 
 const svcImg = { drone: ['drone-rooftop', 'Drone view of a roof in Wigan'], web: ['services-design', 'Web and brand design work'], media: ['hero', 'TCCN media work in Wigan'], print: ['tote-mum-heart', 'Tote bag printed by TCCN'], courses: ['courses', 'A creative community workshop'] };
 
@@ -26,6 +26,7 @@ export function homePage(posts) {
 <div class="strip">${['tote-mum-heart', 'tote-adhd', 'tccn-print-work-2533', 'drone-rooftop', 'tote-im-fine', 'the-wigan'].map(n => `<a href="${n.startsWith('drone') ? '/drone-services' : '/design-print#work'}">${img(n, n.replace(/-/g, ' '))}</a>`).join('')}</div></div></section>
 <section class="sec"><div class="wrap"><div class="row-h"><div><p class="eyebrow">Journal</p><h2>Field notes from a Wigan CIC</h2></div>${btn('/journal', 'All stories', 'ghost')}</div>
 <div class="posts">${posts.slice(0, 3).map(postCard).join('')}</div></div></section>
+${reviewsBlock()}
 <section class="sec net"><div class="wrap"><p class="eyebrow">The Cross Network</p><h2>One network, linked sites</h2><p class="lead">Our sites work together, so wherever you start you can find the rest.</p>
 <div class="grid3">${NETWORK.map(([n, u, d]) => `<a class="card netc" href="${u === SITE ? '/about' : u}"${u === SITE ? '' : ' rel="noopener"'}>${n === 'The Magpye Map' ? img('maggie', 'Maggie the Magpye, mascot of The Magpye Map') : img('ccn-logo', '')}<h3>${n}</h3><p>${d}</p></a>`).join('')}</div></div></section>
 ${ctaBand()}`;

@@ -155,7 +155,29 @@ try {
       log('resume-and-payment-link-saved', st.hold === false && st.pay.cert === 'https://buy.stripe.com/test_abc123', JSON.stringify(st));
       await a.click('[data-pjset="cs_test_1"][data-v="done"]'); await a.waitForTimeout(800);
       await a.goto(BASE + '/#members'); await a.waitForTimeout(1200);
-      log('done-job-clears-red-marker', !(await a.$eval('[data-mbox="' + sam.id + '"]', el => el.textContent)).includes('PAID JOB')); }
+      log('done-job-clears-red-marker', !(await a.$eval('[data-mbox="' + sam.id + '"]', el => el.textContent)).includes('PAID JOB'));
+      // ask for feedback, the customer leaves it on the private page, staff publish it
+      await a.goto(BASE + '/#admin'); await a.waitForTimeout(800);
+      a.once('dialog', d => d.accept()); mail.length = 0;
+      await a.click('#pjList [data-fbask="cs_test_1"]'); await a.waitForTimeout(800);
+      const ask = mail.find(m => m.to.includes('sam@example.org'));
+      const link = ask && ask.text.match(/https:\/\/themagpyemap\.co\.uk(\/feedback\/\?j=\S+)/);
+      log('ask-for-feedback-emails-customer', !!link && /How did we do\?/.test(ask.subject), ask ? ask.subject : 'no email');
+      const c = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage(); c.on('pageerror', e => errs.push('feedback: ' + e.message));
+      await c.goto(BASE + link[1]); await c.waitForTimeout(800);
+      log('feedback-page-greets-customer', (await c.textContent('#hi')).includes('Sam') && (await c.textContent('#what')).includes('PYE'));
+      await c.click('#go'); await c.waitForTimeout(200);
+      log('feedback-needs-stars', await c.isVisible('#err'));
+      await c.click('label[for=s5]'); await c.fill('textarea[name=text]', 'Lovely certificate, thank you!'); await c.click('#go'); await c.waitForTimeout(800);
+      log('feedback-sent', await c.isVisible('#done'));
+      await c.close();
+      await a.goto(BASE + '/#members'); await a.reload(); await a.waitForTimeout(1800);
+      const fbt = await a.textContent('#fbList');
+      log('feedback-in-members-panel-hidden', fbt.includes('Lovely certificate') && fbt.includes('Hidden'), fbt.slice(0, 160));
+      log('no-public-feedback-before-publish', (await (await fetch(BASE + '/api/tccn/reviews')).json()).reviews.length === 0);
+      await a.evaluate(() => { document.getElementById('fbCard').open = true; }); await a.click('#fbList [data-fbpub="cs_test_1"]'); await a.waitForTimeout(800);
+      const pubd = (await (await fetch(BASE + '/api/tccn/reviews')).json()).reviews;
+      log('published-feedback-is-public', pubd.length === 1 && pubd[0].text === 'Lovely certificate, thank you!' && pubd[0].stars === 5, JSON.stringify(pubd)); }
     // a photo sent from the website shows in the review queue
     const jpg = require('node:fs').readFileSync(new URL('./photo2.jpg', import.meta.url)).toString('base64');
     const url = await a.evaluate(async b64 => { const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));

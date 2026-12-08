@@ -51,6 +51,8 @@ const RULES = {
   // paid jobs from TheCrossNetwork site (written by the Stripe webhook; staff mark them in progress or done)
   // and the site's HOLD switch with its Stripe Payment Links (hold/site, shown at /api/tccn/status)
   pjob: ['admin', 'admin'], hold: ['view', 'admin'],
+  // customer feedback on a paid job (written through /api/feedback with the link we emailed): hidden until staff publish it
+  fback: ['admin', 'admin'],
 };
 const RANK = { view: 0, interact: 1, granted: 1.5, admin: 2, owner: 3 };
 const PATH_RE = /^([a-z]+)\/([A-Za-z0-9_.-]{1,100})$/;
@@ -777,6 +779,72 @@ async function tccnStatus(req, env) {
   const origin = req.headers.get('origin') || '', cors = TCCN_ORIGIN.test(origin) ? { 'access-control-allow-origin': origin, vary: 'Origin' } : { vary: 'Origin' };
   return json({ ok: true, hold: !!h.on, msg: str(h.msg, 300), pay }, 200, cors);
 }
+// ---------- customer feedback: staff email a private link after a job; the customer rates it once ----------
+const JOB_ID = /^[A-Za-z0-9_.-]{4,100}$/, FB_TOKEN = /^[A-Za-z0-9_-]{20,40}$/;
+const tccnFrom = env => 'The Cross Community Network CIC <' + ((/<([^>]+)>/.exec(env.MAIL_FROM || '') || [])[1] || 'signin@themagpyemap.co.uk') + '>';
+const firstOf = n => str(n, 120).trim().split(/\s+/)[0] || '';
+async function feedbackAsk(env, me, body) {
+  if (!me || !me.admin) return fail(403, 'Only staff can do this.');
+  const id = String(body.id || '');
+  if (!JOB_ID.test(id)) return fail(400, 'Bad job.');
+  const job = await readDoc(env, 'pjob/' + id);
+  if (!job) return fail(404, 'Job not found.');
+  if (!EMAIL_RE.test(job.email || '')) return fail(400, 'This job has no customer email.');
+  if (!await limit(env.DB, 'fbask:' + id, 5, 864e5)) return fail(429, 'Feedback has already been asked for several times today.');
+  const tok = rand(18), url = (env.FEEDBACK_URL || (env.SITE_URL || 'https://themagpyemap.co.uk') + '/feedback/') + '?j=' + encodeURIComponent(id) + '&t=' + tok;
+  await putDoc(env, 'pjob/' + id, JSON.stringify({ ...job, fbTokH: await sha('fb:' + tok), fbAsked: Date.now(), fbAsks: (+job.fbAsks || 0) + 1 }), false, me.id);
+  const hi = firstOf(job.name), what = (job.item || 'your order') + (job.surname ? ' (' + job.surname + ')' : '');
+  const text = ['Hello' + (hi ? ' ' + hi : '') + ',', '', 'Thank you for choosing The Cross Community Network CIC for your ' + what + '.', '',
+    'We\'d love to know how we did. It takes less than a minute:', url, '', 'Your feedback goes to our team first. We only share a comment publicly if it helps others, and never your email address.', '',
+    'Thank you,', 'The Cross Community Network CIC', 'info@thecrossnetwork.com'].join('\n');
+  const html = '<p>Hello' + (hi ? ' ' + escHtml(hi) : '') + ',</p><p>Thank you for choosing The Cross Community Network CIC for your ' + escHtml(what) + '.</p><p>We\'d love to know how we did. It takes less than a minute:</p>' +
+    '<p><a href="' + escHtml(url) + '" style="display:inline-block;background:#c9582b;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700">Leave your feedback</a></p>' +
+    '<p style="color:#555">Your feedback goes to our team first. We only share a comment publicly if it helps others, and never your email address.</p><p>Thank you,<br>The Cross Community Network CIC</p>';
+  const ok = await sendFrom(env, tccnFrom(env), job.email, 'How did we do? Your ' + (job.item || 'order').toLowerCase() + ' from The Cross Community Network', text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.com');
+  return ok ? json({ ok: true, asked: Date.now() }) : fail(502, 'The email couldn\'t be sent. Please try again.');
+}
+async function sendFrom(env, from, to, subject, text, html, replyTo) {
+  const key = String(env.RESEND_API_KEY || '').replace(/[\s"'​-‍﻿]/g, '');
+  if (!key) return false;
+  try { const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + key, 'content-type': 'application/json' }, body: JSON.stringify({ from, to: [to], subject, text, html, reply_to: replyTo }) }); if (!r.ok) await logErr(env, 'feedback-mail ' + r.status, ''); return r.ok; }
+  catch (e) { await logErr(env, 'feedback-mail', e && e.message); return false; }
+}
+function escHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+async function fbJob(env, id, tok) {
+  if (!JOB_ID.test(id) || !FB_TOKEN.test(tok)) return null;
+  const job = await readDoc(env, 'pjob/' + id);
+  return job && job.fbTokH && sameStr(job.fbTokH, await sha('fb:' + tok)) ? job : null;
+}
+async function feedbackCheck(req, env, url) {
+  if (!await limit(env.DB, 'fbchk:' + await sha(req.headers.get('cf-connecting-ip') || 'local'), 60, 3600e3)) return fail(429, 'Too many tries. Please wait a little.');
+  const id = url.searchParams.get('j') || '', job = await fbJob(env, id, url.searchParams.get('t') || '');
+  if (!job) return fail(404, 'This feedback link isn\'t valid. Please use the link in your email.');
+  return json({ ok: true, item: job.item || 'Your order', surname: job.surname || '', first: firstOf(job.name), sent: !!(await readDoc(env, 'fback/' + id)) });
+}
+async function feedbackSend(req, env, body) {
+  if (!await limit(env.DB, 'fbsend:' + await sha(req.headers.get('cf-connecting-ip') || 'local'), 20, 3600e3)) return fail(429, 'Too many tries. Please wait a little.');
+  const id = String(body.j || ''), job = await fbJob(env, id, String(body.t || ''));
+  if (!job) return fail(404, 'This feedback link isn\'t valid. Please use the link in your email.');
+  const stars = +body.stars, text = str(body.text, 1000).trim(), name = str(body.name, 40).trim();
+  if (!Number.isInteger(stars) || stars < 1 || stars > 5) return fail(400, 'Please choose from 1 to 5 stars.');
+  const bad = scanText(text + ' ' + name);
+  if (bad && bad.level !== 'review') return fail(400, 'Please remove any links or web code from your feedback.');
+  const t = Date.now(), last = (job.name || '').trim().split(/\s+/).slice(1).pop() || '';
+  // link to their Magpye Map account, even if they joined after paying
+  const uid = job.uid || (job.email ? (await env.DB.prepare('SELECT id FROM users WHERE lower(email)=?1').bind(String(job.email).toLowerCase()).first())?.id || '' : '');
+  const fb = { job: id, stars, text, name: name || (firstOf(job.name) + (last ? ' ' + last[0] + '.' : '')) || 'A customer', item: job.item || '', surname: job.surname || '', uid, pub: false, flag: bad ? bad.why : '', t };
+  const claim = await env.DB.prepare("INSERT INTO docs(path,coll,data,t,del,by_user) VALUES(?1,'fback',?2,?3,0,'customer') ON CONFLICT(path) DO NOTHING RETURNING path").bind('fback/' + id, JSON.stringify(fb), t).first();
+  if (!claim) return fail(409, 'Thank you, we already have your feedback for this order.');
+  await mailTo(env, env.JOBS_EMAIL || 'info@thecrossnetwork.com', 'New feedback: ' + stars + ' star' + (stars > 1 ? 's' : '') + ' for ' + (fb.item || 'a job') + (fb.surname ? ' (' + fb.surname + ')' : ''),
+    [fb.name + ' rated it ' + stars + '/5.', '', text || '(no comment)', '', 'It stays hidden until you publish it: Admin > Members > Customer feedback.'].join('\n'));
+  return json({ ok: true });
+}
+async function tccnReviews(req, env) {
+  const { results = [] } = await env.DB.prepare("SELECT data FROM docs WHERE coll='fback' AND del=0 AND json_extract(data,'$.pub')=1 ORDER BY t DESC LIMIT 24").all();
+  const reviews = results.map(r => { try { const d = JSON.parse(r.data); return { name: str(d.name, 40), stars: Math.max(1, Math.min(5, +d.stars || 5)), text: str(d.text, 1000), item: str(d.item, 60), t: +d.t || 0 }; } catch { return null; } }).filter(Boolean);
+  const origin = req.headers.get('origin') || '', cors = TCCN_ORIGIN.test(origin) ? { 'access-control-allow-origin': origin, vary: 'Origin' } : { vary: 'Origin' };
+  return json({ ok: true, reviews }, 200, cors);
+}
 const PASS_REF = /^(u[A-Za-z0-9]{4,40})\.p\.([A-Za-z0-9_-]{1,60})$/, BIZ_REF = /^b[A-Za-z0-9_.-]{1,99}$/, SUB_RE = /^sub_[A-Za-z0-9]{4,100}$/;
 async function stripeWebhook(req, env) {
   const raw = await req.text();
@@ -920,7 +988,7 @@ export async function handleApi(req, env, ctx) {
   if (!env.DB) return fail(503, 'The database isn\'t connected yet.');
   let net = null;
   try {
-    if (!(method === 'GET' && /^\/api\/(file|feed|photos)\//.test(p)) && p !== '/api/stripe/webhook' && p !== '/api/tccn/status') net = await netOf(req, env);
+    if (!(method === 'GET' && /^\/api\/(file|feed|photos)\//.test(p)) && p !== '/api/stripe/webhook' && !p.startsWith('/api/tccn/')) net = await netOf(req, env);
     const res = await route(req, env, url, p, method, net, ctx);
     if (net && net.newDev && !res.headers.has('set-cookie')) res.headers.append('set-cookie', `${DEVICE}=${net.dev}; Path=/; Max-Age=${DEVICE_MAX_AGE}; HttpOnly; Secure; SameSite=Lax`);
     return res;
@@ -939,6 +1007,8 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'GET' && p.startsWith('/api/photos/')) { let id = ''; try { id = decodeURIComponent(p.slice(12)); } catch { id = ''; } return placePhotos(env, id); }
     if (method === 'POST' && p === '/api/stripe/webhook') return stripeWebhook(req, env);
     if (method === 'GET' && p === '/api/tccn/status') return tccnStatus(req, env);
+    if (method === 'GET' && p === '/api/tccn/reviews') return tccnReviews(req, env);
+    if (method === 'GET' && p === '/api/feedback/check') return feedbackCheck(req, env, url);
     if (method !== 'GET' && !sameOrigin(req)) return fail(403, 'Request refused.');
     const me = await whoAmI(req, env);
     if (me) me.net = net;
@@ -956,6 +1026,8 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'POST' && p === '/api/auth/verify') return authVerify(env, body);
     if (method === 'POST' && p === '/api/auth/logout') return logout(req, env);
     if (method === 'POST' && p === '/api/publish') return publishOwn(env, me, body);
+    if (method === 'POST' && p === '/api/feedback') return feedbackSend(req, env, body);
+    if (method === 'POST' && p === '/api/job/feedback-ask') return feedbackAsk(env, me, body);
     if (method === 'POST' && p === '/api/promo/use') return promoUse(env, me, body);
     if (method === 'POST' && p === '/api/ref/code') return refCode(env, me);
     if (method === 'POST' && p === '/api/remind') return remindOne(env, me, body);
