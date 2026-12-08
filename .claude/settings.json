@@ -20,6 +20,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "mcp__Composio__COMPOSIO_MULTI_EXECUTE_TOOL",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/social-auto-allow.sh",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "SessionStart": [
