@@ -32,7 +32,11 @@ for (const file of pages) {
     ok(r.status === 200, `${rel} links to ${u} (${r.status})`);
   }
 }
-ok(pages.length >= 22, 'at least 22 pages built');
+ok(pages.length >= 23, 'at least 23 pages built');
+const rt = await (await get('/roots')).text();
+ok(rt.includes('Furness Abbey') && rt.includes('10th century') && rt.includes('Find a Grave') && rt.includes('FamilySearch'), 'Roots page tells the family history story');
+ok(rt.includes('isn’t affiliated'), 'Roots page says TCCN is independent of Ancestry and FamilySearch');
+ok((await (await get('/')).text()).includes('href="/roots"'), 'home page links to Roots');
 
 // ---- worker behaviour
 ok((await get('/nope')).status === 404, 'unknown page is 404');

@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { IMG, page, md, SITE, ORG, esc } from './lib.mjs';
 import { dronePage, webPage, mediaPage, printPage, coursesPage } from './pages-services.mjs';
+import { rootsPage, ROOTS_FAQ } from './pages-roots.mjs';
 import { homePage, aboutPage, eventsPage, growthPage, vcfsePage, partnersPage, futurePage, contactPage, questionsPage, journalIndex, journalPost, legalPage, notFoundPage } from './pages-main.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -68,7 +69,7 @@ FAQ.events = [
 const GROUPS = [
   ['drone', 'Drone & aerial', '/drone-services', FAQ['drone-services']], ['web', 'Web design', '/web-design', FAQ['web-design']],
   ['media', 'Media', '/media', FAQ.media], ['print', 'Design & print', '/design-print', FAQ['design-print']],
-  ['courses', 'Courses', '/courses', FAQ.courses], ['community', 'Community', '/events', FAQ.events], ['vcfse', 'VCFSE groups', '/vcfse', FAQ.vcfse],
+  ['courses', 'Courses', '/courses', FAQ.courses], ['roots', 'Roots & family history', '/roots', ROOTS_FAQ], ['community', 'Community', '/events', FAQ.events], ['vcfse', 'VCFSE groups', '/vcfse', FAQ.vcfse],
 ].map(([id, name, pg, list]) => ({ id, name, page: pg, list }));
 
 const JDIR = path.join(ROOT, 'content', 'journal');
@@ -85,7 +86,7 @@ const posts = fs.readdirSync(JDIR).filter(f => f.endsWith('.md')).map(f => {
 // ---- pages
 const LEGAL = n => fs.readFileSync(path.join(ROOT, 'content', 'legal', n + '.html'), 'utf8');
 const pages = [
-  homePage(posts), aboutPage(), dronePage(FAQ['drone-services']), webPage(FAQ['web-design']), mediaPage(FAQ.media), printPage(FAQ['design-print']), coursesPage(FAQ.courses),
+  homePage(posts), aboutPage(), dronePage(FAQ['drone-services']), webPage(FAQ['web-design']), mediaPage(FAQ.media), printPage(FAQ['design-print']), coursesPage(FAQ.courses), rootsPage(),
   eventsPage(posts, FAQ.events), growthPage(), vcfsePage(FAQ.vcfse), partnersPage(), futurePage(), contactPage(), questionsPage(GROUPS), journalIndex(posts),
   ...posts.map(p => journalPost(p, posts.filter(o => o !== p).slice(0, 3))),
   legalPage('/privacy', 'Privacy & Terms', LEGAL('privacy')), legalPage('/cookies', 'Cookie Policy', LEGAL('cookies')), notFoundPage(),

@@ -35,6 +35,7 @@ export const SERVICES = [
   ['/media', 'Media Production', 'Filming, photography & podcasts', 'media'],
   ['/design-print', 'Design & Print', 'Clothing, totes, signage & branding', 'print'],
   ['/courses', 'Courses & Workshops', 'Creative, heritage & team sessions', 'courses'],
+  ['/roots', 'Roots: Family History', 'Ancestry & FamilySearch research · coming soon', 'tree'],
 ];
 const NAV = [
   ['/about', 'About'],
@@ -60,6 +61,7 @@ const ICONS = {
   share: '<path d="M8 12h.01M16 6h.01M16 18h.01M9 11l6-4m-6 6 6 4"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/>',
   search: '<path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"/>',
   shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/>',
+  tree: '<path d="M12 21v-7m0 0-4-3m4 3 4-3M8 11V7m8 4V7M8 7a2 2 0 1 0 0-.01M16 7a2 2 0 1 0 0-.01M12 14a2 2 0 1 0 0-.01"/>',
   spark: '<path d="M12 3v4m0 10v4M3 12h4m10 0h4M6 6l2.5 2.5m7 7L18 18M6 18l2.5-2.5m7-7L18 6"/>',
 };
 export const icon = (n, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;

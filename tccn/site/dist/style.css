@@ -191,3 +191,12 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:14px}legend{font-weight:80
 /* gentle reveal */
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}.js .rv.in{opacity:1;transform:none}
 @media print{.netbar,.hd,.ft,.wa-float,.band{display:none}}
+.roots-band{background:linear-gradient(135deg,#1b2a1f,#0b1220);color:#c9d3c4}.roots-band h2{color:#fff}.roots-band .eyebrow{color:var(--gold)}
+.roots-mini{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:r}
+.roots-mini li{display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 18px}
+.roots-mini b{color:var(--gold);font-size:1.25rem;min-width:4.2em}.roots-mini span{color:#e6ece2}
+.roots-art{margin:0;background:radial-gradient(circle at 50% 90%,#f3eadb,#fff 70%);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--sh)}
+.roots-tree{width:100%;height:auto}.roots-tree path{fill:none;stroke:#7a5a3a;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.roots-tree circle{fill:var(--ember);stroke:#fff;stroke-width:3}
+.js .rv .roots-tree path{stroke-dashoffset:1}.js .rv.in .roots-tree path{stroke-dashoffset:0;transition:stroke-dashoffset 2.2s ease .2s}
+.roots-art figcaption{text-align:center;color:var(--mut);font-size:.9rem;margin-top:8px}
