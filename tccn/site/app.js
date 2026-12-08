@@ -93,6 +93,21 @@
     });
   }
 
+  // ---- HOLD and Stripe Payment Links, set by the team in the Magpye Map admin.
+  // If the status can't be read, the site carries on as normal without the pay buttons.
+  let onHold = false, payLinks = {};
+  const STRIPE_LINK = /^https:\/\/(buy|donate)\.stripe\.com\/[A-Za-z0-9_]{4,80}$/;
+  fetch('https://themagpyemap.co.uk/api/tccn/status', { credentials: 'omit' }).then(r => r.ok ? r.json() : null).then(st => {
+    if (!st || !st.ok) return;
+    onHold = !!st.hold; payLinks = st.pay && typeof st.pay === 'object' ? st.pay : {};
+    const bar = $('[data-holdbar]');
+    if (bar && onHold) { if (st.msg) $('[data-holdmsg]', bar).textContent = String(st.msg).slice(0, 300); bar.hidden = false; }
+    $$('[data-pay]').forEach(b => { b.hidden = onHold || !STRIPE_LINK.test(payLinks[b.dataset.pay] || ''); });
+    const anyPay = $$('[data-pay]').some(b => !b.hidden);
+    $$('[data-paynote]').forEach(n => { n.hidden = !anyPay; });
+    $$('[data-holdnote]').forEach(n => { n.hidden = !onHold; });
+  }).catch(() => {});
+
   // ---- surname certificate order: builds a WhatsApp or email message; nothing is stored here
   const sf = $('[data-surname]');
   if (sf) {
@@ -102,6 +117,14 @@
       const miss = surname.length < 2 ? 'Please add the surname you’d like us to research.' : '';
       err.hidden = !miss; err.textContent = miss;
       if (miss) { sf.surname.focus(); return; }
+      if (e.submitter && e.submitter.value === 'pay') {
+        const link = payLinks.cert;
+        if (!link || onHold) return;
+        // the reference tells our admin which surname the payment is for (letters, numbers and dashes only)
+        const slug = surname.normalize('NFKD').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40).toLowerCase() || 'name';
+        location.href = link + '?client_reference_id=' + encodeURIComponent('jcert-' + slug + '-' + Date.now().toString(36));
+        return;
+      }
       const text = `Hi TCCN, I'd like to order a surname history certificate.\nSurname: ${surname}` + (who ? `\nName for the certificate: ${who}` : '') + `\n\nPlease let me know the price and postage.`;
       location.href = (e.submitter && e.submitter.value === 'mail')
         ? `mailto:${EMAIL}?subject=${encodeURIComponent('Surname certificate: ' + surname)}&body=${encodeURIComponent(text)}`

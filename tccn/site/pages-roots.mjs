@@ -50,8 +50,10 @@ export function rootsPage() {
 <label>Surname to research<input name="surname" autocomplete="family-name" maxlength="40" required></label>
 <label>Name for the certificate (optional)<input name="for" autocomplete="name" maxlength="60"></label>
 <p class="form-err" hidden></p>
-<div class="ctas"><button class="btn" value="wa">${icon('chat')} Order on WhatsApp</button><button class="btn ghost" value="mail">Order by email</button></div>
-<p class="note">This opens WhatsApp or your email with the details filled in. Nothing is stored on this website. We’ll confirm the price and postage before you pay.</p>
+<div class="ctas"><button class="btn pay-btn" value="pay" data-pay="cert" hidden>${icon('card')} Pay now · from ${CERT.from}</button><button class="btn" value="wa">${icon('chat')} Order on WhatsApp</button><button class="btn ghost" value="mail">Order by email</button></div>
+<p class="note" data-paynote hidden>Pay securely by card with Stripe. Postage is added at checkout, and we start your certificate as soon as payment comes through.</p>
+<p class="note hold-note" data-holdnote hidden>Card payments are paused while we catch up with orders. You can still send us your surname on WhatsApp or by email, and we’ll get back to you as soon as we can.</p>
+<p class="note">WhatsApp and email open with your details filled in. Nothing is stored on this website.</p>
 </form></div>
 <figure class="cert" aria-label="Example surname history certificate"><div class="cert-in"><small>Surname history</small><b>PYE</b><span class="cert-rule"></span><p>Meaning · Origins · Where the name is found · Family history</p><em>The Cross Community Network CIC</em></div><figcaption>An example layout. Every certificate is researched and written for your name.</figcaption></figure>
 </div></section>

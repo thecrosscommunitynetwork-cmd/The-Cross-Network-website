@@ -3,7 +3,8 @@
 //
 // Env: STRIPE_WEBHOOK_SECRET (optional secret, turns on automatic pass and listing payments), TICKETMASTER_KEY, SKIDDLE_KEY (optional secrets, live event listings),
 // DB (D1 binding), RESEND_API_KEY (secret, sends sign-in emails), OWNER_EMAILS (comma list of
-// main admins), MAIL_FROM (optional sender), SITE_URL (optional, for links in emails).
+// main admins), MAIL_FROM (optional sender), SITE_URL (optional, for links in emails), JOBS_EMAIL (optional,
+// where paid-job emails go; default info@thecrossnetwork.com).
 //
 // Access rules mirror the ones the app declares in Claude. Levels: view (anyone), interact (signed in),
 // admin (owner or a staff member), owner (main admin). A "{self}" rule covers the signed-in person's own doc.
@@ -47,6 +48,9 @@ const RULES = {
   // /api/promo/use, which records it in promouse/<member> so the team can see where people signed up from.
   promo: ['admin', 'admin'], promouse: ['admin', 'admin'], 'promouse/{self}': ['interact', 'admin'],
   staff: ['view', 'owner'], 'staff/{self}': ['view', 'admin'], events: ['view', 'admin'],
+  // paid jobs from TheCrossNetwork site (written by the Stripe webhook; staff mark them in progress or done)
+  // and the site's HOLD switch with its Stripe Payment Links (hold/site, shown at /api/tccn/status)
+  pjob: ['admin', 'admin'], hold: ['view', 'admin'],
 };
 const RANK = { view: 0, interact: 1, granted: 1.5, admin: 2, owner: 3 };
 const PATH_RE = /^([a-z]+)\/([A-Za-z0-9_.-]{1,100})$/;
@@ -737,6 +741,42 @@ async function payPass(env, uid, passId, pence, ref) {
   await putDoc(env, 'pown/' + uid, JSON.stringify({ list: [...list, { id: passId, t: Date.now(), ref }] }), false, 'stripe');
   return 'pass ' + passId;
 }
+// ---------- paid jobs: Stripe Payment Links on TheCrossNetwork site ----------
+// The site opens a Payment Link with client_reference_id "j<kind>-<detail>-<time>" (for example "jcert-pye-m1abc").
+// A paid one is saved as pjob/<checkout session id>, matched to a member by email (a red marker in the admin),
+// and emailed to the team at JOBS_EMAIL (default info@thecrossnetwork.com).
+const JOB_REF = /^j([a-z]{2,12})-([A-Za-z0-9_-]{0,80})$/, JOB_KINDS = { cert: 'Surname certificate' };
+const money = (pence, cur) => (String(cur || 'gbp').toLowerCase() === 'gbp' ? '£' : String(cur).toUpperCase() + ' ') + (pence / 100).toFixed(2);
+const addrText = a => a && typeof a === 'object' ? ['line1', 'line2', 'city', 'state', 'postal_code', 'country'].map(k => str(a[k], 80)).filter(Boolean).join(', ') : '';
+async function payJob(env, o, ref) {
+  const sess = String(o.id || '').replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 100);
+  if (!sess) return 'no session id';
+  const m = JOB_REF.exec(ref) || [], cd = o.customer_details || {}, email = str(cd.email, 200).toLowerCase();
+  const ship = o.shipping_details || o.collected_information?.shipping_details || null;
+  const fields = (Array.isArray(o.custom_fields) ? o.custom_fields : []).slice(0, 5).map(f => ({ label: str(f?.label?.custom || f?.key, 60), value: str(f?.text?.value ?? f?.dropdown?.value ?? f?.numeric?.value, 200) })).filter(f => f.value);
+  const fromRef = m[2] ? m[2].replace(/-[a-z0-9]{4,12}$/, '').replace(/[-_]+/g, ' ').trim() : '';
+  const surname = (fields.find(f => /surname|name to research/i.test(f.label))?.value || fromRef).toUpperCase().slice(0, 60);
+  const user = email ? await env.DB.prepare('SELECT id FROM users WHERE lower(email)=?1').bind(email).first() : null;
+  const job = { status: 'paid', item: JOB_KINDS[m[1]] || 'Payment from TheCrossNetwork site', surname, pence: +o.amount_total || 0, cur: str(o.currency || 'gbp', 3),
+    name: str(cd.name || ship?.name, 120), email, phone: str(cd.phone, 40), addr: addrText(ship?.address || cd.address), shipName: str(ship?.name, 120),
+    fields, uid: user ? user.id : '', ref: str(ref, 120), link: str(o.payment_link, 100), sess, t: Date.now() };
+  await putDoc(env, 'pjob/' + sess, JSON.stringify(job), false, 'stripe');
+  const lines = [job.item + (surname ? ' for the surname ' + surname : ''), 'Paid: ' + money(job.pence, job.cur), '', 'Customer: ' + (job.name || 'not given'), 'Email: ' + (email || 'not given'),
+    'Phone: ' + (job.phone || 'not given'), 'Post to: ' + (job.addr ? (job.shipName && job.shipName !== job.name ? job.shipName + ', ' : '') + job.addr : 'not given'),
+    ...fields.map(f => f.label + ': ' + f.value), '', user ? 'They are a Magpye Map member: their name has a red marker in Admin > Members.' : 'Not a Magpye Map member.',
+    'See it in Admin > Dashboard > Paid jobs: ' + (env.SITE_URL || 'https://themagpyemap.co.uk') + '/map#admin', '', 'Stripe reference: ' + sess];
+  await mailTo(env, env.JOBS_EMAIL || 'info@thecrossnetwork.com', 'PAID JOB: ' + job.item + (surname ? ' (' + surname + ')' : '') + ' ' + money(job.pence, job.cur), lines.join('\n'));
+  return 'paid job ' + sess;
+}
+// Public: is TheCrossNetwork site on HOLD, and which Payment Links can it show. Readable from that site only.
+const TCCN_ORIGIN = /^(https:\/\/((www\.)?thecrossnetwork\.co\.uk|[a-z0-9-]+\.wigan-side-quest\.pages\.dev)|http:\/\/localhost:\d{2,5})$/;
+const PAY_LINK = /^https:\/\/(buy|donate)\.stripe\.com\/[A-Za-z0-9_]{4,80}$/;
+async function tccnStatus(req, env) {
+  const h = (await readDoc(env, 'hold/site')) || {}, pay = {};
+  for (const [k, v] of Object.entries(h.pay && typeof h.pay === 'object' ? h.pay : {})) if (/^[a-z]{2,12}$/.test(k) && PAY_LINK.test(String(v))) pay[k] = String(v);
+  const origin = req.headers.get('origin') || '', cors = TCCN_ORIGIN.test(origin) ? { 'access-control-allow-origin': origin, vary: 'Origin' } : { vary: 'Origin' };
+  return json({ ok: true, hold: !!h.on, msg: str(h.msg, 300), pay }, 200, cors);
+}
 const PASS_REF = /^(u[A-Za-z0-9]{4,40})\.p\.([A-Za-z0-9_-]{1,60})$/, BIZ_REF = /^b[A-Za-z0-9_.-]{1,99}$/, SUB_RE = /^sub_[A-Za-z0-9]{4,100}$/;
 async function stripeWebhook(req, env) {
   const raw = await req.text();
@@ -753,7 +793,8 @@ async function stripeWebhook(req, env) {
     let result = 'ignored';
     if (ev.type === 'checkout.session.completed' && o.payment_status === 'paid') {
       const ref = String(o.client_reference_id || ''), pence = +o.amount_total || 0, pm = PASS_REF.exec(ref);
-      result = pm ? await payPass(env, pm[1], pm[2], pence, String(o.id || '').slice(0, 100)) : BIZ_REF.test(ref) ? await payBiz(env, ref, pence, sub) : 'no reference';
+      result = pm ? await payPass(env, pm[1], pm[2], pence, String(o.id || '').slice(0, 100)) : BIZ_REF.test(ref) ? await payBiz(env, ref, pence, sub)
+        : JOB_REF.test(ref) || (!ref && o.payment_link) ? await payJob(env, o, ref) : 'no reference';
     } else if (ev.type === 'invoice.paid' && o.billing_reason === 'subscription_cycle' && sub) {
       const row = await env.DB.prepare("SELECT path FROM docs WHERE coll='biz' AND del=0 AND json_extract(data,'$.sub')=?1").bind(sub).first();
       result = row ? await payBiz(env, row.path.slice(4), +o.amount_paid || 0, sub) : 'no listing for subscription';
@@ -879,7 +920,7 @@ export async function handleApi(req, env, ctx) {
   if (!env.DB) return fail(503, 'The database isn\'t connected yet.');
   let net = null;
   try {
-    if (!(method === 'GET' && /^\/api\/(file|feed|photos)\//.test(p)) && p !== '/api/stripe/webhook') net = await netOf(req, env);
+    if (!(method === 'GET' && /^\/api\/(file|feed|photos)\//.test(p)) && p !== '/api/stripe/webhook' && p !== '/api/tccn/status') net = await netOf(req, env);
     const res = await route(req, env, url, p, method, net, ctx);
     if (net && net.newDev && !res.headers.has('set-cookie')) res.headers.append('set-cookie', `${DEVICE}=${net.dev}; Path=/; Max-Age=${DEVICE_MAX_AGE}; HttpOnly; Secure; SameSite=Lax`);
     return res;
@@ -897,6 +938,7 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'GET' && p.startsWith('/api/feed/')) return feed(env, p.slice(10));
     if (method === 'GET' && p.startsWith('/api/photos/')) { let id = ''; try { id = decodeURIComponent(p.slice(12)); } catch { id = ''; } return placePhotos(env, id); }
     if (method === 'POST' && p === '/api/stripe/webhook') return stripeWebhook(req, env);
+    if (method === 'GET' && p === '/api/tccn/status') return tccnStatus(req, env);
     if (method !== 'GET' && !sameOrigin(req)) return fail(403, 'Request refused.');
     const me = await whoAmI(req, env);
     if (me) me.net = net;

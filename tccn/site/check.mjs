@@ -71,6 +71,10 @@ const browser = await chromium.launch();
 const pg = await browser.newPage({ viewport: { width: 390, height: 844 } });
 const errs = []; pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => m.type() === 'error' && errs.push(m.text()));
 const nav = []; await pg.route(/wa\.me|^mailto:/, r => { nav.push(r.request().url()); r.abort(); });
+// HOLD status and Stripe Payment Link come from the Magpye Map API: stand in for it here
+let status = { ok: true, hold: false, msg: '', pay: {} };
+await pg.route('https://themagpyemap.co.uk/api/tccn/status', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(status) }));
+
 
 await pg.goto(base + '/drone-services');
 ok(await pg.isHidden('#mnav'), 'mobile menu starts closed');
@@ -102,6 +106,23 @@ ok(await pg.isVisible('.form-err'), 'contact form asks for missing details');
 await pg.fill('input[name=name]', 'Sam'); await pg.fill('textarea[name=msg]', '20 tote bags for a fundraiser');
 nav.length = 0; await pg.click('button[value=wa]'); await pg.waitForTimeout(200);
 ok(nav.some(u => decodeURIComponent(u).includes('Sam') && decodeURIComponent(u).includes('Design, clothing or print')), 'contact form opens WhatsApp with the message');
+
+await pg.route(/buy\.stripe\.com/, r => { nav.push(r.request().url()); r.abort(); });
+await pg.goto(base + '/roots'); await pg.waitForTimeout(300);
+ok(await pg.isHidden('[data-pay]') && await pg.isHidden('[data-holdbar]'), 'no pay button or busy notice until a Payment Link is set');
+status = { ok: true, hold: false, msg: '', pay: { cert: 'https://buy.stripe.com/test_abc123' } };
+await pg.goto(base + '/roots'); await pg.waitForTimeout(300);
+ok(await pg.isVisible('[data-pay]') && await pg.isVisible('[data-paynote]'), 'pay button shows once a Payment Link is set');
+await pg.fill('[data-surname] input[name=surname]', "O'Brien Smith"); nav.length = 0;
+await pg.click('[data-pay]'); await pg.waitForTimeout(300);
+ok(nav.some(u => /^https:\/\/buy\.stripe\.com\/test_abc123\?client_reference_id=jcert-o-brien-smith-[a-z0-9]+$/.test(u)), 'pay button opens Stripe with the surname reference: ' + nav.join(' '));
+status = { ok: true, hold: true, msg: 'Back to normal on Monday.', pay: { cert: 'https://buy.stripe.com/test_abc123' } };
+await pg.goto(base + '/roots'); await pg.waitForTimeout(300);
+ok(await pg.isVisible('[data-holdbar]') && (await pg.textContent('[data-holdbar]')).includes('Back to normal on Monday.'), 'HOLD shows the busy notice');
+ok(await pg.isHidden('[data-pay]') && await pg.isVisible('[data-holdnote]') && await pg.isVisible('[data-surname] button[value=wa]'), 'HOLD pauses payments but messages still work');
+await pg.goto(base + '/contact'); await pg.waitForTimeout(300);
+ok(await pg.isVisible('[data-holdbar]') && await pg.isVisible('button[value=wa]'), 'HOLD notice shows on every page and the contact form stays open');
+status = { ok: true, hold: false, msg: '', pay: {} };
 
 await pg.goto(base + '/roots');
 await pg.click('[data-surname] button[value=wa]');

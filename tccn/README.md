@@ -40,3 +40,18 @@ giving https://tccn-preview.wigan-side-quest.pages.dev). Every address except th
 
 Old Lovable addresses (`/blog`, `/services`, `/inspections`, `/funding` and so on) redirect to their new pages,
 and the journal posts keep their exact old addresses, so existing links and search results carry on working.
+
+## Payments and HOLD (run from the Magpye Map admin)
+
+The site has no backend of its own. On every page it reads `https://themagpyemap.co.uk/api/tccn/status`,
+which the team sets in the Magpye Map admin (Dashboard):
+
+- **HOLD**: shows a "we're very busy" notice on every page and hides the card payment buttons. The contact
+  form, WhatsApp and email keep working.
+- **Stripe Payment Link** for the surname certificate: the "Pay now" button only appears once one is saved.
+  It opens the link with `client_reference_id=jcert-<surname>-<time>`.
+
+When Stripe reports a paid checkout (`checkout.session.completed` to `https://themagpyemap.co.uk/api/stripe/webhook`),
+the Magpye Map saves a **PAID JOB** (admin Dashboard), puts a red marker on the member with the same email, and emails
+`info@thecrossnetwork.com` (change with the `JOBS_EMAIL` setting). It needs `STRIPE_WEBHOOK_SECRET` set on the
+Cloudflare Pages project.

@@ -45,6 +45,7 @@ const NAV = [
 ];
 
 const ICONS = {
+  card: '<path d="M3 6h18v12H3zM3 10h18M7 15h4"/>',
   drone: '<path d="M7 7h3m4 0h3M5 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0m10 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M9 12h6v4H9zM12 7v5M9 16l-2 3m8-3 2 3"/>',
   web: '<path d="M3 5h18v13H3zM3 9h18M7 7h.01M10 7h.01M8 13l-2 2 2 2m8-4 2 2-2 2m-3-5-2 6"/>',
   media: '<path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/>',
@@ -142,7 +143,7 @@ export function page({ path, title, desc, body, ld = [], image = 'og-default', t
 <link rel="preload" href="/fonts/PlusJakartaSans.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/style.css?v=__V__"><script src="/app.js?v=__V__" defer></script>
 ${[ORG_LD, ...ld].map(jsonLd).join('\n')}
-</head><body${bodyClass ? ` class="${bodyClass}"` : ''}>${header(path)}<main id="main">${body}</main>${footer()}
+</head><body${bodyClass ? ` class="${bodyClass}"` : ''}><div class="hold-bar" data-holdbar role="status" hidden><div class="wrap"><b>We’re very busy right now.</b> <span data-holdmsg>New jobs will take a little longer, but please send us a message: we reply to every one as soon as we can.</span> <a href="/contact">Send a message</a></div></div>${header(path)}<main id="main">${body}</main>${footer()}
 <a class="wa-float" href="${wa('Hi TCCN, ')}" rel="noopener" aria-label="Message us on WhatsApp">${icon('chat')}</a>
 </body></html>`;
 }

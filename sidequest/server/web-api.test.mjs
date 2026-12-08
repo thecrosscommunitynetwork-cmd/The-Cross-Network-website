@@ -766,3 +766,51 @@ test('a place page can list the approved community photos for that place, and no
   assert.deepEqual((await call('GET', '/api/photos/secret')).j.photos, []);
   assert.equal((await call('GET', '/api/photos/bad%20id')).status, 400);
 });
+
+// ---------- paid jobs from TheCrossNetwork site (Stripe Payment Links) and the HOLD switch ----------
+test('a paid job is recorded, flags the member and emails the team', async () => {
+  const { env, mail, call, signIn } = setup();
+  env.STRIPE_WEBHOOK_SECRET = 'whsec_test';
+  const c = await signIn('jo@example.org'), me = (await call('GET', '/api/me', { cookie: c })).j.id;
+  mail.length = 0;
+  const ev = paid('evt_j1', 'jcert-pye-m1abc', 3499, { payment_link: 'plink_123', currency: 'gbp',
+    customer_details: { name: 'Jo Pye', email: 'JO@example.org', phone: '+447000000000', address: { line1: '1 Pier St', city: 'Wigan', postal_code: 'WN3 4EU', country: 'GB' } },
+    custom_fields: [{ key: 'surname', label: { custom: 'Surname' }, text: { value: 'Pye' } }] });
+  const r = await stripeCall(env, ev);
+  assert.equal(r.j.result, 'paid job cs_evt_j1');
+  const j = await doc(env, 'pjob/cs_evt_j1');
+  assert.equal(j.status, 'paid');
+  assert.equal(j.item, 'Surname certificate');
+  assert.equal(j.surname, 'PYE');
+  assert.equal(j.pence, 3499);
+  assert.equal(j.uid, me);
+  assert.equal(j.email, 'jo@example.org');
+  assert.match(j.addr, /1 Pier St, Wigan, WN3 4EU/);
+  assert.deepEqual(j.fields, [{ label: 'Surname', value: 'Pye' }]);
+  assert.equal(mail.length, 1);
+  assert.deepEqual(mail[0].to, ['info@thecrossnetwork.com']);
+  assert.match(mail[0].subject, /^PAID JOB: Surname certificate \(PYE\) £34\.99/);
+  assert.match(mail[0].text, /Jo Pye/);
+  assert.equal((await stripeCall(env, ev)).j.duplicate, true);
+  assert.equal(mail.length, 1);
+  // a Payment Link opened without our reference is still recorded, without a member
+  assert.equal((await stripeCall(env, paid('evt_j2', null, 2999, { payment_link: 'plink_123' }))).j.result, 'paid job cs_evt_j2');
+  assert.equal((await doc(env, 'pjob/cs_evt_j2')).uid, '');
+  // only staff can read paid jobs; members can't mark their own job done
+  assert.ok(!(await call('GET', '/api/sync?since=0', { cookie: c })).j.docs.some(d => d.p.startsWith('pjob/')));
+  assert.equal((await call('PUT', '/api/doc', { cookie: c, body: { p: 'pjob/cs_evt_j1', d: { status: 'done' } } })).status, 403);
+});
+
+test('the HOLD status and payment link are public, for TheCrossNetwork site only', async () => {
+  const { env, call, signIn } = setup();
+  let r = await call('GET', '/api/tccn/status', { headers: { origin: 'https://thecrossnetwork.co.uk' } });
+  assert.deepEqual(r.j, { ok: true, hold: false, msg: '', pay: {} });
+  assert.equal(r.r.headers.get('access-control-allow-origin'), 'https://thecrossnetwork.co.uk');
+  assert.equal((await call('GET', '/api/tccn/status', { headers: { origin: 'https://evil.example' } })).r.headers.get('access-control-allow-origin'), null);
+  const boss = await signIn('boss@example.org');
+  assert.equal((await call('PUT', '/api/doc', { cookie: boss, body: { p: 'hold/site', d: { on: true, msg: 'Busy <b>week</b>', pay: { cert: 'https://buy.stripe.com/test_abc', bad: 'https://evil.example/x' }, t: 1 } } })).status, 200);
+  r = await call('GET', '/api/tccn/status');
+  assert.deepEqual(r.j, { ok: true, hold: true, msg: 'Busy <b>week</b>', pay: { cert: 'https://buy.stripe.com/test_abc' } });
+  const member = await signIn('jo@example.org');
+  assert.equal((await call('PUT', '/api/doc', { cookie: member, body: { p: 'hold/site', d: { on: false } } })).status, 403);
+});

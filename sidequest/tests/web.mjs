@@ -137,6 +137,25 @@ try {
     await a.goto(BASE + '/#members'); await a.waitForTimeout(1500);
     const t = await a.textContent('#memList');
     log('admin-sees-new-member', t.includes('Sam') && t.includes('sam@example.org') && t.includes('Born 20/02/1995'), t.slice(0, 300));
+    // a paid job from TheCrossNetwork site: red marker on the member, the job on the dashboard, then HOLD
+    { const sam = await env.DB.prepare("SELECT id FROM users WHERE email='sam@example.org'").first();
+      await env.DB.prepare("INSERT INTO docs(path,coll,data,t) VALUES('pjob/cs_test_1','pjob',?1,?2)").bind(JSON.stringify({ status: 'paid', item: 'Surname certificate', surname: 'PYE', pence: 3499, cur: 'gbp', name: 'Sam Pye', email: 'sam@example.org', addr: '1 Pier St, Wigan', fields: [], uid: sam.id, sess: 'cs_test_1', t: Date.now() }), Date.now()).run();
+      await a.reload(); await a.waitForTimeout(1800);
+      const box = await a.$eval('[data-mbox="' + sam.id + '"]', el => ({ red: el.classList.contains('red'), t: el.textContent }));
+      log('paid-job-red-marker-on-member', box.red && box.t.includes('PAID JOB: Surname certificate (PYE)'), box.t.slice(0, 160));
+      await a.goto(BASE + '/#admin'); await a.waitForTimeout(1000);
+      const pj = await a.textContent('#pjList');
+      log('dashboard-lists-paid-job', pj.includes('PAID JOB') && pj.includes('PYE') && pj.includes('£34.99') && pj.includes('1 Pier St'), pj.slice(0, 200));
+      await a.click('[data-hold="1"]'); await a.waitForTimeout(800);
+      let st = await (await fetch(BASE + '/api/tccn/status')).json();
+      log('hold-button-puts-site-on-hold', st.hold === true && (await a.textContent('#holdCard')).includes('ON HOLD'), JSON.stringify(st));
+      await a.fill('#holdForm [name=cert]', 'https://buy.stripe.com/test_abc123'); await a.click('#holdForm button'); await a.waitForTimeout(800);
+      await a.click('[data-hold="0"]'); await a.waitForTimeout(800);
+      st = await (await fetch(BASE + '/api/tccn/status')).json();
+      log('resume-and-payment-link-saved', st.hold === false && st.pay.cert === 'https://buy.stripe.com/test_abc123', JSON.stringify(st));
+      await a.click('[data-pjset="cs_test_1"][data-v="done"]'); await a.waitForTimeout(800);
+      await a.goto(BASE + '/#members'); await a.waitForTimeout(1200);
+      log('done-job-clears-red-marker', !(await a.$eval('[data-mbox="' + sam.id + '"]', el => el.textContent)).includes('PAID JOB')); }
     // a photo sent from the website shows in the review queue
     const jpg = require('node:fs').readFileSync(new URL('./photo2.jpg', import.meta.url)).toString('base64');
     const url = await a.evaluate(async b64 => { const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
