@@ -36,7 +36,8 @@ ok(pages.length >= 23, 'at least 23 pages built');
 const rt = await (await get('/roots')).text();
 ok(rt.includes('The Cross family') && rt.includes('Furness Abbey') && rt.includes('10th century') && rt.includes('Find a Grave') && rt.includes('FamilySearch'), 'Roots page tells the family history story');
 ok(rt.includes('isn’t affiliated'), 'Roots page says TCCN is independent of Ancestry and FamilySearch');
-ok((await (await get('/')).text()).includes('href="/roots"'), 'home page links to Roots');
+ok((await (await get('/')).text()).includes('href="/roots#surname"'), 'home page links to Roots surname certificates');
+ok(rt.includes('From £29.99') && rt.includes('"@type":"Service"') && rt.includes('"price":"29.99"'), 'Roots page shows the surname certificate price, marked up for search engines');
 
 // ---- worker behaviour
 ok((await get('/nope')).status === 404, 'unknown page is 404');
@@ -102,6 +103,13 @@ await pg.fill('input[name=name]', 'Sam'); await pg.fill('textarea[name=msg]', '2
 nav.length = 0; await pg.click('button[value=wa]'); await pg.waitForTimeout(200);
 ok(nav.some(u => decodeURIComponent(u).includes('Sam') && decodeURIComponent(u).includes('Design, clothing or print')), 'contact form opens WhatsApp with the message');
 
+await pg.goto(base + '/roots');
+await pg.click('[data-surname] button[value=wa]');
+ok(await pg.isVisible('[data-surname] .form-err'), 'surname form asks for a surname');
+await pg.fill('[data-surname] input[name=surname]', 'Cross'); await pg.fill('[data-surname] input[name=for]', 'Jo Cross');
+nav.length = 0; await pg.click('[data-surname] button[value=wa]'); await pg.waitForTimeout(200);
+ok(nav.some(u => decodeURIComponent(u).includes('Surname: Cross') && decodeURIComponent(u).includes('Jo Cross')), 'surname form opens WhatsApp with the order');
+
 await pg.goto(base + '/questions');
 await pg.fill('[data-qsearch]', 'roof');
 const shown = await pg.$$eval('[data-q]', ds => ds.filter(d => !d.hidden).length);
@@ -113,7 +121,7 @@ ok(await pg.$$eval('[data-qgroup]', gs => gs.filter(g => !g.hidden).map(g => g.d
 
 for (const w of [320, 768, 1440]) {
   await pg.setViewportSize({ width: w, height: 900 });
-  for (const u of ['/', '/drone-services', '/design-print', '/contact', '/journal/drone-mapping-explained']) {
+  for (const u of ['/', '/roots', '/drone-services', '/design-print', '/contact', '/journal/drone-mapping-explained']) {
     await pg.goto(base + u);
     ok(await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${u} fits at ${w}px`);
   }

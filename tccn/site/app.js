@@ -93,6 +93,22 @@
     });
   }
 
+  // ---- surname certificate order: builds a WhatsApp or email message; nothing is stored here
+  const sf = $('[data-surname]');
+  if (sf) {
+    sf.addEventListener('submit', e => {
+      e.preventDefault();
+      const err = $('.form-err', sf), surname = sf.surname.value.trim(), who = sf.for.value.trim();
+      const miss = surname.length < 2 ? 'Please add the surname you’d like us to research.' : '';
+      err.hidden = !miss; err.textContent = miss;
+      if (miss) { sf.surname.focus(); return; }
+      const text = `Hi TCCN, I'd like to order a surname history certificate.\nSurname: ${surname}` + (who ? `\nName for the certificate: ${who}` : '') + `\n\nPlease let me know the price and postage.`;
+      location.href = (e.submitter && e.submitter.value === 'mail')
+        ? `mailto:${EMAIL}?subject=${encodeURIComponent('Surname certificate: ' + surname)}&body=${encodeURIComponent(text)}`
+        : waUrl(text);
+    });
+  }
+
   // ---- Q&A search and topic filter (also reads ?q= so searches can be shared)
   const qs = $('[data-qsearch]');
   if (qs) {

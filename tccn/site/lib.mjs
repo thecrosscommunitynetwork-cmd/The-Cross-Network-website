@@ -35,7 +35,7 @@ export const SERVICES = [
   ['/media', 'Media Production', 'Filming, photography & podcasts', 'media'],
   ['/design-print', 'Design & Print', 'Clothing, totes, signage & branding', 'print'],
   ['/courses', 'Courses & Workshops', 'Creative, heritage & team sessions', 'courses'],
-  ['/roots', 'Roots: Family History', 'Ancestry & FamilySearch research · coming soon', 'tree'],
+  ['/roots', 'Roots: Family History', 'Surname certificates from £29.99 · tree research soon', 'tree'],
 ];
 const NAV = [
   ['/about', 'About'],

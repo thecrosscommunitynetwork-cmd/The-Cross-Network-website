@@ -1,13 +1,17 @@
 // Roots: family history pathway (coming soon).
 import { icon, hero, btn, waBtn, ctaBand, faqBlock, faqLd, crumbs, EMAIL } from './lib.mjs';
 
+export const CERT = { price: 29.99, from: '£29.99' };
+
 export const ROOTS_FAQ = [
   { q: 'What is TCCN Roots?', a: 'Roots is our family history pathway. We help people trace their family tree using records on Ancestry and FamilySearch, grave records and local archives, working with experienced historians. It is coming soon: join the waiting list and we’ll let you know when it opens.' },
   { q: 'How far back can a family tree go?', a: 'It depends on the family and the records that survive. Most English trees can be traced through census, parish and civil records to the 1700s or earlier. Our own Cross family tree goes back to the 10th century, but every family is different and we’ll be honest about what the records can show.' },
   { q: 'What do I need to get started?', a: 'Whatever you already know: names, rough dates and places, old photos, certificates, family stories. Even one grandparent’s name and town is enough to begin.' },
   { q: 'Do I need my own Ancestry or FamilySearch account?', a: 'No. We do the searching for you. FamilySearch is free to use, and if you already have an Ancestry account we can work with your existing tree.' },
   { q: 'Can you find where an ancestor is buried?', a: 'Often, yes. We volunteer on Find a Grave, which records memorials and burial places around the world, and we can search cemetery and parish burial records too. Where we can, we can visit and photograph a grave or memorial for you.' },
-  { q: 'How much will family history research cost?', a: 'Prices will be confirmed when Roots launches. Join the waiting list and we’ll send you the details first. As a Community Interest Company, any profit goes back into our community and heritage projects.' },
+  { q: 'What is a surname history certificate?', a: `Send us your surname and we research it for you: what the name means, where it comes from, where in Britain and the world it is most common, and anything else of interest we find. We present it on a printed certificate, ready to frame. Prices start from ${CERT.from} plus postage and packing.` },
+  { q: 'Can I order a surname certificate as a gift?', a: 'Yes. Tell us the surname and the name you’d like on the certificate, and where to send it. It makes a thoughtful present for birthdays, weddings, anniversaries and family get-togethers.' },
+  { q: 'How much will family history research cost?', a: `Surname history certificates start from ${CERT.from} plus postage and packing, and you can order one now. Prices for full family tree research will be confirmed when it launches; join the waiting list and we’ll send you the details first. As a Community Interest Company, any profit goes back into our community and heritage projects.` },
 ];
 
 const TIMELINE = [
@@ -32,11 +36,25 @@ const treeArt = () => {
 
 export function rootsPage() {
   const body = hero({
-    eyebrow: 'Roots · Family history · Coming soon', trail: [[null, 'Roots']],
+    eyebrow: 'Roots · Heritage & lineage', trail: [[null, 'Roots']],
     h1: 'Roots: find where your story began',
-    lead: 'Family history research with Ancestry, FamilySearch, grave records and local archives, working alongside experienced historians. Our own pathway started with hours of research and led us back to the 10th century.',
-    ctas: waBtn('Join the waiting list', 'Hi TCCN, please add me to the Roots family history waiting list.', '') + btn('#our-story', 'Read our story', 'ghost'),
+    lead: 'Surname history certificates from ' + CERT.from + ', and family history research (coming soon) with Ancestry, FamilySearch, grave records and local archives, working alongside experienced historians. Our own pathway started with hours of research and led us back to the 10th century.',
+    ctas: btn('#surname', 'Order a surname certificate') + btn('#our-story', 'Read our story', 'ghost'),
   }) + `
+<section class="sec" id="surname"><div class="wrap split cert-wrap">
+<div><p class="eyebrow">Heritage & lineage · Order now</p><h2>Your surname history, on a certificate to frame</h2>
+<p>Submit your surname and we’ll carry out a basic analysis of your name: what it means, where it comes from, where it’s most commonly found, and anything else we can uncover. We then present it to you as a printed certificate you can frame.</p>
+<ol class="cert-steps">${[['Send us your surname', 'Plus the name you’d like printed, if it’s a gift.'], ['We research it', 'Meaning, origins, where it’s most common, and any notable history.'], ['Your certificate arrives', 'Printed, ready to frame, and posted to you.']].map(([h, t]) => `<li><b>${h}</b><span>${t}</span></li>`).join('')}</ol>
+<p class="cert-price"><b>From ${CERT.from}</b> + P&amp;P</p>
+<form class="cform" data-surname novalidate>
+<label>Surname to research<input name="surname" autocomplete="family-name" maxlength="40" required></label>
+<label>Name for the certificate (optional)<input name="for" autocomplete="name" maxlength="60"></label>
+<p class="form-err" hidden></p>
+<div class="ctas"><button class="btn" value="wa">${icon('chat')} Order on WhatsApp</button><button class="btn ghost" value="mail">Order by email</button></div>
+<p class="note">This opens WhatsApp or your email with the details filled in. Nothing is stored on this website. We’ll confirm the price and postage before you pay.</p>
+</form></div>
+<figure class="cert" aria-label="Example surname history certificate"><div class="cert-in"><small>Surname history</small><b>Cross</b><span class="cert-rule"></span><p>Meaning · Origins · Where the name is found · Family history</p><em>The Cross Community Network CIC</em></div><figcaption>An example layout. Every certificate is researched and written for your name.</figcaption></figure>
+</div></section>
 <section class="sec" id="our-story"><div class="wrap split">
 <div><p class="eyebrow">Our pathway · The Cross family</p><h2>The Cross family: from a few names to the 10th century</h2>
 <p>Roots began with our own family, the Crosses. Hours of research through census returns, parish registers and family records, and our time volunteering on Find a Grave, turned a handful of Cross family names into a tree that reaches back to the 10th century.</p>
@@ -64,8 +82,8 @@ export function rootsPage() {
 ${faqBlock(ROOTS_FAQ, 'Roots: questions & answers')}
 ${ctaBand('Where does your story begin?', 'Join the waiting list and we’ll help you find out.')}`;
   return {
-    path: '/roots', title: 'Roots: Family History Research', image: 'og-default',
-    desc: 'Family history research with Ancestry, FamilySearch and Find a Grave records, working with historians. Coming soon from TCCN, whose own Cross family tree reaches Furness Abbey and the 10th century.',
-    body, ld: [faqLd(ROOTS_FAQ), crumbs([['/roots', 'Roots']])],
+    path: '/roots', title: 'Roots: Surname Certificates & Family History', image: 'og-default',
+    desc: `Surname history certificates from ${CERT.from} + P&P: your name's meaning and origins, ready to frame. Family tree research with Ancestry and FamilySearch coming soon.`,
+    body, ld: [faqLd(ROOTS_FAQ), crumbs([['/roots', 'Roots']]), { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Surname history certificate', name: 'Surname history certificate', description: 'Research into the meaning, origins and distribution of your surname, presented as a printed certificate to frame.', provider: { '@id': 'https://thecrossnetwork.co.uk/#org' }, areaServed: 'United Kingdom', offers: { '@type': 'Offer', price: String(CERT.price), priceCurrency: 'GBP', description: 'From price, plus postage and packing' } }],
   };
 }
