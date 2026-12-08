@@ -53,7 +53,7 @@ export function rootsPage() {
 <div class="ctas"><button class="btn" value="wa">${icon('chat')} Order on WhatsApp</button><button class="btn ghost" value="mail">Order by email</button></div>
 <p class="note">This opens WhatsApp or your email with the details filled in. Nothing is stored on this website. We’ll confirm the price and postage before you pay.</p>
 </form></div>
-<figure class="cert" aria-label="Example surname history certificate"><div class="cert-in"><small>Surname history</small><b>Cross</b><span class="cert-rule"></span><p>Meaning · Origins · Where the name is found · Family history</p><em>The Cross Community Network CIC</em></div><figcaption>An example layout. Every certificate is researched and written for your name.</figcaption></figure>
+<figure class="cert" aria-label="Example surname history certificate"><div class="cert-in"><small>Surname history</small><b>Pye</b><span class="cert-rule"></span><p>Meaning · Origins · Where the name is found · Family history</p><em>The Cross Community Network CIC</em></div><figcaption>An example layout. Every certificate is researched and written for your name.</figcaption></figure>
 </div></section>
 <section class="sec" id="our-story"><div class="wrap split">
 <div><p class="eyebrow">Our pathway · The Cross family</p><h2>The Cross family: from a few names to the 10th century</h2>

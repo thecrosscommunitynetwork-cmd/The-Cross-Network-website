@@ -202,18 +202,18 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:14px}legend{font-weight:80
 .roots-art figcaption{text-align:center;color:var(--mut);font-size:.9rem;margin-top:8px}
 
 /* surname certificate */
-.cert-wrap{align-items:start}
+.cert-wrap{align-items:center}
 .cert-steps{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px;counter-reset:st}
 .cert-steps li{counter-increment:st;display:grid;grid-template-columns:36px 1fr;column-gap:12px;align-items:start}
 .cert-steps li::before{content:counter(st);grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--emberbg);color:var(--ember);font-weight:800;display:grid;place-items:center}
 .cert-steps b{color:var(--ink)}.cert-steps span{color:var(--mut);font-size:.95rem}
 .cert-price{font-size:1.1rem;margin:0 0 18px}.cert-price b{color:var(--ember);font-size:1.6rem;letter-spacing:-.01em}
 .cert{margin:0;position:sticky;top:110px}
-.cert-in{background:#fbf7ee;border:10px solid #3b2a1a;outline:2px solid #c9a24b;outline-offset:-22px;padding:56px 34px;text-align:center;box-shadow:var(--sh2);aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px}
+.cert-in{background:#fbf7ee;border:10px solid #3b2a1a;outline:2px solid #c9a24b;outline-offset:-22px;padding:30px 48px;text-align:center;box-shadow:var(--sh2);aspect-ratio:297/210;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px}
 .cert-in small{letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;color:#8a6a2f;font-weight:700}
 .cert-in b{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.6rem,6vw,4rem);color:#2b1d10;font-weight:700;line-height:1}
 .cert-rule{width:60%;height:2px;background:linear-gradient(90deg,transparent,#c9a24b,transparent)}
-.cert-in p{font-family:Georgia,serif;color:#5b4630;font-size:.95rem;margin:0;max-width:24ch}
+.cert-in p{font-family:Georgia,serif;color:#5b4630;font-size:.95rem;margin:0;max-width:34ch}
 .cert-in em{font-family:Georgia,serif;color:#8a6a2f;font-size:.85rem;margin-top:10px}
 .cert figcaption{color:var(--mut);font-size:.88rem;margin-top:12px;text-align:center}
-@media (max-width:900px){.cert{position:static;max-width:380px;margin:0 auto}}
+@media (max-width:900px){.cert{position:static;max-width:560px;margin:0 auto}}@media (max-width:520px){.cert-in{border-width:7px;outline-offset:-16px;padding:20px 26px;gap:8px}.cert-in p{font-size:.78rem}.cert-in em{font-size:.72rem;margin-top:4px}}
