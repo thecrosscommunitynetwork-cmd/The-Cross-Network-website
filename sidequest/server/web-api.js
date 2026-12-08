@@ -941,7 +941,10 @@ async function stripeWebhook(req, env) {
     .bind(logPath, JSON.stringify({ type: String(ev.type).slice(0, 60), result: 'processing', t: now }), now).first();
   if (!claim) return json({ ok: true, duplicate: true });
   try {
-    const o = ev.data?.object || {}, sub = SUB_RE.test(String(o.subscription || '')) ? o.subscription : '';
+    const o = ev.data?.object || {};
+    // newer Stripe API versions move an invoice's subscription under parent.subscription_details
+    const subId = String(o.subscription?.id || o.subscription || o.parent?.subscription_details?.subscription || '');
+    const sub = SUB_RE.test(subId) ? subId : '';
     let result = 'ignored';
     if (ev.type === 'checkout.session.completed' && o.payment_status === 'paid') {
       const ref = String(o.client_reference_id || ''), pence = +o.amount_total || 0, pm = PASS_REF.exec(ref);

@@ -380,6 +380,9 @@ test('a paid listing goes live, and monthly renewals extend it', async () => {
   assert.equal((await stripeCall(env, renew)).j.result, 'listing bcafe1 +1 month');
   assert.ok((await doc(env, 'biz/bcafe1')).paidUntil > b.paidUntil);
   assert.equal((await stripeCall(env, paid('evt_b3', 'bcafe1', 10000))).j.result, 'listing bcafe1 +1 year');
+  // newer Stripe API versions put the invoice's subscription under parent.subscription_details
+  const renew2 = { id: 'evt_b4', type: 'invoice.paid', data: { object: { billing_reason: 'subscription_cycle', amount_paid: 1000, parent: { type: 'subscription_details', subscription_details: { subscription: 'sub_abc123' } } } } };
+  assert.equal((await stripeCall(env, renew2)).j.result, 'listing bcafe1 +1 month');
 });
 
 test('extendPaid adds from the paid-until date, or from today once it has run out', () => {
