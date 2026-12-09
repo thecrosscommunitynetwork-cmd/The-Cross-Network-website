@@ -5057,6 +5057,18 @@
     "ast_hash": "2f0e771dcf863c1f79f265a869c7844b",
     "semantic_hash": ""
   },
+  "sidequest/clock/deploy.mjs": {
+    "mtime": 1796779244.0320215,
+    "seen": 1796779769.6719475,
+    "ast_hash": "5349e7f851e93ca2a3f2c9cd2175b19b",
+    "semantic_hash": ""
+  },
+  "sidequest/clock/worker.js": {
+    "mtime": 1796779244.0291033,
+    "seen": 1796779769.6719503,
+    "ast_hash": "0591afbc0d712a826a333dbc9aca348e",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
     "mtime": 1796348216.9386766,
     "seen": 1796349035.9302285,
