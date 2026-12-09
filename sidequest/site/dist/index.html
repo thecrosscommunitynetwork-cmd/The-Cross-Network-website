@@ -120,7 +120,7 @@ nav.tabs a[aria-current=page]{color:var(--acc)}
 .pjk{margin:2px 0 0}
 .socto{margin:4px 0 10px}.socbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}.socbar select{min-height:40px}
 .socn{display:inline-block;background:#c8102e;color:#fff;border-radius:99px;padding:2px 9px;font-size:13px;font-weight:700;vertical-align:middle}
-.socnote{display:flex;gap:8px;align-items:baseline;padding:6px 10px;border-radius:10px;margin:4px 0;background:var(--bg);font-size:15px}.smh{margin:18px 0 4px;font-size:1rem}.smgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}.smi{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;font-size:.78rem;min-width:0}.smi img,.smi video{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ddd}.smi div{padding:6px;overflow-wrap:anywhere}.smi .btn{margin-top:4px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.socnote.new{outline:2px solid var(--acc)}.admout{margin:32px 0 8px;padding:18px 0 0;border-top:1px solid var(--line);text-align:center}.admout .btn{min-width:180px}.mbiz{color:#b45309;font-weight:800}.dupp{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.dupp h4{margin:0 0 8px;font-size:15px}.dupg{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:620px){.dupg{grid-template-columns:1fr}}.dupc{background:var(--bg);border-radius:10px;padding:10px;min-width:0;overflow-wrap:anywhere}.dupc b{display:block}.dupc .row{margin-top:8px;flex-wrap:wrap}.dupc.off{opacity:.6}
+.socnote{display:flex;gap:8px;align-items:baseline;padding:6px 10px;border-radius:10px;margin:4px 0;background:var(--bg);font-size:15px}.smh{margin:18px 0 4px;font-size:1rem}.smgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}.smi{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;font-size:.78rem;min-width:0}.smi img,.smi video{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ddd}.smi div{padding:6px;overflow-wrap:anywhere}.smi .btn{margin-top:4px}.smto{display:flex;gap:14px;align-items:flex-end;padding-bottom:10px}#smForm textarea{min-height:110px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.socnote.new{outline:2px solid var(--acc)}.admout{margin:32px 0 8px;padding:18px 0 0;border-top:1px solid var(--line);text-align:center}.admout .btn{min-width:180px}.mbiz{color:#b45309;font-weight:800}.dupp{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.dupp h4{margin:0 0 8px;font-size:15px}.dupg{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:620px){.dupg{grid-template-columns:1fr}}.dupc{background:var(--bg);border-radius:10px;padding:10px;min-width:0;overflow-wrap:anywhere}.dupc b{display:block}.dupc .row{margin-top:8px;flex-wrap:wrap}.dupc.off{opacity:.6}
 .socnote{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.socnote .note{margin-left:auto;white-space:nowrap}#socCard{min-width:0;overflow-wrap:anywhere}
 .socp{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.socp.done{opacity:.75}.socph{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .socph input[type=datetime-local]{min-height:40px;max-width:230px}.socth{display:flex;gap:6px;margin:8px 0;overflow-x:auto}.socth img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
@@ -573,10 +573,16 @@ body.guest #pts{display:none}
     <p class="socbar"><label>Week <select id="socWeek"></select></label> <span id="socState" class="note"></span></p>
     <div id="socList"></div>
     <p class="socbar"><button class="btn" id="socApprove" type="button">✅ Approve this week</button> <button class="btn ghost" id="socPause" type="button">⏸ Pause this week</button> <span class="note" id="socMsg"></span></p>
-    <h4 class="smh">📷 Your photos and drone footage <span class="note">used in the weekly posts and Reels</span></h4>
-    <p class="note">Add pictures or short clips (up to 60 MB each) from places on the map. Each Sunday the new week of posts uses the ones not used yet. Only add footage you're happy to share publicly, with no children who can be identified and no car number plates.</p>
-    <div class="g2"><label>Place <input id="smPlace" maxlength="80" placeholder="e.g. Haigh Hall, Pennington Flash"></label><label>Note (optional) <input id="smNote" maxlength="200" placeholder="e.g. sunrise over the flash, drone"></label></div>
-    <p class="socbar"><label class="btn ghost" for="smFile">➕ Choose photos or videos</label><input id="smFile" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm" multiple class="vh"> <span class="note" id="smMsg"></span></p>
+    <h4 class="smh">📷 Your own photo or video post <span class="note">pick a photo or video, then choose when it goes out</span></h4>
+    <p class="note">Photos become a picture post sized for Instagram and Facebook. A video becomes a Reel, up to 1 minute. Only add footage you're happy to share publicly, with no children who can be identified and no car number plates.</p>
+    <p class="socbar"><label class="btn" for="smFile">➕ Choose photos or a video</label><input id="smFile" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm" multiple class="vh"> <span class="note" id="smMsg"></span></p>
+    <div id="smForm" class="hide">
+      <div id="smStage" class="smgrid"></div>
+      <div class="g2"><label>Place <input id="smPlace" maxlength="80" placeholder="e.g. Haigh Hall, Pennington Flash"></label><label>Note (optional) <input id="smNote" maxlength="200" placeholder="e.g. sunrise over the flash, drone"></label></div>
+      <div class="g2"><label>Date and time it goes out <input id="smWhen" type="datetime-local"></label><span class="smto"><label class="tick"><input type="checkbox" id="smIg" checked> Instagram</label> <label class="tick"><input type="checkbox" id="smFb" checked> Facebook</label></span></div>
+      <div class="g2"><label>Instagram caption<textarea id="smIgT" maxlength="2200"></textarea></label><label>Facebook caption<textarea id="smFbT" maxlength="5000"></textarea></label></div>
+      <p class="socbar"><button class="btn" id="smGo" type="button">✅ Confirm and schedule</button> <button class="btn ghost" id="smKeep" type="button">Save for the weekly posts instead</button> <button class="btn ghost" id="smCancel" type="button">Cancel</button></p>
+    </div>
     <div id="smList" class="smgrid"></div></div>
   <div class="card" id="netCard" style="margin-bottom:16px"><h3>🔴 Network switch <span class="note">the big red button on every site, for signed-in members</span></h3>
     <p class="note">Sites in the order members see them. Tick “Coming soon” to show a site before it opens.</p>
@@ -3428,31 +3434,64 @@ function socSt(p,plat){const r=(p.res||{})[plat]||{},n=plat==='ig'?'Instagram':'
   if(r.st==='fail')return '🔴 '+n+': '+esc(r.err||'failed');
   if(r.err)return '🟠 '+n+': trying again ('+esc(r.err)+')';
   return p.ok?'🕒 '+n+': scheduled':'<span class="note">'+n+': not approved</span>'}
+const socMaking=p=>p.kind==='reel'&&p.make&&!p.video;
 const socBusy=p=>['ig','fb'].some(k=>{const r=(p.res||{})[k]||{};return r.st==='done'||r.st==='wait'});
-// Staff photos and drone clips for the weekly posts (smedia). Photos are resized like other uploads; videos go up in
-// pieces of SM_PART bytes, because the site keeps each stored piece under 2 MB.
-const SM_PART=1900000,SM_VIDEO_MAX=60*1024*1024,SM_PHOTO_PX=2400;let smedia={};
-async function smPhoto(f){const im=new Image(),u=URL.createObjectURL(f);await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});
-  const k=Math.min(1,SM_PHOTO_PX/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k|0;c.height=im.height*k|0;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
-  for(const q of [.88,.8,.7]){const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(b&&b.size<1950000)return (await assets.upload(b)).url}throw new Error('That photo is too big.')}
-async function smVideo(f,show){if(f.size>SM_VIDEO_MAX)throw new Error(f.name+' is over 60 MB. Please trim it.');
+// Staff photos and drone clips (smedia), and the posts staff schedule from them. Photos are fitted whole (never
+// cropped) onto a 4:5 picture for Instagram and Facebook; a video is uploaded as it is, in pieces of SM_PART bytes,
+// and made into a 9:16 Reel of up to a minute by sidequest/marketing/make-reels.mjs, which runs every hour.
+const SM_PART=1900000,SM_VIDEO_MAX=60*1024*1024,SM_W=1080,SM_H=1350,SM_BG='#14181A',SM_PHOTO_LEAD=5*6e4,SM_REEL_LEAD=2*3600e3;
+let smedia={},smFiles=[],smEdited={};
+const smVid=f=>/^video\//.test(f.type);
+const smWeek=ms=>{const d=new Date(ms);d.setHours(0,0,0,0);d.setDate(d.getDate()-d.getDay());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+async function smBlob(c){for(const q of [.9,.82,.72,.6]){const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(b&&b.size<1950000)return b}throw new Error('That photo is too big.')}
+async function smImg(f){const im=new Image(),u=URL.createObjectURL(f);try{await new Promise((ok,no)=>{im.onload=ok;im.onerror=()=>no(new Error(f.name+' couldn’t be opened.'));im.src=u});return im}finally{setTimeout(()=>URL.revokeObjectURL(u),1000)}}
+async function smPostPic(f){const im=await smImg(f),c=document.createElement('canvas');c.width=SM_W;c.height=SM_H;const g=c.getContext('2d');g.fillStyle=SM_BG;g.fillRect(0,0,SM_W,SM_H);
+  const k=Math.min(SM_W/im.width,SM_H/im.height,1e9),w=im.width*k,h=im.height*k;g.drawImage(im,(SM_W-w)/2,(SM_H-h)/2,w,h);return (await assets.upload(await smBlob(c))).url}
+async function smOrigPic(f){const im=await smImg(f),k=Math.min(1,2400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k|0;c.height=im.height*k|0;c.getContext('2d').drawImage(im,0,0,c.width,c.height);return (await assets.upload(await smBlob(c))).url}
+async function smVideo(f,show){if(f.size>SM_VIDEO_MAX)throw new Error(f.name+' is over 60 MB. Please trim it on your phone first.');
   let id='',url='';const n=Math.ceil(f.size/SM_PART);
   for(let k=0;k<n;k++){show(Math.round(k/n*100));const h={'content-type':f.type,'x-magpye':'1','x-part':String(k)};if(id)h['x-file-id']=id;
     const r=await fetch('/api/file',{method:'POST',credentials:'include',headers:h,body:f.slice(k*SM_PART,(k+1)*SM_PART)}),j=await r.json().catch(()=>({}));
     if(!r.ok)throw new Error(j.error||'Upload failed.');id=j.id;url=j.url}
   return url}
-async function smAdd(files){const msg=$('smMsg'),place=$('smPlace').value.trim(),note=$('smNote').value.trim();
-  if(!place){msg.textContent='Type the place first, so the posts can name it.';return}
-  let done=0;for(const f of files){const vid=/^video\//.test(f.type);
-    try{msg.textContent='Uploading '+(done+1)+' of '+files.length+'…';
-      const url=vid?await smVideo(f,pc=>{msg.textContent='Uploading '+f.name+': '+pc+'%'}):await smPhoto(f);
-      const id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d={url,kind:vid?'video':'photo',place,note,t:Date.now(),by:uid||'',used:[]};
-      await db.doc('smedia/'+id).set(d);smedia[id]=Object.assign({id},d);done++}
-    catch(e){msg.textContent='Couldn’t upload '+f.name+': '+(e.message||'please try again');renderSm();return}}
-  msg.textContent=done+' added. They’ll be used in the next week of posts.';renderSm()}
+function smCaps(){const pl=$('smPlace').value.trim()||'…',no=$('smNote').value.trim(),head='📍 '+pl+(no?' – '+no:'');
+  if(!smEdited.ig)$('smIgT').value=head+'\n\nFind it, and many more hidden places, on the Magpye Map. Free to join.\n\n🔗 themagpyemap.co.uk (link in bio)\n\n#MagpyeMap #Wigan #HiddenGems #NorthWestEngland #ExploreLancashire';
+  if(!smEdited.fb)$('smFbT').value=head+'\n\nFind it, and many more hidden places, on the Magpye Map. Free to join 👉 https://themagpyemap.co.uk/#join\n\n#MagpyeMap #Wigan #HiddenGems'}
+function smStage(files){const vids=files.filter(smVid);
+  if(vids.length&&vids.length!==files.length){$('smMsg').textContent='Choose either photos or one video, not both.';return}
+  if(vids.length>1){$('smMsg').textContent='Choose one video at a time.';return}
+  if(files.length>10){$('smMsg').textContent='Up to 10 photos in one post.';return}
+  smFiles=files;smEdited={};$('smMsg').textContent='';
+  $('smStage').innerHTML=files.map(f=>{const u=URL.createObjectURL(f);return '<div class="smi">'+(smVid(f)?'<video src="'+u+'" muted controls preload="metadata"></video>':'<img src="'+u+'" alt="">')+'<div>'+esc(f.name)+'</div></div>'}).join('');
+  const t=new Date(Date.now()+(vids.length?SM_REEL_LEAD+36e5:864e5));t.setMinutes(t.getMinutes()<30?30:60,0,0);$('smWhen').value=socLocal(t.getTime());
+  $('smForm').classList.remove('hide');smCaps();$('smPlace').focus()}
+function smClear(){smFiles=[];$('smStage').innerHTML='';$('smForm').classList.add('hide');['smPlace','smNote'].forEach(i=>$(i).value='')}
+async function smSave(schedule){const msg=$('smMsg'),place=$('smPlace').value.trim(),note=$('smNote').value.trim(),files=smFiles,vid=files.some(smVid);
+  if(!files.length){msg.textContent='Choose a photo or video first.';return}
+  if(!place){msg.textContent='Type the place, so the post can name it.';$('smPlace').focus();return}
+  const when=new Date($('smWhen').value).getTime(),on={ig:$('smIg').checked,fb:$('smFb').checked};
+  if(schedule){
+    if(!(when>0)){msg.textContent='Choose the date and time it goes out.';return}
+    if(when<Date.now()+(vid?SM_REEL_LEAD:SM_PHOTO_LEAD)){msg.textContent=vid?'Choose a time at least 2 hours from now, so there’s time to make the Reel.':'Choose a time a few minutes from now or later.';return}
+    if(!on.ig&&!on.fb){msg.textContent='Tick Instagram, Facebook or both.';return}
+    if(!confirm('Schedule this '+(vid?'Reel':'post')+' for '+socWhen(when)+' on '+[on.ig&&'Instagram',on.fb&&'Facebook'].filter(Boolean).join(' and ')+'? It goes out on its own at that time, to The Cross Community Network only.'))return}
+  $('smGo').disabled=$('smKeep').disabled=true;
+  try{const pid='u'+Date.now().toString(36),week=schedule?smWeek(when):'',media=[],pics=[];
+    for(const [i,f] of files.entries()){msg.textContent='Uploading '+(i+1)+' of '+files.length+'…';
+      const url=smVid(f)?await smVideo(f,pc=>{msg.textContent='Uploading the video: '+pc+'%'}):await smOrigPic(f);
+      if(schedule&&!smVid(f))pics.push(await smPostPic(f));
+      const id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d={url,kind:smVid(f)?'video':'photo',place,note,t:Date.now(),by:uid||'',used:week?[week]:[]};
+      await db.doc('smedia/'+id).set(d);smedia[id]=Object.assign({id},d);media.push(url)}
+    if(schedule){const d={week,when,kind:vid?'reel':'post',title:place,ig:$('smIgT').value.slice(0,2200),fb:$('smFbT').value.slice(0,5000),images:pics,video:'',cover:'',on,ok:true,okAt:Date.now(),okBy:uid||'',own:true};
+      if(vid)d.make={src:media[0],place,note};
+      await db.doc('spost/'+pid).set(d);spost[pid]=Object.assign({id:pid},d);socWk=week;renderSoc(true)}
+    msg.textContent=!schedule?'Saved. The weekly posts will use '+(files.length>1?'them':'it')+'.':vid?'Scheduled for '+socWhen(when)+'. The Reel is being made and will show as ready within about an hour.':'Scheduled for '+socWhen(when)+'. It’s in the list above.';
+    smClear();renderSm()}
+  catch(e){msg.textContent='Couldn’t finish: '+(e.message||'please try again')}
+  finally{$('smGo').disabled=$('smKeep').disabled=false}}
 function renderSm(){const box=$('smList');if(!box)return;const all=Object.values(smedia).sort((a,b)=>b.t-a.t);
   box.innerHTML=all.map(m=>'<div class="smi" data-sm="'+esc(m.id)+'">'+(m.kind==='video'?'<video src="'+esc(m.url)+'" muted preload="metadata" controls></video>':'<img src="'+esc(m.url)+'" alt="'+esc(m.place)+'" loading="lazy">')
-    +'<div><b>'+esc(m.place)+'</b>'+(m.note?'<br>'+esc(m.note):'')+'<br><span class="note">'+((m.used||[]).length?'Used: week of '+esc(m.used.join(', ')):'Not used yet')+'</span><br><button class="btn sm ghost" type="button" data-smdel>Remove</button></div></div>').join('')||'<p class="note">Nothing added yet.</p>'}
+    +'<div><b>'+esc(m.place)+'</b>'+(m.note?'<br>'+esc(m.note):'')+'<br><span class="note">'+((m.used||[]).length?'Used: week of '+esc(m.used.join(', ')):'Not used yet')+'</span><br><button class="btn sm ghost" type="button" data-smdel>Remove</button></div></div>').join('')}
 function renderSoc(force){const box=$('socList');if(!box)return;
   const notes=Object.values(snote).sort((a,b)=>b.t-a.t),fresh=notes.filter(n=>n.t>socSeen).length;
   $('socNew').textContent=fresh+' new';$('socNew').classList.toggle('hide',!fresh);
@@ -3471,7 +3510,7 @@ function renderSoc(force){const box=$('socList');if(!box)return;
       +(busy?'':' <button class="btn sm ghost" type="button" data-socdel>Remove</button>')+'</div>'
       +(imgs.length?'<div class="socth">'+imgs.map(u=>'<img src="'+esc(u)+'" alt="" loading="lazy">').join('')+(p.kind==='reel'&&p.video?' <a class="note" href="'+esc(p.video)+'" target="_blank" rel="noopener">▶ Watch the video</a>':'')+'</div>':'')
       +'<div class="g2"><label>Instagram caption<textarea data-sf="igt"'+dis+'>'+esc(p.ig||'')+'</textarea></label><label>Facebook caption<textarea data-sf="fbt"'+dis+'>'+esc(p.fb||'')+'</textarea></label></div>'
-      +'<div class="socst">'+socSt(p,'ig')+socSt(p,'fb')+'</div></div>'}).join('')}
+      +'<div class="socst">'+(socMaking(p)?(p.make.err?'🔴 The Reel couldn’t be made: '+esc(p.make.err):'🎬 Being made into a Reel. Ready within about an hour.'):socSt(p,'ig')+socSt(p,'fb'))+'</div></div>'}).join('')}
 async function socSave(id,ch){const p=spost[id];if(!p)return;const d=Object.assign({},p,ch);delete d.id;
   try{await db.doc('spost/'+id).set(d);spost[id]=Object.assign({id},d);$('socMsg').textContent='Saved'}catch(e){$('socMsg').textContent='Couldn’t save. Please try again.'}}
 async function socAll(ok){const list=Object.values(spost).filter(p=>p.week===socWk&&!socBusy(p));if(!list.length)return;
@@ -3480,7 +3519,10 @@ async function socAll(ok){const list=Object.values(spost).filter(p=>p.week===soc
   for(const p of list)await socSave(p.id,{ok:!!ok,okAt:Date.now(),okBy:uid||''});
   $('socMsg').textContent=ok?'Approved. Each post goes out at its time.':'Paused. Nothing more from this week will be posted.';renderSoc(true)}
 if($('socCard')){
-  $('smFile').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)smAdd(fs)});
+  $('smFile').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)smStage(fs)});
+  ['smPlace','smNote'].forEach(i=>$(i).addEventListener('input',smCaps));
+  $('smIgT').addEventListener('input',()=>{smEdited.ig=true});$('smFbT').addEventListener('input',()=>{smEdited.fb=true});
+  $('smGo').addEventListener('click',()=>smSave(true));$('smKeep').addEventListener('click',()=>smSave(false));$('smCancel').addEventListener('click',()=>{smClear();$('smMsg').textContent=''});
   $('smList').addEventListener('click',e=>{if(!e.target.hasAttribute('data-smdel'))return;const id=e.target.closest('[data-sm]').dataset.sm;
     if(!confirm('Remove this from your photos and footage? Posts already made with it keep it.'))return;db.doc('smedia/'+id).delete().then(()=>{delete smedia[id];renderSm()}).catch(()=>{$('smMsg').textContent='Couldn’t remove it.'})});
   $('socWeek').addEventListener('change',e=>{socWk=e.target.value;renderSoc(true)});

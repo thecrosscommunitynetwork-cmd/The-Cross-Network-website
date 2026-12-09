@@ -1347,7 +1347,9 @@ export async function socialSweep(env, now = Date.now()) {
     .bind(now - SOC_LATE_MS, now).all();
   let did = 0;
   for (const row of results || []) {
-    const s = JSON.parse(row.data || '{}'), bad = socCheck(s);
+    const s = JSON.parse(row.data || '{}');
+    if (s.make && !s.video) continue; // a staff video still being made into a Reel (marketing/make-reels.mjs)
+    const bad = socCheck(s);
     const on = { ig: s.on?.ig !== false, fb: s.on?.fb !== false };
     if (bad) {
       if (!s.res?.check) { await putDoc(env, row.path, JSON.stringify({ ...s, res: { ...(s.res || {}), check: bad } }), false, 'social'); await socNote(env, row.path.slice(6), 'all', false, s, 'Not posted: ' + bad); }
