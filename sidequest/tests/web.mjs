@@ -288,6 +288,7 @@ try {
         await put('snote/w0-ig', { t: Date.now(), plat: 'ig', ok: true, title: 'Earlier post', msg: 'Posted on Instagram', link: 'https://www.instagram.com/p/x/' });
       });
       await a.reload(); await a.waitForTimeout(1500);
+      log('admin-sign-out-at-bottom', await a.evaluate(() => { const pg = document.querySelector('#v-admin .page'), o = pg && pg.querySelector('.admout'); return !!o && pg.lastElementChild === o && !!o.querySelector('[data-wsignout]'); }));
       // duplicate tracker: two copies of the same place show up on the dashboard
       await a.evaluate(async () => {
         const put = (p, d) => fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p, d }) });
