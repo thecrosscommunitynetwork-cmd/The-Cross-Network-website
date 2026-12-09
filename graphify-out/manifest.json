@@ -3083,6 +3083,18 @@
     "ast_hash": "854c8933a4a1980237c88ec2b93d43c3",
     "semantic_hash": ""
   },
+  ".claude/skills/awesome-python/SKILL.md": {
+    "mtime": 1796855119.6616294,
+    "seen": 1796855122.2912073,
+    "ast_hash": "1bcd5b24f734f6dddfa79445131e10c5",
+    "semantic_hash": ""
+  },
+  ".claude/skills/awesome-python/references/awesome-python.md": {
+    "mtime": 1796855119.6569183,
+    "seen": 1796855122.2912095,
+    "ast_hash": "6a9a89fa7a740d60669fd4c7fb97e47d",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
     "mtime": 1796854800.502056,
     "seen": 1796854824.118447,
