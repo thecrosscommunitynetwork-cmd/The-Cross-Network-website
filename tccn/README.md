@@ -34,8 +34,8 @@ giving https://tccn-preview.wigan-side-quest.pages.dev). Every address except th
 
 ## Going live (later)
 
-1. Create a Cloudflare Pages project for the site (for example `thecrossnetwork`).
-2. Deploy with `PAGES_PROJECT=thecrossnetwork PAGES_BRANCH=main`.
+1. Done (9 Dec 2026): the Cloudflare Pages project `thecrossnetwork` exists (https://thecrossnetwork.pages.dev).
+2. Deploy the live site with `PAGES_PROJECT=thecrossnetwork PAGES_BRANCH=main`.
 3. Move the domain's DNS to Cloudflare and add thecrossnetwork.co.uk as the project's custom domain.
 
 Old Lovable addresses (`/blog`, `/services`, `/inspections`, `/funding` and so on) redirect to their new pages,
