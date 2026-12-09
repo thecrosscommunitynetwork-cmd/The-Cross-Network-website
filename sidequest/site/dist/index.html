@@ -120,7 +120,7 @@ nav.tabs a[aria-current=page]{color:var(--acc)}
 .pjk{margin:2px 0 0}
 .socto{margin:4px 0 10px}.socbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}.socbar select{min-height:40px}
 .socn{display:inline-block;background:#c8102e;color:#fff;border-radius:99px;padding:2px 9px;font-size:13px;font-weight:700;vertical-align:middle}
-.socnote{display:flex;gap:8px;align-items:baseline;padding:6px 10px;border-radius:10px;margin:4px 0;background:var(--bg);font-size:15px}.socnote.new{outline:2px solid var(--acc)}.socnote .note{margin-left:auto;white-space:nowrap}
+.socnote{display:flex;gap:8px;align-items:baseline;padding:6px 10px;border-radius:10px;margin:4px 0;background:var(--bg);font-size:15px}.socnote.new{outline:2px solid var(--acc)}.socnote{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.socnote .note{margin-left:auto;white-space:nowrap}#socCard{min-width:0;overflow-wrap:anywhere}
 .socp{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.socp.done{opacity:.75}.socph{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .socph input[type=datetime-local]{min-height:40px;max-width:230px}.socth{display:flex;gap:6px;margin:8px 0;overflow-x:auto}.socth img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
 .socp textarea{width:100%;min-height:84px;font:inherit;font-size:15px}.socp .g2{gap:10px}.socst{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:15px}
@@ -166,6 +166,10 @@ nav.tabs a.lk{opacity:.42}nav.tabs a.lk::after,.menu a.lk div::after{content:'�
 .ddo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:500;text-align:left;cursor:pointer}
 .ddo small{font-size:13px;font-weight:400;color:var(--mut)}.ddo:hover,.ddo:focus-visible{background:var(--sf);outline:none}.ddo[aria-selected=true]{background:color-mix(in srgb,var(--acc) 10%,transparent)}.ddo[aria-selected=true] span{color:var(--acc);font-weight:700}
 @media (prefers-reduced-motion:reduce){.dd svg{transition:none}}
+/* Visitors who haven't joined (website): Map, What's on, More, then the red switch, then Explore and Heritage greyed. No Compete, no report button. */
+body.guest #pubTabs a[href="#map"]{order:1}body.guest #pubTabs a[href="#whatson"]{order:2}body.guest #pubTabs a[href="#more"]{order:3}body.guest #pubTabs #netSw{order:4}body.guest #pubTabs a[href="#explore"]{order:5}body.guest #pubTabs a[href="#heritage"]{order:6}body.guest #pubTabs a[href="#compete"]{display:none}body.guest #probBtn{display:none!important}
+#signBtn.pulse{animation:signp 2.6s ease-in-out infinite}@keyframes signp{0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,0)}50%{box-shadow:0 0 0 8px rgba(200,16,46,.28);transform:scale(1.06)}}@media(prefers-reduced-motion:reduce){#signBtn.pulse{animation:none;outline:3px solid #c8102e;outline-offset:2px}}
+.vopt.lk,.lcols button.lk{opacity:.45}.vopt.lk .vt b::after,.lcols button.lk::after{content:' 🔒'}
 #mapBox{position:absolute;inset:0;overflow:hidden;touch-action:none;background:var(--land);cursor:grab}
 #mapBox.placing{cursor:crosshair}
 #mapSvg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -978,6 +982,10 @@ const QUEST=[
 const LOCK_DEF=['heritage','mining','camp','gems'];
 // Dec 2026: public art, parks and memorials were made free for everyone. Older saved lists (before lockedV 2) drop them; later admin choices are kept.
 const FREE_V2=['art','nature','memorial'];
+// Visitors who haven't joined see these as members-only too (joining is free).
+const GUEST_LOCK=['memorial','community','nature'];
+const GUEST_HINT_MS=3*60e3;
+function wGuest(){return !!(WEB&&!WEB.signedIn&&!isAdmin)}
 const POIS=[
  {id:'trencherfield',addr:'Wigan Pier Quarter, Wigan',name:'Trencherfield Mill',lat:53.5421,lng:-2.6440,cat:'heritage',il:'mill',about:'A cotton spinning mill built in 1907. Its giant steam engine, which once drove the whole mill, has been restored.',site:'https://www.wigan.gov.uk/resident/museums-archives/trencherfield-mill-engine.aspx'},
  {id:'locks',addr:'Leeds and Liverpool Canal towpath, Wigan',name:'Wigan Lock Flight',lat:53.5508,lng:-2.6125,cat:'heritage',il:'canal',about:'Twenty-one locks lift the Leeds and Liverpool Canal about 200 feet out of Wigan. A good towpath walk.'},
@@ -1695,7 +1703,7 @@ let db=null,user=null,uid=null,assets=null,isAdmin=false;
 let comps=[],posts=[],jobs=[],reviews={},inbox=[],placeFix={},board=[],extra=[],allSubs=[];
 let biz=[],myBiz=[],allBizApps=[],rxAll={},myRx={},myFlags=[],allFlags=[],fres={},myMsgs=[],allMsgs={},myReplies=[],allReplies={},attach={},allNotes={},allTrust={},trustReq={},recs={},hLayers={},hRaw={},hPlaces=[],hAcc={},hReq={},myHAcc=null,myHReq=null,myTrust=null,profLoaded=false,boardP='m',suspended=null,suspMap={},memFocus=null,storyIdx=-1;
 const layers={osm:true,quest:true,heritage:true,nature:true,museum:true,community:true,memorial:true,mining:true,art:true,views:true,camp:true,gems:true,photos:true,jobs:true,biz:true,pies:true};
-let isMember=false,allMemb={};const lockedCats=()=>Array.isArray(CONTENT.locked)?CONTENT.locked.filter(k=>CATS[k]&&((CONTENT.lockedV||0)>=2||!FREE_V2.includes(k))):LOCK_DEF,isLocked=k=>lockedCats().includes(k);
+let isMember=false,allMemb={};const lockedCats=()=>Array.isArray(CONTENT.locked)?CONTENT.locked.filter(k=>CATS[k]&&((CONTENT.lockedV||0)>=2||!FREE_V2.includes(k))):LOCK_DEF,isLocked=k=>lockedCats().includes(k)||(wGuest()&&GUEST_LOCK.includes(k));
 // Access tiers. guest: not joined yet (business directory, What's on, business pins). free: joined (plus basic map places and any areas the admin opens).
 // member: paid (everything). staff: admins and moderators (everything, and can't be suspended).
 let isOwner=false,ready=false,myMem=null,myProf=null,allMem={},allProf={},staff={},events=[];
@@ -1986,9 +1994,9 @@ $('all').onclick=()=>{if(region){fitRegion();closePeek();drawMap();return}const 
 function drawViewBtn(){const b=$('viewBtn');if(!b)return;b.setAttribute('aria-pressed',String(region));b.setAttribute('aria-expanded',String(!$('viewMenu').classList.contains('hide')));b.title=region?'Change map area':'See other areas: North West, Northern England, West Midlands, Wales, Scotland and London';b.innerHTML=region?'🗺️ '+esc(MAPS[vKey].n)+' <span class="vs">▾</span>':'📍 Local <span class="vs">· Regions ▾</span>'}
 const viewCount=k=>{const v=MAPS[k];return POIS.filter(p=>p.rg&&(!v.rg||v.rg.includes(p.rg))).length};
 function drawViewMenu(){const row=(k,ic,n,d,c)=>'<button type="button" class="vopt'+(vKey===k?' on':'')+'" role="menuitemradio" aria-checked="'+(vKey===k)+'" data-view="'+k+'"><span class="vi">'+ic+'</span><span class="vt"><b>'+esc(n)+'</b><small>'+esc(d)+'</small></span>'+(c?'<span class="ct">'+c+'</span>':'')+'</button>';
-  $('viewMenu').innerHTML='<div class="lhead"><b>Choose a map area</b></div>'+row('local','📍','Local','Wigan borough and the quest sites','')+Object.keys(MAPS).map(k=>row(k,k==='gb'?'🇬🇧':'🗺️',MAPS[k].n,MAPS[k].d,viewCount(k))).join('')+'<p class="note lmore">Numbers are places on the map. Members also see heritage, hidden gems and camping.</p>'}
+  $('viewMenu').innerHTML='<div class="lhead"><b>Choose a map area</b></div>'+row('local','📍','Local','Wigan borough and the quest sites','')+Object.keys(MAPS).map(k=>row(k,k==='gb'?'🇬🇧':'🗺️',MAPS[k].n,MAPS[k].d,viewCount(k))).join('')+'<p class="note lmore">'+(wGuest()?'Join free to open the other map areas.':'Numbers are places on the map. Members also see heritage, hidden gems and camping.')+'</p>';if(wGuest())$('viewMenu').querySelectorAll('.vopt:not([data-view="local"])').forEach(b=>{b.classList.add('lk');b.setAttribute('aria-disabled','true')})}
 function viewMenu(open){const m=$('viewMenu');if(open){drawViewMenu();m.classList.remove('hide');$('lyrPanel').classList.add('hide');$('lyrBtn').setAttribute('aria-expanded','false');const f=m.querySelector('.vopt.on')||m.querySelector('.vopt');if(f)f.focus()}else m.classList.add('hide');drawViewBtn()}
-function setView(k){vKey=MAPS[k]?k:'local';region=vKey!=='local';try{localStorage.setItem('mm-view',vKey)}catch(e){}if(region)fitRegion();else if(S.me){sc=.55;flyTo(S.me.lat,S.me.lng)}else{fitted=false}closePeek();viewMenu(false);drawMap()}
+function setView(k){if(k!=='local'&&MAPS[k]&&wGuest()){viewMenu(false);openSignIn();return}vKey=MAPS[k]?k:'local';region=vKey!=='local';try{localStorage.setItem('mm-view',vKey)}catch(e){}if(region)fitRegion();else if(S.me){sc=.55;flyTo(S.me.lat,S.me.lng)}else{fitted=false}closePeek();viewMenu(false);drawMap()}
 function setRegion(on){setView(on?(vKey!=='local'?vKey:'nw'):'local')}
 $('viewBtn').onclick=e=>{e.stopPropagation();viewMenu($('viewMenu').classList.contains('hide'))};
 $('viewMenu').onclick=e=>{const b=e.target.closest('[data-view]');if(b)setView(b.dataset.view)};
@@ -2026,7 +2034,7 @@ function drawChips(){const places=LYR[0][1],free=places.filter(k=>!isLocked(k)),
   const rows=lyrGroup('Free for everyone',free,'free')+lyrGroup('⭐ Members only',mem,'mem',memHead)+lyrGroup('More on the map',LYR[1][1].concat(LYR[2][1]),'more')+(hk.length?lyrGroup('🔐 Hidden layers',hk,'hid','<span class="lbadge ok">Approved access</span>'):'');
   const on=Object.keys(layers).filter(k=>layers[k]&&(!CATS[k]||canSee(k))).length;$('lyrN').textContent=on+' on';
   const admOpen=!!document.querySelector('#lyrPanel details.ladm[open]');const adm=isAdmin?'<details class="ladm"'+(admOpen?' open':'')+'><summary>Admin: choose members-only layers</summary><p class="note">Tick a layer to put it behind membership. It moves to the members-only group.</p><div class="lgrid">'+places.filter(k=>CATS[k]&&(lyrCount(k)||k==='community')).map(k=>'<label class="lchk"><input type="checkbox" data-lock="'+k+'"'+(isLocked(k)?' checked':'')+'> '+esc(CATS[k].n)+'</label>').join('')+'</div><p class="msg" id="lyrMsg"></p></details>':'';
-  drawColChip();const colRow='<section class="lgrp lcolg"><div class="lgh"><h4>🧭 Discovery collections</h4></div><p class="note" style="margin:0 0 6px">Show only the places on one themed trail.</p><div class="lcols" role="radiogroup" aria-label="Discovery collections"><button type="button" role="radio" aria-checked="'+(!colF)+'" data-col="">All places</button>'+Object.keys(COLS).map(k=>'<button type="button" role="radio" aria-checked="'+(colF===k)+'" data-col="'+k+'" title="'+esc(COLS[k].d)+'">'+COLS[k].ic+' '+esc(COLS[k].n)+'<span class="ct">'+colCount(k)+'</span></button>').join('')+'</div></section>';
+  drawColChip();const colRow='<section class="lgrp lcolg"><div class="lgh"><h4>🧭 Discovery collections</h4></div><p class="note" style="margin:0 0 6px">'+(wGuest()?'Members only. Join free to follow a themed trail.':'Show only the places on one themed trail.')+'</p><div class="lcols" role="radiogroup" aria-label="Discovery collections"><button type="button" role="radio" aria-checked="'+(!colF)+'" data-col="">All places</button>'+Object.keys(COLS).map(k=>'<button type="button" role="radio" aria-checked="'+(colF===k)+'" data-col="'+k+'"'+(wGuest()?' class="lk" title="Members only. Joining is free."':' title="'+esc(COLS[k].d)+'"')+'>'+COLS[k].ic+' '+esc(COLS[k].n)+'<span class="ct">'+colCount(k)+'</span></button>').join('')+'</div></section>';
   $('lyrPanel').innerHTML='<div class="lyrtop"><b>Show on the map</b><span><button type="button" class="btn sm ghost" data-lall="1">All</button> <button type="button" class="btn sm ghost" data-lall="0">None</button></span></div>'+colRow+rows+
    (!memOn&&mem.length?'<p class="note lmore">Members see '+mem.length+' more layer'+(mem.length>1?'s':'')+', including '+mem.slice(0,3).map(k=>CATS[k].n.toLowerCase()).join(', ')+'. <a href="#join">Become a member</a></p>':'')+adm+hidAskHtml()}
 $('lyrBtn').onclick=()=>{const o=$('lyrPanel').classList.toggle('hide');$('lyrBtn').setAttribute('aria-expanded',String(!o));if(!o)drawChips()};
@@ -2036,7 +2044,7 @@ $('lyrPanel').onchange=async e=>{const t=e.target;if(t.dataset.layer){layers[t.d
   if(t.dataset.lock&&isAdmin&&db){const cur=lockedCats().filter(k=>k!==t.dataset.lock),nx=t.checked?cur.concat(t.dataset.lock):cur;try{await db.doc('content/site').set(Object.assign({},CONTENT,{locked:nx,lockedV:2,t:Date.now()}));CONTENT=Object.assign({},CONTENT,{locked:nx,lockedV:2});drawChips();renderExplore()}catch(err){const m=$('lyrMsg');if(m){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}}}};
 const colCount=k=>POIS.filter(p=>colsOf(p).includes(k)).length;
 function drawColChip(){const c=$('colChip');if(!c)return;c.classList.toggle('hide',!colF);c.innerHTML=colF?COLS[colF].ic+'<span class="cn"> '+esc(COLS[colF].n)+'</span> <span aria-hidden="true">✕</span>':'';c.title=colF?COLS[colF].n+': tap to show all places':'';c.setAttribute('aria-label',colF?'Showing '+COLS[colF].n+'. Show all places':'')}
-function setCol(k){colF=COLS[k]?k:'';try{localStorage.setItem('mm-col',colF)}catch(e){}drawColChip();if(!$('lyrPanel').classList.contains('hide'))drawChips();drawMap()}
+function setCol(k){if(k&&wGuest()){openSignIn();return}colF=COLS[k]?k:'';try{localStorage.setItem('mm-col',colF)}catch(e){}drawColChip();if(!$('lyrPanel').classList.contains('hide'))drawChips();drawMap()}
 $('colChip').onclick=()=>setCol('');
 $('lyrPanel').onclick=e=>{const cb=e.target.closest('[data-col]');if(cb){setCol(cb.dataset.col);const f=$('lyrPanel').querySelector('[data-col="'+colF+'"]');if(f)f.focus();return}const b=e.target.closest('[data-lall]');if(!b)return;const v=b.dataset.lall==='1';Object.keys(layers).forEach(k=>layers[k]=v);S.lyr=Object.assign({},layers);saveLocal();drawChips();drawMap()};
 
@@ -2626,7 +2634,7 @@ $('rpGo').onclick=async()=>{const m=$('rpM'),text=$('rpT').value.trim(),img=atta
   try{myReplies=await pushMsg('reply',uid,{text:text.slice(0,MSG_LEN),img:safeUrl(img),t:Date.now()},myReplies);$('rpT').value='';clearAtt('rpF');m.textContent='Sent. The team will reply here.';m.className='msg ok';renderMe()}
   catch(e){m.textContent='Couldn\'t send: '+(e.code||'error');m.className='msg bad'}};
 $('homeLink').onclick=e=>{e.preventDefault();try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}location.reload()};
-if(WEB)Promise.resolve(WEB.ready).then(()=>{if(WEB.signedIn)return;document.body.classList.add('guest');const b=$('signBtn');b.classList.remove('hide');b.onclick=()=>openSignIn();fitHeader();
+if(WEB)Promise.resolve(WEB.ready).then(()=>{if(WEB.signedIn)return;document.body.classList.add('guest');const b=$('signBtn');b.classList.remove('hide');b.onclick=()=>openSignIn();if(colF){colF='';drawColChip()}if(vKey!=='local')setView('local');paintLocks();setTimeout(()=>{if(!WEB.signedIn){b.classList.add('pulse');b.title='It\'s FREE to join'}},GUEST_HINT_MS);fitHeader();
   if(WEB.waitingForCode){if(location.hash!=='#me'&&location.hash!=='#gate')openSignIn();else setTimeout(()=>{const c=$('wCode');if(c&&!c.value)c.focus()},0);return}
   let seen=null;try{seen=sessionStorage.getItem('mm-welcome')}catch(e){}if(!seen&&!/^#at-/.test(location.hash))showWelcome()});
 function fitHeader(){const xs=['pts','bellBtn','probBtn','modeBtn','signBtn'].map($).filter(el=>el&&el.offsetParent).map(el=>el.getBoundingClientRect().left),hr=document.querySelector('header').getBoundingClientRect().right;if(xs.length)document.documentElement.style.setProperty('--hr',Math.round(hr-Math.min(...xs)+12)+'px')}
