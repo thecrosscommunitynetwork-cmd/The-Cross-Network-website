@@ -61,6 +61,8 @@ const RULES = {
   inset: ['admin', 'admin'],
   // weekly social posts (spost/<id>) staff approve in the admin panel, and the notices the site leaves after posting
   spost: ['admin', 'admin'], snote: ['admin', 'admin'],
+  // smedia/<id>: photos and drone clips staff upload for the weekly posts ({url, kind, place, note, t, used:[weeks]})
+  smedia: ['admin', 'admin'],
 };
 const RANK = { view: 0, interact: 1, granted: 1.5, admin: 2, owner: 3 };
 const PATH_RE = /^([a-z]+)\/([A-Za-z0-9_.-]{1,100})$/;
@@ -592,6 +594,7 @@ async function writeDoc(env, me, body, del) {
 async function upload(req, env, me) {
   if (!me) return fail(401, 'Sign in first.');
   const type = (req.headers.get('content-type') || '').split(';')[0];
+  if (me.admin && VIDEO_TYPE.test(type)) return uploadVideo(req, env, me, type);
   if (!/^image\/(jpeg|png|webp|gif)$/.test(type)) return fail(415, 'Only photos can be uploaded.');
   if (!await limit(env.DB, 'up:' + me.id, 30, 3600e3)) return fail(429, 'Too many photos this hour. Please try later.');
   const buf = new Uint8Array(await req.arrayBuffer());
@@ -602,6 +605,28 @@ async function upload(req, env, me) {
   const id = 'f' + rand(12).replace(/[-_]/g, 'x');
   await env.DB.prepare('INSERT INTO files(id,owner,type,data,created_at) VALUES(?1,?2,?3,?4,?5)').bind(id, me.id, type, clean, Date.now()).run();
   return json({ ok: true, id, url: '/api/file/' + id });
+}
+
+// Staff can upload videos (drone footage for the social posts) in pieces of up to MAX_FILE each. The first piece
+// creates the file; each later piece sends the file's id in x-file-id and its number (1, 2, …) in x-part.
+// getFile joins the pieces back together. VIDEO_PARTS pieces of 2 MB make the 60 MB limit.
+const VIDEO_TYPE = /^video\/(mp4|quicktime|webm)$/, VIDEO_PARTS = 30, FILE_ID = /^f[A-Za-z0-9]{10,20}$/;
+async function uploadVideo(req, env, me, type) {
+  if (!await limit(env.DB, 'upv:' + me.id, 600, 3600e3)) return fail(429, 'Too many uploads this hour. Please try later.');
+  const buf = new Uint8Array(await req.arrayBuffer());
+  if (!buf.length || buf.length > MAX_FILE) return fail(413, 'That piece is too big.');
+  const part = Number(req.headers.get('x-part') || 0), fid = req.headers.get('x-file-id') || '';
+  if (!part) {
+    const id = 'f' + rand(12).replace(/[-_]/g, 'x');
+    await env.DB.prepare('INSERT INTO files(id,owner,type,data,created_at) VALUES(?1,?2,?3,?4,?5)').bind(id, me.id, type, buf, Date.now()).run();
+    return json({ ok: true, id, url: '/api/file/' + id });
+  }
+  if (!Number.isInteger(part) || part < 1 || part >= VIDEO_PARTS || !FILE_ID.test(fid)) return fail(400, 'That video piece is not valid.');
+  const head = await env.DB.prepare('SELECT owner, type FROM files WHERE id=?1').bind(fid).first();
+  if (!head || head.owner !== me.id || head.type !== type) return fail(404, 'That upload was not found.');
+  await env.DB.prepare('INSERT OR REPLACE INTO files(id,owner,type,data,created_at) VALUES(?1,?2,?3,?4,?5)')
+    .bind(fid + '.' + String(part).padStart(3, '0'), me.id, type, buf, Date.now()).run();
+  return json({ ok: true, id: fid, url: '/api/file/' + fid });
 }
 
 async function getFile(env, id) {

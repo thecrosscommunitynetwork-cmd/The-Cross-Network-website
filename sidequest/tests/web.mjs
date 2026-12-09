@@ -319,6 +319,12 @@ try {
       log('social-pause', /Not approved yet/.test(await a.textContent('#socState')));
       await a.click('#socSeenBtn'); await a.waitForTimeout(300);
       log('social-mark-seen', !(await a.isVisible('#socNew')));
+      // staff photos and drone footage for the weekly posts
+      await a.setInputFiles('#smFile', new URL('./photo.jpg', import.meta.url).pathname); await a.waitForTimeout(500);
+      log('social-media-needs-place', /Type the place first/.test(await a.textContent('#smMsg')));
+      await a.fill('#smPlace', 'Haigh Hall'); await a.setInputFiles('#smFile', new URL('./photo.jpg', import.meta.url).pathname); await a.waitForTimeout(2500);
+      { const sm = await a.evaluate(async () => (await (await fetch('/api/sync?since=0')).json()).docs.filter(x => x.p.startsWith('smedia/')).map(x => x.d));
+        log('social-media-uploaded', sm.length === 1 && sm[0].place === 'Haigh Hall' && sm[0].kind === 'photo' && /^\/api\/file\/f/.test(sm[0].url) && /Not used yet/.test(await a.textContent('#smList')), JSON.stringify(sm).slice(0, 200) + ' ' + await a.textContent('#smMsg')); }
       // on a phone: pages only scroll up and down, keep their size, and photos can't be saved by press-and-hold
       await a.setViewportSize({ width: 360, height: 760 });
       const wideViews = [];

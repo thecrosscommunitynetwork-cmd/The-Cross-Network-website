@@ -120,7 +120,7 @@ nav.tabs a[aria-current=page]{color:var(--acc)}
 .pjk{margin:2px 0 0}
 .socto{margin:4px 0 10px}.socbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}.socbar select{min-height:40px}
 .socn{display:inline-block;background:#c8102e;color:#fff;border-radius:99px;padding:2px 9px;font-size:13px;font-weight:700;vertical-align:middle}
-.socnote{display:flex;gap:8px;align-items:baseline;padding:6px 10px;border-radius:10px;margin:4px 0;background:var(--bg);font-size:15px}.socnote.new{outline:2px solid var(--acc)}.admout{margin:32px 0 8px;padding:18px 0 0;border-top:1px solid var(--line);text-align:center}.admout .btn{min-width:180px}.mbiz{color:#b45309;font-weight:800}.dupp{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.dupp h4{margin:0 0 8px;font-size:15px}.dupg{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:620px){.dupg{grid-template-columns:1fr}}.dupc{background:var(--bg);border-radius:10px;padding:10px;min-width:0;overflow-wrap:anywhere}.dupc b{display:block}.dupc .row{margin-top:8px;flex-wrap:wrap}.dupc.off{opacity:.6}
+.socnote{display:flex;gap:8px;align-items:baseline;padding:6px 10px;border-radius:10px;margin:4px 0;background:var(--bg);font-size:15px}.smh{margin:18px 0 4px;font-size:1rem}.smgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}.smi{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;font-size:.78rem;min-width:0}.smi img,.smi video{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ddd}.smi div{padding:6px;overflow-wrap:anywhere}.smi .btn{margin-top:4px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.socnote.new{outline:2px solid var(--acc)}.admout{margin:32px 0 8px;padding:18px 0 0;border-top:1px solid var(--line);text-align:center}.admout .btn{min-width:180px}.mbiz{color:#b45309;font-weight:800}.dupp{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.dupp h4{margin:0 0 8px;font-size:15px}.dupg{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:620px){.dupg{grid-template-columns:1fr}}.dupc{background:var(--bg);border-radius:10px;padding:10px;min-width:0;overflow-wrap:anywhere}.dupc b{display:block}.dupc .row{margin-top:8px;flex-wrap:wrap}.dupc.off{opacity:.6}
 .socnote{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.socnote .note{margin-left:auto;white-space:nowrap}#socCard{min-width:0;overflow-wrap:anywhere}
 .socp{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.socp.done{opacity:.75}.socph{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .socph input[type=datetime-local]{min-height:40px;max-width:230px}.socth{display:flex;gap:6px;margin:8px 0;overflow-x:auto}.socth img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
@@ -572,7 +572,12 @@ body.guest #pts{display:none}
     <div id="socNotes"></div>
     <p class="socbar"><label>Week <select id="socWeek"></select></label> <span id="socState" class="note"></span></p>
     <div id="socList"></div>
-    <p class="socbar"><button class="btn" id="socApprove" type="button">✅ Approve this week</button> <button class="btn ghost" id="socPause" type="button">⏸ Pause this week</button> <span class="note" id="socMsg"></span></p></div>
+    <p class="socbar"><button class="btn" id="socApprove" type="button">✅ Approve this week</button> <button class="btn ghost" id="socPause" type="button">⏸ Pause this week</button> <span class="note" id="socMsg"></span></p>
+    <h4 class="smh">📷 Your photos and drone footage <span class="note">used in the weekly posts and Reels</span></h4>
+    <p class="note">Add pictures or short clips (up to 60 MB each) from places on the map. Each Sunday the new week of posts uses the ones not used yet. Only add footage you're happy to share publicly, with no children who can be identified and no car number plates.</p>
+    <div class="g2"><label>Place <input id="smPlace" maxlength="80" placeholder="e.g. Haigh Hall, Pennington Flash"></label><label>Note (optional) <input id="smNote" maxlength="200" placeholder="e.g. sunrise over the flash, drone"></label></div>
+    <p class="socbar"><label class="btn ghost" for="smFile">➕ Choose photos or videos</label><input id="smFile" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm" multiple class="vh"> <span class="note" id="smMsg"></span></p>
+    <div id="smList" class="smgrid"></div></div>
   <div class="card" id="netCard" style="margin-bottom:16px"><h3>🔴 Network switch <span class="note">the big red button on every site, for signed-in members</span></h3>
     <p class="note">Sites in the order members see them. Tick “Coming soon” to show a site before it opens.</p>
     <div id="netEd" style="margin-top:8px"></div>
@@ -3424,6 +3429,30 @@ function socSt(p,plat){const r=(p.res||{})[plat]||{},n=plat==='ig'?'Instagram':'
   if(r.err)return '🟠 '+n+': trying again ('+esc(r.err)+')';
   return p.ok?'🕒 '+n+': scheduled':'<span class="note">'+n+': not approved</span>'}
 const socBusy=p=>['ig','fb'].some(k=>{const r=(p.res||{})[k]||{};return r.st==='done'||r.st==='wait'});
+// Staff photos and drone clips for the weekly posts (smedia). Photos are resized like other uploads; videos go up in
+// pieces of SM_PART bytes, because the site keeps each stored piece under 2 MB.
+const SM_PART=1900000,SM_VIDEO_MAX=60*1024*1024,SM_PHOTO_PX=2400;let smedia={};
+async function smPhoto(f){const im=new Image(),u=URL.createObjectURL(f);await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});
+  const k=Math.min(1,SM_PHOTO_PX/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k|0;c.height=im.height*k|0;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  for(const q of [.88,.8,.7]){const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(b&&b.size<1950000)return (await assets.upload(b)).url}throw new Error('That photo is too big.')}
+async function smVideo(f,show){if(f.size>SM_VIDEO_MAX)throw new Error(f.name+' is over 60 MB. Please trim it.');
+  let id='',url='';const n=Math.ceil(f.size/SM_PART);
+  for(let k=0;k<n;k++){show(Math.round(k/n*100));const h={'content-type':f.type,'x-magpye':'1','x-part':String(k)};if(id)h['x-file-id']=id;
+    const r=await fetch('/api/file',{method:'POST',credentials:'include',headers:h,body:f.slice(k*SM_PART,(k+1)*SM_PART)}),j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||'Upload failed.');id=j.id;url=j.url}
+  return url}
+async function smAdd(files){const msg=$('smMsg'),place=$('smPlace').value.trim(),note=$('smNote').value.trim();
+  if(!place){msg.textContent='Type the place first, so the posts can name it.';return}
+  let done=0;for(const f of files){const vid=/^video\//.test(f.type);
+    try{msg.textContent='Uploading '+(done+1)+' of '+files.length+'…';
+      const url=vid?await smVideo(f,pc=>{msg.textContent='Uploading '+f.name+': '+pc+'%'}):await smPhoto(f);
+      const id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d={url,kind:vid?'video':'photo',place,note,t:Date.now(),by:uid||'',used:[]};
+      await db.doc('smedia/'+id).set(d);smedia[id]=Object.assign({id},d);done++}
+    catch(e){msg.textContent='Couldn’t upload '+f.name+': '+(e.message||'please try again');renderSm();return}}
+  msg.textContent=done+' added. They’ll be used in the next week of posts.';renderSm()}
+function renderSm(){const box=$('smList');if(!box)return;const all=Object.values(smedia).sort((a,b)=>b.t-a.t);
+  box.innerHTML=all.map(m=>'<div class="smi" data-sm="'+esc(m.id)+'">'+(m.kind==='video'?'<video src="'+esc(m.url)+'" muted preload="metadata" controls></video>':'<img src="'+esc(m.url)+'" alt="'+esc(m.place)+'" loading="lazy">')
+    +'<div><b>'+esc(m.place)+'</b>'+(m.note?'<br>'+esc(m.note):'')+'<br><span class="note">'+((m.used||[]).length?'Used: week of '+esc(m.used.join(', ')):'Not used yet')+'</span><br><button class="btn sm ghost" type="button" data-smdel>Remove</button></div></div>').join('')||'<p class="note">Nothing added yet.</p>'}
 function renderSoc(force){const box=$('socList');if(!box)return;
   const notes=Object.values(snote).sort((a,b)=>b.t-a.t),fresh=notes.filter(n=>n.t>socSeen).length;
   $('socNew').textContent=fresh+' new';$('socNew').classList.toggle('hide',!fresh);
@@ -3451,6 +3480,9 @@ async function socAll(ok){const list=Object.values(spost).filter(p=>p.week===soc
   for(const p of list)await socSave(p.id,{ok:!!ok,okAt:Date.now(),okBy:uid||''});
   $('socMsg').textContent=ok?'Approved. Each post goes out at its time.':'Paused. Nothing more from this week will be posted.';renderSoc(true)}
 if($('socCard')){
+  $('smFile').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)smAdd(fs)});
+  $('smList').addEventListener('click',e=>{if(!e.target.hasAttribute('data-smdel'))return;const id=e.target.closest('[data-sm]').dataset.sm;
+    if(!confirm('Remove this from your photos and footage? Posts already made with it keep it.'))return;db.doc('smedia/'+id).delete().then(()=>{delete smedia[id];renderSm()}).catch(()=>{$('smMsg').textContent='Couldn’t remove it.'})});
   $('socWeek').addEventListener('change',e=>{socWk=e.target.value;renderSoc(true)});
   $('socApprove').addEventListener('click',()=>socAll(true));$('socPause').addEventListener('click',()=>socAll(false));
   $('socNotes').addEventListener('click',e=>{if(e.target.id!=='socSeenBtn')return;socSeen=Date.now();try{localStorage.setItem('mm-socseen',String(socSeen))}catch(x){}renderSoc(true)});
@@ -3640,7 +3672,7 @@ if(S.lyr&&typeof S.lyr==='object')Object.keys(layers).forEach(k=>{if(typeof S.ly
   if(isAdmin){db.collection('need').limit(3000).onSnapshot(s=>{needs={};docs(s).forEach(x=>needs[x.id]=x);if(location.hash==='#insights')renderInsights()},()=>{});db.doc('content/network').onSnapshot(d=>{if(netDirty)return;netDoc=d.exists?d.data():null;if(netDoc&&Array.isArray(netDoc.sites)&&netDoc.sites.length){NETS=netDoc.sites;netGot=true}renderNetEd();netFetch()},()=>{});db.doc('inset/site').onSnapshot(d=>{inSet=d.exists?d.data():{};renderInSet()},()=>{});db.collection('intel').limit(5000).onSnapshot(s=>{intel={};docs(s).forEach(x=>intel[x.id]=x);if(location.hash==='#insights'&&!document.activeElement?.closest?.('#rgForm'))renderInsights()},()=>{})}
   if(isAdmin)db.collection('fback').limit(2000).onSnapshot(s=>{fbacks={};docs(s).forEach(x=>fbacks[x.id]=x);renderPaid();if(location.hash==='#members')renderMembers()},()=>{});
   if(isAdmin)db.doc('content/dupes').onSnapshot(d=>{const o=d.exists&&d.data().ok;dupOk=o&&typeof o==='object'?o:{};dupSoon()},()=>{});
-  if(isAdmin){db.collection('spost').limit(2000).onSnapshot(s=>{spost={};docs(s).forEach(x=>spost[x.id]=x);renderSoc()},()=>{});db.collection('snote').limit(500).onSnapshot(s=>{snote={};docs(s).forEach(x=>snote[x.id]=x);renderSoc()},()=>{})}
+  if(isAdmin){db.collection('spost').limit(2000).onSnapshot(s=>{spost={};docs(s).forEach(x=>spost[x.id]=x);renderSoc()},()=>{});db.collection('snote').limit(500).onSnapshot(s=>{snote={};docs(s).forEach(x=>snote[x.id]=x);renderSoc()},()=>{});db.collection('smedia').limit(1000).onSnapshot(s=>{smedia={};docs(s).forEach(x=>smedia[x.id]=x);renderSm()},()=>{})}
   if(isAdmin){db.collection('pjob').limit(2000).onSnapshot(s=>{pjobs={};docs(s).forEach(x=>pjobs[x.id]=x);renderPaid();if(location.hash==='#members')renderMembers()},()=>{});
     db.collection('hold').limit(5).onSnapshot(s=>{holdDoc=docs(s).find(x=>x.id==='site')||{};holdLoaded=true;renderPaid()},()=>{holdLoaded=true;renderPaid()})}
   if(isAdmin)db.collection('memb').limit(5000).onSnapshot(s=>{allMemb={};docs(s).forEach(x=>allMemb[x.id]=x);if(location.hash==='#members')renderMembers()},()=>{});

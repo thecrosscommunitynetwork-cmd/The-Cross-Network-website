@@ -1,17 +1,17 @@
 # Graph Report - The-Cross-Network-website  (2026-12-09)
 
 ## Corpus Check
-- 492 files · ~726,441 words
+- 494 files · ~728,768 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 131 file(s) not represented in the graph (top: .ttf 55, .csv 54, (none) 11)
 
 ## Summary
-- 5918 nodes · 9288 edges · 391 communities (320 shown, 71 thin omitted)
+- 5931 nodes · 9309 edges · 403 communities (326 shown, 77 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 159 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6a5778b8`
+- Built from commit: `581dff6f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,11 +21,11 @@
 - validate_data.py
 - ledger.js
 - tts.mjs
-- design_system.py
+- test_design_system_mode.py
 - gray
 - tccn/site/build.mjs
 - received-env.mjs
-- generate_design_system
+- test_core.py
 - DesignSystemGenerator
 - object
 - telemetry.mjs
@@ -42,7 +42,7 @@
 - Best-websites-a-programmer-should-visit
 - Design
 - audio.mjs
-- lint_source.py
+- test_style_taxonomy.py
 - Canvas Design System
 - re
 - Captions
@@ -56,13 +56,13 @@
 - html-token-validator.py
 - Logo Usage Rules
 - Component Specifications
-- dither.mjs
+- transcript-cut.mjs
 - shadcn/ui Accessibility Patterns
 - Placeholder material
 - ref_node_path
 - Asset Approval Checklist
 - Logo AI Prompt Engineering
-- test_core_data_quality.py
+- dither.mjs
 - UI Styling Skill
 - Color Palette Management
 - CIP Deliverable Guide
@@ -103,7 +103,7 @@
 - Core Logo Types
 - test_cip_generate.py
 - color
-- _check_font_catalog
+- render-html.py
 - pathlib
 - UI/UX Pro Max - Design Intelligence
 - package.json
@@ -136,7 +136,7 @@
 - tier-2-multi-scene/remotion-src/package.json
 - Copywriting Formulas
 - .test_node_check_parses_generated_config
-- build.py
+- audio-duck.mjs
 - CatalogRefreshTest
 - carve.mjs
 - TestWebStackFreshness
@@ -166,7 +166,7 @@
 - TestShadcnInstaller
 - Pre-Delivery Checklist (canonical — the only one)
 - Quick Reference
-- test_text_layout_resilience.py
+- media-fetch.mjs
 - TestDomainDetection
 - RtlFilterTest
 - Wigan Side Quest: pre-launch social plan
@@ -203,7 +203,7 @@
 - ref_node_url
 - _load_csv
 - limit
-- TestLandingAndStackContract
+- read_rows
 - HyperFrames CLI
 - The look
 - Steps
@@ -212,12 +212,12 @@
 - Lottie translation: @remotion/lottie → HF lottie adapter
 - Parameter translation: Zod schemas, defaultProps, calculateMetadata
 - Timing translation: interpolate, spring, easing
-- placeLd
+- recording.mjs
 - input
 - Films from a source: measured facts
 - Explainers, tutorials and "how it works"
 - Steps
-- _synonym_rule
+- search
 - MultiScene.tsx
 - 07-custom-hook.tsx
 - Font translation
@@ -235,7 +235,7 @@
 - The spec
 - Launch, promo and feature films
 - Wiring Blocks
-- size
+- sidequest/site/check.mjs
 - HyperFrames
 - Sound effects (SFX)
 - Media treatments
@@ -269,6 +269,7 @@
 - ref_remotion
 - Tier 2 — title-image-outro
 - Transitions translation: @remotion/transitions → HF crossfades / shader-transitions
+- _TagCollector
 - TestTokenizer
 - Playbook: the monthly money report
 - TokenCliTest
@@ -325,12 +326,14 @@
 - clean.tsx
 - Animated and painted films
 - web.mjs
+- index-gen.mjs
 - worker.js
 - session-start.sh
 - Playbook: next week's social posts
+- ._find_reasoning_rule
 - none
 - 16
-- logErr
+- sidequest/site/deploy.mjs
 - destructive
 - destructive-foreground
 - muted
@@ -363,29 +366,37 @@
 - schedule.js
 - server/README.md
 - tests/README.md
+- BM25
 - Playbook: a photo competition week
 - Pie partners: the Wigan Pie layer 🥧
 - Playbook: clearing the review queue
 - newsPost
 - TestNativeDesktopStackFreshness
 - web-api.js
+- detect_domain
 - route
+- ArabicSynonymsAndRtlPreviewTest
 - media-use usage dashboard
-- logo/core.py
+- BM25
 - Where posts go: The Cross Community Network only
 - media-use/scripts/lib/link-safe-write.mjs
 - listEvents
 - transcript-cut.test.mjs
-- json
+- test_data_contracts.py
 - esc
 - design_system.py
 - TestFixtureValidation
+- tccn/site/deploy.mjs
+- windows-exe-search.test.mjs
 - social-auto-allow.sh
 - drone-roof-survey-guide.md
 - one-year-in-and-were-only-just-getting-started.md
-- test_generate.py
+- CatalogSummaryLineEndingsTest
+- scripts/search.py
 - The Cross Network website (TheCrossNetwork.co.uk)
+- The weekly social posts: what happens every Sunday at 12am (UK time)
 - TestMapGuidance
+- GeminiModelIdTests
 
 ## God Nodes (most connected - your core abstractions)
 1. `TailwindConfigGenerator` - 60 edges
@@ -393,52 +404,52 @@
 3. `DesignSystemGenerator` - 42 edges
 4. `TestTailwindConfigGenerator` - 42 edges
 5. `Best-websites-a-programmer-should-visit` - 36 edges
-6. `ShadcnInstaller` - 35 edges
-7. `json()` - 34 edges
+6. `json()` - 35 edges
+7. `ShadcnInstaller` - 35 edges
 8. `generate_design_system()` - 33 edges
-9. `terminalText()` - 31 edges
-10. `fail()` - 30 edges
+9. `fail()` - 31 edges
+10. `terminalText()` - 31 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Finance server (stage 1)` --references--> `handleEvent()`  [INFERRED]
   sidequest/server/README.md → sidequest/server/stripe.js
+- `HeyGen retrieval (default)` --references--> `bgmDefaultVolume()`  [INFERRED]
+  .claude/skills/media-use/audio/references/bgm.md → .claude/skills/media-use/audio/scripts/lib/bgm-volume.mjs
 - `Identity (see `scripts/lib/telemetry.mjs`)` --references--> `anonymousId()`  [INFERRED]
   .claude/skills/media-use/references/telemetry-dashboard.md → .claude/skills/media-use/scripts/lib/telemetry.mjs
 - `Cloned voices — `scripts/heygen-voice.mjs`` --references--> `clone()`  [INFERRED]
   .claude/skills/media-use/audio/references/tts.md → .claude/skills/media-use/audio/scripts/heygen-voice.mjs
-- `HeyGen retrieval (default)` --references--> `bgmDefaultVolume()`  [INFERRED]
-  .claude/skills/media-use/audio/references/bgm.md → .claude/skills/media-use/audio/scripts/lib/bgm-volume.mjs
-- `Cases` --references--> `useFadeIn()`  [INFERRED]
-  .claude/skills/remotion-to-hyperframes/assets/test-corpus/tier-4-escape-hatch/README.md → .claude/skills/remotion-to-hyperframes/assets/test-corpus/tier-4-escape-hatch/cases/07-custom-hook.tsx
+- `die()` --indirect_call--> `terminalText()`  [INFERRED]
+  .claude/skills/media-use/audio/scripts/audio.mjs → .claude/skills/media-use/scripts/lib/terminal-text.mjs
 
 ## Import Cycles
 - None detected.
 
-## Communities (391 total, 71 thin omitted)
+## Communities (403 total, 77 thin omitted)
 
 ### Community 0 - "ref_node_fs"
 Cohesion: 0.04
-Nodes (39): globalCopy, npmSkip, scripts, setup(), stubPackage(), CLI_MEDIA_USE, SKILLS, skillScripts() (+31 more)
+Nodes (34): CLI_MEDIA_USE, SKILLS, skillScripts(), grayImage(), linkedOutputsStayLinksTargets(), LOCATE, python, scripts (+26 more)
 
 ### Community 1 - "Posts: Sun 6 to Sat 12 December 2026"
 Cohesion: 0.07
 Nodes (29): p01 · Sun 6 Dec 07:45 · Wigan has a hidden side., p02 · Sun 6 Dec 12:15 · There's a pier in Wigan… and no sea., p03 · Sun 6 Dec 17:15 · 5 free places for a winter walk., p04 · Sun 6 Dec 19:45 · Wigan had a Civil War battle., p05 · Mon 7 Dec 07:45 · Rub the shoe for luck., p06 · Mon 7 Dec 12:15 · 21 locks. 200 feet., p07 · Mon 7 Dec 17:15 · Why did old halls have moats?, p08 · Mon 7 Dec 19:45 · One steam engine ran this whole mill. (+21 more)
 
 ### Community 2 - "validate_data.py"
-Cohesion: 0.12
-Nodes (23): _check_app_interface_contract(), _check_chart_contract(), _check_color_contract(), _check_core_data_contract(), _check_file(), _check_icon_contract(), _check_landing_claims(), _check_motion_contract() (+15 more)
+Cohesion: 0.05
+Nodes (53): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, TestGeneratedCatalogContract, _catalog_date(), _check_app_interface_contract() (+45 more)
 
 ### Community 3 - "ledger.js"
 Cohesion: 0.20
 Nodes (20): addExpense(), addSupplier(), aprilYear(), audit(), checkTx(), clip(), KINDS, LEDGER_COLS (+12 more)
 
 ### Community 4 - "tts.mjs"
-Cohesion: 0.08
-Nodes (44): beforeEnd, die(), dur, flagsEnd, given, output, GEMINI_TTS_MODEL, GEMINI_TTS_MODELS (+36 more)
+Cohesion: 0.13
+Nodes (27): heygenMessage(), noteProjectElevenLabsKey(), elevenlabsAvailable(), ffmpegDurationFallback(), ffprobeDuration(), launchingCliCommand(), MISSING_CLI_MESSAGE, parseFfmpegDurationBanner() (+19 more)
 
-### Community 5 - "design_system.py"
-Cohesion: 0.05
-Nodes (26): ansi_ljust(), _char_display_width(), _detect_page_type(), display_width(), _flatten_tokens(), format_ascii_box(), add_wrapped(), wrap_text() (+18 more)
+### Community 5 - "test_design_system_mode.py"
+Cohesion: 0.08
+Nodes (14): ansi_ljust(), display_width(), format_ascii_box(), add_wrapped(), wrap_text(), format_markdown(), hex_to_ansi(), _mode_support_labels() (+6 more)
 
 ### Community 6 - "gray"
 Cohesion: 0.05
@@ -452,33 +463,25 @@ Nodes (82): CACHE, css, DIST, FAQ, GROUPS, HERE, JDIR, js (+74 more)
 Cohesion: 0.08
 Nodes (51): addNamed(), allReceivedAround(), allReceivedAtOrAbove(), BUILD_OUTPUT_FOLDERS, CODE_FILE, contentHash(), contentRecordKind(), CREDENTIAL_CONFIG_FOLDERS (+43 more)
 
-### Community 9 - "generate_design_system"
-Cohesion: 0.06
-Nodes (15): build_design_tokens(), _css_font_family(), format_tokens_css(), format_tokens_dtcg(), generate_design_system(), persist_design_system(), _root_block(), _token_color_entries() (+7 more)
-
-### Community 10 - "DesignSystemGenerator"
-Cohesion: 0.09
-Nodes (5): DesignSystemGenerator, TestReasoningMatch, TestEndToEndCoherence, TestMapProductTypes, ArabicSynonymsAndRtlPreviewTest
-
 ### Community 11 - "object"
 Cohesion: 0.06
 Nodes (7): AtlasGenerationTests, ExitStatusTests, _fake_genai(), GeminiImageTypeTests, _image_response(), MuapiGenerationTests, UberllmGenerationTests
 
 ### Community 12 - "telemetry.mjs"
-Cohesion: 0.14
-Nodes (28): escapeRegExp(), readTargetAttrs(), run(), { values: args }, bareToken(), clampRanges(), cleanRange(), compileCutList() (+20 more)
+Cohesion: 0.25
+Nodes (16): bareToken(), clampRanges(), cleanRange(), compileCutList(), durationFrom(), fillerRanges(), finalizeKept(), hasRemovalSource() (+8 more)
 
 ### Community 13 - "web-api.test.mjs"
-Cohesion: 0.10
-Nodes (20): openLocal(), anClean(), anCount(), anHit(), anPrivate(), extendPaid(), handleApi(), hashtags() (+12 more)
+Cohesion: 0.12
+Nodes (16): openLocal(), anClean(), anCount(), anHit(), anPrivate(), handleApi(), NET_DEFAULT, netList() (+8 more)
 
 ### Community 14 - "Tailwind CSS Utility Reference"
 Cohesion: 0.05
 Nodes (43): Arbitrary Values, Aspect Ratio, Background Colors, Border Color, Border Radius, Border Style, Border Width, Borders (+35 more)
 
 ### Community 15 - "heygen.mjs"
-Cohesion: 0.07
-Nodes (45): clone(), list(), main(), MEDIA_TYPES, run(), savedEnv, billingRefusal(), envFileStates (+37 more)
+Cohesion: 0.06
+Nodes (53): beforeEnd, dur, flagsEnd, given, output, clone(), list(), main() (+45 more)
 
 ### Community 16 - "logo/generate.py"
 Cohesion: 0.09
@@ -489,24 +492,24 @@ Cohesion: 0.05
 Nodes (38): Archive size and `.hyperframesignore`, Authentication, cloud — HeyGen-hosted rendering (zero-infra), Fire-and-forget and webhooks, Managing renders, Render options, Safe retries, Templates and variables (+30 more)
 
 ### Community 18 - "manifest.mjs"
-Cohesion: 0.14
-Nodes (31): earlierTrack(), cell(), formatDims(), formatDur(), generateIndexContent(), pad(), regenerateIndex(), allocateId() (+23 more)
+Cohesion: 0.18
+Nodes (23): earlierTrack(), allocateId(), appendRecord(), findByPrompt(), manifestPath(), mediaDir(), nextFreeId(), nextId() (+15 more)
 
 ### Community 19 - "week-2026-12-06/build.js"
 Cohesion: 0.12
 Nodes (14): {chromium}, path, { chromium }, { execFileSync, spawn }, fs, img, music(), out (+6 more)
 
 ### Community 20 - "shutil"
-Cohesion: 0.09
-Nodes (19): _run(), test_creates_default_output_directory_when_missing(), test_dark_base_color_does_not_collapse_shades_to_black(), test_discovered_css_without_tokens_does_not_block_sync(), test_force_allows_sync_with_existing_css_token_source(), test_ignores_commented_root_custom_properties(), test_ignores_custom_properties_outside_root(), test_ignores_external_css_imports() (+11 more)
+Cohesion: 0.07
+Nodes (22): _run(), test_creates_default_output_directory_when_missing(), test_dark_base_color_does_not_collapse_shades_to_black(), test_discovered_css_without_tokens_does_not_block_sync(), test_force_allows_sync_with_existing_css_token_source(), test_ignores_commented_root_custom_properties(), test_ignores_custom_properties_outside_root(), test_ignores_external_css_imports() (+14 more)
 
 ### Community 21 - "Brand Guidelines v1.0"
 Cohesion: 0.05
 Nodes (37): 1. Color Palette, 2. Typography, 3. Logo Usage, 4. Voice & Tone, 5. Imagery Guidelines, 6. Design Components, Accessibility, AI Image Generation (+29 more)
 
 ### Community 22 - "bgm.mjs"
-Cohesion: 0.06
-Nodes (36): Background music (BGM), Driving it from the request, Failure modes, HeyGen retrieval (default), Local generation (fallback) — Lyria → MusicGen, Lyria knobs (direct recipe use), Mood inference (the generate prompt), BGM_PY_DEPS (+28 more)
+Cohesion: 0.08
+Nodes (31): BGM_PY_DEPS, generateBgmDetached(), alive(), python, runJob(), scripts, STAND_INS, LYRIA_PY_DEPS (+23 more)
 
 ### Community 23 - "Best-websites-a-programmer-should-visit"
 Cohesion: 0.05
@@ -518,19 +521,19 @@ Nodes (36): Banner Design (Built-in), Banner: Design Rules, Banner: Quick Size R
 
 ### Community 25 - "audio.mjs"
 Cohesion: 0.05
-Nodes (38): anomalies, argv, bgmFields, bgmModeOverride, HERE, hyperframesDir, langOverride, lyriaRecipe (+30 more)
+Nodes (35): Background music (BGM), Driving it from the request, Failure modes, HeyGen retrieval (default), Local generation (fallback) — Lyria → MusicGen, Lyria knobs (direct recipe use), Mood inference (the generate prompt), anomalies (+27 more)
 
-### Community 26 - "lint_source.py"
-Cohesion: 0.12
-Nodes (7): _find_matching_paren(), Finding, lint_file(), main(), _regex_matcher(), Rule, _use_effect_with_deps()
+### Community 26 - "test_style_taxonomy.py"
+Cohesion: 0.10
+Nodes (6): _query_wants_dark(), _resolve_color_mode(), _style_is_dark_primary(), TestModeResolution, read_rows(), TestStyleTaxonomy
 
 ### Community 27 - "Canvas Design System"
 Cohesion: 0.06
 Nodes (35): 1. Visual Communication First, 2. Minimal Text Integration, 3. Expert Craftsmanship, 4. Systematic Patterns, Analog Meditation, Approach, Canvas Boundaries, Canvas Design System (+27 more)
 
 ### Community 28 - "re"
-Cohesion: 0.12
-Nodes (12): apply_color(), apply_viewbox_size(), extract_svgs(), _finish_reason(), generate_batch(), generate_icon(), generate_sizes(), load_env() (+4 more)
+Cohesion: 0.08
+Nodes (18): apply_color(), apply_viewbox_size(), extract_svgs(), _finish_reason(), generate_batch(), generate_icon(), generate_sizes(), load_env() (+10 more)
 
 ### Community 29 - "Captions"
 Cohesion: 0.06
@@ -549,16 +552,16 @@ Cohesion: 0.06
 Nodes (32): 1. Mobile-First Design, 2. Consistent Breakpoint Usage, 3. Test at Breakpoint Boundaries, 4. Use Container for Content Width, 5. Progressive Enhancement, 6. Avoid Too Many Breakpoints, Best Practices, Breakpoint System (+24 more)
 
 ### Community 33 - "bake-basemap.mjs"
-Cohesion: 0.07
-Nodes (35): CENTER, COUNTRIES, framesDir, MARGIN, N, puppeteerEntry, HOLD_BACKOFF_MS, ownFolder() (+27 more)
+Cohesion: 0.08
+Nodes (28): CENTER, COUNTRIES, framesDir, MARGIN, N, puppeteerEntry, globalCopy, npmSkip (+20 more)
 
 ### Community 34 - "recipe-store.mjs"
-Cohesion: 0.18
-Nodes (25): nextId(), BRIEF_CONTENT_KEYS, briefWorkflow(), FRAME_CONTENT_KEYS, frameTitle(), freezeRecipe(), FRONTMATTER_CONTENT_KEYS, highestArchive() (+17 more)
+Cohesion: 0.17
+Nodes (25): BRIEF_CONTENT_KEYS, briefWorkflow(), FRAME_CONTENT_KEYS, frameTitle(), freezeRecipe(), FRONTMATTER_CONTENT_KEYS, highestArchive(), listRecipes() (+17 more)
 
 ### Community 35 - "media-record.mjs"
 Cohesion: 0.07
-Nodes (33): HERE, sfxLibDir, downloadTo(), agentWritePath(), httpsUrl(), oneLine(), OPENVERSE_SFX_LICENSES, OpenverseUnavailableError (+25 more)
+Nodes (34): HERE, sfxLibDir, downloadTo(), agentWritePath(), isPlainFileName(), recordInManifest(), SFX_SOURCES, noBgm (+26 more)
 
 ### Community 36 - "Typography Specifications"
 Cohesion: 0.06
@@ -576,9 +579,9 @@ Nodes (28): Absolute Don'ts, Approved Backgrounds, Before Using Logo, Clear Spac
 Cohesion: 0.07
 Nodes (28): Alert, Anatomy, Anatomy, Anatomy, Anatomy, Anatomy, Badge, Button (+20 more)
 
-### Community 40 - "dither.mjs"
-Cohesion: 0.11
-Nodes (37): frameRateNumber(), IMAGE_EXTENSIONS, OUTPUT_IMAGE_EXTENSIONS, privateStagingOutput(), probe(), processImage(), processVideo(), run() (+29 more)
+### Community 40 - "transcript-cut.mjs"
+Cohesion: 0.19
+Nodes (19): ownFolder(), assertLiteralMediaPath(), partsListInput(), SELF_CONTAINED_FORMATS, selfContainedInput(), fadeFilterFor(), round3(), copyPart() (+11 more)
 
 ### Community 41 - "shadcn/ui Accessibility Patterns"
 Cohesion: 0.07
@@ -589,8 +592,8 @@ Cohesion: 0.07
 Nodes (25): All types, Caption blocks, Contributing a Block or Component to the Registry, Quality Gate, Step 1: Clarify, Step 2: Scaffold, Step 3: Build, Step 4: Validate (+17 more)
 
 ### Community 43 - "ref_node_path"
-Cohesion: 0.08
-Nodes (23): isPlainFileName(), recordInManifest(), SFX_SOURCES, noBgm, voicePaths(), writtenAssets(), engineBgmLog(), isPlainProjectPath() (+15 more)
+Cohesion: 0.11
+Nodes (16): engineBgmLog(), isPlainProjectPath(), projectPath(), realLocation(), within(), recordingSource(), argv, audioMetaPath (+8 more)
 
 ### Community 44 - "Asset Approval Checklist"
 Cohesion: 0.08
@@ -600,9 +603,9 @@ Nodes (25): Accessibility, Archival, Asset Approval Checklist, Automation Suppor
 Cohesion: 0.08
 Nodes (25): Common Pitfalls, Core Prompt Structure, Detailed Brief, Eco/Sustainable, Effective Keywords by Style, Fashion Brand, Healthcare, Industry-Specific Prompts (+17 more)
 
-### Community 46 - "test_core_data_quality.py"
-Cohesion: 0.13
-Nodes (12): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, _check_typography_contract(), _configured_font_names(), contrast_ratio() (+4 more)
+### Community 46 - "dither.mjs"
+Cohesion: 0.20
+Nodes (19): frameRateNumber(), IMAGE_EXTENSIONS, OUTPUT_IMAGE_EXTENSIONS, privateStagingOutput(), probe(), processImage(), processVideo(), run() (+11 more)
 
 ### Community 47 - "UI Styling Skill"
 Cohesion: 0.08
@@ -692,10 +695,6 @@ Nodes (23): Best Practices, Chart.js Integration, Command, Component Spec Patter
 Cohesion: 0.10
 Nodes (20): 10. Is it legal to operate drones commercially in the UK?, 11. How can The Cross Community Network help?, 1. What is drone mapping?, 2. How accurate is drone mapping?, 3. What industries can benefit from drone technology?, 4. Can consumer drones be used for professional work?, 5. What is the difference between photogrammetry and LiDAR?, 6. How much does professional drone mapping cost? (+12 more)
 
-### Community 69 - ".generate"
-Cohesion: 0.13
-Nodes (3): _resolve_dial(), read_rows(), TestReasoningContract
-
 ### Community 70 - "Blocks"
 Cohesion: 0.09
 Nodes (21): Available items, Blocks, Branding + 3D UI (2), Code Animations (9), Code snippets (24), Components, Item manifest fields, Liquid Glass (7) (+13 more)
@@ -729,8 +728,8 @@ Cohesion: 0.18
 Nodes (20): withFileLock(), anonymousId(), __anonymousIdForTest(), heygenAccount(), heygenUserId(), identifyAccount(), isTestOrCiContext(), legacyMediaAnonId() (+12 more)
 
 ### Community 79 - "argparse"
-Cohesion: 0.06
-Nodes (22): build_cip_prompt(), check_logo_required(), generate_cip_set(), generate_with_nano_banana(), load_env(), load_logo_image(), main(), generate_html() (+14 more)
+Cohesion: 0.05
+Nodes (23): format_brief(), format_results(), main(), format_output(), generate_design_brief(), _e(), generate_chart_slide(), generate_cta_slide() (+15 more)
 
 ### Community 80 - "shadcn/ui Theming & Customization"
 Cohesion: 0.10
@@ -756,13 +755,13 @@ Nodes (11): cip(), _Config, _image_response(), load_cip(), _run_main(), test_mai
 Cohesion: 0.11
 Nodes (19): $type, $value, background, foreground, muted-foreground, primary, primary-hover, secondary (+11 more)
 
-### Community 87 - "_check_font_catalog"
-Cohesion: 0.23
-Nodes (9): TestGeneratedCatalogContract, _catalog_date(), _check_catalog_contract(), _check_catalog_summary(), _check_font_catalog(), _check_phosphor_catalog(), _imported_weights(), _load_catalog_json() (+1 more)
+### Community 87 - "render-html.py"
+Cohesion: 0.16
+Nodes (8): generate_html(), get_deliverable_info(), get_image_base64(), main(), _run(), test_generate_logo_warning_survives_non_utf8_stdout(), test_render_html_survives_non_utf8_stdout(), test_search_brief_survives_non_utf8_stdout()
 
 ### Community 88 - "pathlib"
 Cohesion: 0.04
-Nodes (18): test_batch_survives_non_utf8_stdout(), _run(), test_generate_logo_warning_survives_non_utf8_stdout(), test_render_html_survives_non_utf8_stdout(), test_search_brief_survives_non_utf8_stdout(), test_load_env_reads_a_utf8_env_file(), main(), test_hardcoded_font_is_flagged() (+10 more)
+Nodes (16): build_cip_prompt(), check_logo_required(), generate_cip_set(), generate_with_nano_banana(), load_env(), load_logo_image(), main(), test_batch_survives_non_utf8_stdout() (+8 more)
 
 ### Community 89 - "UI/UX Pro Max - Design Intelligence"
 Cohesion: 0.11
@@ -789,7 +788,7 @@ Cohesion: 0.11
 Nodes (17): Accent, Applying Semantic Tokens, Background & Foreground, Border & Ring, Color Semantics, Dark Mode Overrides, Destructive, Interactive States (+9 more)
 
 ### Community 95 - "sys"
-Cohesion: 0.08
+Cohesion: 0.09
 Nodes (19): compute_band_edges(), compute_fft_bands(), decode_audio(), extract(), main(), replace_file(), generate_bgm(), main() (+11 more)
 
 ### Community 96 - "Story"
@@ -801,12 +800,12 @@ Cohesion: 0.17
 Nodes (9): Done means, Playbook: welcoming a business, Rules, Steps, Toolbox, How to use one, Making a new playbook, Playbooks (+1 more)
 
 ### Community 98 - "scripts/core.py"
-Cohesion: 0.10
-Nodes (22): _contains_phrase(), detect_domain(), _domain_keywords(), _exact_match_diagnostic(), _exact_stack_identifier(), _legacy_successor_guidance(), _load_rows_or_empty(), _normalize() (+14 more)
+Cohesion: 0.14
+Nodes (7): _exact_stack_identifier(), _normalize_rtl_level(), _passes_threshold(), _query_coverage(), _search_csv(), _suggest_terms(), _synonym_rule()
 
 ### Community 99 - "build.mjs"
 Cohesion: 0.07
-Nodes (24): a, app, b, CAT, { chromium }, COL_SLUG, COMMONS, COUNTRY (+16 more)
+Nodes (29): a, app, b, CAT, { chromium }, COL_SLUG, colsOf(), COMMONS (+21 more)
 
 ### Community 100 - "Text To Speech"
 Cohesion: 0.11
@@ -838,7 +837,7 @@ Nodes (16): $type, $value, $type, $value, $type, $value, $type, $value (+8 more)
 
 ### Community 107 - "csv"
 Cohesion: 0.05
-Nodes (15): generate_css_for_background(), get_background_image(), get_curated_images(), get_overlay_css(), get_pexels_search_url(), load_backgrounds_config(), load_brand_colors(), main() (+7 more)
+Nodes (16): generate_css_for_background(), get_background_image(), get_curated_images(), get_overlay_css(), get_pexels_search_url(), load_backgrounds_config(), load_brand_colors(), main() (+8 more)
 
 ### Community 108 - "Media operations: agent guidance"
 Cohesion: 0.12
@@ -880,17 +879,17 @@ Nodes (14): dependencies, react@^18.3.1, react-dom@^18.3.1, remotion@^4.0.0, @re
 Cohesion: 0.13
 Nodes (14): AIDA (Attention-Interest-Desire-Action), Before-After-Bridge, Contrast Patterns, Copywriting Formulas, Core Formulas, Cost of Inaction, FAB (Features-Advantages-Benefits), Formula-to-Slide Mapping (+6 more)
 
-### Community 121 - "build.py"
-Cohesion: 0.27
-Nodes (9): wy(), build(), enc(), load(), proj(), rings(), simplify(), wx() (+1 more)
+### Community 121 - "audio-duck.mjs"
+Cohesion: 0.30
+Nodes (12): escapeRegExp(), readTargetAttrs(), run(), { values: args }, duckKeyframes(), duckLane(), finiteOr(), mergeIntervals() (+4 more)
 
 ### Community 123 - "carve.mjs"
-Cohesion: 0.10
-Nodes (32): die(), attrOf(), automationLanes(), carveSources(), chainNodes(), decode(), DEFAULT_STRENGTH, detectTracks() (+24 more)
+Cohesion: 0.13
+Nodes (23): attrOf(), automationLanes(), carveSources(), chainNodes(), DEFAULT_STRENGTH, detectTracks(), escapeAttr(), fail() (+15 more)
 
 ### Community 125 - "transcribe.mjs"
-Cohesion: 0.19
-Nodes (12): launchingCliInvocation(), resolveNpxCliPath(), resolveNpxInvocation(), mergeTokensToWords(), atomicWrite(), inputPath, modelFor(), outPath (+4 more)
+Cohesion: 0.13
+Nodes (19): die(), die(), launchingCliInvocation(), resolveNpxCliPath(), resolveNpxInvocation(), mergeTokensToWords(), isControlCode(), terminalText() (+11 more)
 
 ### Community 126 - "Banner Design - Multi-Format Creative Banner System"
 Cohesion: 0.14
@@ -921,7 +920,7 @@ Cohesion: 0.19
 Nodes (14): $type, $value, $type, $value, $type, $value, primitive, radius (+6 more)
 
 ### Community 133 - "eval.mjs"
-Cohesion: 0.18
+Cohesion: 0.16
 Nodes (13): countAssetFiles(), walk(), escapeHtml(), evalBlock(), generateReport(), outPath, REPO_ROOT, report (+5 more)
 
 ### Community 134 - "Layout Patterns"
@@ -929,8 +928,8 @@ Cohesion: 0.14
 Nodes (13): Card Styles, Component Variants, CSS Structures, Feature Grid (3 columns), Layout Decision Flow, Layout Patterns, Layout Selection by Use Case, Metric Styles (+5 more)
 
 ### Community 135 - "prefs-store.mjs"
-Cohesion: 0.20
-Nodes (19): globalMediaDir(), mediaHome(), dedupe(), emptyFile(), isRecord(), mergedPreferences(), PREFERENCE_KEYS, preferenceKeyFor() (+11 more)
+Cohesion: 0.22
+Nodes (18): globalMediaDir(), mediaHome(), dedupe(), emptyFile(), isRecord(), mergedPreferences(), PREFERENCE_KEYS, preferenceKeyFor() (+10 more)
 
 ### Community 137 - "update.md"
 Cohesion: 0.15
@@ -980,9 +979,9 @@ Nodes (12): Accessibility, Common Rules for Professional UI + Pre-Delivery Check
 Cohesion: 0.15
 Nodes (12): 10. Charts & Data (LOW), 1. Accessibility (CRITICAL), 2. Touch & Interaction (CRITICAL), 3. Performance (HIGH), 4. Style Selection (HIGH), 5. Layout & Responsive (HIGH), 6. Typography & Color (MEDIUM), 7. Animation (MEDIUM) (+4 more)
 
-### Community 151 - "test_text_layout_resilience.py"
-Cohesion: 0.18
-Nodes (3): read_rows(), TestTextLayoutDataContracts, TestTextLayoutRetrieval
+### Community 151 - "media-fetch.mjs"
+Cohesion: 0.16
+Nodes (7): blocked, isBlockedAddress(), isPublicMediaUrl(), mediaTransport, publicFetch(), publicOnlyLookup(), HERE
 
 ### Community 153 - "RtlFilterTest"
 Cohesion: 0.17
@@ -1058,7 +1057,7 @@ Nodes (11): `<AbsoluteFill>` → positioned div, `<Composition>` → root `#stag
 
 ### Community 174 - "literal-media-paths.test.mjs"
 Cohesion: 0.08
-Nodes (19): clipElsewhere(), listNamedAsMedia(), python, repo, runAsync(), runNode(), script(), { chromium } (+11 more)
+Nodes (19): assertLiteralMediaPath(), SELF_CONTAINED_FORMATS, selfContainedInput(), clipElsewhere(), listNamedAsMedia(), python, repo, runAsync() (+11 more)
 
 ### Community 176 - "Slide Strategies"
 Cohesion: 0.20
@@ -1105,16 +1104,20 @@ Cohesion: 0.20
 Nodes (9): 1. The template, 2. Read in this order, 3. What to ask, once, 4. Facts and script, then stop 1, 5. Voice and face, 6. Footage, shot plan, build, 7. Checks, stop 2, render, 8. Reply and hand back (+1 more)
 
 ### Community 188 - "ref_node_url"
-Cohesion: 0.07
-Nodes (33): isMainModule(), invocation(), isBelowFloor(), isExactRelease(), isOutside(), isPluginBundle(), manifests, npmFolder() (+25 more)
+Cohesion: 0.11
+Nodes (22): isMainModule(), invocation(), isBelowFloor(), isExactRelease(), isOutside(), isPluginBundle(), manifests, npmFolder() (+14 more)
 
 ### Community 189 - "_load_csv"
-Cohesion: 0.22
-Nodes (5): _file_signature(), _get_bm25(), _load_csv(), _load_csv_snapshot(), _load_product_keywords()
+Cohesion: 0.25
+Nodes (4): _load_csv(), _load_csv_snapshot(), _load_product_keywords(), _load_rows_or_empty()
 
 ### Community 190 - "limit"
 Cohesion: 0.24
-Nodes (14): authLink(), authVerify(), b64u(), checkCode(), fbJob(), hexOf(), needSend(), netOf() (+6 more)
+Nodes (14): authLink(), authVerify(), b64u(), checkCode(), cleanName(), fbJob(), logout(), needSend() (+6 more)
+
+### Community 191 - "read_rows"
+Cohesion: 0.20
+Nodes (3): read_rows(), TestLandingAndStackContract, TestReasoningContract
 
 ### Community 192 - "HyperFrames CLI"
 Cohesion: 0.22
@@ -1144,9 +1147,9 @@ Nodes (9): Async calculateMetadata (NOT translatable), Boolean props, Default pr
 Cohesion: 0.22
 Nodes (9): Conversion: frames → seconds, Custom count-up / number tweens, interpolate driving non-numeric properties, interpolate — linear, interpolate — multi-segment, interpolate with custom easing, spring → GSAP back.out, Stagger via per-instance prop (+1 more)
 
-### Community 203 - "placeLd"
-Cohesion: 0.50
-Nodes (4): colsOf(), placeLd(), recRows(), slug()
+### Community 203 - "recording.mjs"
+Cohesion: 0.25
+Nodes (12): decode(), ACCEPTED_CONTAINERS, INDIRECT_FORMATS, isIndirectFormat(), pinnedInput(), PROBE_INPUT, probeFormat(), SELF_CONTAINED_FORMATS (+4 more)
 
 ### Community 204 - "input"
 Cohesion: 0.29
@@ -1163,6 +1166,10 @@ Nodes (7): Devices that explain, Explainers, tutorials and "how it works", Getti
 ### Community 207 - "Steps"
 Cohesion: 0.25
 Nodes (7): 1. Install the block, 2. Wire into index.html, 3. Lint and preview, 4. Customize (optional), Scenario, Steps, Worked Example: Adding a Block
+
+### Community 208 - "search"
+Cohesion: 0.22
+Nodes (8): _exact_match_diagnostic(), _project_row(), _rtl_row_filter(), search(), _search_csv_detailed(), search_stack(), _style_search_destination(), _valid_max_results()
 
 ### Community 209 - "MultiScene.tsx"
 Cohesion: 0.43
@@ -1185,8 +1192,8 @@ Cohesion: 0.36
 Nodes (8): day(), enc, handleEvent(), hex(), kindOf(), sameText(), signForTest(), verifySignature()
 
 ### Community 217 - "_row_identities"
-Cohesion: 0.33
-Nodes (3): _exact_row_identity(), _row_identities(), _suggest_identities()
+Cohesion: 0.25
+Nodes (4): _exact_row_identity(), _row_identities(), _style_identity(), _suggest_identities()
 
 ### Community 219 - "queue.js"
 Cohesion: 0.21
@@ -1227,6 +1234,10 @@ Nodes (6): Launch, promo and feature films, Real UI, never a mockup, Tells for t
 ### Community 228 - "Wiring Blocks"
 Cohesion: 0.29
 Nodes (6): Basic wiring, Multiple blocks, Positioning blocks, Required attributes, Timeline coordination, Wiring Blocks
+
+### Community 229 - "sidequest/site/check.mjs"
+Cohesion: 0.15
+Nodes (11): { chromium }, DIST, hdrs, links, outside, PIXEL, R, SAMPLE (+3 more)
 
 ### Community 230 - "HyperFrames"
 Cohesion: 0.29
@@ -1277,8 +1288,8 @@ Cohesion: 0.29
 Nodes (6): A new episode from a style template, Credits, Make the episode, Pull, Start, Which template
 
 ### Community 243 - "putDoc"
-Cohesion: 0.27
-Nodes (17): addFreeDays(), banNet(), linkedToFrozen(), noteSeen(), payBiz(), payPass(), promoCode(), promoUse() (+9 more)
+Cohesion: 0.20
+Nodes (21): addFreeDays(), banNet(), extendPaid(), isFrozen(), linkedToFrozen(), noteSeen(), payBiz(), payPass() (+13 more)
 
 ### Community 246 - "Compare and batch rendering"
 Cohesion: 0.33
@@ -1348,13 +1359,17 @@ Nodes (5): How to render and evaluate, Tier 2 — title-image-outro, Translation
 Cohesion: 0.33
 Nodes (6): Pattern: `<TransitionSeries>` is `<Series>` with overlap, Presentation table, Timing translations, Transitions translation: @remotion/transitions → HF crossfades / shader-transitions, When the source uses a custom Presentation, When to use HF shader-transitions
 
+### Community 265 - "_TagCollector"
+Cohesion: 0.17
+Nodes (3): _parse(), _TagCollector, TestPreviewStructure
+
 ### Community 267 - "Playbook: the monthly money report"
 Cohesion: 0.22
 Nodes (8): Done means, Playbook: the monthly money report, Rules, Steps, Toolbox, auditTrail(), ledgerCsv(), toCsv()
 
 ### Community 269 - "cip/core.py"
-Cohesion: 0.12
-Nodes (7): BM25, detect_domain(), get_cip_brief(), _load_csv(), search(), search_all(), _search_csv()
+Cohesion: 0.10
+Nodes (11): detect_domain(), get_cip_brief(), _load_csv(), search(), search_all(), _search_csv(), detect_domain(), _load_csv() (+3 more)
 
 ### Community 270 - "$type"
 Cohesion: 0.60
@@ -1432,9 +1447,13 @@ Nodes (4): Check once, at the end, Every layer, Reverse a video, The original de
 Cohesion: 0.40
 Nodes (4): HyperFrames slideshow, Porting an existing page, Present and hand off, What changes from a video project
 
+### Community 290 - "_stack_row_filter"
+Cohesion: 0.25
+Nodes (4): _legacy_successor_guidance(), _normalize(), _stack_query_requests_legacy(), _stack_row_filter()
+
 ### Community 291 - "feedbackAsk"
-Cohesion: 0.24
-Nodes (13): cleanName(), daysTo(), escHtml(), fundLine(), fundList(), fundReminders(), insEmail(), insightsSweep() (+5 more)
+Cohesion: 0.27
+Nodes (13): daysTo(), escHtml(), feedbackAsk(), fundLine(), fundList(), fundReminders(), insEmail(), insightsSweep() (+5 more)
 
 ### Community 294 - "Membership, payments and finance module: technical plan"
 Cohesion: 0.15
@@ -1544,6 +1563,10 @@ Nodes (3): Animated and painted films, The recipe for a generated shot, What is 
 Cohesion: 0.15
 Nodes (8): { chromium }, env, errs, mail, p, R, require, srv
 
+### Community 325 - "index-gen.mjs"
+Cohesion: 0.38
+Nodes (9): cell(), formatDims(), formatDur(), generateIndexContent(), pad(), regenerateIndex(), currentRecords(), findByEntity() (+1 more)
+
 ### Community 328 - "Playbook: next week's social posts"
 Cohesion: 0.40
 Nodes (5): Done means, Playbook: next week's social posts, Rules, Steps, Toolbox
@@ -1556,9 +1579,9 @@ Nodes (4): $type, $value, none, none
 Cohesion: 0.67
 Nodes (3): $type, $value, 16
 
-### Community 332 - "logErr"
-Cohesion: 0.18
-Nodes (12): countVisit(), isFrozen(), lastOnline(), logErr(), mailTo(), owners(), remindOff(), remindSweep() (+4 more)
+### Community 332 - "sidequest/site/deploy.mjs"
+Cohesion: 0.20
+Nodes (9): API, DIST, fd, files, H, HERE, REDIRECTS, TEXT (+1 more)
 
 ### Community 333 - "destructive"
 Cohesion: 0.67
@@ -1637,48 +1660,56 @@ Cohesion: 0.33
 Nodes (5): Done means, Playbook: clearing the review queue, Rules, Steps, Toolbox
 
 ### Community 372 - "newsPost"
-Cohesion: 0.33
-Nodes (9): isTrusted(), newId(), newsCleanup(), newsComment(), newsPost(), newsWho(), safetyFail(), safetyGate() (+1 more)
+Cohesion: 0.29
+Nodes (10): hashtags(), isTrusted(), newId(), newsCleanup(), newsComment(), newsPost(), newsWho(), safetyFail() (+2 more)
 
 ### Community 374 - "web-api.js"
 Cohesion: 0.04
-Nodes (56): addrText(), ageFrom(), allowed(), AN_KEEP_DAYS, AN_KINDS, AN_SITES, AUTO_KINDS, composio() (+48 more)
+Nodes (62): addrText(), ageFrom(), allowed(), AN_KEEP_DAYS, AN_KINDS, AN_SITES, AUTO_KINDS, composio() (+54 more)
+
+### Community 375 - "detect_domain"
+Cohesion: 0.25
+Nodes (6): _contains_phrase(), detect_domain(), _domain_keywords(), _file_signature(), _get_bm25(), _rewrite_query_for_domain()
 
 ### Community 376 - "route"
-Cohesion: 0.24
-Nodes (25): authStart(), digestNow(), fail(), feed(), feedbackAsk(), feedbackCheck(), feedbackSend(), firstOf() (+17 more)
+Cohesion: 0.16
+Nodes (31): authStart(), countVisit(), digestNow(), fail(), feed(), feedbackCheck(), feedbackSend(), firstOf() (+23 more)
 
 ### Community 378 - "media-use usage dashboard"
 Cohesion: 0.33
 Nodes (5): Dashboard tiles, Event catalog (verified present in-project), Identity (see `scripts/lib/telemetry.mjs`), media-use usage dashboard, Recreate in an analytics dashboard
 
-### Community 379 - "logo/core.py"
-Cohesion: 0.12
-Nodes (6): BM25, detect_domain(), _load_csv(), search(), search_all(), _search_csv()
-
 ### Community 381 - "media-use/scripts/lib/link-safe-write.mjs"
-Cohesion: 0.39
-Nodes (7): HOLD_BACKOFF_MS, publish(), renameRidingWindowsHolds(), replaceFileWith(), sleepMs(), WINDOWS_HOLD, writeTempBeside()
+Cohesion: 0.33
+Nodes (9): transcodeToWav(), HOLD_BACKOFF_MS, publish(), renameRidingWindowsHolds(), replaceFile(), replaceFileWith(), sleepMs(), WINDOWS_HOLD (+1 more)
 
 ### Community 382 - "listEvents"
 Cohesion: 0.36
 Nodes (8): clean(), fromSkiddle(), fromTicketmaster(), getJson(), httpsOnly(), inUK(), isoDay(), listEvents()
 
 ### Community 383 - "transcript-cut.test.mjs"
-Cohesion: 0.28
-Nodes (5): SELF_CONTAINED_FORMATS, cutVideo(), fixture(), run(), SCRIPT
+Cohesion: 0.32
+Nodes (4): cutVideo(), fixture(), run(), SCRIPT
 
-### Community 384 - "json"
-Cohesion: 0.06
-Nodes (10): format_brief(), format_results(), main(), format_output(), generate_design_brief(), authenticate(), apply_decision_rules(), _object_without_duplicates() (+2 more)
+### Community 384 - "test_data_contracts.py"
+Cohesion: 0.20
+Nodes (4): apply_decision_rules(), _object_without_duplicates(), parse_decision_rules(), _validate_action()
 
 ### Community 385 - "esc"
 Cohesion: 0.32
 Nodes (8): esc(), head(), ld(), loreHtml(), loreOf(), md(), mdRaw(), page()
 
 ### Community 386 - "design_system.py"
-Cohesion: 0.04
-Nodes (32): _button_outline_text_color(), _contrast_ratio(), _derive_dark_palette(), _palette_is_dark(), _relative_luminance(), resolve_preview_locale(), safe_slug(), _select_palette_for_mode() (+24 more)
+Cohesion: 0.03
+Nodes (47): build_design_tokens(), _button_outline_text_color(), _char_display_width(), _contrast_ratio(), _css_font_family(), _derive_dark_palette(), _flatten_tokens(), format_master_md() (+39 more)
+
+### Community 389 - "tccn/site/deploy.mjs"
+Cohesion: 0.22
+Nodes (8): DIST, fd, files, H, HERE, R, TEXT, TYPES
+
+### Community 390 - "windows-exe-search.test.mjs"
+Cohesion: 0.29
+Nodes (5): guards, here, readdirTree(), scripts(), skillsRoot
 
 ### Community 392 - "drone-roof-survey-guide.md"
 Cohesion: 0.25
@@ -1688,33 +1719,37 @@ Nodes (7): How much does a drone roof survey cost in Wigan?, How to book a drone
 Cohesion: 0.25
 Nodes (7): Building connections across Wigan and Bolton, Here’s to year two, Hopes & Dreams, Looking towards 2027, One year on ~ what have we learnt?, Our green space work, TechMates at Hindley Library
 
-### Community 395 - "test_generate.py"
-Cohesion: 0.09
-Nodes (7): GeminiModelIdTests, _load_module(), format_output(), _require_design_system(), validate_args(), CatalogSummaryLineEndingsTest, _load_generator()
+### Community 395 - "scripts/search.py"
+Cohesion: 0.25
+Nodes (3): format_output(), _require_design_system(), validate_args()
 
 ### Community 396 - "The Cross Network website (TheCrossNetwork.co.uk)"
 Cohesion: 0.29
 Nodes (6): Build, check, deploy, Folders, Going live (later), Insights: website statistics, suggestions and research registers, Payments and HOLD (run from the Magpye Map admin), The Cross Network website (TheCrossNetwork.co.uk)
 
+### Community 397 - "The weekly social posts: what happens every Sunday at 12am (UK time)"
+Cohesion: 0.40
+Nodes (4): Rules, The steps, The weekly social posts: what happens every Sunday at 12am (UK time), Where posts may go
+
 ## Knowledge Gaps
 - **1 isolated node(s):** `PATH`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3373 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **71 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3380 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **77 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `TailwindConfigGenerator` connect `TailwindConfigGenerator` to `json`, `.validate_config`, `pathlib`, `.add_plugins`, `TestTailwindConfigGenerator`, `main`, `.generate_config_string`, `._base_config`, `.test_node_check_parses_generated_config`, `.write_config`, `.add_colors`?**
-  _High betweenness centrality (0.006) - this node is a cross-community bridge._
+- **Why does `TailwindConfigGenerator` connect `TailwindConfigGenerator` to `.validate_config`, `.add_plugins`, `TestTailwindConfigGenerator`, `main`, `.generate_config_string`, `._base_config`, `pathlib`, `.write_config`, `.test_node_check_parses_generated_config`, `.add_colors`?**
+  _High betweenness centrality (0.008) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `TailwindConfigGenerator` (e.g. with `TestGeneratedConfigIsValidJs` and `TestTailwindConfigGenerator`) actually correct?**
   _`TailwindConfigGenerator` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `PATH` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ref_node_fs` be split into smaller, more focused modules?**
-  _Cohesion score 0.03850199873763938 - nodes in this community are weakly interconnected._
-- **Why does `DesignSystemGenerator` connect `DesignSystemGenerator` to `json`, `.generate`, `design_system.py`, `generate_design_system`, `pathlib`?**
-  _High betweenness centrality (0.005) - this node is a cross-community bridge._
+  _Cohesion score 0.039764359351988215 - nodes in this community are weakly interconnected._
+- **Why does `TestSearchDomains` connect `TestSearchDomains` to `test_core.py`?**
+  _High betweenness centrality (0.006) - this node is a cross-community bridge._
 - **Should `Posts: Sun 6 to Sat 12 December 2026` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
-- **Why does `main()` connect `main` to `json`, `.validate_config`, `.add_plugins`, `.generate_config_string`, `argparse`, `TailwindConfigGenerator`, `.test_node_check_parses_generated_config`, `.write_config`, `sys`, `.add_colors`?**
-  _High betweenness centrality (0.004) - this node is a cross-community bridge._
+- **Why does `Sequencing translation: Sequence, Series, Composition root` connect `Sequencing translation: Sequence, Series, Composition root` to `api-map.md`?**
+  _High betweenness centrality (0.003) - this node is a cross-community bridge._

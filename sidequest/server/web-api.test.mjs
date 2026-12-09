@@ -331,6 +331,23 @@ test('a video stored in numbered pieces is served whole', async () => {
   assert.equal((await call('GET', '/api/file/fwk1p99reel.001')).status, 404);
 });
 
+test('staff can upload a video in pieces; members cannot', async () => {
+  const { env, call, signIn } = setup();
+  const boss = await signIn('boss@example.org'), sam = await signIn('sam@example.org');
+  const vid = { 'content-type': 'video/mp4' };
+  assert.equal((await call('POST', '/api/file', { cookie: sam, body: new Uint8Array([1, 2]), headers: vid })).status, 415);
+  const first = await call('POST', '/api/file', { cookie: boss, body: new Uint8Array([1, 2]), headers: vid });
+  assert.equal(first.status, 200);
+  const more = { ...vid, 'x-file-id': first.j.id };
+  assert.equal((await call('POST', '/api/file', { cookie: boss, body: new Uint8Array([3, 4]), headers: { ...more, 'x-part': '1' } })).status, 200);
+  assert.equal((await call('POST', '/api/file', { cookie: boss, body: new Uint8Array([5]), headers: { ...more, 'x-part': '2' } })).status, 200);
+  assert.equal((await call('POST', '/api/file', { cookie: boss, body: new Uint8Array([9]), headers: { ...more, 'x-part': '30' } })).status, 400);
+  assert.equal((await call('POST', '/api/file', { cookie: boss, body: new Uint8Array([9]), headers: { ...vid, 'x-file-id': 'fnothereatall', 'x-part': '1' } })).status, 404);
+  const got = await handleApi(new Request(ORIGIN + first.j.url), env);
+  assert.equal(got.headers.get('content-type'), 'video/mp4');
+  assert.deepEqual([...new Uint8Array(await got.arrayBuffer())], [1, 2, 3, 4, 5]);
+});
+
 // ---------- Stripe webhook: adventure passes and business listings ----------
 async function stripeCall(env, event, secret = 'whsec_test', t = Math.floor(Date.now() / 1000)) {
   const raw = JSON.stringify(event), k = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);

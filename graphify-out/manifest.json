@@ -3060,9 +3060,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1796785510.72782,
-    "seen": 1796785718.1828318,
-    "ast_hash": "066eb17fbcc5c2dd7207f41e7e72c943",
+    "mtime": 1796791062.7311423,
+    "seen": 1796791377.179463,
+    "ast_hash": "db3ffc94633630123999aae708aedb37",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -4218,15 +4218,15 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1796773915.0101137,
-    "seen": 1796774282.341913,
-    "ast_hash": "9deab656c33a954a51bce59458e088e9",
+    "mtime": 1796791053.3832214,
+    "seen": 1796791377.169762,
+    "ast_hash": "9c92f64ba6cb945119554b90386b7f44",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1796773947.1786993,
-    "seen": 1796774282.3419151,
-    "ast_hash": "a00947a24d0cb6df40a0b0d5d54b561b",
+    "mtime": 1796791191.5606332,
+    "seen": 1796791377.1697645,
+    "ast_hash": "0080b3d70982285e46dc50e3cd5bfdda",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
@@ -4236,9 +4236,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1796785616.37835,
-    "seen": 1796785718.178268,
-    "ast_hash": "53bb850a292ea9ec2d306afb3b179fed",
+    "mtime": 1796791206.22522,
+    "seen": 1796791377.1700308,
+    "ast_hash": "00e6ae3de7e0153c3b52d260eaee1412",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -4710,9 +4710,9 @@
     "semantic_hash": ""
   },
   "tccn/README.md": {
-    "mtime": 1796730071.5858674,
-    "seen": 1796730087.2466142,
-    "ast_hash": "867dca1e74e409b62e6d974a7be088d0",
+    "mtime": 1796786850.6466863,
+    "seen": 1796791377.180164,
+    "ast_hash": "e2448a51c7f5b286bed7054eccdc547f",
     "semantic_hash": ""
   },
   "tccn/content/journal/community-support-dog-haigh-hall-gates-huts-opening.md": {
@@ -5073,6 +5073,18 @@
     "mtime": 1796782960.0399883,
     "seen": 1796782973.3269706,
     "ast_hash": "d6ede808f34910fd1ec826411614ff7a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/load-week.mjs": {
+    "mtime": 1796791324.5911577,
+    "seen": 1796791377.1693606,
+    "ast_hash": "49eccd53d18d37f070417e50e8ba31e6",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/WEEKLY.md": {
+    "mtime": 1796791350.6226835,
+    "seen": 1796791377.1794956,
+    "ast_hash": "9167a58a55878ed0bf9def135bbd12cd",
     "semantic_hash": ""
   },
   "package-lock.json": {
