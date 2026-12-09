@@ -120,7 +120,8 @@ nav.tabs a[aria-current=page]{color:var(--acc)}
 .pjk{margin:2px 0 0}
 .socto{margin:4px 0 10px}.socbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}.socbar select{min-height:40px}
 .socn{display:inline-block;background:#c8102e;color:#fff;border-radius:99px;padding:2px 9px;font-size:13px;font-weight:700;vertical-align:middle}
-.socnote{display:flex;gap:8px;align-items:baseline;padding:6px 10px;border-radius:10px;margin:4px 0;background:var(--bg);font-size:15px}.socnote.new{outline:2px solid var(--acc)}.socnote{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.socnote .note{margin-left:auto;white-space:nowrap}#socCard{min-width:0;overflow-wrap:anywhere}
+.socnote{display:flex;gap:8px;align-items:baseline;padding:6px 10px;border-radius:10px;margin:4px 0;background:var(--bg);font-size:15px}.socnote.new{outline:2px solid var(--acc)}.dupp{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.dupp h4{margin:0 0 8px;font-size:15px}.dupg{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:620px){.dupg{grid-template-columns:1fr}}.dupc{background:var(--bg);border-radius:10px;padding:10px;min-width:0;overflow-wrap:anywhere}.dupc b{display:block}.dupc .row{margin-top:8px;flex-wrap:wrap}.dupc.off{opacity:.6}
+.socnote{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.socnote .note{margin-left:auto;white-space:nowrap}#socCard{min-width:0;overflow-wrap:anywhere}
 .socp{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.socp.done{opacity:.75}.socph{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .socph input[type=datetime-local]{min-height:40px;max-width:230px}.socth{display:flex;gap:6px;margin:8px 0;overflow-x:auto}.socth img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
 .socp textarea{width:100%;min-height:84px;font:inherit;font-size:15px}.socp .g2{gap:10px}.socst{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:15px}
@@ -563,6 +564,9 @@ body.guest #pts{display:none}
   <h1>Dashboard</h1>
   <p class="lede">The back end of the Magpye Map. Only you and your editors can see this.</p>
   <div class="g2" style="margin-bottom:16px"><div class="card holdc" id="holdCard"></div><div class="card"><h3><span class="pjl" id="pjLight" role="img" aria-label="No paid jobs waiting"></span> Paid jobs <span class="note">from TheCrossNetwork site</span></h3><p class="note pjk" id="pjKey"></p><div id="pjList" style="margin-top:8px"></div></div></div>
+  <div class="card" id="dupCard" style="margin-bottom:16px"><h3>🔁 Possible duplicates <span class="socn hide" id="dupN"></span> <span class="note">places that look like the same spot twice</span></h3>
+    <p class="note">The site checks every place on the map, including businesses and member-added places. A pair shows here when the names match and they're close together, or two places of the same kind sit almost on top of each other. Hide or delete the extra one, or tell the site they're different.</p>
+    <div id="dupList"><p class="note">Checking…</p></div><p class="msg" id="dupMsg" aria-live="polite"></p></div>
   <div class="card" id="socCard" style="margin-bottom:16px"><h3>📣 Social posts <span class="socn hide" id="socNew"></span> <span class="note">posted automatically once you approve the week</span></h3>
     <p class="note socto">Posting only to: <b>Instagram @thecrosscommunitynetwork</b> and the <b>Facebook Page The Cross Community Network</b>.</p>
     <div id="socNotes"></div>
@@ -3025,7 +3029,7 @@ $('netSave').addEventListener('click',async()=>{const used=new Set(),out=[];
 const noSave=e=>{const t=e.target;if(document.body.classList.contains('adm'))return;if(t&&(t.tagName==='IMG'||t.closest&&t.closest('.lb,picture,[data-photo]')))e.preventDefault()};
 document.addEventListener('contextmenu',noSave);document.addEventListener('dragstart',noSave);
 
-function renderAdmin(){renderFlags();renderBizQuick();renderPaid();const pend=allSubs.filter(s=>!reviews[s.k]).sort((a,b)=>a.t-b.t),openJ=jobs.filter(j=>j.status!=='closed').length,liveC=comps.filter(c=>compState(c)==='open').length;
+function renderAdmin(){dupSoon();renderFlags();renderBizQuick();renderPaid();const pend=allSubs.filter(s=>!reviews[s.k]).sort((a,b)=>a.t-b.t),openJ=jobs.filter(j=>j.status!=='closed').length,liveC=comps.filter(c=>compState(c)==='open').length;
   const st=[['#review',pend.length,'Waiting for review'],['#gallery',posts.length,'Photos live'],['#aplaces',allPlaces().length,'Places on the map'],['#jobs',openJ,'Open partner jobs'],['#compete',liveC,'Competitions open'],['#members',Object.keys(allMem).length,'Members joined'],['#members',Object.values(allMem).filter(x=>x.t>Date.now()-7*864e5).length,'New this week'],['#members',Object.keys(allReplies).filter(awaitingReply).length,'Messages to answer','reply'],['#members',Object.values(allTrust).filter(x=>x&&x.on).length,'Trusted posters','trust'],['#members',Object.keys(trustReq).filter(id=>!allTrust[id]?.on).length,'Trust requests','treq'],['#members',Object.values(secQ).filter(q=>q&&q.open).length,'Safety alerts','safety'],['#members',Object.keys(hReq).filter(id=>!hAcc[id]?.on).length,'Hidden layer requests','hreq'],['#review',Object.keys(recs).length,'Moderator recommendations'],['#me',board.length,'Players on the board'],['#review',allFlags.filter(x=>!fres[x.k]).length,'Reports to check'],['#members',members().filter(m=>suspMap[m.id]?.on).length,'Suspended accounts'],['#abiz',allBizApps.filter(a=>!reviews[a.k]).length,'Business applications'],['#abiz',biz.filter(bizLive).length,'Businesses listed'],['#abiz',bizUnpaid().length,'Invoices waiting'],['#abiz',bizDue().length,'Renewals due']];
   $('stats').innerHTML=st.map(([h,n,l,mf])=>'<a href="'+h+'"'+(mf?' data-mf="'+mf+'"':'')+'><b>'+n+'</b><span>'+l+'</span></a>').join('');
   $('dashPend').innerHTML=pend.length?pend.slice(0,4).map(s=>'<p style="margin:4px 0"><b>'+esc(s.title)+'</b> <span class="note">· '+esc(KIND[s.kind]||s.kind)+' · '+esc(new Date(s.t).toLocaleDateString('en-GB'))+'</span></p>').join(''):'<p class="note">All caught up.</p>';
@@ -3441,6 +3445,35 @@ if($('socCard')){
     if(!confirm('Remove this post from the week?'))return;db.doc('spost/'+id).delete().then(()=>{delete spost[id];renderSoc(true)}).catch(()=>{$('socMsg').textContent='Couldn’t remove it.'})});
 }
 
+// Duplicate tracker (admin): finds places that look like the same spot listed twice.
+const DUP_NEAR_M=500,DUP_SAME_SPOT_M=25,DUP_MAX=60;
+let dupOk={},dupTimer=0,dupShown=[];
+const dupNorm=n=>String(n||'').toLowerCase().replace(/&/g,' and ').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').replace(/\b(the|of|and|st|saint)\b/g,' ').replace(/\s+/g,' ').trim();
+function dupNameLike(a,b){if(!a||!b)return false;if(a===b)return true;if(Math.min(a.length,b.length)>=6&&(a.includes(b)||b.includes(a)))return true;
+  const x=new Set(a.split(' ')),y=new Set(b.split(' '));let n=0;x.forEach(w=>{if(w.length>2&&y.has(w))n++});const u=new Set([...x,...y].filter(w=>w.length>2)).size;return u>0&&n/u>=0.6}
+function dupWiki(p){const m=String(p.wiki||'').match(/Q\d+$/);return m?m[0]:''}
+function dupAll(){const tag=(list,src)=>list.map(p=>Object.assign({},p,{src}));
+  return tag(QUEST.map(fixd),'Quest site').concat(tag(POIS.map(fixd),'Built-in place'),tag(extra.map(fixd),'Added by a member or admin'),tag(typeof bizPlaces==='function'?bizPlaces():[],'Business'),tag(typeof hPlaces!=='undefined'?hPlaces:[],'Hidden layer'))
+    .filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng))}
+function dupKey(a,b){return [a,b].sort().join('|')}
+function findDupes(list){const ps=list.map(p=>({p,n:dupNorm(p.name),w:dupWiki(p)})).sort((a,b)=>a.p.lat-b.p.lat),out=[],dLat=DUP_NEAR_M/111e3;
+  for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length&&ps[j].p.lat-ps[i].p.lat<=dLat;j++){const A=ps[i],B=ps[j];if(A.p.id===B.p.id||(A.p.hidden&&B.p.hidden))continue;
+    const m=dist(A.p.lat,A.p.lng,B.p.lat,B.p.lng);if(m>DUP_NEAR_M)continue;
+    let why='';if(A.w&&A.w===B.w)why='Same Wikidata record';else if(dupNameLike(A.n,B.n)&&(A.n===B.n||A.p.cat===B.p.cat))why=A.n===B.n?'Same name':'Very similar names';else if(m<=DUP_SAME_SPOT_M&&A.p.cat===B.p.cat)why='Same kind of place in the same spot';
+    if(why&&!dupOk[dupKey(A.p.id,B.p.id)])out.push({a:A.p,b:B.p,m:Math.round(m),why})}
+  return out}
+function dupSide(p){const k=esc(p.id),place=!!rawP(p.id),own=place&&!!p.rid;
+  return '<div class="dupc'+(p.hidden?' off':'')+'"><b>'+esc(p.name)+'</b><span class="note">'+esc((CATS[p.cat]&&CATS[p.cat].n)||'')+' · '+esc(p.src)+(p.hidden?' · hidden':'')+'</span>'+(p.addr?'<span class="note" style="display:block">'+esc(p.addr)+'</span>':'')+
+    '<div class="row"><button type="button" class="btn sm ghost" data-goto="'+k+'">Show on map</button>'+(place?'<button type="button" class="btn sm ghost" data-duphide="'+k+'">'+(p.hidden?'Show again':'Hide')+'</button>':'')+(own?'<button type="button" class="btn sm ghost" data-dupdel="'+k+'">Delete</button>':'')+(p.src==='Business'?'<a class="btn sm ghost" href="#abiz">Open businesses</a>':'')+'</div></div>'}
+function renderDupes(){const box=$('dupList');if(!box||!isAdmin)return;const all=findDupes(dupAll());dupShown=all.slice(0,DUP_MAX);
+  const n=$('dupN');n.textContent=all.length;n.classList.toggle('hide',!all.length);
+  box.innerHTML=all.length?(all.length>DUP_MAX?'<p class="note">Showing the first '+DUP_MAX+' of '+all.length+'.</p>':'')+dupShown.map((d,i)=>'<div class="dupp"><h4>'+esc(d.why)+' · '+d.m+' m apart</h4><div class="dupg">'+dupSide(d.a)+dupSide(d.b)+'</div><div class="row" style="margin-top:8px"><button type="button" class="btn sm ghost" data-dupok="'+i+'">Not duplicates</button></div></div>').join(''):'<p class="note">✓ No duplicates found.</p>'}
+function dupSoon(){clearTimeout(dupTimer);dupTimer=setTimeout(renderDupes,400)}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-duphide],[data-dupdel],[data-dupok]');if(!b||!db||!isAdmin)return;const msg=$('dupMsg');
+  try{if(b.dataset.duphide){const p=fixd(rawP(b.dataset.duphide));await writePlace(p.id,{hidden:!p.hidden});msg.textContent=(p.hidden?'Shown again: ':'Hidden: ')+p.name;msg.className='msg ok'}
+    else if(b.dataset.dupdel){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete';return}const p=rawP(b.dataset.dupdel);await db.doc('pois/'+p.rid).delete();msg.textContent='Deleted: '+p.name;msg.className='msg ok'}
+    else{const d=dupShown[+b.dataset.dupok];if(!d)return;const ok=Object.assign({},dupOk,{[dupKey(d.a.id,d.b.id)]:Date.now()});await db.doc('content/dupes').set({ok});dupOk=ok;msg.textContent='Marked as different places.';msg.className='msg ok'}
+    renderDupes()}catch(err){msg.textContent='Couldn\'t save: '+(err.code||'error');msg.className='msg bad'}});
 function paintNoStats(){const b=$('noStats');if(!b)return;const off=mmStatsOff();b.textContent=off?'Statistics are off on this device. Turn them back on':'Turn website statistics off on this device';b.setAttribute('aria-pressed',off)}
 $('noStats')&&$('noStats').addEventListener('click',()=>{try{localStorage.setItem('mm-nostats',mmStatsOff()?'0':'1')}catch(e){}paintNoStats()});paintNoStats();
 // searches: counted once the visitor stops typing, with whether anything was found
@@ -3587,6 +3620,7 @@ if(S.lyr&&typeof S.lyr==='object')Object.keys(layers).forEach(k=>{if(typeof S.ly
   db.doc('memb/'+uid).onSnapshot(d=>{const was=isMember;myMemb=d.exists?d.data():null;isMember=membOn(myMemb);if(was!==isMember){paintLocks();if(location.hash&&need(location.hash.slice(1))==='ok'&&$('v-gate')&&!$('v-gate').classList.contains('hide'))route();drawChips();drawMap();if(location.hash==='#join')renderJoin();if(location.hash==='#explore')renderExplore();if(location.hash==='#me')renderMe()}},()=>{});
   if(isAdmin){db.collection('need').limit(3000).onSnapshot(s=>{needs={};docs(s).forEach(x=>needs[x.id]=x);if(location.hash==='#insights')renderInsights()},()=>{});db.doc('content/network').onSnapshot(d=>{if(netDirty)return;netDoc=d.exists?d.data():null;if(netDoc&&Array.isArray(netDoc.sites)&&netDoc.sites.length){NETS=netDoc.sites;netGot=true}renderNetEd();netFetch()},()=>{});db.doc('inset/site').onSnapshot(d=>{inSet=d.exists?d.data():{};renderInSet()},()=>{});db.collection('intel').limit(5000).onSnapshot(s=>{intel={};docs(s).forEach(x=>intel[x.id]=x);if(location.hash==='#insights'&&!document.activeElement?.closest?.('#rgForm'))renderInsights()},()=>{})}
   if(isAdmin)db.collection('fback').limit(2000).onSnapshot(s=>{fbacks={};docs(s).forEach(x=>fbacks[x.id]=x);renderPaid();if(location.hash==='#members')renderMembers()},()=>{});
+  if(isAdmin)db.doc('content/dupes').onSnapshot(d=>{const o=d.exists&&d.data().ok;dupOk=o&&typeof o==='object'?o:{};dupSoon()},()=>{});
   if(isAdmin){db.collection('spost').limit(2000).onSnapshot(s=>{spost={};docs(s).forEach(x=>spost[x.id]=x);renderSoc()},()=>{});db.collection('snote').limit(500).onSnapshot(s=>{snote={};docs(s).forEach(x=>snote[x.id]=x);renderSoc()},()=>{})}
   if(isAdmin){db.collection('pjob').limit(2000).onSnapshot(s=>{pjobs={};docs(s).forEach(x=>pjobs[x.id]=x);renderPaid();if(location.hash==='#members')renderMembers()},()=>{});
     db.collection('hold').limit(5).onSnapshot(s=>{holdDoc=docs(s).find(x=>x.id==='site')||{};holdLoaded=true;renderPaid()},()=>{holdLoaded=true;renderPaid()})}

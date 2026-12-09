@@ -288,6 +288,25 @@ try {
         await put('snote/w0-ig', { t: Date.now(), plat: 'ig', ok: true, title: 'Earlier post', msg: 'Posted on Instagram', link: 'https://www.instagram.com/p/x/' });
       });
       await a.reload(); await a.waitForTimeout(1500);
+      // duplicate tracker: two copies of the same place show up on the dashboard
+      await a.evaluate(async () => {
+        const put = (p, d) => fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p, d }) });
+        const base = { cat: 'heritage', il: 'park', about: '', addr: '', hidden: false, by: '', t: Date.now() };
+        await put('pois/dupa', Object.assign({ name: 'Zebra Test Mill', lat: 53.4001, lng: -2.5001 }, base));
+        await put('pois/dupb', Object.assign({ name: 'The Zebra Test Mill', lat: 53.4003, lng: -2.5003 }, base));
+        await put('pois/dupc', Object.assign({ name: 'Quokka Test Cross', lat: 53.4101, lng: -2.5101 }, base));
+        await put('pois/dupd', Object.assign({ name: 'Quokka Test Cross', lat: 53.4102, lng: -2.5102 }, base));
+      });
+      await a.reload(); await a.waitForTimeout(1800);
+      { const t = await a.textContent('#dupList');
+        log('dupes-found', t.includes('Zebra Test Mill') && t.includes('Quokka Test Cross') && /\d+ m apart/.test(t) && await a.isVisible('#dupN'), t.slice(0, 200)); }
+      if (process.env.DUP_DUMP) require('fs').writeFileSync(process.env.DUP_DUMP, await a.evaluate(() => [...document.querySelectorAll('#dupList .dupp')].map(x => x.querySelector('h4').textContent + ' :: ' + [...x.querySelectorAll('.dupc')].map(c => c.querySelector('b').textContent + ' (' + c.querySelector('.note').textContent + ')').join('  vs  ')).join('\n')));
+      const zebra = await a.evaluateHandle(() => [...document.querySelectorAll('#dupList .dupp')].find(x => x.textContent.includes('Zebra')));
+      await (await zebra.$('[data-dupok]')).click(); await a.waitForTimeout(1200);
+      log('dupes-not-duplicates', !(await a.textContent('#dupList')).includes('Zebra Test Mill'));
+      const quokka = await a.evaluateHandle(() => [...document.querySelectorAll('#dupList .dupp')].find(x => x.textContent.includes('Quokka')));
+      await (await quokka.$('[data-dupdel]')).click(); await (await quokka.$('[data-dupdel]')).click(); await a.waitForTimeout(1500);
+      log('dupes-delete-one', !(await a.textContent('#dupList')).includes('Quokka Test Cross'));
       log('social-card-shows-week', (await a.$$('#socList .socp')).length === 2 && /Not approved/.test(await a.textContent('#socState')) && /thecrosscommunitynetwork/.test(await a.textContent('#socCard')));
       log('social-notice-shows', /Posted on Instagram: Earlier post/.test(await a.textContent('#socNotes')) && await a.isVisible('#socNew'));
       await a.fill('[data-sp="w1a"] [data-sf="igt"]', 'Changed words'); await a.click('#socCard h3'); await a.waitForTimeout(700);

@@ -3060,9 +3060,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1796780648.0289605,
-    "seen": 1796780790.4288304,
-    "ast_hash": "02c6e05f49650837c8389d9ee8eda377",
+    "mtime": 1796782761.9495442,
+    "seen": 1796782973.3270538,
+    "ast_hash": "f50e6c6f78c6f5aec858e70669365b31",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -4236,9 +4236,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1796780648.0299716,
-    "seen": 1796780790.422686,
-    "ast_hash": "4227873119d678cbe856ac0bf276cb92",
+    "mtime": 1796782664.8183634,
+    "seen": 1796782973.3224711,
+    "ast_hash": "62877586b71e38e9a22d411db28b419f",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -5067,6 +5067,12 @@
     "mtime": 1796779244.0291033,
     "seen": 1796779769.6719503,
     "ast_hash": "0591afbc0d712a826a333dbc9aca348e",
+    "semantic_hash": ""
+  },
+  "sidequest/docs/POI-SOURCES.md": {
+    "mtime": 1796782960.0399883,
+    "seen": 1796782973.3269706,
+    "ast_hash": "d6ede808f34910fd1ec826411614ff7a",
     "semantic_hash": ""
   },
   "package-lock.json": {
