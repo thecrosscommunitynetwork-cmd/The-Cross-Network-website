@@ -22,7 +22,18 @@ const SITE = (process.env.SITE_URL || 'https://themagpyemap.co.uk').replace(/\/$
 const ORG = 'The Cross Community Network CIC';
 const NAME = 'The Magpye Map';
 const TAGLINE = 'An interactive heritage map of Wigan';
-const DESC = 'A free interactive map of Wigan’s hidden heritage. Find quest sites along the Leeds and Liverpool Canal, read the stories behind Wigan Pier and Trencherfield Mill, collect points and share old photos of the town.';
+const DESC = 'A free interactive heritage map of Wigan. Explore quest sites on the canal, read the stories of Wigan Pier and Trencherfield Mill, and share old photos.';
+// Search engines show about 70 to 160 characters of a description: trim long ones at a word, pad very short ones.
+const DESC_MIN = 70, DESC_MAX = 160;
+function fitDesc(d) {
+  let s = String(d || '').replace(/\s+/g, ' ').trim();
+  if (s.length > DESC_MAX) {
+    const cut = s.slice(0, DESC_MAX - 1), stop = cut.lastIndexOf('. ');
+    s = stop >= DESC_MIN ? cut.slice(0, stop + 1) : cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:.(–-]+$/, '') + '…';
+  }
+  if (s.length < DESC_MIN) s = (s + ' Free to explore, with its history and how to visit.').slice(0, DESC_MAX);
+  return s;
+}
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const app = fs.readFileSync(path.join(ROOT, 'map.html'), 'utf8');
@@ -70,7 +81,7 @@ const FAQ = [
   ['How is my data used?', 'We use what you send to run and improve the app. Emails are never shown publicly, and marketing emails are only sent if you tick the box to agree. Read the privacy policy for full details.'],
 ];
 
-const FONT_CSS = `@font-face{font-family:'Plus Jakarta Sans';src:url('/fonts/PlusJakartaSans.ttf') format('truetype');font-weight:200 800;font-display:swap}`;
+const FONT_CSS = `@font-face{font-family:'Plus Jakarta Sans';src:url('/fonts/PlusJakartaSans.woff2') format('woff2'),url('/fonts/PlusJakartaSans.ttf') format('truetype');font-weight:200 800;font-display:swap}`;
 const SHELL_CSS = `${FONT_CSS}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111416);--ink:light-dark(#14181a,#eef0ee);--mut:light-dark(#545b5f,#a9b0b2);--line:light-dark(#e4e6e2,#2a3033);--acc:#b3261e;--sf:light-dark(#f4f5f3,#1a1f21)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Plus Jakarta Sans',system-ui,sans-serif}
@@ -90,7 +101,8 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;padding
 footer a{display:inline-block;margin-right:14px;padding:8px 0}nav.crumbs a{display:inline-block;padding:8px 0}`;
 const LOGO = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#b3261e"/><path d="M14 6a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6z" fill="#fff"/><circle cx="14" cy="12" r="2.2" fill="#b3261e"/></svg>';
 
-function head({ title, desc, url, type = 'website', extra = '', geo = null }) {
+function head({ title, desc: rawDesc, url, type = 'website', extra = '', geo = null }) {
+  const desc = fitDesc(rawDesc);
   const g = geo || { region: 'GB-WGN', name: 'Wigan', lat: 53.5451, lng: -2.6325 };
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -165,7 +177,7 @@ const put = (f, s) => { files[f] = s; };
 // 1. the app itself
 {
   let s = app;
-  s = s.replace(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/, '<link rel="preload" href="/fonts/PlusJakartaSans.ttf" as="font" type="font/ttf" crossorigin>');
+  s = s.replace(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/, '<link rel="preload" href="/fonts/PlusJakartaSans.woff2" as="font" type="font/woff2" crossorigin>');
   s = s.replace('<style>', '<style>\n' + FONT_CSS + '\n');
   s = s.replace(/<title>[^<]*<\/title>/, '');
   // no street-tile request: the site draws its own map and talks to no other site
@@ -178,7 +190,7 @@ const put = (f, s) => { files[f] = s; };
     head({ title: `${NAME}: ${TAGLINE}`, desc: DESC, url: '/' }).replace('<meta charset="utf-8">\n', '').replace('<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">') + '\n' + appLd.map(ld).join('\n'));
   // a plain-text guide for people and crawlers without JavaScript
   s = s.replace('<body>', `<body>
-<noscript><div style="max-width:720px;margin:24px auto;padding:0 20px;font:17px/1.6 system-ui,sans-serif"><h1>${NAME}</h1><p>${esc(DESC)}</p><p>The interactive map needs JavaScript. You can still read about every place:</p><ul>${PLACES.map(p => `<li><a href="/places/${slug(p)}/">${esc(p.name)}</a>: ${esc(p.about)}</li>`).join('')}</ul><p><a href="/stories/">Heritage stories</a> · <a href="/faq/">Questions and answers</a> · <a href="/privacy/">Privacy policy</a></p></div></noscript>`);
+<noscript><div style="max-width:720px;margin:24px auto;padding:0 20px;font:17px/1.6 system-ui,sans-serif"><p style="font-size:28px;font-weight:800;margin:0">${NAME}</p><p>${esc(DESC)}</p><p>The interactive map needs JavaScript. You can still read about every place:</p><ul>${PLACES.map(p => `<li><a href="/places/${slug(p)}/">${esc(p.name)}</a>: ${esc(p.about)}</li>`).join('')}</ul><p><a href="/stories/">Heritage stories</a> · <a href="/faq/">Questions and answers</a> · <a href="/privacy/">Privacy policy</a></p></div></noscript>`);
   // links from the app's More page to the plain pages
   s = s.replace('<a href="#about"><svg', `<a href="/places/"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div>Guide to places<span>Every place on the map, with its story, on one page each</span></div></a>
     <a href="/faq/"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.5"/></svg><div>Questions and answers<span>How it works, points, photos and business listings</span></div></a>
@@ -389,6 +401,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 for (const [f, s] of Object.entries(files)) { const p = path.join(OUT, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); }
 fs.mkdirSync(path.join(OUT, 'fonts'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'marketing/fonts/PlusJakartaSans.ttf'), path.join(OUT, 'fonts/PlusJakartaSans.ttf'));
+fs.copyFileSync(path.join(ROOT, 'marketing/fonts/PlusJakartaSans.woff2'), path.join(OUT, 'fonts/PlusJakartaSans.woff2'));
 fs.copyFileSync(path.join(ROOT, 'marketing/graphics/fb-landscape.png'), path.join(OUT, 'og.png'));
 // PNG icons, drawn with the browser that ships with Playwright
 const { chromium } = createRequire(import.meta.url)('playwright');

@@ -30,7 +30,7 @@ ${reviewsBlock()}
 <section class="sec net"><div class="wrap"><p class="eyebrow">The Cross Network</p><h2>One network, linked sites</h2><p class="lead">Our sites work together, so wherever you start you can find the rest.</p>
 <div class="grid3">${NETWORK.map(([n, u, d]) => `<a class="card netc" href="${u === SITE ? '/about' : u}"${u === SITE ? '' : ' rel="noopener"'}>${n === 'The Magpye Map' ? img('maggie', 'Maggie the Magpye, mascot of The Magpye Map') : img('ccn-logo', '')}<h3>${n}</h3><p>${d}</p></a>`).join('')}</div></div></section>
 ${ctaBand()}`;
-  return { path: '/', title: `${ORG} | Drone, Web, Media & Print in Wigan`, image: 'og-default', desc: 'A Wigan Community Interest Company offering drone and aerial services, web design, media production, design and print, and workshops. Profits fund community, wellbeing and heritage projects.', body, ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: ORG, url: SITE + '/' }] };
+  return { path: '/', title: `${ORG} | Drone & Web, Wigan`, image: 'og-default', desc: 'A Wigan Community Interest Company offering drone and aerial services, web design, media production, design and print, and workshops. Profits fund community, wellbeing and heritage projects.', body, ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: ORG, url: SITE + '/' }] };
 }
 
 export function postCard(p) {
@@ -216,9 +216,13 @@ export function journalPost(p, others) {
   };
 }
 
+const LEGAL_DESC = {
+  '/privacy': 'How The Cross Community Network CIC looks after your data, what our website statistics count, and the terms for our services.',
+  '/cookies': 'This website sets no cookies. See the small notes it keeps in your browser and how to turn website statistics off.',
+};
 export function legalPage(path, title, html) {
   const body = hero({ eyebrow: 'The small print', trail: [[null, title]], h1: title, lead: '' }) + `<section class="sec"><div class="wrap narrow prose">${html}</div></section>`;
-  return { path, title, desc: `${title} for The Cross Community Network CIC.`, body };
+  return { path, title, desc: LEGAL_DESC[path] || `${title} for The Cross Community Network CIC.`, body };
 }
 
 export function notFoundPage() {

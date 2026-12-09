@@ -97,7 +97,7 @@ const js = fs.readFileSync(path.join(HERE, 'app.js'), 'utf8');
 const V = crypto.createHash('sha1').update(css + js).digest('hex').slice(0, 8);
 fs.writeFileSync(path.join(DIST, 'style.css'), css);
 fs.writeFileSync(path.join(DIST, 'app.js'), js);
-fs.copyFileSync(path.join(ROOT, '..', 'sidequest', 'marketing', 'fonts', 'PlusJakartaSans.ttf'), path.join(DIST, 'fonts', 'PlusJakartaSans.ttf'));
+for (const f of ['PlusJakartaSans.ttf', 'PlusJakartaSans.woff2']) fs.copyFileSync(path.join(ROOT, '..', 'sidequest', 'marketing', 'fonts', f), path.join(DIST, 'fonts', f));
 
 for (const p of pages) {
   const out = p.path === '/404' ? '404.html' : p.path === '/' ? 'index.html' : p.path.slice(1) + '/index.html';

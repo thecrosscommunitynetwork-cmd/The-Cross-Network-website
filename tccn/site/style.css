@@ -1,4 +1,4 @@
-@font-face{font-family:'Jakarta';src:url('/fonts/PlusJakartaSans.ttf') format('truetype');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Jakarta';src:url('/fonts/PlusJakartaSans.woff2') format('woff2'),url('/fonts/PlusJakartaSans.ttf') format('truetype');font-weight:200 800;font-display:swap}
 :root{--ink:#0b1220;--ink2:#1c2436;--text:#243042;--mut:#5a6678;--line:#e6e1d8;--bg:#faf7f2;--card:#fff;--ember:#c9582b;--ember2:#e07a4a;--emberbg:#fbeee6;--gold:#f2b84b;--r:18px;--sh:0 1px 2px rgba(11,18,32,.06),0 8px 24px -12px rgba(11,18,32,.18);--sh2:0 2px 4px rgba(11,18,32,.06),0 24px 48px -20px rgba(11,18,32,.35)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
@@ -265,3 +265,5 @@ label.tick{display:flex;gap:.6em;align-items:flex-start;font-weight:500;font-siz
 .join-x{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:1.5rem;cursor:pointer;line-height:1}
 dialog.join{position:fixed}
 .form-ok{color:#1a7f3c;font-weight:700;margin-top:.6em}
+
+.vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

@@ -134,16 +134,28 @@ export function faqBlock(list, title = 'Questions & answers', id = 'faq') {
 
 const jsonLd = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
+const TITLE_MAX = 60, DESC_MIN = 70, DESC_MAX = 160;
+// Keep search snippets within the lengths Google shows: cut at a full stop where possible.
+export function fitDesc(d) {
+  let s = String(d || '').replace(/\s+/g, ' ').trim();
+  if (s.length > DESC_MAX) {
+    const cut = s.slice(0, DESC_MAX - 1), stop = cut.lastIndexOf('. ');
+    s = stop >= DESC_MIN ? cut.slice(0, stop + 1) : cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:.(–-]+$/, '') + '…';
+  }
+  return s;
+}
+
 export function page({ path, title, desc, body, ld = [], image = 'og-default', type = 'website', bodyClass = '' }) {
   const url = SITE + path;
-  const full = path === '/' ? title : `${title} | TCCN Wigan`;
+  const full = path === '/' || title.length > TITLE_MAX - 13 ? title : `${title} | TCCN Wigan`;
+  desc = fitDesc(desc);
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
 <meta property="og:type" content="${type}"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/img/${image}.webp"><meta property="og:site_name" content="${ORG}"><meta property="og:locale" content="en_GB"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1220"><meta name="geo.region" content="GB-WGN"><meta name="geo.placename" content="Wigan">
 <link rel="icon" href="/img/ccn-logo.webp" type="image/webp"><link rel="apple-touch-icon" href="/img/ccn-logo.webp"><link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="TCCN Journal" href="/rss.xml">
-<link rel="preload" href="/fonts/PlusJakartaSans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/PlusJakartaSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v=__V__"><script src="/app.js?v=__V__" defer></script>
 ${[ORG_LD, ...ld].map(jsonLd).join('\n')}
 </head><body${bodyClass ? ` class="${bodyClass}"` : ''}><div class="hold-bar" data-holdbar role="status" hidden><div class="wrap"><b>We’re very busy right now.</b> <span data-holdmsg>New jobs will take a little longer, but please send us a message: we reply to every one as soon as we can.</span> <a href="/contact">Send a message</a></div></div>${header(path)}<main id="main">${body}</main>${footer()}${netSwitch()}${joinDialog()}

@@ -55,13 +55,13 @@ for (const u of urls) {
   info.links.forEach(l => { if (!l.startsWith('/api/')) links.add(l.split('#')[0]); }); // /api/ files are served by the worker, not this check
   const bad = [res.status() === 200 ? '' : 'status ' + res.status(), info.title.length >= 10 && info.title.length <= 70 ? '' : 'title length ' + info.title.length,
     info.desc.length >= 50 && info.desc.length <= 300 ? '' : 'description length ' + info.desc.length, info.canon === SITE + u ? '' : 'canonical ' + info.canon,
-    u === '/' || info.h1 === 1 ? '' : info.h1 + ' h1s', info.og ? '' : 'no social tags', info.lang === 'en-GB' ? '' : 'lang', ldOk && info.ld.length ? '' : 'structured data',
+    info.h1 === 1 ? '' : info.h1 + ' h1s', info.og ? '' : 'no social tags', info.lang === 'en-GB' ? '' : 'lang', ldOk && info.ld.length ? '' : 'structured data',
     info.imgsNoAlt ? info.imgsNoAlt + ' images without alt' : '', errs.length ? 'errors: ' + errs.join(' | ').slice(0, 200) : ''].filter(Boolean);
   log('page ' + u, !bad.length, bad.join('; ') || info.title);
   await pg.close();
 }
 for (const l of links) { const r = await fetch(BASE + l); log('link ' + l, r.status === 200, String(r.status)); }
-for (const f of ['/robots.txt', '/sitemap.xml', '/llms.txt', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/og.png', '/fonts/PlusJakartaSans.ttf']) { const r = await fetch(BASE + f); log('file ' + f, r.status === 200, String(r.status)); }
+for (const f of ['/robots.txt', '/sitemap.xml', '/llms.txt', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/og.png', '/fonts/PlusJakartaSans.ttf', '/fonts/PlusJakartaSans.woff2']) { const r = await fetch(BASE + f); log('file ' + f, r.status === 200, String(r.status)); }
 { const h = fs.readFileSync(path.join(DIST, 'places', 'mabs-cross', 'index.html'), 'utf8');
   log('place page tells its history and folklore', h.includes('<h2>History</h2>') && h.includes('scheduled monument') && h.includes('<h2>Folklore and legend</h2>') && h.includes('barefoot') && h.includes('href="https://en.wikipedia.org/wiki/Mab\'s_Cross"') && h.indexOf('<h2>History</h2>') < h.indexOf('id="cph"'));
   { const lore = JSON.parse(fs.readFileSync(path.join(DIST, 'lore.json'), 'utf8')); log('lore.json is served with every place\'s story', Object.keys(lore).length > 500 && Array.isArray(lore.mabscross?.h), String(Object.keys(lore).length)); }

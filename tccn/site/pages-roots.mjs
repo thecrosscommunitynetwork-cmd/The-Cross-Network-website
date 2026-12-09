@@ -86,7 +86,7 @@ ${faqBlock(ROOTS_FAQ, 'Roots: questions & answers')}
 ${ctaBand('Where does your story begin?', 'Join the waiting list and we’ll help you find out.')}`;
   return {
     path: '/roots', title: 'Roots: Surname Certificates & Family History', image: 'og-default',
-    desc: `Surname history certificates from ${CERT.from} + P&P: your name's meaning and origins, ready to frame. Family tree research with Ancestry and FamilySearch coming soon.`,
+    desc: `Surname history certificates from ${CERT.from} + P&P: your name's meaning and origins, ready to frame. Family tree research with Ancestry and FamilySearch soon.`,
     body, ld: [faqLd(ROOTS_FAQ), crumbs([['/roots', 'Roots']]), { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Surname history certificate', name: 'Surname history certificate', description: 'Research into the meaning, origins and distribution of your surname, presented as a printed certificate to frame.', provider: { '@id': 'https://thecrossnetwork.co.uk/#org' }, areaServed: 'United Kingdom', offers: { '@type': 'Offer', price: String(CERT.price), priceCurrency: 'GBP', description: 'From price, plus postage and packing' } }],
   };
 }

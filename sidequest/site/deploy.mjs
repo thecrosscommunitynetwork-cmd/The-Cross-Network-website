@@ -15,7 +15,7 @@ const DIST = path.join(HERE, 'dist');
 const ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID;
 const TOKEN = process.env.CLOUDFLARE_API_TOKEN;
 const PROJECT = process.env.PAGES_PROJECT || 'wigan-side-quest';
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.webmanifest': 'application/manifest+json', '.json': 'application/json' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.json': 'application/json' };
 const TEXT = new Set(['.html', '.js', '.txt', '.xml', '.svg', '.webmanifest', '.json']);
 
 // headers: "/*" applies everywhere; "/fonts/*" adds long caching
@@ -55,7 +55,7 @@ export default{async fetch(req,env,ctx){const u=new URL(req.url);let p=decodeURI
   let f=F[p]||F[p.replace(/\\/?$/,'/')+'index.html'];
   if(!f&&!p.endsWith('/')&&F[p+'/index.html'])return Response.redirect(new URL(p+'/'+u.search,u).toString(),301);
   const st=f?200:404;if(!f)f=F['/404.html'];
-  const h={...H.all,'content-type':f.t,'cache-control':p.startsWith('/fonts/')?(H.fonts['Cache-Control']||'public, max-age=31536000'):f.t.startsWith('text/html')?'public, max-age=300':'public, max-age=86400'};
+  const h={...H.all,'content-type':f.t,'cache-control':p.startsWith('/fonts/')?(H.fonts['Cache-Control']||'public, max-age=31536000'):f.t.startsWith('text/html')?'public, max-age=300':/\.(webp|png|svg|jpg)$/.test(p)?'public, max-age=2592000':'public, max-age=86400'};
   return new Response(req.method==='HEAD'?null:body(f),{status:st,headers:h})}};
 `;
 fs.writeFileSync(path.join(HERE, '_worker.js'), worker);
