@@ -94,7 +94,7 @@ try {
   await p.waitForLoadState('load'); await wait(1200);
   log('signed-in-join-form', await p.isVisible('#regForm'), await p.url());
   // join free: saved to the database through the API
-  await p.fill('#rgN', 'Sam'); await p.fill('#rgS', 'Smith'); await p.fill('#rgE', 'sam@example.org'); await p.fill('#rgD', '1995-02-20'); await p.check('#rgAge16'); await p.check('#rgOk');
+  await p.fill('#rgN', 'Sam'); await p.fill('#rgS', 'Smith'); await p.fill('#rgE', 'sam@example.org'); await p.fill('#rgD', '1995-02-20'); await p.check('#rgAge16'); await p.check('#rgOk'); await p.selectOption('#rgH', 'local');
   await p.click('#rgGo'); await wait(1200);
   const me = await (await p.request.get(BASE + '/api/me')).json();
   const row = await env.DB.prepare('SELECT data FROM docs WHERE path=?1').bind('mem/' + me.id).first();

@@ -502,14 +502,26 @@ log('join-under-16-refused',/16 or over/.test(await p.textContent('#rgMsg'))&&!S
 await p.fill('#rgD','1990-06-15');await p.uncheck('#rgAge16');await p.click('#rgGo');await p.waitForTimeout(200);
 log('join-needs-16-tick',/confirm/i.test(await p.textContent('#rgMsg')),await p.textContent('#rgMsg'));
 // promo code from a flyer: checked for shape before joining, recorded after
-await p.check('#rgAge16');await p.fill('#rgP','bad code!');await p.click('#rgGo');await p.waitForTimeout(200);log('promo-bad-shape',/promo code/i.test(await p.textContent('#rgMsg'))&&!STORE['mem/guest1'],await p.textContent('#rgMsg'));
+await p.check('#rgAge16');await p.click('#rgGo');await p.waitForTimeout(200);log('join-needs-area',/Choose your area/.test(await p.textContent('#rgMsg')),await p.textContent('#rgMsg'));
+await p.selectOption('#rgH','nw');
+await p.fill('#rgP','bad code!');await p.click('#rgGo');await p.waitForTimeout(200);log('promo-bad-shape',/promo code/i.test(await p.textContent('#rgMsg'))&&!STORE['mem/guest1'],await p.textContent('#rgMsg'));
 await p.fill('#rgP',' flyer1 ');await p.click('#rgGo');await p.waitForTimeout(500);
 log('promo-used-at-signup',STORE['promouse/guest1']?.code==='FLYER1'&&STORE['promouse/guest1']?.where==='Flyers at Wigan Library',JSON.stringify(STORE['promouse/guest1']||{}));
 {const w=new Date(Date.now()+14*864e5).toISOString().slice(0,10);log('promo-14-day-pass',STORE['memb/guest1']?.on===true&&STORE['memb/guest1']?.until===w,JSON.stringify(STORE['memb/guest1']||{}))}
+{const pf=STORE['prof/guest1']||{};log('join-saves-home-area',pf.home==='nw'&&Date.now()-pf.homeT<6e4&&pf.kind==='person',JSON.stringify({home:pf.home,kind:pf.kind}))}
 // back to a plain free member for the tests below
 delete STORE['memb/guest1'];await p.reload();await p.waitForTimeout(400);
 log('join-saved',STORE['prof/guest1']?.name==='Alex Smith'&&STORE['prof/guest1']?.last==='Smith'&&STORE['prof/guest1']?.dob==='1990-06-15'&&STORE['mem/guest1']?.age==='16'&&STORE['mem/guest1']?.first==='Alex'&&!('email' in (STORE['mem/guest1']||{}))&&!('dob' in (STORE['mem/guest1']||{})),JSON.stringify(STORE['mem/guest1']));
 log('free-heritage-members-only',(await p.textContent('#gateBox')).includes('for members'),await p.evaluate(()=>location.hash));
+// a free member: their home area is open for 7 days, other areas and the discovery collections are for paying members
+await p.evaluate(()=>{viewMenu(true)});await p.waitForTimeout(150);
+log('free-home-area-open',await p.evaluate(()=>{const r=[...document.querySelectorAll('#viewMenu .vopt')],o=r.filter(b=>!b.classList.contains('lk')).map(b=>b.dataset.view).sort().join(',');viewMenu(false);return o}).then(o=>o==='local,nw'),'');
+log('free-collections-locked',await p.evaluate(()=>{setCol('fh');return localStorage.getItem('mm-col')!=='fh'&&location.hash==='#join'}));
+STORE['prof/guest1']=Object.assign({},STORE['prof/guest1'],{homeT:Date.now()-8*864e5});await p.reload();await p.waitForTimeout(400);
+await p.evaluate(()=>{viewMenu(true)});await p.waitForTimeout(150);
+log('free-home-area-ends-after-7-days',await p.evaluate(()=>{const r=[...document.querySelectorAll('#viewMenu .vopt')].filter(b=>!b.classList.contains('lk')).map(b=>b.dataset.view).join(',');const t=document.getElementById('viewMenu').textContent;viewMenu(false);return r==='local'&&/have ended/.test(t)}));
+await p.evaluate(()=>setView('local'));
+await go('heritage');await p.waitForTimeout(300);
 await go('map');await p.waitForTimeout(300);log('free-sees-basic-places',!!(await p.$('#mapBox [data-place=faceofwigan]')),'');
 await go('explore');await p.waitForTimeout(200);log('free-explore-open',await p.isVisible('#v-explore'),'');
 await go('compete');await p.waitForTimeout(200);log('free-compete-locked',await p.isVisible('#v-gate'),'');
