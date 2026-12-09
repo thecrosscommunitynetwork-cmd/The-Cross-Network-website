@@ -2927,18 +2927,6 @@
     "ast_hash": "dfe5fa7939121e96d61b54077cc9ab84",
     "semantic_hash": ""
   },
-  "docs/awesome/README.md": {
-    "mtime": 1796854819.242725,
-    "seen": 1796854824.1184278,
-    "ast_hash": "6e1f839dfc20690a34443eb2a7984cdd",
-    "semantic_hash": ""
-  },
-  "docs/awesome/SOURCE.md": {
-    "mtime": 1796854819.2454047,
-    "seen": 1796854824.1184287,
-    "ast_hash": "87a5ae65c79c54c25af624dd2a49dea6",
-    "semantic_hash": ""
-  },
   "docs/best-websites-for-programmers/README.md": {
     "mtime": 1796854795.6867108,
     "seen": 1796854824.1184294,
@@ -2949,12 +2937,6 @@
     "mtime": 1796854795.6867108,
     "seen": 1796854824.11843,
     "ast_hash": "a79e97cd2c3403e33e0f4540c79dda98",
-    "semantic_hash": ""
-  },
-  "docs/awesome/media/logo.svg": {
-    "mtime": 1796854819.2454047,
-    "seen": 1796854824.118431,
-    "ast_hash": "a8c2f3c22867ef651c25c85d391ab2e6",
     "semantic_hash": ""
   },
   ".claude/skills/media-use/audio/assets/sfx/chime.mp3": {
@@ -3069,6 +3051,36 @@
     "mtime": 1796854795.6340556,
     "seen": 1796854824.1184464,
     "ast_hash": "e7e7597bde6612d2ac1a24d5b5590b18",
+    "semantic_hash": ""
+  },
+  ".claude/skills/awesome/SKILL.md": {
+    "mtime": 1796854962.8835018,
+    "seen": 1796854966.1455667,
+    "ast_hash": "72dd32f534b38f7960b71f7fc63c64c5",
+    "semantic_hash": ""
+  },
+  ".claude/skills/awesome/references/awesome-list.md": {
+    "mtime": 1796854962.8815522,
+    "seen": 1796854966.14557,
+    "ast_hash": "e8c5f1a7916f96916ac60a9d469859f4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/awesome-selfhosted/SKILL.md": {
+    "mtime": 1796854983.9430346,
+    "seen": 1796854986.363828,
+    "ast_hash": "09e3ebc541eb74f6573f4cc54acc22d2",
+    "semantic_hash": ""
+  },
+  ".claude/skills/awesome-selfhosted/references/awesome-selfhosted.md": {
+    "mtime": 1796854983.9401016,
+    "seen": 1796854986.3638303,
+    "ast_hash": "5f345a7c1d5257fa3402152e06ba8d06",
+    "semantic_hash": ""
+  },
+  ".claude/skills/awesome-selfhosted/references/non-free.md": {
+    "mtime": 1796854973.0427234,
+    "seen": 1796854986.3638313,
+    "ast_hash": "854c8933a4a1980237c88ec2b93d43c3",
     "semantic_hash": ""
   },
   "package-lock.json": {
