@@ -3,6 +3,8 @@
 //   node remix.mjs list                -> JSON of waiting taglines, each with candidate pictures
 //   node remix.mjs save <id> <file>    -> saves {vars:[...]} from <file> into sidea/<id> and marks it done
 //   node remix.mjs fail <id> "<why>"   -> marks it failed with a short reason
+//   node remix.mjs picked              -> JSON of the versions staff starred "⭐ Use next week" and not yet used
+//   node remix.mjs used <week> <id,...> -> marks those taglines' starred versions as used in that week (e.g. 2026-12-13)
 // Needs NODE_USE_ENV_PROXY=1 CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=...
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID, TOKEN = process.env.CLOUDFLARE_API_TOKEN, DB_NAME = 'magpye-map';
 const [cmd, id, file] = process.argv.slice(2);
-if (!ACCOUNT || !TOKEN || !['list', 'save', 'fail'].includes(cmd)) { console.error('Usage: node remix.mjs list | save <id> <file.json> | fail <id> "<reason>"'); process.exit(1); }
+if (!ACCOUNT || !TOKEN || !['list', 'save', 'fail', 'picked', 'used'].includes(cmd)) { console.error('Usage: node remix.mjs list | save <id> <file.json> | fail <id> "<reason>"'); process.exit(1); }
 const api = async (p, body) => {
   const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${ACCOUNT}/d1/database${p}`, { method: body ? 'POST' : 'GET', headers: { Authorization: 'Bearer ' + TOKEN, 'content-type': 'application/json' }, body: body && JSON.stringify(body) });
   const j = await r.json();
@@ -26,6 +28,17 @@ const read = async p => { const r = (await q('SELECT data FROM docs WHERE path=?
 const FILE = /^https:\/\/themagpyemap\.co\.uk\/(api\/file\/[A-Za-z0-9_-]{4,60}|[A-Za-z0-9_./-]+\.(webp|jpg|png))$/;
 const slug = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+if (cmd === 'picked') {
+  const rows = (await q("SELECT path, data FROM docs WHERE coll='sidea' AND del=0 AND json_extract(data,'$.st')='done'")).map(r => ({ id: r.path.slice(6), ...JSON.parse(r.data) }));
+  const out = rows.filter(r => Array.isArray(r.next) && r.next.length && !r.usedWk).map(r => ({ id: r.id, text: r.text, place: r.place || '', versions: r.next.map(i => r.vars && r.vars[i]).filter(Boolean) })).filter(r => r.versions.length);
+  console.log(JSON.stringify(out, null, 1));
+  process.exit(0);
+}
+if (cmd === 'used') {
+  if (!/^\d{4}-\d\d-\d\d$/.test(id || '') || !file) { console.error('Usage: node remix.mjs used <YYYY-MM-DD> <id,id,...>'); process.exit(1); }
+  for (const x of file.split(',')) { const p = 'sidea/' + x.trim(), cur = await read(p); if (cur) { await put(p, { ...cur, usedWk: id }); console.log('Used in week', id + ':', cur.text); } }
+  process.exit(0);
+}
 if (cmd === 'list') {
   const waiting = (await q("SELECT path, data FROM docs WHERE coll='sidea' AND del=0 AND json_extract(data,'$.st')='wait'")).map(r => ({ id: r.path.slice(6), ...JSON.parse(r.data) }));
   if (!waiting.length) { console.log('[]'); process.exit(0); }

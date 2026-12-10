@@ -1,7 +1,7 @@
 # Graph Report - The-Cross-Network-website  (2026-12-10)
 
 ## Corpus Check
-- 500 files · ~737,171 words
+- 500 files · ~737,523 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 132 file(s) not represented in the graph (top: .ttf 55, .csv 54, (none) 11)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `944d6fa5`
+- Built from commit: `9908daf7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1724,7 +1724,7 @@ Nodes (5): api(), db, ok, out, q()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `ShadcnInstaller` connect `.add_components` to `._resolve_alias_dir`, `.check_shadcn_config`, `.test_add_all_components_success`, `.get_installed_components`, `sys`, `TestShadcnInstaller`, `.add_components`, `.list_installed`, `pathlib`?**
+- **Why does `Timing translation: interpolate, spring, easing` connect `Timing translation: interpolate, spring, easing` to `api-map.md`?**
   _High betweenness centrality (0.008) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `TailwindConfigGenerator` (e.g. with `TestGeneratedConfigIsValidJs` and `TestTailwindConfigGenerator`) actually correct?**
   _`TailwindConfigGenerator` has 2 INFERRED edges - model-reasoned connections that need verification._
@@ -1733,7 +1733,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `ref_node_fs` be split into smaller, more focused modules?**
   _Cohesion score 0.04099009900990099 - nodes in this community are weakly interconnected._
 - **Why does `TailwindConfigGenerator` connect `TailwindConfigGenerator` to `.validate_config`, `.add_plugins`, `TestTailwindConfigGenerator`, `main`, `.generate_config_string`, `sys`, `._base_config`, `.test_node_check_parses_generated_config`, `.write_config`, `.add_colors`?**
-  _High betweenness centrality (0.006) - this node is a cross-community bridge._
+  _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Should `Posts: Sun 6 to Sat 12 December 2026` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
 - **Why does `DesignSystemGenerator` connect `DesignSystemGenerator` to `pathlib`, `generate_design_system`, `design_system.py`, `preview.py`?**

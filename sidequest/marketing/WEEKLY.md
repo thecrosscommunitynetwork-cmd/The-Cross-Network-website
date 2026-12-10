@@ -35,6 +35,11 @@ Network** (id `420313497842997`). These ids are fixed in the server code and nev
 5. **Staff photos and drone footage.** Use the items in the **📷 Your photos and drone footage** box (`smedia` docs)
    that haven't been used yet, matched to their place. Never crop or edit staff artwork or photos, only scale them
    down. Reels made from drone clips keep the footage as it is, with titles and captions on top.
+5b. **Starred taglines.** Run `node remix.mjs picked`. These are the Tagline remix versions staff starred
+   "⭐ Use next week" in the admin panel. Build each one into the new week (as the opening line of a post or Reel,
+   with its feeling and picture idea, matched to a real place and the site's facts). Spread them across the week,
+   and put the strongest at the best-performing times. After loading the week, run
+   `node remix.mjs used <new Sunday> <id,id,...>` so they aren't used twice.
 6. **Make it.** Copy the newest `week-YYYY-MM-DD` folder to `week-<new Sunday>`, write `posts.js`, then run `build.js`
    (pictures at 4:5, Reels 9:16, **30 seconds to 1 minute** each: the December 2026 Reels ran 16 seconds, so give each Reel more scenes or longer ones), `upload.mjs` (change the file id prefix to this
    week's date, such as `fw1213`, so files never clash) and `queue.js`.

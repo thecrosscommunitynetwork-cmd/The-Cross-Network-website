@@ -572,7 +572,7 @@ body.guest #pts{display:none}
     </div>
     <div id="smList" class="smgrid"></div></div>
   <div class="card" id="rxCard" style="margin-bottom:16px"><h3>✨ Tagline remix <span class="note">one message, said 5 or 10 different ways</span></h3>
-    <p class="note">Type a tagline or message. Each version says the same thing with a different feeling (pride, nostalgia, curiosity, belonging and more) and a matching picture from the map. It’s free: versions are written by the hourly job, so they’re ready within the hour.</p>
+    <p class="note">Type a tagline or message. Each version says the same thing with a different feeling (pride, nostalgia, curiosity, belonging and more) and a matching picture from the map. It’s free: versions are written by the hourly job, so they’re ready within the hour. Press <b>⭐ Use next week</b> on the ones you like: on Sunday they’re built into next week’s 28 posts, matched to pictures, ready for you to approve above.</p>
     <form class="f" id="rxForm"><label>Your tagline or message<input id="rxText" maxlength="200" placeholder="e.g. Every street in Wigan has a story" required></label>
       <div class="g2"><label>Place (optional)<input id="rxPlace" maxlength="80" placeholder="e.g. Wigan Pier"></label><label>How many versions<select id="rxN"><option value="5">5</option><option value="10" selected>10</option></select></label></div>
       <p class="socbar"><button class="btn" id="rxGo">✨ Remix it</button> <span class="note" id="rxMsg" aria-live="polite"></span></p></form>
@@ -3598,7 +3598,7 @@ function renderRx(){const box=$('rxList');if(!box)return;const all=Object.values
   box.innerHTML=all.map(r=>'<div class="rxreq" data-tl="'+esc(r.id)+'"><p><b>“'+esc(r.text)+'”</b>'+(r.place?' <span class="note">· '+esc(r.place)+'</span>':'')+' <button class="btn sm ghost" type="button" data-rxdel>Remove</button></p>'
     +(r.st==='done'&&(r.vars||[]).length?(r.vars||[]).map((v,i)=>'<div class="rxv">'+(v.img?'<img src="'+esc(v.img)+'" alt="" loading="lazy">':'<span class="noimg">'+(RX_EMO[String(v.emo||'').toLowerCase()]||'✨')+'</span>')
       +'<div><span class="note">'+(RX_EMO[String(v.emo||'').toLowerCase()]||'✨')+' '+esc(v.emo||'')+(v.angle?' · '+esc(v.angle):'')+'</span><b>'+esc(v.line||'')+'</b>'+(v.pic?'<span class="note">Picture: '+esc(v.pic)+'</span>':'')
-      +'<p class="socbar"><button class="btn sm ghost" type="button" data-rxcopy="'+i+'">Copy</button> <button class="btn sm" type="button" data-rxuse="'+i+'">Use in a post</button></p></div></div>').join('')
+      +'<p class="socbar"><button class="btn sm ghost" type="button" data-rxcopy="'+i+'">Copy</button> <button class="btn sm" type="button" data-rxuse="'+i+'">Use in a post</button> '+(r.usedWk?'':'<button class="btn sm '+((r.next||[]).includes(i)?'':'ghost')+'" type="button" data-rxnext="'+i+'" aria-pressed="'+((r.next||[]).includes(i)?'true':'false')+'">'+((r.next||[]).includes(i)?'✅ In next week’s posts':'⭐ Use next week')+'</button>')+'</p></div></div>').join('')+(r.usedWk?'<p class="note">✅ Used in the week starting '+esc(r.usedWk)+'.</p>':(r.next||[]).length?'<p class="note">⭐ '+(r.next.length)+' picked for next week’s posts. They’re built into the 28 posts on Sunday for you to approve.</p>':'')
       :'<p class="note">'+(r.err?'🔴 '+esc(r.err):'⏳ Waiting: the versions will be ready within the hour.')+'</p>')+'</div>').join('')||'<p class="note">No taglines yet.</p>'}
 function rxCaption(r,v){const lead=(t)=>v.line+(t&&!String(t).startsWith(v.line)?'\n\n'+t:''),tags=(v.tags&&v.tags.length?v.tags:['#MagpyeMap','#LocalHistory','#Heritage']).join(' ');
   return {ig:lead(v.ig)+'\n\nJoin the Magpye Map, it’s FREE, and add your own story.\n\n🔗 themagpyemap.co.uk (link in bio)\n\n'+tags,fb:lead(v.fb||v.ig)+'\n\nJoin the Magpye Map, it’s FREE, and add your own story 👉 https://themagpyemap.co.uk/#join\n\n'+tags}}
@@ -3608,6 +3608,9 @@ if($('rxCard')){
     try{await db.doc('sidea/'+id).set(d);sidea[id]=Object.assign({id},d);renderRx();$('rxText').value='';msg.textContent='Saved. The versions will be ready within the hour.'}catch(x){msg.textContent='Couldn’t save. Please try again.'}});
   $('rxList').addEventListener('click',async e=>{const w=e.target.closest('[data-tl]');if(!w)return;const r=sidea[w.dataset.tl];if(!r)return;
     if(e.target.hasAttribute('data-rxdel')){if(!confirm('Remove this tagline and its versions?'))return;try{await db.doc('sidea/'+r.id).delete();delete sidea[r.id];renderRx()}catch(x){$('rxMsg').textContent='Couldn’t remove it.'}return}
+    const ni=e.target.getAttribute('data-rxnext');
+    if(ni!==null){const i=+ni,cur=Array.isArray(r.next)?r.next:[],next=cur.includes(i)?cur.filter(x=>x!==i):[...cur,i].sort((a,b)=>a-b),d=Object.assign({},r,{next});delete d.id;
+      try{await db.doc('sidea/'+r.id).set(d);sidea[r.id]=Object.assign({},r,{next});renderRx()}catch(x){$('rxMsg').textContent='Couldn’t save that. Please try again.'}return}
     const ci=e.target.getAttribute('data-rxcopy'),ui=e.target.getAttribute('data-rxuse');
     if(ci!==null){const v=r.vars[+ci];try{await navigator.clipboard.writeText(v.line||'');e.target.textContent='Copied'}catch(x){e.target.textContent='Couldn’t copy'}return}
     if(ui!==null){const v=r.vars[+ui];rxUse=Object.assign({place:r.place||v.place||''},rxCaption(r,v));

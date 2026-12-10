@@ -332,6 +332,9 @@ try {
             { emo: 'curiosity', angle: 'a question', line: 'What happened on your street 100 years ago?', pic: 'Close-up of a plaque', img: '', ig: 'What happened here?', tags: ['#LocalHistory'] }] } }) }); }, id);
         await a.reload(); await a.waitForTimeout(1800);
         const rx = await a.textContent('#rxList');
+        await a.click('[data-rxnext="0"]'); await a.waitForTimeout(800);
+        const nextSaved = await a.evaluate(async p => (await (await fetch('/api/sync?since=0')).json()).docs.find(x => x.p === p).d.next, id);
+        log('tagline-remix-next-week', Array.isArray(nextSaved) && nextSaved.join() === '0' && /In next week’s posts/.test(await a.textContent('#rxList')), JSON.stringify(nextSaved));
         await a.click('[data-rxuse="1"]'); await a.waitForTimeout(300);
         log('tagline-remix', saved.length === 1 && saved[0].d.st === 'wait' && saved[0].d.n === 10 && waitShown && /Wigan built the world/.test(rx) && /nostalgia/.test(rx) && /Caption ready/.test(await a.textContent('#smMsg')), rx.slice(0, 100));
         await a.setInputFiles('#smFile', new URL('./photo.jpg', import.meta.url).pathname); await a.waitForTimeout(500);
