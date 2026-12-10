@@ -94,6 +94,7 @@ nav.tabs a[aria-current=page]{color:var(--acc)}
 .socto{margin:4px 0 10px}.socbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}.socbar select{min-height:40px}
 .socn{display:inline-block;background:#c8102e;color:#fff;border-radius:99px;padding:2px 9px;font-size:13px;font-weight:700;vertical-align:middle}
 .socnote{display:flex;gap:8px;align-items:baseline;padding:6px 10px;border-radius:10px;margin:4px 0;background:var(--bg);font-size:15px}.smh{margin:18px 0 4px;font-size:1rem}.smgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}.smi{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;font-size:.78rem;min-width:0}.smi img,.smi video{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ddd}.smi div{padding:6px;overflow-wrap:anywhere}.smi .btn{margin-top:4px}.smto{display:flex;gap:14px;align-items:flex-end;padding-bottom:10px}#smForm textarea{min-height:110px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}h2.vt,.doc h2.vt,.welcome h2.vt,.bdlg h2.vt{font-size:clamp(28px,4vw,38px);margin:0}.socnote.new{outline:2px solid var(--acc)}.admout{margin:32px 0 8px;padding:18px 0 0;border-top:1px solid var(--line);text-align:center}.admout .btn{min-width:180px}.mbiz{color:#b45309;font-weight:800}.dupp{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.dupp h4{margin:0 0 8px;font-size:15px}.dupg{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:620px){.dupg{grid-template-columns:1fr}}.dupc{background:var(--bg);border-radius:10px;padding:10px;min-width:0;overflow-wrap:anywhere}.dupc b{display:block}.dupc .row{margin-top:8px;flex-wrap:wrap}.dupc.off{opacity:.6}
+.socperf{margin:10px 0;padding:8px 12px;border-radius:12px;background:var(--bg)}.socperf summary{cursor:pointer;font-weight:800}.socperf h5{margin:10px 0 4px;font-size:15px}.socperf ul{margin:4px 0;padding-left:20px}.spgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}.spgrid div{background:var(--card,#fff);border-radius:10px;padding:8px 10px}.spgrid b{display:block;font-size:20px}.sptags span{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:999px;background:var(--card,#fff);font-size:14px}
 .socnote{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.socnote .note{margin-left:auto;white-space:nowrap}#socCard{min-width:0;overflow-wrap:anywhere}
 .socp{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.socp.done{opacity:.75}.socph{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .socph input[type=datetime-local]{min-height:40px;max-width:230px}.socth{display:flex;gap:6px;margin:8px 0;overflow-x:auto}.socth img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
@@ -537,8 +538,9 @@ body.guest #pts{display:none}
     <p class="note">The site checks every place on the map, including businesses and member-added places. A pair shows here when the names match and they're close together, or two places of the same kind sit almost on top of each other. Hide or delete the extra one, or tell the site they're different.</p>
     <div id="dupList"><p class="note">Checking…</p></div><p class="msg" id="dupMsg" aria-live="polite"></p></div>
   <div class="card" id="socCard" style="margin-bottom:16px"><h3>📣 Social posts <span class="socn hide" id="socNew"></span> <span class="note">posted automatically once you approve the week</span></h3>
-    <p class="note socto">Posting only to: <b>Instagram @thecrosscommunitynetwork</b> and the <b>Facebook Page The Cross Community Network</b>.</p>
+    <p class="note socto">Posting only to: <b>Instagram @thecrosscommunitynetwork</b>, the <b>Facebook Page The Cross Community Network</b> and, for Reels, <b>The Cross Community Network’s YouTube channel</b> as Shorts once it’s connected.</p>
     <div id="socNotes"></div>
+    <details class="socperf" id="socPerfBox" open><summary>📊 How it’s going <span class="note" id="socPerfWk"></span></summary><div id="socPerf"><p class="note">The first results appear after the weekly routine runs on Sunday.</p></div></details>
     <p class="socbar"><label>Week <select id="socWeek"></select></label> <span id="socState" class="note"></span></p>
     <div id="socList"></div>
     <p class="socbar"><button class="btn" id="socApprove" type="button">✅ Approve this week</button> <button class="btn ghost" id="socPause" type="button">⏸ Pause this week</button> <span class="note" id="socMsg"></span></p>
@@ -548,7 +550,7 @@ body.guest #pts{display:none}
     <div id="smForm" class="hide">
       <div id="smStage" class="smgrid"></div>
       <div class="g2"><label>Place <input id="smPlace" maxlength="80" placeholder="e.g. Haigh Hall, Pennington Flash"></label><label>Note (optional) <input id="smNote" maxlength="200" placeholder="e.g. sunrise over the flash, drone"></label></div>
-      <div class="g2"><label>Date and time it goes out <input id="smWhen" type="datetime-local"></label><span class="smto"><label class="tick"><input type="checkbox" id="smIg" checked> Instagram</label> <label class="tick"><input type="checkbox" id="smFb" checked> Facebook</label></span></div>
+      <div class="g2"><label>Date and time it goes out <input id="smWhen" type="datetime-local"></label><span class="smto"><label class="tick"><input type="checkbox" id="smIg" checked> Instagram</label> <label class="tick"><input type="checkbox" id="smFb" checked> Facebook</label> <label class="tick hide" id="smYtL"><input type="checkbox" id="smYt" checked> YouTube Shorts</label></span></div>
       <div class="g2"><label>Instagram caption<textarea id="smIgT" maxlength="2200"></textarea></label><label>Facebook caption<textarea id="smFbT" maxlength="5000"></textarea></label></div>
       <p class="socbar"><button class="btn" id="smGo" type="button">✅ Confirm and schedule</button> <button class="btn ghost" id="smKeep" type="button">Save for the weekly posts instead</button> <button class="btn ghost" id="smCancel" type="button">Cancel</button></p>
     </div>
@@ -3395,11 +3397,25 @@ ctAll();
 
 // ---- weekly social posts: the team approves a week of Instagram and Facebook posts here, then the site posts each one on
 // time (see /api/social/tick on the server). Notices of what went out, or failed, appear at the top of the card.
-let spost={},snote={},socWk='',socSeen=0;
+let spost={},snote={},sperf={},socWk='',socSeen=0;
 try{socSeen=+localStorage.getItem('mm-socseen')||0}catch(e){socSeen=0}
 const socLocal=ms=>{const d=new Date(ms);return new Date(ms-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
 const socWhen=ms=>new Date(ms).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-function socSt(p,plat){const r=(p.res||{})[plat]||{},n=plat==='ig'?'Instagram':'Facebook';
+// Last week's results, written by the weekly routine (marketing/WEEKLY.md step 1) into sperf/<week>
+const spN=v=>(+v||0).toLocaleString('en-GB');
+function spKind(n,k){k=k||{};return '<div><span class="note">'+n+'</span><b>'+spN(k.eng)+'</b><span class="note">'+spN(k.n)+' posted · '+spN(k.reach)+' reached · '+spN(k.visits)+' site visits</span></div>'}
+function spList(h,a){a=(a||[]).filter(Boolean);return a.length?'<h5>'+h+'</h5><ul>'+a.map(x=>'<li>'+(typeof x==='string'?esc(x):(x.kind==='reel'?'🎬 ':'🖼️ ')+esc(x.title||'')+' · '+spN(x.eng)+' interactions'+(x.link?' · <a href="'+esc(x.link)+'" target="_blank" rel="noopener">View</a>':''))+'</li>').join('')+'</ul>':''}
+function renderPerf(){const box=$('socPerf');if(!box)return;const all=Object.values(sperf).sort((a,b)=>String(b.week).localeCompare(String(a.week))),p=all[0];
+  if(!p){$('socPerfWk').textContent='';return}
+  $('socPerfWk').textContent='week of '+p.week;
+  const r=p.reels||{},ph=p.photos||{},per=k=>(+k.n?(+k.eng||0)/(+k.n):0),best=per(r)>per(ph)*1.15?'Reels':per(ph)>per(r)*1.15?'Picture posts':'';
+  box.innerHTML='<p><b>'+(best?best+' did best':'Reels and picture posts did about the same')+'</b>'+(best?' ('+Math.round(Math.max(per(r),per(ph)))+' interactions each on average, against '+Math.round(Math.min(per(r),per(ph)))+').':'.')+'</p>'
+    +'<div class="spgrid">'+spKind('🎬 Reels: interactions',r)+spKind('🖼️ Picture posts: interactions',ph)+'<div><span class="note">New members that week</span><b>'+spN(p.signups)+'</b><span class="note">'+spN(p.visits)+' visits from posts</span></div></div>'
+    +spList('🏆 Best posts',p.top)+spList('📉 Weakest posts',p.low)
+    +((p.words||[]).length?'<h5>🔑 Key words and topics that worked</h5><p class="sptags">'+p.words.map(w=>'<span>'+esc(w)+'</span>').join('')+'</p>':'')
+    +((p.tags||[]).length?'<h5># Hashtags that worked</h5><p class="sptags">'+p.tags.map(w=>'<span>'+esc(w)+'</span>').join('')+'</p>':'')
+    +spList('💬 What people said',p.feedback)+spList('💡 What we’ll do differently this week',p.change)}
+function socSt(p,plat){const r=(p.res||{})[plat]||{},n=plat==='ig'?'Instagram':plat==='yt'?'YouTube':'Facebook';
   if((p.on||{})[plat]===false)return '<span class="note">'+n+': off</span>';
   if(r.st==='done')return '🟢 <a href="'+esc(r.link||'#')+'" target="_blank" rel="noopener">'+n+'</a>';
   if(r.st==='wait')return '⏳ '+n+' processing';
@@ -3407,7 +3423,7 @@ function socSt(p,plat){const r=(p.res||{})[plat]||{},n=plat==='ig'?'Instagram':'
   if(r.err)return '🟠 '+n+': trying again ('+esc(r.err)+')';
   return p.ok?'🕒 '+n+': scheduled':'<span class="note">'+n+': not approved</span>'}
 const socMaking=p=>p.kind==='reel'&&p.make&&!p.video;
-const socBusy=p=>['ig','fb'].some(k=>{const r=(p.res||{})[k]||{};return r.st==='done'||r.st==='wait'});
+const socBusy=p=>['ig','fb','yt'].some(k=>{const r=(p.res||{})[k]||{};return r.st==='done'||r.st==='wait'});
 // Staff photos and drone clips (smedia), and the posts staff schedule from them. Photos are fitted whole (never
 // cropped) onto a 4:5 picture for Instagram and Facebook; a video is uploaded as it is, in pieces of SM_PART bytes,
 // and made into a 9:16 Reel of up to a minute by sidequest/marketing/make-reels.mjs, which runs every hour.
@@ -3427,13 +3443,13 @@ async function smVideo(f,show){if(f.size>SM_VIDEO_MAX)throw new Error(f.name+' i
     if(!r.ok)throw new Error(j.error||'Upload failed.');id=j.id;url=j.url}
   return url}
 function smCaps(){const pl=$('smPlace').value.trim()||'…',no=$('smNote').value.trim(),head='📍 '+pl+(no?' – '+no:'');
-  if(!smEdited.ig)$('smIgT').value=head+'\n\nFind it, and many more hidden places, on the Magpye Map. Free to join.\n\n🔗 themagpyemap.co.uk (link in bio)\n\n#MagpyeMap #Wigan #HiddenGems #NorthWestEngland #ExploreLancashire';
-  if(!smEdited.fb)$('smFbT').value=head+'\n\nFind it, and many more hidden places, on the Magpye Map. Free to join 👉 https://themagpyemap.co.uk/#join\n\n#MagpyeMap #Wigan #HiddenGems'}
+  if(!smEdited.ig)$('smIgT').value=head+'\n\nDo you have a story or an old photo of this place? Join the Magpye Map, it’s FREE, and add your own.\n\n🔗 themagpyemap.co.uk (link in bio)\n\n#MagpyeMap #LocalHistory #Heritage #HiddenGems #Wigan';
+  if(!smEdited.fb)$('smFbT').value=head+'\n\nDo you have a story or an old photo of this place? Join the Magpye Map, it’s FREE, and add your own 👉 https://themagpyemap.co.uk/#join\n\n#MagpyeMap #LocalHistory #Heritage #Wigan'}
 function smStage(files){const vids=files.filter(smVid);
   if(vids.length&&vids.length!==files.length){$('smMsg').textContent='Choose either photos or one video, not both.';return}
   if(vids.length>1){$('smMsg').textContent='Choose one video at a time.';return}
   if(files.length>10){$('smMsg').textContent='Up to 10 photos in one post.';return}
-  smFiles=files;smEdited={};$('smMsg').textContent='';
+  smFiles=files;smEdited={};$('smMsg').textContent='';$('smYtL').classList.toggle('hide',!vids.length);
   $('smStage').innerHTML=files.map(f=>{const u=URL.createObjectURL(f);return '<div class="smi">'+(smVid(f)?'<video src="'+u+'" muted controls preload="metadata"></video>':'<img src="'+u+'" alt="">')+'<div>'+esc(f.name)+'</div></div>'}).join('');
   const t=new Date(Date.now()+(vids.length?SM_REEL_LEAD+36e5:864e5));t.setMinutes(t.getMinutes()<30?30:60,0,0);$('smWhen').value=socLocal(t.getTime());
   $('smForm').classList.remove('hide');smCaps();$('smPlace').focus()}
@@ -3441,7 +3457,7 @@ function smClear(){smFiles=[];$('smStage').innerHTML='';$('smForm').classList.ad
 async function smSave(schedule){const msg=$('smMsg'),place=$('smPlace').value.trim(),note=$('smNote').value.trim(),files=smFiles,vid=files.some(smVid);
   if(!files.length){msg.textContent='Choose a photo or video first.';return}
   if(!place){msg.textContent='Type the place, so the post can name it.';$('smPlace').focus();return}
-  const when=new Date($('smWhen').value).getTime(),on={ig:$('smIg').checked,fb:$('smFb').checked};
+  const when=new Date($('smWhen').value).getTime(),on={ig:$('smIg').checked,fb:$('smFb').checked,yt:vid&&$('smYt').checked};
   if(schedule){
     if(!(when>0)){msg.textContent='Choose the date and time it goes out.';return}
     if(when<Date.now()+(vid?SM_REEL_LEAD:SM_PHOTO_LEAD)){msg.textContent=vid?'Choose a time at least 2 hours from now, so there’s time to make the Reel.':'Choose a time a few minutes from now or later.';return}
@@ -3482,7 +3498,7 @@ function renderSoc(force){const box=$('socList');if(!box)return;
       +(busy?'':' <button class="btn sm ghost" type="button" data-socdel>Remove</button>')+'</div>'
       +(imgs.length?'<div class="socth">'+imgs.map(u=>'<img src="'+esc(u)+'" alt="" loading="lazy">').join('')+(p.kind==='reel'&&p.video?' <a class="note" href="'+esc(p.video)+'" target="_blank" rel="noopener">▶ Watch the video</a>':'')+'</div>':'')
       +'<div class="g2"><label>Instagram caption<textarea data-sf="igt"'+dis+'>'+esc(p.ig||'')+'</textarea></label><label>Facebook caption<textarea data-sf="fbt"'+dis+'>'+esc(p.fb||'')+'</textarea></label></div>'
-      +'<div class="socst">'+(socMaking(p)?(p.make.err?'🔴 The Reel couldn’t be made: '+esc(p.make.err):'🎬 Being made into a Reel. Ready within about an hour.'):socSt(p,'ig')+socSt(p,'fb'))+'</div></div>'}).join('')}
+      +'<div class="socst">'+(socMaking(p)?(p.make.err?'🔴 The Reel couldn’t be made: '+esc(p.make.err):'🎬 Being made into a Reel. Ready within about an hour.'):socSt(p,'ig')+socSt(p,'fb')+(p.kind==='reel'&&(p.res||{}).yt?socSt(p,'yt'):''))+'</div></div>'}).join('')}
 async function socSave(id,ch){const p=spost[id];if(!p)return;const d=Object.assign({},p,ch);delete d.id;
   try{await db.doc('spost/'+id).set(d);spost[id]=Object.assign({id},d);$('socMsg').textContent='Saved'}catch(e){$('socMsg').textContent='Couldn’t save. Please try again.'}}
 async function socAll(ok){const list=Object.values(spost).filter(p=>p.week===socWk&&!socBusy(p));if(!list.length)return;
@@ -3686,7 +3702,7 @@ if(S.lyr&&typeof S.lyr==='object')Object.keys(layers).forEach(k=>{if(typeof S.ly
   if(isAdmin){db.collection('need').limit(3000).onSnapshot(s=>{needs={};docs(s).forEach(x=>needs[x.id]=x);if(location.hash==='#insights')renderInsights()},()=>{});db.doc('content/network').onSnapshot(d=>{if(netDirty)return;netDoc=d.exists?d.data():null;if(netDoc&&Array.isArray(netDoc.sites)&&netDoc.sites.length){NETS=netDoc.sites;netGot=true}renderNetEd();netFetch()},()=>{});db.doc('inset/site').onSnapshot(d=>{inSet=d.exists?d.data():{};renderInSet()},()=>{});db.collection('intel').limit(5000).onSnapshot(s=>{intel={};docs(s).forEach(x=>intel[x.id]=x);if(location.hash==='#insights'&&!document.activeElement?.closest?.('#rgForm'))renderInsights()},()=>{})}
   if(isAdmin)db.collection('fback').limit(2000).onSnapshot(s=>{fbacks={};docs(s).forEach(x=>fbacks[x.id]=x);renderPaid();if(location.hash==='#members')renderMembers()},()=>{});
   if(isAdmin)db.doc('content/dupes').onSnapshot(d=>{const o=d.exists&&d.data().ok;dupOk=o&&typeof o==='object'?o:{};dupSoon()},()=>{});
-  if(isAdmin){db.collection('spost').limit(2000).onSnapshot(s=>{spost={};docs(s).forEach(x=>spost[x.id]=x);renderSoc()},()=>{});db.collection('snote').limit(500).onSnapshot(s=>{snote={};docs(s).forEach(x=>snote[x.id]=x);renderSoc()},()=>{});db.collection('smedia').limit(1000).onSnapshot(s=>{smedia={};docs(s).forEach(x=>smedia[x.id]=x);renderSm()},()=>{})}
+  if(isAdmin){db.collection('spost').limit(2000).onSnapshot(s=>{spost={};docs(s).forEach(x=>spost[x.id]=x);renderSoc()},()=>{});db.collection('snote').limit(500).onSnapshot(s=>{snote={};docs(s).forEach(x=>snote[x.id]=x);renderSoc()},()=>{});db.collection('smedia').limit(1000).onSnapshot(s=>{smedia={};docs(s).forEach(x=>smedia[x.id]=x);renderSm()},()=>{});db.collection('sperf').limit(60).onSnapshot(s=>{sperf={};docs(s).forEach(x=>sperf[x.id]=x);renderPerf()},()=>{})}
   if(isAdmin){db.collection('pjob').limit(2000).onSnapshot(s=>{pjobs={};docs(s).forEach(x=>pjobs[x.id]=x);renderPaid();if(location.hash==='#members')renderMembers()},()=>{});
     db.collection('hold').limit(5).onSnapshot(s=>{holdDoc=docs(s).find(x=>x.id==='site')||{};holdLoaded=true;renderPaid()},()=>{holdLoaded=true;renderPaid()})}
   if(isAdmin)db.collection('memb').limit(5000).onSnapshot(s=>{allMemb={};docs(s).forEach(x=>allMemb[x.id]=x);if(location.hash==='#members')renderMembers()},()=>{});

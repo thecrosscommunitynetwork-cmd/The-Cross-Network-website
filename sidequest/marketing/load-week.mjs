@@ -2,7 +2,8 @@
 // Reads <week folder>/queue.json (written by that week's queue.js) and saves one spost/<week>-<post id> document per
 // post, with ok:false, so nothing goes out until staff press "Approve this week". Posts already approved or already
 // posted are left alone. Also marks any staff photos and footage the week used (USED=<smedia id>,<smedia id>…) and
-// can leave a short report line in the box (REPORT="…").
+// can leave a short report line in the box (REPORT="…") and last week's results for the "How it's going" panel
+// (PERF=<file.json>).
 // Run: NODE_USE_ENV_PROXY=1 CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... node load-week.mjs week-2026-12-13
 import fs from 'node:fs';
 import path from 'node:path';
@@ -44,7 +45,8 @@ for (const x of queue) {
   const was = old ? JSON.parse(old.data) : null;
   if (was && (was.ok || Object.values(was.res || {}).some(r => r && (r.st === 'done' || r.st === 'wait')))) { kept++; continue; }
   await put(p, { week, when, kind: x.kind, title: String(x.title || '').slice(0, 120), ig: x.ig, fb: x.fb, images: x.images || [],
-    video: x.video || '', cover: x.cover || '', on: { ig: true, fb: true }, ok: false });
+    video: x.video || '', cover: x.cover || '', ...(x.yt ? { yt: { title: String(x.yt.title || x.title || '').slice(0, 100), desc: String(x.yt.desc || '').slice(0, 4900), tags: (x.yt.tags || []).slice(0, 15) } } : {}),
+    on: { ig: true, fb: true, yt: x.kind === 'reel' }, ok: false });
   saved++;
 }
 for (const id of (process.env.USED || '').split(',').map(s => s.trim()).filter(Boolean)) {
@@ -54,5 +56,7 @@ for (const id of (process.env.USED || '').split(',').map(s => s.trim()).filter(B
   d.used = [...new Set([...(d.used || []), week])];
   await put('smedia/' + id, d);
 }
+// PERF=<file.json>: last week's results for the "How it's going" panel (see WEEKLY.md step 1 for the shape)
+if (process.env.PERF) { const perf = JSON.parse(fs.readFileSync(process.env.PERF, 'utf8')); await put(`sperf/${week}`, { ...perf, week, t: Date.now() }); }
 if (process.env.REPORT) await put(`snote/report-${week}`, { t: Date.now(), ok: true, msg: '📊 Weekly report', title: process.env.REPORT.slice(0, 300) });
 console.log(`Week ${week}: ${saved} posts waiting for approval, ${kept} left as they were.`);

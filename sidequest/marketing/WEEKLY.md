@@ -15,29 +15,43 @@ Network** (id `420313497842997`). These ids are fixed in the server code and nev
    reach and plays; Facebook reactions, comments, shares and reach. Also read the site visits each post sent
    (`?s=<post id>` on every link, counted at `/api/visits`) and new sign-ups that week. Write the findings to
    `weeks/<last week's start date>.md`: top 5 and bottom 5 posts, which times, kinds (Reel or picture post), topics and
-   hashtag sets did best, and what to change.
+   hashtag sets did best, and what to change. Also read the comments people left and note what they said.
+   Then write `week-<new Sunday>/perf.json` for the admin panel's **📊 How it's going** (step 6 loads it):
+   `{ "reels": {n, eng, reach, visits}, "photos": {n, eng, reach, visits}, "signups": n, "visits": n,
+   "top": [{title, kind, eng, link}] (5), "low": [{title, kind, eng, link}] (3), "words": [key words and topics that
+   worked], "tags": [hashtags that worked], "feedback": [short, anonymous summaries of comments, no names],
+   "change": [3 plain things we'll do differently] }`. `eng` = likes + comments + shares + saves (+ YouTube likes).
+   Include YouTube Shorts views and likes in the Reels figures once YouTube is connected.
 2. **Plan the new week from what worked.** 28 posts: 4 a day at 07:45, 12:15, 17:15 and 19:45, at least 2 Reels a day.
    Do more of the topics, formats and times that got the most engagement and site visits; drop or rework the weakest.
    Every post ends with one clear action that drives people to the site and to join free (`themagpyemap.co.uk/#join`).
 3. **Facts.** Take facts only from the site's own place and story text (`sidequest/map.html`, `/places`, `/stories`)
    and the sources listed in `sidequest/docs/POI-SOURCES.md`. Spread them across the whole map, not just Wigan.
    Never invent dates, names or family details. Don't repeat a place used in the last 4 weeks unless it was a top post.
-4. **Staff photos and drone footage.** Use the items in the **📷 Your photos and drone footage** box (`smedia` docs)
+4. **Members' live photos.** Run `node member-photos.mjs > member-photos.json`. It lists only approved photos whose
+   member ticked the social media permission (never under-16s). Use them in picture posts and as scenes in Reels,
+   credited "📸 <first name>" in the caption, and link to that place's page. Never more than one photo per member per
+   week, never crop them (fit them whole), and pair them with facts from the site about that place.
+5. **Staff photos and drone footage.** Use the items in the **📷 Your photos and drone footage** box (`smedia` docs)
    that haven't been used yet, matched to their place. Never crop or edit staff artwork or photos, only scale them
    down. Reels made from drone clips keep the footage as it is, with titles and captions on top.
-5. **Make it.** Copy the newest `week-YYYY-MM-DD` folder to `week-<new Sunday>`, write `posts.js`, then run `build.js`
+6. **Make it.** Copy the newest `week-YYYY-MM-DD` folder to `week-<new Sunday>`, write `posts.js`, then run `build.js`
    (pictures at 4:5, Reels 9:16, **30 seconds to 1 minute** each: the December 2026 Reels ran 16 seconds, so give each Reel more scenes or longer ones), `upload.mjs` (change the file id prefix to this
    week's date, such as `fw1213`, so files never clash) and `queue.js`.
-6. **Load it.** `node load-week.mjs week-<new Sunday>` with `USED=<smedia ids>` and a one-line `REPORT="…"` summary of
-   step 1. The posts appear in the admin panel, not approved.
-7. **Search check (SEO, AEO, GEO).** Check the live pages' titles, descriptions, structured data, sitemap and
+7. **Load it.** `node load-week.mjs week-<new Sunday>` with `USED=<smedia ids>`, `PERF=week-<new Sunday>/perf.json` and
+   a one-line `REPORT="…"` summary of step 1. Reels also go to YouTube as Shorts once `SOC_YT` is set in
+   `sidequest/server/web-api.js`; give each Reel in `queue.json` a `yt: {title, desc, tags}` (see `hashtags.md`). The posts appear in the admin panel, not approved.
+8. **Search check (SEO, AEO, GEO).** Check the live pages' titles, descriptions, structured data, sitemap and
    `robots.txt`, that the pages answer common questions plainly (for AI answers and search snippets), and that the
    places named in the posts have their own pages. Fix small problems in the code; list anything bigger in the
    weekly notes.
-8. **Save.** Commit and push the week folder, the notes and any fixes, then deploy the site if anything changed.
+9. **Save.** Commit and push the week folder, the notes and any fixes, then deploy the site if anything changed.
 
 ## Rules
-- Plain, warm, local words. No jokes about the town. Hashtags: #MagpyeMap plus up to 4 more.
+- Plain, warm, local words. No jokes about the town. Hashtags: #MagpyeMap plus up to 4 more, from a set in
+  `hashtags.md` (keep that file up to date with what step 1 shows works).
+- Push engagement: every post ends with one call to action from `hashtags.md`, mixing "join, it's FREE", "add your
+  own story or old photo" and a question people can answer in the comments.
 - People's photos only with their marketing permission; first name credit only. No identifiable children without
   written parental permission. No car number plates or people's homes.
 - If something fails, leave a 🔴 notice in the Social posts box and stop; never post anything that wasn't approved.

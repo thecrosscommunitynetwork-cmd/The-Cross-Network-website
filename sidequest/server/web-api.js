@@ -63,6 +63,8 @@ const RULES = {
   spost: ['admin', 'admin'], snote: ['admin', 'admin'],
   // smedia/<id>: photos and drone clips staff upload for the weekly posts ({url, kind, place, note, t, used:[weeks]})
   smedia: ['admin', 'admin'],
+  // sperf/<week>: last week's social results for the admin panel's "How it's going" (written by the weekly routine)
+  sperf: ['admin', 'admin'],
 };
 const RANK = { view: 0, interact: 1, granted: 1.5, admin: 2, owner: 3 };
 const PATH_RE = /^([a-z]+)\/([A-Za-z0-9_.-]{1,100})$/;
@@ -1261,6 +1263,10 @@ async function digestNow(env, me) {
 // Composio (env.COMPOSIO_API_KEY) and ONLY ever to The Cross Community Network: the Instagram and Facebook Page ids
 // below are fixed here and never read from a post. A clock worker calls /api/social/tick every few minutes.
 export const SOC_IG = '29599481219692744', SOC_FB = '420313497842997', SOC_USER = 'magpye-site';
+// YouTube channel that Reels also go to as Shorts. Empty = YouTube is off. Set it only to The Cross Community
+// Network's own channel id, once that channel is connected to Composio for SOC_USER.
+export const SOC_YT = '';
+export const SOC_PLATS = s => ['ig', 'fb', ...(SOC_YT && s && s.kind === 'reel' ? ['yt'] : [])];
 export const SOC_LATE_MS = 12 * 3600e3, SOC_WAIT_MS = 45 * 60e3, SOC_TRIES = 3, SOC_TICK_MS = 60e3;
 const SOC_URL = /^https:\/\/themagpyemap\.co\.uk\/api\/file\/[A-Za-z0-9_-]{4,60}$/;
 
@@ -1316,6 +1322,19 @@ async function socIg(env, s, r) {
   return { ...r, st: 'done', id, link: link || 'https://www.instagram.com/thecrosscommunitynetwork/' };
 }
 
+// YouTube: Reels only, as a Short on The Cross Community Network's channel (SOC_YT). The channel is checked first.
+async function socYt(env, s, r) {
+  const me = await composio(env, 'YOUTUBE_GET_CHANNEL_STATISTICS', { mine: true, part: 'id' }).catch(() => ({}));
+  const ids = JSON.stringify(me).match(/UC[A-Za-z0-9_-]{22}/g) || [];
+  if (!ids.includes(SOC_YT)) throw new Error('YouTube is connected to a different channel, so nothing was posted.');
+  const y = s.yt || {}, tags = (y.tags && y.tags.length ? y.tags : String(s.ig || '').match(/#[A-Za-z0-9_]+/g) || []).map(t => String(t).replace('#', '')).slice(0, 15);
+  const title = (String(y.title || s.title || 'The Magpye Map').slice(0, 90) + ' #Shorts').slice(0, 100);
+  const d = await composio(env, 'YOUTUBE_UPLOAD_VIDEO', { title, description: String(y.desc || s.fb || s.ig || '').slice(0, 4900), tags, categoryId: '27', privacyStatus: 'public', videoFilePath: s.video });
+  const id = socId(d) || String(d?.response_data?.videoId || d?.videoId || '');
+  if (!id) throw new Error('YouTube didn’t publish it.');
+  return { ...r, st: 'done', id, link: 'https://www.youtube.com/shorts/' + id };
+}
+
 // Facebook: always The Cross Community Network Page (SOC_FB), never a profile or another Page
 async function socFb(env, s, r) {
   const d = s.kind === 'reel'
@@ -1330,11 +1349,11 @@ async function socStep(env, path, s, plat, now) {
   const r = (s.res && s.res[plat]) || {};
   if (r.st === 'done' || r.st === 'fail') return false;
   let next;
-  try { next = plat === 'ig' ? await socIg(env, s, r) : await socFb(env, s, r); }
+  try { next = plat === 'ig' ? await socIg(env, s, r) : plat === 'yt' ? await socYt(env, s, r) : await socFb(env, s, r); }
   catch (e) { const n = (r.n || 0) + 1; next = { ...r, n, err: String(e && e.message || e).slice(0, 200), ...(n >= SOC_TRIES ? { st: 'fail' } : {}) }; }
   const cur = (await readDoc(env, path)) || s;
   await putDoc(env, path, JSON.stringify({ ...cur, res: { ...(cur.res || {}), [plat]: { ...next, at: now } } }), false, 'social');
-  const name = plat === 'ig' ? 'Instagram' : 'Facebook';
+  const name = plat === 'ig' ? 'Instagram' : plat === 'yt' ? 'YouTube' : 'Facebook';
   if (next.st === 'done') await socNote(env, path.slice(6), plat, true, s, 'Posted on ' + name, next.link);
   if (next.st === 'fail') await socNote(env, path.slice(6), plat, false, s, name + ' post failed: ' + next.err);
   return true;
@@ -1350,12 +1369,12 @@ export async function socialSweep(env, now = Date.now()) {
     const s = JSON.parse(row.data || '{}');
     if (s.make && !s.video) continue; // a staff video still being made into a Reel (marketing/make-reels.mjs)
     const bad = socCheck(s);
-    const on = { ig: s.on?.ig !== false, fb: s.on?.fb !== false };
+    const on = { ig: s.on?.ig !== false, fb: s.on?.fb !== false, yt: s.on?.yt !== false };
     if (bad) {
       if (!s.res?.check) { await putDoc(env, row.path, JSON.stringify({ ...s, res: { ...(s.res || {}), check: bad } }), false, 'social'); await socNote(env, row.path.slice(6), 'all', false, s, 'Not posted: ' + bad); }
       continue;
     }
-    for (const plat of ['ig', 'fb']) if (on[plat] && await socStep(env, row.path, (await readDoc(env, row.path)) || s, plat, now)) did++;
+    for (const plat of SOC_PLATS(s)) if (on[plat] && await socStep(env, row.path, (await readDoc(env, row.path)) || s, plat, now)) did++;
   }
   return { did };
 }
