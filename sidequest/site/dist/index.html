@@ -113,10 +113,10 @@ nav.tabs{flex:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));bo
 nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 6px;text-decoration:none;color:var(--mut);font-size:12px;font-weight:600;min-height:54px;position:relative}
 nav.tabs a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs a[aria-current=page]{color:var(--acc)}
-#pubTabs{grid-template-columns:repeat(7,minmax(0,1fr))}
+#pubTabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .pjl{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:-3px;background:#2e9d4f;box-shadow:0 0 0 3px rgba(46,157,79,.18),inset 0 -2px 3px rgba(0,0,0,.2)}.pjl.amber{background:#f0a020;box-shadow:0 0 0 3px rgba(240,160,32,.22),inset 0 -2px 3px rgba(0,0,0,.2)}.pjl.red{background:#d8152b;box-shadow:0 0 0 3px rgba(216,21,43,.2),inset 0 -2px 3px rgba(0,0,0,.2);animation:pjp 1.6s ease-in-out infinite}
 @keyframes pjp{50%{box-shadow:0 0 0 7px rgba(216,21,43,.08),inset 0 -2px 3px rgba(0,0,0,.2)}}@media(prefers-reduced-motion:reduce){.pjl.red{animation:none}}
-@media(min-width:1180px){body nav.tabs a{padding:8px 9px;gap:6px}body nav.tabs{gap:2px}}
+@media(min-width:1180px){body nav.tabs a{padding:8px 9px;gap:6px}body nav.tabs{gap:2px}html.tt1 body nav.tabs a{padding:8px 7px;gap:5px}html.tt1 body nav.tabs a svg{width:16px;height:16px}html.tt2 body nav.tabs a svg{display:none}html.tt2 body nav.tabs a{padding:6px 7px;font-size:14px}html.tt3 body nav.tabs a{font-size:13px;padding:6px 5px}}
 .pjk{margin:2px 0 0}
 .socto{margin:4px 0 10px}.socbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}.socbar select{min-height:40px}
 .socn{display:inline-block;background:#c8102e;color:#fff;border-radius:99px;padding:2px 9px;font-size:13px;font-weight:700;vertical-align:middle}
@@ -2702,7 +2702,11 @@ $('homeLink').onclick=e=>{e.preventDefault();try{history.replaceState(null,'',lo
 if(WEB)Promise.resolve(WEB.ready).then(()=>{if(WEB.signedIn)return;document.body.classList.add('guest');const b=$('signBtn');b.classList.remove('hide');b.onclick=()=>openSignIn();if(colF){colF='';drawColChip()}if(vKey!=='local')setView('local');paintLocks();setTimeout(()=>{if(!WEB.signedIn){b.classList.add('pulse');b.title='It\'s FREE to join'}},GUEST_HINT_MS);fitHeader();
   if(WEB.waitingForCode){if(location.hash!=='#me'&&location.hash!=='#gate')openSignIn();else setTimeout(()=>{const c=$('wCode');if(c&&!c.value)c.focus()},0);return}
   let seen=null;try{seen=sessionStorage.getItem('mm-welcome')}catch(e){}if(!seen&&!/^#at-/.test(location.hash))showWelcome()});
-function fitHeader(){const xs=['pts','bellBtn','probBtn','modeBtn','signBtn'].map($).filter(el=>el&&el.offsetParent).map(el=>el.getBoundingClientRect().left),hr=document.querySelector('header').getBoundingClientRect().right;if(xs.length)document.documentElement.style.setProperty('--hr',Math.round(hr-Math.min(...xs)+12)+'px')}
+function fitHeader(){const xs=['pts','bellBtn','probBtn','modeBtn','signBtn'].map($).filter(el=>el&&el.offsetParent).map(el=>el.getBoundingClientRect().left),hr=document.querySelector('header').getBoundingClientRect().right;if(xs.length)document.documentElement.style.setProperty('--hr',Math.round(hr-Math.min(...xs)+12)+'px');
+  // on wide screens the tabs sit in the header: if they reach the logo, make them tighter step by step
+  const de=document.documentElement,br=document.querySelector('header .brand');de.classList.remove('tt1','tt2','tt3');if(!br||innerWidth<1180)return;
+  const nav=[...document.querySelectorAll('nav.tabs')].find(n=>n.offsetParent||getComputedStyle(n).position==='fixed'&&!n.classList.contains('hide'));if(!nav)return;
+  for(const c of ['tt1','tt2','tt3']){if(nav.getBoundingClientRect().left>=br.getBoundingClientRect().right+12)break;de.classList.add(c)}}
 window.addEventListener('resize',fitHeader);new ResizeObserver(fitHeader).observe(document.querySelector('header'));
 const normWeb=u=>{u=String(u||'').trim();if(!u)return '';if(/^http:\/\//i.test(u))u='https://'+u.slice(7);if(!/^https:\/\//i.test(u))u='https://'+u;return safeWeb(u)};
 const stripeUrl=plan=>{const u=plan==='year'?CONTENT.stripeY:CONTENT.stripeM;return typeof u==='string'&&/^https:\/\/(buy|checkout)\.stripe\.com\//.test(u)?u:''};
