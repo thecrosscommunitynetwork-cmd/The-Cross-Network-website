@@ -4,7 +4,7 @@
 // Env: STRIPE_WEBHOOK_SECRET (optional secret, turns on automatic pass and listing payments), TICKETMASTER_KEY, SKIDDLE_KEY (optional secrets, live event listings),
 // DB (D1 binding), RESEND_API_KEY (secret, sends sign-in emails), OWNER_EMAILS (comma list of
 // main admins), MAIL_FROM (optional sender), SITE_URL (optional, for links in emails), JOBS_EMAIL (optional,
-// where paid-job emails go; default info@thecrossnetwork.com), COMPOSIO_API_KEY (optional secret, turns on the
+// where paid-job emails go; default info@thecrossnetwork.co.uk), COMPOSIO_API_KEY (optional secret, turns on the
 // weekly Instagram and Facebook posting from the admin panel).
 //
 // Access rules mirror the ones the app declares in Claude. Levels: view (anyone), interact (signed in),
@@ -940,7 +940,7 @@ async function payPass(env, uid, passId, pence, ref) {
 // ---------- paid jobs: Stripe Payment Links on TheCrossNetwork site ----------
 // The site opens a Payment Link with client_reference_id "j<kind>-<detail>-<time>" (for example "jcert-pye-m1abc").
 // A paid one is saved as pjob/<checkout session id>, matched to a member by email (a red marker in the admin),
-// and emailed to the team at JOBS_EMAIL (default info@thecrossnetwork.com).
+// and emailed to the team at JOBS_EMAIL (default info@thecrossnetwork.co.uk).
 const JOB_REF = /^j([a-z]{2,12})-([A-Za-z0-9_-]{0,80})$/, JOB_KINDS = { cert: 'Surname certificate' };
 const money = (pence, cur) => (String(cur || 'gbp').toLowerCase() === 'gbp' ? '£' : String(cur).toUpperCase() + ' ') + (pence / 100).toFixed(2);
 const addrText = a => a && typeof a === 'object' ? ['line1', 'line2', 'city', 'state', 'postal_code', 'country'].map(k => str(a[k], 80)).filter(Boolean).join(', ') : '';
@@ -961,7 +961,7 @@ async function payJob(env, o, ref) {
     'Phone: ' + (job.phone || 'not given'), 'Post to: ' + (job.addr ? (job.shipName && job.shipName !== job.name ? job.shipName + ', ' : '') + job.addr : 'not given'),
     ...fields.map(f => f.label + ': ' + f.value), '', user ? 'They are a Magpye Map member: their name has a red marker in Admin > Members.' : 'Not a Magpye Map member.',
     'See it in Admin > Dashboard > Paid jobs: ' + (env.SITE_URL || 'https://themagpyemap.co.uk') + '/map#admin', '', 'Stripe reference: ' + sess];
-  await mailTo(env, env.JOBS_EMAIL || 'info@thecrossnetwork.com', 'PAID JOB: ' + job.item + (surname ? ' (' + surname + ')' : '') + ' ' + money(job.pence, job.cur), lines.join('\n'));
+  await mailTo(env, env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk', 'PAID JOB: ' + job.item + (surname ? ' (' + surname + ')' : '') + ' ' + money(job.pence, job.cur), lines.join('\n'));
   return 'paid job ' + sess;
 }
 // Public: is TheCrossNetwork site on HOLD, and which Payment Links can it show. Readable from that site only.
@@ -1017,11 +1017,11 @@ async function feedbackAsk(env, me, body) {
   const hi = firstOf(job.name), what = (job.item || 'your order') + (job.surname ? ' (' + job.surname + ')' : '');
   const text = ['Hello' + (hi ? ' ' + hi : '') + ',', '', 'Thank you for choosing The Cross Community Network CIC for your ' + what + '.', '',
     'We\'d love to know how we did. It takes less than a minute:', url, '', 'Your feedback goes to our team first. We only share a comment publicly if it helps others, and never your email address.', '',
-    'Thank you,', 'The Cross Community Network CIC', 'info@thecrossnetwork.com'].join('\n');
+    'Thank you,', 'The Cross Community Network CIC', 'info@thecrossnetwork.co.uk'].join('\n');
   const html = '<p>Hello' + (hi ? ' ' + escHtml(hi) : '') + ',</p><p>Thank you for choosing The Cross Community Network CIC for your ' + escHtml(what) + '.</p><p>We\'d love to know how we did. It takes less than a minute:</p>' +
     '<p><a href="' + escHtml(url) + '" style="display:inline-block;background:#c9582b;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700">Leave your feedback</a></p>' +
     '<p style="color:#555">Your feedback goes to our team first. We only share a comment publicly if it helps others, and never your email address.</p><p>Thank you,<br>The Cross Community Network CIC</p>';
-  const ok = await sendFrom(env, tccnFrom(env), job.email, 'How did we do? Your ' + (job.item || 'order').toLowerCase() + ' from The Cross Community Network', text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.com');
+  const ok = await sendFrom(env, tccnFrom(env), job.email, 'How did we do? Your ' + (job.item || 'order').toLowerCase() + ' from The Cross Community Network', text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk');
   return ok ? json({ ok: true, asked: Date.now() }) : fail(502, 'The email couldn\'t be sent. Please try again.');
 }
 async function sendFrom(env, from, to, subject, text, html, replyTo) {
@@ -1056,7 +1056,7 @@ async function feedbackSend(req, env, body) {
   const fb = { job: id, stars, text, name: name || (firstOf(job.name) + (last ? ' ' + last[0] + '.' : '')) || 'A customer', item: job.item || '', surname: job.surname || '', uid, pub: false, flag: bad ? bad.why : '', t };
   const claim = await env.DB.prepare("INSERT INTO docs(path,coll,data,t,del,by_user) VALUES(?1,'fback',?2,?3,0,'customer') ON CONFLICT(path) DO NOTHING RETURNING path").bind('fback/' + id, JSON.stringify(fb), t).first();
   if (!claim) return fail(409, 'Thank you, we already have your feedback for this order.');
-  await mailTo(env, env.JOBS_EMAIL || 'info@thecrossnetwork.com', 'New feedback: ' + stars + ' star' + (stars > 1 ? 's' : '') + ' for ' + (fb.item || 'a job') + (fb.surname ? ' (' + fb.surname + ')' : ''),
+  await mailTo(env, env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk', 'New feedback: ' + stars + ' star' + (stars > 1 ? 's' : '') + ' for ' + (fb.item || 'a job') + (fb.surname ? ' (' + fb.surname + ')' : ''),
     [fb.name + ' rated it ' + stars + '/5.', '', text || '(no comment)', '', 'It stays hidden until you publish it: Admin > Members > Customer feedback.'].join('\n'));
   return json({ ok: true });
 }
@@ -1090,11 +1090,11 @@ async function tccnJoin(req, env, cors) {
   const text = ['Hello ' + first + ',', '', 'Your code to join The Cross Network is: ' + code, 'Type it on the website to finish joining. It works for 15 minutes.', '',
     'Joining is free. You’re not just leaving an email address: you’re joining our network of heritage, business support, community and more, run by The Cross Community Network CIC in Wigan.',
     'Your membership includes The Magpye Map (themagpyemap.co.uk), our free interactive heritage map. Sign in there any time with this email address.', '',
-    'If you didn’t ask to join, you can ignore this email.', '', 'The Cross Community Network CIC', 'info@thecrossnetwork.com'].join('\n');
+    'If you didn’t ask to join, you can ignore this email.', '', 'The Cross Community Network CIC', 'info@thecrossnetwork.co.uk'].join('\n');
   const html = '<p>Hello ' + escHtml(first) + ',</p><p>Your code to join The Cross Network is:</p><p style="font-size:30px;font-weight:800;letter-spacing:6px;margin:10px 0">' + code + '</p><p>Type it on the website to finish joining. It works for 15 minutes.</p>' +
     '<p>Joining is free. You’re not just leaving an email address: you’re joining our network of <b>heritage, business support, community and more</b>, run by The Cross Community Network CIC in Wigan.</p>' +
     '<p>Your membership includes <a href="https://themagpyemap.co.uk">The Magpye Map</a>, our free interactive heritage map. Sign in there any time with this email address.</p><p style="color:#666">If you didn’t ask to join, you can ignore this email.</p>';
-  const ok = await sendFrom(env, tccnFrom(env), email, code + ' is your code to join The Cross Network', text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.com');
+  const ok = await sendFrom(env, tccnFrom(env), email, code + ' is your code to join The Cross Network', text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk');
   return ok ? json({ ok: true }, 200, cors) : out(502, 'We couldn’t send the email just now. Please try again in a few minutes.');
 }
 async function tccnVerify(req, env, cors) {
@@ -1137,7 +1137,7 @@ async function tccnSignin(req, env, cors) {
     'If you didn’t ask to sign in, you can ignore this email.', '', 'The Cross Community Network CIC'].join('\n');
   const html = '<p>Hello,</p><p>Your code to sign in to The Cross Network is:</p><p style="font-size:30px;font-weight:800;letter-spacing:6px;margin:10px 0">' + code +
     '</p><p>Type it on the website to sign in. It works for 15 minutes.</p><p style="color:#666">If you didn’t ask to sign in, you can ignore this email.</p>';
-  const ok = await sendFrom(env, tccnFrom(env), email, code + ' is your code to sign in to The Cross Network', text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.com');
+  const ok = await sendFrom(env, tccnFrom(env), email, code + ' is your code to sign in to The Cross Network', text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk');
   return ok ? json({ ok: true }, 200, cors) : out(502, 'We couldn’t send the email just now. Please try again in a few minutes.');
 }
 async function tccnSigninCheck(req, env, cors) {
@@ -1377,7 +1377,7 @@ async function insEmail(env, subject, lines, htmlBody) {
   const site = (env.SITE_URL || 'https://themagpyemap.co.uk').replace(/\/$/, ''), link = site + '/map#insights';
   const text = lines.concat(['', 'Open Insights: ' + link, '', 'You can turn these emails off on the Insights page.']).join('\n');
   const html = htmlBody + '<p><a href="' + link + '">Open Insights</a></p><p style="color:#777;font-size:13px">You can turn these emails off on the Insights page.</p>';
-  return sendFrom(env, tccnFrom(env), env.JOBS_EMAIL || 'info@thecrossnetwork.com', subject, text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.com');
+  return sendFrom(env, tccnFrom(env), env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk', subject, text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk');
 }
 async function fundList(env) {
   const { results = [] } = await env.DB.prepare("SELECT path, data FROM docs WHERE coll='intel' AND del=0 LIMIT 5000").all();
@@ -1450,7 +1450,7 @@ async function digestNow(env, me) {
   if (!me || !me.admin) return fail(403, 'Only staff can do this.');
   if (!await limit(env.DB, 'digestnow:' + me.id, 5, 3600e3)) return fail(429, 'That’s a few already this hour. Please try later.');
   const r = await weeklyDigest(env);
-  return r.ok ? json({ ok: true, to: env.JOBS_EMAIL || 'info@thecrossnetwork.com' }) : fail(502, 'The email couldn’t be sent. Please try again.');
+  return r.ok ? json({ ok: true, to: env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk' }) : fail(502, 'The email couldn’t be sent. Please try again.');
 }
 
 // ---------- weekly social posts: approved once in the admin panel, then posted on time by the site ----------

@@ -1,7 +1,7 @@
 // TCCN site behaviour: menus, gallery, price guide, contact, Q&A search, share.
 (() => {
   'use strict';
-  const WA = '447863617999', EMAIL = 'info@thecrossnetwork.com';
+  const WA = '447863617999', EMAIL = 'info@thecrossnetwork.co.uk';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const waUrl = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
   document.documentElement.classList.add('js');

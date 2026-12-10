@@ -808,7 +808,7 @@ test('a paid job is recorded, flags the member and emails the team', async () =>
   assert.match(j.addr, /1 Pier St, Wigan, WN3 4EU/);
   assert.deepEqual(j.fields, [{ label: 'Surname', value: 'Pye' }]);
   assert.equal(mail.length, 1);
-  assert.deepEqual(mail[0].to, ['info@thecrossnetwork.com']);
+  assert.deepEqual(mail[0].to, ['info@thecrossnetwork.co.uk']);
   assert.match(mail[0].subject, /^PAID JOB: Surname certificate \(PYE\) £34\.99/);
   assert.match(mail[0].text, /Jo Pye/);
   assert.equal((await stripeCall(env, ev)).j.duplicate, true);
@@ -847,7 +847,7 @@ test('staff ask for feedback, the customer leaves it once, and only published fe
   assert.equal(ask.status, 200);
   assert.equal(mail.length, 1);
   assert.deepEqual(mail[0].to, ['jo@example.org']);
-  assert.equal(mail[0].reply_to, 'info@thecrossnetwork.com');
+  assert.equal(mail[0].reply_to, 'info@thecrossnetwork.co.uk');
   assert.match(mail[0].subject, /How did we do\?/);
   const link = mail[0].text.match(/https:\/\/themagpyemap\.co\.uk\/feedback\/\?j=([\w.-]+)&t=([\w-]+)/);
   assert.ok(link, mail[0].text);
@@ -864,7 +864,7 @@ test('staff ask for feedback, the customer leaves it once, and only published fe
   assert.deepEqual([fb.stars, fb.pub, fb.name, fb.item, fb.uid.length > 0], [5, false, 'Jo P.', 'Surname certificate', true]);
   assert.equal((await call('POST', '/api/feedback', { body: { j: link[1], t: link[2], stars: 1, text: 'changed my mind' } })).status, 409);
   assert.equal((await call('GET', `/api/feedback/check?j=${link[1]}&t=${link[2]}`)).j.sent, true);
-  assert.ok(mail.some(m => m.to.includes('info@thecrossnetwork.com') && /New feedback: 5 stars/.test(m.subject)));
+  assert.ok(mail.some(m => m.to.includes('info@thecrossnetwork.co.uk') && /New feedback: 5 stars/.test(m.subject)));
   // hidden from the public and from members until published
   assert.deepEqual((await call('GET', '/api/tccn/reviews')).j.reviews, []);
   assert.ok(!(await call('GET', '/api/sync?since=0', { cookie: member })).j.docs.some(d => d.p.startsWith('fback/')));
@@ -1060,7 +1060,7 @@ test('insights emails: weekly summary once a week, funding reminders 14 and 3 da
   assert.deepEqual(r1, { fund: 1, digest: true });
   const sent = mail.slice(before);
   assert.equal(sent.length, 2);
-  assert.ok(sent.every(m => JSON.stringify(m.to).includes('info@thecrossnetwork.com')));
+  assert.ok(sent.every(m => JSON.stringify(m.to).includes('info@thecrossnetwork.co.uk')));
   const fund = sent.find(m => m.subject.includes('Funding deadline')), dig = sent.find(m => m.subject.includes('Weekly Insights'));
   assert.match(fund.text, /Heritage Grant \(Example Fund\): deadline .* \(in 10 days\)/);
   assert.ok(!fund.text.includes('Far Away') && !fund.text.includes('Closed Fund'));

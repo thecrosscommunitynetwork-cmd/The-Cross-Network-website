@@ -62,7 +62,7 @@ FAQ.courses = [
 ];
 FAQ.events = [
   { q: 'What is The Cross Community Network CIC?', a: 'A Community Interest Company based in Wigan focused on community development, skills, volunteering and social enterprise. Our paid services help fund our community work.' },
-  { q: 'How can I get involved?', a: 'You can volunteer, collaborate or support our projects. Message us on WhatsApp, email info@thecrossnetwork.com or use the contact page.' },
+  { q: 'How can I get involved?', a: 'You can volunteer, collaborate or support our projects. Message us on WhatsApp, email info@thecrossnetwork.co.uk or use the contact page.' },
   { q: 'What happens to the money TCCN makes?', a: 'Any surplus is reinvested into community projects, training, equipment and local initiatives across Wigan.' },
   { q: 'What is TechMates?', a: 'Free, friendly drop-in help with getting online, everyday technology and staying safe online, held at Hindley Library. No booking needed.' },
 ];

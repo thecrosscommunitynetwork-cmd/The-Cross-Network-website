@@ -246,7 +246,7 @@ The key is understanding what you need, choosing the right approach and working 
 
 Whether you’re a landowner, business, property professional, heritage organisation or community group, we’d be happy to discuss how aerial imagery and drone technology could help.
 
-Visit our Drone & Aerial Services page or contact us at info@thecrossnetwork.com to discuss your requirements.
+Visit our Drone & Aerial Services page or contact us at info@thecrossnetwork.co.uk to discuss your requirements.
 
 The Cross Community Network CIC
 

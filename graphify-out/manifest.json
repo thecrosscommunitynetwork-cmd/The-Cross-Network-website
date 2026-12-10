@@ -3060,9 +3060,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1796937290.9419675,
-    "seen": 1796937852.8443837,
-    "ast_hash": "4151e6ac0c26b528e5d9fa766b091ca0",
+    "mtime": 1796946991.714543,
+    "seen": 1796947149.907365,
+    "ast_hash": "0d2d9a9e06270c071d4661a8569d6775",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -3072,9 +3072,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/flow.js": {
-    "mtime": 1796932898.5616038,
-    "seen": 1796933248.7076485,
-    "ast_hash": "af10851d9da37d349a1d64c4aa85a833",
+    "mtime": 1796946991.7132607,
+    "seen": 1796947149.9027429,
+    "ast_hash": "1de2e2a61a8d54e6b5168f25ce5221ac",
     "semantic_hash": ""
   },
   "sidequest/tests/mock.js": {
@@ -4218,15 +4218,15 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1796945874.1613681,
-    "seen": 1796945981.3443217,
-    "ast_hash": "ddcfb0fcb92f89030678ef02e2515d35",
+    "mtime": 1796946991.7121627,
+    "seen": 1796947149.9026635,
+    "ast_hash": "6006dc3e8c4c42a41c9087340464e075",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1796945874.1625094,
-    "seen": 1796945981.3443234,
-    "ast_hash": "84aea101fcd93a81675d79537452497d",
+    "mtime": 1796946991.7112575,
+    "seen": 1796947149.9026656,
+    "ast_hash": "52cc6b0fb394e1e900567444c0de82f4",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
@@ -4656,15 +4656,15 @@
     "semantic_hash": ""
   },
   "tccn/site/app.js": {
-    "mtime": 1796944914.862979,
-    "seen": 1796945252.9203932,
-    "ast_hash": "da19793d9120aab6235154dcf1309386",
+    "mtime": 1796946991.7095182,
+    "seen": 1796947149.9028049,
+    "ast_hash": "8e8672f21fcfc8a50682f41acca5a71f",
     "semantic_hash": ""
   },
   "tccn/site/build.mjs": {
-    "mtime": 1796856192.4318883,
-    "seen": 1796856927.1652617,
-    "ast_hash": "97c75763c27e1131c344205f626f01b4",
+    "mtime": 1796946991.7101624,
+    "seen": 1796947149.902806,
+    "ast_hash": "186ff1fa119931bd534f3ff78f729843",
     "semantic_hash": ""
   },
   "tccn/site/check.mjs": {
@@ -4680,9 +4680,9 @@
     "semantic_hash": ""
   },
   "tccn/site/lib.mjs": {
-    "mtime": 1796946903.664596,
-    "seen": 1796946946.5844014,
-    "ast_hash": "430a06b0e2c29a7454b166d7d9caae7f",
+    "mtime": 1796946991.7106993,
+    "seen": 1796947149.9028378,
+    "ast_hash": "2f42fffbe3ef5c82da9e63bc03f08198",
     "semantic_hash": ""
   },
   "tccn/site/pages-main.mjs": {
@@ -4710,9 +4710,9 @@
     "semantic_hash": ""
   },
   "tccn/README.md": {
-    "mtime": 1796786850.6466863,
-    "seen": 1796791377.180164,
-    "ast_hash": "e2448a51c7f5b286bed7054eccdc547f",
+    "mtime": 1796946991.7068837,
+    "seen": 1796947149.907721,
+    "ast_hash": "6bd9c387e379ac49c6afda41903dc0c5",
     "semantic_hash": ""
   },
   "tccn/content/journal/community-support-dog-haigh-hall-gates-huts-opening.md": {
@@ -4722,15 +4722,15 @@
     "semantic_hash": ""
   },
   "tccn/content/journal/drone-mapping-explained.md": {
-    "mtime": 1796685603.33267,
-    "seen": 1796686403.2804933,
-    "ast_hash": "9d0e2f3d7c0f5f230294dc77dbbdaff4",
+    "mtime": 1796946991.7078202,
+    "seen": 1796947149.9077406,
+    "ast_hash": "6ae86c2a28ad2651d543b11710ce17e3",
     "semantic_hash": ""
   },
   "tccn/content/journal/drone-roof-survey-guide.md": {
-    "mtime": 1796685558.9286683,
-    "seen": 1796686403.2804945,
-    "ast_hash": "d92482fe3dcce4bc52362d3b29ad2ec3",
+    "mtime": 1796946991.7074027,
+    "seen": 1796947149.9077425,
+    "ast_hash": "13d27f4c96556c22fe14f6c74f127bfc",
     "semantic_hash": ""
   },
   "tccn/content/journal/one-year-in-and-were-only-just-getting-started.md": {
@@ -4746,9 +4746,9 @@
     "semantic_hash": ""
   },
   "tccn/content/legal/cookies.html": {
-    "mtime": 1796728102.160477,
-    "seen": 1796730087.246857,
-    "ast_hash": "9d60e6454215742f6f390094d4ef6779",
+    "mtime": 1796946991.7089572,
+    "seen": 1796947149.9077764,
+    "ast_hash": "5832b38b7a406fd5f5bf96321f7f1f6a",
     "semantic_hash": ""
   },
   "tccn/content/legal/privacy-lovable-original.html": {
@@ -4758,9 +4758,9 @@
     "semantic_hash": ""
   },
   "tccn/content/legal/privacy.html": {
-    "mtime": 1796728096.1371615,
-    "seen": 1796730087.246891,
-    "ast_hash": "d8e9c7da9929417281686e040ac9eae6",
+    "mtime": 1796946991.7085016,
+    "seen": 1796947149.9077928,
+    "ast_hash": "b3fd3dd4aa2d677ae775efc1f8c612ab",
     "semantic_hash": ""
   },
   "tccn/assets/ccn-logo.webp": {

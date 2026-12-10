@@ -53,7 +53,7 @@ which the team sets in the Magpye Map admin (Dashboard):
 
 When Stripe reports a paid checkout (`checkout.session.completed` to `https://themagpyemap.co.uk/api/stripe/webhook`),
 the Magpye Map saves a **PAID JOB** (admin Dashboard), puts a red marker on the member with the same email, and emails
-`info@thecrossnetwork.com` (change with the `JOBS_EMAIL` setting). It needs `STRIPE_WEBHOOK_SECRET` set on the
+`info@thecrossnetwork.co.uk` (change with the `JOBS_EMAIL` setting). It needs `STRIPE_WEBHOOK_SECRET` set on the
 Cloudflare Pages project.
 
 ## Insights: website statistics, suggestions and research registers

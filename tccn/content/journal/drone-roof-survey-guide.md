@@ -61,4 +61,4 @@ Yes, when it's done by a properly registered operator. Our pilots hold CAA Opera
 
 Tell us the postcode, roughly how many storeys, and what you want us to look at. We'll come back with a fixed quote, a suggested flight date, and a short checklist so you know what to expect on the day. Every penny we make from drone work goes back into our community, arts, media and heritage projects in Wigan.
 
-Ready to see your roof properly? Get in touch via the contact page or email info@thecrossnetwork.com.
+Ready to see your roof properly? Get in touch via the contact page or email info@thecrossnetwork.co.uk.

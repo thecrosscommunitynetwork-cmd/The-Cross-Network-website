@@ -1,7 +1,7 @@
 // Shared layout and helpers for the TCCN site build.
 export const SITE = 'https://thecrossnetwork.co.uk';
 export const ORG = 'The Cross Community Network CIC';
-export const EMAIL = 'info@thecrossnetwork.com';
+export const EMAIL = 'info@thecrossnetwork.co.uk';
 export const WHATSAPP = '447863617999';
 export const COMPANY_NO = '16834292';
 export const SOCIALS = [

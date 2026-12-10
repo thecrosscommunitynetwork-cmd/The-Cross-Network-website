@@ -147,7 +147,7 @@ for(const v of ['aplaces','apages']){await go(v);await p.screenshot({path:D+'/10
 
 // ---- new features
 await as(false,'visitor2');await go('privacy');{const t=await p.textContent('#tPrivacy');log('privacy-page',t.includes('Account suspension')&&t.includes('safeguarding')&&t.includes('unsubscribe'),t.length+' chars');log('privacy-list',(await p.$$('#tPrivacy li')).length>5,'')}
-{const t=await p.textContent('#tPrivacy');log('privacy-email',t.includes('info@thecrossnetwork.com')&&!t.includes('[add email'),'');await go('about');log('about-uses-form',!!(await p.$('#v-about a[href="#contact"]'))&&!(await p.textContent('#v-about')).includes('@'),'')}
+{const t=await p.textContent('#tPrivacy');log('privacy-email',t.includes('info@thecrossnetwork.co.uk')&&!t.includes('[add email'),'');await go('about');log('about-uses-form',!!(await p.$('#v-about a[href="#contact"]'))&&!(await p.textContent('#v-about')).includes('@'),'')}
 await p.screenshot({path:D+'/20-privacy.png'});
 // reactions on a photo
 const pid=Object.keys(STORE).find(k=>k.startsWith('posts/')).split('/')[1];
@@ -193,7 +193,7 @@ await go('apages');log('editor-shows-photo',!!(await p.$('#pgStories img')),'');
 await go('apages');if(!(await p.isVisible('#pgEmail')))await p.click('summary:has-text("Contact and sharing")');await p.fill('#pgEmail','hello@example.org');await p.click('#pgForm > div button.btn:not(.ghost)');for(let i=0;i<20&&STORE['content/site']?.email!=='hello@example.org';i++)await p.waitForTimeout(100);
 await go('privacy');log('email-editable',(await p.textContent('#tPrivacy')).includes('hello@example.org'),'');
 await go('apages');if(!(await p.isVisible('#pgEmail')))await p.click('summary:has-text("Contact and sharing")');await p.fill('#pgEmail','');await p.click('#pgForm > div button.btn:not(.ghost)');for(let i=0;i<20&&STORE['content/site']?.email!=='';i++)await p.waitForTimeout(100);
-await go('privacy');log('email-default-back',(await p.textContent('#tPrivacy')).includes('info@thecrossnetwork.com'),'');
+await go('privacy');log('email-default-back',(await p.textContent('#tPrivacy')).includes('info@thecrossnetwork.co.uk'),'');
 // free photos from Wikimedia Commons: admin sees all with Hide/Use, visitors see shown ones, loaded only on tap
 await go('map');await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(300);
 log('commons-admin-sees-all',(await p.$$('#sheet .cm')).length===3&&!!(await p.$('#sheet [data-cmset]')),'');
