@@ -190,7 +190,6 @@
   "188": "logo/core.py",
   "189": "_TagCollector",
   "190": "argparse",
-  "191": "newsPost",
   "192": "HyperFrames CLI",
   "193": "The look",
   "194": "Steps",
@@ -392,6 +391,5 @@
   "399": "app.js",
   "401": "member-photos.mjs",
   "404": "scripts/search.py",
-  "407": "transcript-cut.test.mjs",
-  "408": "listEvents"
+  "407": "transcript-cut.test.mjs"
 }

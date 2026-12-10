@@ -4218,15 +4218,15 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1796944926.2403278,
-    "seen": 1796945252.9202304,
-    "ast_hash": "3a8523c719b73626b0ae286a7d5418b2",
+    "mtime": 1796945874.1613681,
+    "seen": 1796945981.3443217,
+    "ast_hash": "ddcfb0fcb92f89030678ef02e2515d35",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1796944936.773064,
-    "seen": 1796945252.9202325,
-    "ast_hash": "b0d7979f9a5aefc97541c8c233cbdc49",
+    "mtime": 1796945874.1625094,
+    "seen": 1796945981.3443234,
+    "ast_hash": "84aea101fcd93a81675d79537452497d",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {

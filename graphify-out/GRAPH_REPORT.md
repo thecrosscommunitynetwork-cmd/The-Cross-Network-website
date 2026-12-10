@@ -1,17 +1,17 @@
 # Graph Report - The-Cross-Network-website  (2026-12-10)
 
 ## Corpus Check
-- 500 files · ~740,594 words
+- 500 files · ~740,640 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 132 file(s) not represented in the graph (top: .ttf 55, .csv 54, (none) 11)
 
 ## Summary
-- 5999 nodes · 9455 edges · 395 communities (333 shown, 62 thin omitted)
+- 5999 nodes · 9454 edges · 393 communities (331 shown, 62 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 159 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `11b0946b`
+- Built from commit: `ad0a30c4`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -202,7 +202,6 @@
 - logo/core.py
 - _TagCollector
 - argparse
-- newsPost
 - HyperFrames CLI
 - The look
 - Steps
@@ -389,7 +388,6 @@
 - member-photos.mjs
 - scripts/search.py
 - transcript-cut.test.mjs
-- listEvents
 
 ## God Nodes (most connected - your core abstractions)
 1. `TailwindConfigGenerator` - 60 edges
@@ -400,8 +398,8 @@
 6. `Best-websites-a-programmer-should-visit` - 36 edges
 7. `fail()` - 35 edges
 8. `ShadcnInstaller` - 35 edges
-9. `readDoc()` - 34 edges
-10. `putDoc()` - 33 edges
+9. `putDoc()` - 33 edges
+10. `readDoc()` - 33 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Identity (see `scripts/lib/telemetry.mjs`)` --references--> `anonymousId()`  [INFERRED]
@@ -418,7 +416,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (395 total, 62 thin omitted)
+## Communities (393 total, 62 thin omitted)
 
 ### Community 0 - "ref_node_fs"
 Cohesion: 0.05
@@ -473,8 +471,8 @@ Cohesion: 0.20
 Nodes (19): anonymousId(), __anonymousIdForTest(), heygenAccount(), heygenUserId(), identifyAccount(), isTestOrCiContext(), legacyMediaAnonId(), TELEMETRY_OPT_OUT_VALUES (+11 more)
 
 ### Community 13 - "web-api.test.mjs"
-Cohesion: 0.11
-Nodes (18): openLocal(), anClean(), anCount(), anHit(), anPrivate(), extendPaid(), handleApi(), hashtags() (+10 more)
+Cohesion: 0.08
+Nodes (29): openLocal(), anClean(), anCount(), anHit(), anPrivate(), clean(), countVisit(), extendPaid() (+21 more)
 
 ### Community 14 - "Tailwind CSS Utility Reference"
 Cohesion: 0.05
@@ -1132,10 +1130,6 @@ Nodes (3): _parse(), _TagCollector, TestPreviewStructure
 Cohesion: 0.06
 Nodes (12): format_brief(), format_results(), main(), format_output(), generate_design_brief(), _find_matching_paren(), Finding, lint_file() (+4 more)
 
-### Community 191 - "newsPost"
-Cohesion: 0.33
-Nodes (9): isTrusted(), newId(), newsCleanup(), newsComment(), newsPost(), newsWho(), safetyFail(), safetyGate() (+1 more)
-
 ### Community 192 - "HyperFrames CLI"
 Cohesion: 0.22
 Nodes (8): Commands by job, Edit the timeline, HyperFrames CLI, Project history, References, Render where, The loop, When a command fails
@@ -1305,8 +1299,8 @@ Cohesion: 0.29
 Nodes (6): A new episode from a style template, Credits, Make the episode, Pull, Start, Which template
 
 ### Community 243 - "putDoc"
-Cohesion: 0.13
-Nodes (28): addFreeDays(), addrText(), aiAccessAdmin(), aiCodeFor(), aiPasses(), aiSecret(), banNet(), isFrozen() (+20 more)
+Cohesion: 0.15
+Nodes (27): addFreeDays(), aiAccessAdmin(), aiCodeFor(), aiPasses(), aiSecret(), banNet(), isTrusted(), linkedToFrozen() (+19 more)
 
 ### Community 246 - "Compare and batch rendering"
 Cohesion: 0.33
@@ -1686,7 +1680,7 @@ Nodes (5): Dashboard tiles, Event catalog (verified present in-project), Identit
 
 ### Community 374 - "web-api.js"
 Cohesion: 0.04
-Nodes (57): ageFrom(), AI_CATS, AI_PEND, AI_TYPES, aiDecide(), aiNum(), aiParas(), allowed() (+49 more)
+Nodes (67): addrText(), ageFrom(), AI_CATS, AI_PEND, AI_TYPES, aiDecide(), aiNum(), aiParas() (+59 more)
 
 ### Community 375 - "test_data_contracts.py"
 Cohesion: 0.16
@@ -1748,10 +1742,6 @@ Nodes (3): format_output(), _require_design_system(), validate_args()
 Cohesion: 0.32
 Nodes (4): cutVideo(), fixture(), run(), SCRIPT
 
-### Community 408 - "listEvents"
-Cohesion: 0.24
-Nodes (11): clean(), countVisit(), fromSkiddle(), fromTicketmaster(), getJson(), httpsOnly(), inUK(), isoDay() (+3 more)
-
 ## Knowledge Gaps
 - **1 isolated node(s):** `PATH`
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3411 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
@@ -1760,17 +1750,17 @@ Nodes (11): clean(), countVisit(), fromSkiddle(), fromTicketmaster(), getJson(),
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `TailwindConfigGenerator` connect `TailwindConfigGenerator` to `.add_plugins`, `TestTailwindConfigGenerator`, `main`, `.generate_config_string`, `._base_config`, `.recommend_plugins`, `.test_node_check_parses_generated_config`, `.write_config`, `.add_colors`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
+- **Why does `DesignSystemGenerator` connect `DesignSystemGenerator` to `design_system.py`, `test_core.py`, `format_ascii_box`, `test_data_contracts.py`, `pathlib`, `RtlFilterTest`, `test_design_system_mode.py`?**
+  _High betweenness centrality (0.007) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `TailwindConfigGenerator` (e.g. with `TestGeneratedConfigIsValidJs` and `TestTailwindConfigGenerator`) actually correct?**
   _`TailwindConfigGenerator` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `PATH` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ref_node_fs` be split into smaller, more focused modules?**
   _Cohesion score 0.0453781512605042 - nodes in this community are weakly interconnected._
-- **Why does `clone()` connect `heygen.mjs` to `Text To Speech`?**
-  _High betweenness centrality (0.006) - this node is a cross-community bridge._
+- **Why does `ShadcnInstaller` connect `.add_components` to `._resolve_alias_dir`, `.check_shadcn_config`, `.test_add_all_components_success`, `.get_installed_components`, `TestShadcnInstaller`, `.add_components`, `.list_installed`, `pathlib`, `argparse`?**
+  _High betweenness centrality (0.004) - this node is a cross-community bridge._
 - **Should `Posts: Sun 6 to Sat 12 December 2026` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
-- **Why does `Cloned voices — `scripts/heygen-voice.mjs`` connect `Text To Speech` to `heygen.mjs`?**
-  _High betweenness centrality (0.006) - this node is a cross-community bridge._
+- **Why does `TailwindConfigGenerator` connect `TailwindConfigGenerator` to `.add_plugins`, `TestTailwindConfigGenerator`, `main`, `.generate_config_string`, `._base_config`, `.recommend_plugins`, `.test_node_check_parses_generated_config`, `.write_config`, `.add_colors`?**
+  _High betweenness centrality (0.004) - this node is a cross-community bridge._

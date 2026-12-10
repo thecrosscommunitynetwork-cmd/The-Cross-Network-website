@@ -1127,9 +1127,9 @@ async function tccnSignin(req, env, cors) {
   if (!EMAIL_RE.test(email) || email.length > 200) return out(400, 'Please add a valid email address.');
   const ip = await sha(req.headers.get('cf-connecting-ip') || 'local');
   if (!await limit(env.DB, 'start:e:' + email, 5, 3600e3) || !await limit(env.DB, 'tsign:ip:' + ip, 15, 3600e3)) return out(429, 'Too many tries. Please wait an hour and try again.');
+  // anyone with a Magpye Map account counts: members, and staff accounts that never filled in the member sign-up
   const u = await env.DB.prepare('SELECT id FROM users WHERE email=?1').bind(email).first();
-  const mem = u ? await readDoc(env, 'mem/' + u.id) : null;
-  if (!mem) return json({ ok: true }, 200, cors);
+  if (!u) return json({ ok: true }, 200, cors);
   const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, '0');
   await env.DB.prepare('INSERT INTO login_codes(email,code_hash,link_hash,expires,tries) VALUES(?1,?2,?3,?4,0) ON CONFLICT(email) DO UPDATE SET code_hash=?2, link_hash=?3, expires=?4, tries=0')
     .bind(email, await sha(email + ':' + code), await sha(rand(24)), Date.now() + CODE_MS).run();
@@ -1148,8 +1148,8 @@ async function tccnSigninCheck(req, env, cors) {
   if (r === 'expired') return out(400, 'That code has expired or been tried too many times. Please ask for a new one.');
   if (r === 'wrong') return out(400, 'That code isn’t right. Please check the email and try again.');
   const u = await env.DB.prepare('SELECT id FROM users WHERE email=?1').bind(email).first();
-  const mem = u ? await readDoc(env, 'mem/' + u.id) : null;
-  if (!mem) return out(400, 'That code has expired. Please ask for a new one.');
+  if (!u) return out(400, 'That code has expired. Please ask for a new one.');
+  const mem = (await readDoc(env, 'mem/' + u.id)) || {};
   await env.DB.prepare('DELETE FROM login_codes WHERE email=?1').bind(email).run();
   await env.DB.prepare('UPDATE users SET last_login=?2 WHERE id=?1').bind(u.id, Date.now()).run();
   const prof = (await readDoc(env, 'prof/' + u.id)) || {};

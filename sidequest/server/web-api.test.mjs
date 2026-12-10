@@ -945,6 +945,12 @@ test('members sign in to the TCCN network switch with an email code; non-members
   assert.deepEqual([ok.status, ok.j.ok, ok.j.first], [200, true, 'Sam']);
   assert.ok((await env.DB.prepare('SELECT last_login FROM users WHERE id=?1').bind(u.id).first()).last_login > 1);
   assert.equal((await tc('/api/tccn/signin/check', { email: 'sam@example.org', code })).status, 400);
+  // a staff account that never filled in the member sign-up can sign in too
+  await env.DB.prepare("INSERT INTO users(id,email,created_at,last_login) VALUES('ustaff1','staff@example.org',1,1)").run();
+  mail.length = 0;
+  await tc('/api/tccn/signin', { email: 'staff@example.org' });
+  assert.equal(mail.length, 1);
+  assert.equal((await tc('/api/tccn/signin/check', { email: 'staff@example.org', code: mail[0].subject.slice(0, 6) })).status, 200);
 });
 
 test('insights: cookie-free statistics from both sites, totals only, staff can read them', async () => {
