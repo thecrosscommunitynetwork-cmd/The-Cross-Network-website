@@ -201,6 +201,33 @@
   if (nd && nb && typeof nd.showModal === 'function') {
     const ME = 'tc', list = $('[data-netlist]', nd), lead = $('[data-netlead]', nd), jb = $('[data-netjoin]', nd);
     const member = () => { try { return localStorage.getItem('tccn-join') === 'member'; } catch (_) { return false; } };
+    // "Already a member? Sign in": members who joined on another device, or on The Magpye Map, prove it with an email code.
+    const si = $('[data-netsi]', nd), s1 = $('[data-netsi-1]', nd), s2 = $('[data-netsi-2]', nd);
+    let siEmail = '';
+    const siErr = (f, m) => { const e = $('[data-netsi-err]', f); e.textContent = m || ''; e.hidden = !m; };
+    const siPost = (path, body) => fetch(API + '/tccn/' + path, { method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      .then(r => r.json().catch(() => ({})).then(d => (r.ok && d.ok ? d : Promise.reject(new Error(d.error || 'Something went wrong. Please try again.')))));
+    const siStep = n => { $('[data-netsi-open]', nd).hidden = n !== 0; s1.hidden = n !== 1; s2.hidden = n !== 2; const f = n === 1 ? s1 : n === 2 ? s2 : null; if (f) { siErr(f, ''); $('input', f).focus(); } };
+    $('[data-netsi-open]', nd).addEventListener('click', () => siStep(1));
+    $('[data-netsi-back]', nd).addEventListener('click', () => siStep(1));
+    s1.addEventListener('submit', e => {
+      e.preventDefault();
+      const v = s1.email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return siErr(s1, 'Please add a valid email address.');
+      const b = $('button', s1); b.disabled = true; siErr(s1, '');
+      siPost('signin', { email: v }).then(() => { siEmail = v; $('[data-netsi-email]', s2).textContent = v; s2.code.value = ''; siStep(2); })
+        .catch(x => siErr(s1, x.message)).finally(() => { b.disabled = false; });
+    });
+    s2.addEventListener('submit', e => {
+      e.preventDefault();
+      const code = s2.code.value.replace(/\D/g, '');
+      if (code.length !== 6) return siErr(s2, 'Please type the 6-digit code from the email.');
+      const b = $('button[value=check]', s2); b.disabled = true; siErr(s2, '');
+      siPost('signin/check', { email: siEmail, code }).then(() => {
+        try { localStorage.setItem('tccn-join', 'member'); } catch (_) { /* storage blocked */ }
+        stat({ ev: 'act', a: 'signin:switch' }); siStep(0); paint();
+      }).catch(x => siErr(s2, x.message)).finally(() => { b.disabled = false; });
+    });
     let sites = []; try { sites = JSON.parse(nd.dataset.fb || '[]'); } catch (_) { sites = []; }
     const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
     const paint = () => {
@@ -216,7 +243,7 @@
         c.append(i, t, el('em', '', here ? 'You’re here' : x.soon ? 'Coming soon' : inn ? 'Open ↗' : '🔒 Members'));
         return c;
       }));
-      jb.hidden = inn;
+      jb.hidden = inn; si.hidden = inn;
     };
     paint();
     fetch(API + '/tccn/network', { credentials: 'omit' }).then(r => (r.ok ? r.json() : null)).then(d => { if (d && Array.isArray(d.sites) && d.sites.length) { sites = d.sites; paint(); } }).catch(() => {});

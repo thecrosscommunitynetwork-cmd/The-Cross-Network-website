@@ -919,6 +919,34 @@ test('joining from TheCrossNetwork site makes a confirmed Magpye Map member', as
   assert.equal((await call('GET', '/api/me', { cookie: c })).j.id, u.id);
 });
 
+test('members sign in to the TCCN network switch with an email code; non-members get no code', async () => {
+  const { env, mail, call } = setup();
+  const TC = { origin: 'https://thecrossnetwork.co.uk' };
+  const tc = (p, body, h = TC) => call('POST', p, { body, headers: { ...h, 'x-magpye': '' } });
+  mail.length = 0;
+  await tc('/api/tccn/join', { first: 'Sam', last: 'Lee', email: 'sam@example.org', age16: true, agree: true });
+  await tc('/api/tccn/verify', { email: 'sam@example.org', code: mail[0].subject.slice(0, 6) });
+  const u = await env.DB.prepare("SELECT id FROM users WHERE email='sam@example.org'").first();
+  await env.DB.prepare('UPDATE users SET last_login=1 WHERE id=?1').bind(u.id).run();
+  // other websites can't use it
+  assert.equal((await tc('/api/tccn/signin', { email: 'sam@example.org' }, { origin: 'https://evil.example' })).status, 403);
+  // someone who isn't a member gets the same answer, but no email is sent
+  mail.length = 0;
+  const no = await tc('/api/tccn/signin', { email: 'nobody@example.org' });
+  assert.deepEqual([no.status, no.j.ok, mail.length], [200, true, 0]);
+  assert.equal((await tc('/api/tccn/signin/check', { email: 'nobody@example.org', code: '123456' })).status, 400);
+  // a member gets a code, a wrong code is refused, the right one works once and records the sign-in
+  const yes = await tc('/api/tccn/signin', { email: 'Sam@Example.org' });
+  assert.deepEqual([yes.status, mail.length], [200, 1]);
+  assert.match(mail[0].subject, /^\d{6} is your code to sign in to The Cross Network/);
+  const code = mail[0].subject.slice(0, 6);
+  assert.equal((await tc('/api/tccn/signin/check', { email: 'sam@example.org', code: code === '000000' ? '111111' : '000000' })).status, 400);
+  const ok = await tc('/api/tccn/signin/check', { email: 'sam@example.org', code });
+  assert.deepEqual([ok.status, ok.j.ok, ok.j.first], [200, true, 'Sam']);
+  assert.ok((await env.DB.prepare('SELECT last_login FROM users WHERE id=?1').bind(u.id).first()).last_login > 1);
+  assert.equal((await tc('/api/tccn/signin/check', { email: 'sam@example.org', code })).status, 400);
+});
+
 test('insights: cookie-free statistics from both sites, totals only, staff can read them', async () => {
   const { env, call, signIn } = setup();
   const TC = 'https://tccn-preview.wigan-side-quest.pages.dev';

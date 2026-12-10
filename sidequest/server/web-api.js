@@ -1110,6 +1110,7 @@ async function tccnVerify(req, env, cors) {
   await env.DB.prepare('DELETE FROM login_codes WHERE email=?1').bind(email).run();
   let u = await env.DB.prepare('SELECT id FROM users WHERE email=?1').bind(email).first();
   if (!u) { u = { id: 'u' + rand(12).replace(/[-_]/g, 'x') }; await env.DB.prepare('INSERT INTO users(id,email,created_at,last_login) VALUES(?1,?2,?3,?3)').bind(u.id, email, now).run(); }
+  else await env.DB.prepare('UPDATE users SET last_login=?2 WHERE id=?1').bind(u.id, now).run();
   const mem = await readDoc(env, 'mem/' + u.id), prof = (await readDoc(env, 'prof/' + u.id)) || {};
   if (!mem) await putDoc(env, 'mem/' + u.id, JSON.stringify({ age: '16', first: pend.first, t: now, src: 'tccn' }), false, 'tccn');
   const name = (pend.first + ' ' + pend.last).trim();
@@ -1117,6 +1118,42 @@ async function tccnVerify(req, env, cors) {
     age: prof.age || '16', agreed: prof.agreed || pend.agreed, mkt: !!(prof.mkt || pend.mkt), interests: [...new Set([...(prof.interests || []), ...pend.interests])], src: prof.src || 'tccn', t: now }), false, 'tccn');
   await env.DB.prepare('DELETE FROM docs WHERE path=?1').bind('tjp/' + await sha('tjp:' + email)).run();
   return json({ ok: true, first: pend.first, already: !!mem }, 200, cors);
+}
+// Members who joined on another device (or on The Magpye Map) sign in to the TCCN network switch with an email code.
+// The answer is the same whether or not the email belongs to a member, so it can't be used to find out who's a member.
+async function tccnSignin(req, env, cors) {
+  const b = await req.json().catch(() => ({})), email = String(b.email || '').trim().toLowerCase();
+  const out = (st, e) => json({ ok: false, error: e }, st, cors);
+  if (!EMAIL_RE.test(email) || email.length > 200) return out(400, 'Please add a valid email address.');
+  const ip = await sha(req.headers.get('cf-connecting-ip') || 'local');
+  if (!await limit(env.DB, 'start:e:' + email, 5, 3600e3) || !await limit(env.DB, 'tsign:ip:' + ip, 15, 3600e3)) return out(429, 'Too many tries. Please wait an hour and try again.');
+  const u = await env.DB.prepare('SELECT id FROM users WHERE email=?1').bind(email).first();
+  const mem = u ? await readDoc(env, 'mem/' + u.id) : null;
+  if (!mem) return json({ ok: true }, 200, cors);
+  const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, '0');
+  await env.DB.prepare('INSERT INTO login_codes(email,code_hash,link_hash,expires,tries) VALUES(?1,?2,?3,?4,0) ON CONFLICT(email) DO UPDATE SET code_hash=?2, link_hash=?3, expires=?4, tries=0')
+    .bind(email, await sha(email + ':' + code), await sha(rand(24)), Date.now() + CODE_MS).run();
+  const text = ['Hello,', '', 'Your code to sign in to The Cross Network is: ' + code, 'Type it on the website to sign in. It works for 15 minutes.', '',
+    'If you didn’t ask to sign in, you can ignore this email.', '', 'The Cross Community Network CIC'].join('\n');
+  const html = '<p>Hello,</p><p>Your code to sign in to The Cross Network is:</p><p style="font-size:30px;font-weight:800;letter-spacing:6px;margin:10px 0">' + code +
+    '</p><p>Type it on the website to sign in. It works for 15 minutes.</p><p style="color:#666">If you didn’t ask to sign in, you can ignore this email.</p>';
+  const ok = await sendFrom(env, tccnFrom(env), email, code + ' is your code to sign in to The Cross Network', text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.com');
+  return ok ? json({ ok: true }, 200, cors) : out(502, 'We couldn’t send the email just now. Please try again in a few minutes.');
+}
+async function tccnSigninCheck(req, env, cors) {
+  const b = await req.json().catch(() => ({})), email = String(b.email || '').trim().toLowerCase(), code = String(b.code || '').replace(/\D/g, '');
+  const out = (st, e) => json({ ok: false, error: e }, st, cors);
+  if (!EMAIL_RE.test(email) || code.length !== 6) return out(400, 'Please type the 6-digit code from the email.');
+  const r = await checkCode(env, email, 'code_hash', await sha(email + ':' + code));
+  if (r === 'expired') return out(400, 'That code has expired or been tried too many times. Please ask for a new one.');
+  if (r === 'wrong') return out(400, 'That code isn’t right. Please check the email and try again.');
+  const u = await env.DB.prepare('SELECT id FROM users WHERE email=?1').bind(email).first();
+  const mem = u ? await readDoc(env, 'mem/' + u.id) : null;
+  if (!mem) return out(400, 'That code has expired. Please ask for a new one.');
+  await env.DB.prepare('DELETE FROM login_codes WHERE email=?1').bind(email).run();
+  await env.DB.prepare('UPDATE users SET last_login=?2 WHERE id=?1').bind(u.id, Date.now()).run();
+  const prof = (await readDoc(env, 'prof/' + u.id)) || {};
+  return json({ ok: true, first: String(prof.first || mem.first || '').slice(0, 60) }, 200, cors);
 }
 const PASS_REF = /^(u[A-Za-z0-9]{4,40})\.p\.([A-Za-z0-9_-]{1,60})$/, BIZ_REF = /^b[A-Za-z0-9_.-]{1,99}$/, SUB_RE = /^sub_[A-Za-z0-9]{4,100}$/;
 async function stripeWebhook(req, env) {
@@ -1576,11 +1613,12 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'GET' && p.startsWith('/api/photos/')) { let id = ''; try { id = decodeURIComponent(p.slice(12)); } catch { id = ''; } return placePhotos(env, id); }
     if (method === 'POST' && p === '/api/stripe/webhook') return stripeWebhook(req, env);
     if (method === 'POST' && p === '/api/social/tick') return socialTick(req, env, ctx);
-    if (p === '/api/tccn/join' || p === '/api/tccn/verify') {
+    if (p === '/api/tccn/join' || p === '/api/tccn/verify' || p === '/api/tccn/signin' || p === '/api/tccn/signin/check') {
       const cors = tccnCors(req);
       if (!cors) return fail(403, 'Request refused.');
       if (method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' } });
-      if (method === 'POST') return p === '/api/tccn/join' ? tccnJoin(req, env, cors) : tccnVerify(req, env, cors);
+      if (method === 'POST') return p === '/api/tccn/join' ? tccnJoin(req, env, cors) : p === '/api/tccn/verify' ? tccnVerify(req, env, cors)
+        : p === '/api/tccn/signin' ? tccnSignin(req, env, cors) : tccnSigninCheck(req, env, cors);
     }
     if (p === '/api/hit' || p === '/api/tccn/suggest') {
       // statistics come from both sites; suggestions from TheCrossNetwork site

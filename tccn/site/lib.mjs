@@ -185,6 +185,11 @@ export function netSwitch() {
 <p class="netd-lead" data-netlead></p>
 <div class="netl" data-netlist></div>
 <button class="btn" type="button" data-netjoin hidden>Join free</button>
+<div class="netsi" data-netsi hidden>
+<button class="btn ghost" type="button" data-netsi-open>Already a member? Sign in</button>
+<form data-netsi-1 novalidate hidden><label>Your email<input name="email" type="email" autocomplete="email" maxlength="200" required></label><p class="form-err" data-netsi-err hidden></p><button class="btn" value="send">Email me a sign-in code</button></form>
+<form data-netsi-2 novalidate hidden><p class="note">If <b data-netsi-email></b> belongs to a member, we’ve sent a 6-digit code to it. Check your junk folder too.</p><label>Your code<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label><p class="form-err" data-netsi-err hidden></p><button class="btn" value="check">Sign in</button><button class="btn link-btn" type="button" data-netsi-back>Use a different email</button></form>
+</div>
 <button class="join-x" type="button" data-netx aria-label="Close">×</button>
 </dialog>`;
 }
