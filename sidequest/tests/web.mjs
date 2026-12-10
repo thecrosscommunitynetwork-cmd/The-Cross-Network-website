@@ -157,6 +157,10 @@ try {
     await a.goto(BASE + '/#members'); await a.waitForTimeout(1500);
     const t = await a.textContent('#memList');
     log('admin-sees-new-member', t.includes('Sam') && t.includes('sam@example.org') && t.includes('Born 20/02/1995'), t.slice(0, 300));
+    { a.once('dialog', d => d.accept('Work account')); await a.click('#memList [data-mlab]'); await a.waitForTimeout(2000);
+      const lt = await a.textContent('#memList'); const open = await a.$eval('#memList details', el => el.open);
+      await a.fill('#mQ', 'work account'); await a.waitForTimeout(400); const found = (await a.$$('#memList [data-mbox]')).length; await a.fill('#mQ', ''); await a.waitForTimeout(300);
+      log('member-label-pencil', lt.includes('🏷 Work account') && found === 1, String(open) + ' ' + found); }
     // a paid job from TheCrossNetwork site: red marker on the member, the job on the dashboard, then HOLD
     { const sam = await env.DB.prepare("SELECT id FROM users WHERE email='sam@example.org'").first();
       await env.DB.prepare("INSERT INTO docs(path,coll,data,t) VALUES('pjob/cs_test_1','pjob',?1,?2)").bind(JSON.stringify({ status: 'paid', item: 'Surname certificate', surname: 'PYE', pence: 3499, cur: 'gbp', name: 'Sam Pye', email: 'sam@example.org', addr: '1 Pier St, Wigan', fields: [], uid: sam.id, sess: 'cs_test_1', t: Date.now() }), Date.now()).run();

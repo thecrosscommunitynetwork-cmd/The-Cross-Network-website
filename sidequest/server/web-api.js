@@ -71,6 +71,8 @@ const RULES = {
   // here until staff approve or reject them on the Review page; their photos stay private until then.
   // ailog/<id>: every accepted or refused attempt to send one. Only the server writes either.
   aisub: ['admin', 'owner'], ailog: ['admin', 'owner'],
+  // mlabel/<member>: a short label staff give an account (to tell apart accounts with the same name)
+  mlabel: ['admin', 'admin'],
 };
 const RANK = { view: 0, interact: 1, granted: 1.5, admin: 2, owner: 3 };
 const PATH_RE = /^([a-z]+)\/([A-Za-z0-9_.-]{1,100})$/;

@@ -1,7 +1,7 @@
 # Graph Report - The-Cross-Network-website  (2026-12-10)
 
 ## Corpus Check
-- 500 files · ~739,243 words
+- 500 files · ~739,402 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 132 file(s) not represented in the graph (top: .ttf 55, .csv 54, (none) 11)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `77c1d5e5`
+- Built from commit: `2ccc131e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -430,8 +430,8 @@
   .claude/skills/media-use/audio/references/bgm.md → .claude/skills/media-use/audio/scripts/lib/bgm-volume.mjs
 - `Cloned voices — `scripts/heygen-voice.mjs`` --references--> `clone()`  [INFERRED]
   .claude/skills/media-use/audio/references/tts.md → .claude/skills/media-use/audio/scripts/heygen-voice.mjs
-- `die()` --indirect_call--> `terminalText()`  [INFERRED]
-  .claude/skills/media-use/audio/scripts/heygen-tts.mjs → .claude/skills/media-use/scripts/lib/terminal-text.mjs
+- `Cases` --references--> `useFadeIn()`  [INFERRED]
+  .claude/skills/remotion-to-hyperframes/assets/test-corpus/tier-4-escape-hatch/README.md → .claude/skills/remotion-to-hyperframes/assets/test-corpus/tier-4-escape-hatch/cases/07-custom-hook.tsx
 
 ## Import Cycles
 - None detected.
@@ -1794,8 +1794,8 @@ Nodes (3): split_values(), style_identities(), TestStyleIdentityContract
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `TestSearchDomains` connect `TestSearchDomains` to `pathlib`?**
-  _High betweenness centrality (0.006) - this node is a cross-community bridge._
+- **Why does `TailwindConfigGenerator` connect `.add_plugins` to `.validate_config`, `TestTailwindConfigGenerator`, `main`, `.generate_config_string`, `._base_config`, `.recommend_plugins`, `pathlib`, `.write_config`, `.test_node_check_parses_generated_config`, `.add_colors`?**
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `TailwindConfigGenerator` (e.g. with `TestGeneratedConfigIsValidJs` and `TestTailwindConfigGenerator`) actually correct?**
   _`TailwindConfigGenerator` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `PATH` to the rest of the system?**
@@ -1806,5 +1806,5 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.006) - this node is a cross-community bridge._
 - **Should `Posts: Sun 6 to Sat 12 December 2026` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
-- **Why does `TailwindConfigGenerator` connect `.add_plugins` to `.validate_config`, `TestTailwindConfigGenerator`, `main`, `.generate_config_string`, `._base_config`, `.recommend_plugins`, `pathlib`, `.write_config`, `.test_node_check_parses_generated_config`, `.add_colors`?**
-  _High betweenness centrality (0.006) - this node is a cross-community bridge._
+- **Why does `main()` connect `pathlib` to `.validate_config`, `.add_plugins`, `main`, `.generate_config_string`, `argparse`, `.recommend_plugins`, `.test_node_check_parses_generated_config`, `.write_config`, `.add_colors`?**
+  _High betweenness centrality (0.005) - this node is a cross-community bridge._
