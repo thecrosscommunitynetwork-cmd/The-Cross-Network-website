@@ -65,6 +65,8 @@ const RULES = {
   smedia: ['admin', 'admin'],
   // sperf/<week>: last week's social results for the admin panel's "How it's going" (written by the weekly routine)
   sperf: ['admin', 'admin'],
+  // sidea/<id>: a tagline staff want remixed, and the versions the hourly job writes back (marketing/remix.mjs)
+  sidea: ['admin', 'admin'],
 };
 const RANK = { view: 0, interact: 1, granted: 1.5, admin: 2, owner: 3 };
 const PATH_RE = /^([a-z]+)\/([A-Za-z0-9_.-]{1,100})$/;

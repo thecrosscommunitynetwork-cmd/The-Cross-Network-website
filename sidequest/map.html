@@ -94,6 +94,7 @@ nav.tabs a[aria-current=page]{color:var(--acc)}
 .socto{margin:4px 0 10px}.socbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}.socbar select{min-height:40px}
 .socn{display:inline-block;background:#c8102e;color:#fff;border-radius:99px;padding:2px 9px;font-size:13px;font-weight:700;vertical-align:middle}
 .socnote{display:flex;gap:8px;align-items:baseline;padding:6px 10px;border-radius:10px;margin:4px 0;background:var(--bg);font-size:15px}.smh{margin:18px 0 4px;font-size:1rem}.smgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}.smi{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;font-size:.78rem;min-width:0}.smi img,.smi video{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ddd}.smi div{padding:6px;overflow-wrap:anywhere}.smi .btn{margin-top:4px}.smto{display:flex;gap:14px;align-items:flex-end;padding-bottom:10px}#smForm textarea{min-height:110px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}h2.vt,.doc h2.vt,.welcome h2.vt,.bdlg h2.vt{font-size:clamp(28px,4vw,38px);margin:0}.socnote.new{outline:2px solid var(--acc)}.admout{margin:32px 0 8px;padding:18px 0 0;border-top:1px solid var(--line);text-align:center}.admout .btn{min-width:180px}.mbiz{color:#b45309;font-weight:800}.dupp{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.dupp h4{margin:0 0 8px;font-size:15px}.dupg{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:620px){.dupg{grid-template-columns:1fr}}.dupc{background:var(--bg);border-radius:10px;padding:10px;min-width:0;overflow-wrap:anywhere}.dupc b{display:block}.dupc .row{margin-top:8px;flex-wrap:wrap}.dupc.off{opacity:.6}
+.rxreq{border-top:1px solid var(--line);padding:10px 0}.rxreq>p{margin:0 0 6px}.rxv{display:grid;grid-template-columns:72px 1fr;gap:10px;padding:8px;border-radius:12px;background:var(--bg);margin:6px 0}.rxv img{width:72px;height:72px;object-fit:cover;border-radius:10px}.rxv .noimg{width:72px;height:72px;border-radius:10px;display:grid;place-items:center;font-size:28px;background:var(--card,#fff)}.rxv b{display:block;font-size:16px}.rxv .socbar{margin:6px 0 0}
 .socperf{margin:10px 0;padding:8px 12px;border-radius:12px;background:var(--bg)}.socperf summary{cursor:pointer;font-weight:800}.socperf h5{margin:10px 0 4px;font-size:15px}.socperf ul{margin:4px 0;padding-left:20px}.spgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}.spgrid div{background:var(--card,#fff);border-radius:10px;padding:8px 10px}.spgrid b{display:block;font-size:20px}.sptags span{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:999px;background:var(--card,#fff);font-size:14px}
 .socnote{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.socnote .note{margin-left:auto;white-space:nowrap}#socCard{min-width:0;overflow-wrap:anywhere}
 .socp{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.socp.done{opacity:.75}.socph{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -567,6 +568,12 @@ body.guest #pts{display:none}
       <p class="socbar"><button class="btn" id="smGo" type="button">✅ Confirm and schedule</button> <button class="btn ghost" id="smKeep" type="button">Save for the weekly posts instead</button> <button class="btn ghost" id="smCancel" type="button">Cancel</button></p>
     </div>
     <div id="smList" class="smgrid"></div></div>
+  <div class="card" id="rxCard" style="margin-bottom:16px"><h3>✨ Tagline remix <span class="note">one message, said 5 or 10 different ways</span></h3>
+    <p class="note">Type a tagline or message. Each version says the same thing with a different feeling (pride, nostalgia, curiosity, belonging and more) and a matching picture from the map. It’s free: versions are written by the hourly job, so they’re ready within the hour.</p>
+    <form class="f" id="rxForm"><label>Your tagline or message<input id="rxText" maxlength="200" placeholder="e.g. Every street in Wigan has a story" required></label>
+      <div class="g2"><label>Place (optional)<input id="rxPlace" maxlength="80" placeholder="e.g. Wigan Pier"></label><label>How many versions<select id="rxN"><option value="5">5</option><option value="10" selected>10</option></select></label></div>
+      <p class="socbar"><button class="btn" id="rxGo">✨ Remix it</button> <span class="note" id="rxMsg" aria-live="polite"></span></p></form>
+    <div id="rxList"></div></div>
   <h2 class="acat">🗺️ Map upkeep</h2>
   <div class="card" id="dupCard" style="margin-bottom:16px"><h3>🔁 Possible duplicates <span class="socn hide" id="dupN"></span> <span class="note">places that look like the same spot twice</span></h3>
     <p class="note">The site checks every place on the map, including businesses and member-added places. A pair shows here when the names match and they're close together, or two places of the same kind sit almost on top of each other. Hide or delete the extra one, or tell the site they're different.</p>
@@ -3495,7 +3502,9 @@ function smStage(files){const vids=files.filter(smVid);
   smFiles=files;smEdited={};$('smMsg').textContent='';$('smYtL').classList.toggle('hide',!vids.length);
   $('smStage').innerHTML=files.map(f=>{const u=URL.createObjectURL(f);return '<div class="smi">'+(smVid(f)?'<video src="'+u+'" muted controls preload="metadata"></video>':'<img src="'+u+'" alt="">')+'<div>'+esc(f.name)+'</div></div>'}).join('');
   const t=new Date(Date.now()+(vids.length?SM_REEL_LEAD+36e5:864e5));t.setMinutes(t.getMinutes()<30?30:60,0,0);$('smWhen').value=socLocal(t.getTime());
-  $('smForm').classList.remove('hide');smCaps();$('smPlace').focus()}
+  $('smForm').classList.remove('hide');smCaps();
+  if(rxUse){$('smIgT').value=rxUse.ig;$('smFbT').value=rxUse.fb;if(rxUse.place)$('smPlace').value=rxUse.place;smEdited={ig:1,fb:1};rxUse=null}
+  $('smPlace').focus()}
 function smClear(){smFiles=[];$('smStage').innerHTML='';$('smForm').classList.add('hide');['smPlace','smNote'].forEach(i=>$(i).value='')}
 async function smSave(schedule){const msg=$('smMsg'),place=$('smPlace').value.trim(),note=$('smNote').value.trim(),files=smFiles,vid=files.some(smVid);
   if(!files.length){msg.textContent='Choose a photo or video first.';return}
@@ -3549,6 +3558,31 @@ async function socAll(ok){const list=Object.values(spost).filter(p=>p.week===soc
   $('socMsg').textContent='Saving…';
   for(const p of list)await socSave(p.id,{ok:!!ok,okAt:Date.now(),okBy:uid||''});
   $('socMsg').textContent=ok?'Approved. Each post goes out at its time.':'Paused. Nothing more from this week will be posted.';renderSoc(true)}
+// ---- tagline remix: staff type a message; the hourly job (marketing/remix.mjs, REMIX.md) writes 5 or 10 versions,
+// each with a different feeling and a picture from the map, into sidea/<id>. "Use in a post" fills the caption of
+// "Your own photo or video post" below.
+let sidea={},rxUse=null;
+const RX_EMO={pride:'💪',nostalgia:'🕰️',curiosity:'🔎',belonging:'🤝',awe:'🌄',warmth:'💛',fun:'😄',urgency:'⏳',calm:'🌿',mystery:'👻',invitation:'👋',memory:'📸'};
+function renderRx(){const box=$('rxList');if(!box)return;const all=Object.values(sidea).sort((a,b)=>b.t-a.t);
+  box.innerHTML=all.map(r=>'<div class="rxreq" data-tl="'+esc(r.id)+'"><p><b>“'+esc(r.text)+'”</b>'+(r.place?' <span class="note">· '+esc(r.place)+'</span>':'')+' <button class="btn sm ghost" type="button" data-rxdel>Remove</button></p>'
+    +(r.st==='done'&&(r.vars||[]).length?(r.vars||[]).map((v,i)=>'<div class="rxv">'+(v.img?'<img src="'+esc(v.img)+'" alt="" loading="lazy">':'<span class="noimg">'+(RX_EMO[String(v.emo||'').toLowerCase()]||'✨')+'</span>')
+      +'<div><span class="note">'+(RX_EMO[String(v.emo||'').toLowerCase()]||'✨')+' '+esc(v.emo||'')+(v.angle?' · '+esc(v.angle):'')+'</span><b>'+esc(v.line||'')+'</b>'+(v.pic?'<span class="note">Picture: '+esc(v.pic)+'</span>':'')
+      +'<p class="socbar"><button class="btn sm ghost" type="button" data-rxcopy="'+i+'">Copy</button> <button class="btn sm" type="button" data-rxuse="'+i+'">Use in a post</button></p></div></div>').join('')
+      :'<p class="note">'+(r.err?'🔴 '+esc(r.err):'⏳ Waiting: the versions will be ready within the hour.')+'</p>')+'</div>').join('')||'<p class="note">No taglines yet.</p>'}
+function rxCaption(r,v){const lead=(t)=>v.line+(t&&!String(t).startsWith(v.line)?'\n\n'+t:''),tags=(v.tags&&v.tags.length?v.tags:['#MagpyeMap','#LocalHistory','#Heritage']).join(' ');
+  return {ig:lead(v.ig)+'\n\nJoin the Magpye Map, it’s FREE, and add your own story.\n\n🔗 themagpyemap.co.uk (link in bio)\n\n'+tags,fb:lead(v.fb||v.ig)+'\n\nJoin the Magpye Map, it’s FREE, and add your own story 👉 https://themagpyemap.co.uk/#join\n\n'+tags}}
+if($('rxCard')){
+  $('rxForm').addEventListener('submit',async e=>{e.preventDefault();const text=$('rxText').value.trim(),msg=$('rxMsg');if(!text){msg.textContent='Type a tagline first.';return}
+    const id='x'+Date.now().toString(36),d={text:text.slice(0,200),place:$('rxPlace').value.trim().slice(0,80),n:+$('rxN').value===5?5:10,t:Date.now(),by:uid||'',st:'wait'};
+    try{await db.doc('sidea/'+id).set(d);sidea[id]=Object.assign({id},d);renderRx();$('rxText').value='';msg.textContent='Saved. The versions will be ready within the hour.'}catch(x){msg.textContent='Couldn’t save. Please try again.'}});
+  $('rxList').addEventListener('click',async e=>{const w=e.target.closest('[data-tl]');if(!w)return;const r=sidea[w.dataset.tl];if(!r)return;
+    if(e.target.hasAttribute('data-rxdel')){if(!confirm('Remove this tagline and its versions?'))return;try{await db.doc('sidea/'+r.id).delete();delete sidea[r.id];renderRx()}catch(x){$('rxMsg').textContent='Couldn’t remove it.'}return}
+    const ci=e.target.getAttribute('data-rxcopy'),ui=e.target.getAttribute('data-rxuse');
+    if(ci!==null){const v=r.vars[+ci];try{await navigator.clipboard.writeText(v.line||'');e.target.textContent='Copied'}catch(x){e.target.textContent='Couldn’t copy'}return}
+    if(ui!==null){const v=r.vars[+ui];rxUse=Object.assign({place:r.place||v.place||''},rxCaption(r,v));
+      if(!$('smForm').classList.contains('hide')){$('smIgT').value=rxUse.ig;$('smFbT').value=rxUse.fb;if(rxUse.place)$('smPlace').value=rxUse.place;smEdited={ig:1,fb:1}}
+      $('smMsg').textContent='✨ Caption ready. Now choose a photo or video for it.';$('smFile').closest('.socbar').scrollIntoView({behavior:'smooth',block:'center'})}});
+  renderRx()}
 if($('socCard')){
   $('smFile').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)smStage(fs)});
   ['smPlace','smNote'].forEach(i=>$(i).addEventListener('input',smCaps));
@@ -3745,7 +3779,7 @@ if(S.lyr&&typeof S.lyr==='object')Object.keys(layers).forEach(k=>{if(typeof S.ly
   if(isAdmin){db.collection('need').limit(3000).onSnapshot(s=>{needs={};docs(s).forEach(x=>needs[x.id]=x);if(location.hash==='#insights')renderInsights()},()=>{});db.doc('content/network').onSnapshot(d=>{if(netDirty)return;netDoc=d.exists?d.data():null;if(netDoc&&Array.isArray(netDoc.sites)&&netDoc.sites.length){NETS=netDoc.sites;netGot=true}renderNetEd();netFetch()},()=>{});db.doc('inset/site').onSnapshot(d=>{inSet=d.exists?d.data():{};renderInSet()},()=>{});db.collection('intel').limit(5000).onSnapshot(s=>{intel={};docs(s).forEach(x=>intel[x.id]=x);if(location.hash==='#insights'&&!document.activeElement?.closest?.('#rgForm'))renderInsights()},()=>{})}
   if(isAdmin)db.collection('fback').limit(2000).onSnapshot(s=>{fbacks={};docs(s).forEach(x=>fbacks[x.id]=x);renderPaid();if(location.hash==='#members')renderMembers()},()=>{});
   if(isAdmin)db.doc('content/dupes').onSnapshot(d=>{const o=d.exists&&d.data().ok;dupOk=o&&typeof o==='object'?o:{};dupSoon()},()=>{});
-  if(isAdmin){db.collection('spost').limit(2000).onSnapshot(s=>{spost={};docs(s).forEach(x=>spost[x.id]=x);renderSoc()},()=>{});db.collection('snote').limit(500).onSnapshot(s=>{snote={};docs(s).forEach(x=>snote[x.id]=x);renderSoc()},()=>{});db.collection('smedia').limit(1000).onSnapshot(s=>{smedia={};docs(s).forEach(x=>smedia[x.id]=x);renderSm()},()=>{});db.collection('sperf').limit(60).onSnapshot(s=>{sperf={};docs(s).forEach(x=>sperf[x.id]=x);renderPerf()},()=>{})}
+  if(isAdmin){db.collection('spost').limit(2000).onSnapshot(s=>{spost={};docs(s).forEach(x=>spost[x.id]=x);renderSoc()},()=>{});db.collection('snote').limit(500).onSnapshot(s=>{snote={};docs(s).forEach(x=>snote[x.id]=x);renderSoc()},()=>{});db.collection('smedia').limit(1000).onSnapshot(s=>{smedia={};docs(s).forEach(x=>smedia[x.id]=x);renderSm()},()=>{});db.collection('sperf').limit(60).onSnapshot(s=>{sperf={};docs(s).forEach(x=>sperf[x.id]=x);renderPerf()},()=>{});db.collection('sidea').limit(200).onSnapshot(s=>{sidea={};docs(s).forEach(x=>sidea[x.id]=x);renderRx()},()=>{})}
   if(isAdmin){db.collection('pjob').limit(2000).onSnapshot(s=>{pjobs={};docs(s).forEach(x=>pjobs[x.id]=x);renderPaid();if(location.hash==='#members')renderMembers()},()=>{});
     db.collection('hold').limit(5).onSnapshot(s=>{holdDoc=docs(s).find(x=>x.id==='site')||{};holdLoaded=true;renderPaid()},()=>{holdLoaded=true;renderPaid()})}
   if(isAdmin)db.collection('memb').limit(5000).onSnapshot(s=>{allMemb={};docs(s).forEach(x=>allMemb[x.id]=x);if(location.hash==='#members')renderMembers()},()=>{});

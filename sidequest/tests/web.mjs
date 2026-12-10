@@ -320,6 +320,24 @@ try {
         const allOpen = await a.$$eval('#v-admin .asec', e => e.every(x => !x.classList.contains('shut'))) && await a.isVisible('#socList');
         log('admin-sections-open-close', secs.length === 5 && /To do today/.test(secs[0]) && shut && allShut && allOpen, secs.join(' | '));
       }
+      {
+        await a.fill('#rxText', 'Every street in Wigan has a story'); await a.fill('#rxPlace', 'Wigan Pier'); await a.click('#rxGo'); await a.waitForTimeout(1200);
+        const saved = await a.evaluate(async () => (await (await fetch('/api/sync?since=0')).json()).docs.filter(x => x.p.startsWith('sidea/')).map(x => x));
+        const waitShown = /Waiting: the versions/.test(await a.textContent('#rxList'));
+        const id = saved[0] && saved[0].p;
+        await a.evaluate(async p => { const d = (await (await fetch('/api/sync?since=0')).json()).docs.find(x => x.p === p).d;
+          await fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p, d: { ...d, st: 'done', vars: [
+            { emo: 'pride', angle: 'a local hero', line: 'Wigan built the world, one street at a time.', pic: 'The pier at dusk', img: '', ig: 'Wigan built the world.', tags: ['#MagpyeMap'] },
+            { emo: 'nostalgia', angle: 'do you remember', line: 'Do you remember your street before it changed?', pic: 'Old photo', img: '', ig: 'Do you remember?', tags: ['#Nostalgia'] },
+            { emo: 'curiosity', angle: 'a question', line: 'What happened on your street 100 years ago?', pic: 'Close-up of a plaque', img: '', ig: 'What happened here?', tags: ['#LocalHistory'] }] } }) }); }, id);
+        await a.reload(); await a.waitForTimeout(1800);
+        const rx = await a.textContent('#rxList');
+        await a.click('[data-rxuse="1"]'); await a.waitForTimeout(300);
+        log('tagline-remix', saved.length === 1 && saved[0].d.st === 'wait' && saved[0].d.n === 10 && waitShown && /Wigan built the world/.test(rx) && /nostalgia/.test(rx) && /Caption ready/.test(await a.textContent('#smMsg')), rx.slice(0, 100));
+        await a.setInputFiles('#smFile', new URL('./photo.jpg', import.meta.url).pathname); await a.waitForTimeout(500);
+        log('tagline-remix-fills-post', /Do you remember your street/.test(await a.inputValue('#smIgT')) && await a.inputValue('#smPlace') === 'Wigan Pier');
+        await a.click('#smCancel'); await a.waitForTimeout(200);
+      }
       { const pf = await a.textContent('#socPerf'); log('social-results-panel', /Reels did best/.test(pf) && /Haigh tunnel/.test(pf) && /#LocalHistory/.test(pf) && /More canal Reels/.test(pf), pf.slice(0, 120)); }
       log('social-notice-shows', /Posted on Instagram: Earlier post/.test(await a.textContent('#socNotes')) && await a.isVisible('#socNew'));
       await a.fill('[data-sp="w1a"] [data-sf="igt"]', 'Changed words'); await a.click('#socCard h3'); await a.waitForTimeout(700);
