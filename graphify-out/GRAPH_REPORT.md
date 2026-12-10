@@ -1,7 +1,7 @@
 # Graph Report - The-Cross-Network-website  (2026-12-10)
 
 ## Corpus Check
-- 500 files · ~740,640 words
+- 500 files · ~740,655 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 132 file(s) not represented in the graph (top: .ttf 55, .csv 54, (none) 11)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ad0a30c4`
+- Built from commit: `e6a98214`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -396,8 +396,8 @@
 4. `TestTailwindConfigGenerator` - 42 edges
 5. `json()` - 41 edges
 6. `Best-websites-a-programmer-should-visit` - 36 edges
-7. `fail()` - 35 edges
-8. `ShadcnInstaller` - 35 edges
+7. `ShadcnInstaller` - 35 edges
+8. `fail()` - 35 edges
 9. `putDoc()` - 33 edges
 10. `readDoc()` - 33 edges
 
@@ -1750,17 +1750,17 @@ Nodes (4): cutVideo(), fixture(), run(), SCRIPT
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `DesignSystemGenerator` connect `DesignSystemGenerator` to `design_system.py`, `test_core.py`, `format_ascii_box`, `test_data_contracts.py`, `pathlib`, `RtlFilterTest`, `test_design_system_mode.py`?**
-  _High betweenness centrality (0.007) - this node is a cross-community bridge._
+- **Why does `TailwindConfigGenerator` connect `TailwindConfigGenerator` to `.add_plugins`, `TestTailwindConfigGenerator`, `main`, `.generate_config_string`, `._base_config`, `.recommend_plugins`, `.test_node_check_parses_generated_config`, `.write_config`, `.add_colors`?**
+  _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `TailwindConfigGenerator` (e.g. with `TestGeneratedConfigIsValidJs` and `TestTailwindConfigGenerator`) actually correct?**
   _`TailwindConfigGenerator` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `PATH` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ref_node_fs` be split into smaller, more focused modules?**
   _Cohesion score 0.0453781512605042 - nodes in this community are weakly interconnected._
-- **Why does `ShadcnInstaller` connect `.add_components` to `._resolve_alias_dir`, `.check_shadcn_config`, `.test_add_all_components_success`, `.get_installed_components`, `TestShadcnInstaller`, `.add_components`, `.list_installed`, `pathlib`, `argparse`?**
-  _High betweenness centrality (0.004) - this node is a cross-community bridge._
+- **Why does `DesignSystemGenerator` connect `DesignSystemGenerator` to `design_system.py`, `test_core.py`, `format_ascii_box`, `test_data_contracts.py`, `pathlib`, `RtlFilterTest`, `test_design_system_mode.py`?**
+  _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Should `Posts: Sun 6 to Sat 12 December 2026` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
-- **Why does `TailwindConfigGenerator` connect `TailwindConfigGenerator` to `.add_plugins`, `TestTailwindConfigGenerator`, `main`, `.generate_config_string`, `._base_config`, `.recommend_plugins`, `.test_node_check_parses_generated_config`, `.write_config`, `.add_colors`?**
+- **Why does `ansi_ljust()` connect `format_ascii_box` to `design_system.py`?**
   _High betweenness centrality (0.004) - this node is a cross-community bridge._

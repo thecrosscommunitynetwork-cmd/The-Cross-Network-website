@@ -210,6 +210,7 @@ a.nsc:hover{border-color:#c8102e;box-shadow:0 4px 14px rgba(200,16,46,.15)}
 .nsc em{font-style:normal;font-size:.85rem;font-weight:700;color:#c8102e;white-space:nowrap}.nsc.on{border-color:#c8102e;background:#fff3f4}.nsc.on em{color:var(--ink)}.nsc.soon,.nsc.lkd{opacity:.6}
 .neti{width:44px;height:44px;border-radius:12px;background:#fde8ea;display:grid;place-items:center;font-size:22px;flex:none}
 dialog.netd .btn{width:100%;justify-content:center}
+.netd-help{margin:14px 0 0;text-align:center;font-size:.9rem;color:var(--mut)}.netd-help a{color:#c8102e;font-weight:700}
 .netsi{margin-top:10px;display:grid;gap:10px}.netsi form{display:grid;gap:10px}.netsi label{display:grid;gap:4px;font-weight:600}.netsi input{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit}.netsi .note{margin:0;color:var(--mut)}
 .roots-band{background:linear-gradient(135deg,#1b2a1f,#0b1220);color:#c9d3c4}.roots-band h2{color:#fff}.roots-band .eyebrow{color:var(--gold)}
 .roots-mini{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:r}
