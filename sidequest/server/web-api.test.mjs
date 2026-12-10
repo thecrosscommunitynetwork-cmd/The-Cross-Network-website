@@ -1195,3 +1195,40 @@ test('Muse submissions: key needed, saved as pending with private photos, only s
   assert.equal(rej.status, 'rejected');
   assert.equal(rej.text, undefined);
 });
+
+test('AI helper access: rotating code (main admin only) gives a 1-hour pass, once; entries still wait for review', async () => {
+  const { env, call, signIn } = setup();
+  const boss = await signIn('boss@example.org'), member = await signIn('m@example.org');
+  const ext = { origin: 'https://bot.example' };
+  // members can't see or turn on codes
+  assert.equal((await call('GET', '/api/ai-access/code', { cookie: member })).status, 403);
+  assert.equal((await call('POST', '/api/ai-access/on', { body: {}, cookie: member })).status, 403);
+  // codes are off until the main admin turns them on
+  const off = await call('GET', '/api/ai-access/code', { cookie: boss });
+  assert.equal(off.j.on, false); assert.equal(off.j.code, '');
+  assert.equal((await call('POST', '/api/ai-access', { body: { code: '123456' }, headers: ext })).status, 401);
+  const on = await call('POST', '/api/ai-access/on', { body: {}, cookie: boss });
+  assert.equal(on.j.on, true); assert.match(on.j.code, /^\d{6}$/);
+  // a wrong code is refused; the right one gives a pass, once
+  const wrong = on.j.code === '000000' ? '111111' : '000000';
+  assert.equal((await call('POST', '/api/ai-access', { body: { code: wrong }, headers: ext })).status, 401);
+  const got = await call('POST', '/api/ai-access', { body: { code: on.j.code, name: 'Helper bot' }, headers: ext });
+  assert.equal(got.status, 200); assert.ok(got.j.token.length > 20);
+  assert.equal((await call('POST', '/api/ai-access', { body: { code: on.j.code }, headers: ext })).status, 401, 'a code works only once');
+  // the pass sends an entry that waits for review, credited to the helper
+  const b64 = Buffer.from(Uint8Array.from(JPG)).toString('base64');
+  const sent = await call('POST', '/api/ai-submissions', { body: { title: 'Bot place', body_markdown: 'Text.', photos: [{ data_base64: b64, content_type: 'image/jpeg' }] }, headers: { ...ext, authorization: 'Bearer ' + got.j.token } });
+  assert.equal(sent.status, 202);
+  const sub = (await call('GET', '/api/sync', { cookie: boss })).j.docs.find(d => d.p === 'aisub/' + sent.j.id).d;
+  assert.equal(sub.status, 'pending'); assert.equal(sub.by, 'AI helper: Helper bot');
+  // the secret and the passes never reach a browser
+  assert.ok(!(await call('GET', '/api/sync', { cookie: boss })).j.docs.some(d => /^ai(sec|pass)\//.test(d.p)));
+  // the admin sees the pass; it stops working after an hour, or when the admin ends access
+  assert.equal((await call('GET', '/api/ai-access/code', { cookie: boss })).j.passes.length, 1);
+  const realNow = Date.now; Date.now = () => realNow() + 3601e3;
+  assert.equal((await call('POST', '/api/ai-submissions', { body: { title: 'Late', body_markdown: 'x' }, headers: { ...ext, authorization: 'Bearer ' + got.j.token } })).status, 401);
+  Date.now = realNow;
+  await call('POST', '/api/ai-access/off', { body: {}, cookie: boss });
+  assert.equal((await call('POST', '/api/ai-submissions', { body: { title: 'After off', body_markdown: 'x' }, headers: { ...ext, authorization: 'Bearer ' + got.j.token } })).status, 401);
+  assert.equal((await call('GET', '/api/ai-access/code', { cookie: boss })).j.on, false);
+});

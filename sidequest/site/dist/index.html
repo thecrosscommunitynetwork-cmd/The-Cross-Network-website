@@ -325,7 +325,7 @@ input,select,textarea{font:16px "Plus Jakarta Sans",sans-serif;padding:10px 12px
 .rev{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
 @media(max-width:640px){.rev{grid-template-columns:1fr}}
 .rev img{width:100%;border-radius:12px}
-.porder{display:flex;flex-wrap:wrap;gap:8px}.no16{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:2px solid #c62828;border-radius:50%;color:#c62828;font-size:8px;font-weight:800;line-height:1;vertical-align:middle;margin-left:6px;letter-spacing:-.2px}.aigrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px}.aigrid label{display:flex;flex-direction:column;gap:4px;font-size:14px}.po{position:relative;width:96px}.po img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:3px solid transparent}.po.main img{border-color:var(--acc)}
+.porder{display:flex;flex-wrap:wrap;gap:8px}.no16{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:2px solid #c62828;border-radius:50%;color:#c62828;font-size:8px;font-weight:800;line-height:1;vertical-align:middle;margin-left:6px;letter-spacing:-.2px}.aiacode{display:flex;flex-direction:column;gap:4px;margin:8px 0}.aiacode b{font-size:34px;letter-spacing:6px;font-variant-numeric:tabular-nums}.aiabar{display:block;height:4px;background:var(--line);border-radius:4px;overflow:hidden;max-width:260px}.aiabar i{display:block;height:100%;background:var(--acc)}.aigrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px}.aigrid label{display:flex;flex-direction:column;gap:4px;font-size:14px}.po{position:relative;width:96px}.po img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:3px solid transparent}.po.main img{border-color:var(--acc)}
 .pon{position:absolute;top:4px;left:4px;background:rgba(0,0,0,.65);color:#fff;font-size:.7rem;font-weight:700;padding:1px 6px;border-radius:999px}
 .pob{display:flex;justify-content:space-between;margin-top:4px}.pob button{width:30px;height:30px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:16px;line-height:1;cursor:pointer}.pob button[disabled]{opacity:.3;cursor:default}
 .rev img,.morepics img,#sheet .hero img,.cmimg img{cursor:zoom-in}
@@ -565,8 +565,11 @@ body.guest #pts{display:none}
   <h2 class="acat">🗳️ Waiting for review</h2>
   <div class="row" style="margin:12px 0"><label for="rFilter">Show</label><select id="rFilter" style="width:auto"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></div>
   <div id="queue"></div>
-  <h2 class="acat">🤖 From Muse <span class="pill pending" id="aiN">0</span></h2>
-  <p class="note">Heritage entries Carina's assistant Muse sends to the site. They stay hidden, photos too, until you approve them. Approving puts a pin on the map with the story and photos. Rejecting deletes the entry and its photos.</p>
+  <h2 class="acat">🤖 From Muse and AI helpers <span class="pill pending" id="aiN">0</span></h2>
+  <div class="card" id="aiaCard" style="margin:10px 0"><h3>🔑 AI helper access code</h3>
+    <p class="note">Let an AI helper add places, details and photos for one hour. Everything it sends waits here for review. Turn codes on, give the helper the 6-digit code (it changes every 30 seconds and works once), and it gets a pass that lasts 1 hour. Codes switch off by themselves after 15 minutes.</p>
+    <div id="aiaBody"><p class="note">Only the main admin can give AI helpers access.</p></div></div>
+  <p class="note">Heritage entries sent by Carina's assistant Muse or by an AI helper you gave a code to. They stay hidden, photos too, until you approve them. Approving puts a pin on the map with the story and photos. Rejecting deletes the entry and its photos.</p>
   <div id="aiQueue"></div>
   <h2 style="margin-top:28px">🏅 Points awarded to partners</h2><table><thead><tr><th>Partner</th><th>Email</th><th class="n">Jobs</th><th class="n">Points</th></tr></thead><tbody id="owed"></tbody></table>
   <p class="note" style="margin-top:16px">To correct a pin, centre the map on the right spot, open the place and press "Move pin here".</p>
@@ -3603,8 +3606,23 @@ async function socAll(ok){const list=Object.values(spost).filter(p=>p.week===soc
 let sidea={},rxUse=null;
 // Entries sent by Muse (aisub/<id>): staff check them here and approve (pin on the map) or reject (deleted).
 let aisub={};
+// AI helper access codes (main admin only): the server makes the code; this card shows it and counts down
+let aiaState=null,aiaTimer=0;
+async function aiaCall(op){const r=await fetch(op==='read'?'/api/ai-access/code':'/api/ai-access/'+op,{method:op==='read'?'GET':'POST',credentials:'include',headers:op==='read'?{'x-magpye':'1'}:{'content-type':'application/json','x-magpye':'1'},body:op==='read'?undefined:'{}'}),j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'error');aiaState=Object.assign(j,{got:Date.now()});renderAia()}
+function renderAia(){const box=$('aiaBody');if(!box)return;if(!isOwner){box.innerHTML='<p class="note">Only the main admin can give AI helpers access.</p>';return}
+  const st=aiaState;if(!st){box.innerHTML='<button class="btn sm" data-aia="read">Show access</button>';return}
+  const left=Math.max(0,st.secondsLeft-Math.floor((Date.now()-st.got)/1000)),mins=st.until?Math.max(0,Math.ceil((st.until-Date.now())/60000)):0,ps=st.passes||[];
+  box.innerHTML=(st.on?'<div class="aiacode" aria-live="polite"><b>'+esc(st.code.slice(0,3)+' '+st.code.slice(3))+'</b><span class="note">New code in '+left+'s · codes switch off in '+mins+' min</span><span class="aiabar"><i style="width:'+(left/30*100)+'%"></i></span></div>'
+      +'<details><summary>What to tell the AI helper</summary><p class="note" id="aiaHow">Send the code as JSON {"code":"'+esc(st.code)+'","name":"your name"} in a POST to https://themagpyemap.co.uk/api/ai-access. You get a token that lasts 1 hour. Then POST each place to https://themagpyemap.co.uk/api/ai-submissions with the header "Authorization: Bearer &lt;token&gt;" and JSON: title, place_name, category, latitude, longitude, summary, body_markdown, and up to 10 photos (filename, caption, data_base64, content_type image/jpeg, png or webp, each under 2 MB). Everything waits for staff review.</p></details>'
+      :'<button class="btn sm" data-aia="on">Turn on codes for 15 minutes</button>')
+    +'<p class="note" style="margin-top:8px">'+(ps.length?'<b>Active passes:</b> '+ps.map(x=>esc(x.name||'AI helper')+' until '+esc(new Date(x.exp).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}))).join(' · '):'No AI helper has a pass right now.')+'</p>'
+    +((st.on||ps.length)?'<button class="btn sm ghost" data-aia="off">End all AI access now</button>':'');
+  clearTimeout(aiaTimer);if(st.on||ps.length)aiaTimer=setTimeout(()=>{if(!$('aiaBody')||$('v-review').classList.contains('hide'))return;if(st.on&&left<=1)aiaCall('read').catch(()=>{});else renderAia()},1000)}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-aia]');if(!b||!isOwner)return;e.preventDefault();const op=b.dataset.aia;
+  if(op==='off'&&!confirm('End all AI helper access now? Any pass a helper has stops working straight away.'))return;
+  b.disabled=true;try{await aiaCall(op)}catch(err){b.disabled=false;$('aiaBody').insertAdjacentHTML('beforeend','<p class="msg bad">Couldn\'t do that: '+esc(err.message)+'</p>')}});
 const aiPend=()=>Object.values(aisub).filter(x=>x&&x.status==='pending').sort((a,b)=>b.t-a.t);
-function renderAi(){const box=$('aiQueue');if(!box)return;const pend=aiPend(),done=Object.values(aisub).filter(x=>x&&x.status!=='pending').sort((a,b)=>(b.decidedAt||0)-(a.decidedAt||0)).slice(0,10);
+function renderAi(){renderAia();const box=$('aiQueue');if(!box)return;const pend=aiPend(),done=Object.values(aisub).filter(x=>x&&x.status!=='pending').sort((a,b)=>(b.decidedAt||0)-(a.decidedAt||0)).slice(0,10);
   $('aiN').textContent=pend.length;
   const cats=['heritage','memorial','mining','museum','art','nature','views','gems','camp','community'];
   box.innerHTML=(pend.length?pend.map(x=>{const k=esc(x.id),ph=Array.isArray(x.photos)?x.photos:[];

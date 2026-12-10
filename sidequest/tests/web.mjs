@@ -359,6 +359,12 @@ try {
         const docs = await a.evaluate(async () => (await (await fetch('/api/sync?since=0')).json()).docs);
         const poi = docs.find(x => x.p === 'pois/' + sj.id);
         log('muse-entry-review', sent.status === 202 && bad.status === 401 && /Orrell test entry/.test(q) && needTick && poi && poi.d.lat === 53.5302 && poi.d.story.length === 2 && docs.find(x => x.p === 'aisub/' + sj.id).d.status === 'approved' && /on the map now/.test(await a.textContent('#aim-' + sj.id)), sent.status + ' ' + q.slice(0, 80));
+        await a.click('[data-aia="read"]'); await a.waitForTimeout(600); await a.click('[data-aia="on"]'); await a.waitForTimeout(800);
+        const code = (await a.textContent('#aiaBody .aiacode b')).replace(/\s/g, '');
+        const pass = await realFetch(BASE + '/api/ai-access', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code, name: 'Test bot' }) });
+        const again = await realFetch(BASE + '/api/ai-access', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code }) });
+        await a.click('[data-aia="read"]').catch(() => {}); await a.evaluate(() => document.querySelector('[data-aia]') && null); await a.waitForTimeout(300);
+        log('ai-access-code', /^\d{6}$/.test(code) && pass.status === 200 && again.status === 401, code + ' ' + pass.status + ' ' + again.status);
         await a.evaluate(() => { location.hash = '#admin'; }); await a.waitForTimeout(800);
       }
       { const pf = await a.textContent('#socPerf'); log('social-results-panel', /Reels did best/.test(pf) && /Haigh tunnel/.test(pf) && /#LocalHistory/.test(pf) && /More canal Reels/.test(pf), pf.slice(0, 120)); }

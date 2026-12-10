@@ -671,7 +671,11 @@ export async function aiSubmit(req, env) {
   // too many failed attempts from one network: stop answering it for the rest of the hour
   if (!await limit(env.DB, 'aibad:' + await sha(ip), AI_BAD_PER_HOUR, 3600e3)) return fail(429, 'Too many attempts. Please try later.');
   const auth = req.headers.get('authorization') || '', token = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
-  if (!env.MAGPYE_AI_KEY || !token || !sameStr(await sha(token), await sha(env.MAGPYE_AI_KEY))) { await aiLog(env, false, 'wrong or missing key'); return fail(401, 'unauthorized'); }
+  // two ways in: Muse's long-term key, or a 1-hour pass a bot got with the owner's rotating code (/api/ai-access)
+  let who = null;
+  if (token && env.MAGPYE_AI_KEY && sameStr(await sha(token), await sha(env.MAGPYE_AI_KEY))) who = { source: 'muse', by: 'Muse' };
+  else if (token && token.length >= 20) { const ps = await readDoc(env, 'aipass/' + await sha(token)); if (ps && ps.exp > Date.now()) who = { source: 'pass', by: 'AI helper' + (ps.name ? ': ' + ps.name : '') }; }
+  if (!who) { await aiLog(env, false, 'wrong, missing or expired key'); return fail(401, 'unauthorized'); }
   // a good key: give back the failed-attempt allowance
   await env.DB.prepare('DELETE FROM rate_limits WHERE key=?1').bind('aibad:' + await sha(ip)).run();
   if (!await limit(env.DB, 'ai:sub', AI_PER_HOUR, 3600e3)) { await aiLog(env, false, 'over the hourly limit'); return fail(429, 'Too many submissions this hour. Please try later.'); }
@@ -681,7 +685,6 @@ export async function aiSubmit(req, env) {
   let e; try { e = JSON.parse(raw); } catch { e = null; }
   const bad = async why => { await aiLog(env, false, why, { title: str(e && e.title, 160) }); return fail(400, why); };
   if (!e || typeof e !== 'object' || Array.isArray(e)) return bad('The body must be JSON.');
-  if (e.source !== 'muse') return bad('source must be "muse".');
   const title = str(e.title, 160).trim(), text = str(e.body_markdown, 20000).trim();
   if (!title || !text) return bad('title and body_markdown are required.');
   const photos = e.photos == null ? [] : e.photos;
@@ -706,11 +709,64 @@ export async function aiSubmit(req, env) {
     await env.DB.prepare('INSERT INTO files(id,owner,type,data,created_at) VALUES(?1,?2,?3,?4,?5)').bind(fid, AI_PEND + id, pic.type, pic.buf, now).run();
     saved.push({ url: '/api/file/' + fid, name: pic.name, caption: pic.caption });
   }
-  const rec = { status: 'pending', source: 'muse', title, place: str(e.place_name, 160), cat: str(e.category, 30), lat, lng,
-    summary: str(e.summary, 600), text, photos: saved, by: str(e.submitted_by || 'Muse', 80), sent: str(e.submitted_at, 40), t: now };
+  const rec = { status: 'pending', source: who.source, title, place: str(e.place_name, 160), cat: str(e.category, 30), lat, lng,
+    summary: str(e.summary, 600), text, photos: saved, by: who.source === 'muse' ? str(e.submitted_by || 'Muse', 80) : who.by, sent: str(e.submitted_at, 40), t: now };
   await putDoc(env, 'aisub/' + id, JSON.stringify(rec), false, 'muse');
   await aiLog(env, true, 'saved for review', { id, title });
   return json({ ok: true, id, status: 'pending' }, 202);
+}
+
+// ---------- one-time access codes for AI helpers ----------
+// The main admin turns codes on in the admin panel. A 6-digit code shows there and changes every 30 seconds.
+// A bot sends the current code to POST /api/ai-access and gets a pass that works for 1 hour, only for sending
+// entries to /api/ai-submissions (they still wait for review). Each code works once. The admin can end every
+// pass at once. The secret and the passes live in aisec/site and aipass/<hash>, which are never sent to browsers.
+const AI_CODE_WIN = 30e3, AI_PASS_MS = 3600e3, AI_CODE_ON_MS = 15 * 60e3;
+async function aiSecret(env) {
+  let s = await readDoc(env, 'aisec/site');
+  if (!s || !s.secret) { s = { secret: rand(32), until: 0, used: 0 }; await putDoc(env, 'aisec/site', JSON.stringify(s), false, 'server'); }
+  return s;
+}
+export async function aiCodeFor(secret, win) {
+  const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const b = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode('aicode:' + win)));
+  return String((((b[0] << 24) >>> 0) + (b[1] << 16) + (b[2] << 8) + b[3]) % 1e6).padStart(6, '0');
+}
+async function aiPasses(env) {
+  const { results = [] } = await env.DB.prepare("SELECT path, data FROM docs WHERE coll='aipass' AND del=0").all();
+  return results.map(r => ({ id: r.path.slice(7, 19), ...JSON.parse(r.data) })).filter(p => p.exp > Date.now()).map(p => ({ id: p.id, name: p.name || '', exp: p.exp, t: p.t }));
+}
+// main admin only: turn codes on (for 15 minutes), read the current code, or turn everything off
+export async function aiAccessAdmin(env, me, op) {
+  if (!me || !me.owner) return fail(403, 'Only the main admin can give AI helpers access.');
+  const s = await aiSecret(env), now = Date.now();
+  if (op === 'off') {
+    await putDoc(env, 'aisec/site', JSON.stringify({ ...s, until: 0 }), false, me.id);
+    await env.DB.prepare("DELETE FROM docs WHERE coll='aipass'").run();
+    return json({ ok: true, on: false, passes: [] });
+  }
+  if (op === 'on') { s.until = now + AI_CODE_ON_MS; await putDoc(env, 'aisec/site', JSON.stringify(s), false, me.id); }
+  const on = s.until > now, win = Math.floor(now / AI_CODE_WIN);
+  return json({ ok: true, on, until: s.until, code: on ? await aiCodeFor(s.secret, win) : '', secondsLeft: Math.ceil(((win + 1) * AI_CODE_WIN - now) / 1000), passes: await aiPasses(env) });
+}
+// a bot swaps the current code for a 1-hour pass
+export async function aiAccess(req, env) {
+  const ip = await sha(req.headers.get('cf-connecting-ip') || 'unknown');
+  if (!await limit(env.DB, 'aicode:' + ip, 10, 3600e3) || !await limit(env.DB, 'aicode', 30, 3600e3)) return fail(429, 'Too many attempts. Please try later.');
+  const body = await req.json().catch(() => ({})), code = String(body.code || '').replace(/\s+/g, ''), now = Date.now();
+  const s = await readDoc(env, 'aisec/site');
+  const win = Math.floor(now / AI_CODE_WIN);
+  let okWin = 0;
+  if (s && s.secret && s.until > now && /^\d{6}$/.test(code)) {
+    // the current code, or the one just before it (so a code read at the last second still works)
+    for (const w of [win, win - 1]) if (w > (s.used || 0) && sameStr(await aiCodeFor(s.secret, w), code)) { okWin = w; break; }
+  }
+  if (!okWin) { await aiLog(env, false, 'wrong or old access code'); return fail(401, 'That code is wrong or has expired. Ask for a new one.'); }
+  await putDoc(env, 'aisec/site', JSON.stringify({ ...s, used: okWin }), false, 'server');
+  const token = rand(32), exp = now + AI_PASS_MS, name = str(body.name, 40).replace(/[^A-Za-z0-9 ._-]/g, '');
+  await putDoc(env, 'aipass/' + await sha(token), JSON.stringify({ exp, name, t: now }), false, 'server');
+  await aiLog(env, true, 'access code used: 1-hour pass given', { title: name });
+  return json({ ok: true, token, expires: new Date(exp).toISOString(), send_to: '/api/ai-submissions', note: 'Send entries with the header "Authorization: Bearer <token>". Everything waits for review.' });
 }
 
 // Staff approve (publish to the map) or reject (delete) a Muse entry. Muse can't do this: it has no staff sign-in.
@@ -1497,7 +1553,7 @@ export async function handleApi(req, env, ctx) {
   if (!env.DB) return fail(503, 'The database isn\'t connected yet.');
   let net = null;
   try {
-    if (!(method === 'GET' && /^\/api\/(file|feed|photos)\//.test(p)) && p !== '/api/stripe/webhook' && p !== '/api/social/tick' && p !== '/api/ai-submissions' && p !== '/api/hit' && !p.startsWith('/api/tccn/')) net = await netOf(req, env);
+    if (!(method === 'GET' && /^\/api\/(file|feed|photos)\//.test(p)) && p !== '/api/stripe/webhook' && p !== '/api/social/tick' && p !== '/api/ai-submissions' && p !== '/api/ai-access' && p !== '/api/hit' && !p.startsWith('/api/tccn/')) net = await netOf(req, env);
     const res = await route(req, env, url, p, method, net, ctx);
     if (net && net.newDev && !res.headers.has('set-cookie')) res.headers.append('set-cookie', `${DEVICE}=${net.dev}; Path=/; Max-Age=${DEVICE_MAX_AGE}; HttpOnly; Secure; SameSite=Lax`);
     return res;
@@ -1512,6 +1568,7 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'GET' && p === '/api/remind/off') return remindOff(env, url);
     if (method === 'GET' && p.startsWith('/api/file/')) return getFile(req, env, p.slice(10));
     if (method === 'POST' && p === '/api/ai-submissions') return aiSubmit(req, env);
+    if (method === 'POST' && p === '/api/ai-access') return aiAccess(req, env);
     if (method === 'GET' && p === '/api/events') return listEvents(req, env, url);
     if (method === 'GET' && p.startsWith('/api/feed/')) return feed(env, p.slice(10));
     if (method === 'GET' && p.startsWith('/api/photos/')) { let id = ''; try { id = decodeURIComponent(p.slice(12)); } catch { id = ''; } return placePhotos(env, id); }
@@ -1555,6 +1612,9 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'POST' && p === '/api/auth/logout') return logout(req, env);
     if (method === 'POST' && p === '/api/publish') return publishOwn(env, me, body);
     if (method === 'POST' && p === '/api/ai-submissions/decide') return aiDecide(env, me, body);
+    if (method === 'GET' && p === '/api/ai-access/code') return aiAccessAdmin(env, me, 'read');
+    if (method === 'POST' && p === '/api/ai-access/on') return aiAccessAdmin(env, me, 'on');
+    if (method === 'POST' && p === '/api/ai-access/off') return aiAccessAdmin(env, me, 'off');
     if (method === 'POST' && p === '/api/feedback') return feedbackSend(req, env, body);
     if (method === 'POST' && p === '/api/job/feedback-ask') return feedbackAsk(env, me, body);
     if (method === 'POST' && p === '/api/promo/use') return promoUse(env, me, body);

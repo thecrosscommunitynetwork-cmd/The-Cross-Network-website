@@ -72,3 +72,16 @@ Content-Type: application/json
 - Photos are checked to be real photos with nothing hidden inside, and camera/GPS details are removed from JPEGs.
 - Waiting photos are private: only signed-in staff can open them until the entry is approved.
 - Wrong keys are refused without saying why. After 30 failed attempts in an hour from one network, that network is refused for the rest of the hour.
+
+## One-hour access for other AI helpers (access codes)
+
+For a bot that isn't Muse, the main admin can give short access without sharing any key:
+
+1. Admin → **Review** → **🔑 AI helper access code** → **Turn on codes for 15 minutes**. Only the main admin sees this.
+2. A 6-digit code shows. It changes every 30 seconds and each code works **once**. Codes switch off by themselves after 15 minutes.
+3. The bot sends it: `POST https://themagpyemap.co.uk/api/ai-access` with JSON `{"code":"123456","name":"Helper bot"}`.
+   It gets `{"token": "...", "expires": "..."}`: a pass that works for **1 hour**.
+4. The bot sends entries exactly as above, with `Authorization: Bearer <token>`. They wait under **🤖 From Muse and AI helpers**, credited "AI helper: <name>".
+5. **End all AI access now** stops codes and every pass straight away.
+
+Wrong codes are refused (10 tries an hour per network, 30 an hour in total).
