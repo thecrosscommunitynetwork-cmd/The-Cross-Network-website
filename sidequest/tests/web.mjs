@@ -310,6 +310,16 @@ try {
       await (await quokka.$('[data-dupdel]')).click(); await (await quokka.$('[data-dupdel]')).click(); await a.waitForTimeout(1500);
       log('dupes-delete-one', !(await a.textContent('#dupList')).includes('Quokka Test Cross'));
       log('social-card-shows-week', (await a.$$('#socList .socp')).length === 2 && /Not approved/.test(await a.textContent('#socState')) && /thecrosscommunitynetwork/.test(await a.textContent('#socCard')));
+      {
+        const secs = await a.$$eval('#v-admin .asec .asect', b => b.map(x => x.textContent.trim()));
+        await a.click('#v-admin .asec:nth-of-type(2) .asect'); await a.waitForTimeout(200);
+        const shut = await a.$eval('#v-admin .asec:nth-of-type(2)', e => e.classList.contains('shut') && getComputedStyle(e.querySelector('.asecb')).display === 'none');
+        await a.click('#v-admin [data-asall="0"]'); await a.waitForTimeout(300);
+        const allShut = await a.$$eval('#v-admin .asec', e => e.every(x => x.classList.contains('shut')));
+        await a.click('#v-admin [data-asall="1"]'); await a.waitForTimeout(300);
+        const allOpen = await a.$$eval('#v-admin .asec', e => e.every(x => !x.classList.contains('shut'))) && await a.isVisible('#socList');
+        log('admin-sections-open-close', secs.length === 5 && /To do today/.test(secs[0]) && shut && allShut && allOpen, secs.join(' | '));
+      }
       { const pf = await a.textContent('#socPerf'); log('social-results-panel', /Reels did best/.test(pf) && /Haigh tunnel/.test(pf) && /#LocalHistory/.test(pf) && /More canal Reels/.test(pf), pf.slice(0, 120)); }
       log('social-notice-shows', /Posted on Instagram: Earlier post/.test(await a.textContent('#socNotes')) && await a.isVisible('#socNew'));
       await a.fill('[data-sp="w1a"] [data-sf="igt"]', 'Changed words'); await a.click('#socCard h3'); await a.waitForTimeout(700);
