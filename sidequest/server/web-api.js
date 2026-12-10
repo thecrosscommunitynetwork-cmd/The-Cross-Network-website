@@ -67,6 +67,10 @@ const RULES = {
   sperf: ['admin', 'admin'],
   // sidea/<id>: a tagline staff want remixed, and the versions the hourly job writes back (marketing/remix.mjs)
   sidea: ['admin', 'admin'],
+  // aisub/<id>: finished heritage entries sent by Muse (Carina's assistant) through /api/ai-submissions. They wait
+  // here until staff approve or reject them on the Review page; their photos stay private until then.
+  // ailog/<id>: every accepted or refused attempt to send one. Only the server writes either.
+  aisub: ['admin', 'owner'], ailog: ['admin', 'owner'],
 };
 const RANK = { view: 0, interact: 1, granted: 1.5, admin: 2, owner: 3 };
 const PATH_RE = /^([a-z]+)\/([A-Za-z0-9_.-]{1,100})$/;
@@ -633,15 +637,110 @@ async function uploadVideo(req, env, me, type) {
   return json({ ok: true, id: fid, url: '/api/file/' + fid });
 }
 
-async function getFile(env, id) {
-  const row = /^f[A-Za-z0-9]{10,20}$/.test(id) && await env.DB.prepare('SELECT type, data FROM files WHERE id=?1').bind(id).first();
+async function getFile(req, env, id) {
+  const row = /^f[A-Za-z0-9]{10,20}$/.test(id) && await env.DB.prepare('SELECT type, data, owner FROM files WHERE id=?1').bind(id).first();
   if (!row) return new Response('Not found', { status: 404 });
+  // photos sent by Muse are private until staff approve the entry: only staff can see them meanwhile
+  if (String(row.owner).startsWith(AI_PEND)) {
+    const me = await whoAmI(req, env);
+    if (!me || !me.admin) return new Response('Not found', { status: 404 });
+    return new Response(row.data, { headers: { 'content-type': row.type, 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff' } });
+  }
   // Larger media (our social Reels) is stored in pieces: "<id>.001", "<id>.002"… after the first row.
   const { results: rest = [] } = row.type.startsWith('video/') ? await env.DB.prepare("SELECT data FROM files WHERE id > ?1 || '.' AND id < ?1 || '/' ORDER BY id").bind(id).all() : {};
   const parts = [row.data, ...rest.map(r => r.data)].map(d => new Uint8Array(d));
   const all = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
   parts.reduce((at, p) => (all.set(p, at), at + p.length), 0);
   return new Response(all, { headers: { 'content-type': row.type, 'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' } });
+}
+
+// ---------- AI submissions: Muse sends finished heritage entries for staff to review ----------
+// POST /api/ai-submissions with "Authorization: Bearer <MAGPYE_AI_KEY>" and the JSON described in
+// docs/AI-SUBMISSIONS.md. Nothing is ever published here: the entry waits in aisub/<id> and its photos are
+// stored privately (owner "aipend:<id>") until staff approve it on the Review page (/api/ai-submissions/decide).
+export const AI_PEND = 'aipend:';
+const AI_MAX_BODY = 10 * 1024 * 1024, AI_MAX_PHOTOS = 10, AI_PER_HOUR = 20, AI_BAD_PER_HOUR = 30;
+const AI_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+const AI_ID = /^ai[A-Za-z0-9]{10,20}$/;
+async function aiLog(env, ok, why, extra = {}) {
+  try { await putDoc(env, 'ailog/' + Date.now() + rand(3).replace(/[-_]/g, 'x'), JSON.stringify({ t: Date.now(), ok, why: str(why, 200), ...extra }), false, 'muse'); } catch (e) { await logErr(env, 'ai-log', e && e.message); }
+}
+const aiNum = (v, lo, hi) => typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= hi ? v : null;
+export async function aiSubmit(req, env) {
+  const ip = req.headers.get('cf-connecting-ip') || 'unknown';
+  // too many failed attempts from one network: stop answering it for the rest of the hour
+  if (!await limit(env.DB, 'aibad:' + await sha(ip), AI_BAD_PER_HOUR, 3600e3)) return fail(429, 'Too many attempts. Please try later.');
+  const auth = req.headers.get('authorization') || '', token = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
+  if (!env.MAGPYE_AI_KEY || !token || !sameStr(await sha(token), await sha(env.MAGPYE_AI_KEY))) { await aiLog(env, false, 'wrong or missing key'); return fail(401, 'unauthorized'); }
+  // a good key: give back the failed-attempt allowance
+  await env.DB.prepare('DELETE FROM rate_limits WHERE key=?1').bind('aibad:' + await sha(ip)).run();
+  if (!await limit(env.DB, 'ai:sub', AI_PER_HOUR, 3600e3)) { await aiLog(env, false, 'over the hourly limit'); return fail(429, 'Too many submissions this hour. Please try later.'); }
+  if (+(req.headers.get('content-length') || 0) > AI_MAX_BODY) { await aiLog(env, false, 'too big'); return fail(413, 'The entry is over 10 MB.'); }
+  const raw = await req.text();
+  if (raw.length > AI_MAX_BODY) { await aiLog(env, false, 'too big'); return fail(413, 'The entry is over 10 MB.'); }
+  let e; try { e = JSON.parse(raw); } catch { e = null; }
+  const bad = async why => { await aiLog(env, false, why, { title: str(e && e.title, 160) }); return fail(400, why); };
+  if (!e || typeof e !== 'object' || Array.isArray(e)) return bad('The body must be JSON.');
+  if (e.source !== 'muse') return bad('source must be "muse".');
+  const title = str(e.title, 160).trim(), text = str(e.body_markdown, 20000).trim();
+  if (!title || !text) return bad('title and body_markdown are required.');
+  const photos = e.photos == null ? [] : e.photos;
+  if (!Array.isArray(photos)) return bad('photos must be a list.');
+  if (photos.length > AI_MAX_PHOTOS) return bad('Too many photos (max 10).');
+  const lat = aiNum(e.latitude, 49, 61), lng = aiNum(e.longitude, -9, 2);
+  // check every photo before keeping anything
+  const pics = [];
+  for (const [i, ph] of photos.entries()) {
+    const type = String(ph && ph.content_type || ''), ext = AI_TYPES[type];
+    if (!ext) return bad('Photo ' + (i + 1) + ': only JPEG, PNG or WebP photos are accepted.');
+    let buf; try { const bin = atob(String(ph.data_base64 || '').replace(/\s+/g, '')); buf = new Uint8Array(bin.length); for (let j = 0; j < bin.length; j++) buf[j] = bin.charCodeAt(j); } catch { return bad('Photo ' + (i + 1) + ': data_base64 is not valid base64.'); }
+    if (!buf.length) return bad('Photo ' + (i + 1) + ' is empty.');
+    if (buf.length > MAX_FILE) return bad('Photo ' + (i + 1) + ' is over 2 MB. Please send a smaller copy.');
+    const scan = scanImage(type, buf);
+    if (scan) return bad('Photo ' + (i + 1) + ': ' + scan.why + '.');
+    pics.push({ type, buf: type === 'image/jpeg' ? stripJpegMeta(buf) : buf, name: str(ph.filename, 120).replace(/[^A-Za-z0-9._ -]/g, '') || 'photo-' + (i + 1) + '.' + ext, caption: str(ph.caption, 300) });
+  }
+  const id = 'ai' + rand(9).replace(/[-_]/g, 'x'), now = Date.now(), saved = [];
+  for (const pic of pics) {
+    const fid = 'f' + rand(12).replace(/[-_]/g, 'x');
+    await env.DB.prepare('INSERT INTO files(id,owner,type,data,created_at) VALUES(?1,?2,?3,?4,?5)').bind(fid, AI_PEND + id, pic.type, pic.buf, now).run();
+    saved.push({ url: '/api/file/' + fid, name: pic.name, caption: pic.caption });
+  }
+  const rec = { status: 'pending', source: 'muse', title, place: str(e.place_name, 160), cat: str(e.category, 30), lat, lng,
+    summary: str(e.summary, 600), text, photos: saved, by: str(e.submitted_by || 'Muse', 80), sent: str(e.submitted_at, 40), t: now };
+  await putDoc(env, 'aisub/' + id, JSON.stringify(rec), false, 'muse');
+  await aiLog(env, true, 'saved for review', { id, title });
+  return json({ ok: true, id, status: 'pending' }, 202);
+}
+
+// Staff approve (publish to the map) or reject (delete) a Muse entry. Muse can't do this: it has no staff sign-in.
+const AI_CATS = ['heritage', 'nature', 'museum', 'community', 'memorial', 'mining', 'art', 'views', 'camp', 'gems'];
+// turn the Markdown into plain paragraphs for the place page (the page shows text, never HTML)
+export const aiParas = md => String(md).replace(/\r/g, '').split(/\n\s*\n/).map(p => p.replace(/^#{1,6}\s+/gm, '').replace(/\*\*|__|`/g, '').replace(/^\s*[-*]\s+/gm, '• ').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean).slice(0, 30).map(p => p.slice(0, 2000));
+export async function aiDecide(env, me, body) {
+  if (!me || !me.admin) return fail(403, 'Only staff can review entries.');
+  const id = String(body.id || '');
+  if (!AI_ID.test(id)) return fail(400, 'That entry was not found.');
+  const s = await readDoc(env, 'aisub/' + id);
+  if (!s || s.status !== 'pending') return fail(409, 'That entry has already been reviewed.');
+  const who = str(me.email, 120), now = Date.now();
+  if (!body.ok) {
+    await env.DB.prepare('DELETE FROM files WHERE owner=?1').bind(AI_PEND + id).run();
+    await putDoc(env, 'aisub/' + id, JSON.stringify({ status: 'rejected', title: s.title, place: s.place, by: s.by, t: s.t, why: str(body.why, 200), decidedBy: who, decidedAt: now }), false, me.id);
+    return json({ ok: true, status: 'rejected' });
+  }
+  const lat = aiNum(+body.lat, 49, 61), lng = aiNum(+body.lng, -9, 2);
+  if (lat === null || lng === null) return fail(400, 'Set where the pin goes (latitude and longitude) before approving.');
+  const name = str(body.name || s.place || s.title, 80).trim() || 'Local place';
+  const cat = AI_CATS.includes(body.cat) ? body.cat : AI_CATS.includes(s.cat) ? s.cat : 'heritage';
+  const pics = (s.photos || []).map(p => p.url).filter(u => FILE_URL.test(u)), img = pics[0] || '', more = pics.slice(1);
+  // the photos become public now
+  await env.DB.prepare('UPDATE files SET owner=?2 WHERE owner=?1').bind(AI_PEND + id, 'muse').run();
+  const story = aiParas(s.text);
+  await putDoc(env, 'pois/' + id, JSON.stringify({ name, about: str(s.summary || story[0] || '', 600), addr: '', cat, lat, lng, img, more, story, by: 'Muse', hidden: false, t: now }), false, me.id);
+  if (img) await putDoc(env, 'posts/' + id, JSON.stringify({ kind: 'memory', place: 'c-' + id, comp: '', task: null, title: s.title, year: '', story: str(s.summary, 600), tags: [], by: 'Magpye Map', img, more, hash: '', lat, lng, t: now }), false, me.id);
+  await putDoc(env, 'aisub/' + id, JSON.stringify({ ...s, status: 'approved', placeId: 'c-' + id, decidedBy: who, decidedAt: now }), false, me.id);
+  return json({ ok: true, status: 'approved', place: 'c-' + id });
 }
 
 // ---------- news feed (16+): status updates, up to 4 photos, hashtags, comments ----------
@@ -1398,7 +1497,7 @@ export async function handleApi(req, env, ctx) {
   if (!env.DB) return fail(503, 'The database isn\'t connected yet.');
   let net = null;
   try {
-    if (!(method === 'GET' && /^\/api\/(file|feed|photos)\//.test(p)) && p !== '/api/stripe/webhook' && p !== '/api/social/tick' && p !== '/api/hit' && !p.startsWith('/api/tccn/')) net = await netOf(req, env);
+    if (!(method === 'GET' && /^\/api\/(file|feed|photos)\//.test(p)) && p !== '/api/stripe/webhook' && p !== '/api/social/tick' && p !== '/api/ai-submissions' && p !== '/api/hit' && !p.startsWith('/api/tccn/')) net = await netOf(req, env);
     const res = await route(req, env, url, p, method, net, ctx);
     if (net && net.newDev && !res.headers.has('set-cookie')) res.headers.append('set-cookie', `${DEVICE}=${net.dev}; Path=/; Max-Age=${DEVICE_MAX_AGE}; HttpOnly; Secure; SameSite=Lax`);
     return res;
@@ -1411,7 +1510,8 @@ async function route(req, env, url, p, method, net, ctx) {
   {
     if (method === 'GET' && p === '/api/auth/link') return authLink(env, url);
     if (method === 'GET' && p === '/api/remind/off') return remindOff(env, url);
-    if (method === 'GET' && p.startsWith('/api/file/')) return getFile(env, p.slice(10));
+    if (method === 'GET' && p.startsWith('/api/file/')) return getFile(req, env, p.slice(10));
+    if (method === 'POST' && p === '/api/ai-submissions') return aiSubmit(req, env);
     if (method === 'GET' && p === '/api/events') return listEvents(req, env, url);
     if (method === 'GET' && p.startsWith('/api/feed/')) return feed(env, p.slice(10));
     if (method === 'GET' && p.startsWith('/api/photos/')) { let id = ''; try { id = decodeURIComponent(p.slice(12)); } catch { id = ''; } return placePhotos(env, id); }
@@ -1454,6 +1554,7 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'POST' && p === '/api/auth/verify') return authVerify(env, body);
     if (method === 'POST' && p === '/api/auth/logout') return logout(req, env);
     if (method === 'POST' && p === '/api/publish') return publishOwn(env, me, body);
+    if (method === 'POST' && p === '/api/ai-submissions/decide') return aiDecide(env, me, body);
     if (method === 'POST' && p === '/api/feedback') return feedbackSend(req, env, body);
     if (method === 'POST' && p === '/api/job/feedback-ask') return feedbackAsk(env, me, body);
     if (method === 'POST' && p === '/api/promo/use') return promoUse(env, me, body);

@@ -298,7 +298,7 @@ input,select,textarea{font:16px "Plus Jakarta Sans",sans-serif;padding:10px 12px
 .rev{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
 @media(max-width:640px){.rev{grid-template-columns:1fr}}
 .rev img{width:100%;border-radius:12px}
-.porder{display:flex;flex-wrap:wrap;gap:8px}.po{position:relative;width:96px}.po img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:3px solid transparent}.po.main img{border-color:var(--acc)}
+.porder{display:flex;flex-wrap:wrap;gap:8px}.aigrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px}.aigrid label{display:flex;flex-direction:column;gap:4px;font-size:14px}.po{position:relative;width:96px}.po img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:3px solid transparent}.po.main img{border-color:var(--acc)}
 .pon{position:absolute;top:4px;left:4px;background:rgba(0,0,0,.65);color:#fff;font-size:.7rem;font-weight:700;padding:1px 6px;border-radius:999px}
 .pob{display:flex;justify-content:space-between;margin-top:4px}.pob button{width:30px;height:30px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:16px;line-height:1;cursor:pointer}.pob button[disabled]{opacity:.3;cursor:default}
 .rev img,.morepics img,#sheet .hero img,.cmimg img{cursor:zoom-in}
@@ -534,6 +534,9 @@ body.guest #pts{display:none}
   <h2 class="acat">🗳️ Waiting for review</h2>
   <div class="row" style="margin:12px 0"><label for="rFilter">Show</label><select id="rFilter" style="width:auto"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></div>
   <div id="queue"></div>
+  <h2 class="acat">🤖 From Muse <span class="pill pending" id="aiN">0</span></h2>
+  <p class="note">Heritage entries Carina's assistant Muse sends to the site. They stay hidden, photos too, until you approve them. Approving puts a pin on the map with the story and photos. Rejecting deletes the entry and its photos.</p>
+  <div id="aiQueue"></div>
   <h2 style="margin-top:28px">🏅 Points awarded to partners</h2><table><thead><tr><th>Partner</th><th>Email</th><th class="n">Jobs</th><th class="n">Points</th></tr></thead><tbody id="owed"></tbody></table>
   <p class="note" style="margin-top:16px">To correct a pin, centre the map on the right spot, open the place and press "Move pin here".</p>
 </div></section>
@@ -2118,7 +2121,7 @@ function locWarn(p){return locUnsure(p)?'<div class="locwarn" role="note"><b>⚠
 // and legends, optional) and w (the title of a Wikipedia article for further reading, checked to exist).
 let LORE=null,loreReq=null;
 function loadLore(){if(LORE)return Promise.resolve(LORE);if(!loreReq)loreReq=fetch('/lore.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{LORE=j&&typeof j==='object'&&!Array.isArray(j)?j:{};return LORE});return loreReq}
-const loreOf=p=>{const l=p&&LORE&&Object.prototype.hasOwnProperty.call(LORE,p.id)?LORE[p.id]:null;if(!l||typeof l!=='object')return null;const arr=x=>Array.isArray(x)?x.filter(t=>typeof t==='string'&&t.trim()).slice(0,6):[];const h=arr(l.h),f=arr(l.f);return h.length||f.length?{h,f,w:typeof l.w==='string'&&l.w.length<120?l.w:''}:null};
+const loreOf=p=>{const l=p&&LORE&&Object.prototype.hasOwnProperty.call(LORE,p.id)?LORE[p.id]:null;if((!l||typeof l!=='object')&&p&&Array.isArray(p.story)&&p.story.length)return {h:p.story,f:[],w:''};if(!l||typeof l!=='object')return null;const arr=x=>Array.isArray(x)?x.filter(t=>typeof t==='string'&&t.trim()).slice(0,6):[];const h=arr(l.h),f=arr(l.f);return h.length||f.length?{h,f,w:typeof l.w==='string'&&l.w.length<120?l.w:''}:null};
 const wikiUrl=t=>'https://en.wikipedia.org/wiki/'+encodeURIComponent(t.replace(/ /g,'_'));
 function loreHtml(p){const l=loreOf(p);if(!l)return '';
   return (l.h.length?'<section class="lorebox"><h3>📜 History</h3>'+l.h.map(t=>'<p>'+esc(t)+'</p>').join('')+'</section>':'')+
@@ -3562,6 +3565,34 @@ async function socAll(ok){const list=Object.values(spost).filter(p=>p.week===soc
 // each with a different feeling and a picture from the map, into sidea/<id>. "Use in a post" fills the caption of
 // "Your own photo or video post" below.
 let sidea={},rxUse=null;
+// Entries sent by Muse (aisub/<id>): staff check them here and approve (pin on the map) or reject (deleted).
+let aisub={};
+const aiPend=()=>Object.values(aisub).filter(x=>x&&x.status==='pending').sort((a,b)=>b.t-a.t);
+function renderAi(){const box=$('aiQueue');if(!box)return;const pend=aiPend(),done=Object.values(aisub).filter(x=>x&&x.status!=='pending').sort((a,b)=>(b.decidedAt||0)-(a.decidedAt||0)).slice(0,10);
+  $('aiN').textContent=pend.length;
+  const cats=['heritage','memorial','mining','museum','art','nature','views','gems','camp','community'];
+  box.innerHTML=(pend.length?pend.map(x=>{const k=esc(x.id),ph=Array.isArray(x.photos)?x.photos:[];
+    return '<div class="rev aisub" data-ai="'+k+'"><div><h3>'+esc(x.title)+'</h3><p class="note">'+esc(x.place||'No place named')+' · sent by '+esc(x.by||'Muse')+' · '+esc(new Date(x.t).toLocaleString('en-GB'))+'</p>'+
+      (x.summary?'<p><b>'+esc(x.summary)+'</b></p>':'')+'<details><summary>Read the full entry</summary><p style="white-space:pre-wrap">'+esc(x.text||'')+'</p></details>'+
+      (ph.length?'<div class="porder">'+ph.map((m,i)=>'<div class="po'+(i?'':' main')+'"><img src="'+esc(m.url)+'" alt="'+esc(m.caption||('Photo '+(i+1)))+'"><span class="pon">'+(i?i+1:'Main')+'</span></div>').join('')+'</div><p class="note">'+ph.map((m,i)=>(i+1)+'. '+esc(m.caption||m.name||'')).join('<br>')+'</p>':'<p class="note">No photos.</p>')+
+      '<div class="aigrid"><label>Place name on the map<input id="ain-'+k+'" maxlength="80" value="'+esc(x.place||x.title)+'"></label><label>Type of place<select id="aic-'+k+'">'+cats.map(c=>'<option value="'+c+'"'+((x.cat||'heritage')===c?' selected':'')+'>'+esc(CATS[c]?CATS[c].n:c)+'</option>').join('')+'</select></label>'+
+      '<label>Latitude<input id="aila-'+k+'" inputmode="decimal" value="'+(typeof x.lat==='number'?x.lat:'')+'" placeholder="e.g. 53.5456"></label><label>Longitude<input id="ailo-'+k+'" inputmode="decimal" value="'+(typeof x.lng==='number'?x.lng:'')+'" placeholder="e.g. -2.6329"></label></div>'+
+      '<div class="row" style="margin-top:6px"><button class="btn sm ghost" data-aictr="'+k+'">Use the map centre</button><a class="note" id="aiosm-'+k+'" href="'+esc(typeof x.lat==='number'?'https://www.openstreetmap.org/?mlat='+x.lat+'&mlon='+x.lng+'#map=18/'+x.lat+'/'+x.lng:'https://www.openstreetmap.org/search?query='+encodeURIComponent(x.place||x.title))+'" target="_blank" rel="noopener">Check on OpenStreetMap</a></div>'+
+      '<label class="tick" style="margin-top:8px"><input type="checkbox" id="aiok-'+k+'"> I\'ve checked: the facts look right, the photos can be used, and the pin is in the right place.</label>'+
+      '<div class="row" style="margin-top:10px"><button class="btn sm" data-aiyes="'+k+'">Approve</button><select id="aiwhy-'+k+'" style="width:auto" aria-label="Reason"><option>Not accurate</option><option>Duplicate</option><option>Photos can\'t be used</option><option>Not suitable for the map</option></select><button class="btn sm ghost" data-aino="'+k+'">Reject</button></div><p class="msg" id="aim-'+k+'"></p></div></div>'}).join(''):'<p class="note">Nothing waiting from Muse.</p>')+
+    (done.length?'<details style="margin-top:10px"><summary>Recently reviewed</summary><ul class="note">'+done.map(x=>'<li>'+esc(x.title)+': <b>'+esc(x.status)+'</b> by '+esc(x.decidedBy||'staff')+(x.decidedAt?' on '+esc(new Date(x.decidedAt).toLocaleString('en-GB')):'')+(x.why?' ('+esc(x.why)+')':'')+'</li>').join('')+'</ul></details>':'')}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-aictr],[data-aiyes],[data-aino]');if(!b||!isAdmin)return;e.preventDefault();
+  const k=b.dataset.aictr||b.dataset.aiyes||b.dataset.aino,m=$('aim-'+k);
+  if(b.dataset.aictr){$('aila-'+k).value=(+ilat(cy)).toFixed(6);$('ailo-'+k).value=(+ilng(cx)).toFixed(6);m.textContent='Pin set to the centre of the map. Check it on OpenStreetMap.';m.className='msg ok';return}
+  const yes=!!b.dataset.aiyes;
+  if(yes&&!$('aiok-'+k).checked){m.textContent='Tick the box to confirm you\'ve checked.';m.className='msg bad';return}
+  const body=yes?{id:k,ok:true,name:$('ain-'+k).value.trim(),cat:$('aic-'+k).value,lat:parseFloat($('aila-'+k).value),lng:parseFloat($('ailo-'+k).value)}:{id:k,ok:false,why:$('aiwhy-'+k).value};
+  if(yes&&!(isFinite(body.lat)&&isFinite(body.lng))){m.textContent='Set where the pin goes first: type the latitude and longitude, or press "Use the map centre".';m.className='msg bad';return}
+  if(!yes&&!confirm('Reject this entry? It and its photos will be deleted.'))return;
+  b.disabled=true;m.textContent='Saving…';m.className='msg';
+  try{const r=await fetch('/api/ai-submissions/decide',{method:'POST',credentials:'include',headers:{'content-type':'application/json','x-magpye':'1'},body:JSON.stringify(body)}),j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.ok)throw new Error(j.error||'error');m.textContent=yes?'Approved. It\'s on the map now.':'Rejected and deleted.';m.className='msg ok'}
+  catch(err){b.disabled=false;m.textContent='Couldn\'t save: '+(err.message||'error');m.className='msg bad'}});
 const RX_EMO={pride:'💪',nostalgia:'🕰️',curiosity:'🔎',belonging:'🤝',awe:'🌄',warmth:'💛',fun:'😄',urgency:'⏳',calm:'🌿',mystery:'👻',invitation:'👋',memory:'📸'};
 function renderRx(){const box=$('rxList');if(!box)return;const all=Object.values(sidea).sort((a,b)=>b.t-a.t);
   box.innerHTML=all.map(r=>'<div class="rxreq" data-tl="'+esc(r.id)+'"><p><b>“'+esc(r.text)+'”</b>'+(r.place?' <span class="note">· '+esc(r.place)+'</span>':'')+' <button class="btn sm ghost" type="button" data-rxdel>Remove</button></p>'
@@ -3749,7 +3780,7 @@ if(S.lyr&&typeof S.lyr==='object')Object.keys(layers).forEach(k=>{if(typeof S.ly
   if(isAdmin)db.collection('mem').limit(5000).onSnapshot(s=>{allMem={};docs(s).forEach(x=>allMem[x.id]=x);if(location.hash==='#members')renderMembers()},()=>{});
   if(isOwner)db.collection('prof').limit(5000).onSnapshot(s=>{allProf={};docs(s).forEach(x=>allProf[x.id]=x);if(location.hash==='#members')renderMembers()},()=>{});
   db.collection('posts').orderBy('t','desc').limit(POSTS_KEEP).onSnapshot(s=>{posts=docs(s).filter(o=>['memory','spotted','comp'].includes(o.kind));refresh()},()=>{});
-  db.collection('pois').limit(300).onSnapshot(s=>{poiRaw=Object.fromEntries(docs(s).map(d=>[d.id,d]));extra=docs(s).filter(p=>num(p.lat)&&num(p.lng)).map(p=>({id:'c-'+p.id,rid:p.id,name:String(p.name||'Local place'),about:String(p.about||''),addr:typeof p.addr==='string'?p.addr:'',lat:p.lat,lng:p.lng,img:p.img,cat:CATS[p.cat]&&p.cat!=='quest'?p.cat:'community',il:ILLOS.includes(p.il)?p.il:'park',hidden:p.hidden===true}));refresh()},()=>{});
+  db.collection('pois').limit(300).onSnapshot(s=>{poiRaw=Object.fromEntries(docs(s).map(d=>[d.id,d]));extra=docs(s).filter(p=>num(p.lat)&&num(p.lng)).map(p=>({id:'c-'+p.id,rid:p.id,name:String(p.name||'Local place'),about:String(p.about||''),addr:typeof p.addr==='string'?p.addr:'',lat:p.lat,lng:p.lng,img:p.img,cat:CATS[p.cat]&&p.cat!=='quest'?p.cat:'community',il:ILLOS.includes(p.il)?p.il:'park',story:Array.isArray(p.story)?p.story.filter(t=>typeof t==='string'&&t.trim()).slice(0,30):[],hidden:p.hidden===true}));refresh()},()=>{});
   db.doc('content/site').onSnapshot(d=>{CONTENT=d.exists?d.data():{};applyContent();if(location.hash==='#heritage')renderHeritage()},()=>{});
   db.collection('comps').limit(100).onSnapshot(s=>{comps=docs(s);refresh()},()=>{});
   db.collection('jobs').limit(200).onSnapshot(s=>{jobs=docs(s);refresh()},()=>{});
@@ -3779,7 +3810,7 @@ if(S.lyr&&typeof S.lyr==='object')Object.keys(layers).forEach(k=>{if(typeof S.ly
   if(isAdmin){db.collection('need').limit(3000).onSnapshot(s=>{needs={};docs(s).forEach(x=>needs[x.id]=x);if(location.hash==='#insights')renderInsights()},()=>{});db.doc('content/network').onSnapshot(d=>{if(netDirty)return;netDoc=d.exists?d.data():null;if(netDoc&&Array.isArray(netDoc.sites)&&netDoc.sites.length){NETS=netDoc.sites;netGot=true}renderNetEd();netFetch()},()=>{});db.doc('inset/site').onSnapshot(d=>{inSet=d.exists?d.data():{};renderInSet()},()=>{});db.collection('intel').limit(5000).onSnapshot(s=>{intel={};docs(s).forEach(x=>intel[x.id]=x);if(location.hash==='#insights'&&!document.activeElement?.closest?.('#rgForm'))renderInsights()},()=>{})}
   if(isAdmin)db.collection('fback').limit(2000).onSnapshot(s=>{fbacks={};docs(s).forEach(x=>fbacks[x.id]=x);renderPaid();if(location.hash==='#members')renderMembers()},()=>{});
   if(isAdmin)db.doc('content/dupes').onSnapshot(d=>{const o=d.exists&&d.data().ok;dupOk=o&&typeof o==='object'?o:{};dupSoon()},()=>{});
-  if(isAdmin){db.collection('spost').limit(2000).onSnapshot(s=>{spost={};docs(s).forEach(x=>spost[x.id]=x);renderSoc()},()=>{});db.collection('snote').limit(500).onSnapshot(s=>{snote={};docs(s).forEach(x=>snote[x.id]=x);renderSoc()},()=>{});db.collection('smedia').limit(1000).onSnapshot(s=>{smedia={};docs(s).forEach(x=>smedia[x.id]=x);renderSm()},()=>{});db.collection('sperf').limit(60).onSnapshot(s=>{sperf={};docs(s).forEach(x=>sperf[x.id]=x);renderPerf()},()=>{});db.collection('sidea').limit(200).onSnapshot(s=>{sidea={};docs(s).forEach(x=>sidea[x.id]=x);renderRx()},()=>{})}
+  if(isAdmin){db.collection('spost').limit(2000).onSnapshot(s=>{spost={};docs(s).forEach(x=>spost[x.id]=x);renderSoc()},()=>{});db.collection('snote').limit(500).onSnapshot(s=>{snote={};docs(s).forEach(x=>snote[x.id]=x);renderSoc()},()=>{});db.collection('smedia').limit(1000).onSnapshot(s=>{smedia={};docs(s).forEach(x=>smedia[x.id]=x);renderSm()},()=>{});db.collection('sperf').limit(60).onSnapshot(s=>{sperf={};docs(s).forEach(x=>sperf[x.id]=x);renderPerf()},()=>{});db.collection('aisub').limit(500).onSnapshot(s=>{aisub={};docs(s).forEach(x=>aisub[x.id]=x);renderAi()},()=>{});db.collection('sidea').limit(200).onSnapshot(s=>{sidea={};docs(s).forEach(x=>sidea[x.id]=x);renderRx()},()=>{})}
   if(isAdmin){db.collection('pjob').limit(2000).onSnapshot(s=>{pjobs={};docs(s).forEach(x=>pjobs[x.id]=x);renderPaid();if(location.hash==='#members')renderMembers()},()=>{});
     db.collection('hold').limit(5).onSnapshot(s=>{holdDoc=docs(s).find(x=>x.id==='site')||{};holdLoaded=true;renderPaid()},()=>{holdLoaded=true;renderPaid()})}
   if(isAdmin)db.collection('memb').limit(5000).onSnapshot(s=>{allMemb={};docs(s).forEach(x=>allMemb[x.id]=x);if(location.hash==='#members')renderMembers()},()=>{});

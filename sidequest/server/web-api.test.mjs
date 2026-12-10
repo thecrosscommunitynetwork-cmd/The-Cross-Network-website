@@ -1142,3 +1142,56 @@ test('weekly social posts: only approved posts go out, on time, and only to The 
   const t = await handleApi(new Request(ORIGIN + '/api/social/tick', { method: 'POST' }), env);
   assert.equal(t.status, 200);
 });
+
+test('Muse submissions: key needed, saved as pending with private photos, only staff approve or reject', async () => {
+  const { env, call, signIn } = setup();
+  env.MAGPYE_AI_KEY = 'k'.repeat(64);
+  const b64 = Buffer.from(Uint8Array.from(JPG)).toString('base64');
+  const entry = { source: 'muse', title: 'All Saints Church, Wigan', place_name: 'All Saints Church, Wigan', category: 'heritage', summary: 'The Bradshaigh tombs.', body_markdown: '# Heading\n\nFirst **bold** paragraph.\n\nSecond paragraph.', photos: [{ filename: 'a.jpg', caption: 'Tomb', data_base64: b64, content_type: 'image/jpeg' }] };
+  const send = (body, key = env.MAGPYE_AI_KEY) => call('POST', '/api/ai-submissions', { body, headers: { authorization: 'Bearer ' + key, origin: 'https://muse.example' } });
+  // no key, or the wrong key, is refused without saying why
+  assert.equal((await call('POST', '/api/ai-submissions', { body: entry, headers: { origin: 'https://muse.example' } })).status, 401);
+  assert.equal((await send(entry, 'wrong')).status, 401);
+  // bad entries are refused with a reason
+  assert.equal((await send({ ...entry, body_markdown: '' })).status, 400);
+  assert.equal((await send({ ...entry, photos: Array(11).fill(entry.photos[0]) })).status, 400);
+  assert.equal((await send({ ...entry, photos: [{ ...entry.photos[0], content_type: 'image/gif' }] })).status, 400);
+  assert.equal((await send({ ...entry, photos: [{ ...entry.photos[0], data_base64: Buffer.from('not a photo at all').toString('base64') }] })).status, 400);
+  // a good entry is saved as pending, never published
+  const ok = await send(entry);
+  assert.equal(ok.status, 202);
+  assert.equal(ok.j.status, 'pending');
+  const id = ok.j.id;
+  const boss = await signIn('boss@example.org'), member = await signIn('m@example.org');
+  const docs = (await call('GET', '/api/sync', { cookie: boss })).j.docs;
+  const sub = docs.find(d => d.p === 'aisub/' + id).d;
+  assert.equal(sub.status, 'pending');
+  assert.equal(sub.photos.length, 1);
+  assert.ok(!docs.some(d => d.p === 'pois/' + id), 'nothing goes on the map before approval');
+  assert.ok(docs.some(d => d.p.startsWith('ailog/') && d.d.ok === false), 'refused attempts are logged');
+  // members can't see the queue or the private photo; staff can
+  assert.ok(!(await call('GET', '/api/sync', { cookie: member })).j.docs.some(d => d.p.startsWith('aisub/')));
+  assert.equal((await call('GET', sub.photos[0].url)).status, 404);
+  assert.equal((await call('GET', sub.photos[0].url, { cookie: member })).status, 404);
+  assert.equal((await call('GET', sub.photos[0].url, { cookie: boss })).status, 200);
+  // members (and Muse, which has no sign-in) can't approve; approval needs a pin
+  assert.equal((await call('POST', '/api/ai-submissions/decide', { body: { id, ok: true, lat: 53.5456, lng: -2.6329 }, cookie: member })).status, 403);
+  assert.equal((await call('POST', '/api/ai-submissions/decide', { body: { id, ok: true }, cookie: boss })).status, 400);
+  const ap = await call('POST', '/api/ai-submissions/decide', { body: { id, ok: true, lat: 53.5456, lng: -2.6329, name: 'All Saints Church' }, cookie: boss });
+  assert.equal(ap.status, 200);
+  const after = (await call('GET', '/api/sync', { cookie: member })).j.docs;
+  const poi = after.find(d => d.p === 'pois/' + id).d;
+  assert.equal(poi.name, 'All Saints Church');
+  assert.deepEqual(poi.story, ['Heading', 'First bold paragraph.', 'Second paragraph.']);
+  assert.equal(poi.img, sub.photos[0].url);
+  assert.equal((await call('GET', sub.photos[0].url)).status, 200, 'photos are public once approved');
+  assert.equal((await call('POST', '/api/ai-submissions/decide', { body: { id, ok: false }, cookie: boss })).status, 409);
+  // rejecting deletes the photos
+  const two = await send({ ...entry, title: 'Second' });
+  const sub2 = (await call('GET', '/api/sync', { cookie: boss })).j.docs.find(d => d.p === 'aisub/' + two.j.id).d;
+  assert.equal((await call('POST', '/api/ai-submissions/decide', { body: { id: two.j.id, ok: false, why: 'Duplicate' }, cookie: boss })).status, 200);
+  assert.equal((await call('GET', sub2.photos[0].url, { cookie: boss })).status, 404);
+  const rej = (await call('GET', '/api/sync', { cookie: boss })).j.docs.find(d => d.p === 'aisub/' + two.j.id).d;
+  assert.equal(rej.status, 'rejected');
+  assert.equal(rej.text, undefined);
+});

@@ -338,6 +338,26 @@ try {
         log('tagline-remix-fills-post', /Do you remember your street/.test(await a.inputValue('#smIgT')) && await a.inputValue('#smPlace') === 'Wigan Pier');
         await a.click('#smCancel'); await a.waitForTimeout(200);
       }
+      {
+        // Muse sends an entry with its key; staff see it on the Review page and approve it onto the map
+        env.MAGPYE_AI_KEY = 'test-key-'.repeat(6);
+        const jpg = (await import('node:fs')).readFileSync(new URL('./photo.jpg', import.meta.url));
+        const small = jpg.length < 2 * 1024 * 1024 ? jpg.toString('base64') : '';
+        const sent = await realFetch(BASE + '/api/ai-submissions', { method: 'POST', headers: { authorization: 'Bearer ' + env.MAGPYE_AI_KEY, 'content-type': 'application/json' },
+          body: JSON.stringify({ source: 'muse', title: 'Orrell test entry', place_name: 'Orrell Post', category: 'heritage', summary: 'A test entry from Muse.', body_markdown: 'First paragraph.\n\nSecond paragraph.', photos: small ? [{ filename: 'p.jpg', caption: 'Test photo', data_base64: small, content_type: 'image/jpeg' }] : [] }) });
+        const sj = await sent.json();
+        const bad = await realFetch(BASE + '/api/ai-submissions', { method: 'POST', headers: { authorization: 'Bearer nope', 'content-type': 'application/json' }, body: '{}' });
+        await a.evaluate(() => { location.hash = '#review'; }); await a.reload(); await a.waitForTimeout(2500);
+        const q = await a.textContent('#aiQueue');
+        await a.fill('#aila-' + sj.id, '53.5302'); await a.fill('#ailo-' + sj.id, '-2.7071');
+        await a.click('[data-aiyes="' + sj.id + '"]'); await a.waitForTimeout(400);
+        const needTick = /Tick the box/.test(await a.textContent('#aim-' + sj.id));
+        await a.check('#aiok-' + sj.id); await a.click('[data-aiyes="' + sj.id + '"]'); await a.waitForTimeout(1500);
+        const docs = await a.evaluate(async () => (await (await fetch('/api/sync?since=0')).json()).docs);
+        const poi = docs.find(x => x.p === 'pois/' + sj.id);
+        log('muse-entry-review', sent.status === 202 && bad.status === 401 && /Orrell test entry/.test(q) && needTick && poi && poi.d.lat === 53.5302 && poi.d.story.length === 2 && docs.find(x => x.p === 'aisub/' + sj.id).d.status === 'approved' && /on the map now/.test(await a.textContent('#aim-' + sj.id)), sent.status + ' ' + q.slice(0, 80));
+        await a.evaluate(() => { location.hash = '#admin'; }); await a.waitForTimeout(800);
+      }
       { const pf = await a.textContent('#socPerf'); log('social-results-panel', /Reels did best/.test(pf) && /Haigh tunnel/.test(pf) && /#LocalHistory/.test(pf) && /More canal Reels/.test(pf), pf.slice(0, 120)); }
       log('social-notice-shows', /Posted on Instagram: Earlier post/.test(await a.textContent('#socNotes')) && await a.isVisible('#socNew'));
       await a.fill('[data-sp="w1a"] [data-sf="igt"]', 'Changed words'); await a.click('#socCard h3'); await a.waitForTimeout(700);
