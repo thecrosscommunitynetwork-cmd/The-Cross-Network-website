@@ -3186,9 +3186,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1796855940.1805358,
-    "seen": 1796856927.1650531,
-    "ast_hash": "5ce06e3fab1c3ba42846fbecace79557",
+    "mtime": 1796966700.1116476,
+    "seen": 1796966913.8757136,
+    "ast_hash": "2161c7f0d3e6c1fdee24e2e221bcc968",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {

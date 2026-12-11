@@ -4,7 +4,7 @@
   Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=()
   X-Frame-Options: DENY
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://utt.impactcdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://*.impactcdn.com https://*.impactradius-event.com https://*.impact.com https://*.sjv.io https://*.ojrq.net; font-src 'self'; connect-src 'self' https://*.impactcdn.com https://*.impactradius-event.com https://*.impact.com https://*.sjv.io https://*.ojrq.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-mpqMBGhhjmkpkw9eha7M9AW5RPgHd+iwH4w9DzocMYQ=' 'sha256-j1RUmmurS01YOZwhsocfXXwKEbzbbRoPZDR9E2CVqxY=' 'sha256-8CNdO/k+Hgs2Nbeh8EDch4Bau/2sCTjXD5cL6g0tvsw=' 'sha256-grJXqsc88hh5DTCLJ7QB7ztZSMW0s6nA2qJ098OaZAo=' 'sha256-OaKyu6plLF6YftY/Tzo5BhiBEe2KWLQQA3FpgiKoXJI=' https://utt.impactcdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://*.impactcdn.com https://*.impactradius-event.com https://*.impact.com https://*.sjv.io https://*.ojrq.net; font-src 'self'; connect-src 'self' https://*.impactcdn.com https://*.impactradius-event.com https://*.impact.com https://*.sjv.io https://*.ojrq.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable

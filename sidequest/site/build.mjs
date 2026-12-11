@@ -397,6 +397,16 @@ put('_redirects', `/map / 301\n/index.html / 301\n`);
 put('feedback/index.html', fs.readFileSync(new URL('./feedback.html', import.meta.url), 'utf8'));
 put('icon.svg', LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"'));
 
+// Anti-XSS: allow only the inline scripts we wrote ourselves. Each one is listed by its fingerprint (hash),
+// so any script an attacker manages to inject into a page will not run.
+{
+  const { createHash } = await import('node:crypto'), hashes = new Set();
+  for (const [f, s] of Object.entries(files)) if (f.endsWith('.html'))
+    for (const m of String(s).matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g))
+      if (!/ld\+json/.test(m[1])) hashes.add(`'sha256-${createHash('sha256').update(m[2], 'utf8').digest('base64')}'`);
+  if (!files['_headers'].includes("script-src 'self' 'unsafe-inline' ")) throw new Error('CSP: script-src not found');
+  files['_headers'] = files['_headers'].replace("script-src 'self' 'unsafe-inline' ", `script-src 'self' ${[...hashes].join(' ')} `);
+}
 fs.rmSync(OUT, { recursive: true, force: true });
 for (const [f, s] of Object.entries(files)) { const p = path.join(OUT, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); }
 fs.mkdirSync(path.join(OUT, 'fonts'), { recursive: true });
