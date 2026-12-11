@@ -74,6 +74,8 @@ const RULES = {
   aisub: ['admin', 'owner'], ailog: ['admin', 'owner'],
   // mlabel/<member>: a short label staff give an account (to tell apart accounts with the same name)
   mlabel: ['admin', 'admin'],
+  // site security: the 10-minute sweep's status, the lockdown switch and the security log (only staff can read; only the main admin can change)
+  secstat: ['admin', 'owner'], secev: ['admin', 'owner'],
 };
 const RANK = { view: 0, interact: 1, granted: 1.5, admin: 2, owner: 3 };
 const PATH_RE = /^([a-z]+)\/([A-Za-z0-9_.-]{1,100})$/;
@@ -158,6 +160,7 @@ async function sendMail(env, to, code, link) {
 async function authStart(req, env, body) {
   const email = String(body.email || '').trim().toLowerCase();
   if (!EMAIL_RE.test(email) || email.length > 200) return fail(400, 'Enter a valid email address.');
+  { const g = await emailGate(env, email, 'Magpye Map sign-in'); if (g) return g; }
   const ip = await sha(req.headers.get('cf-connecting-ip') || 'local');
   if (!await limit(env.DB, 'start:e:' + email, 5, 3600e3) || !await limit(env.DB, 'start:ip:' + ip, 20, 3600e3)) return fail(429, 'Too many sign-in emails. Please wait an hour and try again.');
   const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, '0'), token = rand(24);
@@ -187,6 +190,7 @@ async function checkCode(env, email, field, value) {
   if (!row || row.expires < Date.now() || row.tries >= MAX_TRIES) return 'expired';
   if (sameStr(row[field], value)) return 'ok';
   await env.DB.prepare('UPDATE login_codes SET tries=tries+1 WHERE email=?1').bind(email).run();
+  await secCount(env, 'badcode');
   return 'wrong';
 }
 
@@ -358,6 +362,7 @@ const safetyFail = (found, frozen) => fail(frozen ? 403 : 400, frozen
 // check something before it is saved: returns a refusal, or null to carry on
 async function safetyGate(env, me, where, found, sample) {
   if (!found) return null;
+  if (found.level !== 'review') await secEvent(env, 'photo', { where: String(where).slice(0, 40), why: String(found.why || '').slice(0, 120), uid: me && me.id });
   const frozen = await safetyReport(env, me, where, found, sample);
   return found.level === 'review' && !frozen ? null : safetyFail(found, frozen);
 }
@@ -1079,6 +1084,7 @@ async function tccnJoin(req, env, cors) {
   if (first.length < 2) return out(400, 'Please add your first name.');
   if (last.length < 2) return out(400, 'Please add your surname.');
   if (!EMAIL_RE.test(email) || email.length > 200) return out(400, 'Please add a valid email address.');
+  if (scanEmail(email)) { await emailGate(env, email, 'TCCN site'); return out(400, 'We can\'t accept that email address. Please use your normal personal or work email.'); }
   if (b.age16 !== true) return out(400, 'Please confirm you’re 16 or over.');
   if (b.agree !== true) return out(400, 'Please agree to the privacy policy to join.');
   const ip = await sha(req.headers.get('cf-connecting-ip') || 'local');
@@ -1126,6 +1132,7 @@ async function tccnSignin(req, env, cors) {
   const b = await req.json().catch(() => ({})), email = String(b.email || '').trim().toLowerCase();
   const out = (st, e) => json({ ok: false, error: e }, st, cors);
   if (!EMAIL_RE.test(email) || email.length > 200) return out(400, 'Please add a valid email address.');
+  if (scanEmail(email)) { await emailGate(env, email, 'TCCN site'); return out(400, 'We can\'t accept that email address. Please use your normal personal or work email.'); }
   const ip = await sha(req.headers.get('cf-connecting-ip') || 'local');
   if (!await limit(env.DB, 'start:e:' + email, 5, 3600e3) || !await limit(env.DB, 'tsign:ip:' + ip, 15, 3600e3)) return out(429, 'Too many tries. Please wait an hour and try again.');
   // anyone with a Magpye Map account counts: members, and staff accounts that never filled in the member sign-up
@@ -1189,6 +1196,7 @@ async function inviteSend(req, env, me, body) {
   } else {
     const email = String(body.email || '').trim().toLowerCase();
     if (!EMAIL_RE.test(email) || email.length > 200) return fail(400, 'Please add a valid email address.');
+    { const g = await emailGate(env, email, 'staff invite'); if (g) return g; }
     const u = await env.DB.prepare('SELECT id FROM users WHERE email=?1').bind(email).first();
     if (u && await readDoc(env, 'mem/' + u.id)) {
       const pf = (await readDoc(env, 'prof/' + u.id)) || {}, nm = str(pf.name || [pf.first, pf.last].filter(Boolean).join(' '), 80).trim();
@@ -1716,6 +1724,100 @@ export async function handleApi(req, env, ctx) {
     return fail(500, 'Something went wrong. Please try again.');
   }
 }
+// ---------- site security ----------
+// Every email is checked before we accept it, sensitive actions from outside the UK are logged (or blocked when the
+// main admin switches that on), and a sweep runs at most every 10 minutes (whenever the site is in use, and attacks are
+// requests too) to look for attacks. If it finds one, the gateway closes automatically: new sign-ups, uploads and AI
+// access stop until the main admin reopens it. Existing members and staff can still sign in, so nobody is locked out.
+export const SEC_SWEEP_MS = 600e3, SEC_LOCK_MS = 30 * 60e3;
+export const SEC_LIMITS = { foreign: 25, badcode: 40, blocked: 5 };
+const SEC_PATHS = /^\/api\/(auth\/(start|verify|link)|tccn\/(join|verify|signin|signin\/check)|invite\/accept|ai-access|ai-submissions|file|member\/remove|invite(\/delete)?)$/;
+const SEC_GATE = /^\/api\/(tccn\/join|invite\/accept|ai-access|ai-submissions|file)$/;
+const DISPOSABLE = /@(mailinator|guerrillamail|10minutemail|tempmail|temp-mail|yopmail|trashmail|sharklasers|getnada|dispostable|maildrop|fakeinbox|throwawaymail|mintemail|mohmal|emailondeck|spamgourmet|moakt|tempr|burnermail)\./i;
+export function scanEmail(email) {
+  const e = String(email || '');
+  if (e.length > 200 || /[\u0000-\u001f\u007f<>"'`;\\(){}]|--|\/\*/.test(e)) return 'The email contains characters used in hacking attempts';
+  if ((e.match(/@/g) || []).length !== 1) return 'The email has more than one @';
+  if (DISPOSABLE.test(e)) return 'A throwaway email service';
+  if (/^(admin|root|postmaster|abuse|webmaster|test)@/i.test(e) && !/thecrossnetwork|themagpyemap/i.test(e)) return 'A system address, not a person';
+  return null;
+}
+const secWin = now => Math.floor(now / SEC_SWEEP_MS);
+async function secCount(env, kind, now = Date.now()) { await limit(env.DB, `sec:${kind}:${secWin(now)}`, 1e9, 864e5, now).catch(() => {}); }
+export async function secEvent(env, kind, detail, now = Date.now()) {
+  await secCount(env, kind, now);
+  // keep the log readable: at most 60 written events in any 10 minutes
+  if (!await limit(env.DB, 'secevw', 60, SEC_SWEEP_MS, now)) return;
+  await putDoc(env, 'secev/e' + now.toString(36) + rand(4).replace(/[-_]/g, 'x'), JSON.stringify({ t: now, kind, ...detail }), false, 'system');
+}
+// email check used by every sign-up and sign-in door
+async function emailGate(env, email, where) {
+  const why = scanEmail(email); if (!why) return null;
+  await secEvent(env, 'email', { where, why, email: String(email).slice(0, 80) });
+  return fail(400, 'We can\'t accept that email address. Please use your normal personal or work email.');
+}
+async function secLocked(env, now = Date.now()) { const l = await readDoc(env, 'secstat/lock'); return l && +l.until > now ? l : null; }
+export async function secGuard(req, env, p, method, me, now = Date.now()) {
+  if (!SEC_PATHS.test(p) || (method === 'GET' && p !== '/api/auth/link' && p !== '/api/file')) return null;
+  if (p === '/api/file' && method !== 'POST') return null;
+  const c = String((req.cf && req.cf.country) || req.headers.get('cf-ipcountry') || '').toUpperCase();
+  if (/^[A-Z]{2}$/.test(c) && c !== 'GB' && !me?.admin) {
+    await secEvent(env, 'foreign', { country: c, path: p }, now);
+    const cfg = (await readDoc(env, 'secstat/cfg')) || {};
+    if (cfg.foreignBlock) return fail(403, 'For safety, this action is only available in the United Kingdom.');
+  }
+  if (SEC_GATE.test(p) && !me?.admin && await secLocked(env, now)) return fail(503, 'Our site is in safety mode for a short while. Please try again later, or email info@thecrossnetwork.co.uk.');
+  return null;
+}
+async function secSum(env, now) {
+  const w = secWin(now) - 1, out = {};
+  for (const k of ['foreign', 'badcode', 'email', 'photo']) {
+    const r = await env.DB.prepare('SELECT n FROM rate_limits WHERE key=?1').bind(`sec:${k}:${w}`).first();
+    out[k] = r ? r.n : 0;
+  }
+  return out;
+}
+// the daily automatic security check: the settings that keep data safe are still in place
+export function secSelfCheck(env) {
+  const adminOnly = ['mem', 'memb', 'notes', 'secq', 'secev', 'fback', 'minv', 'msgs', 'susp', 'stats', 'aisub', 'ailog', 'pjob', 'need', 'intel', 'promo', 'mlabel', 'flags', 'inbox'];
+  const checks = [
+    { name: 'Private member data is staff-only', ok: adminOnly.every(k => RULES[k] && ['admin', 'owner'].includes(RULES[k][0])) },
+    { name: 'Profiles are only visible to the member', ok: RULES.prof && RULES.prof[0] === 'owner' },
+    { name: 'Main admin is set', ok: owners(env).length > 0 },
+    { name: 'Sign-in email service is connected', ok: !!String(env.RESEND_API_KEY || '').trim() },
+    { name: 'Payment messages are signature-checked', ok: !!String(env.STRIPE_WEBHOOK_SECRET || '').trim() },
+    { name: 'Photo scanning is on', ok: typeof scanImage === 'function' && !!scanImage('image/png', new Uint8Array(4)) },
+    { name: 'Email checking is on', ok: !!scanEmail('a<script>@x.com') && !scanEmail('sam@example.co.uk') },
+  ];
+  return checks;
+}
+export async function secSweep(env, now = Date.now()) {
+  if (!await limit(env.DB, 'sec-sweep', 1, SEC_SWEEP_MS, now)) return null;
+  const n = await secSum(env, now), lock = await secLocked(env, now);
+  const why = [];
+  if (n.foreign >= SEC_LIMITS.foreign) why.push(`${n.foreign} sensitive requests from outside the UK`);
+  if (n.badcode >= SEC_LIMITS.badcode) why.push(`${n.badcode} wrong sign-in codes (someone guessing)`);
+  if (n.email + n.photo >= SEC_LIMITS.blocked) why.push(`${n.email + n.photo} dangerous emails, photos or posts blocked`);
+  let locked = lock;
+  if (why.length && !lock) {
+    locked = { until: now + SEC_LOCK_MS, at: now, why: why.join('; '), by: 'automatic' };
+    await putDoc(env, 'secstat/lock', JSON.stringify(locked), false, 'system');
+    await secEvent(env, 'lockdown', { why: locked.why }, now);
+    const to = owners(env)[0];
+    if (to) await sendFrom(env, env.MAIL_FROM || 'The Magpye Map <signin@themagpyemap.co.uk>', to, 'Safety mode switched on: The Magpye Map',
+      `The site's security sweep found: ${locked.why}.\n\nNew sign-ups, uploads and AI access are paused for 30 minutes. Members and staff can still sign in.\n\nOpen Admin, Dashboard, Site security to see what happened or to reopen the site.`).catch(() => {});
+  }
+  const daily = await readDoc(env, 'secstat/daily'), today = new Date(now).toISOString().slice(0, 10);
+  if (!daily || daily.date !== today) {
+    await putDoc(env, 'secstat/daily', JSON.stringify({ date: today, at: now, checks: secSelfCheck(env) }), false, 'system');
+    // the privacy policy promises security log entries are kept for up to 12 months
+    await env.DB.prepare("UPDATE docs SET del=1, data='{}', t=?1 WHERE coll='secev' AND del=0 AND t < ?2").bind(now, now - 365 * 864e5).run();
+  }
+  const status = why.length || (locked && +locked.until > now) ? 'red' : (n.foreign || n.badcode || n.email || n.photo) ? 'amber' : 'green';
+  await putDoc(env, 'secstat/now', JSON.stringify({ at: now, status, counts: n, why }), false, 'system');
+  return { status, counts: n, why };
+}
+
 async function route(req, env, url, p, method, net, ctx) {
   {
     if (method === 'GET' && p === '/api/auth/link') return authLink(env, url);
@@ -1752,6 +1854,8 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method !== 'GET' && !sameOrigin(req)) return fail(403, 'Request refused.');
     const me = await whoAmI(req, env);
     if (me) me.net = net;
+    { const g = await secGuard(req, env, p, method, me); if (g) return g; }
+    if (ctx && typeof ctx.waitUntil === 'function' && (SEC_PATHS.test(p) || p === '/api/sync')) ctx.waitUntil(secSweep(env).catch(e => logErr(env, 'sec-sweep', e && e.message)));
     // a blocked network or device can't sign in or change anything (the main admin is never locked out)
     if (net && !me?.owner && p !== '/api/me' && await isBanned(env, net)) return fail(403, 'Access from this device or network has been blocked. Contact us if you think this is a mistake.');
     if (me && net && (method !== 'GET' || p === '/api/sync')) await noteSeen(env, me, net);

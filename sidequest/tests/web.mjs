@@ -168,6 +168,9 @@ try {
       const red = await a.$eval('#invList .invrow', el => getComputedStyle(el).borderColor).catch(() => '');
       log('invite-shows-pending-red', row.includes('Ivy') && row.includes('Pending') && row.includes('invitee@example.org') && red === 'rgb(198, 40, 40)', row.slice(0, 120) + ' ' + red);
       a.once('dialog', d => d.accept()); await a.click('#invList [data-invdel]'); await a.waitForTimeout(800);
+      { const back = await a.evaluate(() => location.hash); await a.evaluate(() => { location.hash = '#admin'; }); await a.waitForTimeout(1500);
+        const sec = await a.evaluate(() => { const b = document.getElementById('secBody'); return b ? b.textContent : ''; });
+        log('admin-site-security-card', /Daily self-check/.test(sec) && /Every email and photo is checked/.test(sec) && !!(await a.$('#secUK:not([disabled])')), sec.slice(0, 160)); await a.evaluate(h => { location.hash = h; }, back); await a.waitForTimeout(1500); }
       log('invite-delete-removes-row', !(await a.$$('#invList .invrow')).length, '');
       // inviting an email that's already a member names who it belongs to
       { let msg = ''; a.once('dialog', d => { msg = d.message(); d.accept(); }); await a.fill('#invEmail', 'sam@example.org'); await a.click('#invForm button'); await a.waitForTimeout(800);
@@ -352,7 +355,7 @@ try {
         const allShut = await a.$$eval('#v-admin .asec', e => e.every(x => x.classList.contains('shut')));
         await a.click('#v-admin [data-asall="1"]'); await a.waitForTimeout(300);
         const allOpen = await a.$$eval('#v-admin .asec', e => e.every(x => !x.classList.contains('shut'))) && await a.isVisible('#socList');
-        log('admin-sections-open-close', secs.length === 5 && /To do today/.test(secs[0]) && shut && allShut && allOpen, secs.join(' | '));
+        log('admin-sections-open-close', secs.length === 6 && /Site security/.test(secs[0]) && /To do today/.test(secs[1]) && shut && allShut && allOpen, secs.join(' | '));
       }
       {
         await a.fill('#rxText', 'Every street in Wigan has a story'); await a.fill('#rxPlace', 'Wigan Pier'); await a.click('#rxGo'); await a.waitForTimeout(1200);

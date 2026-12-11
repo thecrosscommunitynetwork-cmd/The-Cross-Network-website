@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB } from './web-api.js';
+import { scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -1355,4 +1355,48 @@ test('AI helper access: rotating code (main admin only) gives a 1-hour pass, onc
   await call('POST', '/api/ai-access/off', { body: {}, cookie: boss });
   assert.equal((await call('POST', '/api/ai-submissions', { body: { title: 'After off', body_markdown: 'x' }, headers: { ...ext, authorization: 'Bearer ' + got.j.token } })).status, 401);
   assert.equal((await call('GET', '/api/ai-access/code', { cookie: boss })).j.on, false);
+});
+
+test('site security: email checks, foreign attempts, 10-minute sweep with automatic safety mode, daily self-check', async () => {
+  const { env, mail, call, signIn } = setup();
+  // dangerous or throwaway emails are refused before anything is sent, and logged
+  assert.ok(scanEmail('a<script>@x.com')); assert.ok(scanEmail('x@mailinator.com')); assert.ok(scanEmail("o'neil--@x.com"));
+  assert.equal(scanEmail('sam.smith@example.co.uk'), null);
+  mail.length = 0;
+  assert.equal((await call('POST', '/api/auth/start', { body: { email: 'bot@mailinator.com' } })).status, 400);
+  assert.equal(mail.length, 0);
+  let ev = await env.DB.prepare("SELECT data FROM docs WHERE coll='secev'").all();
+  assert.equal(ev.results.length, 1); assert.match(ev.results[0].data, /throwaway/);
+  const boss = await signIn('boss@example.org'), joe = await signIn('joe@example.org');
+  // a sign-in attempt from abroad is logged but still allowed...
+  assert.equal((await call('POST', '/api/auth/start', { body: { email: 'far@example.org' }, headers: { 'cf-ipcountry': 'FR' } })).status, 200);
+  ev = await env.DB.prepare("SELECT data FROM docs WHERE coll='secev' AND data LIKE '%foreign%'").all();
+  assert.equal(ev.results.length, 1); assert.match(ev.results[0].data, /"country":"FR"/);
+  // ...until the main admin switches on "UK only"; only the main admin may change that
+  assert.equal((await call('PUT', '/api/doc', { cookie: joe, body: { p: 'secstat/cfg', d: { foreignBlock: true } } })).status, 403);
+  assert.equal((await call('PUT', '/api/doc', { cookie: boss, body: { p: 'secstat/cfg', d: { foreignBlock: true } } })).status, 200);
+  assert.equal((await call('POST', '/api/auth/start', { body: { email: 'far@example.org' }, headers: { 'cf-ipcountry': 'FR' } })).status, 403);
+  // staff aren't blocked when travelling
+  assert.notEqual((await call('POST', '/api/invite', { cookie: boss, body: { email: 'pal@example.org' }, headers: { 'cf-ipcountry': 'ES' } })).status, 403);
+  // the sweep: 5 blocked emails or photos in 10 minutes switches safety mode on and emails the main admin
+  const now = Date.now(), before = now - SEC_SWEEP_MS;
+  for (let i = 0; i < 5; i++) await secEvent(env, 'email', { why: 'test' }, before);
+  mail.length = 0;
+  const r = await secSweep(env, now);
+  assert.equal(r.status, 'red');
+  assert.ok(mail.some(m => /Safety mode switched on/.test(m.subject)));
+  assert.equal(await secSweep(env, now + 1000), null, 'runs at most every 10 minutes');
+  // in safety mode new uploads are paused for members, but staff carry on
+  const jpg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 4, 0, 0, 0xff, 0xda, 0, 2, 1, 2, 3, 0xff, 0xd9]);
+  assert.equal((await call('POST', '/api/file', { cookie: joe, body: jpg, headers: { 'content-type': 'image/jpeg' } })).status, 503);
+  assert.equal((await call('POST', '/api/file', { cookie: boss, body: jpg, headers: { 'content-type': 'image/jpeg' } })).status, 200);
+  // existing members can still sign in during safety mode
+  assert.equal((await call('POST', '/api/auth/start', { body: { email: 'joe@example.org' } })).status, 200);
+  // the main admin reopens the site
+  assert.equal((await call('PUT', '/api/doc', { cookie: boss, body: { p: 'secstat/lock', d: { until: 0, liftedBy: 'boss' } } })).status, 200);
+  assert.equal((await call('POST', '/api/file', { cookie: joe, body: jpg, headers: { 'content-type': 'image/jpeg' } })).status, 200);
+  // the daily self-check
+  const checks = secSelfCheck({ ...env, STRIPE_WEBHOOK_SECRET: 'whsec_x' });
+  assert.ok(checks.every(c => c.ok), JSON.stringify(checks.filter(c => !c.ok)));
+  assert.equal(secSelfCheck(env).find(c => /Payment/.test(c.name)).ok, false);
 });
