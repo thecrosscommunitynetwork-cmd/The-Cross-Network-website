@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB } from './web-api.js';
+import { secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -1460,4 +1460,46 @@ test('automatic weekly draw (Sundays from 8pm UK) emails the winner; unfinished 
   assert.equal(await autoDraw(env, Date.parse('2026-12-13T22:00:00Z')), null, 'only once per Sunday');
   const memb = JSON.parse((await env.DB.prepare('SELECT data FROM docs WHERE path=?1').bind('memb/' + uid).first()).data);
   assert.equal(memb.on, true);
+});
+
+test('visitors abroad never switch safety mode on just by being abroad; signed-in members abroad are not even logged', async () => {
+  const { env, call, signIn } = setup();
+  const joe = await signIn('joe@example.org'), now = Date.now();
+  for (let i = 0; i < 30; i++) await secEvent(env, 'foreign', { country: 'AU', path: '/api/auth/start' }, now - SEC_SWEEP_MS);
+  const r = await secSweep(env, now);
+  assert.equal(r.status, 'green'); assert.equal(r.why.length, 0);
+  const jpg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 4, 0, 0, 0xff, 0xda, 0, 2, 1, 2, 3, 0xff, 0xd9]);
+  const before = (await env.DB.prepare("SELECT count(*) n FROM docs WHERE coll='secev'").first()).n;
+  assert.equal((await call('POST', '/api/file', { cookie: joe, body: jpg, headers: { 'content-type': 'image/jpeg', 'cf-ipcountry': 'US' } })).status, 200);
+  assert.equal((await env.DB.prepare("SELECT count(*) n FROM docs WHERE coll='secev'").first()).n, before);
+  // but a flood of sign-in attempts from anywhere does switch it on
+  for (let i = 0; i < 300; i++) await secCount(env, 'anon', now);
+  const f = await secSweep(env, now + SEC_SWEEP_MS);
+  assert.equal(f.status, 'red'); assert.match(f.why[0], /flood/);
+});
+
+test('security: a second safety trip in 24 hours stays on until 2 quiet hours, then lifts itself', async () => {
+  const { env, mail: sent } = setup();
+  {
+    let t = Date.UTC(2026, 11, 14, 10);
+    const flood = async at => { for (let i = 0; i < 300; i++) await secCount(env, 'anon', at); };
+    await flood(t); t += SEC_SWEEP_MS; let r = await secSweep(env, t);
+    assert.equal(r.status, 'red');
+    let lock = JSON.parse((await env.DB.prepare("SELECT data FROM docs WHERE path='secstat/lock'").first()).data);
+    assert.equal(lock.extended, false); assert.ok(lock.until - t <= 30 * 60e3);
+    // second trip 3 hours later, same day: extended
+    t += 3 * 3600e3; await flood(t); t += SEC_SWEEP_MS; r = await secSweep(env, t);
+    lock = JSON.parse((await env.DB.prepare("SELECT data FROM docs WHERE path='secstat/lock'").first()).data);
+    assert.equal(lock.extended, true); assert.ok(lock.until - t > 864e5);
+    assert.ok(sent.some(m => /Extended safety mode/.test(m.subject)));
+    // 1 quiet hour later: still on
+    t += 3600e3; r = await secSweep(env, t);
+    assert.equal(r.status, 'red');
+    // 2 quiet hours after the last attack: lifts itself and emails
+    t += 3600e3 + 1000; r = await secSweep(env, t);
+    assert.equal(r.status, 'green');
+    lock = JSON.parse((await env.DB.prepare("SELECT data FROM docs WHERE path='secstat/lock'").first()).data);
+    assert.equal(lock.until, 0); assert.match(lock.liftedBy, /2 quiet hours/);
+    assert.ok(sent.some(m => /open again/.test(m.subject)));
+  }
 });

@@ -1828,8 +1828,10 @@ export async function handleApi(req, env, ctx) {
 // main admin switches that on), and a sweep runs at most every 10 minutes (whenever the site is in use, and attacks are
 // requests too) to look for attacks. If it finds one, the gateway closes automatically: new sign-ups, uploads and AI
 // access stop until the main admin reopens it. Existing members and staff can still sign in, so nobody is locked out.
-export const SEC_SWEEP_MS = 600e3, SEC_LOCK_MS = 30 * 60e3;
-export const SEC_LIMITS = { foreign: 25, badcode: 40, blocked: 5 };
+export const SEC_SWEEP_MS = 600e3, SEC_LOCK_MS = 30 * 60e3, SEC_QUIET_MS = 2 * 3600e3;
+// flood: sign-in and sign-up attempts by people not signed in, from anywhere, in 10 minutes (a family joining is a handful;
+// hundreds means an automated attack). Cloudflare also absorbs large network floods before they reach us.
+export const SEC_LIMITS = { badcode: 40, blocked: 5, flood: 300 };
 const SEC_PATHS = /^\/api\/(auth\/(start|verify|link)|tccn\/(join|verify|signin|signin\/check)|invite\/accept|ai-access|ai-submissions|file|member\/remove|invite(\/delete)?)$/;
 const SEC_GATE = /^\/api\/(tccn\/join|invite\/accept|ai-access|ai-submissions|file)$/;
 const DISPOSABLE = /@(mailinator|guerrillamail|10minutemail|tempmail|temp-mail|yopmail|trashmail|sharklasers|getnada|dispostable|maildrop|fakeinbox|throwawaymail|mintemail|mohmal|emailondeck|spamgourmet|moakt|tempr|burnermail)\./i;
@@ -1842,7 +1844,7 @@ export function scanEmail(email) {
   return null;
 }
 const secWin = now => Math.floor(now / SEC_SWEEP_MS);
-async function secCount(env, kind, now = Date.now()) { await limit(env.DB, `sec:${kind}:${secWin(now)}`, 1e9, 864e5, now).catch(() => {}); }
+export async function secCount(env, kind, now = Date.now()) { await limit(env.DB, `sec:${kind}:${secWin(now)}`, 1e9, 864e5, now).catch(() => {}); }
 export async function secEvent(env, kind, detail, now = Date.now()) {
   await secCount(env, kind, now);
   // keep the log readable: at most 60 written events in any 10 minutes
@@ -1859,8 +1861,11 @@ async function secLocked(env, now = Date.now()) { const l = await readDoc(env, '
 export async function secGuard(req, env, p, method, me, now = Date.now()) {
   if (!SEC_PATHS.test(p) || (method === 'GET' && p !== '/api/auth/link' && p !== '/api/file')) return null;
   if (p === '/api/file' && method !== 'POST') return null;
+  if (!me && p !== '/api/file') await secCount(env, 'anon', now);
   const c = String((req.cf && req.cf.country) || req.headers.get('cf-ipcountry') || '').toUpperCase();
-  if (/^[A-Z]{2}$/.test(c) && c !== 'GB' && !me?.admin) {
+  // members abroad (family and friends worldwide) are welcome: only sign-in and sign-up attempts by people not yet signed in
+  // are noted, for the log. Coming from another country never switches safety mode on by itself.
+  if (/^[A-Z]{2}$/.test(c) && c !== 'GB' && !me) {
     await secEvent(env, 'foreign', { country: c, path: p }, now);
     const cfg = (await readDoc(env, 'secstat/cfg')) || {};
     if (cfg.foreignBlock) return fail(403, 'For safety, this action is only available in the United Kingdom.');
@@ -1870,7 +1875,7 @@ export async function secGuard(req, env, p, method, me, now = Date.now()) {
 }
 async function secSum(env, now) {
   const w = secWin(now) - 1, out = {};
-  for (const k of ['foreign', 'badcode', 'email', 'photo']) {
+  for (const k of ['foreign', 'badcode', 'email', 'photo', 'anon']) {
     const r = await env.DB.prepare('SELECT n FROM rate_limits WHERE key=?1').bind(`sec:${k}:${w}`).first();
     out[k] = r ? r.n : 0;
   }
@@ -1894,17 +1899,34 @@ export async function secSweep(env, now = Date.now()) {
   if (!await limit(env.DB, 'sec-sweep', 1, SEC_SWEEP_MS, now)) return null;
   const n = await secSum(env, now), lock = await secLocked(env, now);
   const why = [];
-  if (n.foreign >= SEC_LIMITS.foreign) why.push(`${n.foreign} sensitive requests from outside the UK`);
+  if (n.anon >= SEC_LIMITS.flood) why.push(`${n.anon} sign-in and sign-up attempts in 10 minutes (a flood attack)`);
   if (n.badcode >= SEC_LIMITS.badcode) why.push(`${n.badcode} wrong sign-in codes (someone guessing)`);
   if (n.email + n.photo >= SEC_LIMITS.blocked) why.push(`${n.email + n.photo} dangerous emails, photos or posts blocked`);
+  // Safety mode: 30 minutes the first time. A second trip within 24 hours switches on extended safety mode, which stays on
+  // until the sweeps have seen 2 quiet hours in a row (no attack signs), then lifts itself and tells the main admin.
   let locked = lock;
-  if (why.length && !lock) {
-    locked = { until: now + SEC_LOCK_MS, at: now, why: why.join('; '), by: 'automatic' };
+  const to = owners(env)[0], from = env.MAIL_FROM || 'The Magpye Map <signin@themagpyemap.co.uk>';
+  if (why.length && lock) {
+    locked = { ...lock, lastBad: now, why: why.join('; ') };
     await putDoc(env, 'secstat/lock', JSON.stringify(locked), false, 'system');
-    await secEvent(env, 'lockdown', { why: locked.why }, now);
-    const to = owners(env)[0];
-    if (to) await sendFrom(env, env.MAIL_FROM || 'The Magpye Map <signin@themagpyemap.co.uk>', to, 'Safety mode switched on: The Magpye Map',
-      `The site's security sweep found: ${locked.why}.\n\nNew sign-ups, uploads and AI access are paused for 30 minutes. Members and staff can still sign in.\n\nOpen Admin, Dashboard, Site security to see what happened or to reopen the site.`).catch(() => {});
+  } else if (why.length) {
+    const trips = (((await readDoc(env, 'secstat/trips')) || {}).list || []).filter(t => t > now - 864e5).concat(now);
+    await putDoc(env, 'secstat/trips', JSON.stringify({ list: trips }), false, 'system');
+    const extended = trips.length >= 2;
+    locked = { until: extended ? now + 3650 * 864e5 : now + SEC_LOCK_MS, at: now, why: why.join('; '), by: 'automatic', extended, lastBad: now };
+    await putDoc(env, 'secstat/lock', JSON.stringify(locked), false, 'system');
+    await secEvent(env, 'lockdown', { why: locked.why + (extended ? ' (second time today: extended safety mode)' : '') }, now);
+    if (to) await sendFrom(env, from, to, extended ? 'Extended safety mode switched on: The Magpye Map' : 'Safety mode switched on: The Magpye Map',
+      `The site's security sweep found: ${locked.why}.\n\n` + (extended
+        ? 'This is the second time in 24 hours, so extended safety mode is on. New sign-ups, uploads and AI access stay paused until the site has been quiet for 2 hours in a row; then it reopens by itself and we email you.'
+        : 'New sign-ups, uploads and AI access are paused for 30 minutes.') +
+      ' Members and staff can still sign in.\n\nOpen Admin, Dashboard, Site security to see what happened or to reopen the site yourself.').catch(() => {});
+  } else if (lock && lock.extended && now - (+lock.lastBad || +lock.at || 0) >= SEC_QUIET_MS) {
+    locked = { ...lock, until: 0, liftedBy: 'automatic: 2 quiet hours', liftedAt: now };
+    await putDoc(env, 'secstat/lock', JSON.stringify(locked), false, 'system');
+    await secEvent(env, 'lockdown', { why: 'Extended safety mode lifted automatically after 2 quiet hours' }, now);
+    if (to) await sendFrom(env, from, to, 'The Magpye Map is open again', 'The site has been quiet for 2 hours with no signs of attack, so extended safety mode has switched itself off. New sign-ups, uploads and AI access are working again.').catch(() => {});
+    locked = null;
   }
   const daily = await readDoc(env, 'secstat/daily'), today = new Date(now).toISOString().slice(0, 10);
   if (!daily || daily.date !== today) {
@@ -1915,7 +1937,7 @@ export async function secSweep(env, now = Date.now()) {
     await env.DB.prepare('DELETE FROM login_codes WHERE expires < ?1').bind(now - 30 * 864e5).run();
   }
   await autoDraw(env, now).catch(e => logErr(env, 'auto-draw', e && e.message));
-  const status = why.length || (locked && +locked.until > now) ? 'red' : (n.foreign || n.badcode || n.email || n.photo) ? 'amber' : 'green';
+  const status = why.length || (locked && +locked.until > now) ? 'red' : (n.badcode || n.email || n.photo) ? 'amber' : 'green';
   await putDoc(env, 'secstat/now', JSON.stringify({ at: now, status, counts: n, why }), false, 'system');
   return { status, counts: n, why };
 }
