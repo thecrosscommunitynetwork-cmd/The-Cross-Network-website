@@ -170,6 +170,14 @@ try {
       a.once('dialog', d => d.accept()); await a.click('#invList [data-invdel]'); await a.waitForTimeout(800);
       { const back = await a.evaluate(() => location.hash); await a.evaluate(() => { location.hash = '#admin'; }); await a.waitForTimeout(1500);
         const sec = await a.evaluate(() => { const b = document.getElementById('secBody'); return b ? b.textContent : ''; });
+        { const cs = await a.textContent('#cmdSum'), pil = await a.$$eval('#cmdPil .pil h3', h => h.map(x => x.textContent.trim())), tags = await a.$$eval('#v-admin .acat .ptag', t => t.length);
+          await (await a.$('.cmd')).screenshot({ path: '/tmp/claude-0/s/850358784060/scratchpad/cmd.png' }).catch(() => {});
+          a.once('dialog', d => d.accept()); await a.click('#secLock'); await a.waitForTimeout(2500);
+          const fl = await a.evaluate(() => ({ list: document.getElementById('cmdList').textContent, badge: (document.querySelector('#admTabs a[href="#admin"] .abadge') || {}).textContent, sum: document.getElementById('cmdSum').textContent }));
+          await (await a.$('.cmd')).screenshot({ path: '/tmp/claude-0/s/850358784060/scratchpad/cmd-flag.png' }).catch(() => {});
+          await a.click('#secLift'); await a.waitForTimeout(2500);
+          log('admin-command-centre-flags', /Act now/.test(fl.list) && /Safety mode is on/.test(fl.list) && fl.badge === '1' && /1 need action now/.test(fl.sum), JSON.stringify(fl).slice(0, 200));
+          log('admin-command-centre', /need action now|All caught up/.test(cs) && pil.length === 3 && /Collect/.test(pil[0]) && tags >= 4, cs + ' | ' + pil.join(',') + ' | tags ' + tags); }
         log('admin-site-security-card', /Daily self-check/.test(sec) && /Every email and photo is checked/.test(sec) && !!(await a.$('#secUK:not([disabled])')), sec.slice(0, 160)); await a.evaluate(h => { location.hash = h; }, back); await a.waitForTimeout(1500); }
       log('invite-delete-removes-row', !(await a.$$('#invList .invrow')).length, '');
       // inviting an email that's already a member names who it belongs to
