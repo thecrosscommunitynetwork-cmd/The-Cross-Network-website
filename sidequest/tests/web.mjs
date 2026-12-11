@@ -168,7 +168,15 @@ try {
       const red = await a.$eval('#invList .invrow', el => getComputedStyle(el).borderColor).catch(() => '');
       log('invite-shows-pending-red', row.includes('Ivy') && row.includes('Pending') && row.includes('invitee@example.org') && red === 'rgb(198, 40, 40)', row.slice(0, 120) + ' ' + red);
       a.once('dialog', d => d.accept()); await a.click('#invList [data-invdel]'); await a.waitForTimeout(800);
-      log('invite-delete-removes-row', !(await a.$$('#invList .invrow')).length, ''); }
+      log('invite-delete-removes-row', !(await a.$$('#invList .invrow')).length, '');
+      // a real browser opens the emailed link, ticks the boxes and is signed in as a member
+      await a.fill('#invEmail', 'ivy2@example.org'); await a.fill('#invFirst', 'Ivy'); await a.click('#invForm button'); await a.waitForTimeout(800);
+      const link = (mail[mail.length - 1].text.match(/https?:\S+\/api\/invite\/open\?\S+/) || [])[0] || '';
+      const g = await (await b.newContext({ viewport: { width: 400, height: 800 } })).newPage();
+      await g.goto(BASE + link.slice(link.indexOf('/api/'))); await g.check('input[name=age16]'); await g.check('input[name=agree]');
+      await Promise.all([g.waitForNavigation(), g.click('button')]); await g.waitForTimeout(1500);
+      const meJ = await g.evaluate(() => fetch('/api/me', { credentials: 'include' }).then(r => r.json()));
+      log('invite-accept-in-browser-signs-in', meJ.signedIn === true && meJ.email === 'ivy2@example.org', g.url() + ' ' + JSON.stringify(meJ).slice(0, 120)); await g.close(); }
     // a paid job from TheCrossNetwork site: red marker on the member, the job on the dashboard, then HOLD
     { const sam = await env.DB.prepare("SELECT id FROM users WHERE email='sam@example.org'").first();
       await env.DB.prepare("INSERT INTO docs(path,coll,data,t) VALUES('pjob/cs_test_1','pjob',?1,?2)").bind(JSON.stringify({ status: 'paid', item: 'Surname certificate', surname: 'PYE', pence: 3499, cur: 'gbp', name: 'Sam Pye', email: 'sam@example.org', addr: '1 Pier St, Wigan', fields: [], uid: sam.id, sess: 'cs_test_1', t: Date.now() }), Date.now()).run();

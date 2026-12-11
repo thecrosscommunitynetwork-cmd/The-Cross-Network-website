@@ -982,12 +982,15 @@ test('staff invites: email a sign-in link, pending until accepted, staff can res
   const form = (o) => handleApi(new Request(ORIGIN + '/api/invite/accept', { method: 'POST', headers: { origin: ORIGIN, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(o).toString() }), env);
   // another website can't accept for them, and both boxes must be ticked
   assert.equal((await handleApi(new Request(ORIGIN + '/api/invite/accept', { method: 'POST', headers: { origin: 'https://evil.example', 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ i: id, t: q2.get('t'), age16: '1', agree: '1' }).toString() }), env)).status, 403);
+  // a cross-site form post is refused even when the browser hides the origin
+  assert.equal((await handleApi(new Request(ORIGIN + '/api/invite/accept', { method: 'POST', headers: { origin: 'null', 'sec-fetch-site': 'cross-site', 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ i: id, t: q2.get('t'), age16: '1', agree: '1' }).toString() }), env)).status, 403);
   const noTick = await form({ i: id, t: q2.get('t'), age16: '1' });
   assert.equal(noTick.status, 303);
   assert.match(noTick.headers.get('location'), /e=1/);
   assert.equal((await doc(env, 'minv/' + id)).status, 'pending');
   // accepting signs them in and makes them a member
-  const ok = await form({ i: id, t: q2.get('t'), age16: '1', agree: '1', mkt: '1' });
+  // what browsers really send from our own page with a strict referrer setting: Origin null, Sec-Fetch-Site same-origin
+  const ok = await handleApi(new Request(ORIGIN + '/api/invite/accept', { method: 'POST', headers: { origin: 'null', 'sec-fetch-site': 'same-origin', 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ i: id, t: q2.get('t'), age16: '1', agree: '1', mkt: '1' }).toString() }), env);
   assert.equal(ok.status, 303);
   assert.equal(ok.headers.get('location'), '/#me');
   const ck = (ok.headers.get('set-cookie') || '').split(';')[0];

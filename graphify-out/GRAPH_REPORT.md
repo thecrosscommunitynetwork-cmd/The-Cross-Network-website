@@ -1,17 +1,17 @@
 # Graph Report - The-Cross-Network-website  (2026-12-11)
 
 ## Corpus Check
-- 500 files · ~742,675 words
+- 500 files · ~742,917 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 132 file(s) not represented in the graph (top: .ttf 55, .csv 54, (none) 11)
 
 ## Summary
-- 6006 nodes · 9496 edges · 406 communities (330 shown, 76 thin omitted)
+- 6006 nodes · 9495 edges · 406 communities (330 shown, 76 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 159 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1eda8cac`
+- Built from commit: `efbaa4ba`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -406,7 +406,7 @@
 3. `json()` - 43 edges
 4. `DesignSystemGenerator` - 42 edges
 5. `TestTailwindConfigGenerator` - 42 edges
-6. `fail()` - 38 edges
+6. `fail()` - 37 edges
 7. `readDoc()` - 37 edges
 8. `putDoc()` - 36 edges
 9. `Best-websites-a-programmer-should-visit` - 36 edges
@@ -1757,17 +1757,17 @@ Nodes (3): format_output(), _require_design_system(), validate_args()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `TailwindConfigGenerator` connect `.add_plugins` to `.validate_config`, `TestTailwindConfigGenerator`, `main`, `.generate_config_string`, `._base_config`, `.recommend_plugins`, `sys`, `.write_config`, `.test_node_check_parses_generated_config`, `.add_colors`?**
-  _High betweenness centrality (0.006) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `TailwindConfigGenerator` (e.g. with `TestGeneratedConfigIsValidJs` and `TestTailwindConfigGenerator`) actually correct?**
   _`TailwindConfigGenerator` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `PATH` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ref_node_fs` be split into smaller, more focused modules?**
   _Cohesion score 0.04188129899216125 - nodes in this community are weakly interconnected._
-- **Why does `main()` connect `sys` to `.validate_config`, `.add_plugins`, `main`, `.generate_config_string`, `.recommend_plugins`, `.test_node_check_parses_generated_config`, `.write_config`, `os`, `.add_colors`?**
-  _High betweenness centrality (0.004) - this node is a cross-community bridge._
 - **Should `Posts: Sun 6 to Sat 12 December 2026` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
 - **Should `validate_data.py` be split into smaller, more focused modules?**
   _Cohesion score 0.050140056022408966 - nodes in this community are weakly interconnected._
+- **Should `tts.mjs` be split into smaller, more focused modules?**
+  _Cohesion score 0.06597222222222222 - nodes in this community are weakly interconnected._
+- **Should `literal-media-paths.test.mjs` be split into smaller, more focused modules?**
+  _Cohesion score 0.07635467980295567 - nodes in this community are weakly interconnected._

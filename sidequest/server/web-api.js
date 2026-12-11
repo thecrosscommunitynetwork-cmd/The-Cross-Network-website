@@ -1161,7 +1161,7 @@ async function tccnSigninCheck(req, env, cors) {
 const INV_ID = /^i[A-Za-z0-9]{12}$/, INV_TOK = /^[A-Za-z0-9_-]{32,64}$/, INV_MS = 14 * 864e5;
 const invPage = (title, inner, st = 200) => new Response('<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>' + escHtml(title) + ' | The Magpye Map</title>' +
   '<style>body{font-family:Arial,sans-serif;background:#f4f1ea;color:#14181a;margin:0;padding:24px}main{max-width:460px;margin:6vh auto;background:#fff;border-radius:18px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,.12)}h1{margin:0 0 10px;font-size:26px}label{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:16px}input[type=checkbox]{width:22px;height:22px;flex:none}button,.b{display:block;width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;background:#b3261e;color:#fff;font-size:17px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}.n{color:#555;font-size:14px}.e{color:#b3261e;font-weight:700}</style></head><body><main>' + inner + '</main></body></html>',
-  { status: st, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'referrer-policy': 'no-referrer' } });
+  { status: st, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'referrer-policy': 'same-origin' } });
 async function inviteFind(env, id, tok) {
   if (!INV_ID.test(id) || !INV_TOK.test(tok)) return null;
   const inv = await readDoc(env, 'minv/' + id);
@@ -1222,8 +1222,10 @@ async function inviteOpen(env, url) {
     '<label><input type="checkbox" name="mkt" value="1"> Send me news and offers (stop any time)</label><button>Accept and sign in</button></form><p class="n">The Magpye Map is run by The Cross Community Network CIC.</p>');
 }
 async function inviteAccept(req, env, url) {
-  const o = req.headers.get('origin');
-  if (o && o !== url.origin) return fail(403, 'Request refused.');
+  // a form on our own page: the browser sends our origin, or "null" with Sec-Fetch-Site saying it's from our own site
+  const o = req.headers.get('origin'), sfs = req.headers.get('sec-fetch-site');
+  if ((o && o !== url.origin && !(o === 'null' && sfs === 'same-origin')) || (sfs && sfs !== 'same-origin' && sfs !== 'none'))
+    return invPage('Please try again', '<h1>Something went wrong</h1><p>Please go back to the email and tap the link again.</p><p class="n">Still stuck? Email us: <b>info@thecrossnetwork.co.uk</b></p>', 403);
   if (!await limit(env.DB, 'invacc:' + await sha(req.headers.get('cf-connecting-ip') || 'local'), 30, 3600e3)) return invPage('Please wait', '<h1>Too many tries</h1><p>Please wait an hour and try again.</p>', 429);
   const f = await req.formData().catch(() => null), id = String(f?.get('i') || ''), tok = String(f?.get('t') || '');
   const inv = await inviteFind(env, id, tok);
