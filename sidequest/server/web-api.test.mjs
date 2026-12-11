@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB } from './web-api.js';
+import { autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -1399,4 +1399,65 @@ test('site security: email checks, foreign attempts, 10-minute sweep with automa
   const checks = secSelfCheck({ ...env, STRIPE_WEBHOOK_SECRET: 'whsec_x' });
   assert.ok(checks.every(c => c.ok), JSON.stringify(checks.filter(c => !c.ok)));
   assert.equal(secSelfCheck(env).find(c => /Payment/.test(c.name)).ok, false);
+});
+
+test('contacts import: event invites, decline stops future emails, details form, free draw gives 14 days', async () => {
+  const { env, mail, call, signIn } = setup();
+  const boss = await signIn('boss@example.org'), joe = await signIn('joe@example.org');
+  const contacts = [{ email: 'ann@example.org', first: 'Ann', last: 'Lee' }, { email: 'bob@example.org', first: 'Bob' }, { email: 'joe@example.org' }, { email: 'bad@mailinator.com' }, { email: 'nope' }, { email: 'ANN@example.org' }];
+  assert.equal((await call('POST', '/api/invite/import', { cookie: joe, body: { contacts, consent: true } })).status, 403);
+  assert.equal((await call('POST', '/api/invite/import', { cookie: boss, body: { contacts } })).status, 400, 'needs the consent tick');
+  assert.equal((await call('POST', '/api/invite/import', { cookie: boss, body: { contacts: Array.from({ length: 21 }, (_, i) => ({ email: `p${i}@example.org` })), consent: true } })).status, 400);
+  mail.length = 0;
+  const r = await call('POST', '/api/invite/import', { cookie: boss, body: { contacts, consent: true } });
+  assert.equal(r.status, 200); assert.equal(r.j.sent, 2);
+  assert.deepEqual(r.j.skipped.map(x => x.why).sort(), ['already has an account', 'failed the safety check', 'listed twice', 'not a valid email'].sort());
+  assert.equal(mail.length, 2); assert.match(mail[0].subject, /opening event/); assert.match(mail[0].text, /14-day trial/); assert.match(mail[0].text, /decline/);
+  const links = m => ({ open: (m.text.match(/https:\S+\/api\/invite\/open\?\S+/) || [])[0], no: (m.text.match(/https:\S+\/api\/invite\/decline\?\S+/) || [])[0] });
+  const ann = links(mail.find(m => m.to[0] === 'ann@example.org')), bob = links(mail.find(m => m.to[0] === 'bob@example.org'));
+  // Bob declines: invite closed, and a later import skips him
+  const dec = await call('GET', bob.no.replace(ORIGIN, ''));
+  assert.equal(dec.status, 200); assert.match(await dec.r.text().catch(() => '') || 'ok', /ok|No problem/);
+  const again = await call('POST', '/api/invite/import', { cookie: boss, body: { contacts: [{ email: 'bob@example.org' }], consent: true } });
+  assert.equal(again.j.sent, 0); assert.match(again.j.skipped[0].why, /declined/);
+  // Ann accepts with her details, which enters her into the draw
+  const page = await call('GET', ann.open.replace(ORIGIN, ''));
+  assert.equal(page.status, 200);
+  const q = new URL(ann.open).searchParams, form = new URLSearchParams({ i: q.get('i'), t: q.get('t'), first: 'Annie', last: 'Lee', age16: '1', agree: '1' });
+  const acc = await handleAcc(env, form);
+  assert.equal(acc.status, 303);
+  const inv = JSON.parse((await env.DB.prepare("SELECT data FROM docs WHERE coll='minv' AND data LIKE '%ann@example.org%'").first()).data);
+  assert.equal(inv.status, 'accepted'); assert.equal(inv.first, 'Annie'); assert.ok(inv.draw);
+  // only the main admin runs the draw; the winner gets 14 free days automatically
+  assert.equal((await call('POST', '/api/invite/draw', { cookie: joe, body: {} })).status, 403);
+  const d = await call('POST', '/api/invite/draw', { cookie: boss, body: {} });
+  assert.equal(d.status, 200); assert.equal(d.j.email, 'ann@example.org'); assert.equal(d.j.entrants, 1);
+  const memb = JSON.parse((await env.DB.prepare("SELECT data FROM docs WHERE path=?1").bind('memb/' + inv.uid).first()).data);
+  assert.equal(memb.on, true); assert.equal(memb.until, d.j.until);
+  assert.equal((await call('POST', '/api/invite/draw', { cookie: boss, body: {} })).status, 400, 'a winner is not drawn twice');
+});
+async function handleAcc(env, form) {
+  return handleApi(new Request(ORIGIN + '/api/invite/accept', { method: 'POST', headers: { origin: ORIGIN, 'sec-fetch-site': 'same-origin', 'content-type': 'application/x-www-form-urlencoded' }, body: form.toString() }), env);
+}
+
+test('automatic weekly draw (Sundays from 8pm UK) emails the winner; unfinished sign-ups are listed for staff', async () => {
+  const { env, mail, call, signIn } = setup();
+  const boss = await signIn('boss@example.org'), joe = await signIn('joe@example.org');
+  // someone asks for a code and never enters it
+  await call('POST', '/api/auth/start', { body: { email: 'lost@example.org' } });
+  assert.equal((await call('GET', '/api/signup/stuck', { cookie: joe })).status, 403);
+  const st = await call('GET', '/api/signup/stuck', { cookie: boss });
+  assert.deepEqual(st.j.people.map(x => x.email), ['lost@example.org'], 'members who finished signing in are not listed');
+  // one entrant in the draw
+  const uid = (await env.DB.prepare("SELECT id FROM users WHERE email='joe@example.org'").first()).id;
+  await env.DB.prepare("INSERT INTO docs(path,coll,data,t,del,by_user) VALUES('minv/iAbCdEfGhIjKl','minv',?1,1,0,'t')").bind(JSON.stringify({ email: 'joe@example.org', first: 'Joe', kind: 'event', status: 'accepted', uid })).run();
+  assert.equal(await autoDraw(env, Date.parse('2026-12-16T21:00:00Z')), null, 'not on a Wednesday');
+  assert.equal(await autoDraw(env, Date.parse('2026-12-13T19:30:00Z')), null, 'not before 8pm on Sunday');
+  mail.length = 0;
+  const r = await autoDraw(env, Date.parse('2026-12-13T20:30:00Z'));
+  assert.equal(r.email, 'joe@example.org');
+  assert.ok(mail.some(m => m.to[0] === 'joe@example.org' && /won 14 days free/.test(m.subject)));
+  assert.equal(await autoDraw(env, Date.parse('2026-12-13T22:00:00Z')), null, 'only once per Sunday');
+  const memb = JSON.parse((await env.DB.prepare('SELECT data FROM docs WHERE path=?1').bind('memb/' + uid).first()).data);
+  assert.equal(memb.on, true);
 });

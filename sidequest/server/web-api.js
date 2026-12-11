@@ -74,6 +74,8 @@ const RULES = {
   aisub: ['admin', 'owner'], ailog: ['admin', 'owner'],
   // mlabel/<member>: a short label staff give an account (to tell apart accounts with the same name)
   mlabel: ['admin', 'admin'],
+  // people who declined an event invite: never emailed again (staff can see the list; only the server writes it)
+  invdecl: ['admin', 'owner'],
   // site security: the 10-minute sweep's status, the lockdown switch and the security log (only staff can read; only the main admin can change)
   secstat: ['admin', 'owner'], secev: ['admin', 'owner'],
 };
@@ -1167,7 +1169,7 @@ async function tccnSigninCheck(req, env, cors) {
 // minv/<id> {email, first, last, status:'pending'|'accepted', tokH, exp, by, t, sent, sends, uid, acceptedAt}. Only staff see these.
 const INV_ID = /^i[A-Za-z0-9]{12}$/, INV_TOK = /^[A-Za-z0-9_-]{32,64}$/, INV_MS = 14 * 864e5;
 const invPage = (title, inner, st = 200) => new Response('<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>' + escHtml(title) + ' | The Magpye Map</title>' +
-  '<style>body{font-family:Arial,sans-serif;background:#f4f1ea;color:#14181a;margin:0;padding:24px}main{max-width:460px;margin:6vh auto;background:#fff;border-radius:18px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,.12)}h1{margin:0 0 10px;font-size:26px}label{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:16px}input[type=checkbox]{width:22px;height:22px;flex:none}button,.b{display:block;width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;background:#b3261e;color:#fff;font-size:17px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}.n{color:#555;font-size:14px}.e{color:#b3261e;font-weight:700}</style></head><body><main>' + inner + '</main></body></html>',
+  '<style>body{font-family:Arial,sans-serif;background:#f4f1ea;color:#14181a;margin:0;padding:24px}main{max-width:460px;margin:6vh auto;background:#fff;border-radius:18px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,.12)}h1{margin:0 0 10px;font-size:26px}label{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:16px}input[type=checkbox]{width:22px;height:22px;flex:none}button,.b{display:block;width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;background:#b3261e;color:#fff;font-size:17px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}.n{color:#555;font-size:14px}.e{color:#b3261e;font-weight:700}label.f{display:block}label.f input{display:block;width:100%;box-sizing:border-box;padding:10px;margin-top:4px;font-size:16px;border:1px solid #bbb;border-radius:8px}</style></head><body><main>' + inner + '</main></body></html>',
   { status: st, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'referrer-policy': 'same-origin' } });
 async function inviteFind(env, id, tok) {
   if (!INV_ID.test(id) || !INV_TOK.test(tok)) return null;
@@ -1176,6 +1178,7 @@ async function inviteFind(env, id, tok) {
 }
 async function inviteMail(env, site, inv, id, tok) {
   const link = site + '/api/invite/open?i=' + id + '&t=' + tok, first = inv.first || 'there';
+  if (inv.kind === 'event') return eventMail(env, site, inv, id, tok, link, first);
   const text = ['Hello ' + first + ',', '', 'The Cross Community Network team has invited you to join The Magpye Map, our free interactive heritage map of Wigan.', '',
     'Tap this link to accept and sign straight in (no code needed):', link, '', 'The link works for 14 days and only once. If you weren’t expecting this, you can ignore this email.', '',
     'The Cross Community Network CIC', 'info@thecrossnetwork.co.uk'].join('\n');
@@ -1183,6 +1186,96 @@ async function inviteMail(env, site, inv, id, tok) {
     '<p><a href="' + link + '" style="background:#b3261e;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block">Accept and sign in</a></p>' +
     '<p style="color:#666">No code needed. The link works for 14 days and only once. If you weren’t expecting this, you can ignore this email.</p></div>';
   return sendFrom(env, (env.MAIL_FROM || 'The Magpye Map <signin@themagpyemap.co.uk>'), inv.email, 'You’re invited to join The Magpye Map', text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk');
+}
+// ---------- opening-event invites (imported from a vCard contacts file) ----------
+const INV_EVENT_MAX = 20, INV_DRAW_DAYS = 14;
+async function eventMail(env, site, inv, id, tok, link, first) {
+  const no = site + '/api/invite/decline?i=' + id + '&t=' + tok;
+  const text = ['Hello ' + first + ',', '', 'You have been invited to The Cross Community Network opening event by one of our team.', '',
+    'If you’d like to come along, accept below and fill in your details to join our site. Everyone who accepts is entered into our free draw to win a 14-day trial of The Magpye Map, and if you win, your account is updated automatically.', '',
+    'Accept: ' + link, '', 'If you don’t wish to continue, you can decline (we won’t email you again) or simply ignore this email: ' + no, '',
+    'Enjoy,', 'The Magpye team, on behalf of The Cross Community Network CIC', 'info@thecrossnetwork.co.uk', '', 'The link works for 14 days and only once. Free draw, no purchase needed: one winner per draw, picked at random from everyone who accepted. The prize is a 14-day trial of The Magpye Map, with no cash alternative.'].join('\n');
+  const html = '<div style="font-family:Arial,sans-serif;font-size:16px;color:#14181a"><p>Hello ' + escHtml(first) + ',</p><p>You have been invited to <b>The Cross Community Network opening event</b> by one of our team.</p>' +
+    '<p>If you’d like to come along, accept below and fill in your details to join our site. Everyone who accepts is entered into our <b>free draw to win a 14-day trial of The Magpye Map</b>. If you win, your account is updated automatically.</p>' +
+    '<p><a href="' + link + '" style="background:#b3261e;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block">Accept and fill in my details</a></p>' +
+    '<p>If you don’t wish to continue, <a href="' + no + '">decline</a> (we won’t email you again) or simply ignore this email.</p>' +
+    '<p>Enjoy,<br>The Magpye team, on behalf of The Cross Community Network CIC</p><p style="color:#666;font-size:13px">The link works for 14 days and only once. Free draw, no purchase needed: one winner per draw, picked at random from everyone who accepted. The prize is a 14-day trial of The Magpye Map, with no cash alternative.</p></div>';
+  return sendFrom(env, (env.MAIL_FROM || 'The Magpye Map <signin@themagpyemap.co.uk>'), inv.email, 'You’re invited: The Cross Community Network opening event', text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk');
+}
+const declKey = async email => 'invdecl/d' + (await sha('decl:' + email)).replace(/[^A-Za-z0-9]/g, '').slice(0, 32);
+// staff import a contacts file: up to 20 people per request (the page sends a long list in batches)
+async function inviteImport(req, env, me, body) {
+  if (!me || !me.admin) return fail(403, 'Only staff can do this.');
+  if (body.consent !== true) return fail(400, 'Please confirm these people know us and would expect this invite.');
+  const list = Array.isArray(body.contacts) ? body.contacts.slice(0, INV_EVENT_MAX + 1) : [];
+  if (!list.length || list.length > INV_EVENT_MAX) return fail(400, 'Send between 1 and ' + INV_EVENT_MAX + ' contacts at a time.');
+  if (!await limit(env.DB, 'invimp:' + me.id, 30, 3600e3)) return fail(429, 'That’s a lot of invites this hour. Please wait a little and carry on.');
+  const site = (env.SITE_URL || new URL(req.url).origin).replace(/\/$/, ''), sent = [], skipped = [], seen = new Set();
+  for (const c of list) {
+    const email = String(c && c.email || '').trim().toLowerCase(), now = Date.now();
+    if (!EMAIL_RE.test(email) || email.length > 200) { skipped.push({ email: email.slice(0, 80), why: 'not a valid email' }); continue; }
+    if (seen.has(email)) { skipped.push({ email, why: 'listed twice' }); continue; } seen.add(email);
+    if (scanEmail(email)) { await secEvent(env, 'email', { where: 'contacts import', why: scanEmail(email), email: email.slice(0, 80) }); skipped.push({ email, why: 'failed the safety check' }); continue; }
+    if (await readDoc(env, await declKey(email))) { skipped.push({ email, why: 'declined before, so we won’t email them' }); continue; }
+    const u = await env.DB.prepare('SELECT id FROM users WHERE email=?1').bind(email).first();
+    if (u) { skipped.push({ email, why: 'already has an account' }); continue; }
+    const open = await env.DB.prepare("SELECT path FROM docs WHERE coll='minv' AND del=0 AND json_extract(data,'$.email')=?1 AND json_extract(data,'$.status')='pending'").bind(email).first();
+    if (open) { skipped.push({ email, why: 'already has an invite waiting' }); continue; }
+    const id = 'i' + rand(16).replace(/[^A-Za-z0-9]/g, '').padEnd(12, 'x').slice(0, 12), tok = rand(32);
+    const inv = { email, first: cleanName(c.first), last: cleanName(c.last), kind: 'event', status: 'pending', by: str(me.email.split('@')[0], 60), t: now, sends: 1, tokH: await sha('inv:' + tok), exp: now + INV_MS, sent: now };
+    if (!await inviteMail(env, site, inv, id, tok)) { skipped.push({ email, why: 'the email couldn’t be sent, try again later' }); continue; }
+    await putDoc(env, 'minv/' + id, JSON.stringify(inv), false, me.id);
+    sent.push(email);
+  }
+  return json({ ok: true, sent: sent.length, skipped });
+}
+async function inviteDecline(env, url) {
+  const id = url.searchParams.get('i') || '', tok = url.searchParams.get('t') || '', inv = await inviteFind(env, id, tok);
+  if (!inv) return invPage('Invite not found', '<h1>This link has expired</h1><p>It may already have been used. You won’t be entered into anything you didn’t accept.</p><p class="n">Questions? Email <b>info@thecrossnetwork.co.uk</b></p>', 404);
+  const now = Date.now();
+  await putDoc(env, 'minv/' + id, JSON.stringify({ ...inv, status: 'declined', tokH: '', declinedAt: now }), false, 'system');
+  await putDoc(env, await declKey(inv.email), JSON.stringify({ t: now, mask: inv.email.replace(/^(.).*(@.*)$/, '$1***$2') }), false, 'system');
+  return invPage('Invite declined', '<h1>No problem</h1><p>You’ve declined the invite. We won’t email you about it again.</p><p class="n">The Cross Community Network CIC · info@thecrossnetwork.co.uk</p>');
+}
+// the free draw: the main admin picks one winner from the people who accepted an event invite
+async function inviteDraw(env, me) {
+  if (!me || !me.owner) return fail(403, 'Only the main admin can run the draw.');
+  const r = await drawOne(env, me.id);
+  return r ? json({ ok: true, ...r }) : fail(400, 'Nobody is in the draw yet. People enter when they accept an event invite.');
+}
+// pick one winner at random, give them 14 free days and email them; used by the button and by the weekly automatic draw
+async function drawOne(env, by) {
+  const { results = [] } = await env.DB.prepare("SELECT path, data FROM docs WHERE coll='minv' AND del=0 AND json_extract(data,'$.kind')='event' AND json_extract(data,'$.status')='accepted' AND json_extract(data,'$.drawWin') IS NULL").all();
+  const pool = results.map(r => { try { return { path: r.path, ...JSON.parse(r.data) }; } catch { return null; } }).filter(x => x && x.uid);
+  if (!pool.length) return null;
+  const win = pool[crypto.getRandomValues(new Uint32Array(1))[0] % pool.length], now = Date.now();
+  const until = await addFreeDays(env, win.uid, INV_DRAW_DAYS, 'event draw', now);
+  const { path, ...rest } = win;
+  await putDoc(env, path, JSON.stringify({ ...rest, drawWin: now, drawUntil: until || '', drawBy: by }), false, by);
+  await putDoc(env, 'ailog/draw' + now, JSON.stringify({ kind: 'draw', uid: win.uid, entrants: pool.length, by, t: now }), false, by);
+  const site = (env.SITE_URL || 'https://themagpyemap.co.uk').replace(/\/$/, ''), first = win.first || 'there';
+  await sendFrom(env, (env.MAIL_FROM || 'The Magpye Map <signin@themagpyemap.co.uk>'), win.email, 'You’ve won 14 days free on The Magpye Map!',
+    ['Hello ' + first + ',', '', 'Congratulations! You’ve won our opening event draw. Your Magpye Map account has been upgraded with 14 days of free member access' + (until ? ', until ' + until : '') + '.', '', 'Just sign in to enjoy it: ' + site, '', 'Enjoy,', 'The Magpye team, on behalf of The Cross Community Network CIC'].join('\n'),
+    '<div style="font-family:Arial,sans-serif;font-size:16px;color:#14181a"><p>Hello ' + escHtml(first) + ',</p><p><b>Congratulations!</b> You’ve won our opening event draw. Your Magpye Map account has been upgraded with <b>14 days of free member access</b>' + (until ? ', until ' + escHtml(until) : '') + '.</p><p><a href="' + site + '" style="background:#b3261e;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block">Open The Magpye Map</a></p><p>Enjoy,<br>The Magpye team, on behalf of The Cross Community Network CIC</p></div>',
+    env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk').catch(() => {});
+  return { name: [win.first, win.last].filter(Boolean).join(' '), email: win.email, until: until || '', entrants: pool.length };
+}
+// the automatic draw: every Sunday from 8pm UK time, once, if anyone has entered
+export async function autoDraw(env, now = Date.now()) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', hour: '2-digit', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(now)).map(x => [x.type, x.value]));
+  if (parts.weekday !== 'Sun' || +parts.hour < 20) return null;
+  const day = `${parts.year}-${parts.month}-${parts.day}`, st = (await readDoc(env, 'secstat/draw')) || {};
+  if (st.day === day) return null;
+  const r = await drawOne(env, 'automatic', now);
+  await putDoc(env, 'secstat/draw', JSON.stringify({ day, at: now, winner: r ? r.email.replace(/^(.).*(@.*)$/, '$1***$2') : '', entrants: r ? r.entrants : 0 }), false, 'system');
+  return r;
+}
+// people who asked for a sign-in code but never entered it (and have no account): staff can send them an invite instead
+async function signupStuck(env, me) {
+  if (!me || !me.admin) return fail(403, 'Only staff can see this.');
+  const since = Date.now() - 30 * 864e5 + CODE_MS;
+  const { results = [] } = await env.DB.prepare('SELECT email, expires, tries FROM login_codes WHERE expires > ?1 AND email NOT IN (SELECT email FROM users) ORDER BY expires DESC LIMIT 300').bind(since).all();
+  return json({ ok: true, people: results.map(r => ({ email: r.email, at: r.expires - CODE_MS, tries: r.tries, waiting: r.expires > Date.now() })) });
 }
 async function inviteSend(req, env, me, body) {
   if (!me || !me.admin) return fail(403, 'Only staff can do this.');
@@ -1254,6 +1347,11 @@ async function inviteOpen(env, url) {
   const id = url.searchParams.get('i') || '', tok = url.searchParams.get('t') || '', inv = await inviteFind(env, id, tok);
   if (!inv) return invPage('Invite not found', '<h1>This invite link has expired</h1><p>It may already have been used, or it’s more than 14 days old.</p><p class="n">If you’re already a member, just sign in on the map. Otherwise ask us to send a new one: <b>info@thecrossnetwork.co.uk</b></p><a class="b" href="/">Open The Magpye Map</a>', 410);
   const err = url.searchParams.get('e') ? '<p class="e">Please tick both boxes to accept.</p>' : '';
+  if (inv.kind === 'event') return invPage('Accept your invite', '<h1>You’re invited' + (inv.first ? ', ' + escHtml(inv.first) : '') + '!</h1><p>An admin has invited you to <b>The Cross Community Network opening event</b>. Fill in your details to accept and join our site as <b>' + escHtml(inv.email) + '</b>. Accepting enters you into our free draw to win a <b>14-day trial of The Magpye Map</b>; if you win, your account is updated automatically.</p>' + err +
+    '<form method="post" action="/api/invite/accept"><input type="hidden" name="i" value="' + escHtml(id) + '"><input type="hidden" name="t" value="' + escHtml(tok) + '">' +
+    '<label class="f">First name <input name="first" maxlength="60" autocomplete="given-name" value="' + escHtml(inv.first || '') + '"></label><label class="f">Surname <input name="last" maxlength="60" autocomplete="family-name" value="' + escHtml(inv.last || '') + '"></label>' +
+    '<label><input type="checkbox" name="age16" value="1"> I’m 16 or over</label><label><input type="checkbox" name="agree" value="1"> I agree to the <a href="/#privacy" target="_blank">privacy policy</a></label>' +
+    '<label><input type="checkbox" name="mkt" value="1"> Send me news and offers (stop any time)</label><button>Accept and join</button></form><p class="n">Don’t want to go ahead? Just close this page, or use the decline link in the email.</p><p class="n">From the Magpye team, on behalf of The Cross Community Network CIC.</p>');
   return invPage('Accept your invite', '<h1>Welcome' + (inv.first ? ', ' + escHtml(inv.first) : '') + '!</h1><p>You’ve been invited to join <b>The Magpye Map</b> as <b>' + escHtml(inv.email) + '</b>. Joining is free.</p>' + err +
     '<form method="post" action="/api/invite/accept"><input type="hidden" name="i" value="' + escHtml(id) + '"><input type="hidden" name="t" value="' + escHtml(tok) + '">' +
     '<label><input type="checkbox" name="age16" value="1"> I’m 16 or over</label><label><input type="checkbox" name="agree" value="1"> I agree to the <a href="/#privacy" target="_blank">privacy policy</a></label>' +
@@ -1272,6 +1370,7 @@ async function inviteAccept(req, env, url) {
   const now = Date.now(), cookie = await startSession(env, inv.email);
   const u = await env.DB.prepare('SELECT id FROM users WHERE email=?1').bind(inv.email).first();
   if (!await readDoc(env, 'mem/' + u.id)) await putDoc(env, 'mem/' + u.id, JSON.stringify({ age: '16', first: inv.first, t: now, src: 'invite' }), false, u.id);
+  if (inv.kind === 'event') { const fn = cleanName(f.get('first')), ln = cleanName(f.get('last')); if (fn) inv.first = fn; if (ln) inv.last = ln; inv.draw = now; }
   const prof = (await readDoc(env, 'prof/' + u.id)) || {}, name = (inv.first + ' ' + inv.last).trim();
   await putDoc(env, 'prof/' + u.id, JSON.stringify({ ...prof, name: prof.name || name, first: prof.first || inv.first, last: prof.last || inv.last, email: inv.email,
     mask: prof.mask || inv.email.replace(/^(.).*(@.*)$/, '$1***$2'), age: prof.age || '16', agreed: prof.agreed || now, mkt: !!(prof.mkt || f.get('mkt') === '1'), src: prof.src || 'invite', t: now }), false, u.id);
@@ -1812,7 +1911,10 @@ export async function secSweep(env, now = Date.now()) {
     await putDoc(env, 'secstat/daily', JSON.stringify({ date: today, at: now, checks: secSelfCheck(env) }), false, 'system');
     // the privacy policy promises security log entries are kept for up to 12 months
     await env.DB.prepare("UPDATE docs SET del=1, data='{}', t=?1 WHERE coll='secev' AND del=0 AND t < ?2").bind(now, now - 365 * 864e5).run();
+    // unfinished sign-ups are kept for 30 days so staff can help, then forgotten
+    await env.DB.prepare('DELETE FROM login_codes WHERE expires < ?1').bind(now - 30 * 864e5).run();
   }
+  await autoDraw(env, now).catch(e => logErr(env, 'auto-draw', e && e.message));
   const status = why.length || (locked && +locked.until > now) ? 'red' : (n.foreign || n.badcode || n.email || n.photo) ? 'amber' : 'green';
   await putDoc(env, 'secstat/now', JSON.stringify({ at: now, status, counts: n, why }), false, 'system');
   return { status, counts: n, why };
@@ -1823,6 +1925,7 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'GET' && p === '/api/auth/link') return authLink(env, url);
     if (method === 'GET' && p === '/api/remind/off') return remindOff(env, url);
     if (method === 'GET' && p === '/api/invite/open') return inviteOpen(env, url);
+    if (method === 'GET' && p === '/api/invite/decline') return inviteDecline(env, url);
     if (method === 'POST' && p === '/api/invite/accept') return inviteAccept(req, env, url);
     if (method === 'GET' && p.startsWith('/api/file/')) return getFile(req, env, p.slice(10));
     if (method === 'POST' && p === '/api/ai-submissions') return aiSubmit(req, env);
@@ -1874,6 +1977,9 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'POST' && p === '/api/publish') return publishOwn(env, me, body);
     if (method === 'POST' && p === '/api/ai-submissions/decide') return aiDecide(env, me, body);
     if (method === 'POST' && p === '/api/invite') return inviteSend(req, env, me, body);
+    if (method === 'POST' && p === '/api/invite/import') return inviteImport(req, env, me, body);
+    if (method === 'POST' && p === '/api/invite/draw') return inviteDraw(env, me);
+    if (method === 'GET' && p === '/api/signup/stuck') return signupStuck(env, me);
     if (method === 'POST' && p === '/api/invite/delete') return inviteDelete(env, me, body);
     if (method === 'POST' && p === '/api/member/remove') return memberRemove(env, me, body);
     if (method === 'GET' && p === '/api/ai-access/code') return aiAccessAdmin(env, me, 'read');

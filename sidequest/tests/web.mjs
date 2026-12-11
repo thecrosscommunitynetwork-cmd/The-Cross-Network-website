@@ -183,6 +183,14 @@ try {
       // inviting an email that's already a member names who it belongs to
       { let msg = ''; a.once('dialog', d => { msg = d.message(); d.accept(); }); await a.fill('#invEmail', 'sam@example.org'); await a.click('#invForm button'); await a.waitForTimeout(800);
         log('invite-existing-names-member', /already belongs to a member: Sam/.test(msg), msg); await a.fill('#invEmail', ''); }
+      // importing a vCard contacts file sends the opening-event invite to everyone with an email
+      { const vcf = 'BEGIN:VCARD\r\nVERSION:3.0\r\nN:Stone;Rita;;;\r\nFN:Rita Stone\r\nEMAIL;TYPE=INTERNET:rita@example.org\r\nEND:VCARD\r\nBEGIN:VCARD\r\nVERSION:3.0\r\nFN:Dev Patel\r\nitem1.EMAIL:dev@example.org\r\nEND:VCARD\r\nBEGIN:VCARD\r\nFN:No Email\r\nEND:VCARD\r\n';
+        await a.setInputFiles('#impFile', { name: 'contacts.vcf', mimeType: 'text/vcard', buffer: Buffer.from(vcf) }); await a.waitForTimeout(400);
+        const prev = await a.textContent('#impPrev');
+        await a.check('#impConsent'); await a.click('#impGo'); await a.waitForTimeout(2500);
+        await a.waitForFunction(() => document.querySelectorAll('#invList .evtag').length === 2, null, { timeout: 20000 }).catch(() => {});
+        const done = await a.textContent('#impPrev'), tags = await a.$$eval('#invList .evtag', e => e.length), draw = await a.textContent('#drawBox');
+        log('import-vcard-sends-event-invites', /3 contacts found/.test(prev) && /2 with an email/.test(prev) && /Sent 2 event invites/.test(done) && tags === 2 && /2 invited/.test(draw), [prev.slice(0, 60), done.slice(0, 80), tags, draw.slice(0, 80)].join(' | ')); }
       // removing inactive accounts: an old account shows under "Inactive", the main admin removes it
       { const old = 'uOldAcct1234', yr = Date.now() - 400 * 864e5;
         await env.DB.prepare('INSERT INTO users(id,email,created_at,last_login) VALUES(?1,?2,?3,?3)').bind(old, 'old@example.org', yr).run();
