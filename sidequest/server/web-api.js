@@ -1190,9 +1190,13 @@ async function inviteSend(req, env, me, body) {
     const email = String(body.email || '').trim().toLowerCase();
     if (!EMAIL_RE.test(email) || email.length > 200) return fail(400, 'Please add a valid email address.');
     const u = await env.DB.prepare('SELECT id FROM users WHERE email=?1').bind(email).first();
-    if (u && await readDoc(env, 'mem/' + u.id)) return fail(400, 'That email already belongs to a member.');
-    const { results: open = [] } = await env.DB.prepare("SELECT path FROM docs WHERE coll='minv' AND del=0 AND json_extract(data,'$.email')=?1 AND json_extract(data,'$.status')='pending'").bind(email).all();
-    if (open.length) return fail(400, 'That email already has an invite waiting. Use Resend on it instead.');
+    if (u && await readDoc(env, 'mem/' + u.id)) {
+      const pf = (await readDoc(env, 'prof/' + u.id)) || {}, nm = str(pf.name || [pf.first, pf.last].filter(Boolean).join(' '), 80).trim();
+      return fail(400, 'That email already belongs to a member' + (nm ? ': ' + nm : '') + '.');
+    }
+    const { results: open = [] } = await env.DB.prepare("SELECT data FROM docs WHERE coll='minv' AND del=0 AND json_extract(data,'$.email')=?1 AND json_extract(data,'$.status')='pending'").bind(email).all();
+    if (open.length) { let o = {}; try { o = JSON.parse(open[0].data); } catch { o = {}; } const nm = [o.first, o.last].filter(Boolean).join(' ');
+      return fail(400, 'That email already has an invite waiting' + (nm ? ' for ' + nm : '') + '. Use Resend on it instead.'); }
     id = 'i' + rand(16).replace(/[^A-Za-z0-9]/g, '').padEnd(12, 'x').slice(0, 12);
     inv = { email, first: cleanName(body.first), last: cleanName(body.last), status: 'pending', by: str(body.by || me.email.split('@')[0], 60), t: now, sends: 0 };
   }
@@ -1211,6 +1215,32 @@ async function inviteDelete(env, me, body) {
   if (inv.status !== 'pending') return fail(400, 'They’ve already accepted, so they’re a member now.');
   await putDoc(env, 'minv/' + id, '{}', true, me.id);
   return json({ ok: true });
+}
+// Removing inactive accounts (main admin only). Only accounts not online for the chosen time can go, and never staff,
+// the main admins, or anyone with an active membership. Removes the sign-in and every record kept under the member's id
+// (profile, membership, notes, labels, visit records). Places, photos and posts they shared stay on the map.
+const REMOVE_DAYS = [90, 180, 365];
+async function memberRemove(env, me, body) {
+  if (!me || !me.owner) return fail(403, 'Only the main admin can remove accounts.');
+  const days = +body.days, ids = Array.isArray(body.ids) ? [...new Set(body.ids.map(String))].slice(0, 500) : [];
+  if (!REMOVE_DAYS.includes(days)) return fail(400, 'Choose 3, 6 or 12 months.');
+  if (!ids.length) return fail(400, 'No accounts chosen.');
+  const now = Date.now(), cut = now - days * 864e5, all = new Map((await lastOnline(env)).map(x => [x.id, x])), own = owners(env);
+  const removed = [], skipped = [];
+  for (const id of ids) {
+    const x = all.get(id);
+    if (!x || !/^u[A-Za-z0-9]{4,40}$/.test(id)) { skipped.push({ id, why: 'not found' }); continue; }
+    const memb = await readDoc(env, 'memb/' + id), today = new Date(now).toISOString().slice(0, 10);
+    const why = id === me.id ? 'your own account' : own.includes(x.email) || x.staff ? 'staff account' : memb && memb.on && (!memb.until || memb.until >= today) ? 'active membership' : x.last > cut ? 'online recently' : '';
+    if (why) { skipped.push({ id, why }); continue; }
+    await env.DB.prepare('DELETE FROM sessions WHERE user_id=?1').bind(id).run();
+    await env.DB.prepare('DELETE FROM login_codes WHERE email=?1').bind(x.email).run();
+    await env.DB.prepare("UPDATE docs SET del=1, data='{}', t=?2 WHERE del=0 AND (path LIKE '%/' || ?1 OR path LIKE '%/' || ?1 || '.%')").bind(id, now).run();
+    await env.DB.prepare('DELETE FROM users WHERE id=?1').bind(id).run();
+    removed.push(id);
+  }
+  await putDoc(env, 'ailog/rm' + now + rand(3).replace(/[^A-Za-z0-9]/g, ''), JSON.stringify({ kind: 'remove', removed: removed.length, skipped: skipped.length, days, by: me.id, t: now }), false, me.id);
+  return json({ ok: true, removed, skipped });
 }
 async function inviteOpen(env, url) {
   const id = url.searchParams.get('i') || '', tok = url.searchParams.get('t') || '', inv = await inviteFind(env, id, tok);
@@ -1741,6 +1771,7 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'POST' && p === '/api/ai-submissions/decide') return aiDecide(env, me, body);
     if (method === 'POST' && p === '/api/invite') return inviteSend(req, env, me, body);
     if (method === 'POST' && p === '/api/invite/delete') return inviteDelete(env, me, body);
+    if (method === 'POST' && p === '/api/member/remove') return memberRemove(env, me, body);
     if (method === 'GET' && p === '/api/ai-access/code') return aiAccessAdmin(env, me, 'read');
     if (method === 'POST' && p === '/api/ai-access/on') return aiAccessAdmin(env, me, 'on');
     if (method === 'POST' && p === '/api/ai-access/off') return aiAccessAdmin(env, me, 'off');

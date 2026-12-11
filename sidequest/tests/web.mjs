@@ -169,6 +169,20 @@ try {
       log('invite-shows-pending-red', row.includes('Ivy') && row.includes('Pending') && row.includes('invitee@example.org') && red === 'rgb(198, 40, 40)', row.slice(0, 120) + ' ' + red);
       a.once('dialog', d => d.accept()); await a.click('#invList [data-invdel]'); await a.waitForTimeout(800);
       log('invite-delete-removes-row', !(await a.$$('#invList .invrow')).length, '');
+      // inviting an email that's already a member names who it belongs to
+      { let msg = ''; a.once('dialog', d => { msg = d.message(); d.accept(); }); await a.fill('#invEmail', 'sam@example.org'); await a.click('#invForm button'); await a.waitForTimeout(800);
+        log('invite-existing-names-member', /already belongs to a member: Sam/.test(msg), msg); await a.fill('#invEmail', ''); }
+      // removing inactive accounts: an old account shows under "Inactive", the main admin removes it
+      { const old = 'uOldAcct1234', yr = Date.now() - 400 * 864e5;
+        await env.DB.prepare('INSERT INTO users(id,email,created_at,last_login) VALUES(?1,?2,?3,?3)').bind(old, 'old@example.org', yr).run();
+        for (const [c, d] of [['mem', { age: '16', first: 'Olly', t: yr }], ['prof', { name: 'Olly Oldham', first: 'Olly', email: 'old@example.org', t: yr }]])
+          await env.DB.prepare('INSERT INTO docs(path,coll,data,t,del,by_user) VALUES(?1,?2,?3,?4,0,?5)').bind(c + '/' + old, c, JSON.stringify(d), yr, old).run();
+        await a.reload(); await a.waitForTimeout(1800); await a.selectOption('#mF', 'in180'); await a.waitForTimeout(500);
+        const bar = await a.textContent('#memRm');
+        a.once('dialog', d => d.accept('REMOVE')); await a.click('#memRmGo'); await a.waitForTimeout(2500);
+        const gone = !(await env.DB.prepare('SELECT id FROM users WHERE id=?1').bind(old).first()), samKept = !!(await env.DB.prepare("SELECT id FROM users WHERE email='sam@example.org'").first());
+        log('remove-inactive-accounts', bar.includes('Remove these') && bar.includes('Olly') === false && gone && samKept, bar.slice(0, 120) + ' gone=' + gone + ' sam=' + samKept);
+        await a.goto(BASE + '/#members'); await a.waitForTimeout(1200); }
       // a real browser opens the emailed link, ticks the boxes and is signed in as a member
       await a.fill('#invEmail', 'ivy2@example.org'); await a.fill('#invFirst', 'Ivy'); await a.click('#invForm button'); await a.waitForTimeout(800);
       const link = (mail[mail.length - 1].text.match(/https?:\S+\/api\/invite\/open\?\S+/) || [])[0] || '';

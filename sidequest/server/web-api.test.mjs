@@ -1003,7 +1003,8 @@ test('staff invites: email a sign-in link, pending until accepted, staff can res
   // the link can't be used twice, an accepted invite can't be deleted, and members can't be invited again
   assert.equal((await form({ i: id, t: q2.get('t'), age16: '1', agree: '1' })).status, 410);
   assert.equal((await call('POST', '/api/invite/delete', { cookie: boss, body: { id } })).status, 400);
-  assert.equal((await call('POST', '/api/invite', { cookie: boss, body: { email: 'new@example.org' } })).status, 400);
+  const again = await call('POST', '/api/invite', { cookie: boss, body: { email: 'new@example.org' } });
+  assert.deepEqual([again.status, again.j.error], [400, 'That email already belongs to a member: Nia Hart.']);
   // a pending invite can be deleted, and its link stops working
   mail.length = 0;
   const i2 = (await call('POST', '/api/invite', { cookie: boss, body: { email: 'gone@example.org' } })).j.id;
@@ -1012,6 +1013,34 @@ test('staff invites: email a sign-in link, pending until accepted, staff can res
   assert.equal((await call('POST', '/api/invite/delete', { cookie: boss, body: { id: i2 } })).status, 200);
   assert.equal(await doc(env, 'minv/' + i2), null);
   assert.equal((await call('GET', '/api/invite/open?i=' + i2 + '&t=' + t2)).status, 410);
+});
+
+test('the main admin can remove inactive accounts, never staff, paid members or recent ones', async () => {
+  const { env, call, signIn } = setup();
+  const boss = await signIn('boss@example.org'), mod = await signIn('mod@example.org');
+  const ids = {};
+  for (const e of ['old@example.org', 'recent@example.org', 'paid@example.org', 'mod@example.org']) {
+    if (e !== 'mod@example.org') await signIn(e);
+    ids[e] = (await env.DB.prepare('SELECT id FROM users WHERE email=?1').bind(e).first()).id;
+  }
+  const yearAgo = Date.now() - 400 * 864e5;
+  for (const e of ['old@example.org', 'paid@example.org', 'mod@example.org']) await env.DB.prepare('UPDATE users SET last_login=?2, created_at=?2 WHERE id=?1').bind(ids[e], yearAgo).run();
+  const put = (p, d) => env.DB.prepare('INSERT INTO docs(path,coll,data,t,del,by_user) VALUES(?1,?2,?3,1,0,?4) ON CONFLICT(path) DO UPDATE SET data=?3').bind(p, p.split('/')[0], JSON.stringify(d), 'x').run();
+  await put('prof/' + ids['old@example.org'], { name: 'Old One' });
+  await put('mlabel/' + ids['old@example.org'], { text: 'spare' });
+  await put('memb/' + ids['paid@example.org'], { on: true, until: '2999-01-01' });
+  await put('staff/' + ids['mod@example.org'], { role: 'moderator' });
+  // a moderator can't, and the time must be 3, 6 or 12 months
+  assert.equal((await call('POST', '/api/member/remove', { cookie: mod, body: { ids: [ids['old@example.org']], days: 180 } })).status, 403);
+  assert.equal((await call('POST', '/api/member/remove', { cookie: boss, body: { ids: [ids['old@example.org']], days: 7 } })).status, 400);
+  const r = await call('POST', '/api/member/remove', { cookie: boss, body: { ids: Object.values(ids), days: 180 } });
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.j.removed, [ids['old@example.org']]);
+  assert.deepEqual(r.j.skipped.map(x => x.why).sort(), ['active membership', 'online recently', 'staff account']);
+  assert.equal(await env.DB.prepare('SELECT id FROM users WHERE id=?1').bind(ids['old@example.org']).first(), null);
+  assert.equal(await doc(env, 'prof/' + ids['old@example.org']), null);
+  assert.equal(await doc(env, 'mlabel/' + ids['old@example.org']), null);
+  assert.ok(await env.DB.prepare('SELECT id FROM users WHERE id=?1').bind(ids['paid@example.org']).first());
 });
 
 test('insights: cookie-free statistics from both sites, totals only, staff can read them', async () => {
