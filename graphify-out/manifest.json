@@ -3060,8 +3060,8 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1796949591.6097631,
-    "seen": 1796949966.8645172,
+    "mtime": 1796950918.5824373,
+    "seen": 1796951461.2554615,
     "ast_hash": "5bf1662e038415cd1a0a38085580f705",
     "semantic_hash": ""
   },
@@ -4236,8 +4236,8 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1796949698.6260374,
-    "seen": 1796949966.8594823,
+    "mtime": 1796950918.5864375,
+    "seen": 1796951461.2505167,
     "ast_hash": "ba7c2061c0f316c453537b721b50477f",
     "semantic_hash": ""
   },
@@ -5121,6 +5121,18 @@
     "mtime": 1796937051.5710151,
     "seen": 1796937059.2365918,
     "ast_hash": "a19b9d8647066ad6b41c4967d0e5bf1f",
+    "semantic_hash": ""
+  },
+  ".claude/skills/heritage-image-prompts/EXAMPLES.md": {
+    "mtime": 1796951422.745256,
+    "seen": 1796951461.2514758,
+    "ast_hash": "0e2e28750916e728684679b16750f1cd",
+    "semantic_hash": ""
+  },
+  ".claude/skills/heritage-image-prompts/SKILL.md": {
+    "mtime": 1796951449.1333208,
+    "seen": 1796951461.2514772,
+    "ast_hash": "a87411c5aa9823a3c6f3370f66934d98",
     "semantic_hash": ""
   },
   "package-lock.json": {
