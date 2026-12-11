@@ -953,6 +953,64 @@ test('members sign in to the TCCN network switch with an email code; non-members
   assert.equal((await tc('/api/tccn/signin/check', { email: 'staff@example.org', code: mail[0].subject.slice(0, 6) })).status, 200);
 });
 
+test('staff invites: email a sign-in link, pending until accepted, staff can resend or delete', async () => {
+  const { env, mail, call, signIn } = setup();
+  const boss = await signIn('boss@example.org'), joe = await signIn('joe@example.org');
+  // only staff can invite
+  assert.equal((await call('POST', '/api/invite', { cookie: joe, body: { email: 'new@example.org' } })).status, 403);
+  assert.equal((await call('POST', '/api/invite', { cookie: boss, body: { email: 'not-an-email' } })).status, 400);
+  mail.length = 0;
+  const inv = await call('POST', '/api/invite', { cookie: boss, body: { email: 'New@Example.org', first: 'Nia', last: 'Hart' } });
+  assert.equal(inv.status, 200);
+  const id = inv.j.id;
+  assert.deepEqual(mail[0].to, ['new@example.org']);
+  assert.match(mail[0].subject, /invited to join The Magpye Map/);
+  const link = (mail[0].text.match(/https:\S+\/api\/invite\/open\?\S+/) || [])[0];
+  assert.ok(link);
+  let d = await doc(env, 'minv/' + id);
+  assert.deepEqual([d.status, d.email, d.first, d.sends], ['pending', 'new@example.org', 'Nia', 1]);
+  // a second invite to the same email is refused; resend makes a new link and the old one stops working
+  assert.equal((await call('POST', '/api/invite', { cookie: boss, body: { email: 'new@example.org' } })).status, 400);
+  const re = await call('POST', '/api/invite', { cookie: boss, body: { id } });
+  assert.equal(re.status, 200);
+  const link2 = (mail.at(-1).text.match(/https:\S+\/api\/invite\/open\?\S+/) || [])[0];
+  const q = new URL(link).searchParams, q2 = new URL(link2).searchParams;
+  assert.equal((await call('GET', '/api/invite/open?i=' + id + '&t=' + q.get('t'))).status, 410);
+  const page = await call('GET', '/api/invite/open?i=' + id + '&t=' + q2.get('t'));
+  assert.equal(page.status, 200);
+  assert.match(await (await handleApi(new Request(ORIGIN + '/api/invite/open?i=' + id + '&t=' + q2.get('t')), env)).text(), /Accept and sign in/);
+  const form = (o) => handleApi(new Request(ORIGIN + '/api/invite/accept', { method: 'POST', headers: { origin: ORIGIN, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(o).toString() }), env);
+  // another website can't accept for them, and both boxes must be ticked
+  assert.equal((await handleApi(new Request(ORIGIN + '/api/invite/accept', { method: 'POST', headers: { origin: 'https://evil.example', 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ i: id, t: q2.get('t'), age16: '1', agree: '1' }).toString() }), env)).status, 403);
+  const noTick = await form({ i: id, t: q2.get('t'), age16: '1' });
+  assert.equal(noTick.status, 303);
+  assert.match(noTick.headers.get('location'), /e=1/);
+  assert.equal((await doc(env, 'minv/' + id)).status, 'pending');
+  // accepting signs them in and makes them a member
+  const ok = await form({ i: id, t: q2.get('t'), age16: '1', agree: '1', mkt: '1' });
+  assert.equal(ok.status, 303);
+  assert.equal(ok.headers.get('location'), '/#me');
+  const ck = (ok.headers.get('set-cookie') || '').split(';')[0];
+  const me = await call('GET', '/api/me', { cookie: ck });
+  assert.equal(me.j.email, 'new@example.org');
+  const mem = await doc(env, 'mem/' + me.j.id), prof = await doc(env, 'prof/' + me.j.id);
+  assert.deepEqual([mem.src, prof.name, prof.mkt], ['invite', 'Nia Hart', true]);
+  d = await doc(env, 'minv/' + id);
+  assert.deepEqual([d.status, d.uid, d.tokH], ['accepted', me.j.id, '']);
+  // the link can't be used twice, an accepted invite can't be deleted, and members can't be invited again
+  assert.equal((await form({ i: id, t: q2.get('t'), age16: '1', agree: '1' })).status, 410);
+  assert.equal((await call('POST', '/api/invite/delete', { cookie: boss, body: { id } })).status, 400);
+  assert.equal((await call('POST', '/api/invite', { cookie: boss, body: { email: 'new@example.org' } })).status, 400);
+  // a pending invite can be deleted, and its link stops working
+  mail.length = 0;
+  const i2 = (await call('POST', '/api/invite', { cookie: boss, body: { email: 'gone@example.org' } })).j.id;
+  const t2 = new URL(mail[0].text.match(/https:\S+\/api\/invite\/open\?\S+/)[0]).searchParams.get('t');
+  assert.equal((await call('POST', '/api/invite/delete', { cookie: joe, body: { id: i2 } })).status, 403);
+  assert.equal((await call('POST', '/api/invite/delete', { cookie: boss, body: { id: i2 } })).status, 200);
+  assert.equal(await doc(env, 'minv/' + i2), null);
+  assert.equal((await call('GET', '/api/invite/open?i=' + i2 + '&t=' + t2)).status, 410);
+});
+
 test('insights: cookie-free statistics from both sites, totals only, staff can read them', async () => {
   const { env, call, signIn } = setup();
   const TC = 'https://tccn-preview.wigan-side-quest.pages.dev';

@@ -161,6 +161,14 @@ try {
       const lt = await a.textContent('#memList'); const open = await a.$eval('#memList details', el => el.open);
       await a.fill('#mQ', 'work account'); await a.waitForTimeout(400); const found = (await a.$$('#memList [data-mbox]')).length; await a.fill('#mQ', ''); await a.waitForTimeout(300);
       log('member-label-pencil', lt.includes('🏷 Work account') && found === 1, String(open) + ' ' + found); }
+    // staff invite: the person shows red "Pending" until they accept, and staff can delete the invite
+    { await a.goto(BASE + '/#members'); await a.waitForTimeout(1200); await a.fill('#invEmail', 'invitee@example.org'); await a.fill('#invFirst', 'Ivy'); await a.click('#invForm button'); await a.waitForTimeout(800);
+      await a.reload(); await a.waitForTimeout(1800);
+      const row = await a.$eval('#invList', el => el.textContent).catch(() => '');
+      const red = await a.$eval('#invList .invrow', el => getComputedStyle(el).borderColor).catch(() => '');
+      log('invite-shows-pending-red', row.includes('Ivy') && row.includes('Pending') && row.includes('invitee@example.org') && red === 'rgb(198, 40, 40)', row.slice(0, 120) + ' ' + red);
+      a.once('dialog', d => d.accept()); await a.click('#invList [data-invdel]'); await a.waitForTimeout(800);
+      log('invite-delete-removes-row', !(await a.$$('#invList .invrow')).length, ''); }
     // a paid job from TheCrossNetwork site: red marker on the member, the job on the dashboard, then HOLD
     { const sam = await env.DB.prepare("SELECT id FROM users WHERE email='sam@example.org'").first();
       await env.DB.prepare("INSERT INTO docs(path,coll,data,t) VALUES('pjob/cs_test_1','pjob',?1,?2)").bind(JSON.stringify({ status: 'paid', item: 'Surname certificate', surname: 'PYE', pence: 3499, cur: 'gbp', name: 'Sam Pye', email: 'sam@example.org', addr: '1 Pier St, Wigan', fields: [], uid: sam.id, sess: 'cs_test_1', t: Date.now() }), Date.now()).run();
