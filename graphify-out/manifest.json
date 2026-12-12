@@ -1,8 +1,8 @@
 {
   ".claude/hooks/session-start.sh": {
-    "mtime": 1796854795.619439,
-    "seen": 1796854824.117906,
-    "ast_hash": "3e48f2a8b1c25527496dfb7256f12339",
+    "mtime": 1797110789.4409325,
+    "seen": 1797110811.310285,
+    "ast_hash": "3d77edc8d3d34ef0a4ce45fa55dccf70",
     "semantic_hash": ""
   },
   ".claude/settings.json": {
@@ -3095,9 +3095,27 @@
     "ast_hash": "6a9a89fa7a740d60669fd4c7fb97e47d",
     "semantic_hash": ""
   },
+  ".claude/skills/marketing-psychology/SKILL.md": {
+    "mtime": 1797110780.9131007,
+    "seen": 1797110811.3106499,
+    "ast_hash": "bbaf1388d7b7c05819563db51cdf40b4",
+    "semantic_hash": ""
+  },
+  "docs/links.md": {
+    "mtime": 1797057327.5559487,
+    "seen": 1797110811.3107882,
+    "ast_hash": "9762bf9f03c7b53da9fd96449213804d",
+    "semantic_hash": ""
+  },
+  "requirements-quant.txt": {
+    "mtime": 1797110792.10151,
+    "seen": 1797110811.310789,
+    "ast_hash": "f1287463556439bf6ddced0b0ad95d9f",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1796854800.502056,
-    "seen": 1796854824.118447,
+    "mtime": 1797110792.6255102,
+    "seen": 1797110811.3108087,
     "ast_hash": "9d9cb866fcd2076ed17afa82c9eaab54",
     "semantic_hash": ""
   }

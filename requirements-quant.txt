@@ -1,0 +1,2 @@
+vectorbt==1.2.2
+pyqlib==0.9.7

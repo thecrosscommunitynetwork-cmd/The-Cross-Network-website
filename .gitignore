@@ -5,3 +5,8 @@ node_modules/
 # graphify build caches and local state (regenerated on each build)
 graphify-out/cache/
 graphify-out/.graphify_*
+
+# Skills installed by .claude/hooks/session-start.sh (not committed)
+.claude/skills/last30days/
+.claude/skills/huashu-art-motion/
+.venv-quant/
