@@ -4278,9 +4278,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-06/queue.json": {
-    "mtime": 1796977456.3331556,
-    "seen": 1796979210.8101065,
-    "ast_hash": "2fef5c0b1c4658ad9fe88c7550c0bea5",
+    "mtime": 1797011560.2854314,
+    "seen": 1797138112.8216267,
+    "ast_hash": "8800921157325e511c3d68913d9d80d2",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-06/upload.mjs": {
@@ -5133,6 +5133,30 @@
     "mtime": 1796951449.1333208,
     "seen": 1796951461.2514772,
     "ast_hash": "a87411c5aa9823a3c6f3370f66934d98",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-13/build.js": {
+    "mtime": 1797122941.5799258,
+    "seen": 1797138112.8217082,
+    "ast_hash": "09c3ba470797335ef61d475454f326c0",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-13/queue.js": {
+    "mtime": 1797122953.7103639,
+    "seen": 1797138112.82171,
+    "ast_hash": "f39b01ca81340f5cdef70149bdf485e0",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-13/upload.mjs": {
+    "mtime": 1797122941.5797591,
+    "seen": 1797138112.8217115,
+    "ast_hash": "5cacbde686c256fef1b3aa47360edcfc",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-13/cards.html": {
+    "mtime": 1797122941.5795684,
+    "seen": 1797138112.8282409,
+    "ast_hash": "aac3dde6d6f96dc7926f361036027881",
     "semantic_hash": ""
   },
   "package-lock.json": {
