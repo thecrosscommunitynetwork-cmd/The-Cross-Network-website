@@ -23,11 +23,12 @@ Network** (id `420313497842997`). These ids are fixed in the server code and nev
    "change": [3 plain things we'll do differently] }`. `eng` = likes + comments + shares + saves (+ YouTube likes).
    Include YouTube Shorts views and likes in the Reels figures once YouTube is connected.
 2. **Plan the new week from what worked.** 28 posts: 4 a day at 07:45, 12:15, 17:15 and 19:45, at least 2 Reels a day.
-   **From 13 Dec 2026 (Steve's trial):** each day alternates old style and new style: 07:45 🎬 AI story video, 12:15
-   old-style Reel, 17:15 🎬 AI story video, 19:45 old-style Reel. Steve is watching which does better; let step 1's
-   numbers decide whether to keep the mix. The old-style picture posts from 13–19 Dec were moved to 20–26 Dec
-   (07:45 and 17:15), so for 20–26 Dec make **only 14 story videos** and no other posts. From 27 Dec onwards make
-   14 old-style Reels (12:15, 19:45) plus 14 story videos (07:45, 17:15) each week.
+   **From 14 Dec 2026 (Steve): 2 posts a day only, one at 12:15 (midday) and one at 19:45 (evening)**, alternating
+   old style and new style: 12:15 old-style Reel or picture post, 19:45 🎬 AI story video. Steve is watching which does
+   better; let step 1's numbers decide the mix. Posts already approved now run to Fri 1 Jan 2027 (20–26 Dec are the
+   moved picture posts; 27 Dec–1 Jan the moved Reels and story videos), so **Sun 20 Dec: make nothing new**, only the
+   review and report. **Sun 27 Dec: make Sat 2 Jan only** (one Reel 12:15, one story video 19:45). From Sun 3 Jan:
+   7 old-style posts (12:15) + 7 story videos (19:45) a week. Ignore "28 posts, 4 a day" above.
    **AI story videos:** copy `week-2026-12-13/stories/` (stories.json, build.mjs, upload.mjs). 14 places not used in
    the last two weeks, 5–6 scenes each, every line from the place's page (legends said as legends). AI pictures:
    `gen2.py` (SD-Turbo, 2 per scene, ~30 s each on this machine), pick the better of each pair in `picks.json`, then
