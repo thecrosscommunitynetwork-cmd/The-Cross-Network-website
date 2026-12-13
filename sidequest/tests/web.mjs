@@ -422,8 +422,18 @@ try {
       }
       { const pf = await a.textContent('#socPerf'); log('social-results-panel', /Reels did best/.test(pf) && /Haigh tunnel/.test(pf) && /#LocalHistory/.test(pf) && /More canal Reels/.test(pf), pf.slice(0, 120)); }
       log('social-notice-shows', /Posted on Instagram: Earlier post/.test(await a.textContent('#socNotes')) && await a.isVisible('#socNew'));
+      { // a week waiting for approval is flagged, on every admin page, and one tap goes straight to the box
+        await a.evaluate(() => { location.hash = '#review'; }); await a.waitForTimeout(700);
+        const bar = await a.evaluate(() => { const b = document.querySelector('#v-review .cmdbar'); return b && !b.hidden ? b.textContent : ''; });
+        await a.evaluate(() => { location.hash = '#admin'; document.querySelectorAll('#v-admin details').forEach(d => { d.open = false; }); }); await a.waitForTimeout(500);
+        const flag = await a.$('#cmdList a[data-go="Social posts"]');
+        if (flag) { await flag.click(); await a.waitForTimeout(1200); }
+        const opened = await a.evaluate(() => { const c = document.getElementById('socCard'), r = c.getBoundingClientRect(); let d = c.parentElement; while (d && d.tagName !== 'DETAILS') d = d.parentElement; return (!d || d.open) && r.top < innerHeight && r.bottom > 0; });
+        log('flag-social-waiting', !!flag && /need|Social posts|waiting|Report|review/i.test(bar) && opened, bar.slice(0, 80));
+      }
       await a.fill('[data-sp="w1a"] [data-sf="igt"]', 'Changed words'); await a.click('#socCard h3'); await a.waitForTimeout(700);
       await a.click('#socApprove'); await a.waitForTimeout(1200);
+      log('flag-social-cleared-after-approve', !(await a.$('#cmdList a[data-go="Social posts"]')));
       const sp = await a.evaluate(async () => (await (await fetch('/api/sync?since=0')).json()).docs.filter(x => x.p.startsWith('spost/w1')).map(x => x.d));
       log('social-edit-and-approve-saved', sp.length === 2 && sp.every(x => x.ok === true) && sp.some(x => x.ig === 'Changed words'), JSON.stringify(sp.map(x => [x.ok, x.ig])));
       log('social-approved-state', /Approved: 2 posts/.test(await a.textContent('#socState')));
