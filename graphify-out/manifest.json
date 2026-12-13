@@ -5669,6 +5669,18 @@
     "ast_hash": "66dd644fa09a7f1d2bb4ffcbedbe888e",
     "semantic_hash": ""
   },
+  "sidequest/marketing/story/story.js": {
+    "mtime": 1797155765.8329167,
+    "seen": 1797155892.4724176,
+    "ast_hash": "1fb6fab912c9cb27eaf9de7dee5610a4",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/story/story.html": {
+    "mtime": 1797155765.8327925,
+    "seen": 1797155892.4795966,
+    "ast_hash": "dba9cf8e665e1f82ef387bfc5c9d0200",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
     "mtime": 1796348216.9386766,
     "seen": 1796349035.9302285,

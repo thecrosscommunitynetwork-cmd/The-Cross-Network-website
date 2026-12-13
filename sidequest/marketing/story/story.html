@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Story video</title>
+<style>
+@font-face{font-family:Mb;src:url(../fonts/PlusJakartaSans.woff2);font-weight:200 800}
+html,body{margin:0;background:#000}
+*{box-sizing:border-box}
+.v{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Mb,'Arial Black',Arial,sans-serif;font-weight:800}
+.sc{position:absolute;inset:0;opacity:0}
+.sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.78) contrast(1.12) saturate(.85) sepia(.18)}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.72) 100%),linear-gradient(to bottom,rgba(0,0,0,.55),transparent 22%,transparent 62%,rgba(0,0,0,.6))}
+.head{position:absolute;left:50px;right:50px;top:150px;text-align:center;z-index:5}
+.head span{display:inline;background:rgba(10,10,10,.78);color:#fff;font-size:76px;line-height:1.38;padding:4px 18px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cap{position:absolute;left:60px;right:60px;top:1180px;text-align:center;z-index:5;font-size:92px;line-height:1.18;color:#fff;text-shadow:0 6px 18px rgba(0,0,0,.85),0 0 4px #000}
+.cap b{display:inline-block;margin:0 10px;font-weight:inherit;transform-origin:50% 80%}
+.cap b.hi{background:#b3261e;border-radius:14px;padding:0 16px}
+.ai{position:absolute;right:40px;bottom:70px;z-index:6;color:rgba(255,255,255,.85);font:700 30px Arial,sans-serif;background:rgba(0,0,0,.45);padding:8px 16px;border-radius:30px}
+.brand{position:absolute;left:40px;bottom:66px;z-index:6;color:#fff;font:800 34px Arial,sans-serif;display:flex;align-items:center;gap:12px}
+.brand i{width:40px;height:40px;border-radius:10px;background:#b3261e;display:inline-block}
+.end{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;opacity:0;background:rgba(0,0,0,.55)}
+.end h2{font-size:96px;margin:0 60px 30px;line-height:1.1}
+.end p{font:700 52px Arial,sans-serif;margin:0}
+.end p span{color:#ffb4a9}
+</style></head><body><div class="v" id="v"></div>
+<script>
+// A story video: full-screen pictures that move slowly, a headline at the top, captions that appear a few words at
+// a time with one word highlighted, and an end card. Every frame is drawn from window.setT(ms), so the renderer
+// can step through it exactly. The story comes from ?s=<file.json>.
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+async function main(){
+  const S=window.SPEC||await (await fetch(new URLSearchParams(location.search).get('s'))).json();
+  const v=document.getElementById('v'),W=420,CH=3; // ms per word, words per caption chunk
+  let at=0;const plan=[];
+  S.scenes.forEach((sc,i)=>{const words=sc.line.split(/\s+/),chunks=[];for(let k=0;k<words.length;k+=CH)chunks.push(words.slice(k,k+CH));
+    const d=Math.max(4200,words.length*W+1800);
+    const el=document.createElement('div');el.className='sc';el.innerHTML=`<img src="${esc(sc.img)}" alt="">`;v.appendChild(el);
+    plan.push({el,img:el.querySelector('img'),start:at,d,chunks,words,pan:sc.pan||['in','out','left','right'][i%4]});at+=d});
+  v.insertAdjacentHTML('beforeend',`<div class="vig"></div><div class="head" id="hd"><span>${esc(S.headline)}</span></div><div class="cap" id="cap"></div>
+    ${S.ai?'<div class="ai">AI content</div>':''}<div class="brand"><i></i>The Magpye Map</div>
+    <div class="end" id="end"><h2>${esc(S.endH||'Find it on the map.')}</h2><p>Free at <span>themagpyemap.co.uk</span></p></div>`);
+  const END=3600;window.DUR=at+END;const cap=document.getElementById('cap'),hd=document.getElementById('hd'),end=document.getElementById('end');
+  window.setT=t=>{let cur=null;
+    for(const r of plan){const u=t-r.start,inn=u>=0&&u<r.d+700;r.el.style.opacity=!inn?0:u<700&&r.start>0?ease(u/700):1;r.el.style.zIndex=1+plan.indexOf(r);
+      const p=Math.max(0,Math.min(1,u/(r.d+700))),z=r.pan==='out'?1.16-0.12*p:1.04+0.12*p,x=r.pan==='left'?40-80*p:r.pan==='right'?-40+80*p:0;
+      r.img.style.transform=`scale(${z}) translateX(${x}px)`;if(u>=0&&u<r.d)cur={r,u}}
+    hd.style.opacity=t<300?ease(t/300):t>window.DUR-END?Math.max(0,1-(t-(window.DUR-END))/400):1;
+    if(cur&&t<window.DUR-END){const n=Math.min(cur.r.words.length-1,Math.floor((cur.u-300)/W));const ci=Math.max(0,Math.floor(Math.max(0,n)/CH));const ch=cur.r.chunks[ci]||[];
+      cap.innerHTML=ch.map((w,k)=>{const idx=ci*CH+k,shown=idx<=n||cur.u<300&&idx===0;return shown?`<b class="${idx===n?'hi':''}">${esc(w)}</b>`:''}).join(' ');
+      cap.querySelectorAll('b.hi').forEach(b=>{const s=Math.max(0,(cur.u-300)-n*W);b.style.transform=`scale(${1+0.12*(1-ease(s/180))})`});}
+    else cap.innerHTML='';
+    const e=t-(window.DUR-END);end.style.opacity=e<0?0:ease(e/600)};
+  window.setT(0);window.READY=true;
+}
+main();
+</script></body></html>
