@@ -29,7 +29,10 @@ function music(secs, file) { // the same calm pad as the weekly Reels, a little 
     if (typeof S.voice === 'number') {
       const v = JSON.parse(fs.readFileSync(path.join(__dirname, 'voices.json'), 'utf8')).voices.find(x => x.n === S.voice);
       if (!v) throw new Error('No voice ' + S.voice + ' in voices.json');
-      model = path.join(__dirname, 'voices', v.model + '.onnx'); spk = v.speaker; S.credit = v.credit;
+      model = path.join(__dirname, 'voices', v.model + '.onnx'); spk = v.speaker;
+      // Ready-to-paste end of the post caption: the narrator is named but always labelled as an AI voice.
+      S.credit = `Told by ${v.narrator}, one of the Magpye Map's AI narrators. Researched by The Magpye Map team from the map's place pages.\n` +
+        `Follow for more stories like this. The map is FREE: themagpyemap.co.uk\n${v.credit}`;
     } else { const [m, k] = String(S.voice).split('#'); model = path.resolve(base, m); spk = +k || 0; }
     if (!fs.existsSync(model)) throw new Error('Voice model missing: ' + model + ' (run get-voices.sh)');
     const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'vo-'));
