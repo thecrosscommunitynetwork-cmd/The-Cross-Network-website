@@ -1271,6 +1271,21 @@ export async function autoDraw(env, now = Date.now()) {
   return r;
 }
 // people who asked for a sign-in code but never entered it (and have no account): staff can send them an invite instead
+// ---------- From the archives (paying members only) ----------
+// The full articles are packed into the worker by site/deploy.mjs as globalThis.MAGPYE_ARTICLES and are only
+// sent to staff and to members with a paid membership that is running (free trials and promo days do not count).
+// The public /articles/ pages carry only titles and short summaries.
+export async function isPaidMember(env, me, t = Date.now()) {
+  if (!me) return false;
+  if (me.admin) return true;
+  const m = await readDoc(env, 'memb/' + me.id), today = new Date(t).toISOString().slice(0, 10);
+  return !!(m && m.on && !m.free && (!m.until || m.until >= today));
+}
+async function archiveArticles(env, me) {
+  if (!me) return fail(401, 'Please sign in first.');
+  if (!(await isPaidMember(env, me))) return json({ ok: false, paid: false, error: 'From the archives is for paying members.' }, 403);
+  return json({ ok: true, articles: globalThis.MAGPYE_ARTICLES || [] });
+}
 async function signupStuck(env, me) {
   if (!me || !me.admin) return fail(403, 'Only staff can see this.');
   const since = Date.now() - 30 * 864e5 + CODE_MS;
@@ -2002,6 +2017,7 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'POST' && p === '/api/invite/import') return inviteImport(req, env, me, body);
     if (method === 'POST' && p === '/api/invite/draw') return inviteDraw(env, me);
     if (method === 'GET' && p === '/api/signup/stuck') return signupStuck(env, me);
+    if (method === 'GET' && p === '/api/articles') return archiveArticles(env, me);
     if (method === 'POST' && p === '/api/invite/delete') return inviteDelete(env, me, body);
     if (method === 'POST' && p === '/api/member/remove') return memberRemove(env, me, body);
     if (method === 'GET' && p === '/api/ai-access/code') return aiAccessAdmin(env, me, 'read');

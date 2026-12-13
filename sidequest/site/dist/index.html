@@ -449,7 +449,7 @@ body.guest #pts{display:none}
   <h2 class="vt">Wigan's heritage</h2>
   <p class="lede" id="tHeritage"></p>
   <div id="stories"></div>
-  <p class="note" style="font-size:16px;margin-top:18px">📜 <a href="/articles/"><b>From the archives</b></a>: more stories of Wigan and Leigh, from Jenny Greenteeth to the 1910 wrestlers.</p>
+  <p class="note" style="font-size:16px;margin-top:18px">📜 <a href="#archives"><b>From the archives</b></a>: more stories of Wigan and Leigh, from Jenny Greenteeth to the 1910 wrestlers. For paying members.</p>
   <h2 style="margin-top:28px" id="hRegHead">Heritage places by region</h2>
   <p class="note">Choose a region, then open its list. Each place shows its newest photo, links to its spot on the map and takes your photos. Many old halls are private homes: please enjoy them from public roads and paths.</p>
   <div class="hreg hcol" id="hCol" role="radiogroup" aria-label="Discovery collections"></div>
@@ -508,6 +508,11 @@ body.guest #pts{display:none}
     <button class="btn">Save competition</button><p class="msg" id="cMsg"></p></form></div>
 </div></section>
 
+<section id="v-archives" class="view hide"><div class="page">
+  <h2 class="vt">From the archives</h2>
+  <p class="lede">Stories of Wigan and Leigh, retold in our own words from Past Forward, the magazine of Wigan Heritage Service. Each one links to the original.</p>
+  <div id="arcBox"><p class="note">Loading…</p></div>
+</div></section>
 <section id="v-more" class="view hide"><div class="page">
   <h2 class="vt">More</h2>
   <div class="menu">
@@ -519,6 +524,7 @@ body.guest #pts{display:none}
     <a href="#me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><div>Your account<span>Membership, messages, your posts and the leaderboard</span></div></a>
     <a href="#review" id="revLink" class="hide"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><div>Review queue <b id="revN" class="dot" style="position:static">0</b><span>Approve or reject posts before they go public</span></div></a>
     <a href="#gallery"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><div>Photos<span>Every approved photo, memory and competition entry</span></div></a>
+    <a href="#archives"><svg viewBox="0 0 24 24"><path d="M4 4h16v4H4zM5 8v12h14V8M10 12h4"/></svg><div>From the archives 🔒<span>Stories of Wigan and Leigh from the archives. For paying members</span></div></a>
     <a href="#jobs"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg><div>Partner jobs<span>Earn points for printing QR posters, research and site checks</span></div></a>
     <a href="#join"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><div>Membership<span>Members-only map layers like camping and hidden gems</span></div></a>
     <a href="#passes"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><div>Adventure passes<span>Themed trails with bonus points and a badge, from £3</span></div></a>
@@ -1821,6 +1827,14 @@ const fixd=p=>Object.assign({},p,placeFix[p.id]||{});
 const vis=p=>!p.hidden;
 const todayIso=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 // membership is on, and a free month (until) has not run out
+// From the archives: the server only sends the full articles to paying members and staff
+let arcData=null;
+async function renderArchives(){const box=$('arcBox');if(!box)return;
+  if(!arcData||arcData.retry){box.innerHTML='<p class="note">Loading…</p>';
+    try{const r=await fetch('/api/articles',{credentials:'include'});const j=await r.json().catch(()=>({}));arcData=r.ok&&j.ok?{list:j.articles||[]}:{code:r.status,retry:true}}catch(e){arcData={code:0,retry:true}}}
+  if(!arcData.list){box.innerHTML=arcData.code===401?'<div class="card"><b>🔒 Please sign in</b><p>From the archives is for paying members. Sign in to read it.</p><p><a class="btn" href="#me">Sign in</a></p></div>':arcData.code===403?'<div class="card"><b>🔒 For paying members</b><p>From the archives is part of paid membership. It helps keep the map free for everyone.</p><p><a class="btn" href="#join">See membership</a></p><p class="note">You can see the titles at <a href="/articles/">themagpyemap.co.uk/articles</a>.</p></div>':'<p class="note">The archives could not be loaded just now. Please try again.</p>';return}
+  const L=arcData.list,cats=[...new Set(L.map(x=>x.cat))];
+  box.innerHTML=cats.map(c=>'<h3 style="margin-top:22px">'+esc(c)+'</h3>'+L.filter(x=>x.cat===c).map(x=>'<details class="card arcd"><summary><b>'+esc(x.t)+'</b><br><span class="note">'+esc(x.when)+' · '+esc(x.sum)+'</span></summary>'+(x.img?'<figure style="margin:12px 0"><img src="'+esc(x.img.src)+'" alt="'+esc(x.img.alt)+'" loading="lazy" style="width:100%;height:auto;border-radius:10px"><figcaption class="note">'+esc(x.img.cap)+' '+(x.img.link?'<a href="'+esc(x.img.link)+'" target="_blank" rel="noopener">'+esc(x.img.credit)+'</a>':'<b>'+esc(x.img.credit)+'</b>')+'</figcaption></figure>':'')+x.p.map(t=>'<p>'+esc(t)+'</p>').join('')+'<p class="note">Written in our own words, based on an article in '+(x.src||[]).map(r=>'<a href="'+esc(r[1])+'" target="_blank" rel="noopener">'+esc(r[0])+'</a>').join(' · ')+', with thanks.</p></details>').join('')).join('')}
 const membOn=d=>!!(d&&d.on&&(!d.until||d.until>=todayIso()));
 const addMonthIso=iso=>{const [y,m,d]=iso.split('-').map(Number),t=new Date(Date.UTC(y,m,1)),last=new Date(Date.UTC(y,m+1,0)).getUTCDate();t.setUTCDate(Math.min(d,last));return t.toISOString().slice(0,10)};
 const addDaysIso=(iso,n)=>{const [y,m,d]=iso.split('-').map(Number);return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10)},GIFT_DAYS=14;
@@ -3589,7 +3603,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-evhi
   if(d.freeze){const id=d.freeze;if(isStaff(id))return;if(d.sure!=='1'){d.sure='1';t.textContent='Tap again to freeze';return}try{await db.doc('susp/'+id).set({on:true,until:Date.now()+7*864e5,t:Date.now()})}catch(err){}return}});
 const ADMV=['insights','admin','review','aplaces','apages','members','abiz'];
 let gateFor='';
-const VIEWS=['news','passes','whatson','gate','rewards','join','services','contact','map','explore','heritage','compete','gallery','more','jobs','me','review','about','privacy','admin','aplaces','apages','members','business','bizjoin','abiz','insights'],TAB={news:'more',passes:'more',gate:'more',rewards:'more',join:'more',services:'more',business:'more',bizjoin:'more',jobs:'more',me:'more',review:'more',about:'more',privacy:'more',gallery:'more',contact:'more'};
+const VIEWS=['archives','news','passes','whatson','gate','rewards','join','services','contact','map','explore','heritage','compete','gallery','more','jobs','me','review','about','privacy','admin','aplaces','apages','members','business','bizjoin','abiz','insights'],TAB={news:'more',passes:'more',gate:'more',rewards:'more',join:'more',services:'more',business:'more',bizjoin:'more',jobs:'more',me:'more',review:'more',about:'more',privacy:'more',gallery:'more',contact:'more'};
 // ---------- website statistics for the Magpye Map (our own, no cookies: see the privacy policy) ----------
 const mmStatsOff=()=>{try{if(localStorage.getItem('mm-nostats')==='1')return true}catch(e){}return navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'};
 let mmLastStat='';
@@ -4002,7 +4016,7 @@ function route(){let v=location.hash.slice(1)||'map';if(/^biz-[A-Za-z0-9_-]{1,40
   const tab0=v;if(v==='gate'){if(!gateFor)gateFor='me'}else if(need(v)!=='ok'){gateFor=v;v='gate'}else gateFor=v==='gate'?gateFor:'';
   VIEWS.forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));$('pubTabs').querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(TAB[tab0]||tab0)));$('admTabs').querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
   if(ADMV.includes(v))admSignOut();if(v==='admin')renderAdmin();if(v==='insights')loadInsights();if(!ADMV.includes(v)&&!ADM)mmStat({path:'#'+v});if(v==='aplaces')renderAPlaces();if(v==='apages')renderAPages();
-  if(v==='gate')renderGate();if(v==='whatson')renderEvents();if(v==='rewards')renderRewards();if(v==='passes')renderPasses();if(v==='news'){renderNews();markNewsSeen()}if(v==='join')renderJoin();if(v==='services')renderServices();if(v==='map')drawMap();if(v==='explore')renderExplore();if(v==='heritage')renderHeritage();if(v==='compete')renderCompete();if(v==='gallery')renderGallery();if(v==='jobs')renderJobs();if(v==='me')renderMe();if(v==='review')renderReview();if(v==='members')renderMembers();if(v==='business')renderBiz();if(v==='bizjoin')renderBizJoin();if(v==='abiz')renderABiz();if(v==='contact')renderContact();if(at){if(at.rg&&vKey!==areaOf(at))setView(areaOf(at));flyTo(at.lat,at.lng,1.2);peek(at.id)}}
+  if(v==='archives')renderArchives();if(v==='gate')renderGate();if(v==='whatson')renderEvents();if(v==='rewards')renderRewards();if(v==='passes')renderPasses();if(v==='news'){renderNews();markNewsSeen()}if(v==='join')renderJoin();if(v==='services')renderServices();if(v==='map')drawMap();if(v==='explore')renderExplore();if(v==='heritage')renderHeritage();if(v==='compete')renderCompete();if(v==='gallery')renderGallery();if(v==='jobs')renderJobs();if(v==='me')renderMe();if(v==='review')renderReview();if(v==='members')renderMembers();if(v==='business')renderBiz();if(v==='bizjoin')renderBizJoin();if(v==='abiz')renderABiz();if(v==='contact')renderContact();if(at){if(at.rg&&vKey!==areaOf(at))setView(areaOf(at));flyTo(at.lat,at.lng,1.2);peek(at.id)}}
 window.addEventListener('hashchange',()=>{route();const v=$('v-'+(location.hash.slice(1)||'map'));if(v&&v.id!=='v-map')v.scrollTop=0});
 function refresh(){if(typeof ddOpen==='function'&&ddOpen()){refresh.later=true;return}score();pushScore();const v=location.hash.slice(1)||'map';if(v==='apages'||v==='aplaces')return;if(v==='members'){if(!$('memList').contains(document.activeElement))renderMembers();return}if(v==='bizjoin'||v==='contact')return;if(v==='abiz'){const ae=document.activeElement;if($('v-abiz').contains(ae)&&(/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)||ae.closest('.ddw')))renderDue();else renderABiz();return}if(v==='map'){drawMap();if(sel&&!$('peek').classList.contains('hide'))peek(sel,true)}else route()}
 

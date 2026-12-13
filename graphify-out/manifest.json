@@ -3060,9 +3060,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1797193127.3626604,
-    "seen": 1797193670.1063724,
-    "ast_hash": "a24ed0732aeec341c14c083cc2e0852b",
+    "mtime": 1797203323.7454073,
+    "seen": 1797204261.4237611,
+    "ast_hash": "4d0a4fd289f7a83d536a3fe3b5639afd",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -3186,9 +3186,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1797193127.3530283,
-    "seen": 1797193670.1002536,
-    "ast_hash": "b04e4ad7324c8b7f50aac9234cfa2958",
+    "mtime": 1797203323.7354326,
+    "seen": 1797204261.417144,
+    "ast_hash": "7b40638dfcd2d3c3f2834ac0b00feef4",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
@@ -3210,9 +3210,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/deploy.mjs": {
-    "mtime": 1796856094.3815024,
-    "seen": 1796856927.1650586,
-    "ast_hash": "99035ef5c1436c434f8e48ab47f12de6",
+    "mtime": 1797202527.2868574,
+    "seen": 1797204261.4171646,
+    "ast_hash": "939cf582deb53731360ecf095e436472",
     "semantic_hash": ""
   },
   "sidequest/basemap/areas.py": {
@@ -4218,15 +4218,15 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1796978812.3424344,
-    "seen": 1796979210.810236,
-    "ast_hash": "31ef72058b346b3c7f6dc7a8b3ac9d74",
+    "mtime": 1797202527.285511,
+    "seen": 1797204261.4171398,
+    "ast_hash": "c8ce7e2d9caf97a216eb210acc0d12f7",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1796978918.7700489,
-    "seen": 1796979210.810238,
-    "ast_hash": "e6b238a1494f5657e8b3fc68fc04b34b",
+    "mtime": 1797202560.1466787,
+    "seen": 1797204261.4171417,
+    "ast_hash": "ed4874b8999ee6215dc6eb617d72a3dd",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
@@ -6408,9 +6408,81 @@
     "semantic_hash": ""
   },
   "sidequest/articles.json": {
-    "mtime": 1797193552.077096,
-    "seen": 1797193670.0991926,
-    "ast_hash": "011e645705dbbcaa125a984194182225",
+    "mtime": 1797203951.5728014,
+    "seen": 1797204261.4162278,
+    "ast_hash": "c20d478f1800be1eddd5e21386a798eb",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/alhambra-wrestlers.jpg": {
+    "mtime": 1797203309.0661602,
+    "seen": 1797204261.4247098,
+    "ast_hash": "504a49980f1d8ffec9f87812d370f4fa",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/bradshaigh-painting.jpg": {
+    "mtime": 1797203951.4670353,
+    "seen": 1797204261.424712,
+    "ast_hash": "1dc13bdc48e4050a2b3a7ba2343ba2f3",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/brewery-town.jpg": {
+    "mtime": 1797203776.122751,
+    "seen": 1797204261.4247136,
+    "ast_hash": "cdf087daeed2410426aba51a751d698f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/chowbent-raffle.jpg": {
+    "mtime": 1797203951.402965,
+    "seen": 1797204261.424715,
+    "ast_hash": "ef813b132596f3eb506e1a17362d1853",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/giants-hall-sports.jpg": {
+    "mtime": 1797203309.1331024,
+    "seen": 1797204261.424716,
+    "ast_hash": "13bee06bb944daf4614c0c3fa1ccd87f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/gouldings-haulage.jpg": {
+    "mtime": 1797203776.310751,
+    "seen": 1797204261.4247174,
+    "ast_hash": "8e6169255752106fd6fa37963b486649",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/jenny-greenteeth.jpg": {
+    "mtime": 1797203776.402751,
+    "seen": 1797204261.4247186,
+    "ast_hash": "3c05aca3c986fcd1e30a4c62f00f6c1a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/john-atherton.jpg": {
+    "mtime": 1797203776.478751,
+    "seen": 1797204261.4247198,
+    "ast_hash": "12c37790261da3fc99b498fed0235140",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/larkin-leigh.jpg": {
+    "mtime": 1797203951.5302434,
+    "seen": 1797204261.4247215,
+    "ast_hash": "71d7c23a78c097405bfadbd23ce0cbc9",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/life-before-the-nhs.jpg": {
+    "mtime": 1797203776.666751,
+    "seen": 1797204261.4247227,
+    "ast_hash": "7760c19edbd523b2c0a9cbc413d623af",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/visit-84-years-later.jpg": {
+    "mtime": 1797203309.1956382,
+    "seen": 1797204261.4247239,
+    "ast_hash": "e8a68614132158cba3cecb26418cba8b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/wigan-hippodrome.jpg": {
+    "mtime": 1797203308.9786112,
+    "seen": 1797204261.4247253,
+    "ast_hash": "c3e6d6a026f419e426bb30a9bd1ccedb",
     "semantic_hash": ""
   },
   "package-lock.json": {

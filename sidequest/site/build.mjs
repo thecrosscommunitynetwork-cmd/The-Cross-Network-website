@@ -317,12 +317,13 @@ put('stories/index.html', page({
 
 // 3b. articles from the archives: an index grouped by topic, and one page per article
 const ART_CATS = [...new Set(ARTICLES.map(x => x.cat))];
-const artSrc = x => `<p class="meta">Retold in our own words from: ${x.src.map(r => `<a href="${esc(r[1])}">${esc(r[0])}</a>`).join(' · ')}. Past Forward is © Wigan Metropolitan Borough Council Archives and Local Studies. Read the original for the full article and its photos.</p>`;
+const artSrc = x => `<p class="meta">Written in our own words, based on an article in ${x.src.map(r => `<a href="${esc(r[1])}">${esc(r[0])}</a>`).join(' · ')}, with thanks.</p>`;
+const artImg = x => x.img ? `<figure style="margin:16px 0"><img src="${esc(x.img.src)}" alt="${esc(x.img.alt)}" loading="lazy" style="width:100%;height:auto;border-radius:10px"><figcaption class="meta">${esc(x.img.cap)} ${x.img.link ? `<a href="${esc(x.img.link)}">${esc(x.img.credit)}</a>` : `<b>${esc(x.img.credit)}</b>`}</figcaption></figure>` : '';
 put('articles/index.html', page({
   title: `From the archives: Wigan and Leigh history articles | ${NAME}`, url: '/articles/',
   desc: 'Short articles on Wigan and Leigh history, retold from Past Forward, the Wigan Heritage Service magazine: folklore, industry, people, sport and everyday life.',
   crumbs: [['From the archives', '/articles/']],
-  body: `<h1>From the archives</h1><p class="lede">Stories of Wigan and Leigh, retold in our own words from Past Forward, the magazine of Wigan Heritage Service, with a link to each original.</p>` + ART_CATS.map(c => `<h2>${esc(c)}</h2>` + ARTICLES.filter(x => x.cat === c).map(x => `<article><h3><a href="/articles/${esc(x.slug)}/">${esc(x.t)}</a></h3><p class="meta">${esc(x.when)}</p><p>${esc(x.sum)}</p></article>`).join('')).join('\n') + `<p class="meta">Want to read more? The full <a href="https://www.wiganlocalhistory.org/archives-wigan-leigh/pastforward-links-to-articles">Past Forward article index</a> lists over a thousand articles.</p>`,
+  body: `<h1>From the archives</h1><p class="lede">Stories of Wigan and Leigh, retold in our own words from Past Forward, the magazine of Wigan Heritage Service. The full articles are for paying members: open them in the app under More, then From the archives.</p><p><a href="/#archives">Read the full articles in the app</a> · <a href="/#join">Become a member</a></p>` + ART_CATS.map(c => `<h2>${esc(c)}</h2>` + ARTICLES.filter(x => x.cat === c).map(x => `<article><h3><a href="/articles/${esc(x.slug)}/">${esc(x.t)}</a></h3><p class="meta">${esc(x.when)}</p><p>${esc(x.sum)}</p></article>`).join('')).join('\n') + `<p class="meta">Want to read more? The full <a href="https://www.wiganlocalhistory.org/archives-wigan-leigh/pastforward-links-to-articles">Past Forward article index</a> lists over a thousand articles.</p>`,
   ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'From the archives', url: SITE + '/articles/', hasPart: ARTICLES.map(x => ({ '@type': 'Article', headline: x.t, url: `${SITE}/articles/${x.slug}/` })) }],
 }));
 for (const x of ARTICLES) {
@@ -330,8 +331,8 @@ for (const x of ARTICLES) {
   put(`articles/${x.slug}/index.html`, page({
     title: `${x.t} | ${NAME}`, url: `/articles/${x.slug}/`, desc: x.sum,
     crumbs: [['From the archives', '/articles/'], [x.t, `/articles/${x.slug}/`]],
-    body: `<article><h1>${esc(x.t)}</h1><p class="meta">${esc(x.cat)} · ${esc(x.when)}${pl ? ` · <a href="/places/${slug(pl)}/">${esc(pl.name)}</a>` : ''}</p>${x.p.map(t => `<p>${esc(t)}</p>`).join('')}${artSrc(x)}</article><p><a href="/articles/">More from the archives</a> · <a href="/">Open the map</a></p>`,
-    ld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: x.t, description: x.sum, articleBody: x.p.join('\n\n'), inLanguage: 'en-GB', url: `${SITE}/articles/${x.slug}/`, author: { '@id': SITE + '/#org' }, publisher: { '@id': SITE + '/#org' }, isBasedOn: x.src[0][1] }],
+    body: `<article><h1>${esc(x.t)}</h1><p class="meta">${esc(x.cat)} · ${esc(x.when)}${pl ? ` · <a href="/places/${slug(pl)}/">${esc(pl.name)}</a>` : ''}</p>${artImg(x)}<p class="lede">${esc(x.sum)}</p><p><b>The full article is for paying members.</b> <a href="/#archives">Read it in the app</a> or <a href="/#join">become a member</a>.</p>${artSrc(x)}</article><p><a href="/articles/">More from the archives</a> · <a href="/">Open the map</a></p>`,
+    ld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: x.t, description: x.sum, isAccessibleForFree: false, inLanguage: 'en-GB', url: `${SITE}/articles/${x.slug}/`, author: { '@id': SITE + '/#org' }, publisher: { '@id': SITE + '/#org' }, isBasedOn: x.src[0][1] }],
   }));
 }
 
@@ -436,6 +437,9 @@ fs.mkdirSync(path.join(OUT, 'fonts'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'marketing/fonts/PlusJakartaSans.ttf'), path.join(OUT, 'fonts/PlusJakartaSans.ttf'));
 fs.copyFileSync(path.join(ROOT, 'marketing/fonts/PlusJakartaSans.woff2'), path.join(OUT, 'fonts/PlusJakartaSans.woff2'));
 fs.copyFileSync(path.join(ROOT, 'marketing/graphics/fb-landscape.png'), path.join(OUT, 'og.png'));
+// AI pictures for the archive articles (labelled as AI wherever they are shown)
+fs.mkdirSync(path.join(OUT, 'img/arc'), { recursive: true });
+for (const f of fs.readdirSync(path.join(ROOT, 'marketing/graphics/arc'))) fs.copyFileSync(path.join(ROOT, 'marketing/graphics/arc', f), path.join(OUT, 'img/arc', f));
 // PNG icons, drawn with the browser that ships with Playwright
 const { chromium } = createRequire(import.meta.url)('playwright');
 const br = await chromium.launch(); const pg = await br.newPage();

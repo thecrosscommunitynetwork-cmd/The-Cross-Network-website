@@ -1503,3 +1503,20 @@ test('security: a second safety trip in 24 hours stays on until 2 quiet hours, t
     assert.ok(sent.some(m => /open again/.test(m.subject)));
   }
 });
+
+test('From the archives: full articles only for paying members and staff', async () => {
+  const { env, call, signIn } = setup();
+  globalThis.MAGPYE_ARTICLES = [{ slug: 'a', t: 'Test article', cat: 'People', when: '1900', sum: 's', p: ['full text'], src: [] }];
+  const boss = await signIn('boss@example.org'), free = await signIn('free@example.org'), trial = await signIn('trial@example.org'), paid = await signIn('paid@example.org');
+  const idOf = async c => (await call('GET', '/api/me', { cookie: c })).j.id;
+  const put = async (c, m) => env.DB.prepare("INSERT INTO docs (path, coll, data, t) VALUES (?1, 'memb', ?2, 0)").bind('memb/' + await idOf(c), JSON.stringify(m)).run();
+  await put(trial, { on: true, until: '2099-01-01', free: true });
+  await put(paid, { on: true });
+  assert.equal((await call('GET', '/api/articles')).status, 401, 'signed-out visitors get nothing');
+  assert.equal((await call('GET', '/api/articles', { cookie: free })).status, 403, 'free members are refused');
+  assert.equal((await call('GET', '/api/articles', { cookie: trial })).status, 403, 'free trial days do not count as paid');
+  const p = await call('GET', '/api/articles', { cookie: paid });
+  assert.equal(p.status, 200); assert.equal(p.j.articles[0].p[0], 'full text');
+  assert.equal((await call('GET', '/api/articles', { cookie: boss })).status, 200, 'staff can read them');
+  delete globalThis.MAGPYE_ARTICLES;
+});
