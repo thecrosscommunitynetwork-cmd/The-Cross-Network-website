@@ -45,6 +45,8 @@ const colsOf = p => p.col || COL_OF[p.id] || [];
 const COL_SLUG = { fh: 'forgotten-heritage', ff: 'forgotten-frontlines', ab: 'ancient-britain', fl: 'folklore-and-legends', lp: 'lost-and-disappearing-places' };
 // history and folklore for each place, written in our own words (sidequest/lore.json): served to the app as
 // /lore.json and written into each place page so it can be read without the app
+// articles from the archives, reworded with credit (sidequest/articles.json)
+const ARTICLES = JSON.parse(fs.readFileSync(path.join(ROOT, 'articles.json'), 'utf8'));
 const LORE = JSON.parse(fs.readFileSync(path.join(ROOT, 'lore.json'), 'utf8'));
 const loreOf = p => { const l = Object.prototype.hasOwnProperty.call(LORE, p.id) ? LORE[p.id] : null; if (!l) return null; const arr = x => Array.isArray(x) ? x.filter(t => typeof t === 'string' && t.trim()) : []; return { h: arr(l.h), f: arr(l.f), w: typeof l.w === 'string' ? l.w : '' }; };
 const loreHtml = p => { const l = loreOf(p); if (!l) return '';
@@ -148,7 +150,7 @@ ${[trail, ...data].map(ld).join('\n')}
 <nav class="crumbs" aria-label="Breadcrumb">${bc.map(([n, u], i) => i < bc.length - 1 ? `<a href="${u}">${esc(n)}</a> › ` : esc(n)).join('')}</nav>
 ${body}
 </main>
-<footer><p><a href="/">Open the map</a><a href="/places/">Places</a><a href="/stories/">Heritage stories</a><a href="/collections/">Collections</a><a href="/sources/">Sources</a><a href="/services/">Services</a><a href="/faq/">Questions</a><a href="/privacy/">Privacy</a></p>
+<footer><p><a href="/">Open the map</a><a href="/places/">Places</a><a href="/stories/">Heritage stories</a><a href="/articles/">From the archives</a><a href="/collections/">Collections</a><a href="/sources/">Sources</a><a href="/services/">Services</a><a href="/faq/">Questions</a><a href="/privacy/">Privacy</a></p>
 <p>${NAME} is made by ${ORG}. <a href="/#contact">Message us</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p></footer>
 </body>
 </html>
@@ -190,7 +192,7 @@ const put = (f, s) => { files[f] = s; };
     head({ title: `${NAME}: ${TAGLINE}`, desc: DESC, url: '/' }).replace('<meta charset="utf-8">\n', '').replace('<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">') + '\n' + appLd.map(ld).join('\n'));
   // a plain-text guide for people and crawlers without JavaScript
   s = s.replace('<body>', `<body>
-<noscript><div style="max-width:720px;margin:24px auto;padding:0 20px;font:17px/1.6 system-ui,sans-serif"><p style="font-size:28px;font-weight:800;margin:0">${NAME}</p><p>${esc(DESC)}</p><p>The interactive map needs JavaScript. You can still read about every place:</p><ul>${PLACES.map(p => `<li><a href="/places/${slug(p)}/">${esc(p.name)}</a>: ${esc(p.about)}</li>`).join('')}</ul><p><a href="/stories/">Heritage stories</a> · <a href="/faq/">Questions and answers</a> · <a href="/privacy/">Privacy policy</a></p></div></noscript>`);
+<noscript><div style="max-width:720px;margin:24px auto;padding:0 20px;font:17px/1.6 system-ui,sans-serif"><p style="font-size:28px;font-weight:800;margin:0">${NAME}</p><p>${esc(DESC)}</p><p>The interactive map needs JavaScript. You can still read about every place:</p><ul>${PLACES.map(p => `<li><a href="/places/${slug(p)}/">${esc(p.name)}</a>: ${esc(p.about)}</li>`).join('')}</ul><p><a href="/stories/">Heritage stories</a><a href="/articles/">From the archives</a> · <a href="/faq/">Questions and answers</a> · <a href="/privacy/">Privacy policy</a></p></div></noscript>`);
   // links from the app's More page to the plain pages
   s = s.replace('<a href="#about"><svg', `<a href="/places/"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div>Guide to places<span>Every place on the map, with its story, on one page each</span></div></a>
     <a href="/faq/"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.5"/></svg><div>Questions and answers<span>How it works, points, photos and business listings</span></div></a>
@@ -313,6 +315,26 @@ put('stories/index.html', page({
   ld: STORIES.map(s => ({ '@context': 'https://schema.org', '@type': 'Article', headline: s.t, articleBody: s.p.join('\n\n'), inLanguage: 'en-GB', author: { '@id': SITE + '/#org' }, publisher: { '@id': SITE + '/#org' }, about: PLACES.find(q => q.id === s.place) ? { '@id': SITE + '/places/' + slug(PLACES.find(q => q.id === s.place)) + '/#place' } : undefined, url: SITE + '/stories/' })).concat([orgLd]),
 }));
 
+// 3b. articles from the archives: an index grouped by topic, and one page per article
+const ART_CATS = [...new Set(ARTICLES.map(x => x.cat))];
+const artSrc = x => `<p class="meta">Retold in our own words from: ${x.src.map(r => `<a href="${esc(r[1])}">${esc(r[0])}</a>`).join(' · ')}. Past Forward is © Wigan Metropolitan Borough Council Archives and Local Studies. Read the original for the full article and its photos.</p>`;
+put('articles/index.html', page({
+  title: `From the archives: Wigan and Leigh history articles | ${NAME}`, url: '/articles/',
+  desc: 'Short articles on Wigan and Leigh history, retold from Past Forward, the Wigan Heritage Service magazine: folklore, industry, people, sport and everyday life.',
+  crumbs: [['From the archives', '/articles/']],
+  body: `<h1>From the archives</h1><p class="lede">Stories of Wigan and Leigh, retold in our own words from Past Forward, the magazine of Wigan Heritage Service, with a link to each original.</p>` + ART_CATS.map(c => `<h2>${esc(c)}</h2>` + ARTICLES.filter(x => x.cat === c).map(x => `<article><h3><a href="/articles/${esc(x.slug)}/">${esc(x.t)}</a></h3><p class="meta">${esc(x.when)}</p><p>${esc(x.sum)}</p></article>`).join('')).join('\n') + `<p class="meta">Want to read more? The full <a href="https://www.wiganlocalhistory.org/archives-wigan-leigh/pastforward-links-to-articles">Past Forward article index</a> lists over a thousand articles.</p>`,
+  ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'From the archives', url: SITE + '/articles/', hasPart: ARTICLES.map(x => ({ '@type': 'Article', headline: x.t, url: `${SITE}/articles/${x.slug}/` })) }],
+}));
+for (const x of ARTICLES) {
+  const pl = x.place && PLACES.find(q => q.id === x.place);
+  put(`articles/${x.slug}/index.html`, page({
+    title: `${x.t} | ${NAME}`, url: `/articles/${x.slug}/`, desc: x.sum,
+    crumbs: [['From the archives', '/articles/'], [x.t, `/articles/${x.slug}/`]],
+    body: `<article><h1>${esc(x.t)}</h1><p class="meta">${esc(x.cat)} · ${esc(x.when)}${pl ? ` · <a href="/places/${slug(pl)}/">${esc(pl.name)}</a>` : ''}</p>${x.p.map(t => `<p>${esc(t)}</p>`).join('')}${artSrc(x)}</article><p><a href="/articles/">More from the archives</a> · <a href="/">Open the map</a></p>`,
+    ld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: x.t, description: x.sum, articleBody: x.p.join('\n\n'), inLanguage: 'en-GB', url: `${SITE}/articles/${x.slug}/`, author: { '@id': SITE + '/#org' }, publisher: { '@id': SITE + '/#org' }, isBasedOn: x.src[0][1] }],
+  }));
+}
+
 // 4. questions and answers
 put('faq/index.html', page({
   title: `Questions and answers | ${NAME}`, url: '/faq/',
@@ -353,7 +375,7 @@ put('about/index.html', page({
 put('404.html', page({ title: `Page not found | ${NAME}`, url: '/404', desc: 'This page could not be found.', body: '<h1>Page not found</h1><p>That page isn’t here. <a href="/">Open the map</a> or browse <a href="/places/">places in Wigan</a>.</p>' }).replace('index, follow', 'noindex'));
 
 // 6. crawler files
-const urls = ['/', '/places/', ...PLACES.map(p => `/places/${slug(p)}/`), '/collections/', ...Object.keys(COLS).map(k => `/collections/${COL_SLUG[k]}/`), '/sources/', '/stories/', '/services/', '/faq/', '/about/', '/privacy/'];
+const urls = ['/', '/places/', ...PLACES.map(p => `/places/${slug(p)}/`), '/collections/', ...Object.keys(COLS).map(k => `/collections/${COL_SLUG[k]}/`), '/sources/', '/stories/', '/articles/', ...ARTICLES.map(x => `/articles/${x.slug}/`), '/services/', '/faq/', '/about/', '/privacy/'];
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 put('robots.txt', `# ${NAME}\n# Search engines and AI assistants are welcome to read and cite these pages.\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 put('llms.txt', `# ${NAME}
@@ -374,6 +396,7 @@ ${PLACES.map(p => `- [${p.name}](${SITE}/places/${slug(p)}/): ${p.about}`).join(
 - [Discovery collections](${SITE}/collections/): ${Object.keys(COLS).map(k => `[${COLS[k].n}](${SITE}/collections/${COL_SLUG[k]}/)`).join('; ')}
 - [Heritage sources](${SITE}/sources/): the official records and archives behind the map
 - [Heritage stories](${SITE}/stories/): ${STORIES.map(s => s.t).join('; ')}
+- [From the archives](${SITE}/articles/): ${ARTICLES.map(x => x.t).join('; ')}
 - [Questions and answers](${SITE}/faq/)
 - [About](${SITE}/about/)
 - [Privacy policy](${SITE}/privacy/)
