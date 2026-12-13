@@ -6161,6 +6161,12 @@
     "ast_hash": "b87d9ace47cac96698cda95f170d0c82",
     "semantic_hash": ""
   },
+  "sidequest/marketing/week-2026-12-20/stories/stories.json": {
+    "mtime": 1797182103.043022,
+    "seen": 1797182163.9111006,
+    "ast_hash": "32eec86e598a082f84505e92e501b674",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
     "mtime": 1796348216.9386766,
     "seen": 1796349035.9302285,
