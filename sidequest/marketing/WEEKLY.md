@@ -23,6 +23,16 @@ Network** (id `420313497842997`). These ids are fixed in the server code and nev
    "change": [3 plain things we'll do differently] }`. `eng` = likes + comments + shares + saves (+ YouTube likes).
    Include YouTube Shorts views and likes in the Reels figures once YouTube is connected.
 2. **Plan the new week from what worked.** 28 posts: 4 a day at 07:45, 12:15, 17:15 and 19:45, at least 2 Reels a day.
+   **From 13 Dec 2026 (Steve's trial):** each day alternates old style and new style: 07:45 🎬 AI story video, 12:15
+   old-style Reel, 17:15 🎬 AI story video, 19:45 old-style Reel. Steve is watching which does better; let step 1's
+   numbers decide whether to keep the mix. The old-style picture posts from 13–19 Dec were moved to 20–26 Dec
+   (07:45 and 17:15), so for 20–26 Dec make **only 14 story videos** and no other posts. From 27 Dec onwards make
+   14 old-style Reels (12:15, 19:45) plus 14 story videos (07:45, 17:15) each week.
+   **AI story videos:** copy `week-2026-12-13/stories/` (stories.json, build.mjs, upload.mjs). 14 places not used in
+   the last two weeks, 5–6 scenes each, every line from the place's page (legends said as legends). AI pictures:
+   `gen2.py` (SD-Turbo, 2 per scene, ~30 s each on this machine), pick the better of each pair in `picks.json`, then
+   `build.mjs` (voices rotate through `../story/voices.json`; captions name the AI narrator and say "AI content",
+   never a made-up real researcher), `upload.mjs` (new file id prefix), `load-week.mjs week-<date>/stories`.
    Do more of the topics, formats and times that got the most engagement and site visits; drop or rework the weakest.
    Every post ends with one clear action that drives people to the site and to join free (`themagpyemap.co.uk/#join`).
 3. **Facts.** Take facts only from the site's own place and story text (`sidequest/map.html`, `/places`, `/stories`)
