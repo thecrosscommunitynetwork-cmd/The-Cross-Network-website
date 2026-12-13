@@ -1,7 +1,9 @@
 // Renders a story video (9:16, 30 fps, with a soft music bed made here, no licensing needed).
 // Run: NODE_PATH=$(npm root -g) node story.js <story.json> <out.mp4>
 // story.json: { headline, ai: true|false, endH, voice?, endVo?, scenes: [{ img, line, pan?, say? }] }  (paths relative to story.json)
-// voice: a Piper voice model (.onnx). Each scene's line (or say, if the spoken text differs) is read aloud from
+// voice: a Piper voice model (.onnx), or a number from voices.json ("voice": 3) to use that voice, so videos can
+// sound like different people. With a number, the credit line to put in the post caption is printed at the end.
+// A model path can carry a speaker after #, e.g. "en_GB-aru-medium.onnx#2". Each scene's line (or say, if the spoken text differs) is read aloud from
 // 0.3 s into the scene; captions follow the voice, and the music drops underneath. Needs the piper command (PIPER=path).
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs'), { execFileSync, spawn } = require('child_process');
@@ -23,9 +25,16 @@ function music(secs, file) { // the same calm pad as the weekly Reels, a little 
   S.scenes = S.scenes.map(sc => ({ ...sc, img: 'file://' + path.resolve(base, sc.img) }));
   const clips = []; // [{file, ms}] voice clip per scene, then the end card
   if (S.voice) {
-    const model = path.resolve(base, S.voice), tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'vo-'));
+    let model, spk = 0;
+    if (typeof S.voice === 'number') {
+      const v = JSON.parse(fs.readFileSync(path.join(__dirname, 'voices.json'), 'utf8')).voices.find(x => x.n === S.voice);
+      if (!v) throw new Error('No voice ' + S.voice + ' in voices.json');
+      model = path.join(__dirname, 'voices', v.model + '.onnx'); spk = v.speaker; S.credit = v.credit;
+    } else { const [m, k] = String(S.voice).split('#'); model = path.resolve(base, m); spk = +k || 0; }
+    if (!fs.existsSync(model)) throw new Error('Voice model missing: ' + model + ' (run get-voices.sh)');
+    const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'vo-'));
     const say = (text, i) => { const f = path.join(tmp, i + '.wav');
-      execFileSync(process.env.PIPER || 'piper', ['-m', model, '-f', f], { input: text, stdio: ['pipe', 'ignore', 'ignore'] });
+      execFileSync(process.env.PIPER || 'piper', ['-m', model, '-s', String(spk), '-f', f], { input: text, stdio: ['pipe', 'ignore', 'ignore'] });
       return { file: f, ms: Math.round(1000 * parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString())) }; };
     S.scenes = S.scenes.map((sc, i) => { const c = say(sc.say || sc.line, i); clips.push(c); return { ...sc, vo: c.ms }; });
     if (S.endVo) clips.push(say(S.endVo, 'end'));
@@ -60,5 +69,5 @@ function music(secs, file) { // the same calm pad as the weekly Reels, a little 
   await pg.evaluate(t => window.setT(t), 2200);
   await pg.screenshot({ path: outFile.replace(/\.mp4$/, '-cover.jpg'), type: 'jpeg', quality: 92 });
   await br.close();
-  console.log(outFile, (dur / 1000).toFixed(1) + 's');
+  console.log(outFile, (dur / 1000).toFixed(1) + 's' + (S.credit ? '\n' + S.credit : ''));
 })();

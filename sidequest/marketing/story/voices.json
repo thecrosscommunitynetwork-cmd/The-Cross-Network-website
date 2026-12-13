@@ -1,0 +1,17 @@
+{
+  "_about": "Free Piper voices whose licences allow commercial use with credit (checked 13 Dec 2026 on each MODEL_CARD). Not allowed, so left out: alan (all rights reserved), semaine (non-commercial), jenny_dioco (licence unclear). 'on': true = in the rotation; Steve chooses which. Models live in story/voices/ (not in git): run get-voices.sh.",
+  "voices": [
+    { "n": 1,  "model": "en_GB-northern_english_male-medium", "speaker": 0,  "on": true, "credit": "Voice: Piper northern_english_male (OpenSLR 83, CC BY-SA 4.0)" },
+    { "n": 2,  "model": "en_GB-alba-medium",                  "speaker": 0,  "on": true, "credit": "Voice: Piper alba (University of Edinburgh, CC BY 4.0)" },
+    { "n": 3,  "model": "en_GB-cori-medium",                  "speaker": 0,  "on": true, "credit": "Voice: Piper cori (NVIDIA Hi-Fi TTS dataset, CC BY 4.0)" },
+    { "n": 4,  "model": "en_GB-southern_english_female-low",  "speaker": 0,  "on": true, "credit": "Voice: Piper southern_english_female (OpenSLR 83, CC BY-SA 4.0)" },
+    { "n": 5,  "model": "en_GB-aru-medium",                   "speaker": 0,  "on": true, "credit": "Voice: Piper aru (University of Liverpool ARU corpus, CC BY 4.0)" },
+    { "n": 6,  "model": "en_GB-aru-medium",                   "speaker": 1,  "on": true, "credit": "Voice: Piper aru (University of Liverpool ARU corpus, CC BY 4.0)" },
+    { "n": 7,  "model": "en_GB-aru-medium",                   "speaker": 2,  "on": true, "credit": "Voice: Piper aru (University of Liverpool ARU corpus, CC BY 4.0)" },
+    { "n": 8,  "model": "en_GB-aru-medium",                   "speaker": 3,  "on": true, "credit": "Voice: Piper aru (University of Liverpool ARU corpus, CC BY 4.0)" },
+    { "n": 9,  "model": "en_GB-vctk-medium",                  "speaker": 1,  "on": true, "credit": "Voice: Piper vctk (University of Edinburgh CSTR VCTK, CC BY 4.0)" },
+    { "n": 10, "model": "en_GB-vctk-medium",                  "speaker": 82, "on": true, "credit": "Voice: Piper vctk (University of Edinburgh CSTR VCTK, CC BY 4.0)" },
+    { "n": 11, "model": "en_GB-vctk-medium",                  "speaker": 95, "on": true, "credit": "Voice: Piper vctk (University of Edinburgh CSTR VCTK, CC BY 4.0)" },
+    { "n": 12, "model": "en_GB-vctk-medium",                  "speaker": 76, "on": true, "credit": "Voice: Piper vctk (University of Edinburgh CSTR VCTK, CC BY 4.0)" }
+  ]
+}
