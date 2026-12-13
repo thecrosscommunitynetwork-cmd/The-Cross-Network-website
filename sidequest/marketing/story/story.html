@@ -31,9 +31,9 @@ async function main(){
   const v=document.getElementById('v'),W=420,CH=3; // ms per word, words per caption chunk
   let at=0;const plan=[];
   S.scenes.forEach((sc,i)=>{const words=sc.line.split(/\s+/),chunks=[];for(let k=0;k<words.length;k+=CH)chunks.push(words.slice(k,k+CH));
-    const d=Math.max(4200,words.length*W+1800);
+    const vo=+sc.vo||0,w=vo?vo/words.length:W,d=vo?Math.max(4200,vo+1500):Math.max(4200,words.length*W+1800); // vo: voiceover length in ms
     const el=document.createElement('div');el.className='sc';el.innerHTML=`<img src="${esc(sc.img)}" alt="">`;v.appendChild(el);
-    plan.push({el,img:el.querySelector('img'),start:at,d,chunks,words,pan:sc.pan||['in','out','left','right'][i%4]});at+=d});
+    plan.push({el,img:el.querySelector('img'),start:at,d,chunks,words,w,pan:sc.pan||['in','out','left','right'][i%4]});at+=d});
   v.insertAdjacentHTML('beforeend',`<div class="vig"></div><div class="head" id="hd"><span>${esc(S.headline)}</span></div><div class="cap" id="cap"></div>
     ${S.ai?'<div class="ai">AI content</div>':''}<div class="brand"><i></i>The Magpye Map</div>
     <div class="end" id="end"><h2>${esc(S.endH||'Find it on the map.')}</h2><p>Free at <span>themagpyemap.co.uk</span></p></div>`);
@@ -43,7 +43,7 @@ async function main(){
       const p=Math.max(0,Math.min(1,u/(r.d+700))),z=r.pan==='out'?1.16-0.12*p:1.04+0.12*p,x=r.pan==='left'?40-80*p:r.pan==='right'?-40+80*p:0;
       r.img.style.transform=`scale(${z}) translateX(${x}px)`;if(u>=0&&u<r.d)cur={r,u}}
     hd.style.opacity=t<300?ease(t/300):t>window.DUR-END?Math.max(0,1-(t-(window.DUR-END))/400):1;
-    if(cur&&t<window.DUR-END){const n=Math.min(cur.r.words.length-1,Math.floor((cur.u-300)/W));const ci=Math.max(0,Math.floor(Math.max(0,n)/CH));const ch=cur.r.chunks[ci]||[];
+    if(cur&&t<window.DUR-END){const n=Math.min(cur.r.words.length-1,Math.floor((cur.u-300)/cur.r.w));const ci=Math.max(0,Math.floor(Math.max(0,n)/CH));const ch=cur.r.chunks[ci]||[];
       cap.innerHTML=ch.map((w,k)=>{const idx=ci*CH+k,shown=idx<=n||cur.u<300&&idx===0;return shown?`<b class="${idx===n?'hi':''}">${esc(w)}</b>`:''}).join(' ');
       cap.querySelectorAll('b.hi').forEach(b=>{const s=Math.max(0,(cur.u-300)-n*W);b.style.transform=`scale(${1+0.12*(1-ease(s/180))})`});}
     else cap.innerHTML='';

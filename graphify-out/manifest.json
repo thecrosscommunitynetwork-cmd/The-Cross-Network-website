@@ -5670,15 +5670,15 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/story/story.js": {
-    "mtime": 1797155765.8329167,
-    "seen": 1797155892.4724176,
-    "ast_hash": "1fb6fab912c9cb27eaf9de7dee5610a4",
+    "mtime": 1797156832.2910855,
+    "seen": 1797156982.027133,
+    "ast_hash": "c1844ee3d71aefc2eacab8fecf03d626",
     "semantic_hash": ""
   },
   "sidequest/marketing/story/story.html": {
-    "mtime": 1797155765.8327925,
-    "seen": 1797155892.4795966,
-    "ast_hash": "dba9cf8e665e1f82ef387bfc5c9d0200",
+    "mtime": 1797156676.2030888,
+    "seen": 1797156982.036362,
+    "ast_hash": "d6eff3fd470e700e3834f4fa856913d0",
     "semantic_hash": ""
   },
   "package-lock.json": {

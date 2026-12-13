@@ -1,6 +1,8 @@
 // Renders a story video (9:16, 30 fps, with a soft music bed made here, no licensing needed).
 // Run: NODE_PATH=$(npm root -g) node story.js <story.json> <out.mp4>
-// story.json: { headline, ai: true|false, endH, scenes: [{ img, line, pan? }] }  (img paths relative to story.json)
+// story.json: { headline, ai: true|false, endH, voice?, endVo?, scenes: [{ img, line, pan?, say? }] }  (paths relative to story.json)
+// voice: a Piper voice model (.onnx). Each scene's line (or say, if the spoken text differs) is read aloud from
+// 0.3 s into the scene; captions follow the voice, and the music drops underneath. Needs the piper command (PIPER=path).
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs'), { execFileSync, spawn } = require('child_process');
 const [spec, outFile] = process.argv.slice(2);
@@ -19,12 +21,32 @@ function music(secs, file) { // the same calm pad as the weekly Reels, a little 
   const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
   const S = JSON.parse(fs.readFileSync(spec, 'utf8')), base = path.dirname(path.resolve(spec));
   S.scenes = S.scenes.map(sc => ({ ...sc, img: 'file://' + path.resolve(base, sc.img) }));
+  const clips = []; // [{file, ms}] voice clip per scene, then the end card
+  if (S.voice) {
+    const model = path.resolve(base, S.voice), tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'vo-'));
+    const say = (text, i) => { const f = path.join(tmp, i + '.wav');
+      execFileSync(process.env.PIPER || 'piper', ['-m', model, '-f', f], { input: text, stdio: ['pipe', 'ignore', 'ignore'] });
+      return { file: f, ms: Math.round(1000 * parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString())) }; };
+    S.scenes = S.scenes.map((sc, i) => { const c = say(sc.say || sc.line, i); clips.push(c); return { ...sc, vo: c.ms }; });
+    if (S.endVo) clips.push(say(S.endVo, 'end'));
+  }
   await pg.addInitScript(s => { window.SPEC = s; }, S);
   await pg.goto('file://' + path.join(__dirname, 'story.html'));
   await pg.waitForFunction(() => window.READY === true);
   await pg.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); });
   const dur = await pg.evaluate(() => window.DUR), audio = outFile.replace(/\.mp4$/, '') + '.m4a';
   music(Math.ceil(dur / 1000) + 1, audio);
+  if (clips.length) { // lay each voice clip at its scene's start (+0.3 s), music lowered underneath
+    const starts = []; let at = 0;
+    S.scenes.forEach(sc => { starts.push(at + 300); at += Math.max(4200, sc.vo + 1500); });
+    if (S.endVo) starts.push(at + 500);
+    const mixed = audio.replace(/\.m4a$/, '-vo.m4a'), ins = clips.flatMap(c => ['-i', c.file]);
+    const fl = clips.map((c, i) => `[${i + 1}:a]aresample=44100,adelay=${starts[i]}|${starts[i]}[v${i}]`).join(';');
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', audio, ...ins, '-filter_complex',
+      `[0:a]volume=0.45[m];${fl};[m]${clips.map((c, i) => `[v${i}]`).join('')}amix=inputs=${clips.length + 1}:duration=first:normalize=0,alimiter=limit=0.89[o]`,
+      '-map', '[o]', '-c:a', 'aac', '-b:a', '160k', mixed]);
+    fs.renameSync(mixed, audio);
+  }
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-i', audio, '-shortest',
     '-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-crf', '20', '-c:a', 'copy', '-movflags', '+faststart', outFile], { stdio: ['pipe', 'inherit', 'inherit'] });
   const done = new Promise((ok, bad) => ff.on('close', c => c === 0 ? ok() : bad(new Error('ffmpeg failed'))));
