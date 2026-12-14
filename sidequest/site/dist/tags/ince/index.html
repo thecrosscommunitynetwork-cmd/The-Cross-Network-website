@@ -65,6 +65,11 @@ body.tale main{max-width:none;padding:0}body.tale nav.crumbs{max-width:760px;mar
 .tile .ai{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);color:#fff;font:700 11px/1 system-ui;padding:5px 8px;border-radius:999px}
 .lock{max-width:700px;width:calc(100% - 32px);margin:10px auto 24px;padding:18px 22px;border:1px solid var(--rule);border-radius:16px;background:light-dark(#fff,#1e1a15);font-size:17px}
 .more{max-width:1100px;margin:0 auto;padding:0 20px 40px}
+.listen{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
+.listen button{font:800 16px/1 'Plus Jakarta Sans',system-ui,sans-serif;min-height:48px;padding:12px 18px;border-radius:999px;border:2px solid #fff;background:#fff;color:#1d1812;cursor:pointer}
+.listen button.sec{background:rgba(0,0,0,.35);color:#fff}.listen button:focus-visible{outline:3px solid #f3d9a4;outline-offset:3px}
+.listen select{font:700 15px system-ui;min-height:48px;border-radius:999px;padding:0 12px;border:2px solid rgba(255,255,255,.6);background:rgba(0,0,0,.35);color:#fff}
+.listen .st{font-size:14px;color:#f3d9a4;font-weight:700}.reading{background:light-dark(#fff2c7,#3d3215);border-radius:6px;box-shadow:0 0 0 6px light-dark(#fff2c7,#3d3215)}
 @media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
 @media (max-width:640px){.hero::before{background:linear-gradient(180deg,rgba(15,11,7,.2) 0%,rgba(15,11,7,.72) 38%,rgba(15,11,7,.96) 100%)}.hero .in{padding-top:90px}.read{font-size:19px}}
 </style>
@@ -76,7 +81,21 @@ body.tale main{max-width:none;padding:0}body.tale nav.crumbs{max-width:760px;mar
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tags/">Topics</a> › Ince</nav>
 <section class="hero" style="background-image:url('/img/st/deadhand.jpg')"><div class="in"><span class="kick">Topic</span><h1>Ince</h1><p class="sub">1 story from Wigan and Lancashire.</p></div></section><div class="wrap"><div class="grid"><a class="tile" href="/stories/the-dead-hand-and-the-forged-will-of-ince-hall/" style="background-image:url('/img/st/deadhand.jpg')"><span class="ai">AI picture</span><span class="in"><em>Legend</em><b>The Dead Hand and the forged will of Ince Hall</b><small>This is a legend, first written down in Lancashire Legends in 1873.</small></span></a></div><p class="meta" style="margin-top:22px"><a href="/tags/">All topics</a> · <a href="/stories/">All stories</a></p></div>
-</main>
+</main><script>(()=>{const S=window.speechSynthesis,h=document.querySelector('.hero .in');if(!S||!window.SpeechSynthesisUtterance||!h)return;
+const bar=document.createElement('div');bar.className='listen';bar.setAttribute('role','group');bar.setAttribute('aria-label','Read this page aloud');
+bar.innerHTML='<button type="button" class="go" aria-pressed="false">🔊 Listen to this page</button><button type="button" class="sec stop" hidden>■ Stop</button><label><span class="sr" style="position:absolute;left:-9999px">Reading speed</span><select aria-label="Reading speed"><option value=".8">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select></label><span class="st" aria-live="polite"></span>';
+h.prepend(bar);const go=bar.querySelector('.go'),stop=bar.querySelector('.stop'),sp=bar.querySelector('select'),st=bar.querySelector('.st');
+const els=()=>[...document.querySelectorAll(document.querySelector('.read p')?'.hero h1,.read p,.read h2,.lock,.wrap h2,.tile .in':'.hero h1,.hero .sub,.lock,.wrap h2,.tile .in')].filter(e=>e.innerText.trim());
+let q=[],i=0,state='idle',cur=null;
+const voice=()=>{const v=S.getVoices();return v.find(x=>/en-GB/i.test(x.lang)&&/female|natural|google|serena|kate|libby|sonia/i.test(x.name))||v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))};
+const mark=e=>{document.querySelectorAll('.reading').forEach(x=>x.classList.remove('reading'));if(e&&!e.closest('.hero')){e.classList.add('reading');e.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}};
+const chunks=e=>(e.innerText.replace(/\s+/g,' ').trim().match(/[^.!?]+[.!?]*["”’)]*\s*/g)||[]).map(t=>({t:t.trim(),e})).filter(x=>x.t);
+const next=()=>{if(state!=='playing')return;if(i>=q.length){done();return}const c=q[i++];mark(c.e);const u=new SpeechSynthesisUtterance(c.t);const v=voice();if(v)u.voice=v;u.lang=(v&&v.lang)||'en-GB';u.rate=+sp.value;u.onend=next;u.onerror=()=>{if(state==='playing')next()};cur=u;S.speak(u)};
+const set=(s,label,msg)=>{state=s;go.textContent=label;go.setAttribute('aria-pressed',s==='playing'?'true':'false');stop.hidden=s==='idle';st.textContent=msg||''};
+const done=()=>{S.cancel();mark(null);set('idle','🔊 Listen to this page','Finished');i=0};
+go.addEventListener('click',()=>{if(state==='idle'){q=els().flatMap(chunks);i=0;S.cancel();set('playing','⏸ Pause','Reading…');next()}else if(state==='playing'){S.pause();set('paused','▶ Carry on','Paused')}else{S.resume();set('playing','⏸ Pause','Reading…');if(!S.speaking)next()}});
+stop.addEventListener('click',()=>{done();st.textContent='Stopped'});
+addEventListener('pagehide',()=>S.cancel());})();</script>
 <footer><p><a href="/">Open the map</a><a href="/places/">Places</a><a href="/stories/">Heritage stories</a><a href="/articles/">From the archives</a><a href="/collections/">Collections</a><a href="/sources/">Sources</a><a href="/services/">Services</a><a href="/faq/">Questions</a><a href="/privacy/">Privacy</a></p>
 <p>The Magpye Map is made by The Cross Community Network CIC. <a href="/#contact">Message us</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p></footer>
 </body>
