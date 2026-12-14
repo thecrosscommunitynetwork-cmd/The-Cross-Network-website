@@ -65,11 +65,13 @@ body.tale main{max-width:none;padding:0}body.tale nav.crumbs{max-width:760px;mar
 .tile .ai{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);color:#fff;font:700 11px/1 system-ui;padding:5px 8px;border-radius:999px}
 .lock{max-width:700px;width:calc(100% - 32px);margin:10px auto 24px;padding:18px 22px;border:1px solid var(--rule);border-radius:16px;background:light-dark(#fff,#1e1a15);font-size:17px}
 .more{max-width:1100px;margin:0 auto;padding:0 20px 40px}
-.listen{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
-.listen button{font:800 16px/1 'Plus Jakarta Sans',system-ui,sans-serif;min-height:48px;padding:12px 18px;border-radius:999px;border:2px solid #fff;background:#fff;color:#1d1812;cursor:pointer}
-.listen button.sec{background:rgba(0,0,0,.35);color:#fff}.listen button:focus-visible{outline:3px solid #f3d9a4;outline-offset:3px}
-.listen select{font:700 15px system-ui;min-height:48px;border-radius:999px;padding:0 12px;border:2px solid rgba(255,255,255,.6);background:rgba(0,0,0,.35);color:#fff}
-.listen .st{font-size:14px;color:#f3d9a4;font-weight:700}.reading{background:light-dark(#fff2c7,#3d3215);border-radius:6px;box-shadow:0 0 0 6px light-dark(#fff2c7,#3d3215)}
+.listen{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.listen button{font-size:34px;line-height:1;width:72px;height:72px;border-radius:50%;border:3px solid #fff;background:#fff;color:#1d1812;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.35);padding:0}
+.listen button.stop,.listen button.spd{width:56px;height:56px;font-size:26px;background:rgba(0,0,0,.45);color:#fff;border-color:rgba(255,255,255,.7)}
+.listen button.go.on{background:#f3d9a4;animation:lpulse 1.6s ease-in-out infinite}@keyframes lpulse{50%{box-shadow:0 0 0 12px rgba(243,217,164,.25)}}
+.listen button[hidden]{display:none}.listen button:focus-visible{outline:4px solid #f3d9a4;outline-offset:4px}.listen .st{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){.listen button.go.on{animation:none}}
+.reading{background:light-dark(#fff2c7,#3d3215);border-radius:6px;box-shadow:0 0 0 6px light-dark(#fff2c7,#3d3215)}
 @media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
 @media (max-width:640px){.hero::before{background:linear-gradient(180deg,rgba(15,11,7,.2) 0%,rgba(15,11,7,.72) 38%,rgba(15,11,7,.96) 100%)}.hero .in{padding-top:90px}.read{font-size:19px}}
 </style>
@@ -84,17 +86,20 @@ body.tale main{max-width:none;padding:0}body.tale nav.crumbs{max-width:760px;mar
 <article class="read"><p>Built in 1907 as a cotton spinning mill, Trencherfield was powered by one enormous steam engine driving rope races to every floor.</p><p>Cotton and coal employed much of the town. The restored engine is one of the most impressive survivors of that era.</p><p class="meta" style="font-family:'Plus Jakarta Sans',system-ui"><a href="/places/trencherfield-mill/">Visit Trencherfield Mill on the map</a></p></article><section class="more"><h2 style="font-family:Georgia,serif">More like this</h2><div class="grid"><a class="tile" href="/stories/the-pier-that-became-a-joke/" style="background-image:url('/img/st/pier.jpg')"><span class="in"><em>1700s to 1929</em><b>The pier that became a joke</b><small>Wigan &quot;Pier&quot; was a coal tippler: a raised staithe where wagons from nearby pits tipped coal straight into barges on the Leeds and Liverpool Canal.</small></span></a><a class="tile" href="/stories/coast-to-coast-by-canal/" style="background-image:url('/img/st/locks.jpg')"><span class="in"><em>Completed 1816</em><b>Coast to coast by canal</b><small>The Leeds and Liverpool Canal runs 127 miles across the Pennines.</small></span></a><a class="tile" href="/stories/coal-subsidence-and-the-flashes/" style="background-image:url('/img/st/flashes.jpg')"><span class="in"><em>19th and 20th centuries</em><b>Coal, subsidence and the Flashes</b><small>Wigan sat on the Lancashire Coalfield, with pits all around the town.</small></span></a></div></section>
 </main><script>(()=>{const S=window.speechSynthesis,h=document.querySelector('.hero .in');if(!S||!window.SpeechSynthesisUtterance||!h)return;
 const bar=document.createElement('div');bar.className='listen';bar.setAttribute('role','group');bar.setAttribute('aria-label','Read this page aloud');
-bar.innerHTML='<button type="button" class="go" aria-pressed="false">🔊 Listen to this page</button><button type="button" class="sec stop" hidden>■ Stop</button><label><span class="sr" style="position:absolute;left:-9999px">Reading speed</span><select aria-label="Reading speed"><option value=".8">Slower</option><option value="1" selected>Normal speed</option><option value="1.2">Faster</option></select></label><span class="st" aria-live="polite"></span>';
-h.prepend(bar);const go=bar.querySelector('.go'),stop=bar.querySelector('.stop'),sp=bar.querySelector('select'),st=bar.querySelector('.st');
+bar.innerHTML='<button type="button" class="go" aria-pressed="false" aria-label="Listen to this page" title="Listen">🔊</button><button type="button" class="stop" hidden aria-label="Stop reading" title="Stop">⏹</button><button type="button" class="spd" aria-label="Reading speed: normal" title="Speed">🚶</button><span class="st" aria-live="polite"></span>';
+h.prepend(bar);const go=bar.querySelector('.go'),stop=bar.querySelector('.stop'),spd=bar.querySelector('.spd'),st=bar.querySelector('.st');
+const SP=[[1,'🚶','normal'],[.8,'🐢','slower'],[1.2,'🐇','faster']];let si=0;const sp={get value(){return SP[si][0]}};
+spd.addEventListener('click',()=>{si=(si+1)%SP.length;spd.textContent=SP[si][1];spd.setAttribute('aria-label','Reading speed: '+SP[si][2])});
 const els=()=>[...document.querySelectorAll(document.querySelector('.read p')?'.hero h1,.read p,.read h2,.lock,.wrap h2,.tile .in':'.hero h1,.hero .sub,.lock,.wrap h2,.tile .in')].filter(e=>e.innerText.trim());
 let q=[],i=0,state='idle',cur=null;
 const voice=()=>{const v=S.getVoices();return v.find(x=>/en-GB/i.test(x.lang)&&/female|natural|google|serena|kate|libby|sonia/i.test(x.name))||v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))};
 const mark=e=>{document.querySelectorAll('.reading').forEach(x=>x.classList.remove('reading'));if(e&&!e.closest('.hero')){e.classList.add('reading');e.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}};
 const chunks=e=>(e.innerText.replace(/\s+/g,' ').trim().match(/[^.!?]+[.!?]*["”’)]*\s*/g)||[]).map(t=>({t:t.trim(),e})).filter(x=>x.t);
 const next=()=>{if(state!=='playing')return;if(i>=q.length){done();return}const c=q[i++];mark(c.e);const u=new SpeechSynthesisUtterance(c.t);const v=voice();if(v)u.voice=v;u.lang=(v&&v.lang)||'en-GB';u.rate=+sp.value;u.onend=next;u.onerror=()=>{if(state==='playing')next()};cur=u;S.speak(u)};
-const set=(s,label,msg)=>{state=s;go.textContent=label;go.setAttribute('aria-pressed',s==='playing'?'true':'false');stop.hidden=s==='idle';st.textContent=msg||''};
-const done=()=>{S.cancel();mark(null);set('idle','🔊 Listen to this page','Finished');i=0};
-go.addEventListener('click',()=>{if(state==='idle'){q=els().flatMap(chunks);i=0;S.cancel();set('playing','⏸ Pause','Reading…');next()}else if(state==='playing'){S.pause();set('paused','▶ Carry on','Paused')}else{S.resume();set('playing','⏸ Pause','Reading…');if(!S.speaking)next()}});
+const LB={'🔊':'Listen to this page','⏸':'Pause','▶':'Carry on'};
+const set=(s,label,msg)=>{state=s;go.textContent=label;go.setAttribute('aria-label',LB[label]);go.setAttribute('aria-pressed',s==='playing'?'true':'false');go.classList.toggle('on',s!=='idle');stop.hidden=s==='idle';st.textContent=msg||''};
+const done=()=>{S.cancel();mark(null);set('idle','🔊','Finished');i=0};
+go.addEventListener('click',()=>{if(state==='idle'){q=els().flatMap(chunks);i=0;S.cancel();set('playing','⏸','Reading');next()}else if(state==='playing'){S.pause();set('paused','▶','Paused')}else{S.resume();set('playing','⏸','Reading');if(!S.speaking)next()}});
 stop.addEventListener('click',()=>{done();st.textContent='Stopped'});
 addEventListener('pagehide',()=>S.cancel());})();</script>
 <footer><p><a href="/">Open the map</a><a href="/places/">Places</a><a href="/stories/">Heritage stories</a><a href="/articles/">From the archives</a><a href="/collections/">Collections</a><a href="/sources/">Sources</a><a href="/services/">Services</a><a href="/faq/">Questions</a><a href="/privacy/">Privacy</a></p>
