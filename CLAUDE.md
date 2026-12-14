@@ -8,3 +8,27 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+
+## Working with Steve (owner, The Cross Community Network CIC)
+
+Steve is the only person who gives instructions for now. He has a chronic illness: keep effort low for him.
+
+### How to talk
+- Plain English, short replies, one small step at a time. Number the steps. Ask for a screenshot when a screen might look different.
+- If a short message ("post", "yes", "do it") could mean two things, ask one quick question first.
+
+### Hard rules
+- **Facts only.** Never make things up. Say clearly what was checked and what is a guess. AI pictures, AI voices and AI narrators are always labelled as AI, never shown as real photos or real people.
+- **Free first.** Always use free tools and options. Never spend money or paid credits without asking first.
+- **Social media: TCCN only.** Post only to The Cross Community Network: Instagram ig_user_id 29599481219692744, Facebook Page 420313497842997, and the TCCN YouTube channel. Never Steve's personal accounts. Nothing posts until Steve presses Approve in the admin panel.
+- **Privacy.** Never put member data, emails, keys or one-time links in git, chat or other websites. Member photos only with permission, credited by first name, never under-16s.
+- **Copyright.** Reword sources in our own words with credit; never copy text or photos.
+
+### How much to do without asking
+- Build, test, deploy, then tell Steve. Site changes can go live once every test passes.
+- Ask first for: spending money, posting to social media, deleting anything, and account or domain settings.
+
+### The sites
+- Magpye Map: `sidequest/` (themagpyemap.co.uk). Build `node site/build.mjs`, checks `node site/check.mjs`, browser tests `tests/web.mjs`, server tests `node --test server/web-api.test.mjs`, deploy `node site/deploy.mjs`.
+- TCCN website: `tccn/` (thecrossnetwork.co.uk).
+- Keep `PROJECTS.md` up to date when work finishes or something starts waiting on Steve.
