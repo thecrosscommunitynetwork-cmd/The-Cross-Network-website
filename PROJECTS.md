@@ -16,6 +16,10 @@ Last updated: 14 December 2026
 4. **Satellite map view:** free Mapbox account and token.
 5. **DNSSEC for thecrossnetwork.co.uk:** asked IONOS (14 Dec) to add Cloudflare's DS record (key tag 2371). When they reply, Claude checks Cloudflare shows it Active. Domain Guard is back on; DNS Pro cancelled. IONOS confirmation sent from the registered email (14 Dec): cancel Virusscan + DNS Pro at period end, .uk auto-renew off, .info cancelled for account credit. Duplicate emails fixed: info@.com now forwards only to info@.co.uk.
 
+## Recently finished (VCFSE)
+- 14 Dec: VCFSE SEO upgrade published (new homepage title and text, 4 new guides + Guides page, funding news sign-up, breadcrumbs, sitemap dates) and new Start a CIC prices (Essentials £249, Complete £499). Cost 21 Lovable credits in total.
+- Next: submit vcfse.co.uk sitemap in Google Search Console; decide whether to keep the older "Stay updated" email box; plan moving VCFSE off Lovable.
+
 ## Waiting on others
 - **JAFCO Tools (web design lead):** email and mock-up sent 14 Dec to sales@jafcotools.com (supplies enquiry for CIC projects + website offer). Mock-up in prospects/jafco/. If they agree: quote, written scope, backup, separate WordPress 'Shop manager' user with an Application Password.
 
