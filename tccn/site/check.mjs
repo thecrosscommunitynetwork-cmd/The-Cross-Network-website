@@ -51,7 +51,7 @@ ok(/frame-ancestors 'none'/.test((await get('/')).headers.get('content-security-
 ok((await get('/img/hero.webp')).headers.get('content-type') === 'image/webp', 'images served as webp');
 const sm = await (await get('/sitemap.xml')).text();
 ok(sm.includes('/journal/drone-mapping-explained') && sm.includes('/questions') && !sm.includes('404'), 'sitemap lists pages, not the 404');
-ok((await (await get('/rss.xml')).text()).split('<item>').length === 5, 'RSS has 4 posts');
+{ const n = fs.readdirSync(path.join(HERE, '..', 'content', 'journal')).filter(f => f.endsWith('.md')).length; ok((await (await get('/rss.xml')).text()).split('<item>').length === n + 1, `RSS has ${n} posts`); }
 const q = await (await get('/questions')).text();
 ok((q.match(/data-q>/g) || []).length >= 30, 'Q&A page has 30+ questions');
 ok(q.includes('"@type":"FAQPage"'), 'Q&A page marked up for search engines');

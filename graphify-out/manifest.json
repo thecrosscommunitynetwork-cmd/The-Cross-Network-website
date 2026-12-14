@@ -4668,9 +4668,9 @@
     "semantic_hash": ""
   },
   "tccn/site/check.mjs": {
-    "mtime": 1796735138.495744,
-    "seen": 1796735755.9552405,
-    "ast_hash": "6bdaa14a920f68e39525efa2219adbaa",
+    "mtime": 1797257251.4128096,
+    "seen": 1797257294.5205462,
+    "ast_hash": "cae35365e0266bc8b5eb50942600d3c3",
     "semantic_hash": ""
   },
   "tccn/site/deploy.mjs": {
@@ -6639,6 +6639,42 @@
     "mtime": 1797247053.1511364,
     "seen": 1797256954.2310684,
     "ast_hash": "fc65ea956e7f51acae36f90f3a1cf1fb",
+    "semantic_hash": ""
+  },
+  "tccn/content/journal/custom-printed-clothing-and-tote-bags-guide.md": {
+    "mtime": 1797257140.8696055,
+    "seen": 1797257294.53047,
+    "ast_hash": "132fbd7bc654557ed985314fdf61a088",
+    "semantic_hash": ""
+  },
+  "tccn/content/journal/drone-photography-for-heritage-buildings.md": {
+    "mtime": 1797257168.4167752,
+    "seen": 1797257294.5305614,
+    "ast_hash": "8056ac87b51702bed2569ebc565aa605",
+    "semantic_hash": ""
+  },
+  "tccn/content/journal/how-to-start-a-cic-in-wigan.md": {
+    "mtime": 1797257140.867798,
+    "seen": 1797257294.5305977,
+    "ast_hash": "6137c977459749dd1acf9c6a757205df",
+    "semantic_hash": ""
+  },
+  "tccn/content/journal/how-to-trace-your-family-history-in-wigan.md": {
+    "mtime": 1797257168.4186778,
+    "seen": 1797257294.5306015,
+    "ast_hash": "b45c82f6a49d162697b60b45fbbb7d98",
+    "semantic_hash": ""
+  },
+  "tccn/content/journal/local-seo-for-wigan-businesses.md": {
+    "mtime": 1797257113.1652362,
+    "seen": 1797257294.5306041,
+    "ast_hash": "27423ce960e9661c311a63d5662170b4",
+    "semantic_hash": ""
+  },
+  "tccn/content/journal/website-for-a-charity-or-community-group.md": {
+    "mtime": 1797257113.1629283,
+    "seen": 1797257294.5306573,
+    "ast_hash": "b44f83ac157ca04fa9ee0a85ec0782ab",
     "semantic_hash": ""
   },
   "package-lock.json": {
