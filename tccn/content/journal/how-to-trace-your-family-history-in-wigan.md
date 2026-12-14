@@ -2,7 +2,7 @@
 title: How to Trace Your Family History in Wigan: A Beginner's Guide
 date: 2026-12-14
 excerpt: A friendly guide to starting your family tree in Wigan and Lancashire: where to begin, which records to look for, and free and local places to search.
-cover: the-wigan
+cover: og-default
 tag: Roots
 ---
 Many families in Wigan have roots going back generations in the town's mills, mines and canal-side streets. Tracing those roots is easier than ever, and you can make a good start for free. This guide shows you where to begin.

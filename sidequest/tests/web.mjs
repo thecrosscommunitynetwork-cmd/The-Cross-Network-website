@@ -39,6 +39,10 @@ const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).
 const errs = []; p.on('pageerror', e => errs.push(e.message));
 const wait = ms => p.waitForTimeout(ms);
 try {
+  // the embed box can be shown on other sites, but the main site still can't be framed and keeps its script fingerprints
+  { const e = await fetch(BASE + '/embed/'), h = await fetch(BASE + '/');
+    log('embed-frameable', !e.headers.get('x-frame-options') && /frame-ancestors \*/.test(e.headers.get('content-security-policy') || ''));
+    log('main-not-frameable', h.headers.get('x-frame-options') === 'DENY' && /sha256-/.test(h.headers.get('content-security-policy') || '')); }
   // signed out: the map opens and free places can be tapped (soft lock)
   await p.goto(BASE + '/#map'); await wait(800);
   log('signed-out-map', await p.isVisible('#v-map'));

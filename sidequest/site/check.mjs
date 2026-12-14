@@ -13,7 +13,7 @@ import { createRequire } from 'node:module';
 const DIST = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist');
 const { chromium } = createRequire(import.meta.url)('playwright');
 const hdrs = {};
-fs.readFileSync(path.join(DIST, '_headers'), 'utf8').split('\n/fonts')[0].split('\n').slice(1).forEach(l => { const m = l.match(/^\s+([\w-]+):\s*(.+)$/); if (m) hdrs[m[1]] = m[2]; });
+fs.readFileSync(path.join(DIST, '_headers'), 'utf8').split(/\n\/(?:fonts|embed)\//)[0].split('\n').slice(1).forEach(l => { const m = l.match(/^\s+([\w-]+):\s*(.+)$/); if (m) hdrs[m[1]] = m[2]; });
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.png': 'image/png', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.webmanifest': 'application/manifest+json' };
 const srv = http.createServer((q, r) => {
   // no real API here: answer as a signed-out visitor
@@ -22,7 +22,8 @@ const srv = http.createServer((q, r) => {
   let f = decodeURIComponent(q.url.split(/[?#]/)[0]); if (f.endsWith('/')) f += 'index.html';
   const p = path.join(DIST, f);
   if (!p.startsWith(DIST) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404, { 'content-type': TYPES['.html'], ...hdrs }); return r.end(fs.readFileSync(path.join(DIST, '404.html'))); }
-  r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream', ...hdrs }); r.end(fs.readFileSync(p));
+  const embed = f.startsWith('/embed/') ? (() => { const e = { ...hdrs }; delete e['X-Frame-Options']; const m = fs.readFileSync(path.join(DIST, '_headers'), 'utf8').split('\n/embed/*')[1]?.match(/\n\s+Content-Security-Policy:\s*(.+)/); if (m) e['Content-Security-Policy'] = m[1]; return e; })() : hdrs;
+  r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream', ...embed }); r.end(fs.readFileSync(p));
 }).listen(0);
 const BASE = 'http://localhost:' + srv.address().port;
 const SITE = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8').match(/Sitemap: (.+)\/sitemap\.xml/)[1];

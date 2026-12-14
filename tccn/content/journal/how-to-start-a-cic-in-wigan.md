@@ -2,7 +2,7 @@
 title: How to Start a CIC in Wigan: A Step-by-Step Guide
 date: 2026-12-14
 excerpt: What a Community Interest Company is, whether it suits your idea, and the steps to set one up, with links to the official GOV.UK guidance and local help in Wigan.
-cover: growth-company
+cover: og-default
 tag: Community
 ---
 A Community Interest Company (CIC) is a limited company set up to benefit the community rather than private shareholders. It can trade, employ people and make a profit, but that profit is mainly used for its community purpose. We're a CIC ourselves, so this guide shares the steps in plain English. Always check the latest rules and fees on GOV.UK before you apply, as they can change.

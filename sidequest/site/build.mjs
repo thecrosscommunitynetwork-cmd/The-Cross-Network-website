@@ -205,7 +205,7 @@ ${[trail, ...data].map(ld).join('\n')}
 <nav class="crumbs" aria-label="Breadcrumb">${bc.map(([n, u], i) => i < bc.length - 1 ? `<a href="${u}">${esc(n)}</a> › ` : esc(n)).join('')}</nav>
 ${body}
 </main>${wide ? `<script>${LISTEN_JS}</script>` : ''}
-<footer><p><a href="/">Open the map</a><a href="/places/">Places</a><a href="/stories/">Heritage stories</a><a href="/articles/">From the archives</a><a href="/collections/">Collections</a><a href="/guides/">Guides</a><a href="/sources/">Sources</a><a href="/services/">Services</a><a href="/faq/">Questions</a><a href="/privacy/">Privacy</a></p>
+<footer><p><a href="/">Open the map</a><a href="/places/">Places</a><a href="/stories/">Heritage stories</a><a href="/articles/">From the archives</a><a href="/collections/">Collections</a><a href="/guides/">Guides</a><a href="/link-to-us/">Add the map to your site</a><a href="/sources/">Sources</a><a href="/services/">Services</a><a href="/faq/">Questions</a><a href="/privacy/">Privacy</a></p>
 <p>${NAME} is made by ${ORG}. <a href="/#contact">Message us</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p></footer>
 </body>
 </html>
@@ -383,9 +383,20 @@ const GUIDES = [
     t: 'War memorials near Wigan', d: 'War memorials and places of remembrance in and around Wigan, nearest first, from the Magpye Map.',
     i: 'Every town and village around Wigan remembers its people who served. These are the memorials on the Magpye Map nearest to Wigan, with links to their records where we have them.' },
 ];
+GUIDES.push(
+  { slug: 'halloween-ghost-stories-and-folklore-near-wigan', pick: p => { const l = loreOf(p); return !!(l && l.f.length); }, max: 25, h: 'Ghost stories, boggarts and folklore near Wigan',
+    t: 'Halloween: ghost stories and folklore near Wigan', d: 'Haunted halls, boggarts, witches and old legends at real places near Wigan, nearest first, from the Magpye Map.',
+    i: 'Looking for something spooky this Halloween? These real places near Wigan all have a ghost story, boggart tale or old legend attached. Legends are stories handed down over the years: they are part of a place’s character, not proven history. Always respect private land and visit safely.' },
+  { slug: 'remembrance-near-wigan', pick: p => p.cat === 'memorial' || colsOf(p).includes('ff'), max: 25, h: 'Remembrance: memorials and battle sites near Wigan',
+    t: 'Remembrance: memorials and battle sites near Wigan', d: 'War memorials, battlefields and military history near Wigan for Remembrance, nearest first, from the Magpye Map.',
+    i: 'For Remembrance, or any time of year, these are the memorials, battle sites and military history places on the Magpye Map nearest to Wigan, from the Civil War to the World Wars.' },
+  { slug: 'days-out-near-wigan', pick: p => ['museum', 'nature', 'views', 'quest'].includes(p.cat), max: 30, h: 'Days out near Wigan',
+    t: 'Days out near Wigan: museums, parks and views', d: 'Spring, summer and holiday days out near Wigan: museums, parks, nature reserves and viewpoints, nearest first.',
+    i: 'Planning a day out for the Easter or summer holidays? These museums, parks, nature reserves and viewpoints are the nearest to Wigan on the Magpye Map. Check opening times and prices with each place before you travel.' },
+);
 const GUIDE_URLS = ['/guides/', ...GUIDES.map(g => `/guides/${g.slug}/`)];
 for (const g of GUIDES) {
-  const ps = PLACES.filter(p => p.cat === g.cat).map(p => ({ p, m: miles(p) })).sort((a, b) => a.m - b.m).slice(0, g.max);
+  const ps = PLACES.filter(g.pick || (p => p.cat === g.cat)).map(p => ({ p, m: miles(p) })).sort((a, b) => a.m - b.m).slice(0, g.max);
   const closest = ps.slice(0, 3).map(x => x.p.name).join(', ');
   const faq = [
     [`What are the closest ones to Wigan?`, `On the Magpye Map, the nearest are ${closest}.`],
@@ -410,6 +421,40 @@ put('guides/index.html', page({
   crumbs: [['Guides', '/guides/']],
   body: `<h1>Guides</h1><p>Quick guides to the best of the Magpye Map near Wigan, nearest first.</p><ul class="cards">${GUIDES.map(g => `<li><a href="/guides/${g.slug}/">${esc(g.h)}</a><p>${esc(g.d)}</p></li>`).join('')}</ul>`,
   ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Magpye Map guides', itemListElement: GUIDES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + `/guides/${g.slug}/` })) }],
+}));
+// "Add this map to your website": a small box other sites can embed, linking back to the Magpye Map
+put('embed/places.json', JSON.stringify(PLACES.map(p => [p.name, slug(p), +p.lat.toFixed(4), +p.lng.toFixed(4), CAT[p.cat] || ''])));
+put('embed/embed.js', `(async () => {
+  const q = new URLSearchParams(location.search), all = await (await fetch('/embed/places.json')).json();
+  const at = all.find(p => p[1] === q.get('near')) || ['Wigan', '', 53.545, -2.6318];
+  const d = p => Math.hypot(p[2] - at[2], (p[3] - at[3]) * Math.cos(at[2] * Math.PI / 180)) * 69.1;
+  const list = all.filter(p => p !== at).map(p => [p, d(p)]).sort((a, b) => a[1] - b[1]).slice(0, Math.min(8, +q.get('n') || 5));
+  document.getElementById('near').textContent = at[0];
+  const ul = document.getElementById('list');
+  for (const [p, m] of list) { const li = document.createElement('li'), a = document.createElement('a');
+    a.href = 'https://themagpyemap.co.uk/places/' + p[1] + '/'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = p[0];
+    const s = document.createElement('small'); s.textContent = ' ' + (p[4] ? p[4] + ' · ' : '') + m.toFixed(1) + ' mi';
+    li.append(a, s); ul.append(li); }
+})();`);
+put('embed/index.html', `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Heritage near you | Magpye Map</title>
+<style>body{margin:0;font:14px/1.4 system-ui,sans-serif;color:#1b1b1b;background:#fffaf2}.b{border:2px solid #c8102e;border-radius:12px;padding:12px}h1{font-size:15px;margin:0 0 6px}ul{margin:0;padding-left:18px}li{margin:3px 0}a{color:#0b3d91}small{color:#666}.f{margin-top:8px;font-size:12px}</style></head>
+<body><div class="b"><h1>Heritage near <span id="near">Wigan</span></h1><ul id="list"></ul><p class="f"><a href="https://themagpyemap.co.uk/" target="_blank" rel="noopener">Explore more on the free Magpye Map</a></p></div><script src="/embed/embed.js"></script></body></html>`);
+put('link-to-us/index.html', page({
+  title: 'Add the Magpye Map to your website | Magpye Map', url: '/link-to-us/',
+  desc: 'Free box for local groups, schools, pubs and blogs: show heritage places near you on your own website, with a link to the Magpye Map.',
+  crumbs: [['Add the map to your website', '/link-to-us/']],
+  body: `<h1>Add the Magpye Map to your website</h1>
+<p>Run a local group, school, pub, café or blog? You can show the heritage places nearest to you on your own website, free. The box updates itself and links to each place on the Magpye Map.</p>
+<h2>1. Copy this code</h2>
+<pre style="white-space:pre-wrap;background:#f4efe6;padding:12px;border-radius:8px">&lt;iframe src="https://themagpyemap.co.uk/embed/?near=wigan-pier-basin" title="Heritage near you, from the Magpye Map" width="320" height="260" style="border:0" loading="lazy"&gt;&lt;/iframe&gt;</pre>
+<h2>2. Choose your place</h2>
+<p>Change <b>wigan-pier-basin</b> to the place nearest you. Find it on the map, open its page, and copy the last part of the web address. For example, <code>themagpyemap.co.uk/places/<b>haigh-hall</b>/</code> means you use <b>haigh-hall</b>. Add <code>&amp;n=8</code> to show up to 8 places.</p>
+<h2>3. Paste it into your website</h2>
+<p>Most website builders, such as WordPress, Wix and Squarespace, have an “HTML” or “Embed” block. Paste the code there.</p>
+<h2>Prefer a simple link?</h2>
+<p>Just link to <a href="/">themagpyemap.co.uk</a> with the words “The Magpye Map: free heritage map of Wigan”. Thank you for helping people discover local history.</p>
+<h2>Preview</h2>
+<iframe src="/embed/?near=wigan-pier-basin" title="Heritage near you, from the Magpye Map" width="320" height="260" style="border:0" loading="lazy"></iframe>`,
 }));
 const SOURCES = [
   ['Official heritage records', [
@@ -544,7 +589,7 @@ put('about/index.html', page({
 put('404.html', page({ title: `Page not found | ${NAME}`, url: '/404', desc: 'This page could not be found.', body: '<h1>Page not found</h1><p>That page isn’t here. <a href="/">Open the map</a> or browse <a href="/places/">places in Wigan</a>.</p>' }).replace('index, follow', 'noindex'));
 
 // 6. crawler files
-const urls = ['/', '/places/', ...GUIDE_URLS, ...PLACES.map(p => `/places/${slug(p)}/`), '/collections/', ...Object.keys(COLS).map(k => `/collections/${COL_SLUG[k]}/`), '/sources/', '/stories/', ...STORIES.map(x => `/stories/${sSlug(x)}/`), '/articles/', ...ARTICLES.map(x => `/articles/${x.slug}/`), '/tags/', ...TAGS.map(t => `/tags/${tagSlug(t)}/`), '/services/', '/faq/', '/about/', '/privacy/'];
+const urls = ['/', '/places/', ...GUIDE_URLS, '/link-to-us/', ...PLACES.map(p => `/places/${slug(p)}/`), '/collections/', ...Object.keys(COLS).map(k => `/collections/${COL_SLUG[k]}/`), '/sources/', '/stories/', ...STORIES.map(x => `/stories/${sSlug(x)}/`), '/articles/', ...ARTICLES.map(x => `/articles/${x.slug}/`), '/tags/', ...TAGS.map(t => `/tags/${tagSlug(t)}/`), '/services/', '/faq/', '/about/', '/privacy/'];
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 // IndexNow key (public by design): lets Bing and other IndexNow search engines recrawl changed pages quickly
 put('7baa135a081547dcb3c69448136ee40d.txt', '7baa135a081547dcb3c69448136ee40d');
@@ -583,6 +628,11 @@ put('_headers', `/*
   X-Frame-Options: DENY
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://utt.impactcdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org ${IMPACT_HOSTS}; font-src 'self'; connect-src 'self' ${IMPACT_HOSTS}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+
+/embed/*
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors *
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable

@@ -3186,15 +3186,15 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1797257490.94954,
-    "seen": 1797257630.1810594,
-    "ast_hash": "03f88be38bd869c880712908cdc95b19",
+    "mtime": 1797257920.4383864,
+    "seen": 1797259360.5813274,
+    "ast_hash": "1d9e734c9d3919124182bc8476431fba",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
-    "mtime": 1797218447.5338063,
-    "seen": 1797218771.7608151,
-    "ast_hash": "f24d89e01e73f60583d8ad7209c36c30",
+    "mtime": 1797259136.5916245,
+    "seen": 1797259360.5813313,
+    "ast_hash": "9cb2431f1f148250d44b0e42cb31f250",
     "semantic_hash": ""
   },
   "sidequest/site/README.md": {
@@ -3210,9 +3210,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/deploy.mjs": {
-    "mtime": 1797202527.2868574,
-    "seen": 1797204261.4171646,
-    "ast_hash": "939cf582deb53731360ecf095e436472",
+    "mtime": 1797258145.5527623,
+    "seen": 1797259360.5813348,
+    "ast_hash": "fa4fe71f56c3f3dbe233b9204453d968",
     "semantic_hash": ""
   },
   "sidequest/basemap/areas.py": {
@@ -4236,9 +4236,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1797153340.9884794,
-    "seen": 1797153651.740352,
-    "ast_hash": "d7acc84f85832ef8345df162d8b6437d",
+    "mtime": 1797258334.3368206,
+    "seen": 1797259360.581546,
+    "ast_hash": "98d6d42ecd3a172058da57745a4a1f1e",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -6612,9 +6612,9 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1797255427.9857388,
-    "seen": 1797256954.228791,
-    "ast_hash": "1f16c2c765306b7ac0375cab560107bd",
+    "mtime": 1797257704.8339734,
+    "seen": 1797259360.589878,
+    "ast_hash": "3b4875308b1e142a3410dc78867559d8",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
@@ -6654,15 +6654,15 @@
     "semantic_hash": ""
   },
   "tccn/content/journal/how-to-start-a-cic-in-wigan.md": {
-    "mtime": 1797257140.867798,
-    "seen": 1797257294.5305977,
-    "ast_hash": "6137c977459749dd1acf9c6a757205df",
+    "mtime": 1797258621.304965,
+    "seen": 1797259360.5911386,
+    "ast_hash": "58855662ac8d62c0bd53bab126f81ea0",
     "semantic_hash": ""
   },
   "tccn/content/journal/how-to-trace-your-family-history-in-wigan.md": {
-    "mtime": 1797257168.4186778,
-    "seen": 1797257294.5306015,
-    "ast_hash": "b45c82f6a49d162697b60b45fbbb7d98",
+    "mtime": 1797258621.3073492,
+    "seen": 1797259360.5911422,
+    "ast_hash": "6c506b3b9f2ab655eaf60620b143516d",
     "semantic_hash": ""
   },
   "tccn/content/journal/local-seo-for-wigan-businesses.md": {
@@ -6675,6 +6675,24 @@
     "mtime": 1797257113.1629283,
     "seen": 1797257294.5306573,
     "ast_hash": "b44f83ac157ca04fa9ee0a85ec0782ab",
+    "semantic_hash": ""
+  },
+  "sidequest/docs/marketing/link-to-us-list.md": {
+    "mtime": 1797257977.7636354,
+    "seen": 1797259360.590093,
+    "ast_hash": "d06b4f4b2fd2fe4d46046e4133a1ec51",
+    "semantic_hash": ""
+  },
+  "sidequest/docs/marketing/press-release-magpye-map.md": {
+    "mtime": 1797257977.7606952,
+    "seen": 1797259360.5900962,
+    "ast_hash": "50f5640abd5933f57571b16cdd3ab424",
+    "semantic_hash": ""
+  },
+  "tccn/content/journal/the-magpye-map-and-vcfse-connect.md": {
+    "mtime": 1797258621.309366,
+    "seen": 1797259360.5912004,
+    "ast_hash": "b46e6058ef9190e1c99ecf9f9cf4c501",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -19,9 +19,9 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 const TEXT = new Set(['.html', '.js', '.txt', '.xml', '.svg', '.webmanifest', '.json']);
 
 // headers: "/*" applies everywhere; "/fonts/*" adds long caching
-const H = { all: {}, fonts: {} }; let cur = null;
+const H = { all: {}, fonts: {}, embed: {} }; let cur = null;
 for (const l of fs.readFileSync(path.join(DIST, '_headers'), 'utf8').split('\n')) {
-  if (l.startsWith('/*')) cur = H.all; else if (l.startsWith('/fonts/')) cur = H.fonts;
+  if (l.startsWith('/*')) cur = H.all; else if (l.startsWith('/fonts/')) cur = H.fonts; else if (l.startsWith('/embed/')) cur = H.embed; else if (l.startsWith('/')) cur = null;
   else { const m = l.match(/^\s+([\w-]+):\s*(.+)$/); if (m && cur) cur[m[1]] = m[2]; }
 }
 const REDIRECTS = Object.fromEntries(fs.readFileSync(path.join(DIST, '_redirects'), 'utf8').split('\n').filter(Boolean).map(l => { const [a, b, c] = l.trim().split(/\s+/); return [a, [b, +c || 301]]; }));
@@ -59,6 +59,7 @@ export default{async fetch(req,env,ctx){const u=new URL(req.url);let p=decodeURI
   if(!f&&!p.endsWith('/')&&F[p+'/index.html'])return Response.redirect(new URL(p+'/'+u.search,u).toString(),301);
   const st=f?200:404;if(!f)f=F['/404.html'];
   const h={...H.all,'content-type':f.t,'cache-control':p.startsWith('/fonts/')?(H.fonts['Cache-Control']||'public, max-age=31536000'):f.t.startsWith('text/html')?'public, max-age=300':/\.(webp|png|svg|jpg)$/.test(p)?'public, max-age=2592000':'public, max-age=86400'};
+  if(p.startsWith('/embed/')){delete h['X-Frame-Options'];Object.assign(h,H.embed)}
   return new Response(req.method==='HEAD'?null:body(f),{status:st,headers:h})}};
 `;
 fs.writeFileSync(path.join(HERE, '_worker.js'), worker);
