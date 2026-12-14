@@ -27,6 +27,7 @@ const srv = http.createServer((q, r) => {
 const BASE = 'http://localhost:' + srv.address().port;
 const SITE = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8').match(/Sitemap: (.+)\/sitemap\.xml/)[1];
 const urls = [...fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace(SITE, ''));
+const dupUrls = urls.filter((u, i) => urls.indexOf(u) !== i);
 
 const R = []; const log = (n, ok, info = '') => { R.push([n, ok ? 'PASS' : 'FAIL', info]); console.log(ok ? 'PASS' : 'FAIL', n, info); };
 const br = await chromium.launch(); const ctx = await br.newContext();
@@ -60,6 +61,10 @@ for (const u of urls) {
   log('page ' + u, !bad.length, bad.join('; ') || info.title);
   await pg.close();
 }
+log('every page address in the sitemap is unique', !dupUrls.length, dupUrls.join(' '));
+{ const pg = [...fs.readFileSync(path.join(DIST, 'places/whernside/index.html'), 'utf8').matchAll(/<title>([^<]*)<\/title>/g)][0][1];
+  const wh = fs.readFileSync(path.join(DIST, 'places/whernside/index.html'), 'utf8');
+  log('place pages have short titles and questions people ask', pg.length <= 60 && wh.includes('<h2>Questions people ask</h2>') && wh.includes('"FAQPage"'), pg); }
 for (const l of links) { const r = await fetch(BASE + l); log('link ' + l, r.status === 200, String(r.status)); }
 for (const f of ['/robots.txt', '/sitemap.xml', '/llms.txt', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/og.png', '/fonts/PlusJakartaSans.ttf', '/fonts/PlusJakartaSans.woff2']) { const r = await fetch(BASE + f); log('file ' + f, r.status === 200, String(r.status)); }
 { const h = fs.readFileSync(path.join(DIST, 'places', 'mabs-cross', 'index.html'), 'utf8');

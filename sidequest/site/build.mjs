@@ -282,9 +282,20 @@ const NW = ['C', 'L', 'M'];
 for (const p of PLACES) {
   const where = COUNTY[p.rg] || 'Wigan';
   const st = STORIES.filter(s => s.place === p.id);
-  const near = PLACES.filter(q => q !== p).map(q => [q, Math.hypot((q.lat - p.lat) * 111, (q.lng - p.lng) * 66)]).sort((x, y) => x[1] - y[1]).slice(0, 3);
+  const near = PLACES.filter(q => q !== p).map(q => [q, Math.hypot((q.lat - p.lat) * 111, (q.lng - p.lng) * 66)]).sort((x, y) => x[1] - y[1]);
+  const near6 = near.slice(0, 6), within10 = near.filter(x => x[1] <= 10).length;
+  const kmTxt = km => km < 1 ? Math.round(km * 1000 / 50) * 50 + ' m' : km.toFixed(1) + ' km';
+  // short titles: Google shows about 60 characters
+  const tFull = `${p.name}, ${where} | Magpye Map`, tMid = `${p.name} | Magpye Map`;
+  const title = tFull.length <= 60 ? tFull : tMid.length <= 60 ? tMid : p.name.slice(0, 60);
+  // questions people ask, answered only from the map's own data
+  const faq = [
+    [`Where is ${p.name}?`, `${p.name} is at ${p.addr}. Its map position is ${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}. Check access and opening times before you travel.`],
+    [`What is there to see near ${p.name}?`, `Close by on ${NAME}: ${near.slice(0, 3).map(([q, km]) => `${q.name} (about ${kmTxt(km)})`).join(', ')}.${within10 > 3 ? ` ${within10} places on the map are within 10 km.` : ''}`],
+    [`Is ${NAME} free to use?`, `Yes. ${NAME} is free to use, and joining is free too.`],
+  ];
   put(`places/${slug(p)}/index.html`, page({
-    title: `${p.name}, ${where} | ${NAME}`.length <= 70 ? `${p.name}, ${where} | ${NAME}` : `${p.name} | ${NAME}`, geo: { region: p.rg ? 'GB' : 'GB-WGN', name: where, lat: p.lat, lng: p.lng }, url: `/places/${slug(p)}/`,
+    title, geo: { region: p.rg ? 'GB' : 'GB-WGN', name: where, lat: p.lat, lng: p.lng }, url: `/places/${slug(p)}/`,
     desc: `${p.about} ${p.cat === 'quest' ? `A quest site worth ${p.pts} points on ${NAME}.` : (p.rg ? (NW.includes(p.rg) ? `On ${NAME}, the heritage map of Wigan and the North West.` : `On ${NAME}, the heritage map of Wigan and beyond.`) : `On ${NAME}, the heritage map of Wigan.`)}`.slice(0, 300),
     crumbs: [['Places', '/places/'], [p.name, `/places/${slug(p)}/`]],
     body: `<h1>${esc(p.name)}</h1><p class="meta">${esc(CAT[p.cat] || '')} · ${esc(p.addr)}</p><p class="lede">${esc(p.about)}</p>
@@ -300,8 +311,9 @@ ${loreHtml(p)}
 <section id="cph" data-place="${esc(p.id)}" data-name="${esc(p.name)}" hidden><h2>Community photos</h2><p class="meta">Photos of ${esc(p.name)} shared by ${NAME} members and checked by our team. <a href="/#at-${esc(p.id)}">Add your own in the app</a>.</p><div class="cph"></div></section>
 <script>${PHOTOS_JS}</script>
 <h2>Getting there</h2><p>${esc(p.name)} is at ${esc(p.addr)} (${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}). <a href="https://www.openstreetmap.org/?mlat=${p.lat}&amp;mlon=${p.lng}#map=17/${p.lat}/${p.lng}">Open in OpenStreetMap</a>. Always check the location, access and opening times on a map before you travel: ${NAME} accepts no responsibility for journeys made without checking first.${p.src === "osm" ? " Location data © OpenStreetMap contributors (ODbL)." : ""}</p>
-<h2>Nearby</h2><ul>${near.map(([q, km]) => `<li><a href="/places/${slug(q)}/">${esc(q.name)}</a>, about ${km < 1 ? Math.round(km * 1000 / 50) * 50 + ' m' : km.toFixed(1) + ' km'} away</li>`).join('')}</ul>`,
-    ld: [placeLd(p)],
+<h2>Nearby</h2>${within10 > 1 ? `<p>${within10} places on the map are within 10 km of ${esc(p.name)}. The closest:</p>` : ''}<ul>${near6.map(([q, km]) => `<li><a href="/places/${slug(q)}/">${esc(q.name)}</a>${CAT[q.cat] ? ` (${esc(CAT[q.cat])})` : ''}, about ${kmTxt(km)} away</li>`).join('')}</ul>
+<h2>Questions people ask</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}`,
+    ld: [placeLd(p), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
   }));
 }
 
@@ -482,6 +494,8 @@ put('404.html', page({ title: `Page not found | ${NAME}`, url: '/404', desc: 'Th
 // 6. crawler files
 const urls = ['/', '/places/', ...PLACES.map(p => `/places/${slug(p)}/`), '/collections/', ...Object.keys(COLS).map(k => `/collections/${COL_SLUG[k]}/`), '/sources/', '/stories/', ...STORIES.map(x => `/stories/${sSlug(x)}/`), '/articles/', ...ARTICLES.map(x => `/articles/${x.slug}/`), '/tags/', ...TAGS.map(t => `/tags/${tagSlug(t)}/`), '/services/', '/faq/', '/about/', '/privacy/'];
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+// IndexNow key (public by design): lets Bing and other IndexNow search engines recrawl changed pages quickly
+put('7baa135a081547dcb3c69448136ee40d.txt', '7baa135a081547dcb3c69448136ee40d');
 put('robots.txt', `# ${NAME}\n# Search engines and AI assistants are welcome to read and cite these pages.\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 put('llms.txt', `# ${NAME}
 

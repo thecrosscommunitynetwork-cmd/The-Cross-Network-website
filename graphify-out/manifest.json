@@ -3060,9 +3060,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1797217371.4389756,
-    "seen": 1797217699.0049477,
-    "ast_hash": "2c9c64ba79c026f575d29ef075101393",
+    "mtime": 1797218434.3099086,
+    "seen": 1797218771.7700055,
+    "ast_hash": "0c9476ec74b5cd1169cdf812d4450421",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -3186,15 +3186,15 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1797217371.4310148,
-    "seen": 1797217698.9987614,
-    "ast_hash": "fec4259bd118694bc20e03f5eef6574a",
+    "mtime": 1797218272.4134884,
+    "seen": 1797218771.7608125,
+    "ast_hash": "3f3d604b84a7751ea980f59d3d352a9f",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
-    "mtime": 1797215625.3264627,
-    "seen": 1797215969.306875,
-    "ast_hash": "47ceff55af7e8c0c0b0dabfa45f48d3d",
+    "mtime": 1797218447.5338063,
+    "seen": 1797218771.7608151,
+    "ast_hash": "f24d89e01e73f60583d8ad7209c36c30",
     "semantic_hash": ""
   },
   "sidequest/site/README.md": {
@@ -4632,9 +4632,9 @@
     "semantic_hash": ""
   },
   "sidequest/lore.json": {
-    "mtime": 1796647945.7495596,
-    "seen": 1796649108.4327345,
-    "ast_hash": "7231edce978cda550b2a389702c4dbe0",
+    "mtime": 1797218439.8064518,
+    "seen": 1797218771.7594872,
+    "ast_hash": "cb43a77a4519d9a57c23ba5af719d5d1",
     "semantic_hash": ""
   },
   "sidequest/maggie.webp": {
@@ -6492,9 +6492,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/growth-log/2026-12-14.md": {
-    "mtime": 1797215290.6457217,
-    "seen": 1797215969.3128836,
-    "ast_hash": "fe523f9c396c0cb24ce90c6cac001e3a",
+    "mtime": 1797218768.0859284,
+    "seen": 1797218771.7699242,
+    "ast_hash": "f718b1cd261e1ff1cfa29d3a7a8a7b39",
     "semantic_hash": ""
   },
   "sidequest/marketing/graphics/st/battle.jpg": {
