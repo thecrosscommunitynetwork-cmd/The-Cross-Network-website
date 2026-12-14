@@ -10,7 +10,7 @@ Last updated: 14 December 2026
 - New TCCN website live at thecrossnetwork.co.uk.
 
 ## Waiting on you
-1. **Google Search Console:** add themagpyemap.co.uk and submit sitemap.xml (about 10 minutes, Claude will guide you).
+1. **Google Search Console:** Magpye Map verified 14 Dec (HTML file, keep googlea8e6dc6e7fd171a4.html in build.mjs). Submit sitemap.xml if not done.
 2. **Christmas folklore videos:** press **Approve this week** in the admin Social posts box (7 videos, 19:45 on 20–26 Dec).
 3. **Local groups idea:** your message was cut off at "find an event that's happening at XYZ by …".
 4. **Satellite map view:** free Mapbox account and token.
