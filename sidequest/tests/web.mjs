@@ -62,8 +62,8 @@ try {
   await p.click('#homeLink'); await p.waitForLoadState('load'); await wait(800);
   log('logo-goes-home', !(await p.url()).includes('#') && await p.isVisible('#v-map') && !(await p.isVisible('#welcome')), await p.url());
   // visitors who haven't joined: Map, What's on, More, red switch, then Explore and Heritage greyed; no Compete, no report button
-  log('guest-tab-order', await p.evaluate(() => [...document.querySelectorAll('#pubTabs > *')].filter(e => e.offsetParent).sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(e => e.id || e.getAttribute('href')).join(' ')) === '#map #news #whatson #more netSw #explore #heritage');
-  log('guest-explore-heritage-grey', await p.evaluate(() => ['explore', 'heritage'].every(v => document.querySelector('#pubTabs a[href="#' + v + '"]').classList.contains('lk'))));
+  log('guest-tab-order', await p.evaluate(() => [...document.querySelectorAll('#pubTabs > *')].filter(e => e.offsetParent).sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(e => e.id || e.getAttribute('href')).join(' ')) === '#map #news #whatson #more netSw #archives #heritage');
+  log('guest-archives-heritage-grey', await p.evaluate(() => ['archives', 'heritage'].every(v => document.querySelector('#pubTabs a[href="#' + v + '"]').classList.contains('lk'))));
   log('guest-no-report-button', !(await p.isVisible('#probBtn')));
   const lyrT = await p.evaluate(() => { drawChips(); return [...document.querySelectorAll('#lyrPanel section')].map(x => x.textContent).join(' | '); });
   log('guest-layers-locked', /Members only.*Memorials/.test(lyrT) && /Members only.*Suggested by locals/.test(lyrT) && /Members only.*Parks/.test(lyrT) && !/Free for everyone[^|]*(Memorials|Suggested by locals|Parks)/.test(lyrT), lyrT.slice(0, 400));
