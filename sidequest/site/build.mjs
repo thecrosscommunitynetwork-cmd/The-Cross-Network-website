@@ -496,6 +496,7 @@ const urls = ['/', '/places/', ...PLACES.map(p => `/places/${slug(p)}/`), '/coll
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 // IndexNow key (public by design): lets Bing and other IndexNow search engines recrawl changed pages quickly
 put('7baa135a081547dcb3c69448136ee40d.txt', '7baa135a081547dcb3c69448136ee40d');
+put('googlea8e6dc6e7fd171a4.html', 'google-site-verification: googlea8e6dc6e7fd171a4.html');
 put('robots.txt', `# ${NAME}\n# Search engines and AI assistants are welcome to read and cite these pages.\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 put('llms.txt', `# ${NAME}
 
