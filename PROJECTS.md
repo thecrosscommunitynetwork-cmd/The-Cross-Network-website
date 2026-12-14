@@ -14,7 +14,7 @@ Last updated: 14 December 2026
 2. **Christmas folklore videos:** press **Approve this week** in the admin Social posts box (7 videos, 19:45 on 20–26 Dec).
 3. **Local groups idea:** your message was cut off at "find an event that's happening at XYZ by …".
 4. **Satellite map view:** free Mapbox account and token.
-5. **TCCN tidy-ups:** Domain Guard, DNSSEC, cancel DNS Pro once email is confirmed working.
+5. **DNSSEC for thecrossnetwork.co.uk:** asked IONOS (14 Dec) to add Cloudflare's DS record (key tag 2371). When they reply, Claude checks Cloudflare shows it Active. Domain Guard is back on; DNS Pro cancelled.
 
 ## Next ideas (not started)
 - News feed: events, shout-outs and private feedback.
