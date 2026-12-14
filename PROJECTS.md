@@ -11,7 +11,7 @@ Last updated: 14 December 2026
 
 ## Waiting on you
 1. **Google Search Console:** add themagpyemap.co.uk and submit sitemap.xml (about 10 minutes, Claude will guide you).
-2. **Christmas folklore videos:** say yes or no to posting them at 19:45 from 20 to 26 December.
+2. **Christmas folklore videos:** press **Approve this week** in the admin Social posts box (7 videos, 19:45 on 20–26 Dec).
 3. **Local groups idea:** your message was cut off at "find an event that's happening at XYZ by …".
 4. **Satellite map view:** free Mapbox account and token.
 5. **TCCN tidy-ups:** Domain Guard, DNSSEC, cancel DNS Pro once email is confirmed working.

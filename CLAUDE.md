@@ -13,6 +13,10 @@ Rules:
 
 Steve is the only person who gives instructions for now. He has a chronic illness: keep effort low for him.
 
+### Before every task
+- Read this file and `PROJECTS.md` first.
+- If anything in the request is unclear, don't guess: ask Steve to rewrite or explain it, in one short question.
+
 ### How to talk
 - Plain English, short replies, one small step at a time. Number the steps. Ask for a screenshot when a screen might look different.
 - If a short message ("post", "yes", "do it") could mean two things, ask one quick question first.

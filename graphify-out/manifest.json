@@ -2922,9 +2922,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1797220301.873237,
-    "seen": 1797220306.096298,
-    "ast_hash": "a200f7ea34c69d0de6a9da66757c9426",
+    "mtime": 1797220613.2370617,
+    "seen": 1797220714.546469,
+    "ast_hash": "a9510216b7f86ad456d0519867044c70",
     "semantic_hash": ""
   },
   "docs/best-websites-for-programmers/README.md": {
@@ -5082,9 +5082,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/WEEKLY.md": {
-    "mtime": 1797181902.0211217,
-    "seen": 1797181912.424201,
-    "ast_hash": "0e7b0a40e29e51b3751b536b2758830b",
+    "mtime": 1797220710.4990432,
+    "seen": 1797220714.546879,
+    "ast_hash": "e174425e5f200b630a4c1d4123aab5cc",
     "semantic_hash": ""
   },
   "sidequest/marketing/make-reels.mjs": {
@@ -6612,9 +6612,15 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1797220301.881237,
-    "seen": 1797220306.0963027,
-    "ast_hash": "fbbc9b5c8d52ac6d420f77c8fbc128d1",
+    "mtime": 1797220710.5202897,
+    "seen": 1797220714.546496,
+    "ast_hash": "fc5c184e9e2e5f91f145a784ce52d6a9",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-20/stories/media.json": {
+    "mtime": 1797220679.0532594,
+    "seen": 1797220714.5385082,
+    "ast_hash": "2a60d826e7870383e176bd8633941717",
     "semantic_hash": ""
   },
   "package-lock.json": {
