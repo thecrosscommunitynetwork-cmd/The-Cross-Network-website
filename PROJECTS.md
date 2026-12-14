@@ -18,6 +18,7 @@ Last updated: 14 December 2026
 
 ## Recently finished (VCFSE)
 - 14 Dec: VCFSE SEO upgrade published (new homepage title and text, 4 new guides + Guides page, funding news sign-up, breadcrumbs, sitemap dates) and new Start a CIC prices (Essentials £249, Complete £499). Cost 21 Lovable credits in total.
+- After VCFSE moves off Lovable: write 6 more VCFSE guides and add llms.txt (free once moved).
 - Next: submit vcfse.co.uk sitemap in Google Search Console; decide whether to keep the older "Stay updated" email box; plan moving VCFSE off Lovable.
 
 ## Waiting on others
