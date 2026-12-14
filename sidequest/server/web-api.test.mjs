@@ -1132,7 +1132,8 @@ test('insights emails: weekly summary once a week, funding reminders 14 and 3 da
   const { env, mail, call, signIn } = setup();
   const DAY = 864e5, ymd = ms => new Date(ms).toISOString().slice(0, 10);
   // next Monday 09:00 UTC, within the coming week
-  const d = new Date(); d.setUTCHours(9, 0, 0, 0); do d.setUTCDate(d.getUTCDate() + 1); while (d.getUTCDay() !== 1);
+  // (the first Monday 09:00 after now, so things saved now always fall in the week it reports on)
+  const d = new Date(); d.setUTCHours(9, 0, 0, 0); while (d.getUTCDay() !== 1 || d.getTime() <= Date.now()) d.setUTCDate(d.getUTCDate() + 1);
   const mon = d.getTime();
   assert.match(isoWeek(Date.UTC(2026, 11, 7)), /^2026-W50$/);
   assert.equal(isoWeek(Date.UTC(2027, 0, 1)), '2026-W53');

@@ -1,0 +1,200 @@
+{
+ "The pier that became a joke": {
+  "real": "pier",
+  "cap": "The Leeds and Liverpool Canal at Wigan Pier.",
+  "tags": [
+   "Canal",
+   "Industry",
+   "Wigan"
+  ],
+  "img": "/img/st/pier.jpg",
+  "credit": "Photo: David Dixon, CC BY-SA 2.0, via Wikimedia Commons",
+  "link": "https://commons.wikimedia.org/wiki/File:Leeds_and_Liverpool_Canal%2C_Wigan_Pier_-_geograph.org.uk_-_3450134.jpg"
+ },
+ "Trencherfield Mill and the age of cotton": {
+  "real": "trencherfield",
+  "cap": "Trencherfield Mill beside the canal.",
+  "tags": [
+   "Cotton",
+   "Industry",
+   "Wigan"
+  ],
+  "img": "/img/st/trencherfield.jpg",
+  "credit": "Photo: Mat Fascione, CC BY-SA 2.0, via Wikimedia Commons",
+  "link": "https://commons.wikimedia.org/wiki/File:Trencherfield_Mill_-_geograph.org.uk_-_5041659.jpg"
+ },
+ "Coast to coast by canal": {
+  "real": "locks",
+  "cap": "The first of the 21 locks of the Wigan Flight.",
+  "tags": [
+   "Canal",
+   "Industry",
+   "Wigan"
+  ],
+  "img": "/img/st/locks.jpg",
+  "credit": "Photo: David Long, CC BY-SA 2.0, via Wikimedia Commons",
+  "link": "https://commons.wikimedia.org/wiki/File:First_of_the_21_locks_of_the_Wigan_Flight_-_geograph.org.uk_-_143325.jpg"
+ },
+ "Coal, subsidence and the Flashes": {
+  "real": "flashes",
+  "cap": "Scotsman's Flash, one of the Wigan Flashes.",
+  "tags": [
+   "Mining",
+   "Nature",
+   "Wigan"
+  ],
+  "img": "/img/st/flashes.jpg",
+  "credit": "Photo: Gary Rogers, CC BY-SA 2.0, via Wikimedia Commons",
+  "link": "https://commons.wikimedia.org/wiki/File:Scotsman%27s_Flash%2C_Wigan_Flashes_Nature_Reserve_-_geograph.org.uk_-_5314009.jpg"
+ },
+ "A Victorian park and a lucky shoe": {
+  "real": "mesnes",
+  "cap": "Mesnes Park, Wigan.",
+  "tags": [
+   "Victorian",
+   "Parks",
+   "Customs",
+   "Wigan"
+  ],
+  "img": "/img/st/mesnes.jpg",
+  "credit": "Photo: Plucas58, CC BY-SA 4.0, via Wikimedia Commons",
+  "link": "https://commons.wikimedia.org/wiki/File:Mesnes_Park%2C_Wigan.jpg"
+ },
+ "Mab's Cross and Lady Mabel": {
+  "real": "mabscross",
+  "cap": "Mab's Cross on Standishgate.",
+  "tags": [
+   "Folklore",
+   "Medieval",
+   "Haigh",
+   "Wigan"
+  ],
+  "img": "/img/st/mabscross.jpg",
+  "credit": "Photo: David Hignett, CC BY-SA 2.0, via Wikimedia Commons",
+  "link": "https://commons.wikimedia.org/wiki/File:Mab%27s_Cross_2005.jpg"
+ },
+ "The Battle of Wigan Lane": {
+  "img": "/img/st/battle.jpg",
+  "cap": "Civil War cavalry on a country lane.",
+  "credit": "AI picture: an imagined scene to give a feel of the time. It is not a real photo.",
+  "ai": true,
+  "tags": [
+   "Civil War",
+   "Battles",
+   "Wigan"
+  ]
+ },
+ "Haigh Sough: draining the mines": {
+  "real": "haighsough",
+  "cap": "Haigh Hall, on the estate the sough was dug to drain.",
+  "tags": [
+   "Mining",
+   "Haigh",
+   "Industry"
+  ],
+  "img": "/img/st/haighsough.jpg",
+  "credit": "Photo: Sopranos845, CC BY-SA 4.0, via Wikimedia Commons",
+  "link": "https://commons.wikimedia.org/wiki/File:Haigh_Hall_Haigh_Greater_Manchester_2021.jpg"
+ },
+ "The Holy Hand of St Edmund Arrowsmith": {
+  "real": "stoswald",
+  "cap": "St Oswald's church, Ashton-in-Makerfield, where the Holy Hand is kept.",
+  "tags": [
+   "Churches",
+   "Legends",
+   "Ashton-in-Makerfield"
+  ],
+  "img": "/img/st/stoswald.jpg",
+  "credit": "Photo: Rodhullandemu, CC BY-SA 4.0, via Wikimedia Commons",
+  "link": "https://commons.wikimedia.org/wiki/File:St_Oswald%27s_church%2C_Ashton-in-Makerfield_1.jpg"
+ },
+ "Moats, halls and old families": {
+  "img": "/img/st/moats.jpg",
+  "cap": "A moated manor house.",
+  "credit": "AI picture: an imagined scene to give a feel of the time. It is not a real photo.",
+  "ai": true,
+  "tags": [
+   "Halls",
+   "Medieval"
+  ]
+ },
+ "The Standish Plot and the papers in the wall": {
+  "real": "standishchurch",
+  "cap": "St Wilfrid's church, Standish.",
+  "tags": [
+   "Churches",
+   "Plots and politics",
+   "Standish"
+  ],
+  "img": "/img/st/standishchurch.jpg",
+  "credit": "Photo: Francis Franklin, CC BY-SA 4.0, via Wikimedia Commons",
+  "link": "https://commons.wikimedia.org/wiki/File:Standish_st_wilfrids.jpg"
+ },
+ "John Wesley and \"Wicked Wigan\"": {
+  "img": "/img/st/wesley.jpg",
+  "cap": "A preacher and a crowd in an 18th-century market place.",
+  "credit": "AI picture: an imagined scene to give a feel of the time. It is not a real photo.",
+  "ai": true,
+  "tags": [
+   "Churches",
+   "People",
+   "Wigan"
+  ]
+ },
+ "Pasty eyting: a lucky doll and a black pudding prize": {
+  "img": "/img/st/pasty.jpg",
+  "cap": "An old Lancashire pub.",
+  "credit": "AI picture: an imagined scene to give a feel of the time. It is not a real photo.",
+  "ai": true,
+  "tags": [
+   "Customs",
+   "Food and drink",
+   "Wigan"
+  ]
+ },
+ "The last witch hanged at Lancaster was from Hindley": {
+  "img": "/img/st/witch.jpg",
+  "cap": "A woman led to a castle gate in the 1600s.",
+  "credit": "AI picture: an imagined scene to give a feel of the time. It is not a real photo.",
+  "ai": true,
+  "tags": [
+   "Witchcraft",
+   "Folklore",
+   "Hindley"
+  ]
+ },
+ "The Dead Hand and the forged will of Ince Hall": {
+  "img": "/img/st/deadhand.jpg",
+  "cap": "A candlelit bedchamber in an old hall.",
+  "credit": "AI picture: an imagined scene to give a feel of the time. It is not a real photo.",
+  "ai": true,
+  "tags": [
+   "Legends",
+   "Ghosts",
+   "Halls",
+   "Ince"
+  ]
+ },
+ "The Burning Well of Hindley": {
+  "img": "/img/st/burningwell.jpg",
+  "cap": "Gas burning on a ditch at dusk.",
+  "credit": "AI picture: an imagined scene to give a feel of the time. It is not a real photo.",
+  "ai": true,
+  "tags": [
+   "Mining",
+   "Curiosities",
+   "Hindley"
+  ]
+ },
+ "The Gantley Farm boggart": {
+  "img": "/img/st/boggart.jpg",
+  "cap": "A lonely farmhouse under a dark hill on a stormy night.",
+  "credit": "AI picture: an imagined scene to give a feel of the time. It is not a real photo.",
+  "ai": true,
+  "tags": [
+   "Ghosts",
+   "Folklore",
+   "Billinge"
+  ]
+ }
+}

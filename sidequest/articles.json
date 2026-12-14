@@ -27,7 +27,12 @@
    "cap": "A pond covered in duckweed, the green \"carpet\" linked with Jenny Greenteeth.",
    "credit": "Photo: Trevor Littlewood, CC BY-SA 2.0, via Wikimedia Commons",
    "link": "https://commons.wikimedia.org/wiki/File:Pond_covered_with_duckweed_-_geograph.org.uk_-_7247385.jpg"
-  }
+  },
+  "tags": [
+   "Folklore",
+   "Canal",
+   "Water spirits"
+  ]
  },
  {
   "slug": "chowbent-raffle",
@@ -57,7 +62,12 @@
    "cap": "Chowbent Chapel in Atherton, the town once called Chowbent.",
    "credit": "Photo: Margaret Clough, CC BY-SA 2.0, via Wikimedia Commons",
    "link": "https://commons.wikimedia.org/wiki/File:Chowbent_Chapel,_Atherton_-_geograph.org.uk_-_90618.jpg"
-  }
+  },
+  "tags": [
+   "Customs",
+   "Atherton",
+   "Victorian"
+  ]
  },
  {
   "slug": "bradshaigh-painting",
@@ -88,7 +98,12 @@
    "cap": "Haigh Hall today. It replaced the older hall shown in the 1746 painting.",
    "credit": "Photo: David Dixon, CC BY-SA 2.0, via Wikimedia Commons",
    "link": "https://commons.wikimedia.org/wiki/File:Haigh_Hall_-_geograph.org.uk_-_3442795.jpg"
-  }
+  },
+  "tags": [
+   "Art",
+   "Halls",
+   "Haigh"
+  ]
  },
  {
   "slug": "life-before-the-nhs",
@@ -118,7 +133,12 @@
    "cap": "A patent medicine advert from around 1900. Not one of the Wigan adverts.",
    "credit": "Photo: Unknown, CC BY 4.0, via Wikimedia Commons",
    "link": "https://commons.wikimedia.org/wiki/File:Magazing_insert;_Mason%27s_Extract_of_Herbs,_circa_1900%3F_Wellcome_L0030705.jpg"
-  }
+  },
+  "tags": [
+   "Health",
+   "Victorian",
+   "Wigan"
+  ]
  },
  {
   "slug": "brewery-town",
@@ -147,7 +167,12 @@
    "cap": "King Street, Wigan, where Robinson's brewery once stood.",
    "credit": "Photo: Roger Cornfoot, CC BY-SA 2.0, via Wikimedia Commons",
    "link": "https://commons.wikimedia.org/wiki/File:King_Street,_Wigan_-_geograph.org.uk_-_5826028.jpg"
-  }
+  },
+  "tags": [
+   "Food and drink",
+   "Industry",
+   "Wigan"
+  ]
  },
  {
   "slug": "john-atherton",
@@ -177,7 +202,12 @@
    "cap": "The Atherton Tableland in Queensland, named after the Wigan-born pioneer.",
    "credit": "Photo: John Robert McPherson, CC BY-SA 4.0, via Wikimedia Commons",
    "link": "https://commons.wikimedia.org/wiki/File:Vista_of_Atherton_Tableland_Queensland_1986_IMG_0001.jpg"
-  }
+  },
+  "tags": [
+   "People",
+   "Emigration",
+   "Wigan"
+  ]
  },
  {
   "slug": "wigan-hippodrome",
@@ -207,7 +237,12 @@
    "cap": "An Edwardian theatre at night.",
    "credit": "AI picture: an imagined scene made to give a feel of the time. It is not a real photo.",
    "ai": true
-  }
+  },
+  "tags": [
+   "Theatre",
+   "Entertainment",
+   "Wigan"
+  ]
  },
  {
   "slug": "alhambra-wrestlers",
@@ -237,7 +272,12 @@
    "cap": "Wrestlers in a packed theatre, around 1910.",
    "credit": "AI picture: an imagined scene made to give a feel of the time. It is not a real photo.",
    "ai": true
-  }
+  },
+  "tags": [
+   "Sport",
+   "Wrestling",
+   "Hindley"
+  ]
  },
  {
   "slug": "larkin-leigh",
@@ -268,7 +308,12 @@
    "cap": "St Mary the Virgin, Leigh Parish Church, where Larkin's parents married in 1911.",
    "credit": "Photo: SMJ, CC BY-SA 2.0, via Wikimedia Commons",
    "link": "https://commons.wikimedia.org/wiki/File:Leigh,_St_Mary_the_Virgin_-_geograph.org.uk_-_1181700.jpg"
-  }
+  },
+  "tags": [
+   "People",
+   "Writers",
+   "Leigh"
+  ]
  },
  {
   "slug": "giants-hall-sports",
@@ -298,7 +343,12 @@
    "cap": "A colliery football team.",
    "credit": "AI picture: an imagined scene made to give a feel of the time. It is not a real photo.",
    "ai": true
-  }
+  },
+  "tags": [
+   "Mining",
+   "Sport",
+   "Standish"
+  ]
  },
  {
   "slug": "gouldings-haulage",
@@ -328,7 +378,12 @@
    "cap": "A Thornycroft steam wagon of 1899, the kind of steam lorry used for carting at the time. Not Gouldings' own.",
    "credit": "Photo: Unknown author, Public domain, via Wikimedia Commons",
    "link": "https://commons.wikimedia.org/wiki/File:1899_Thornycroft_Steam_Wagon.jpg"
-  }
+  },
+  "tags": [
+   "Industry",
+   "Transport",
+   "Cotton"
+  ]
  },
  {
   "slug": "visit-84-years-later",
@@ -358,6 +413,11 @@
    "cap": "A mother and son leaving a Lancashire street, 1912.",
    "credit": "AI picture: an imagined scene made to give a feel of the time. It is not a real photo.",
    "ai": true
-  }
+  },
+  "tags": [
+   "People",
+   "Emigration",
+   "Family history"
+  ]
  }
 ]

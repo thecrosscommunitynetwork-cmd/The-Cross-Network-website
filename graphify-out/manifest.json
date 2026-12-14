@@ -3186,15 +3186,15 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1797203323.7354326,
-    "seen": 1797204261.417144,
-    "ast_hash": "7b40638dfcd2d3c3f2834ac0b00feef4",
+    "mtime": 1797215653.9068813,
+    "seen": 1797215969.3068726,
+    "ast_hash": "cbf7ef4dbc3fa746267ae516cceb7da6",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
-    "mtime": 1796855689.9409003,
-    "seen": 1796856927.165056,
-    "ast_hash": "c9b63bdd532eab18024c48eeb81be7f3",
+    "mtime": 1797215625.3264627,
+    "seen": 1797215969.306875,
+    "ast_hash": "47ceff55af7e8c0c0b0dabfa45f48d3d",
     "semantic_hash": ""
   },
   "sidequest/site/README.md": {
@@ -4224,9 +4224,9 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1797202560.1466787,
-    "seen": 1797204261.4171417,
-    "ast_hash": "ed4874b8999ee6215dc6eb617d72a3dd",
+    "mtime": 1797215635.271215,
+    "seen": 1797215969.3068702,
+    "ast_hash": "8aa56c50b91c50544dcd7e6bd613197d",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
@@ -6408,9 +6408,9 @@
     "semantic_hash": ""
   },
   "sidequest/articles.json": {
-    "mtime": 1797203951.5728014,
-    "seen": 1797204261.4162278,
-    "ast_hash": "c20d478f1800be1eddd5e21386a798eb",
+    "mtime": 1797215625.3264627,
+    "seen": 1797215969.3059068,
+    "ast_hash": "0b4252d086b0276aeda3fb31c11c4fdc",
     "semantic_hash": ""
   },
   "sidequest/marketing/graphics/arc/alhambra-wrestlers.jpg": {
@@ -6483,6 +6483,126 @@
     "mtime": 1797203308.9786112,
     "seen": 1797204261.4247253,
     "ast_hash": "c3e6d6a026f419e426bb30a9bd1ccedb",
+    "semantic_hash": ""
+  },
+  "sidequest/story-meta.json": {
+    "mtime": 1797215497.7504933,
+    "seen": 1797215969.3069289,
+    "ast_hash": "90fd58358c300b2c29a3bca0bac5dd8b",
+    "semantic_hash": ""
+  },
+  "sidequest/docs/growth-log/2026-12-14.md": {
+    "mtime": 1797215290.6457217,
+    "seen": 1797215969.3128836,
+    "ast_hash": "fe523f9c396c0cb24ce90c6cac001e3a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/st/battle.jpg": {
+    "mtime": 1797214898.7632449,
+    "seen": 1797215969.314178,
+    "ast_hash": "a6cf65810a0681dce337d7a2134a317f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/st/boggart.jpg": {
+    "mtime": 1797214898.6216984,
+    "seen": 1797215969.3141797,
+    "ast_hash": "0ef23f9ffad19495913d0119107efeb5",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/st/burningwell.jpg": {
+    "mtime": 1797214898.553874,
+    "seen": 1797215969.3141809,
+    "ast_hash": "cf406a908c95db404623c3c1dc511867",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/st/deadhand.jpg": {
+    "mtime": 1797214898.486339,
+    "seen": 1797215969.3141818,
+    "ast_hash": "0e0a6ecc3a212afa300fc809603a57f2",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/st/flashes.jpg": {
+    "mtime": 1797215497.4017339,
+    "seen": 1797215969.3141832,
+    "ast_hash": "5a2733b5cb739afa0322b136209a5d28",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/st/haighsough.jpg": {
+    "mtime": 1797215497.6025865,
+    "seen": 1797215969.3141844,
+    "ast_hash": "32e4989ea66853a101b2d596bfff1f64",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/st/locks.jpg": {
+    "mtime": 1797215497.3419585,
+    "seen": 1797215969.3141856,
+    "ast_hash": "51e86afe29aa94cd63d0cd831c35e0af",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/st/mabscross.jpg": {
+    "mtime": 1797215497.5337338,
+    "seen": 1797215969.314187,
+    "ast_hash": "5c333eaa0872ea92cae312c784ab3b6b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/st/mesnes.jpg": {
+    "mtime": 1797215497.465734,
+    "seen": 1797215969.314188,
+    "ast_hash": "a9b9b202e9075970c76f31bd7d55e05e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/st/moats.jpg": {
+    "mtime": 1797214898.8248816,
+    "seen": 1797215969.3141892,
+    "ast_hash": "ff1f69ad90c4fcfa585cc46e60b3790e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/st/pasty.jpg": {
+    "mtime": 1797214898.3456984,
+    "seen": 1797215969.3141904,
+    "ast_hash": "f5f8665c0d3ca4ad4174c1eafe0b8149",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/st/pier.jpg": {
+    "mtime": 1797215497.198788,
+    "seen": 1797215969.3141913,
+    "ast_hash": "ce1dfa79af69cbc50cd75b761d571f6f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/st/standishchurch.jpg": {
+    "mtime": 1797215497.733734,
+    "seen": 1797215969.3141923,
+    "ast_hash": "2722e3cf6423f1d3089ef4d363c6bd00",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/st/standishplot.jpg": {
+    "mtime": 1797214898.6933694,
+    "seen": 1797215969.3141935,
+    "ast_hash": "6d72a78da23c1abcf907a3334b0a372f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/st/stoswald.jpg": {
+    "mtime": 1797215497.6709154,
+    "seen": 1797215969.3141944,
+    "ast_hash": "d4c56b675f82b59f501aef46270bab79",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/st/trencherfield.jpg": {
+    "mtime": 1797215497.265734,
+    "seen": 1797215969.3141954,
+    "ast_hash": "0774f08047865246178a875f24dbb5cd",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/st/wesley.jpg": {
+    "mtime": 1797214898.2792125,
+    "seen": 1797215969.3141968,
+    "ast_hash": "ca57f5fdbf7e4d9efdae3902a999bce5",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/st/witch.jpg": {
+    "mtime": 1797214898.4136984,
+    "seen": 1797215969.3141978,
+    "ast_hash": "75f52fc3c7c07fc698068d719dec81ef",
     "semantic_hash": ""
   },
   "package-lock.json": {

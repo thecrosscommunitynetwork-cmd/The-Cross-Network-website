@@ -66,8 +66,8 @@ for (const f of ['/robots.txt', '/sitemap.xml', '/llms.txt', '/manifest.webmanif
   log('place page tells its history and folklore', h.includes('<h2>History</h2>') && h.includes('scheduled monument') && h.includes('<h2>Folklore and legend</h2>') && h.includes('barefoot') && h.includes('href="https://en.wikipedia.org/wiki/Mab\'s_Cross"') && h.indexOf('<h2>History</h2>') < h.indexOf('id="cph"'));
   { const lore = JSON.parse(fs.readFileSync(path.join(DIST, 'lore.json'), 'utf8')); log('lore.json is served with every place\'s story', Object.keys(lore).length > 500 && Array.isArray(lore.mabscross?.h), String(Object.keys(lore).length)); }
   log('heritage place links its official listing', h.includes('historicengland.org.uk/listing/the-list/list-entry/1014719') && h.includes('Open Government Licence'));
-  const st = fs.readFileSync(path.join(DIST, 'stories', 'index.html'), 'utf8');
-  log('heritage stories show their sources', st.includes('Battle of Wigan Lane') && st.includes('Sources: <a href=')); }
+  const st = fs.readFileSync(path.join(DIST, 'stories', 'index.html'), 'utf8'), sp = fs.readFileSync(path.join(DIST, 'stories', 'the-battle-of-wigan-lane', 'index.html'), 'utf8');
+  log('heritage stories show their sources', st.includes('Battle of Wigan Lane') && st.includes('href="/stories/the-battle-of-wigan-lane/"') && sp.includes('based on <a href=')); }
 log('ticketmaster affiliate code on every page', ['index.html', 'stories/index.html', 'places/mabs-cross/index.html'].every(f => fs.readFileSync(path.join(DIST, f), 'utf8').includes('utt.impactcdn.com/P-A5746381-251e-4ec2-8f2b-9203920c885a1.js')));
 { const h = fs.readFileSync(path.join(DIST, 'places', 'damhouse', 'index.html'), 'utf8'); log('heritage place links its own website', h.includes('href="https://www.damhouse.net/"') && h.includes('"sameAs"')); }
 { const pg = await ctx.newPage(); await pg.goto(BASE + '/places/mesnes-park/'); await pg.waitForTimeout(300);

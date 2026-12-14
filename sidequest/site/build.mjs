@@ -84,6 +84,37 @@ const FAQ = [
 ];
 
 const FONT_CSS = `@font-face{font-family:'Plus Jakarta Sans';src:url('/fonts/PlusJakartaSans.woff2') format('woff2'),url('/fonts/PlusJakartaSans.ttf') format('truetype');font-weight:200 800;font-display:swap}`;
+// story, legend and archive pages: a full-width picture behind the title with a dark fade so the words stay
+// readable, then a warm reading panel, tag chips and picture cards
+const STORY_CSS = `
+body.tale{--paper:light-dark(#fbf7ef,#16130f);--ink2:light-dark(#2b2118,#f1e9dc);--rule:light-dark(#e7dcc8,#3a3128);--gold:light-dark(#8a5a12,#e2b25c);background:var(--paper)}
+body.tale main{max-width:none;padding:0}body.tale nav.crumbs{max-width:760px;margin:14px auto 0;padding:0 20px}
+.hero{position:relative;min-height:min(70vh,620px);display:flex;align-items:flex-end;color:#fff;background:#1d1812 center/cover no-repeat;margin-top:10px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,11,7,.25) 0%,rgba(15,11,7,.55) 45%,rgba(15,11,7,.92) 100%)}
+.hero .in{max-width:860px;margin:0 auto;padding:120px 22px 34px;width:100%}
+.hero h1{color:#fff;font-family:Georgia,'Iowan Old Style','Palatino Linotype',serif;font-weight:700;font-size:clamp(34px,6.4vw,62px);letter-spacing:-.01em;margin:10px 0 12px;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.hero .kick{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#f3d9a4}
+.hero .sub{font-size:clamp(17px,2.2vw,21px);line-height:1.5;max-width:640px;color:#f6efe4;text-shadow:0 1px 10px rgba(0,0,0,.6);margin:0}
+.hero .tags{margin-top:16px}.hero .tags a{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35);backdrop-filter:blur(4px)}
+.credit{max-width:860px;margin:6px auto 0;padding:0 22px;font-size:13px;color:var(--mut)}.credit.ai b{color:var(--acc)}
+.read{max-width:700px;margin:0 auto;padding:30px 22px 10px;color:var(--ink2);font-family:Georgia,'Iowan Old Style','Palatino Linotype',serif;font-size:20px;line-height:1.78}
+.read p{margin:0 0 1.15em}.read>p:first-of-type::first-letter{float:left;font-size:4.1em;line-height:.82;margin:.06em .1em 0 0;color:var(--acc);font-weight:700}
+.read h2{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:22px;margin:34px 0 10px;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.tags a{font:700 13px/1 'Plus Jakarta Sans',system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1px solid var(--rule);color:var(--gold);text-decoration:none;background:light-dark(#fff,#1e1a15)}
+.tags a::before{content:"#";opacity:.6;margin-right:1px}.tags a:hover{border-color:var(--acc)}
+.wrap{max-width:1100px;margin:0 auto;padding:10px 20px 30px}.wrap h2{font-family:Georgia,serif;font-size:28px;margin:36px 0 14px;border-bottom:2px solid var(--rule);padding-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.tile{position:relative;display:flex;align-items:flex-end;min-height:300px;border-radius:18px;overflow:hidden;color:#fff;text-decoration:none;background:#2a2219 center/cover no-repeat;box-shadow:0 10px 30px -14px rgba(0,0,0,.5);transition:transform .25s ease,box-shadow .25s ease;isolation:isolate}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,9,6,.05) 20%,rgba(12,9,6,.88) 100%)}
+.tile:hover,.tile:focus-visible{transform:translateY(-4px);box-shadow:0 18px 36px -14px rgba(0,0,0,.6)}
+.tile .in{padding:18px 18px 16px}.tile b{display:block;font-family:Georgia,serif;font-size:22px;line-height:1.2;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.tile small{display:block;margin-top:6px;font-size:14px;line-height:1.45;color:#efe6d8}.tile em{font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#f3d9a4;font-weight:800}
+.tile .ai{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);color:#fff;font:700 11px/1 system-ui;padding:5px 8px;border-radius:999px}
+.lock{max-width:700px;width:calc(100% - 32px);margin:10px auto 24px;padding:18px 22px;border:1px solid var(--rule);border-radius:16px;background:light-dark(#fff,#1e1a15);font-size:17px}
+.more{max-width:1100px;margin:0 auto;padding:0 20px 40px}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+@media (max-width:640px){.hero::before{background:linear-gradient(180deg,rgba(15,11,7,.2) 0%,rgba(15,11,7,.72) 38%,rgba(15,11,7,.96) 100%)}.hero .in{padding-top:90px}.read{font-size:19px}}
+`;
 const SHELL_CSS = `${FONT_CSS}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111416);--ink:light-dark(#14181a,#eef0ee);--mut:light-dark(#545b5f,#a9b0b2);--line:light-dark(#e4e6e2,#2a3033);--acc:#b3261e;--sf:light-dark(#f4f5f3,#1a1f21)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Plus Jakarta Sans',system-ui,sans-serif}
@@ -103,7 +134,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;padding
 footer a{display:inline-block;margin-right:14px;padding:8px 0}nav.crumbs a{display:inline-block;padding:8px 0}`;
 const LOGO = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#b3261e"/><path d="M14 6a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6z" fill="#fff"/><circle cx="14" cy="12" r="2.2" fill="#b3261e"/></svg>';
 
-function head({ title, desc: rawDesc, url, type = 'website', extra = '', geo = null }) {
+function head({ title, desc: rawDesc, url, type = 'website', extra = '', geo = null, img = null }) {
   const desc = fitDesc(rawDesc);
   const g = geo || { region: 'GB-WGN', name: 'Wigan', lat: 53.5451, lng: -2.6325 };
   return `<meta charset="utf-8">
@@ -118,9 +149,7 @@ function head({ title, desc: rawDesc, url, type = 'website', extra = '', geo = n
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(SITE + url)}">
-<meta property="og:image" content="${SITE}/og.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Magpye Map: This is your heritage &amp; more">
+${img ? `<meta property="og:image" content="${esc(SITE + img.src)}">\n<meta property="og:image:alt" content="${esc(img.alt || title)}">` : `<meta property="og:image" content="${SITE}/og.png">\n<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="The Magpye Map: This is your heritage &amp; more">`}
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="${esc(g.region)}"><meta name="geo.placename" content="${esc(g.name)}">
@@ -133,18 +162,18 @@ ${extra}`;
 // Ticketmaster's affiliate network (Impact): verifies the site and credits ticket sales from our links.
 const IMPACT = `<script type="text/javascript">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A5746381-251e-4ec2-8f2b-9203920c885a1.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>`;
 const IMPACT_HOSTS = 'https://*.impactcdn.com https://*.impactradius-event.com https://*.impact.com https://*.sjv.io https://*.ojrq.net';
-function page({ title, desc, url, body, ld: data = [], crumbs = [], geo = null }) {
+function page({ title, desc, url, body, ld: data = [], crumbs = [], geo = null, img = null, wide = false }) {
   const bc = [['Home', '/'], ...crumbs];
   const trail = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: bc.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) };
   return `<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 ${IMPACT}
-${head({ title, desc, url, geo })}
-<style>${SHELL_CSS}</style>
+${head({ title, desc, url, geo, img })}
+<style>${SHELL_CSS}${wide ? STORY_CSS : ''}</style>
 ${[trail, ...data].map(ld).join('\n')}
 </head>
-<body>
+<body${wide ? ' class="tale"' : ''}>
 <header><a href="/">${LOGO}<span>${NAME}</span></a></header>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb">${bc.map(([n, u], i) => i < bc.length - 1 ? `<a href="${u}">${esc(n)}</a> › ` : esc(n)).join('')}</nav>
@@ -260,15 +289,35 @@ put('collections/index.html', page({
 <ul class="cards">${Object.keys(COLS).map(k => `<li><a href="/collections/${COL_SLUG[k]}/">${COLS[k].ic} ${esc(COLS[k].n)}</a><div class="meta">${PLACES.filter(p => colsOf(p).includes(k)).length} places</div><p>${esc(COLS[k].d)}.</p></li>`).join('')}</ul>`,
   ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Discovery collections', itemListElement: Object.keys(COLS).map((k, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/collections/' + COL_SLUG[k] + '/', name: COLS[k].n })) }],
 }));
+// stories, legends and archive articles as one list (used by the collection, story, archive and tag pages)
+const STORY_META = JSON.parse(fs.readFileSync(path.join(ROOT, 'story-meta.json'), 'utf8'));
+const tagSlug = t => slug({ name: t });
+const sSlug = s => slug({ name: s.t });
+const sImg = s => { const m = STORY_META[s.t] || {}; return m.img ? { src: m.img, alt: m.cap, cap: m.cap, credit: m.credit, link: m.link, ai: m.ai } : null; };
+const tagsOf = x => x.tags || (STORY_META[x.t] || {}).tags || [];
+const chips = (tags, cls = 'tags') => tags.length ? `<div class="${cls}">${tags.map(t => `<a href="/tags/${tagSlug(t)}/">${esc(t)}</a>`).join('')}</div>` : '';
+const bg = i => i ? ` style="background-image:url('${esc(i.src)}')"` : '';
+const credit = i => i ? `<p class="credit${i.ai ? ' ai' : ''}">${esc(i.cap)} ${i.ai ? `<b>${esc(i.credit)}</b>` : i.link ? `<a href="${esc(i.link)}">${esc(i.credit)}</a>` : esc(i.credit)}</p>` : '';
+const firstSentence = t => { const m = String(t).match(/^.{40,220}?[.!?](\s|$)/); return m ? m[0].trim() : String(t).slice(0, 180); };
+const ITEMS = [
+  ...STORIES.map(s => ({ kind: 'story', t: s.t, when: s.when, url: `/stories/${sSlug(s)}/`, sum: firstSentence(s.p[0]), img: sImg(s), tags: tagsOf(s), src: s })),
+  ...ARTICLES.map(x => ({ kind: 'article', t: x.t, when: x.when, url: `/articles/${x.slug}/`, sum: x.sum, img: x.img, tags: x.tags || [], src: x, locked: true })),
+];
+const tile = it => `<a class="tile" href="${it.url}"${bg(it.img)}>${it.img && it.img.ai ? '<span class="ai">AI picture</span>' : ''}<span class="in"><em>${esc(it.when)}${it.locked ? ' · 🔒 Members' : ''}</em><b>${esc(it.t)}</b><small>${esc(it.sum)}</small></span></a>`;
+const related = it => { const r = ITEMS.filter(o => o !== it && o.tags.some(t => it.tags.includes(t))).slice(0, 3); return r.length ? `<section class="more"><h2 style="font-family:Georgia,serif">More like this</h2><div class="grid">${r.map(tile).join('')}</div></section>` : ''; };
+const kw = it => [...it.tags, 'Wigan history', 'Lancashire heritage'].join(', ');
+
+const COL_PIC = { fh: 'moats', ff: 'battle', ab: 'standishplot', fl: 'boggart', lp: 'burningwell' };
+const COL_TAGS = { fh: ['Halls', 'Churches', 'Industry'], ff: ['Civil War', 'Battles'], ab: ['Medieval'], fl: ['Folklore', 'Legends', 'Ghosts', 'Witchcraft', 'Water spirits', 'Curiosities'], lp: ['Mining', 'Canal', 'Industry'] };
 for (const k of Object.keys(COLS)) {
   const ps = PLACES.filter(p => colsOf(p).includes(k)), areas = [...new Set(ps.map(AREA_OF))].sort((a, b) => a === 'Wigan borough' ? -1 : b === 'Wigan borough' ? 1 : a.localeCompare(b));
   put(`collections/${COL_SLUG[k]}/index.html`, page({
-    title: `${COLS[k].n}: heritage trail | ${NAME}`, url: `/collections/${COL_SLUG[k]}/`,
+    title: `${COLS[k].n}: heritage trail | ${NAME}`, url: `/collections/${COL_SLUG[k]}/`, wide: true, img: { src: `/img/st/${COL_PIC[k]}.jpg`, alt: COLS[k].n },
     desc: `${COLS[k].d}. ${ps.length} places on ${NAME}, grouped by area, with their history, condition and access.`.slice(0, 300),
     crumbs: [['Collections', '/collections/'], [COLS[k].n, `/collections/${COL_SLUG[k]}/`]],
-    body: `<h1>${COLS[k].ic} ${esc(COLS[k].n)}</h1><p class="lede">${esc(COLS[k].d)}. Open the map, choose Layers and pick ${esc(COLS[k].n)} to see only these places.</p>
+    body: `<section class="hero" style="background-image:url('/img/st/${COL_PIC[k]}.jpg')"><div class="in"><span class="kick">Discovery collection · ${ps.length} places</span><h1>${COLS[k].ic} ${esc(COLS[k].n)}</h1><p class="sub">${esc(COLS[k].d)}. Open the map, choose Layers and pick ${esc(COLS[k].n)} to see only these places.</p></div></section><p class="credit ai"><b>AI picture: an imagined scene, not a real photo.</b></p><div class="wrap">${(() => { const rel = ITEMS.filter(i => i.tags.some(t => COL_TAGS[k].includes(t))); return rel.length ? `<h2>Stories to read</h2><div class="grid">${rel.slice(0, 6).map(tile).join('')}</div>` : ''; })()}
 ${areas.map(a => `<h2>${esc(a)}</h2><ul class="cards">${ps.filter(p => AREA_OF(p) === a).sort((x, y) => x.name.localeCompare(y.name)).map(p => `<li><a href="/places/${slug(p)}/">${esc(p.name)}</a><div class="meta">${esc([p.period, p.desig || p.grade, p.cond].filter(Boolean).join(' · ') || CAT[p.cat] || '')}</div><p>${esc(p.about)}</p></li>`).join('')}</ul>`).join('\n')}
-<p><a class="btn" href="/">Open the map</a> <a class="btn" href="/collections/">All collections</a></p>`,
+<p><a class="btn" href="/">Open the map</a> <a class="btn" href="/collections/">All collections</a></p></div>`,
     ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: COLS[k].n, description: COLS[k].d, url: SITE + `/collections/${COL_SLUG[k]}/`, mainEntity: { '@type': 'ItemList', itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/places/' + slug(p) + '/', name: p.name })) } }],
   }));
 }
@@ -303,36 +352,65 @@ ${SOURCES.map(([h, l]) => `<h2>${esc(h)}</h2><ul>${l.map(([n, u, d]) => `<li><a 
 <p class="meta">Listing information contains public sector information licensed under the Open Government Licence v3.0. © Historic England. Wikidata is available under CC0.</p>`,
 }));
 
-// 3. heritage stories
+// 3. heritage stories, legends and archive articles: an illustrated index, one page each, and tag pages
 put('stories/index.html', page({
-  title: `Wigan heritage stories | ${NAME}`, url: '/stories/',
-  desc: 'The stories behind Wigan’s heritage: Wigan Pier, Trencherfield Mill, the Leeds and Liverpool Canal, coal mining and more.',
+  title: `Wigan heritage stories and legends | ${NAME}`, url: '/stories/', wide: true, img: ITEMS[5] && ITEMS[5].img,
+  desc: 'True stories and old legends of Wigan and Lancashire: Wigan Pier, Mab’s Cross, witches, boggarts, burning wells, the Civil War and more.',
   crumbs: [['Heritage stories', '/stories/']],
-  body: `<h1>Wigan’s heritage</h1><p class="lede">${esc(DEF.heritage)}</p>` + STORIES.map(s => {
-    const p = PLACES.find(q => q.id === s.place);
-    return `<article><h2 id="${esc(slug({ name: s.t }))}">${esc(s.t)}</h2><p class="meta">${esc(s.when)}${p ? ` · <a href="/places/${slug(p)}/">${esc(p.name)}</a>` : ''}</p>${s.p.map(x => `<p>${esc(x)}</p>`).join('')}${(s.src || []).length ? `<p class="meta">Sources: ${s.src.map(r => `<a href="${esc(r[1])}">${esc(r[0])}</a>`).join(' · ')}</p>` : ''}</article>`;
-  }).join('\n'),
-  ld: STORIES.map(s => ({ '@context': 'https://schema.org', '@type': 'Article', headline: s.t, articleBody: s.p.join('\n\n'), inLanguage: 'en-GB', author: { '@id': SITE + '/#org' }, publisher: { '@id': SITE + '/#org' }, about: PLACES.find(q => q.id === s.place) ? { '@id': SITE + '/places/' + slug(PLACES.find(q => q.id === s.place)) + '/#place' } : undefined, url: SITE + '/stories/' })).concat([orgLd]),
+  body: `<section class="hero"${bg(sImg(STORIES.find(s => s.place === 'mabscross')) || ITEMS[0].img)}><div class="in"><span class="kick">The Magpye Map</span><h1>Stories and legends of Wigan</h1><p class="sub">${esc(DEF.heritage)}</p>${chips([...new Set(ITEMS.flatMap(i => i.tags))].slice(0, 12))}</div></section>
+<div class="wrap"><h2>Heritage stories</h2><div class="grid">${ITEMS.filter(i => i.kind === 'story').map(tile).join('')}</div>
+<h2>From the archives <small style="font-size:15px;color:var(--mut)">for paying members</small></h2><div class="grid">${ITEMS.filter(i => i.kind === 'article').map(tile).join('')}</div>
+<p class="meta" style="margin-top:22px">Browse by topic: <a href="/tags/">all tags</a>. Pictures marked “AI picture” are imagined scenes, not real photos.</p></div>`,
+  ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Stories and legends of Wigan', url: SITE + '/stories/', hasPart: ITEMS.map(i => ({ '@type': 'Article', headline: i.t, url: SITE + i.url })) }],
 }));
+for (const it of ITEMS.filter(i => i.kind === 'story')) {
+  const s = it.src, pl = PLACES.find(q => q.id === s.place);
+  put(`stories/${sSlug(s)}/index.html`, page({
+    title: `${s.t} | ${NAME}`.length <= 70 ? `${s.t} | ${NAME}` : s.t.slice(0, 70), url: it.url, wide: true, img: it.img, desc: s.p.join(' '),
+    crumbs: [['Heritage stories', '/stories/'], [s.t, it.url]],
+    body: `<section class="hero"${bg(it.img)}><div class="in"><span class="kick">${esc(s.when)}${pl ? ` · ${esc(pl.name)}` : ''}</span><h1>${esc(s.t)}</h1><p class="sub">${esc(it.sum)}</p>${chips(it.tags)}</div></section>${credit(it.img)}
+<article class="read">${s.p.map(x => `<p>${esc(x)}</p>`).join('')}${pl ? `<p class="meta" style="font-family:'Plus Jakarta Sans',system-ui"><a href="/places/${slug(pl)}/">Visit ${esc(pl.name)} on the map</a></p>` : ''}${(s.src || []).length ? `<p class="meta" style="font-family:'Plus Jakarta Sans',system-ui">Written in our own words, based on ${s.src.map(r => `<a href="${esc(r[1])}">${esc(r[0])}</a>`).join(' · ')}, with thanks.</p>` : ''}</article>${related(it)}`,
+    ld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: s.t, description: it.sum, articleBody: s.p.join('\n\n'), keywords: kw(it), inLanguage: 'en-GB', url: SITE + it.url, ...(it.img ? { image: SITE + it.img.src } : {}), author: { '@id': SITE + '/#org' }, publisher: { '@id': SITE + '/#org' }, ...(pl ? { about: { '@id': SITE + '/places/' + slug(pl) + '/#place' } } : {}) }],
+  }));
+}
 
-// 3b. articles from the archives: an index grouped by topic, and one page per article
-const ART_CATS = [...new Set(ARTICLES.map(x => x.cat))];
-const artSrc = x => `<p class="meta">Written in our own words, based on an article in ${x.src.map(r => `<a href="${esc(r[1])}">${esc(r[0])}</a>`).join(' · ')}, with thanks.</p>`;
-const artImg = x => x.img ? `<figure style="margin:16px 0"><img src="${esc(x.img.src)}" alt="${esc(x.img.alt)}" loading="lazy" style="width:100%;height:auto;border-radius:10px"><figcaption class="meta">${esc(x.img.cap)} ${x.img.link ? `<a href="${esc(x.img.link)}">${esc(x.img.credit)}</a>` : `<b>${esc(x.img.credit)}</b>`}</figcaption></figure>` : '';
+// 3b. From the archives: the full text is for paying members (served by /api/articles), so these pages show
+// the picture, the summary and the tags only
 put('articles/index.html', page({
-  title: `From the archives: Wigan and Leigh history articles | ${NAME}`, url: '/articles/',
+  title: `From the archives: Wigan and Leigh history | ${NAME}`, url: '/articles/', wide: true, img: ARTICLES[0] && ARTICLES[0].img,
   desc: 'Short articles on Wigan and Leigh history, retold from Past Forward, the Wigan Heritage Service magazine: folklore, industry, people, sport and everyday life.',
   crumbs: [['From the archives', '/articles/']],
-  body: `<h1>From the archives</h1><p class="lede">Stories of Wigan and Leigh, retold in our own words from Past Forward, the magazine of Wigan Heritage Service. The full articles are for paying members: open them in the app under More, then From the archives.</p><p><a href="/#archives">Read the full articles in the app</a> · <a href="/#join">Become a member</a></p>` + ART_CATS.map(c => `<h2>${esc(c)}</h2>` + ARTICLES.filter(x => x.cat === c).map(x => `<article><h3><a href="/articles/${esc(x.slug)}/">${esc(x.t)}</a></h3><p class="meta">${esc(x.when)}</p><p>${esc(x.sum)}</p></article>`).join('')).join('\n') + `<p class="meta">Want to read more? The full <a href="https://www.wiganlocalhistory.org/archives-wigan-leigh/pastforward-links-to-articles">Past Forward article index</a> lists over a thousand articles.</p>`,
+  body: `<section class="hero"${bg(ARTICLES[6] && ARTICLES[6].img)}><div class="in"><span class="kick">For paying members</span><h1>From the archives</h1><p class="sub">Stories of Wigan and Leigh, retold in our own words from Past Forward, the magazine of Wigan Heritage Service.</p><p style="margin-top:16px"><a class="btn" href="/#archives">Read them in the app</a> <a class="btn" style="background:rgba(255,255,255,.16)" href="/#join">Become a member</a></p></div></section>
+<div class="wrap"><div class="grid">${ITEMS.filter(i => i.kind === 'article').map(tile).join('')}</div><p class="meta" style="margin-top:22px">Want to read more? The full <a href="https://www.wiganlocalhistory.org/archives-wigan-leigh/pastforward-links-to-articles">Past Forward article index</a> lists over a thousand articles.</p></div>`,
   ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'From the archives', url: SITE + '/articles/', hasPart: ARTICLES.map(x => ({ '@type': 'Article', headline: x.t, url: `${SITE}/articles/${x.slug}/` })) }],
 }));
-for (const x of ARTICLES) {
-  const pl = x.place && PLACES.find(q => q.id === x.place);
+for (const it of ITEMS.filter(i => i.kind === 'article')) {
+  const x = it.src, pl = x.place && PLACES.find(q => q.id === x.place);
   put(`articles/${x.slug}/index.html`, page({
-    title: `${x.t} | ${NAME}`, url: `/articles/${x.slug}/`, desc: x.sum,
-    crumbs: [['From the archives', '/articles/'], [x.t, `/articles/${x.slug}/`]],
-    body: `<article><h1>${esc(x.t)}</h1><p class="meta">${esc(x.cat)} · ${esc(x.when)}${pl ? ` · <a href="/places/${slug(pl)}/">${esc(pl.name)}</a>` : ''}</p>${artImg(x)}<p class="lede">${esc(x.sum)}</p><p><b>The full article is for paying members.</b> <a href="/#archives">Read it in the app</a> or <a href="/#join">become a member</a>.</p>${artSrc(x)}</article><p><a href="/articles/">More from the archives</a> · <a href="/">Open the map</a></p>`,
-    ld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: x.t, description: x.sum, isAccessibleForFree: false, inLanguage: 'en-GB', url: `${SITE}/articles/${x.slug}/`, author: { '@id': SITE + '/#org' }, publisher: { '@id': SITE + '/#org' }, isBasedOn: x.src[0][1] }],
+    title: `${x.t} | ${NAME}`, url: it.url, desc: x.sum, wide: true, img: x.img,
+    crumbs: [['From the archives', '/articles/'], [x.t, it.url]],
+    body: `<section class="hero"${bg(x.img)}><div class="in"><span class="kick">${esc(x.cat)} · ${esc(x.when)}${pl ? ` · ${esc(pl.name)}` : ''}</span><h1>${esc(x.t)}</h1><p class="sub">${esc(x.sum)}</p>${chips(it.tags)}</div></section>${credit(x.img)}
+<div class="lock"><b>🔒 The full article is for paying members.</b> It helps keep the map free for everyone. <a href="/#archives">Read it in the app</a> or <a href="/#join">become a member</a>.<p class="meta" style="margin:10px 0 0">Written in our own words, based on an article in ${x.src.map(r => `<a href="${esc(r[1])}">${esc(r[0])}</a>`).join(' · ')}, with thanks.</p></div>${related(it)}`,
+    ld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: x.t, description: x.sum, keywords: kw(it), isAccessibleForFree: false, inLanguage: 'en-GB', url: SITE + it.url, ...(x.img ? { image: SITE + x.img.src } : {}), author: { '@id': SITE + '/#org' }, publisher: { '@id': SITE + '/#org' }, isBasedOn: x.src[0][1] }],
+  }));
+}
+
+// 3c. tag pages: every story and article on one topic
+const TAGS = [...new Set(ITEMS.flatMap(i => i.tags))].sort();
+put('tags/index.html', page({
+  title: `Wigan history by topic | ${NAME}`, url: '/tags/', wide: true,
+  desc: 'Browse Wigan and Lancashire heritage stories by topic: folklore, ghosts, mining, the canal, churches, people, sport and more.',
+  crumbs: [['Topics', '/tags/']],
+  body: `<div class="wrap"><h1 style="font-family:Georgia,serif">Wigan history by topic</h1>${chips(TAGS)}${TAGS.map(t => `<h2 id="${tagSlug(t)}">${esc(t)}</h2><div class="grid">${ITEMS.filter(i => i.tags.includes(t)).map(tile).join('')}</div>`).join('')}</div>`,
+}));
+for (const t of TAGS) {
+  const its = ITEMS.filter(i => i.tags.includes(t));
+  put(`tags/${tagSlug(t)}/index.html`, page({
+    title: `${t}: Wigan heritage stories | ${NAME}`.length <= 70 ? `${t}: Wigan heritage stories | ${NAME}` : `${t}: Wigan heritage stories`, url: `/tags/${tagSlug(t)}/`, wide: true, img: (its.find(i => i.img) || {}).img,
+    desc: `${its.length} ${its.length === 1 ? 'story' : 'stories'} about ${t.toLowerCase()} from Wigan and Lancashire: ${its.map(i => i.t).join('; ')}.`,
+    crumbs: [['Topics', '/tags/'], [t, `/tags/${tagSlug(t)}/`]],
+    body: `<section class="hero"${bg((its.find(i => i.img) || {}).img)}><div class="in"><span class="kick">Topic</span><h1>${esc(t)}</h1><p class="sub">${its.length} ${its.length === 1 ? 'story' : 'stories'} from Wigan and Lancashire.</p></div></section><div class="wrap"><div class="grid">${its.map(tile).join('')}</div><p class="meta" style="margin-top:22px"><a href="/tags/">All topics</a> · <a href="/stories/">All stories</a></p></div>`,
+    ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: t, url: `${SITE}/tags/${tagSlug(t)}/`, hasPart: its.map(i => ({ '@type': 'Article', headline: i.t, url: SITE + i.url })) }],
   }));
 }
 
@@ -376,7 +454,7 @@ put('about/index.html', page({
 put('404.html', page({ title: `Page not found | ${NAME}`, url: '/404', desc: 'This page could not be found.', body: '<h1>Page not found</h1><p>That page isn’t here. <a href="/">Open the map</a> or browse <a href="/places/">places in Wigan</a>.</p>' }).replace('index, follow', 'noindex'));
 
 // 6. crawler files
-const urls = ['/', '/places/', ...PLACES.map(p => `/places/${slug(p)}/`), '/collections/', ...Object.keys(COLS).map(k => `/collections/${COL_SLUG[k]}/`), '/sources/', '/stories/', '/articles/', ...ARTICLES.map(x => `/articles/${x.slug}/`), '/services/', '/faq/', '/about/', '/privacy/'];
+const urls = ['/', '/places/', ...PLACES.map(p => `/places/${slug(p)}/`), '/collections/', ...Object.keys(COLS).map(k => `/collections/${COL_SLUG[k]}/`), '/sources/', '/stories/', ...STORIES.map(x => `/stories/${sSlug(x)}/`), '/articles/', ...ARTICLES.map(x => `/articles/${x.slug}/`), '/tags/', ...TAGS.map(t => `/tags/${tagSlug(t)}/`), '/services/', '/faq/', '/about/', '/privacy/'];
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 put('robots.txt', `# ${NAME}\n# Search engines and AI assistants are welcome to read and cite these pages.\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 put('llms.txt', `# ${NAME}
@@ -437,7 +515,8 @@ fs.mkdirSync(path.join(OUT, 'fonts'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'marketing/fonts/PlusJakartaSans.ttf'), path.join(OUT, 'fonts/PlusJakartaSans.ttf'));
 fs.copyFileSync(path.join(ROOT, 'marketing/fonts/PlusJakartaSans.woff2'), path.join(OUT, 'fonts/PlusJakartaSans.woff2'));
 fs.copyFileSync(path.join(ROOT, 'marketing/graphics/fb-landscape.png'), path.join(OUT, 'og.png'));
-// AI pictures for the archive articles (labelled as AI wherever they are shown)
+// pictures for the archive articles and the stories (AI ones are labelled wherever they are shown)
+for (const d of ['st']) { fs.mkdirSync(path.join(OUT, 'img', d), { recursive: true }); for (const f of fs.readdirSync(path.join(ROOT, 'marketing/graphics', d))) fs.copyFileSync(path.join(ROOT, 'marketing/graphics', d, f), path.join(OUT, 'img', d, f)); }
 fs.mkdirSync(path.join(OUT, 'img/arc'), { recursive: true });
 for (const f of fs.readdirSync(path.join(ROOT, 'marketing/graphics/arc'))) fs.copyFileSync(path.join(ROOT, 'marketing/graphics/arc', f), path.join(OUT, 'img/arc', f));
 // PNG icons, drawn with the browser that ships with Playwright
