@@ -114,7 +114,7 @@ const ORG_LD = {
   description: 'A Wigan Community Interest Company offering drone and aerial services, web design, media production, design and print, and courses. Profits are reinvested in community, wellbeing and heritage projects.',
   address: { '@type': 'PostalAddress', addressLocality: 'Wigan', addressRegion: 'Greater Manchester', addressCountry: 'GB' },
   areaServed: ['Wigan', 'Greater Manchester', 'Lancashire', 'Merseyside', 'Cheshire', 'North West England'],
-  sameAs: SOCIALS.map(s => s[1]).concat(['https://themagpyemap.co.uk']), identifier: COMPANY_NO,
+  sameAs: SOCIALS.map(s => s[1]).concat(['https://themagpyemap.co.uk', 'https://vcfse.co.uk']), identifier: COMPANY_NO,
 };
 
 export function crumbs(items) {
@@ -147,7 +147,8 @@ export function fitDesc(d) {
 
 export function page({ path, title, desc, body, ld = [], image = 'og-default', type = 'website', bodyClass = '' }) {
   const url = SITE + path;
-  const full = path === '/' || title.length > TITLE_MAX - 13 ? title : `${title} | TCCN Wigan`;
+  let full = path === '/' || title.length > TITLE_MAX - 13 ? title : `${title} | TCCN Wigan`;
+  if (full.length > TITLE_MAX) { const cut = full.slice(0, TITLE_MAX + 1); full = cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:&|–-]+$/, ''); }
   desc = fitDesc(desc);
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">

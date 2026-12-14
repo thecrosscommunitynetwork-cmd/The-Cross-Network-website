@@ -3186,9 +3186,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1797218272.4134884,
-    "seen": 1797218771.7608125,
-    "ast_hash": "3f3d604b84a7751ea980f59d3d352a9f",
+    "mtime": 1797255210.117322,
+    "seen": 1797256954.2185493,
+    "ast_hash": "566ee60531682f778073be8b29ecaa2d",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
@@ -4662,9 +4662,9 @@
     "semantic_hash": ""
   },
   "tccn/site/build.mjs": {
-    "mtime": 1796946991.7101624,
-    "seen": 1796947149.902806,
-    "ast_hash": "186ff1fa119931bd534f3ff78f729843",
+    "mtime": 1797256898.846039,
+    "seen": 1797256954.2189014,
+    "ast_hash": "af385cae845e8f8154634736521d247a",
     "semantic_hash": ""
   },
   "tccn/site/check.mjs": {
@@ -4680,9 +4680,9 @@
     "semantic_hash": ""
   },
   "tccn/site/lib.mjs": {
-    "mtime": 1796946991.7106993,
-    "seen": 1796947149.9028378,
-    "ast_hash": "2f42fffbe3ef5c82da9e63bc03f08198",
+    "mtime": 1797256791.2714777,
+    "seen": 1797256954.2189667,
+    "ast_hash": "2dba03e6e094220cd1c3fcc0fbea9ae1",
     "semantic_hash": ""
   },
   "tccn/site/pages-main.mjs": {
@@ -6612,15 +6612,33 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1797220710.5202897,
-    "seen": 1797220714.546496,
-    "ast_hash": "fc5c184e9e2e5f91f145a784ce52d6a9",
+    "mtime": 1797255427.9857388,
+    "seen": 1797256954.228791,
+    "ast_hash": "1f16c2c765306b7ac0375cab560107bd",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
     "mtime": 1797220679.0532594,
     "seen": 1797220714.5385082,
     "ast_hash": "2a60d826e7870383e176bd8633941717",
+    "semantic_hash": ""
+  },
+  "prospects/jafco/index.html": {
+    "mtime": 1797247050.934918,
+    "seen": 1797256954.2288525,
+    "ast_hash": "4373b8839f9cfd22988f9fc2f41ea558",
+    "semantic_hash": ""
+  },
+  "prospects/jafco/mockup-desktop.png": {
+    "mtime": 1797247052.9111364,
+    "seen": 1797256954.2310638,
+    "ast_hash": "e5c511cd541e2dcb9e9dc65aa93cf17b",
+    "semantic_hash": ""
+  },
+  "prospects/jafco/mockup-phone.png": {
+    "mtime": 1797247053.1511364,
+    "seen": 1797256954.2310684,
+    "ast_hash": "fc65ea956e7f51acae36f90f3a1cf1fb",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -1,3 +1,4 @@
+# Search engines and AI assistants are welcome to read and cite these pages.
 User-agent: *
 Allow: /
 
