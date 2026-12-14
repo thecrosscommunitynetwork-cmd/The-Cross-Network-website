@@ -205,7 +205,7 @@ ${[trail, ...data].map(ld).join('\n')}
 <nav class="crumbs" aria-label="Breadcrumb">${bc.map(([n, u], i) => i < bc.length - 1 ? `<a href="${u}">${esc(n)}</a> › ` : esc(n)).join('')}</nav>
 ${body}
 </main>${wide ? `<script>${LISTEN_JS}</script>` : ''}
-<footer><p><a href="/">Open the map</a><a href="/places/">Places</a><a href="/stories/">Heritage stories</a><a href="/articles/">From the archives</a><a href="/collections/">Collections</a><a href="/sources/">Sources</a><a href="/services/">Services</a><a href="/faq/">Questions</a><a href="/privacy/">Privacy</a></p>
+<footer><p><a href="/">Open the map</a><a href="/places/">Places</a><a href="/stories/">Heritage stories</a><a href="/articles/">From the archives</a><a href="/collections/">Collections</a><a href="/guides/">Guides</a><a href="/sources/">Sources</a><a href="/services/">Services</a><a href="/faq/">Questions</a><a href="/privacy/">Privacy</a></p>
 <p>${NAME} is made by ${ORG}. <a href="/#contact">Message us</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p></footer>
 </body>
 </html>
@@ -359,6 +359,58 @@ ${areas.map(a => `<h2>${esc(a)}</h2><ul class="cards">${ps.filter(p => AREA_OF(p
     ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: COLS[k].n, description: COLS[k].d, url: SITE + `/collections/${COL_SLUG[k]}/`, mainEntity: { '@type': 'ItemList', itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/places/' + slug(p) + '/', name: p.name })) } }],
   }));
 }
+// topic guides: the nearest places to Wigan for popular searches, built only from the map's own place data
+const WIGAN = [53.5450, -2.6318];
+const miles = p => { const R = 3958.8, r = x => x * Math.PI / 180, dLa = r(p.lat - WIGAN[0]), dLo = r(p.lng - WIGAN[1]);
+  return 2 * R * Math.asin(Math.sqrt(Math.sin(dLa / 2) ** 2 + Math.cos(r(WIGAN[0])) * Math.cos(r(p.lat)) * Math.sin(dLo / 2) ** 2)); };
+const GUIDES = [
+  { slug: 'historic-places-in-wigan', cat: 'heritage', max: 25, h: 'Historic places in and around Wigan',
+    t: 'Historic places in Wigan to visit', d: 'Halls, churches, crosses, canals and monuments in and around Wigan, nearest first, with what to look for and links to the official records.',
+    i: 'Wigan has centuries of history hidden in plain sight: medieval crosses, old halls, churches, canal works and the traces of coal and cotton. These are the heritage places on the Magpye Map closest to Wigan town centre.' },
+  { slug: 'mining-heritage-wigan', cat: 'mining', max: 20, h: 'Coal mining heritage around Wigan',
+    t: 'Coal mining heritage in Wigan and the North West', d: 'Old pits, soughs, pit wheels and mining memorials around Wigan and the North West, nearest first, from the Magpye Map.',
+    i: 'Coal shaped Wigan for hundreds of years. Most pits have gone, but tunnels, memorials, pit wheels and landscapes still tell the story. These are the mining heritage places on the Magpye Map, nearest to Wigan first.' },
+  { slug: 'museums-near-wigan', cat: 'museum', max: 20, h: 'Museums near Wigan',
+    t: 'Museums near Wigan: days out with history', d: 'The museums nearest to Wigan on the Magpye Map, with distances, so you can plan a day out with history.',
+    i: 'Looking for a day out with history? These are the museums on the Magpye Map closest to Wigan. Check opening times and prices with each museum before you travel, as they can change.' },
+  { slug: 'parks-and-nature-near-wigan', cat: 'nature', max: 20, h: 'Parks and nature reserves near Wigan',
+    t: 'Parks and nature reserves near Wigan', d: 'Parks, flashes, woods and nature reserves near Wigan, nearest first, for walks, wildlife and fresh air.',
+    i: 'Much of Wigan’s old mining land is now green space, from flashes full of birds to country parks and woods. These are the parks and nature places on the Magpye Map nearest to Wigan.' },
+  { slug: 'hills-and-viewpoints-near-wigan', cat: 'views', max: 20, h: 'Hills and viewpoints near Wigan',
+    t: 'Hills and viewpoints near Wigan', d: 'Hills, summits and viewpoints near Wigan for big views across Lancashire and Greater Manchester, nearest first.',
+    i: 'On a clear day the hills around Wigan look out over Lancashire, Greater Manchester and beyond. These are the hills and viewpoints on the Magpye Map nearest to Wigan. Check the weather, wear good footwear and stick to paths.' },
+  { slug: 'war-memorials-near-wigan', cat: 'memorial', max: 20, h: 'War memorials and remembrance near Wigan',
+    t: 'War memorials near Wigan', d: 'War memorials and places of remembrance in and around Wigan, nearest first, from the Magpye Map.',
+    i: 'Every town and village around Wigan remembers its people who served. These are the memorials on the Magpye Map nearest to Wigan, with links to their records where we have them.' },
+];
+const GUIDE_URLS = ['/guides/', ...GUIDES.map(g => `/guides/${g.slug}/`)];
+for (const g of GUIDES) {
+  const ps = PLACES.filter(p => p.cat === g.cat).map(p => ({ p, m: miles(p) })).sort((a, b) => a.m - b.m).slice(0, g.max);
+  const closest = ps.slice(0, 3).map(x => x.p.name).join(', ');
+  const faq = [
+    [`What are the closest ones to Wigan?`, `On the Magpye Map, the nearest are ${closest}.`],
+    ['Is the Magpye Map free?', 'Yes. The Magpye Map is free to use, and joining is free too.'],
+    ['How do I get directions?', 'Open any place below and use the map to see where it is and plan your route.'],
+  ];
+  put(`guides/${g.slug}/index.html`, page({
+    title: `${g.t} | Magpye Map`.length <= 60 ? `${g.t} | Magpye Map` : g.t, url: `/guides/${g.slug}/`, desc: g.d,
+    crumbs: [['Guides', '/guides/'], [g.h, `/guides/${g.slug}/`]],
+    body: `<h1>${esc(g.h)}</h1><p>${esc(g.i)}</p><p class="meta">${ps.length} places, nearest to Wigan town centre first. Distances are straight-line miles.</p>
+<ol class="cards">${ps.map(({ p, m }) => `<li><a href="/places/${slug(p)}/">${esc(p.name)}</a><div class="meta">${esc([p.addr, m.toFixed(1) + ' miles from Wigan', p.grade || p.desig].filter(Boolean).join(' · '))}</div>${p.about ? `<p>${esc(p.about)}</p>` : ''}</li>`).join('')}</ol>
+<h2>Questions people ask</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
+<h2>More guides</h2><ul>${GUIDES.filter(o => o !== g).map(o => `<li><a href="/guides/${o.slug}/">${esc(o.h)}</a></li>`).join('')}</ul>
+<p><a class="btn" href="/">Open the map</a> <a class="btn" href="/collections/">Discovery collections</a></p>`,
+    ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: g.h, itemListElement: ps.map(({ p }, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: SITE + `/places/${slug(p)}/` })) },
+      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
+  }));
+}
+put('guides/index.html', page({
+  title: 'Guides: heritage and days out near Wigan | Magpye Map', url: '/guides/',
+  desc: 'Guides to historic places, mining heritage, museums, parks, viewpoints and memorials near Wigan, built from the Magpye Map.',
+  crumbs: [['Guides', '/guides/']],
+  body: `<h1>Guides</h1><p>Quick guides to the best of the Magpye Map near Wigan, nearest first.</p><ul class="cards">${GUIDES.map(g => `<li><a href="/guides/${g.slug}/">${esc(g.h)}</a><p>${esc(g.d)}</p></li>`).join('')}</ul>`,
+  ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Magpye Map guides', itemListElement: GUIDES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + `/guides/${g.slug}/` })) }],
+}));
 const SOURCES = [
   ['Official heritage records', [
     ['Historic England: National Heritage List for England', 'https://historicengland.org.uk/listing/the-list/', 'Listed buildings, scheduled monuments, registered parks and registered battlefields.'],
@@ -492,7 +544,7 @@ put('about/index.html', page({
 put('404.html', page({ title: `Page not found | ${NAME}`, url: '/404', desc: 'This page could not be found.', body: '<h1>Page not found</h1><p>That page isn’t here. <a href="/">Open the map</a> or browse <a href="/places/">places in Wigan</a>.</p>' }).replace('index, follow', 'noindex'));
 
 // 6. crawler files
-const urls = ['/', '/places/', ...PLACES.map(p => `/places/${slug(p)}/`), '/collections/', ...Object.keys(COLS).map(k => `/collections/${COL_SLUG[k]}/`), '/sources/', '/stories/', ...STORIES.map(x => `/stories/${sSlug(x)}/`), '/articles/', ...ARTICLES.map(x => `/articles/${x.slug}/`), '/tags/', ...TAGS.map(t => `/tags/${tagSlug(t)}/`), '/services/', '/faq/', '/about/', '/privacy/'];
+const urls = ['/', '/places/', ...GUIDE_URLS, ...PLACES.map(p => `/places/${slug(p)}/`), '/collections/', ...Object.keys(COLS).map(k => `/collections/${COL_SLUG[k]}/`), '/sources/', '/stories/', ...STORIES.map(x => `/stories/${sSlug(x)}/`), '/articles/', ...ARTICLES.map(x => `/articles/${x.slug}/`), '/tags/', ...TAGS.map(t => `/tags/${tagSlug(t)}/`), '/services/', '/faq/', '/about/', '/privacy/'];
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 // IndexNow key (public by design): lets Bing and other IndexNow search engines recrawl changed pages quickly
 put('7baa135a081547dcb3c69448136ee40d.txt', '7baa135a081547dcb3c69448136ee40d');
