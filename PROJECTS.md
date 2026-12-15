@@ -21,6 +21,12 @@ Last updated: 14 December 2026
 - After VCFSE moves off Lovable: write 6 more VCFSE guides and add llms.txt (free once moved).
 - Next: submit vcfse.co.uk sitemap in Google Search Console; decide whether to keep the older "Stay updated" email box; plan moving VCFSE off Lovable.
 
+### Linda, AI presenter for TCCN (ON HOLD, Steve will come back to it)
+- Files: `tccn/marketing/linda/` (portrait sheets rounds 1-3, test clip, week 1's 21 scripts, portrait script).
+- Done: portraits (free SDXL-Turbo), lip-sync test clip (free SadTalker, about 35 min a clip on this machine), labelled "AI presenter".
+- Waiting on Steve: pick a picture (I suggested round 3 no. 2, 3 or 4; avoid no. 6), voice "cori" or "southern" (no free North East female voice found).
+- Plan when restarted: make clips a week at a time (21 clips), load into admin for approval, 3 posts a day on TCCN only, review after a month.
+
 ## Waiting on others
 - **JAFCO Tools (web design lead):** email and mock-up sent 14 Dec to sales@jafcotools.com (supplies enquiry for CIC projects + website offer). Mock-up in prospects/jafco/. If they agree: quote, written scope, backup, separate WordPress 'Shop manager' user with an Application Password.
 

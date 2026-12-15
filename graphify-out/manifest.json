@@ -6612,9 +6612,9 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1797257704.8339734,
-    "seen": 1797259360.589878,
-    "ast_hash": "3b4875308b1e142a3410dc78867559d8",
+    "mtime": 1797328985.6082547,
+    "seen": 1797328989.9338028,
+    "ast_hash": "22e9fe2ebd061516d9bd8b8ad38cb87d",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
@@ -6705,6 +6705,30 @@
     "mtime": 1797310579.148852,
     "seen": 1797310586.9433177,
     "ast_hash": "bb9dc271ec4648222747a6c0daa57b64",
+    "semantic_hash": ""
+  },
+  "tccn/marketing/linda/make-portraits.py": {
+    "mtime": 1797328985.5908446,
+    "seen": 1797328989.9245744,
+    "ast_hash": "cb6dd15e2983c4496ac38b12944b3a78",
+    "semantic_hash": ""
+  },
+  "tccn/marketing/linda/linda-options-2.jpg": {
+    "mtime": 1797328985.5789316,
+    "seen": 1797328989.9458005,
+    "ast_hash": "2a26cce63620a1ddb92b241e32d91254",
+    "semantic_hash": ""
+  },
+  "tccn/marketing/linda/linda-options-3.jpg": {
+    "mtime": 1797328985.5812204,
+    "seen": 1797328989.9458022,
+    "ast_hash": "c01ae117ce55cc00550880ded329edd7",
+    "semantic_hash": ""
+  },
+  "tccn/marketing/linda/linda-round3-no3.png": {
+    "mtime": 1797328985.5869317,
+    "seen": 1797328989.9458258,
+    "ast_hash": "f3061d1b8529deb8b40a797e40565c2c",
     "semantic_hash": ""
   },
   "package-lock.json": {
