@@ -57,6 +57,14 @@ Network** (id `420313497842997`). These ids are fixed in the server code and nev
 7. **Load it.** `node load-week.mjs week-<new Sunday>` with `USED=<smedia ids>`, `PERF=week-<new Sunday>/perf.json` and
    a one-line `REPORT="…"` summary of step 1. Reels also go to YouTube as Shorts once `SOC_YT` is set in
    `sidequest/server/web-api.js`; give each Reel in `queue.json` a `yt: {title, desc, tags}` (see `hashtags.md`). The posts appear in the admin panel, not approved.
+7b. **TCCN daily video.** One video a day at 17:30 advertising The Cross Network's services (drone, media, heritage/Roots,
+   websites with automation, custom apparel, design). Add the next 7 entries to `tccn-ads/ads.json` (wording only from the
+   TCCN site pages; rotate services, favour the ones that did best), then run
+   `PIPER=<piper> NODE_PATH=$(npm root -g) node tccn-ads/build.mjs t08 …`, `node tccn-ads/upload.mjs` and
+   `node load-week.mjs week-<Sunday>/tccn`. Every post is marked TCCN in the admin panel, starts `[TCCN]` on Instagram,
+   and carries a title, description, the TCCN web address, YouTube Shorts details and service hashtags; the same
+   details are written into the video file. Hashtags are hand-picked popular ones (no free live-trend tool), so swap
+   out any that bring no reach.
 8. **Search check (SEO, AEO, GEO).** Check the live pages' titles, descriptions, structured data, sitemap and
    `robots.txt`, that the pages answer common questions plainly (for AI answers and search snippets), and that the
    places named in the posts have their own pages. Fix small problems in the code; list anything bigger in the
