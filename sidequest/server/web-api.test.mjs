@@ -1449,6 +1449,14 @@ test('automatic weekly draw (Sundays from 8pm UK) emails the winner; unfinished 
   assert.equal((await call('GET', '/api/signup/stuck', { cookie: joe })).status, 403);
   const st = await call('GET', '/api/signup/stuck', { cookie: boss });
   assert.deepEqual(st.j.people.map(x => x.email), ['lost@example.org'], 'members who finished signing in are not listed');
+  // staff can resend a fresh code or remove the unfinished sign-up
+  assert.equal((await call('POST', '/api/signup/stuck', { cookie: joe, body: { email: 'lost@example.org', action: 'resend' } })).status, 403);
+  mail.length = 0;
+  assert.equal((await call('POST', '/api/signup/stuck', { cookie: boss, body: { email: 'lost@example.org', action: 'resend' } })).status, 200);
+  assert.ok(mail.some(m => m.to[0] === 'lost@example.org' && /sign-in code/.test(m.subject)), 'a new code is emailed');
+  assert.equal((await call('POST', '/api/signup/stuck', { cookie: boss, body: { email: 'joe@example.org', action: 'delete' } })).status, 404, 'real members cannot be removed this way');
+  assert.equal((await call('POST', '/api/signup/stuck', { cookie: boss, body: { email: 'lost@example.org', action: 'delete' } })).status, 200);
+  assert.equal((await call('GET', '/api/signup/stuck', { cookie: boss })).j.people.length, 0, 'removed from the list');
   // one entrant in the draw
   const uid = (await env.DB.prepare("SELECT id FROM users WHERE email='joe@example.org'").first()).id;
   await env.DB.prepare("INSERT INTO docs(path,coll,data,t,del,by_user) VALUES('minv/iAbCdEfGhIjKl','minv',?1,1,0,'t')").bind(JSON.stringify({ email: 'joe@example.org', first: 'Joe', kind: 'event', status: 'accepted', uid })).run();

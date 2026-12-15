@@ -1309,6 +1309,17 @@ async function signupStuck(env, me) {
   const { results = [] } = await env.DB.prepare('SELECT email, expires, tries FROM login_codes WHERE expires > ?1 AND email NOT IN (SELECT email FROM users) ORDER BY expires DESC LIMIT 300').bind(since).all();
   return json({ ok: true, people: results.map(r => ({ email: r.email, at: r.expires - CODE_MS, tries: r.tries, waiting: r.expires > Date.now() })) });
 }
+// staff: resend a fresh sign-in code to someone who never entered theirs, or remove their unfinished sign-up
+async function signupStuckAct(req, env, me, body) {
+  if (!me || !me.admin) return fail(403, 'Only staff can do this.');
+  const email = String(body.email || '').trim().toLowerCase(), act = String(body.action || '');
+  if (!EMAIL_RE.test(email) || email.length > 200) return fail(400, 'Unknown email address.');
+  const row = await env.DB.prepare('SELECT email FROM login_codes WHERE email=?1 AND email NOT IN (SELECT email FROM users)').bind(email).first();
+  if (!row) return fail(404, 'That unfinished sign-up has gone already.');
+  if (act === 'delete') { await env.DB.prepare('DELETE FROM login_codes WHERE email=?1').bind(email).run(); return json({ ok: true }); }
+  if (act === 'resend') return authStart(req, env, { email });
+  return fail(400, 'Unknown action.');
+}
 async function inviteSend(req, env, me, body) {
   if (!me || !me.admin) return fail(403, 'Only staff can do this.');
   if (!await limit(env.DB, 'inv:' + me.id, 60, 3600e3)) return fail(429, 'Too many invites this hour. Please wait a little.');
@@ -2034,6 +2045,7 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'POST' && p === '/api/invite/import') return inviteImport(req, env, me, body);
     if (method === 'POST' && p === '/api/invite/draw') return inviteDraw(env, me);
     if (method === 'GET' && p === '/api/signup/stuck') return signupStuck(env, me);
+    if (method === 'POST' && p === '/api/signup/stuck') return signupStuckAct(req, env, me, body);
     if (method === 'GET' && p === '/api/articles') return archiveArticles(env, me);
     if (method === 'GET' && p === '/api/widget/today') return widgetToday(env);
     if (method === 'POST' && p === '/api/invite/delete') return inviteDelete(env, me, body);

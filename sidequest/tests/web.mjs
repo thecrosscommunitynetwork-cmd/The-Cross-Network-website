@@ -350,6 +350,16 @@ try {
       log('admin-bell-needs-you', await a.evaluate(() => { const p = document.getElementById('needPop'); return !!p && !p.hidden && /Needs you/.test(p.textContent) && !!p.querySelector('.needl a, .needok'); }));
       await a.keyboard.press('Escape'); await a.waitForTimeout(150);
       log('admin-bell-closes', await a.evaluate(() => document.getElementById('needPop').hidden));
+      log('admin-glance-tiles', await a.evaluate(() => document.querySelectorAll('#glance .gl').length === 6));
+      log('admin-jump-bar', await a.evaluate(() => document.querySelectorAll('#v-admin .secjump a[data-sec]').length >= 4));
+      await a.evaluate(() => { const s = [...document.querySelectorAll('#v-admin .asec')].pop(); s.classList.add('shut'); [...document.querySelectorAll('#v-admin .secjump a[data-sec]')].pop().click(); });
+      log('admin-jump-opens-section', await a.evaluate(() => ![...document.querySelectorAll('#v-admin .asec')].pop().classList.contains('shut')));
+      await a.click('#bellBtn'); await a.waitForTimeout(200);
+      const nBefore = await a.evaluate(() => document.querySelectorAll('#needPop .needl li').length);
+      if (nBefore) { await a.click('#needPop .needx'); await a.waitForTimeout(150); }
+      log('admin-bell-clear', nBefore === 0 || await a.evaluate(n => document.querySelectorAll('#needPop .needl li').length === n - 1, nBefore), nBefore);
+      await a.keyboard.press('Escape');
+      if (process.env.SHOT) { await a.setViewportSize({ width: 390, height: 844 }); await a.goto(BASE + '/#admin'); await a.waitForTimeout(1500); await a.evaluate(() => { scrollTo(0, 0); document.querySelectorAll('*').forEach(e => { if (e.scrollTop) e.scrollTop = 0; }); }); await a.waitForTimeout(300); await a.screenshot({ path: process.env.SHOT }); await a.click('#bellBtn'); await a.waitForTimeout(300); await a.screenshot({ path: process.env.SHOT.replace('.png', '-bell.png') }); await a.keyboard.press('Escape'); await a.setViewportSize({ width: 1280, height: 900 }); await a.goto(BASE + '/#admin'); await a.waitForTimeout(1200); }
       log('admin-sign-out-at-bottom', await a.evaluate(() => { const pg = document.querySelector('#v-admin .page'), o = pg && pg.querySelector('.admout'); return !!o && pg.lastElementChild === o && !!o.querySelector('[data-wsignout]'); }));
       // duplicate tracker: two copies of the same place show up on the dashboard
       await a.evaluate(async () => {
