@@ -656,12 +656,23 @@ async function getFile(req, env, id) {
     if (!me || !me.admin) return new Response('Not found', { status: 404 });
     return new Response(row.data, { headers: { 'content-type': row.type, 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff' } });
   }
-  // Larger media (our social Reels) is stored in pieces: "<id>.001", "<id>.002"… after the first row.
-  const { results: rest = [] } = row.type.startsWith('video/') ? await env.DB.prepare("SELECT data FROM files WHERE id > ?1 || '.' AND id < ?1 || '/' ORDER BY id").bind(id).all() : {};
+  // Read-aloud recordings of the archive articles are for paying members, like the articles themselves.
+  const arc = row.owner === 'arcaudio';
+  if (arc) { const me = await whoAmI(req, env); if (!me || !(me.admin || await isPaidMember(env, me))) return new Response('Not found', { status: 404 }); }
+  // Larger media (our social Reels, read-aloud audio) is stored in pieces: "<id>.001", "<id>.002"… after the first row.
+  const { results: rest = [] } = /^(video|audio)\//.test(row.type) ? await env.DB.prepare("SELECT data FROM files WHERE id > ?1 || '.' AND id < ?1 || '/' ORDER BY id").bind(id).all() : {};
   const parts = [row.data, ...rest.map(r => r.data)].map(d => new Uint8Array(d));
   const all = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
   parts.reduce((at, p) => (all.set(p, at), at + p.length), 0);
-  return new Response(all, { headers: { 'content-type': row.type, 'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' } });
+  const head = { 'content-type': row.type, 'cache-control': arc ? 'private, max-age=86400' : 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff', 'accept-ranges': 'bytes' };
+  // iPhones only play audio and video when the server answers "Range" requests with just the part asked for
+  const rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') || '');
+  if (rg && (rg[1] || rg[2])) {
+    let a = rg[1] === '' ? Math.max(0, all.length - +rg[2]) : +rg[1], b = rg[1] !== '' && rg[2] !== '' ? Math.min(+rg[2], all.length - 1) : all.length - 1;
+    if (a > b || a >= all.length) return new Response(null, { status: 416, headers: { 'content-range': 'bytes */' + all.length } });
+    return new Response(all.subarray(a, b + 1), { status: 206, headers: { ...head, 'content-range': `bytes ${a}-${b}/${all.length}` } });
+  }
+  return new Response(all, { headers: head });
 }
 
 // ---------- AI submissions: Muse sends finished heritage entries for staff to review ----------

@@ -361,14 +361,15 @@ try {
       await a.keyboard.press('Escape');
       if (process.env.SHOT) { await a.setViewportSize({ width: 390, height: 844 }); await a.goto(BASE + '/#admin'); await a.waitForTimeout(1500); await a.evaluate(() => { scrollTo(0, 0); document.querySelectorAll('*').forEach(e => { if (e.scrollTop) e.scrollTop = 0; }); }); await a.waitForTimeout(300); await a.screenshot({ path: process.env.SHOT }); await a.click('#bellBtn'); await a.waitForTimeout(300); await a.screenshot({ path: process.env.SHOT.replace('.png', '-bell.png') }); await a.keyboard.press('Escape'); await a.setViewportSize({ width: 1280, height: 900 }); await a.goto(BASE + '/#admin'); await a.waitForTimeout(1200); }
       // read-aloud on the archives: the speaker reads the article out, one sentence after another
+      // every article has a real recording: tapping 🔊 must actually play sound (time moves on), not just hand text over
+      { const tone = (await import('node:fs')).readFileSync(new URL('./tone.mp3', import.meta.url)); const arts = JSON.parse((await import('node:fs')).readFileSync(new URL('../articles.json', import.meta.url), 'utf8'));
+        for (const x of arts) if (x.audio) await env.DB.prepare("INSERT OR REPLACE INTO files(id,owner,type,data,created_at) VALUES(?1,'arcaudio','audio/mpeg',?2,1)").bind(x.audio, tone).run(); }
       await a.goto(BASE + '/#archives'); await a.waitForTimeout(1500);
-      await a.evaluate(() => { window.__said = []; const fake = { speaking: false, pending: false, paused: false, getVoices: () => [], cancel() { this.speaking = false; }, pause() {}, resume() {},
-        speak(u) { window.__said.push(u.text); this.speaking = true; setTimeout(() => { u.onstart && u.onstart(); setTimeout(() => { this.speaking = false; u.onend && u.onend(); }, 5); }, 5); } };
-        Object.defineProperty(window, 'speechSynthesis', { value: fake, configurable: true }); });
       await a.evaluate(() => { const d = document.querySelector('#arcBox details'); d.open = true; d.querySelector('[data-say]').click(); });
-      await a.waitForTimeout(1500);
-      const said = await a.evaluate(() => window.__said);
-      log('archives-read-aloud', said.length > 3 && said.join(' ').length > 200, said.length + ' sentences');
+      await a.waitForTimeout(2000);
+      log('archives-audio-really-plays', await a.evaluate(() => { const st = document.querySelector('#arcBox details .arcsayst'); return st && /AI voice/.test(st.textContent) && document.querySelector('#arcBox details [data-say]').textContent === '⏸'; }), await a.evaluate(() => document.querySelector('#arcBox details .arcsayst')?.textContent));
+      const r = await a.evaluate(async () => { const id = document.querySelector('#arcBox [data-audio]').dataset.audio; const x = await fetch('/api/file/' + id, { headers: { range: 'bytes=0-1' }, credentials: 'include' }); return x.status; });
+      log('archives-audio-range', r === 206, String(r));
       await a.goto(BASE + '/#admin'); await a.waitForTimeout(1500);
       log('admin-sign-out-at-bottom', await a.evaluate(() => { const pg = document.querySelector('#v-admin .page'), o = pg && pg.querySelector('.admout'); return !!o && pg.lastElementChild === o && !!o.querySelector('[data-wsignout]'); }));
       // duplicate tracker: two copies of the same place show up on the dashboard

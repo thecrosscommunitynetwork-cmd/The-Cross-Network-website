@@ -32,7 +32,8 @@
    "Folklore",
    "Canal",
    "Water spirits"
-  ]
+  ],
+  "audio": "fae3b54ce28d3adc"
  },
  {
   "slug": "chowbent-raffle",
@@ -67,7 +68,8 @@
    "Customs",
    "Atherton",
    "Victorian"
-  ]
+  ],
+  "audio": "fa673eca353a049d"
  },
  {
   "slug": "bradshaigh-painting",
@@ -103,7 +105,8 @@
    "Art",
    "Halls",
    "Haigh"
-  ]
+  ],
+  "audio": "fad93d2eaf1e838c"
  },
  {
   "slug": "life-before-the-nhs",
@@ -138,7 +141,8 @@
    "Health",
    "Victorian",
    "Wigan"
-  ]
+  ],
+  "audio": "faf84e16a3ea7b50"
  },
  {
   "slug": "brewery-town",
@@ -172,7 +176,8 @@
    "Food and drink",
    "Industry",
    "Wigan"
-  ]
+  ],
+  "audio": "fa0fa36273224efd"
  },
  {
   "slug": "john-atherton",
@@ -207,7 +212,8 @@
    "People",
    "Emigration",
    "Wigan"
-  ]
+  ],
+  "audio": "fa7cc4821dac342d"
  },
  {
   "slug": "wigan-hippodrome",
@@ -242,7 +248,8 @@
    "Theatre",
    "Entertainment",
    "Wigan"
-  ]
+  ],
+  "audio": "fabfa4e4effc284e"
  },
  {
   "slug": "alhambra-wrestlers",
@@ -277,7 +284,8 @@
    "Sport",
    "Wrestling",
    "Hindley"
-  ]
+  ],
+  "audio": "fa65c792cec3bf1a"
  },
  {
   "slug": "larkin-leigh",
@@ -313,7 +321,8 @@
    "People",
    "Writers",
    "Leigh"
-  ]
+  ],
+  "audio": "faf890df61883c22"
  },
  {
   "slug": "giants-hall-sports",
@@ -348,7 +357,8 @@
    "Mining",
    "Sport",
    "Standish"
-  ]
+  ],
+  "audio": "fae1554fff5a5486"
  },
  {
   "slug": "gouldings-haulage",
@@ -383,7 +393,8 @@
    "Industry",
    "Transport",
    "Cotton"
-  ]
+  ],
+  "audio": "fab5346a23ccb4e2"
  },
  {
   "slug": "visit-84-years-later",
@@ -418,7 +429,8 @@
    "People",
    "Emigration",
    "Family history"
-  ]
+  ],
+  "audio": "fa06748d373d54ae"
  },
  {
   "slug": "final-voyage-of-the-ss-browning",
@@ -490,6 +502,7 @@
    "At sea"
   ],
   "byPre": "Bill’s story: ",
-  "seoT": "Bill Owen, 16, and the sinking of the SS Browning"
+  "seoT": "Bill Owen, 16, and the sinking of the SS Browning",
+  "audio": "fa125e9f64d37cff"
  }
 ]

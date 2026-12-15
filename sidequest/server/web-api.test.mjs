@@ -1539,3 +1539,21 @@ test('widget feed: counts only, no names or emails', async () => {
   assert.equal(typeof r.j.members, 'number'); assert.equal(typeof r.j.waiting, 'number');
   assert.ok(!/@|example/.test(JSON.stringify(r.j)), 'no emails in the feed');
 });
+
+test('archive read-aloud audio: paying members and staff only, and iPhone range requests work', async () => {
+  const { env, call, signIn } = setup();
+  const boss = await signIn('boss@example.org'), joe = await signIn('joe@example.org');
+  const bytes = new Uint8Array(1000).map((_, i) => i % 256);
+  await env.DB.prepare("INSERT INTO files(id,owner,type,data,created_at) VALUES('fa0123456789abcd','arcaudio','audio/mpeg',?1,1)").bind(bytes.subarray(0, 600)).run();
+  await env.DB.prepare("INSERT INTO files(id,owner,type,data,created_at) VALUES('fa0123456789abcd.001','arcaudio','audio/mpeg',?1,1)").bind(bytes.subarray(600)).run();
+  const get = async (cookie, range) => handleApi(new Request(ORIGIN + '/api/file/fa0123456789abcd', { headers: { ...(cookie ? { cookie } : {}), ...(range ? { range } : {}) } }), env);
+  assert.equal((await get()).status, 404, 'not for visitors');
+  assert.equal((await get(joe)).status, 404, 'not for free members');
+  const full = await get(boss);
+  assert.equal(full.status, 200); assert.equal((await full.arrayBuffer()).byteLength, 1000, 'pieces are joined');
+  const part = await get(boss, 'bytes=0-1');
+  assert.equal(part.status, 206); assert.equal(part.headers.get('content-range'), 'bytes 0-1/1000');
+  assert.deepEqual([...new Uint8Array(await part.arrayBuffer())], [0, 1]);
+  const tail = await get(boss, 'bytes=990-');
+  assert.equal(tail.status, 206); assert.equal((await tail.arrayBuffer()).byteLength, 10);
+});

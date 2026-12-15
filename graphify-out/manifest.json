@@ -3060,9 +3060,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1797362249.604499,
-    "seen": 1797363027.5002267,
-    "ast_hash": "9ca604436e96e6cac1c01de721f3d635",
+    "mtime": 1797366617.8178077,
+    "seen": 1797367029.7499592,
+    "ast_hash": "6bb3317363321645b7919e2c8c4d0ef3",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -4218,15 +4218,15 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1797357945.4038637,
-    "seen": 1797360959.1239142,
-    "ast_hash": "9167ba4b43a58e2ccc41273ee9b6f4f3",
+    "mtime": 1797366585.2107813,
+    "seen": 1797367029.7418914,
+    "ast_hash": "9c8775679c6d31dfbf2ef91fcfd5c6da",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1797357954.9381425,
-    "seen": 1797360959.1239173,
-    "ast_hash": "73e961b2024c6c301e4816409a65dacb",
+    "mtime": 1797366593.3128705,
+    "seen": 1797367029.741894,
+    "ast_hash": "6e0b709f1d1580e42796ca26d64433fc",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
@@ -4236,9 +4236,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1797361880.8483822,
-    "seen": 1797362204.2558813,
-    "ast_hash": "8ee50e4f394e0f7dbb444ee1b1f9ba2c",
+    "mtime": 1797366695.9567869,
+    "seen": 1797367029.7420764,
+    "ast_hash": "94c27918b3f9d867d5c74f927fc80284",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -6408,9 +6408,9 @@
     "semantic_hash": ""
   },
   "sidequest/articles.json": {
-    "mtime": 1797362698.7622607,
-    "seen": 1797363027.486606,
-    "ast_hash": "e26af0cfc053298c02fe0eaa366b37b0",
+    "mtime": 1797366681.5408757,
+    "seen": 1797367029.7407475,
+    "ast_hash": "64e1507a5c27daf9181445f6fb1533df",
     "semantic_hash": ""
   },
   "sidequest/marketing/graphics/arc/alhambra-wrestlers.jpg": {
@@ -6831,6 +6831,18 @@
     "mtime": 1797333890.6249354,
     "seen": 1797335260.436526,
     "ast_hash": "f936e7ae6e48478231d27afcbb65ee78",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/archive-audio.mjs": {
+    "mtime": 1797366641.2808733,
+    "seen": 1797367029.7409022,
+    "ast_hash": "0182dfb9ea220a07886427f2e54b75cb",
+    "semantic_hash": ""
+  },
+  "sidequest/tests/tone.mp3": {
+    "mtime": 1797366695.9288766,
+    "seen": 1797367029.7627885,
+    "ast_hash": "822a25fd393c7def123e8906ce17b0bb",
     "semantic_hash": ""
   },
   "package-lock.json": {
