@@ -1,6 +1,7 @@
 // Renders a story video (9:16, 30 fps, with a soft music bed made here, no licensing needed).
 // Run: NODE_PATH=$(npm root -g) node story.js <story.json> <out.mp4>
-// story.json: { headline, ai: true|false, endH, voice?, endVo?, scenes: [{ img, line, pan?, say? }] }  (paths relative to story.json)
+// story.json: { headline, ai: true|false, endH, voice?, endVo?, hook?, endQ?, endF?, scenes: [{ img, line, pan?, say? }] }  (paths relative to story.json)
+// hook: a short first line shown big and spoken in the first 2-3 seconds. endQ: a question for the end card (to get comments), endF: the follow line.
 // voice: a Piper voice model (.onnx), or a number from voices.json ("voice": 3) to use that voice, so videos can
 // sound like different people. With a number, the credit line to put in the post caption is printed at the end.
 // A model path can carry a speaker after #, e.g. "en_GB-aru-medium.onnx#2". Each scene's line (or say, if the spoken text differs) is read aloud from
@@ -23,6 +24,7 @@ function music(secs, file) { // the same calm pad as the weekly Reels, a little 
   const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
   const S = JSON.parse(fs.readFileSync(spec, 'utf8')), base = path.dirname(path.resolve(spec));
   S.scenes = S.scenes.map(sc => ({ ...sc, img: 'file://' + path.resolve(base, sc.img) }));
+  if (S.hook) { const s0 = S.scenes[0]; S.scenes[0] = { ...s0, line: S.hook + ' ' + s0.line, say: S.hook + ' ' + (s0.say || s0.line) }; }
   const clips = []; // [{file, ms}] voice clip per scene, then the end card
   if (S.voice) {
     let model, spk = 0;
@@ -40,7 +42,8 @@ function music(secs, file) { // the same calm pad as the weekly Reels, a little 
       execFileSync(process.env.PIPER || 'piper', ['-m', model, '-s', String(spk), '-f', f], { input: text, stdio: ['pipe', 'ignore', 'ignore'] });
       return { file: f, ms: Math.round(1000 * parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString())) }; };
     S.scenes = S.scenes.map((sc, i) => { const c = say(sc.say || sc.line, i); clips.push(c); return { ...sc, vo: c.ms }; });
-    if (S.endVo) clips.push(say(S.endVo, 'end'));
+    if (S.hook) { const n0 = S.scenes[0].line.split(/\s+/).length, nh = S.hook.split(/\s+/).length; S.hookMs = Math.max(2200, Math.round(300 + S.scenes[0].vo * nh / n0) + 250); }
+    if (S.endVo) { const c = say(S.endVo, 'end'); clips.push(c); S.endVoMs = c.ms; }
   }
   await pg.addInitScript(s => { window.SPEC = s; }, S);
   await pg.goto('file://' + path.join(__dirname, 'story.html'));

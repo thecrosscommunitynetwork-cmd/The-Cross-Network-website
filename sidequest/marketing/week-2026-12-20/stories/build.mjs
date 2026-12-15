@@ -4,6 +4,7 @@
 // 3. This script enlarges the chosen pictures into img/, renders each video with ../../story/story.js
 //    (voice and narrator from ../../story/voices.json) into reels/, and writes queue.json.
 // Run: AIDIR=<folder> PIPER=<piper command> NODE_PATH=$(npm root -g) node build.mjs [s01 s02 …]
+// REUSE=1 instead of AIDIR re-renders from the pictures already in img/ (e.g. after changing the hook or end card).
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -11,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const STORY = path.join(HERE, '..', '..', 'story');
-const AIDIR = process.env.AIDIR;
+const AIDIR = process.env.AIDIR || (process.env.REUSE ? '-' : '');
 if (!AIDIR) { console.error('Set AIDIR to the folder of AI pictures.'); process.exit(1); }
 const spec = JSON.parse(fs.readFileSync(path.join(HERE, 'stories.json'), 'utf8'));
 const picksFile = path.join(HERE, 'picks.json');
@@ -48,12 +49,12 @@ for (const st of spec.stories) {
   const scenes = st.scenes.map((sc, i) => {
     const seed = (picks[st.id] || [])[i] || 1;
     const src = path.join(AIDIR, st.id, `${i + 1}-${seed}.png`), out = path.join(HERE, 'img', `${st.id}-${i + 1}.jpg`);
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-vf', 'scale=1080:1620:flags=lanczos', '-q:v', '3', out]);
+    if (!(process.env.REUSE && fs.existsSync(out))) execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-vf', 'scale=1080:1620:flags=lanczos', '-q:v', '3', out]);
     return { img: path.relative(HERE, out), line: sc.line, ...(sc.say ? { say: sc.say } : {}) };
   });
   const specFile = path.join(HERE, `${st.id}.json`);
   fs.writeFileSync(specFile, JSON.stringify({ headline: st.headline, ai: true, endH: 'Find it on the map.', voice: st.voice,
-    endVo: "Find it on the Magpye Map. It's free.", scenes }, null, 1));
+    hook: st.hook, endQ: st.endQ, endVo: st.endSay || "Find it on the Magpye Map. It's free.", scenes }, null, 1));
   const mp4 = path.join(HERE, 'reels', `${st.id}.mp4`);
   console.log(execFileSync('node', [path.join(STORY, 'story.js'), specFile, mp4], { encoding: 'utf8' }).trim().split('\n')[0]);
   fs.unlinkSync(specFile);

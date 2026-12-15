@@ -5670,15 +5670,15 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/story/story.js": {
-    "mtime": 1797157904.5910532,
-    "seen": 1797157910.5126717,
-    "ast_hash": "cb1ee1b8c096030c971e5e37b3b30bcf",
+    "mtime": 1797370270.082198,
+    "seen": 1797370450.4147196,
+    "ast_hash": "40595b8c9ec3cb8a5c0645692499d9c4",
     "semantic_hash": ""
   },
   "sidequest/marketing/story/story.html": {
-    "mtime": 1797156676.2030888,
-    "seen": 1797156982.036362,
-    "ast_hash": "d6eff3fd470e700e3834f4fa856913d0",
+    "mtime": 1797370270.0815778,
+    "seen": 1797370450.4220319,
+    "ast_hash": "2396d3073faf993c08cefaac64c53311",
     "semantic_hash": ""
   },
   "sidequest/marketing/story/get-voices.sh": {
@@ -6162,15 +6162,15 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/stories.json": {
-    "mtime": 1797182103.043022,
-    "seen": 1797182163.9111006,
-    "ast_hash": "32eec86e598a082f84505e92e501b674",
+    "mtime": 1797370282.5530753,
+    "seen": 1797370450.4153008,
+    "ast_hash": "75846954b02203734bbd45f081b87852",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/build.mjs": {
-    "mtime": 1797186057.3623717,
-    "seen": 1797186814.545182,
-    "ast_hash": "84c3527b95f890ae126026aac5c7bbfe",
+    "mtime": 1797370282.5536547,
+    "seen": 1797370450.415231,
+    "ast_hash": "2f17528e0081786bd090e73d15ff8824",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/gen2.py": {
@@ -6186,8 +6186,8 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/queue.json": {
-    "mtime": 1797186788.5598412,
-    "seen": 1797186814.5451868,
+    "mtime": 1797370408.5605783,
+    "seen": 1797370450.4152982,
     "ast_hash": "dbc96a6270455f2f2daea637a8d76d2a",
     "semantic_hash": ""
   },
@@ -6843,6 +6843,12 @@
     "mtime": 1797366695.9288766,
     "seen": 1797367029.7627885,
     "ast_hash": "822a25fd393c7def123e8906ce17b0bb",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-20/stories/x02.json": {
+    "mtime": 1797370431.1525795,
+    "seen": 1797370450.4153242,
+    "ast_hash": "ec51ea74bf76f137648ae8a18bb2e19e",
     "semantic_hash": ""
   },
   "package-lock.json": {

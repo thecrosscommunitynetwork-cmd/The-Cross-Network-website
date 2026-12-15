@@ -2,54 +2,238 @@
  "_about": "7 Christmas folklore story videos, 20-26 Dec 2026. Lines use only facts and legends from each place's page on themagpyemap.co.uk; legends are said as legends. Scenes are AI images (SD-Turbo), labelled AI content. voice = number in ../../story/voices.json.",
  "style": "cinematic oil painting, dark moody winter atmosphere, dramatic low light, muted earthy colours, northern england, highly detailed, no text",
  "stories": [
-  {"id":"x01","page":"wycoller-hall","voice":3,"tags":"folk","headline":"The phantom horseman of Wycoller",
-   "scenes":[
-    {"p":"a ruined stone tudor manor house in a lonely moorland hamlet, winter dusk","line":"Wycoller Hall is the ruin of a manor house from the 1500s.","say":"Wycoller Hall is the ruin of a manor house from the fifteen hundreds."},
-    {"p":"an ancient flat stone slab clapper bridge over a moorland stream, snow on the banks","line":"Its beck is crossed by old bridges, including an ancient clapper bridge of flat stone slabs."},
-    {"p":"a gloomy manor house on the moors at night, one candle in a window, victorian novel","line":"It's thought to have inspired Ferndean Manor in Charlotte Brontë's Jane Eyre."},
-    {"p":"a ghostly rider on a black horse galloping through a stone village in a storm at night, from far away","line":"Legend says a phantom horseman rides through the village on stormy nights,"},
-    {"p":"a dark ruined hall in driving rain at night, lightning over the moor","line":"to the hall, where long ago a squire is said to have killed his wife."}]},
-  {"id":"x02","page":"chester-cathedral","voice":4,"tags":"folk","headline":"The little stone devil of Chester",
-   "scenes":[
-    {"p":"a great red sandstone gothic cathedral in a medieval city on a frosty winter evening","line":"Chester Cathedral began as the abbey of St Werburgh, founded in 1092.","say":"Chester Cathedral began as the abbey of Saint Werburgh, founded in ten ninety two."},
-    {"p":"benedictine monks in black robes walking in a candlelit stone cloister in winter","line":"It keeps more of its monastic buildings than almost any other English cathedral."},
-    {"p":"looking up a tall gothic stone pillar in a dim cathedral nave, candlelight","line":"High up on a pillar in the nave is the Chester Imp, a small stone devil."},
-    {"p":"a medieval stonemason carving a small grotesque devil figure by candlelight","line":"Legend says the monks carved it to keep the Devil away."},
-    {"p":"a small grinning stone imp carving on a cathedral column, dramatic shadows","line":"Or that a real imp was turned to stone for spying on worshippers."}]},
-  {"id":"x03","page":"beeston-castle","voice":5,"tags":"folk","headline":"The lost treasure of Beeston Castle",
-   "scenes":[
-    {"p":"a ruined medieval castle on top of a steep sandstone crag above a wide plain at dawn, frost","line":"Beeston Castle stands on a sandstone crag rising 100 metres above the Cheshire Plain.","say":"Beeston Castle stands on a sandstone crag, rising a hundred metres above the Cheshire Plain."},
-    {"p":"a medieval king in a crown and dark cloak by torchlight in a castle courtyard, 1399, from behind","line":"Legend says King Richard II hid a great treasure here in 1399,","say":"Legend says King Richard the Second hid a great treasure here in thirteen ninety nine,"},
-    {"p":"a medieval king being led away by soldiers on horseback through snow","line":"before he was captured and lost his throne."},
-    {"p":"looking down a very deep dark stone castle well with a faint glint of gold far below","line":"It's said to lie at the bottom of the castle's deep well."},
-    {"p":"a lone figure with a lantern searching castle ruins at night, mist","line":"People have searched for it. Nothing has ever been found."}]},
-  {"id":"x04","page":"turton-tower","voice":6,"tags":"folk","headline":"The skulls that wouldn't leave",
-   "scenes":[
-    {"p":"a stone pele tower with timber framed wings on a hillside in winter, grey sky","line":"Turton Tower began as a stone pele tower in the 1400s, built for defence.","say":"Turton Tower began as a stone pele tower in the fourteen hundreds, built for defence."},
-    {"p":"a lonely stone farmhouse on the moors at night, snow and wind","line":"Two skulls were once kept at Timberbottom Farm nearby."},
-    {"p":"a dark farmhouse kitchen in chaos, pots fallen, candle flickering, a storm outside","line":"They were said to cause chaos whenever they were taken away."},
-    {"p":"two old skulls resting on a carved wooden shelf in a candlelit tudor room","line":"So they were brought to the Tower,"},
-    {"p":"a stone tower with lit windows on a winter night, mist on the moor","line":"where people say they are still kept today."}]},
-  {"id":"x05","page":"windermere","voice":7,"tags":"folk","headline":"The Crier of Claife",
-   "scenes":[
-    {"p":"a long misty lake among dark fells in winter twilight, lake district","line":"Windermere is the largest natural lake in England, about 11 miles long.","say":"Windermere is the largest natural lake in England, about eleven miles long."},
-    {"p":"a small wooden ferry boat moored at a stone jetty on a stormy lake at night, lantern","line":"Legend tells of the Crier of Claife,"},
-    {"p":"dark woods on a far lake shore in a storm, a faint ghostly light among the trees","line":"a ghost heard calling for the ferry across the lake on stormy nights."},
-    {"p":"a ferryman rowing a small boat across a rough dark lake at night with a lantern, from behind","line":"A ferryman went to answer the call."},
-    {"p":"an empty rowing boat drifting on a misty lake at dawn","line":"He was said to have come back speechless with terror."}]},
-  {"id":"x06","page":"muncaster-castle","voice":8,"tags":"folk","headline":"Tom Fool and the word tomfoolery",
-   "scenes":[
-    {"p":"a grand pink granite castle above a green valley with snowy mountains behind, winter","line":"Muncaster Castle has been the home of the Pennington family since the 1200s.","say":"Muncaster Castle has been the home of the Pennington family since the twelve hundreds."},
-    {"p":"a tudor great hall with a log fire and christmas candles","line":"It's said to be one of the most haunted castles in Britain."},
-    {"p":"a tudor jester in a motley costume with a belled hat in a candlelit castle hall, seen from far away","line":"Its most famous ghost is Tom Fool, a jester of the 1500s.","say":"Its most famous ghost is Tom Fool, a jester of the fifteen hundreds."},
-    {"p":"a jester's belled hat resting on an old wooden chair by a fire","line":"The word tomfoolery is said to come from him."},
-    {"p":"a castle on a hill above a snowy valley at night with lit windows","line":"Happy Christmas from The Magpye Map."}]},
-  {"id":"x07","page":"clitheroe-castle","voice":9,"tags":"folk","headline":"The Devil's boulder at Clitheroe",
-   "scenes":[
-    {"p":"a tiny square norman stone keep on a limestone rock above a small town, winter","line":"Clitheroe Castle's small stone keep dates from the late 1100s.","say":"Clitheroe Castle's small stone keep dates from the late eleven hundreds."},
-    {"p":"a medieval stone keep with a large ragged hole in its wall, grey winter sky","line":"There's a large hole in the keep's wall."},
-    {"p":"a long dark flat-topped hill under a stormy sky, pendle hill, lancashire","line":"Local legend blames the Devil,"},
-    {"p":"a huge boulder flying through a stormy sky towards a small castle, fiery light","line":"who is said to have thrown a boulder at the castle from Pendle Hill."},
-    {"p":"a small castle keep above a town at sunset with gardens, peaceful","line":"Today it has a museum and gardens."}]}
+  {
+   "id": "x01",
+   "page": "wycoller-hall",
+   "voice": 3,
+   "tags": "folk",
+   "headline": "The phantom horseman of Wycoller",
+   "scenes": [
+    {
+     "p": "a ruined stone tudor manor house in a lonely moorland hamlet, winter dusk",
+     "line": "Wycoller Hall is the ruin of a manor house from the 1500s.",
+     "say": "Wycoller Hall is the ruin of a manor house from the fifteen hundreds."
+    },
+    {
+     "p": "an ancient flat stone slab clapper bridge over a moorland stream, snow on the banks",
+     "line": "Its beck is crossed by old bridges, including an ancient clapper bridge of flat stone slabs."
+    },
+    {
+     "p": "a gloomy manor house on the moors at night, one candle in a window, victorian novel",
+     "line": "It's thought to have inspired Ferndean Manor in Charlotte Brontë's Jane Eyre."
+    },
+    {
+     "p": "a ghostly rider on a black horse galloping through a stone village in a storm at night, from far away",
+     "line": "Legend says a phantom horseman rides through the village on stormy nights,"
+    },
+    {
+     "p": "a dark ruined hall in driving rain at night, lightning over the moor",
+     "line": "to the hall, where long ago a squire is said to have killed his wife."
+    }
+   ],
+   "hook": "A ghost rider is said to cross this village on stormy nights.",
+   "endQ": "Have you been to Wycoller? Tell us below 👇",
+   "endSay": "Have you been to Wycoller? Tell us in the comments. And follow for more stories like this."
+  },
+  {
+   "id": "x02",
+   "page": "chester-cathedral",
+   "voice": 4,
+   "tags": "folk",
+   "headline": "The little stone devil of Chester",
+   "scenes": [
+    {
+     "p": "a great red sandstone gothic cathedral in a medieval city on a frosty winter evening",
+     "line": "Chester Cathedral began as the abbey of St Werburgh, founded in 1092.",
+     "say": "Chester Cathedral began as the abbey of Saint Werburgh, founded in ten ninety two."
+    },
+    {
+     "p": "benedictine monks in black robes walking in a candlelit stone cloister in winter",
+     "line": "It keeps more of its monastic buildings than almost any other English cathedral."
+    },
+    {
+     "p": "looking up a tall gothic stone pillar in a dim cathedral nave, candlelight",
+     "line": "High up on a pillar in the nave is the Chester Imp, a small stone devil."
+    },
+    {
+     "p": "a medieval stonemason carving a small grotesque devil figure by candlelight",
+     "line": "Legend says the monks carved it to keep the Devil away."
+    },
+    {
+     "p": "a small grinning stone imp carving on a cathedral column, dramatic shadows",
+     "line": "Or that a real imp was turned to stone for spying on worshippers."
+    }
+   ],
+   "hook": "There is a tiny stone devil hiding in Chester Cathedral.",
+   "endQ": "Have you been to Chester Cathedral? Tell us below 👇",
+   "endSay": "Have you been to Chester Cathedral? Tell us in the comments. And follow for more stories like this."
+  },
+  {
+   "id": "x03",
+   "page": "beeston-castle",
+   "voice": 5,
+   "tags": "folk",
+   "headline": "The lost treasure of Beeston Castle",
+   "scenes": [
+    {
+     "p": "a ruined medieval castle on top of a steep sandstone crag above a wide plain at dawn, frost",
+     "line": "Beeston Castle stands on a sandstone crag rising 100 metres above the Cheshire Plain.",
+     "say": "Beeston Castle stands on a sandstone crag, rising a hundred metres above the Cheshire Plain."
+    },
+    {
+     "p": "a medieval king in a crown and dark cloak by torchlight in a castle courtyard, 1399, from behind",
+     "line": "Legend says King Richard II hid a great treasure here in 1399,",
+     "say": "Legend says King Richard the Second hid a great treasure here in thirteen ninety nine,"
+    },
+    {
+     "p": "a medieval king being led away by soldiers on horseback through snow",
+     "line": "before he was captured and lost his throne."
+    },
+    {
+     "p": "looking down a very deep dark stone castle well with a faint glint of gold far below",
+     "line": "It's said to lie at the bottom of the castle's deep well."
+    },
+    {
+     "p": "a lone figure with a lantern searching castle ruins at night, mist",
+     "line": "People have searched for it. Nothing has ever been found."
+    }
+   ],
+   "hook": "A king's treasure is said to lie at the bottom of this well.",
+   "endQ": "Have you been to Beeston Castle? Tell us below 👇",
+   "endSay": "Have you been to Beeston Castle? Tell us in the comments. And follow for more stories like this."
+  },
+  {
+   "id": "x04",
+   "page": "turton-tower",
+   "voice": 6,
+   "tags": "folk",
+   "headline": "The skulls that wouldn't leave",
+   "scenes": [
+    {
+     "p": "a stone pele tower with timber framed wings on a hillside in winter, grey sky",
+     "line": "Turton Tower began as a stone pele tower in the 1400s, built for defence.",
+     "say": "Turton Tower began as a stone pele tower in the fourteen hundreds, built for defence."
+    },
+    {
+     "p": "a lonely stone farmhouse on the moors at night, snow and wind",
+     "line": "Two skulls were once kept at Timberbottom Farm nearby."
+    },
+    {
+     "p": "a dark farmhouse kitchen in chaos, pots fallen, candle flickering, a storm outside",
+     "line": "They were said to cause chaos whenever they were taken away."
+    },
+    {
+     "p": "two old skulls resting on a carved wooden shelf in a candlelit tudor room",
+     "line": "So they were brought to the Tower,"
+    },
+    {
+     "p": "a stone tower with lit windows on a winter night, mist on the moor",
+     "line": "where people say they are still kept today."
+    }
+   ],
+   "hook": "Two skulls that refused to leave.",
+   "endQ": "Have you been to Turton Tower? Tell us below 👇",
+   "endSay": "Have you been to Turton Tower? Tell us in the comments. And follow for more stories like this."
+  },
+  {
+   "id": "x05",
+   "page": "windermere",
+   "voice": 7,
+   "tags": "folk",
+   "headline": "The Crier of Claife",
+   "scenes": [
+    {
+     "p": "a long misty lake among dark fells in winter twilight, lake district",
+     "line": "Windermere is the largest natural lake in England, about 11 miles long.",
+     "say": "Windermere is the largest natural lake in England, about eleven miles long."
+    },
+    {
+     "p": "a small wooden ferry boat moored at a stone jetty on a stormy lake at night, lantern",
+     "line": "Legend tells of the Crier of Claife,"
+    },
+    {
+     "p": "dark woods on a far lake shore in a storm, a faint ghostly light among the trees",
+     "line": "a ghost heard calling for the ferry across the lake on stormy nights."
+    },
+    {
+     "p": "a ferryman rowing a small boat across a rough dark lake at night with a lantern, from behind",
+     "line": "A ferryman went to answer the call."
+    },
+    {
+     "p": "an empty rowing boat drifting on a misty lake at dawn",
+     "line": "He was said to have come back speechless with terror."
+    }
+   ],
+   "hook": "A ghost still calls for the ferry on Windermere.",
+   "endQ": "Have you been to Windermere? Tell us below 👇",
+   "endSay": "Have you been to Windermere? Tell us in the comments. And follow for more stories like this."
+  },
+  {
+   "id": "x06",
+   "page": "muncaster-castle",
+   "voice": 8,
+   "tags": "folk",
+   "headline": "Tom Fool and the word tomfoolery",
+   "scenes": [
+    {
+     "p": "a grand pink granite castle above a green valley with snowy mountains behind, winter",
+     "line": "Muncaster Castle has been the home of the Pennington family since the 1200s.",
+     "say": "Muncaster Castle has been the home of the Pennington family since the twelve hundreds."
+    },
+    {
+     "p": "a tudor great hall with a log fire and christmas candles",
+     "line": "It's said to be one of the most haunted castles in Britain."
+    },
+    {
+     "p": "a tudor jester in a motley costume with a belled hat in a candlelit castle hall, seen from far away",
+     "line": "Its most famous ghost is Tom Fool, a jester of the 1500s.",
+     "say": "Its most famous ghost is Tom Fool, a jester of the fifteen hundreds."
+    },
+    {
+     "p": "a jester's belled hat resting on an old wooden chair by a fire",
+     "line": "The word tomfoolery is said to come from him."
+    },
+    {
+     "p": "a castle on a hill above a snowy valley at night with lit windows",
+     "line": "Happy Christmas from The Magpye Map."
+    }
+   ],
+   "hook": "This castle may have given us the word tomfoolery.",
+   "endQ": "Have you been to Muncaster Castle? Tell us below 👇",
+   "endSay": "Have you been to Muncaster Castle? Tell us in the comments. And follow for more stories like this."
+  },
+  {
+   "id": "x07",
+   "page": "clitheroe-castle",
+   "voice": 9,
+   "tags": "folk",
+   "headline": "The Devil's boulder at Clitheroe",
+   "scenes": [
+    {
+     "p": "a tiny square norman stone keep on a limestone rock above a small town, winter",
+     "line": "Clitheroe Castle's small stone keep dates from the late 1100s.",
+     "say": "Clitheroe Castle's small stone keep dates from the late eleven hundreds."
+    },
+    {
+     "p": "a medieval stone keep with a large ragged hole in its wall, grey winter sky",
+     "line": "There's a large hole in the keep's wall."
+    },
+    {
+     "p": "a long dark flat-topped hill under a stormy sky, pendle hill, lancashire",
+     "line": "Local legend blames the Devil,"
+    },
+    {
+     "p": "a huge boulder flying through a stormy sky towards a small castle, fiery light",
+     "line": "who is said to have thrown a boulder at the castle from Pendle Hill."
+    },
+    {
+     "p": "a small castle keep above a town at sunset with gardens, peaceful",
+     "line": "Today it has a museum and gardens."
+    }
+   ],
+   "hook": "The Devil threw a boulder at this castle. Or so they say.",
+   "endQ": "Have you been to Clitheroe Castle? Tell us below 👇",
+   "endSay": "Have you been to Clitheroe Castle? Tell us in the comments. And follow for more stories like this."
+  }
  ]
 }
