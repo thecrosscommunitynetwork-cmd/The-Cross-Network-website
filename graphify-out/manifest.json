@@ -3060,9 +3060,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1797374044.7207944,
-    "seen": 1797374942.6853204,
-    "ast_hash": "c748dbd7c0218adaef79481990cec5ac",
+    "mtime": 1797376761.8204653,
+    "seen": 1797377099.672645,
+    "ast_hash": "24a9cc6092d19af61775f3103fc1e0c6",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -6408,9 +6408,9 @@
     "semantic_hash": ""
   },
   "sidequest/articles.json": {
-    "mtime": 1797366681.5408757,
-    "seen": 1797367029.7407475,
-    "ast_hash": "64e1507a5c27daf9181445f6fb1533df",
+    "mtime": 1797376386.5905375,
+    "seen": 1797377099.6630177,
+    "ast_hash": "6eb71e1255b006f887b7dfccbad74864",
     "semantic_hash": ""
   },
   "sidequest/marketing/graphics/arc/alhambra-wrestlers.jpg": {
@@ -6987,6 +6987,42 @@
     "mtime": 1797371004.7846136,
     "seen": 1797374942.6875281,
     "ast_hash": "a19e8bd28c77b92420679503164f4403",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/feature-bill-owen/story.json": {
+    "mtime": 1797376412.749346,
+    "seen": 1797377099.6632168,
+    "ast_hash": "11ee22d5b520addcdf9ac172959ff43b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/feature-bill-owen/upload.mjs": {
+    "mtime": 1797376723.0617988,
+    "seen": 1797377099.6632192,
+    "ast_hash": "1faedff1cc9d7cd2c01f851af7b2159d",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/feature-bill-owen/week-2026-12-13/queue.json": {
+    "mtime": 1797376753.3390875,
+    "seen": 1797377099.6632216,
+    "ast_hash": "2a16f7e94b0be2645f1eeaa67d76eb60",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/feature-bill-owen/bill-owen-cover.jpg": {
+    "mtime": 1797376699.8451128,
+    "seen": 1797377099.6739163,
+    "ast_hash": "179face1b8252c427106fea5534a061f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/feature-bill-owen/ss-browning.jpg": {
+    "mtime": 1797376412.7477372,
+    "seen": 1797377099.6739187,
+    "ast_hash": "fbecced2df30bbae40517104e89b9ae1",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/ss-browning.jpg": {
+    "mtime": 1797376386.5636308,
+    "seen": 1797377099.6742303,
+    "ast_hash": "fbecced2df30bbae40517104e89b9ae1",
     "semantic_hash": ""
   },
   "package-lock.json": {

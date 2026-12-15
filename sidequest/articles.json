@@ -493,7 +493,7 @@
    "And that is a piece of history worth preserving for future generations.",
    "Written in memory of William Norman Owen, Bill Owen, and in recognition of the Merchant Navy seamen who risked their lives keeping Britain and its Allies supplied during the Second World War."
   ],
-  "by": "Bill Owen (1926–2010), shared by his son S Owen, with permission",
+  "by": "the family of Bill Owen (15/12/2026)",
   "src": [],
   "tags": [
    "Second World War",
@@ -501,8 +501,16 @@
    "HMS Fluellen",
    "At sea"
   ],
-  "byPre": "Bill’s story: ",
+  "byPre": "Story courtesy of ",
   "seoT": "Bill Owen, 16, and the sinking of the SS Browning",
-  "audio": "fa125e9f64d37cff"
+  "audio": "fa125e9f64d37cff",
+  "img": {
+   "src": "/img/arc/ss-browning.jpg",
+   "alt": "Black-and-white photograph of the steam merchant ship SS Browning at sea, smoke rising from her funnel.",
+   "cap": "The SS Browning, the Lamport & Holt cargo ship Bill Owen joined at Birkenhead in 1942.",
+   "credit": "Picture courtesy of uboat.net",
+   "link": "https://uboat.net/"
+  },
+  "feat": true
  }
 ]
