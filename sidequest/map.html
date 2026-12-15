@@ -110,7 +110,7 @@ nav.tabs a[aria-current=page]{color:var(--acc)}
 .rxreq{border-top:1px solid var(--line);padding:10px 0}.rxreq>p{margin:0 0 6px}.rxv{display:grid;grid-template-columns:72px 1fr;gap:10px;padding:8px;border-radius:12px;background:var(--bg);margin:6px 0}.rxv img{width:72px;height:72px;object-fit:cover;border-radius:10px}.rxv .noimg{width:72px;height:72px;border-radius:10px;display:grid;place-items:center;font-size:28px;background:var(--card,#fff)}.rxv b{display:block;font-size:16px}.rxv .socbar{margin:6px 0 0}
 .socperf{margin:10px 0;padding:8px 12px;border-radius:12px;background:var(--bg)}.socperf summary{cursor:pointer;font-weight:800}.socperf h5{margin:10px 0 4px;font-size:15px}.socperf ul{margin:4px 0;padding-left:20px}.spgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}.spgrid div{background:var(--card,#fff);border-radius:10px;padding:8px 10px}.spgrid b{display:block;font-size:20px}.sptags span{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:999px;background:var(--card,#fff);font-size:14px}
 .socnote{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.socnote .note{margin-left:auto;white-space:nowrap}#socCard{min-width:0;overflow-wrap:anywhere}
-.socp{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.socp.done{opacity:.75}.socph{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.socp{border:1px solid var(--line);border-left:8px solid #00897b;border-radius:14px;padding:12px;margin:10px 0}.socp.tc{border-left-color:#5e35b1;background:#f6f2fd}.brandb{display:inline-block;border-radius:99px;padding:3px 11px;font-size:13px;font-weight:800;letter-spacing:.05em;color:#fff;background:#00897b;white-space:nowrap}.brandb.tc{background:#5e35b1}.sockey{font-size:15px;line-height:2}.socrv{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.socrv .socp{margin:0}.socmedia video,.socmedia img{width:100%;max-height:440px;object-fit:contain;background:#111;border-radius:10px;display:block;margin-top:8px}.socpick{display:flex;flex-direction:column;gap:6px;margin-top:8px}.socpick label{display:flex;align-items:center;gap:10px;min-height:44px;border:2px solid var(--line);border-radius:12px;padding:6px 12px;font-weight:700;cursor:pointer}.socpick input{width:22px;height:22px;margin:0;accent-color:#222}.socpick label:has(input:checked){border-color:#222;background:#f1f1f1}.socpick .fl:has(input:checked){border-color:#c8102e;background:#fdecee}.socfn{width:100%;margin-top:6px;min-height:44px;font:inherit}.socdone{margin-top:12px}.socdone>summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}.socflag{color:#c8102e;font-weight:700}.socflt{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}.socflt button{min-height:44px;border-radius:99px;border:2px solid var(--line);background:#fff;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.socflt button[aria-pressed=true]{border-color:#222;background:#222;color:#fff}.socp.done{opacity:.75}.socph{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .socph input[type=datetime-local]{min-height:40px;max-width:230px}.socth{display:flex;gap:6px;margin:8px 0;overflow-x:auto}.socth img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
 .socp textarea{width:100%;min-height:84px;font:inherit;font-size:15px}.socp .g2{gap:10px}.socst{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:15px}
 .socp label.tick{display:inline-flex;align-items:center;gap:6px}.socp label.tick input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--acc)}.pjt.red{color:#c8102e}.pjt.amber{color:#b46d00}.pjt.green{color:#237a3c}
@@ -342,7 +342,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 .gl:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.gl-red{background:#b3261e}.gl-green{background:#2e7d32}.gl-blue{background:#1f5fae}.gl-teal{background:#00796b}.gl-amber{background:#a15c00}.gl-purple{background:#5e35b1}.gl-slate{background:#455a64}
 .secjump{position:sticky;top:0;z-index:5;flex-wrap:nowrap!important;display:flex;gap:6px;overflow-x:auto;padding:8px 2px;margin:0 0 10px;background:var(--bg,#f6f5f2);border-bottom:1px solid var(--line);scrollbar-width:thin}
 .secjump a{flex:none;white-space:nowrap;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center;border-radius:99px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);text-decoration:none;font-size:14px}.secjump .note{flex:none;align-self:center}.secjump .btn{flex:none}
-.arch4{font-size:19px;margin:18px 0 6px}.tccnpill{background:#5e35b1;color:#fff;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;letter-spacing:.04em}.needl li{position:relative}.needl li a{padding-right:46px}.needx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);cursor:pointer;font-size:15px}
+.arch4{font-size:19px;margin:18px 0 6px}.needl li{position:relative}.needl li a{padding-right:46px}.needx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);cursor:pointer;font-size:15px}
 .needl .nnew a{border-left-color:#1f5fae}.needclr{margin:10px 0 0}
 .needpop{position:fixed;top:64px;right:10px;z-index:60;width:min(380px,calc(100vw - 20px));max-height:calc(100vh - 90px);overflow:auto;background:var(--card,#fff);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.25);padding:14px}
 .needpop h2{font-size:18px;margin:0 0 10px;display:flex;align-items:center;gap:8px}.needn{background:#b3261e;color:#fff;border-radius:99px;padding:1px 9px;font-size:14px}
@@ -605,8 +605,14 @@ body.guest #pts{display:none}
     <div id="socNotes"></div>
     <details class="socperf" id="socPerfBox" open><summary>📊 How it’s going <span class="note" id="socPerfWk"></span></summary><div id="socPerf"><p class="note">The first results appear after the weekly routine runs on Sunday.</p></div></details>
     <p class="socbar"><label>Week <select id="socWeek"></select></label> <span id="socState" class="note"></span></p>
-    <div id="socList"></div>
-    <p class="socbar"><button class="btn" id="socApprove" type="button">✅ Approve this week</button> <button class="btn ghost" id="socPause" type="button">⏸ Pause this week</button> <span class="note" id="socMsg"></span></p>
+    <p class="sockey">Both go to The Cross Community Network page. <span class="brandb mm">🗺️ MAGPYE MAP</span> = map posts &nbsp; <span class="brandb tc">✚ THE CROSS NETWORK</span> = TCCN services adverts</p>
+    <div class="socflt" id="socFlt" role="group" aria-label="Show posts for"></div>
+    <p class="note">Watch each one, tick <b>✅ OK to post</b> or <b>🚩 Needs re-doing</b>, then press <b>OKAY</b> at the bottom.</p>
+    <div id="socList" class="socrv"></div>
+    <p class="socbar"><button class="btn" id="socOk" type="button">👍 OKAY: send my choices</button> <span class="note" id="socMsg" aria-live="polite"></span></p>
+    <details class="socdone" id="socDoneBox"><summary>Already decided <span class="note" id="socDoneN"></span></summary>
+      <p class="socbar"><button class="btn sm" id="socApprove" type="button">✅ Approve all the rest</button> <button class="btn sm ghost" id="socPause" type="button">⏸ Pause this week</button></p>
+      <div id="socDone"></div></details>
     <h4 class="smh">📷 Your own photo or video post <span class="note">pick a photo or video, then choose when it goes out</span></h4>
     <p class="note">Photos become a picture post sized for Instagram and Facebook. A video becomes a Reel, up to 1 minute. Only add footage you're happy to share publicly, with no children who can be identified and no car number plates.</p>
     <p class="socbar"><label class="btn" for="smFile">➕ Choose photos or a video</label><input id="smFile" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm" multiple class="vh"> <span class="note" id="smMsg"></span></p>
@@ -3729,9 +3735,10 @@ ctAll();
 
 // ---- weekly social posts: the team approves a week of Instagram and Facebook posts here, then the site posts each one on
 // time (see /api/social/tick on the server). Notices of what went out, or failed, appear at the top of the card.
-let spost={},snote={},sperf={},socWk='',socSeen=0;
+let spost={},snote={},sperf={},socWk='',socSeen=0,socBrand='all',socPick={},socFN={};
+const isTc=p=>p.brand==='tccn';
 // weeks with posts not yet approved that can still go out (the server posts up to 12 hours late)
-function socWaiting(){const now=Date.now();return [...new Set(Object.values(spost).filter(p=>p.week&&!p.ok&&!socBusy(p)&&+p.when>now-12*3600e3).map(p=>p.week))].sort()}
+function socWaiting(){const now=Date.now();return [...new Set(Object.values(spost).filter(p=>p.week&&!p.ok&&!p.flag&&!socBusy(p)&&+p.when>now-12*3600e3).map(p=>p.week))].sort()}
 function goSoc(){const w=socWaiting()[0];if(w&&w!==socWk){socWk=w;renderSoc(true)}const c=$('socCard');if(!c)return;
   for(let d=c.parentElement;d;d=d.parentElement)if(d.tagName==='DETAILS')d.open=true;
   c.scrollIntoView({behavior:'smooth',block:'start'});c.classList.add('socflash');setTimeout(()=>c.classList.remove('socflash'),2400)}
@@ -3828,20 +3835,37 @@ function renderSoc(force){const box=$('socList');if(!box)return;cmdTry(renderCmd
   const all=Object.values(spost),weeks=[...new Set(all.map(p=>p.week).filter(Boolean))].sort();
   if(!weeks.includes(socWk)){const now=Date.now(),open=weeks.find(w=>all.some(p=>p.week===w&&p.when>now-864e5));socWk=open||weeks[weeks.length-1]||''}
   $('socWeek').innerHTML=weeks.map(w=>'<option'+(w===socWk?' selected':'')+'>'+esc(w)+'</option>').join('')||'<option>none yet</option>';
-  const list=all.filter(p=>p.week===socWk).sort((a,b)=>a.when-b.when),ok=list.filter(p=>p.ok).length;
-  $('socState').textContent=!list.length?'No posts planned yet.':ok===list.length?'✅ Approved: '+list.length+' posts go out on their own.':ok?'⚠️ '+ok+' of '+list.length+' approved.':'Not approved yet: nothing goes out until you approve.';
+  const list=all.filter(p=>p.week===socWk).sort((a,b)=>a.when-b.when),ok=list.filter(p=>p.ok).length,nTc=list.filter(isTc).length;
+  $('socFlt').innerHTML=[['all','All ('+list.length+')'],['mm','🗺️ Magpye Map ('+(list.length-nTc)+')'],['tc','✚ The Cross Network ('+nTc+')']].map(([k,t])=>'<button type="button" data-socb="'+k+'" aria-pressed="'+(socBrand===k)+'">'+t+'</button>').join('');
+  const shown=list.filter(p=>socBrand==='all'||(socBrand==='tc')===isTc(p));
+  const nFl=list.filter(p=>p.flag&&!p.ok).length,nTo=list.filter(p=>!p.ok&&!p.flag&&!socBusy(p)).length;
+  $('socState').textContent=!list.length?'No posts planned yet.':ok===list.length?'✅ Approved: '+list.length+' posts go out on their own.':(nTo?'👀 '+nTo+' to check. ':'')+(ok?'✅ '+ok+' approved. ':'')+(nFl?'🚩 '+nFl+' flagged for re-doing. ':'')+(!ok&&!nFl?'Nothing goes out until you say OK.':'');
   $('socApprove').disabled=$('socPause').disabled=!list.length;
-  box.innerHTML=list.map(p=>{const busy=socBusy(p),dis=busy?' disabled':'',imgs=p.kind==='reel'?[p.cover].filter(Boolean):(p.images||[]);
-    return '<div class="socp'+(busy?' done':'')+'" data-sp="'+esc(p.id)+'"><div class="socph"><b>'+(p.kind==='reel'?'🎬 Reel':'🖼️ Post')+'</b> <input type="datetime-local" data-sf="when" value="'+socLocal(p.when)+'"'+dis+' aria-label="Date and time"> '+(p.brand==='tccn'?'<span class="tccnpill">TCCN</span> ':'')+'<span>'+esc(p.title||'')+'</span>'+(p.site?' <a class="note" href="'+esc(p.site)+'" target="_blank" rel="noopener">'+esc(p.site.replace(/^https:\/\//,''))+'</a>':'')
+  const todo=shown.filter(p=>!p.ok&&!p.flag&&!socBusy(p)),done=shown.filter(p=>!todo.includes(p));
+  box.innerHTML=todo.map(p=>{const pk=socPick[p.id]||'',img=p.kind==='reel'?'':(p.images||[]).map(u=>'<img src="'+esc(u)+'" alt="" loading="lazy">').join('');
+    return '<div class="socp'+(isTc(p)?' tc':'')+'" data-sp="'+esc(p.id)+'"><div class="socph">'+(isTc(p)?'<span class="brandb tc">✚ THE CROSS NETWORK</span>':'<span class="brandb mm">🗺️ MAGPYE MAP</span>')+' <b>'+(p.kind==='reel'?'🎬 Video':'🖼️ Picture')+'</b> <span class="note">'+esc(socWhen(p.when))+'</span></div>'
+      +'<div class="socmedia">'+(p.kind==='reel'&&p.video?'<video controls playsinline preload="none" src="'+esc(p.video)+'"'+(p.cover?' poster="'+esc(p.cover)+'"':'')+' aria-label="'+esc(p.title||'Video')+'"></video>':img)+'</div>'
+      +'<div class="socpick" role="radiogroup" aria-label="Decision for '+esc(p.title||'this post')+'"><label><input type="radio" name="pk-'+esc(p.id)+'" value="ok" data-pick'+(pk==='ok'?' checked':'')+'> ✅ OK to post</label>'
+      +'<label class="fl"><input type="radio" name="pk-'+esc(p.id)+'" value="flag" data-pick'+(pk==='flag'?' checked':'')+'> 🚩 Needs re-doing</label></div>'
+      +(pk==='flag'?'<input class="socfn" data-fnote placeholder="What should change? (optional)" value="'+esc(socFN[p.id]||'')+'" aria-label="What should change">':'')+'</div>'}).join('')||'<p class="note">Nothing waiting for you to check this week. 👍</p>';
+  $('socOk').disabled=!todo.length;$('socDoneN').textContent='('+done.length+')';
+  $('socDone').innerHTML=done.map(p=>{const busy=socBusy(p),dis=busy?' disabled':'',imgs=p.kind==='reel'?[p.cover].filter(Boolean):(p.images||[]);
+    return '<div class="socp'+(isTc(p)?' tc':'')+(busy?' done':'')+'" data-sp="'+esc(p.id)+'"><div class="socph"><b>'+(p.kind==='reel'?'🎬 Reel':'🖼️ Post')+'</b> <input type="datetime-local" data-sf="when" value="'+socLocal(p.when)+'"'+dis+' aria-label="Date and time"> '+(isTc(p)?'<span class="brandb tc">✚ THE CROSS NETWORK</span> ':'<span class="brandb mm">🗺️ MAGPYE MAP</span> ')+'<span>'+esc(p.title||'')+'</span>'+(p.site?' <a class="note" href="'+esc(p.site)+'" target="_blank" rel="noopener">'+esc(p.site.replace(/^https:\/\//,''))+'</a>':'')
       +' <label class="tick"><input type="checkbox" data-sf="ig"'+((p.on||{}).ig!==false?' checked':'')+dis+'> Instagram</label> <label class="tick"><input type="checkbox" data-sf="fb"'+((p.on||{}).fb!==false?' checked':'')+dis+'> Facebook</label>'
-      +(busy?'':' <button class="btn sm ghost" type="button" data-socdel>Remove</button>')+'</div>'
+      +(busy?'':' <button class="btn sm ghost" type="button" data-socback>Put back to check</button> <button class="btn sm ghost" type="button" data-socdel>Remove</button>')+'</div>'+(p.flag&&!p.ok?'<p class="socflag">🚩 Flagged for re-doing'+(p.flag.note?': '+esc(p.flag.note):'')+'</p>':'')
       +(imgs.length?'<div class="socth">'+imgs.map(u=>'<img src="'+esc(u)+'" alt="" loading="lazy">').join('')+(p.kind==='reel'&&p.video?' <a class="note" href="'+esc(p.video)+'" target="_blank" rel="noopener">▶ Watch the video</a>':'')+'</div>':'')
       +'<div class="g2"><label>Instagram caption<textarea data-sf="igt"'+dis+'>'+esc(p.ig||'')+'</textarea></label><label>Facebook caption<textarea data-sf="fbt"'+dis+'>'+esc(p.fb||'')+'</textarea></label></div>'
       +'<div class="socst">'+(socMaking(p)?(p.make.err?'🔴 The Reel couldn’t be made: '+esc(p.make.err):'🎬 Being made into a Reel. Ready within about an hour.'):socSt(p,'ig')+socSt(p,'fb')+(p.kind==='reel'&&(p.res||{}).yt?socSt(p,'yt'):''))+'</div></div>'}).join('')}
 async function socSave(id,ch){const p=spost[id];if(!p)return;const d=Object.assign({},p,ch);delete d.id;
   try{await db.doc('spost/'+id).set(d);spost[id]=Object.assign({id},d);$('socMsg').textContent='Saved'}catch(e){$('socMsg').textContent='Couldn’t save. Please try again.'}}
-async function socAll(ok){const list=Object.values(spost).filter(p=>p.week===socWk&&!socBusy(p));if(!list.length)return;
-  if(ok&&!confirm('Approve '+list.length+' posts for '+socWk+'? Each one will be posted on its own at its time, to The Cross Community Network on Instagram and Facebook.'))return;
+async function socSubmit(){const ids=Object.keys(socPick).filter(id=>spost[id]&&!spost[id].ok&&!spost[id].flag);
+  if(!ids.length){$('socMsg').textContent='Tick ✅ OK or 🚩 Needs re-doing under at least one post first.';return}
+  $('socMsg').textContent='Sending…';let nOk=0,nFl=0;
+  for(const id of ids){if(socPick[id]==='ok'){await socSave(id,{ok:true,okAt:Date.now(),okBy:uid||'',flag:null});nOk++}
+    else{await socSave(id,{ok:false,flag:{at:Date.now(),by:uid||'',note:(socFN[id]||'').trim()}});nFl++}delete socPick[id];delete socFN[id]}
+  renderSoc(true);$('socMsg').textContent='Done: '+nOk+' will be posted at their times'+(nFl?', '+nFl+' sent back to be re-done':'')+'.'}
+async function socAll(ok){const list=Object.values(spost).filter(p=>p.week===socWk&&!socBusy(p)&&!(ok&&p.flag));if(!list.length)return;
+  const nT=list.filter(isTc).length;if(ok&&!confirm('Approve '+list.length+' posts for '+socWk+' ('+(list.length-nT)+' Magpye Map, '+nT+' The Cross Network)? Each one will be posted on its own at its time, to The Cross Community Network on Instagram and Facebook.'))return;
   $('socMsg').textContent='Saving…';
   for(const p of list)await socSave(p.id,{ok:!!ok,okAt:Date.now(),okBy:uid||''});
   $('socMsg').textContent=ok?'Approved. Each post goes out at its time.':'Paused. Nothing more from this week will be posted.';renderSoc(true)}
@@ -3924,13 +3948,19 @@ if($('socCard')){
   $('smList').addEventListener('click',e=>{if(!e.target.hasAttribute('data-smdel'))return;const id=e.target.closest('[data-sm]').dataset.sm;
     if(!confirm('Remove this from your photos and footage? Posts already made with it keep it.'))return;db.doc('smedia/'+id).delete().then(()=>{delete smedia[id];renderSm()}).catch(()=>{$('smMsg').textContent='Couldn’t remove it.'})});
   $('socWeek').addEventListener('change',e=>{socWk=e.target.value;renderSoc(true)});
+  $('socFlt').addEventListener('click',e=>{const b=e.target.closest('[data-socb]');if(b){socBrand=b.dataset.socb;renderSoc(true)}});
   $('socApprove').addEventListener('click',()=>socAll(true));$('socPause').addEventListener('click',()=>socAll(false));
   $('socNotes').addEventListener('click',e=>{if(e.target.id!=='socSeenBtn')return;socSeen=Date.now();try{localStorage.setItem('mm-socseen',String(socSeen))}catch(x){}renderSoc(true)});
-  $('socList').addEventListener('change',e=>{const f=e.target.dataset.sf,row=e.target.closest('[data-sp]');if(!f||!row)return;const id=row.dataset.sp,p=spost[id];if(!p)return;
+  $('socDone').addEventListener('change',e=>{const f=e.target.dataset.sf,row=e.target.closest('[data-sp]');if(!f||!row)return;const id=row.dataset.sp,p=spost[id];if(!p)return;
     if(f==='when'){const t=new Date(e.target.value).getTime();if(t>0)socSave(id,{when:t})}
     else if(f==='ig'||f==='fb')socSave(id,{on:Object.assign({ig:true,fb:true},p.on||{},{[f]:e.target.checked})});
     else socSave(id,{[f==='igt'?'ig':'fb']:e.target.value.slice(0,f==='igt'?2200:5000)})});
-  $('socList').addEventListener('click',e=>{if(!e.target.hasAttribute('data-socdel'))return;const id=e.target.closest('[data-sp]').dataset.sp;
+  $('socList').addEventListener('change',e=>{const row=e.target.closest('[data-sp]');if(!row)return;const id=row.dataset.sp;
+    if(e.target.hasAttribute('data-pick')){socPick[id]=e.target.value;renderSoc(true);if(e.target.value==='flag'){const n=document.querySelector('[data-sp="'+id+'"] [data-fnote]');if(n)n.focus()}}});
+  $('socList').addEventListener('input',e=>{if(!e.target.hasAttribute('data-fnote'))return;socFN[e.target.closest('[data-sp]').dataset.sp]=e.target.value.slice(0,300)});
+  $('socOk').addEventListener('click',socSubmit);
+  $('socDone').addEventListener('click',e=>{if(e.target.hasAttribute('data-socback')){socSave(e.target.closest('[data-sp]').dataset.sp,{ok:false,flag:null}).then(()=>renderSoc(true));return}
+    if(!e.target.hasAttribute('data-socdel'))return;const id=e.target.closest('[data-sp]').dataset.sp;
     if(!confirm('Remove this post from the week?'))return;db.doc('spost/'+id).delete().then(()=>{delete spost[id];renderSoc(true)}).catch(()=>{$('socMsg').textContent='Couldn’t remove it.'})});
 }
 

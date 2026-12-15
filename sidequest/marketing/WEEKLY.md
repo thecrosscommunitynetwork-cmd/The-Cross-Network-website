@@ -65,6 +65,11 @@ Network** (id `420313497842997`). These ids are fixed in the server code and nev
    and carries a title, description, the TCCN web address, YouTube Shorts details and service hashtags; the same
    details are written into the video file. Hashtags are hand-picked popular ones (no free live-trend tool), so swap
    out any that bring no reach.
+7c. **Flagged posts.** In the admin box Steve watches each post and ticks ✅ OK to post (it is approved and goes out at
+   its time) or 🚩 Needs re-doing, then presses OKAY. The hourly job runs `node flagged.mjs list`, re-makes each flagged
+   post (new pictures, wording, voice or music as his note asks; TCCN ones via `tccn-ads/`, Magpye story videos via that
+   week's `stories/` scripts, uploaded under a new file id), then `node flagged.mjs done <id> fields.json` with the new
+   `video`/`cover`/`images`/`ig`/`fb`. That puts it back in the box, unapproved, for Steve to check again.
 8. **Search check (SEO, AEO, GEO).** Check the live pages' titles, descriptions, structured data, sitemap and
    `robots.txt`, that the pages answer common questions plainly (for AI answers and search snippets), and that the
    places named in the posts have their own pages. Fix small problems in the code; list anything bigger in the

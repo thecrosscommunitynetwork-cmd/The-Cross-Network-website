@@ -341,7 +341,7 @@ try {
         const F = 'https://themagpyemap.co.uk/api/file/', t = Date.now() + 864e5;
         const put = (p, d) => fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p, d }) });
         await put('spost/w1a', { week: '2099-W01', when: t, kind: 'post', title: 'Test picture post', ig: 'IG words', fb: 'FB words', images: [F + 'fimg01'], on: { ig: true, fb: true } });
-        await put('spost/w1b', { week: '2099-W01', when: t + 3600e3, kind: 'reel', title: 'Test reel', ig: 'Reel words', fb: 'Reel fb', video: F + 'fvid01', cover: F + 'fimg02', on: { ig: true, fb: true } });
+        await put('spost/w1b', { week: '2099-W01', when: t + 3600e3, kind: 'reel', title: 'Test reel', ig: 'Reel words', fb: 'Reel fb', video: F + 'fvid01', cover: F + 'fimg02', brand: 'tccn', site: 'https://thecrossnetwork.co.uk/', on: { ig: true, fb: true } });
         await put('snote/w0-ig', { t: Date.now(), plat: 'ig', ok: true, title: 'Earlier post', msg: 'Posted on Instagram', link: 'https://www.instagram.com/p/x/' });
         await put('sperf/2099-W00', { week: '2099-W00', reels: { n: 10, eng: 900, reach: 5000, visits: 40 }, photos: { n: 18, eng: 540, reach: 3000, visits: 12 }, signups: 7, visits: 52, top: [{ title: 'Haigh tunnel', kind: 'reel', eng: 300 }], words: ['canal'], tags: ['#LocalHistory'], feedback: ['People shared memories of the pier'], change: ['More canal Reels'] });
       });
@@ -391,7 +391,7 @@ try {
       const quokka = await a.evaluateHandle(() => [...document.querySelectorAll('#dupList .dupp')].find(x => x.textContent.includes('Quokka')));
       await (await quokka.$('[data-dupdel]')).click(); await (await quokka.$('[data-dupdel]')).click(); await a.waitForTimeout(1500);
       log('dupes-delete-one', !(await a.textContent('#dupList')).includes('Quokka Test Cross'));
-      log('social-card-shows-week', (await a.$$('#socList .socp')).length === 2 && /Not approved/.test(await a.textContent('#socState')) && /thecrosscommunitynetwork/.test(await a.textContent('#socCard')));
+      log('social-card-shows-week', (await a.$$('#socList .socp')).length === 2 && /2 to check/.test(await a.textContent('#socState')) && /thecrosscommunitynetwork/.test(await a.textContent('#socCard')));
       {
         const secs = await a.$$eval('#v-admin .asec .asect', b => b.map(x => x.textContent.trim()));
         await a.click('#v-admin .asec:nth-of-type(2) .asect'); await a.waitForTimeout(200);
@@ -460,14 +460,35 @@ try {
         const opened = await a.evaluate(() => { const c = document.getElementById('socCard'), r = c.getBoundingClientRect(); let d = c.parentElement; while (d && d.tagName !== 'DETAILS') d = d.parentElement; return (!d || d.open) && r.top < innerHeight && r.bottom > 0; });
         log('flag-social-waiting', !!flag && /need|Social posts|waiting|Report|review/i.test(bar) && opened, bar.slice(0, 80));
       }
-      await a.fill('[data-sp="w1a"] [data-sf="igt"]', 'Changed words'); await a.click('#socCard h3'); await a.waitForTimeout(700);
+      { // every post says which brand it is for, and the filter shows one brand at a time
+        const lab = await a.evaluate(() => ['w1a', 'w1b'].map(id => { const c = document.querySelector('[data-sp="' + id + '"]'); return c ? c.querySelector('.brandb').textContent + '|' + c.classList.contains('tc') : ''; }));
+        await a.click('[data-socb="tc"]'); await a.waitForTimeout(300);
+        const onlyTc = await a.evaluate(() => [...document.querySelectorAll('#socList [data-sp], [data-sp]')].filter(e => e.closest('#socCard')).map(e => e.dataset.sp));
+        await a.click('[data-socb="all"]'); await a.waitForTimeout(300);
+        log('social-brand-labels', /MAGPYE MAP\|false/.test(lab[0]) && /THE CROSS NETWORK\|true/.test(lab[1]) && onlyTc.length === 1 && onlyTc[0] === 'w1b' && /Magpye Map \(1\)/.test(await a.textContent('#socFlt')), JSON.stringify([lab, onlyTc]));
+      }
+      { // review layout: the picture or video shows, the words are hidden, OKAY needs a tick first
+        const look = await a.evaluate(() => ({ vid: !!document.querySelector('#socList [data-sp="w1b"] video[src]'), img: !!document.querySelector('#socList [data-sp="w1a"] img'), words: !!document.querySelector('#socList textarea') }));
+        await a.click('#socOk'); await a.waitForTimeout(300);
+        const nudge = await a.textContent('#socMsg');
+        await a.check('#socList [data-sp="w1a"] input[value="ok"]'); await a.check('#socList [data-sp="w1b"] input[value="flag"]'); await a.waitForTimeout(200);
+        await a.fill('#socList [data-sp="w1b"] [data-fnote]', 'Brighter music');
+        log('social-review-layout', look.vid && look.img && !look.words && /Tick/.test(nudge), JSON.stringify(look) + ' ' + nudge);
+      }
+      await a.click('#socOk'); await a.waitForTimeout(1500);
+      { const d = await a.evaluate(async () => Object.fromEntries((await (await fetch('/api/sync?since=0')).json()).docs.filter(x => x.p.startsWith('spost/w1')).map(x => [x.p.slice(6), x.d])));
+        const left = await a.evaluate(() => document.querySelectorAll('#socList [data-sp]').length);
+        log('social-ok-and-flag', d.w1a.ok === true && d.w1b.ok === false && d.w1b.flag && d.w1b.flag.note === 'Brighter music' && left === 0 && /1 will be posted.*1 sent back/.test(await a.textContent('#socMsg')), JSON.stringify([d.w1a.ok, d.w1b.flag, left])); }
+      await a.click('#socDoneBox summary'); await a.waitForTimeout(300);
+      await a.click('[data-sp="w1b"] [data-socback]'); await a.waitForTimeout(1000);
+      await a.fill('#socDone [data-sp="w1a"] [data-sf="igt"]', 'Changed words'); await a.click('#socCard h3'); await a.waitForTimeout(700);
       await a.click('#socApprove'); await a.waitForTimeout(1200);
       log('flag-social-cleared-after-approve', !(await a.$('#cmdList a[data-go="Social posts"]')));
       const sp = await a.evaluate(async () => (await (await fetch('/api/sync?since=0')).json()).docs.filter(x => x.p.startsWith('spost/w1')).map(x => x.d));
       log('social-edit-and-approve-saved', sp.length === 2 && sp.every(x => x.ok === true) && sp.some(x => x.ig === 'Changed words'), JSON.stringify(sp.map(x => [x.ok, x.ig])));
       log('social-approved-state', /Approved: 2 posts/.test(await a.textContent('#socState')));
       await a.click('#socPause'); await a.waitForTimeout(1200);
-      log('social-pause', /Not approved yet/.test(await a.textContent('#socState')));
+      log('social-pause', /to check.*Nothing goes out until you say OK/.test(await a.textContent('#socState')));
       await a.click('#socSeenBtn'); await a.waitForTimeout(300);
       log('social-mark-seen', !(await a.isVisible('#socNew')));
       // staff photo post: choose first, then place, time and confirm; the photo becomes a 4:5 picture post

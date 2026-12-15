@@ -3060,9 +3060,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1797366617.8178077,
-    "seen": 1797367029.7499592,
-    "ast_hash": "6bb3317363321645b7919e2c8c4d0ef3",
+    "mtime": 1797374044.7207944,
+    "seen": 1797374942.6853204,
+    "ast_hash": "c748dbd7c0218adaef79481990cec5ac",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -4236,9 +4236,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1797366695.9567869,
-    "seen": 1797367029.7420764,
-    "ast_hash": "94c27918b3f9d867d5c74f927fc80284",
+    "mtime": 1797374622.8325884,
+    "seen": 1797374942.6786075,
+    "ast_hash": "6f301363b74ec77317c3af3b40d1a51f",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -5076,15 +5076,15 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/load-week.mjs": {
-    "mtime": 1796896432.448044,
-    "seen": 1796896846.395148,
-    "ast_hash": "ded8a98e6e10f519003afe9d55bdea28",
+    "mtime": 1797371183.0665066,
+    "seen": 1797374942.6775284,
+    "ast_hash": "f48d5c2b11783614915a669f3fe9b62a",
     "semantic_hash": ""
   },
   "sidequest/marketing/WEEKLY.md": {
-    "mtime": 1797220710.4990432,
-    "seen": 1797220714.546879,
-    "ast_hash": "e174425e5f200b630a4c1d4123aab5cc",
+    "mtime": 1797374197.9800982,
+    "seen": 1797374942.685362,
+    "ast_hash": "ba894c1b3eddd62cf2839bfd4b347697",
     "semantic_hash": ""
   },
   "sidequest/marketing/make-reels.mjs": {
@@ -5676,9 +5676,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/story/story.html": {
-    "mtime": 1797370270.0815778,
-    "seen": 1797370450.4220319,
-    "ast_hash": "2396d3073faf993c08cefaac64c53311",
+    "mtime": 1797372369.112108,
+    "seen": 1797374942.6854746,
+    "ast_hash": "f87bd01922a1f09bccd461e02fe2bfd4",
     "semantic_hash": ""
   },
   "sidequest/marketing/story/get-voices.sh": {
@@ -6186,8 +6186,8 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/queue.json": {
-    "mtime": 1797370408.5605783,
-    "seen": 1797370450.4152982,
+    "mtime": 1797371202.3966255,
+    "seen": 1797374942.6782403,
     "ast_hash": "dbc96a6270455f2f2daea637a8d76d2a",
     "semantic_hash": ""
   },
@@ -6618,8 +6618,8 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
-    "mtime": 1797220679.0532594,
-    "seen": 1797220714.5385082,
+    "mtime": 1797371520.9806445,
+    "seen": 1797374942.6782143,
     "ast_hash": "2a60d826e7870383e176bd8633941717",
     "semantic_hash": ""
   },
@@ -6845,10 +6845,148 @@
     "ast_hash": "822a25fd393c7def123e8906ce17b0bb",
     "semantic_hash": ""
   },
-  "sidequest/marketing/week-2026-12-20/stories/x02.json": {
-    "mtime": 1797370431.1525795,
-    "seen": 1797370450.4153242,
-    "ast_hash": "ec51ea74bf76f137648ae8a18bb2e19e",
+  "sidequest/marketing/flagged.mjs": {
+    "mtime": 1797374178.7033746,
+    "seen": 1797374942.677525,
+    "ast_hash": "45192a0a29467fab1befc5035ef387e4",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/ads.json": {
+    "mtime": 1797371037.0566156,
+    "seen": 1797374942.6776738,
+    "ast_hash": "d58ba4c2ee7927b63e26b4238df0af36",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/build.mjs": {
+    "mtime": 1797371178.0002553,
+    "seen": 1797374942.6776755,
+    "ast_hash": "4c1085c1cf9c31aef8fef0ac1b496cce",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/upload.mjs": {
+    "mtime": 1797371534.2407515,
+    "seen": 1797374942.6776772,
+    "ast_hash": "b1134d3fcbdf0cc5aefc07f132269c59",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-13/tccn/queue.json": {
+    "mtime": 1797373366.604754,
+    "seen": 1797374942.6781435,
+    "ast_hash": "127d1f3b044e7a84e69f9f15474a05b5",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-20/tccn/queue.json": {
+    "mtime": 1797373366.604754,
+    "seen": 1797374942.6782854,
+    "ast_hash": "8003a760e6ca9039ddb875ffb714a34e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/c-ste-handyman-print.jpg": {
+    "mtime": 1797372010.7499046,
+    "seen": 1797374942.6875033,
+    "ast_hash": "9eb6f1f1003cf43b4ce12c48dd8e810a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/c-ste-print-workshop.jpg": {
+    "mtime": 1797372010.8383791,
+    "seen": 1797374942.6875052,
+    "ast_hash": "c170ba433cfb26679242df529ffa7077",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/community-support-dog-haigh-hall.jpg": {
+    "mtime": 1797371759.6719294,
+    "seen": 1797374942.6875062,
+    "ast_hash": "1f113be197b191dd33753c6b1c7f3c95",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/design-print.png": {
+    "mtime": 1797371011.396614,
+    "seen": 1797374942.6875076,
+    "ast_hash": "484b1232cb1a238015702540cb0ff513",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/drone-aerial.jpg": {
+    "mtime": 1797371061.5555272,
+    "seen": 1797374942.6875093,
+    "ast_hash": "b3cb9c4636e1c319feb586fa21f6f14b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/drone-page.png": {
+    "mtime": 1797371014.0086143,
+    "seen": 1797374942.6875107,
+    "ast_hash": "d6cf12363e39868908ccb787fd7fec6a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/drone-pilot.jpg": {
+    "mtime": 1797371061.4439874,
+    "seen": 1797374942.6875124,
+    "ast_hash": "f0ade5580e69071d25e412e1ec721fbb",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/drone-rooftop.jpg": {
+    "mtime": 1797371061.6966946,
+    "seen": 1797374942.6875138,
+    "ast_hash": "3f4c0241122a708107ec2aebd49a9cd5",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/media.png": {
+    "mtime": 1797371012.6966143,
+    "seen": 1797374942.687515,
+    "ast_hash": "925d8a9711bdc8a207f73c186ced6f05",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/og-default.jpg": {
+    "mtime": 1797371655.670762,
+    "seen": 1797374942.6875172,
+    "ast_hash": "7a97f2195bfa0b5c3394fbd59d866046",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/roots-2.png": {
+    "mtime": 1797371010.092614,
+    "seen": 1797374942.6875184,
+    "ast_hash": "8965b5fc1a07be31ea0e298a88164d92",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/roots.png": {
+    "mtime": 1797371008.7646139,
+    "seen": 1797374942.68752,
+    "ast_hash": "60b4f29f9f843e955ca1bf83dfca2ae8",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/the-wigan.jpg": {
+    "mtime": 1797371513.1536639,
+    "seen": 1797374942.687521,
+    "ast_hash": "97b8052b9f89481bc6bb8753da579a31",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/tote-coffee-in-hand.jpg": {
+    "mtime": 1797371513.0792885,
+    "seen": 1797374942.6875226,
+    "ast_hash": "cb959447a4a71562ac15029088d58983",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/tote-mum-heart.jpg": {
+    "mtime": 1797371513.2281806,
+    "seen": 1797374942.6875238,
+    "ast_hash": "43e6e9f4e4ee49cf299bf087981af469",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/web-design-2.png": {
+    "mtime": 1797371007.464614,
+    "seen": 1797374942.6875253,
+    "ast_hash": "d185d94e33c63c22e177672912cea3f3",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/web-design.png": {
+    "mtime": 1797371006.1366138,
+    "seen": 1797374942.6875267,
+    "ast_hash": "f9c9e87fd3fbb5efaa17c23b8ed45ced",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/web-home.png": {
+    "mtime": 1797371004.7846136,
+    "seen": 1797374942.6875281,
+    "ast_hash": "a19e8bd28c77b92420679503164f4403",
     "semantic_hash": ""
   },
   "package-lock.json": {
