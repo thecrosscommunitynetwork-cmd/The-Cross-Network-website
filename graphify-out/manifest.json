@@ -3060,9 +3060,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1797360237.5070984,
-    "seen": 1797360959.1313686,
-    "ast_hash": "00e5ed53938ba159ec40208884a72184",
+    "mtime": 1797361719.1982622,
+    "seen": 1797362204.2683623,
+    "ast_hash": "e90c3d4032bf4209ee115aa107d30e22",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -4236,9 +4236,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1797360237.5202916,
-    "seen": 1797360959.1241148,
-    "ast_hash": "2c83b3289c2388b5549e1b4b37eb8a9e",
+    "mtime": 1797361880.8483822,
+    "seen": 1797362204.2558813,
+    "ast_hash": "8ee50e4f394e0f7dbb444ee1b1f9ba2c",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
