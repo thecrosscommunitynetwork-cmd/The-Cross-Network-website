@@ -6695,6 +6695,18 @@
     "ast_hash": "b46e6058ef9190e1c99ecf9f9cf4c501",
     "semantic_hash": ""
   },
+  "tccn/marketing/linda/week1.json": {
+    "mtime": 1797309218.8728952,
+    "seen": 1797310586.9250066,
+    "ast_hash": "d7dd264aacc75adb9fc9ac274c1f965c",
+    "semantic_hash": ""
+  },
+  "tccn/marketing/linda/linda-options.jpg": {
+    "mtime": 1797310579.148852,
+    "seen": 1797310586.9433177,
+    "ast_hash": "bb9dc271ec4648222747a6c0daa57b64",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
     "mtime": 1796348216.9386766,
     "seen": 1796349035.9302285,
