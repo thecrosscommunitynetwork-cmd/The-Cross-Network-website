@@ -1281,6 +1281,23 @@ export async function isPaidMember(env, me, t = Date.now()) {
   const m = await readDoc(env, 'memb/' + me.id), today = new Date(t).toISOString().slice(0, 10);
   return !!(m && m.on && !m.free && (!m.until || m.until >= today));
 }
+// Counts only (no names, no emails) for Steve's iPhone widget: sign-ups per UK day for 7 days,
+// new memberships today and social posts still waiting for his Approve.
+function ukMidnight(ms) {
+  const d = new Date(ms), f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' });
+  const [h, m] = f.format(d).split(':').map(Number);
+  return ms - ((h * 60 + m) * 60000) - d.getUTCSeconds() * 1000 - d.getUTCMilliseconds();
+}
+async function widgetToday(env) {
+  const now = Date.now(), today = ukMidnight(now), from = today - 6 * 864e5;
+  const { results: us = [] } = await env.DB.prepare('SELECT created_at FROM users WHERE created_at >= ?1').bind(from - 2 * 3600e3).all();
+  const days = [0, 0, 0, 0, 0, 0, 0];
+  for (const u of us) { const i = 6 - Math.floor((today + 864e5 - 1 - u.created_at) / 864e5); if (i >= 0 && i < 7) days[i]++; }
+  const m = await env.DB.prepare("SELECT count(*) n FROM docs WHERE coll='memb' AND del=0 AND t >= ?1 AND json_extract(data,'$.on')=1").bind(today).first();
+  const sp = await env.DB.prepare("SELECT count(*) n FROM docs WHERE coll='spost' AND del=0 AND IFNULL(json_extract(data,'$.ok'),0)!=1 AND CAST(json_extract(data,'$.when') AS INTEGER) > ?1").bind(now).first();
+  const tot = await env.DB.prepare('SELECT count(*) n FROM users').first();
+  return json({ ok: true, at: now, signups: days[6], week: days, members: m?.n || 0, waiting: sp?.n || 0, total: tot?.n || 0 }, 200, { 'cache-control': 'public, max-age=300', 'access-control-allow-origin': '*' });
+}
 async function archiveArticles(env, me) {
   if (!me) return fail(401, 'Please sign in first.');
   if (!(await isPaidMember(env, me))) return json({ ok: false, paid: false, error: 'From the archives is for paying members.' }, 403);
@@ -2018,6 +2035,7 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'POST' && p === '/api/invite/draw') return inviteDraw(env, me);
     if (method === 'GET' && p === '/api/signup/stuck') return signupStuck(env, me);
     if (method === 'GET' && p === '/api/articles') return archiveArticles(env, me);
+    if (method === 'GET' && p === '/api/widget/today') return widgetToday(env);
     if (method === 'POST' && p === '/api/invite/delete') return inviteDelete(env, me, body);
     if (method === 'POST' && p === '/api/member/remove') return memberRemove(env, me, body);
     if (method === 'GET' && p === '/api/ai-access/code') return aiAccessAdmin(env, me, 'read');

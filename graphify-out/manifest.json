@@ -4218,15 +4218,15 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1797202527.285511,
-    "seen": 1797204261.4171398,
-    "ast_hash": "c8ce7e2d9caf97a216eb210acc0d12f7",
+    "mtime": 1797333633.3712301,
+    "seen": 1797335260.413208,
+    "ast_hash": "78a1022cc5e2c1d7bcf1f7638a01d188",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1797215635.271215,
-    "seen": 1797215969.3068702,
-    "ast_hash": "8aa56c50b91c50544dcd7e6bd613197d",
+    "mtime": 1797333643.7049208,
+    "seen": 1797335260.4132133,
+    "ast_hash": "df85196b5910c2103e0161a6d8c31374",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
@@ -6729,6 +6729,108 @@
     "mtime": 1797328985.5869317,
     "seen": 1797328989.9458258,
     "ast_hash": "f3061d1b8529deb8b40a797e40565c2c",
+    "semantic_hash": ""
+  },
+  "sidequest/widget-today/.rounds.json": {
+    "mtime": 1797333896.2049358,
+    "seen": 1797335260.4135234,
+    "ast_hash": "58fda036d3d56560c31fba7873f62bbb",
+    "semantic_hash": ""
+  },
+  "sidequest/widget-today/kept/replies.json": {
+    "mtime": 1797333890.630624,
+    "seen": 1797335260.4135265,
+    "ast_hash": "7ecc2ef18063e3fb50e0998e0bd786e3",
+    "semantic_hash": ""
+  },
+  "sidequest/widget-today/kept/widget.js": {
+    "mtime": 1797333890.6289356,
+    "seen": 1797335260.4135292,
+    "ast_hash": "b078b960b59d01cd3ca2367f7c565130",
+    "semantic_hash": ""
+  },
+  "sidequest/widget-today/kept/widget.json": {
+    "mtime": 1797333890.6289356,
+    "seen": 1797335260.4135315,
+    "ast_hash": "473f3ccaa63f790339e98e2fe4b49081",
+    "semantic_hash": ""
+  },
+  "sidequest/widget-today/look.json": {
+    "mtime": 1797333785.079045,
+    "seen": 1797335260.4135342,
+    "ast_hash": "16c6cb0e3c83a2cfddbb3d0ca8e7cd71",
+    "semantic_hash": ""
+  },
+  "sidequest/widget-today/preview.json": {
+    "mtime": 1797333896.2049358,
+    "seen": 1797335260.4135363,
+    "ast_hash": "fea5daff17be144da8533c2ea063bad7",
+    "semantic_hash": ""
+  },
+  "sidequest/widget-today/start.js": {
+    "mtime": 1797333786.8329294,
+    "seen": 1797335260.4135385,
+    "ast_hash": "cba38a882e769da4bdea62672a3c25c4",
+    "semantic_hash": ""
+  },
+  "sidequest/widget-today/widget.js": {
+    "mtime": 1797333889.5253172,
+    "seen": 1797335260.4135406,
+    "ast_hash": "b078b960b59d01cd3ca2367f7c565130",
+    "semantic_hash": ""
+  },
+  "sidequest/widget-today/widget.json": {
+    "mtime": 1797333896.1889358,
+    "seen": 1797335260.4135425,
+    "ast_hash": "09d29d030acd9b997fd1d46d1effd9f6",
+    "semantic_hash": ""
+  },
+  "sidequest/widget-today/index.html": {
+    "mtime": 1797333896.196936,
+    "seen": 1797335260.424792,
+    "ast_hash": "e5956a8cbb523aeed398dedc330b69b2",
+    "semantic_hash": ""
+  },
+  "sidequest/widget-today/circular.svg": {
+    "mtime": 1797333890.6249354,
+    "seen": 1797335260.436514,
+    "ast_hash": "c853e5815b299d0dbf70b758db50c229",
+    "semantic_hash": ""
+  },
+  "sidequest/widget-today/extraLarge.svg": {
+    "mtime": 1797333890.6249354,
+    "seen": 1797335260.4365165,
+    "ast_hash": "4ee5d0c7946dcd26ec642568fb58132c",
+    "semantic_hash": ""
+  },
+  "sidequest/widget-today/inline.svg": {
+    "mtime": 1797333890.6249354,
+    "seen": 1797335260.4365187,
+    "ast_hash": "533b1a493a018f432033d812e81c4ecc",
+    "semantic_hash": ""
+  },
+  "sidequest/widget-today/large.svg": {
+    "mtime": 1797333890.6249354,
+    "seen": 1797335260.436521,
+    "ast_hash": "65e474a3321821c78031027a952b0a48",
+    "semantic_hash": ""
+  },
+  "sidequest/widget-today/medium.svg": {
+    "mtime": 1797333890.6249354,
+    "seen": 1797335260.436523,
+    "ast_hash": "494e6e3389b0be7b6f6214f70886f23a",
+    "semantic_hash": ""
+  },
+  "sidequest/widget-today/rectangular.svg": {
+    "mtime": 1797333890.6249354,
+    "seen": 1797335260.4365244,
+    "ast_hash": "5a5dce19d5ad06c1779fcb2518963cb6",
+    "semantic_hash": ""
+  },
+  "sidequest/widget-today/small.svg": {
+    "mtime": 1797333890.6249354,
+    "seen": 1797335260.436526,
+    "ast_hash": "f936e7ae6e48478231d27afcbb65ee78",
     "semantic_hash": ""
   },
   "package-lock.json": {

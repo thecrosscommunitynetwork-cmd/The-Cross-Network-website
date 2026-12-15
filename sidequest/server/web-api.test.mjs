@@ -1521,3 +1521,13 @@ test('From the archives: full articles only for paying members and staff', async
   assert.equal((await call('GET', '/api/articles', { cookie: boss })).status, 200, 'staff can read them');
   delete globalThis.MAGPYE_ARTICLES;
 });
+
+test('widget feed: counts only, no names or emails', async () => {
+  const { call, signIn } = setup();
+  await signIn('one@example.org'); await signIn('two@example.org');
+  const r = await call('GET', '/api/widget/today');
+  assert.equal(r.status, 200);
+  assert.equal(r.j.signups, 2); assert.equal(r.j.week.length, 7); assert.equal(r.j.week[6], 2);
+  assert.equal(typeof r.j.members, 'number'); assert.equal(typeof r.j.waiting, 'number');
+  assert.ok(!/@|example/.test(JSON.stringify(r.j)), 'no emails in the feed');
+});
