@@ -46,6 +46,7 @@ for (const x of queue) {
   if (was && (was.ok || Object.values(was.res || {}).some(r => r && (r.st === 'done' || r.st === 'wait')))) { kept++; continue; }
   await put(p, { week, when, kind: x.kind, title: String(x.title || '').slice(0, 120), ig: x.ig, fb: x.fb, images: x.images || [],
     video: x.video || '', cover: x.cover || '', ...(x.yt ? { yt: { title: String(x.yt.title || x.title || '').slice(0, 100), desc: String(x.yt.desc || '').slice(0, 4900), tags: (x.yt.tags || []).slice(0, 15) } } : {}),
+    ...(x.brand ? { brand: String(x.brand).slice(0, 10) } : {}), ...(x.site ? { site: String(x.site).slice(0, 200) } : {}),
     on: { ig: true, fb: true, yt: x.kind === 'reel' }, ok: false });
   saved++;
 }
