@@ -346,6 +346,10 @@ try {
         await put('sperf/2099-W00', { week: '2099-W00', reels: { n: 10, eng: 900, reach: 5000, visits: 40 }, photos: { n: 18, eng: 540, reach: 3000, visits: 12 }, signups: 7, visits: 52, top: [{ title: 'Haigh tunnel', kind: 'reel', eng: 300 }], words: ['canal'], tags: ['#LocalHistory'], feedback: ['People shared memories of the pier'], change: ['More canal Reels'] });
       });
       await a.reload(); await a.waitForTimeout(1500);
+      await a.click('#bellBtn'); await a.waitForTimeout(300);
+      log('admin-bell-needs-you', await a.evaluate(() => { const p = document.getElementById('needPop'); return !!p && !p.hidden && /Needs you/.test(p.textContent) && !!p.querySelector('.needl a, .needok'); }));
+      await a.keyboard.press('Escape'); await a.waitForTimeout(150);
+      log('admin-bell-closes', await a.evaluate(() => document.getElementById('needPop').hidden));
       log('admin-sign-out-at-bottom', await a.evaluate(() => { const pg = document.querySelector('#v-admin .page'), o = pg && pg.querySelector('.admout'); return !!o && pg.lastElementChild === o && !!o.querySelector('[data-wsignout]'); }));
       // duplicate tracker: two copies of the same place show up on the dashboard
       await a.evaluate(async () => {

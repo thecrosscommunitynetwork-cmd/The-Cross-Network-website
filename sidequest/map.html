@@ -335,6 +335,13 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 .bell svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bell .dot{position:absolute;top:-3px;left:auto;right:-3px}
 .bell.hot{background:#2e7d32;border-color:#1b5e20;color:#fff}.bell.hot .dot{background:#fff;color:#1b5e20}
+.bell.need{background:#b3261e;border-color:#8c1d18;color:#fff;animation:needp 2.4s ease-in-out infinite}.bell.need .dot{background:#fff;color:#b3261e}
+@keyframes needp{50%{box-shadow:0 0 0 6px rgba(179,38,30,.25)}}@media (prefers-reduced-motion:reduce){.bell.need{animation:none}}
+.needpop{position:fixed;top:64px;right:10px;z-index:60;width:min(380px,calc(100vw - 20px));max-height:calc(100vh - 90px);overflow:auto;background:var(--card,#fff);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.25);padding:14px}
+.needpop h2{font-size:18px;margin:0 0 10px;display:flex;align-items:center;gap:8px}.needn{background:#b3261e;color:#fff;border-radius:99px;padding:1px 9px;font-size:14px}
+.needl{list-style:none;margin:0;padding:0;display:grid;gap:8px}.needl a{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border-radius:12px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-left-width:5px}
+.needl .nact a{border-left-color:#b3261e;background:rgba(179,38,30,.06)}.needl .nsoon a{border-left-color:#e08a00}.needt{flex:1;display:flex;flex-direction:column;font-size:15px;line-height:1.3}.needt b{font-size:12px;text-transform:uppercase;letter-spacing:.04em;opacity:.75}
+.needc{min-width:28px;text-align:center;font-size:16px}.needok{margin:6px 0}.needf{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .dot.green{background:#2e7d32}
 #refCard{border:2px solid #2e7d32}#refCard .rcode{font:800 26px/1.2 ui-monospace,monospace;letter-spacing:3px;background:var(--bg);border:1px dashed #2e7d32;border-radius:10px;padding:8px 14px;display:inline-block;margin:4px 0}
 .rprog{display:flex;gap:8px;margin:8px 0}.rprog span{width:30px;height:30px;border-radius:50%;border:2px solid #2e7d32;display:grid;place-items:center;font-weight:800}.rprog span.on{background:#2e7d32;color:#fff}
@@ -2690,8 +2697,9 @@ const newsSeenAt=()=>{try{const v=+localStorage.getItem(NEWS_SEEN_KEY);if(v)retu
 function newsNew(){if(!uid||!isAdultMe())return 0;const at=newsSeenAt(),mine=new Set(news.filter(o=>o.uid===uid).map(o=>o.id));
   return news.filter(o=>o.uid!==uid&&o.t>at&&newsFresh(o)).length+ncom.filter(c=>c.uid!==uid&&c.t>at&&mine.has(c.post)).length}
 function markNewsSeen(){try{localStorage.setItem(NEWS_SEEN_KEY,String(Date.now()))}catch(e){}renderBell()}
-function renderBell(){const m=myMsgs.filter(x=>x.t>(S.seen||0)).length,nw=newsNew(),n=m+nw,b=$('bellBtn');
-  b.classList.toggle('hide',!myMsgs.length&&!(uid&&isAdultMe()));b.classList.toggle('hot',nw>0);$('bellDot').textContent=n>99?'99+':n;$('bellDot').classList.toggle('hide',!n);
+let admNeed=[];
+function renderBell(){const m=myMsgs.filter(x=>x.t>(S.seen||0)).length,nw=newsNew(),an=isAdmin?admNeed.reduce((a,x)=>a+x.n,0):0,n=m+nw+an,b=$('bellBtn');b.classList.toggle('need',an>0);b.setAttribute('aria-label',isAdmin?(an?an+' things need your approval':'Nothing needs you'):'Messages from the team');if(isAdmin&&$('needPop')&&!$('needPop').hidden)paintNeed();
+  b.classList.toggle('hide',!isAdmin&&!myMsgs.length&&!(uid&&isAdultMe()));b.classList.toggle('hot',nw>0);$('bellDot').textContent=n>99?'99+':n;$('bellDot').classList.toggle('hide',!n);
   {const t=nw>99?'99+':String(nw);$('newsDot').textContent=t;$('newsDot').classList.toggle('hide',!nw);}
   b.setAttribute('aria-label',(nw?nw+' new in What\'s New':'What\'s New and messages')+(m?', '+m+' new message'+(m>1?'s':'')+' from the team':''));fitHeader()}
 function members(){const M={},g=id=>M[id]=M[id]||{id,subs:[],flags:0,rx:0};
@@ -2804,7 +2812,14 @@ async function saveStoryImg(i,url){const m=$('sm-'+i);if(!db)return;try{const li
   await db.doc('content/site').set(Object.assign({},CONTENT,{stories:list,t:Date.now()}));CONTENT=Object.assign({},CONTENT,{stories:list});renderHeritage()}catch(e){if(m){m.textContent='Couldn\'t save: '+(e.code||'error');m.className='msg bad'}}}
 $('storyFile').onchange=async e=>{const f=e.target.files[0],i=storyIdx,m=$('sm-'+i);if(!f||i<0)return;if(m){m.textContent='Uploading…';m.className='msg'}
   try{await saveStoryImg(i,await upImg(f))}catch(err){if(m){m.textContent='Couldn\'t upload: '+(err&&err.code||'that file isn\'t a photo');m.className='msg bad'}}};
-$('bellBtn').onclick=()=>go(newsNew()?'news':'me');
+$('bellBtn').onclick=()=>{if(!isAdmin)return go(newsNew()?'news':'me');const p=needEl();if(!p.hidden){p.hidden=true;$('bellBtn').setAttribute('aria-expanded','false');return}paintNeed();p.hidden=false;$('bellBtn').setAttribute('aria-expanded','true');p.querySelector('a,button')?.focus()};
+function needEl(){let p=$('needPop');if(!p){p=document.createElement('div');p.className='needpop';p.id='needPop';p.setAttribute('role','dialog');p.setAttribute('aria-labelledby','needT');p.hidden=true;document.body.appendChild(p)}return p}
+function paintNeed(){const p=needEl(),tot=admNeed.reduce((a,x)=>a+x.n,0),m=myMsgs.filter(x=>x.t>(S.seen||0)).length,nw=newsNew();
+  p.innerHTML='<h2 id="needT">🔔 Needs you'+(tot?' <span class="needn">'+tot+'</span>':'')+'</h2>'+(admNeed.length?'<ul class="needl">'+admNeed.map(x=>`<li class="${x.sev==='act'?'nact':'nsoon'}"><a href="${x.href}"${x.go?' data-go="'+esc(x.go)+'"':''}><span aria-hidden="true">${x.icon}</span><span class="needt"><b>${x.sev==='act'?'Act now':'Check soon'}</b>${esc(x.text)}</span><b class="needc">${x.n}</b></a></li>`).join('')+'</ul>':'<p class="needok">✅ All caught up. Nothing needs your approval.</p>')+
+  '<div class="needf"><a href="#admin" class="btn sm ghost">Open the Dashboard</a><button type="button" class="btn sm ghost" id="needMsgs">Your messages'+((m+nw)?' ('+(m+nw)+')':'')+'</button></div>';
+  $('needMsgs').onclick=()=>{p.hidden=true;go(nw?'news':'me')}}
+document.addEventListener('click',e=>{const p=$('needPop');if(!p||p.hidden)return;if(e.target.closest('#needPop a'))p.hidden=true;else if(!e.target.closest('#needPop,#bellBtn'))p.hidden=true});
+document.addEventListener('keydown',e=>{const p=$('needPop');if(e.key==='Escape'&&p&&!p.hidden){p.hidden=true;$('bellBtn').focus()}});
 $('bcTo').onchange=bcLabel;
 $('bcGo').onclick=async()=>{const b=$('bcGo'),m=$('bcM'),text=$('bcT').value.trim(),img=attach.bcF||'',list=bcList();if(!db||!isAdmin)return;
   if(!text&&!img){m.textContent='Write a message or add a photo first.';m.className='msg bad';return}
@@ -3256,7 +3271,7 @@ function renderCmd(){const L=$('cmdList');if(!L)return;tagPillars();const now=Da
   const c=k=>it.filter(x=>x.sev===k).length;
   $('cmdSum').textContent=it.length?`${c('act')} need action now, ${c('soon')} to check soon, ${c('new')} new since your last visit (${new Date(admPrevSeen).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}).`:'✅ All caught up. Nothing needs you right now.';
   L.innerHTML=it.map(x=>`<li class="${W[x.sev][1]}"><a href="${x.href}"${x.go?' data-go="'+esc(x.go)+'"':''}><span class="cmdf">${W[x.sev][0]}</span><span class="cmdi" aria-hidden="true">${x.icon}</span><span class="cmdt">${esc(x.text)}</span><b class="cmdn">${x.n}</b></a></li>`).join('');
-  const need=it.filter(x=>x.sev!=='new'),top=need[0];
+  const need=it.filter(x=>x.sev!=='new'),top=need[0];admNeed=need;cmdTry(renderBell);
   ADMV.forEach(v=>{const pg=document.querySelector('#v-'+v+' .page');if(!pg||v==='admin')return;let b=pg.querySelector('.cmdbar');if(!b){b=document.createElement('div');b.className='cmdbar';b.setAttribute('role','status');pg.prepend(b)}
     b.hidden=!need.length;if(!need.length)return;
     b.innerHTML='<a href="'+top.href+'"'+(top.go?' data-go="'+esc(top.go)+'"':'')+'>🚩 <b>'+esc(top.text)+'</b> ('+top.n+')</a>'+(need.length>1?' <a href="#admin" class="cmdmore">+ '+(need.length-1)+' more on the Dashboard</a>':'')});
