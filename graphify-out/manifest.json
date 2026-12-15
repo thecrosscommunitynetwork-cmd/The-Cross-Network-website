@@ -3060,9 +3060,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1797361719.1982622,
-    "seen": 1797362204.2683623,
-    "ast_hash": "e90c3d4032bf4209ee115aa107d30e22",
+    "mtime": 1797362249.604499,
+    "seen": 1797363027.5002267,
+    "ast_hash": "9ca604436e96e6cac1c01de721f3d635",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -3186,9 +3186,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1797288477.440088,
-    "seen": 1797288807.0403092,
-    "ast_hash": "5f9b74afb7d5a1d8eb5ae9e3e50797e1",
+    "mtime": 1797362698.7610304,
+    "seen": 1797363027.488547,
+    "ast_hash": "9adf99d685f549bce288e601d5cc2e8e",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
@@ -6408,9 +6408,9 @@
     "semantic_hash": ""
   },
   "sidequest/articles.json": {
-    "mtime": 1797288477.4061687,
-    "seen": 1797288807.0384479,
-    "ast_hash": "53a27af6603d5165862225185dcb9717",
+    "mtime": 1797362698.7622607,
+    "seen": 1797363027.486606,
+    "ast_hash": "e26af0cfc053298c02fe0eaa366b37b0",
     "semantic_hash": ""
   },
   "sidequest/marketing/graphics/arc/alhambra-wrestlers.jpg": {

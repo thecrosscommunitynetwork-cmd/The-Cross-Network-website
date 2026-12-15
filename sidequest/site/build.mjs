@@ -522,10 +522,10 @@ put('articles/index.html', page({
 for (const it of ITEMS.filter(i => i.kind === 'article')) {
   const x = it.src, pl = x.place && PLACES.find(q => q.id === x.place);
   put(`articles/${x.slug}/index.html`, page({
-    title: `${x.t} | ${NAME}`, url: it.url, desc: x.sum, wide: true, img: x.img,
+    title: `${x.seoT || x.t} | ${NAME}`, url: it.url, desc: x.sum, wide: true, img: x.img,
     crumbs: [['From the archives', '/articles/'], [x.t, it.url]],
     body: `<section class="hero"${bg(x.img)}><div class="in"><span class="kick">${esc(x.cat)} · ${esc(x.when)}${pl ? ` · ${esc(pl.name)}` : ''}</span><h1>${esc(x.t)}</h1><p class="sub">${esc(x.sum)}</p>${chips(it.tags)}</div></section>${credit(x.img)}
-<div class="lock"><b>🔒 The full article is for paying members.</b> It helps keep the map free for everyone. <a href="/#archives">Read it in the app</a> or <a href="/#join">become a member</a>.<p class="meta" style="margin:10px 0 0">${x.by ? `In his own words: ${esc(x.by)}.${x.src.length ? ' Also using ' : ''}` : 'Written in our own words, based on an article in '}${x.src.map(r => `<a href="${esc(r[1])}">${esc(r[0])}</a>`).join(' · ')}, with thanks.</p></div>${related(it)}`,
+<div class="lock"><b>🔒 The full article is for paying members.</b> It helps keep the map free for everyone. <a href="/#archives">Read it in the app</a> or <a href="/#join">become a member</a>.<p class="meta" style="margin:10px 0 0">${x.by ? `${esc(x.byPre || 'In his own words: ')}${esc(x.by)}.${x.src.length ? ' Also using ' : ''}` : 'Written in our own words, based on an article in '}${x.src.map(r => `<a href="${esc(r[1])}">${esc(r[0])}</a>`).join(' · ')}${x.src.length ? ', with thanks.' : ''}</p></div>${related(it)}`,
     ld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: x.t, description: x.sum, keywords: kw(it), isAccessibleForFree: false, inLanguage: 'en-GB', url: SITE + it.url, ...(x.img ? { image: SITE + x.img.src } : {}), author: { '@id': SITE + '/#org' }, publisher: { '@id': SITE + '/#org' }, ...(x.src[0] ? { isBasedOn: x.src[0][1] } : {}) }],
   }));
 }
