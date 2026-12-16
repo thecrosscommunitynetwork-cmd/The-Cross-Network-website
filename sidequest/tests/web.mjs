@@ -483,6 +483,13 @@ try {
       { const d = await a.evaluate(async () => Object.fromEntries((await (await fetch('/api/sync?since=0')).json()).docs.filter(x => x.p.startsWith('spost/w1')).map(x => [x.p.slice(6), x.d])));
         const left = await a.evaluate(() => document.querySelectorAll('#socList [data-sp]').length);
         log('social-ok-and-flag', d.w1a.ok === true && d.w1b.ok === false && d.w1b.flag && d.w1b.flag.note === 'Brighter music' && left === 0 && /1 will be posted.*1 sent back/.test(await a.textContent('#socMsg')), JSON.stringify([d.w1a.ok, d.w1b.flag, left])); }
+      { // a post from another week that still needs an OK shows in the review list too (Steve, 16 Dec)
+        await a.evaluate(() => fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p: 'spost/w2a', d: { week: '2099-W02', when: Date.now() + 8 * 864e5, kind: 'post', title: 'Next week post', images: ['https://themagpyemap.co.uk/api/file/fimg01'], on: { ig: true } } }) }));
+        await a.waitForSelector('#socList [data-sp="w2a"]', { timeout: 20000 }).catch(() => {});
+        const seen = await a.evaluate(() => !!document.querySelector('#socList [data-sp="w2a"]') && document.getElementById('socWeek').value);
+        await a.check('#socList [data-sp="w2a"] input[value="ok"]'); await a.click('#socOk'); await a.waitForTimeout(1200);
+        log('social-waiting-other-week', seen === '2099-W01', String(seen));
+      }
       await a.click('#socDoneBox summary'); await a.waitForTimeout(300);
       await a.click('[data-sp="w1b"] [data-socback]'); await a.waitForTimeout(1000);
       await a.fill('#socDone [data-sp="w1a"] [data-sf="igt"]', 'Changed words'); await a.click('#socCard h3'); await a.waitForTimeout(700);

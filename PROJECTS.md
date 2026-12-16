@@ -22,6 +22,7 @@ Last updated: 14 December 2026
 - Next: submit vcfse.co.uk sitemap in Google Search Console; decide whether to keep the older "Stay updated" email box; plan moving VCFSE off Lovable.
 
 ### Linda, AI presenter for TCCN (ON HOLD, Steve will come back to it)
+- **New idea (Steve, 16 Dec):** replace Linda with **Maggie the Magpie**, a cartoon magpie bird who promotes The Magpye Map. Start when Steve's PC is connected (free Colab graphics card for the animated, talking videos). Always labelled as AI.
 - Files: `tccn/marketing/linda/` (portrait sheets rounds 1-3, test clip, week 1's 21 scripts, portrait script).
 - Done: portraits (free SDXL-Turbo), lip-sync test clip (free SadTalker, about 35 min a clip on this machine), labelled "AI presenter".
 - Waiting on Steve: pick a picture (I suggested round 3 no. 2, 3 or 4; avoid no. 6), voice "cori" or "southern" (no free North East female voice found).

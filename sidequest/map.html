@@ -3850,10 +3850,12 @@ function renderSoc(force){const box=$('socList');if(!box)return;cmdTry(renderCmd
   const list=all.filter(p=>p.week===socWk).sort((a,b)=>a.when-b.when),ok=list.filter(p=>p.ok).length,nTc=list.filter(isTc).length;
   $('socFlt').innerHTML=[['all','All ('+list.length+')'],['mm','🗺️ Magpye Map ('+(list.length-nTc)+')'],['tc','✚ The Cross Network ('+nTc+')']].map(([k,t])=>'<button type="button" data-socb="'+k+'" aria-pressed="'+(socBrand===k)+'">'+t+'</button>').join('');
   const shown=list.filter(p=>socBrand==='all'||(socBrand==='tc')===isTc(p));
-  const nFl=list.filter(p=>p.flag&&!p.ok).length,nTo=list.filter(p=>!p.ok&&!p.flag&&!socBusy(p)).length;
+  // Everything still waiting for an OK shows in the review list, whichever week it belongs to.
+  const waitAll=all.filter(p=>!p.ok&&!p.flag&&!socBusy(p)&&(socBrand==='all'||(socBrand==='tc')===isTc(p))).sort((a,b)=>a.when-b.when);
+  const nFl=list.filter(p=>p.flag&&!p.ok).length,nTo=waitAll.length;
   $('socState').textContent=!list.length?'No posts planned yet.':ok===list.length?'✅ Approved: '+list.length+' posts go out on their own.':(nTo?'👀 '+nTo+' to check. ':'')+(ok?'✅ '+ok+' approved. ':'')+(nFl?'🚩 '+nFl+' flagged for re-doing. ':'')+(!ok&&!nFl?'Nothing goes out until you say OK.':'');
   $('socApprove').disabled=$('socPause').disabled=!list.length;
-  const todo=shown.filter(p=>!p.ok&&!p.flag&&!socBusy(p)),done=shown.filter(p=>!todo.includes(p));
+  const todo=waitAll,done=shown.filter(p=>!todo.includes(p));
   box.innerHTML=todo.map(p=>{const pk=socPick[p.id]||'',img=p.kind==='reel'?'':(p.images||[]).map(u=>'<img src="'+esc(u)+'" alt="" loading="lazy">').join('');
     return '<div class="socp'+(isTc(p)?' tc':'')+'" data-sp="'+esc(p.id)+'"><div class="socph">'+(isTc(p)?'<span class="brandb tc">✚ THE CROSS NETWORK</span>':'<span class="brandb mm">🗺️ MAGPYE MAP</span>')+' <b>'+(p.kind==='reel'?'🎬 Video':'🖼️ Picture')+'</b> <span class="note">'+esc(socWhen(p.when))+'</span>'+(p.title?'<span class="soctt">'+esc(p.title)+'</span>':'')+'</div>'
       +'<div class="socmedia">'+(p.kind==='reel'&&p.video?'<video controls playsinline preload="none" src="'+esc(p.video)+'"'+(p.cover?' poster="'+esc(p.cover)+'"':'')+' aria-label="'+esc(p.title||'Video')+'"></video>':img)+'</div>'
