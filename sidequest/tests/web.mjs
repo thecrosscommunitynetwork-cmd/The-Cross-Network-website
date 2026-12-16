@@ -479,6 +479,15 @@ try {
         await a.click('[data-socb="all"]'); await a.waitForTimeout(300);
         log('social-brand-labels', /MAGPYE MAP\|false/.test(lab[0]) && /THE CROSS NETWORK\|true/.test(lab[1]) && onlyTc.length === 1 && onlyTc[0] === 'w1b' && /Magpye Map \(1\)/.test(await a.textContent('#socFlt')), JSON.stringify([lab, onlyTc]));
       }
+      { // LinkedIn tickbox under each post saves straight away; the people-finder switch is in the box too
+        await a.check('#socList [data-sp="w1a"] input[data-li]'); await a.waitForTimeout(1200);
+        const li = await a.evaluate(async () => (await (await fetch('/api/sync?since=0')).json()).docs.find(x => x.p === 'spost/w1a').d.on);
+        await a.uncheck('#socList [data-sp="w1a"] input[data-li]'); await a.waitForTimeout(1000);
+        await a.evaluate(() => { document.getElementById('leadBox').open = true; }); await a.check('#leadOn'); await a.waitForTimeout(1200);
+        const cfg = await a.evaluate(async () => ((await (await fetch('/api/sync?since=0')).json()).docs.find(x => x.p === 'lcfg/site') || {}).d);
+        await a.uncheck('#leadOn'); await a.waitForTimeout(800);
+        log('linkedin-tick-and-leads-switch', li && li.li === true && cfg && cfg.on === true && /Weekly search on/.test(await a.textContent('#leadBox')), JSON.stringify([li, cfg && cfg.on]));
+      }
       { // review layout: the picture or video shows, the words are hidden, OKAY needs a tick first
         const look = await a.evaluate(() => ({ vid: !!document.querySelector('#socList [data-sp="w1b"] video[src]'), img: !!document.querySelector('#socList [data-sp="w1a"] img'), words: !!document.querySelector('#socList textarea') }));
         await a.click('#socOk'); await a.waitForTimeout(300);

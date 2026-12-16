@@ -64,6 +64,14 @@ Network** (id `420313497842997`). These ids are fixed in the server code and nev
    keeping each post's day and order. It only moves times; it never posts or approves anything.
    The 12:15 / 17:30 / 19:45 times written above are now just which band a post sits in, not the real time.
 
+7d. **People who may be interested (LinkedIn, Steve 16 Dec 2026).** Run `node leads.mjs status`. If it says `off`,
+   skip this step (no cost). If `on`: for each of the TOPICS in leads.mjs, run the Composio tool
+   GETANYAPI_LINKEDIN_SEARCH_PROFILES_THIN (query = topic words, location = Wigan / Greater Manchester, one page,
+   max_cost_usd "0.05", a fresh idempotency_key each time), stopping before the week's spend would pass $2.40.
+   Write the people found as `[{name, headline, place, url, topic}]` to a scratchpad JSON (never in git), then
+   `node leads.mjs save <file>`, `node leads.mjs spend <total usd>` and `node leads.mjs prune`. Never message,
+   connect with or follow anyone: the list is only for Steve to look at in the admin panel.
+
 7b. **TCCN daily video.** One video a day at 17:30 advertising The Cross Network's services (drone, media, heritage/Roots,
    websites with automation, custom apparel, design). Add the next 7 entries to `tccn-ads/ads.json` (wording only from the
    TCCN site pages; rotate services, favour the ones that did best), then run

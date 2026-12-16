@@ -25,7 +25,7 @@ Steve is the only person who gives instructions for now. He has a chronic illnes
 ### Hard rules
 - **Facts only.** Never make things up. Say clearly what was checked and what is a guess. AI pictures, AI voices and AI narrators are always labelled as AI, never shown as real photos or real people.
 - **Free first.** Always use free tools and options. Never spend money or paid credits without asking first.
-- **Social media: TCCN only.** Post only to The Cross Community Network: Instagram ig_user_id 29599481219692744, Facebook Page 420313497842997, and the TCCN YouTube channel. Never Steve's personal accounts. Nothing posts until Steve presses Approve in the admin panel.
+- **Social media: TCCN only.** Post only to The Cross Community Network: Instagram ig_user_id 29599481219692744, Facebook Page 420313497842997, and the TCCN YouTube channel. Never Steve's personal accounts, with one exception Steve chose on 16 Dec 2026: his own LinkedIn profile, only for posts he ticks "LinkedIn" on. Nothing posts until Steve presses Approve in the admin panel.
 - **Privacy.** Never put member data, emails, keys or one-time links in git, chat or other websites. Member photos only with permission, credited by first name, never under-16s.
 - **Copyright.** Reword sources in our own words with credit; never copy text or photos.
 

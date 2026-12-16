@@ -68,6 +68,9 @@ const RULES = {
   sperf: ['admin', 'admin'],
   // sidea/<id>: a tagline staff want remixed, and the versions the hourly job writes back (marketing/remix.mjs)
   sidea: ['admin', 'admin'],
+  // lead/<id>: people on LinkedIn who may be interested in our work, found by the weekly routine (marketing/leads.mjs)
+  // only while lcfg/site has on:true. Staff only; nothing ever messages them automatically. Name, headline, place, URL.
+  lead: ['admin', 'admin'], lcfg: ['admin', 'admin'],
   // aisub/<id>: finished heritage entries sent by Muse (Carina's assistant) through /api/ai-submissions. They wait
   // here until staff approve or reject them on the Review page; their photos stay private until then.
   // ailog/<id>: every accepted or refused attempt to send one. Only the server writes either.
@@ -1738,7 +1741,14 @@ export const SOC_IG = '29599481219692744', SOC_FB = '420313497842997', SOC_USER 
 // YouTube channel that Reels also go to as Shorts. Empty = YouTube is off. Set it only to The Cross Community
 // Network's own channel id, once that channel is connected to Composio for SOC_USER.
 export const SOC_YT = '';
-export const SOC_PLATS = s => ['ig', 'fb', ...(SOC_YT && s && s.kind === 'reel' ? ['yt'] : [])];
+// LinkedIn: Steve's own profile (his choice, 16 Dec 2026), only for posts he ticks "LinkedIn" on (on.li === true).
+export const SOC_PLATS = s => ['ig', 'fb', ...(SOC_YT && s && s.kind === 'reel' ? ['yt'] : []), 'li'];
+// LinkedIn text: the post's own LinkedIn words, else the Facebook caption, with the usual AI tells taken out (li-human)
+export function liText(s) {
+  let t = String((s && (s.li || s.fb || s.ig)) || '');
+  t = t.replace(/[\u200B-\u200D\u2060\uFEFF]/g, '').replace(/\s*\u2014\s*/g, ', ').replace(/\u2013/g, '-').replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/\u2026/g, '...').replace(/\u00A0/g, ' ');
+  return t.slice(0, 2900);
+}
 export const SOC_LATE_MS = 12 * 3600e3, SOC_WAIT_MS = 45 * 60e3, SOC_TRIES = 3, SOC_TICK_MS = 60e3;
 const SOC_URL = /^https:\/\/themagpyemap\.co\.uk\/api\/file\/[A-Za-z0-9_-]{4,60}$/;
 
@@ -1817,15 +1827,67 @@ async function socFb(env, s, r) {
   return { ...r, st: 'done', id, link: 'https://www.facebook.com/' + (id.includes('_') ? id : SOC_FB + '/posts/' + id) };
 }
 
+// LinkedIn: Steve's personal profile. Videos upload natively; pictures go with the post, or as a text post if LinkedIn won't take them.
+async function socLi(env, s, r) {
+  const commentary = liText(s);
+  let id = '';
+  if (s.kind === 'reel') {
+    const up = await composio(env, 'LINKEDIN_UPLOAD_VIDEO', { video_url: s.video });
+    if (!up.video_urn) throw new Error('LinkedIn didn’t take the video.');
+    id = String((await composio(env, 'LINKEDIN_CREATE_VIDEO_POST', { video_urn: up.video_urn, commentary, title: String(s.title || '').slice(0, 200) })).post_id || '');
+  } else {
+    const me = await composio(env, 'LINKEDIN_GET_MY_INFO', {});
+    if (!me.id) throw new Error('LinkedIn isn’t connected.');
+    const author = 'urn:li:person:' + me.id;
+    const images = (s.images || []).slice(0, 9).map((u, i) => ({ name: 'magpye-' + (i + 1) + '.jpg', mimetype: 'image/jpeg', s3key: u }));
+    let d;
+    try { d = await composio(env, 'LINKEDIN_CREATE_LINKED_IN_POST', { author, commentary, images, visibility: 'PUBLIC' }); }
+    catch (e) { d = await composio(env, 'LINKEDIN_CREATE_LINKED_IN_POST', { author, commentary: commentary + (s.site ? '\n\n' + s.site : '\n\nhttps://themagpyemap.co.uk/'), visibility: 'PUBLIC' }); }
+    id = String(d.id || d.post_id || d.share_id || d.urn || socId(d) || '');
+  }
+  if (!id) throw new Error('LinkedIn didn’t publish it.');
+  return { ...r, st: 'done', id, link: 'https://www.linkedin.com/feed/update/' + encodeURIComponent(id.startsWith('urn:') ? id : 'urn:li:share:' + id) + '/' };
+}
+
+// Staff: which apps the site's Composio account is connected to, and a sign-in link to connect LinkedIn.
+// The link goes straight to the browser of the staff member who asked; it is never stored or sent anywhere else.
+const SOC_APPS = ['linkedin', 'instagram', 'facebook', 'youtube'];
+async function cxApi(env, path, body) {
+  const r = await fetch('https://backend.composio.dev/api/v3' + path, { method: body ? 'POST' : 'GET', headers: { 'x-api-key': env.COMPOSIO_API_KEY, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(String(j.error?.message || j.message || 'Composio ' + r.status).slice(0, 200));
+  return j;
+}
+async function socLinks(env, me) {
+  if (!me || !me.admin) return fail(403, 'Only staff can see this.');
+  if (!env.COMPOSIO_API_KEY) return json({ ok: true, off: true, apps: {} });
+  const j = await cxApi(env, '/connected_accounts?user_ids=' + SOC_USER).catch(() => ({ items: [] }));
+  const apps = {};
+  for (const a of j.items || []) { const k = a.toolkit?.slug; if (SOC_APPS.includes(k) && apps[k] !== 'ACTIVE') apps[k] = a.status; }
+  return json({ ok: true, apps });
+}
+async function socConnect(env, me, body) {
+  if (!me || !me.admin) return fail(403, 'Only staff can do this.');
+  if (!env.COMPOSIO_API_KEY) return fail(400, 'Posting isn’t set up yet.');
+  if ((body && body.app) !== 'linkedin') return fail(400, 'Only LinkedIn can be connected here.');
+  let cfg = ((await cxApi(env, '/auth_configs?toolkit_slug=linkedin')).items || [])[0];
+  if (!cfg) cfg = (await cxApi(env, '/auth_configs', { toolkit: { slug: 'linkedin' }, auth_config: { type: 'use_composio_managed_auth' } })).auth_config;
+  if (!cfg || !cfg.id) return fail(502, 'Couldn’t start the LinkedIn sign-in.');
+  const l = await cxApi(env, '/connected_accounts/link', { auth_config_id: cfg.id, user_id: SOC_USER, callback_url: 'https://themagpyemap.co.uk/#admin' });
+  const url = String(l.redirect_url || l.redirectUrl || '');
+  if (!/^https:\/\//.test(url)) return fail(502, 'Couldn’t start the LinkedIn sign-in.');
+  return json({ ok: true, url });
+}
+
 async function socStep(env, path, s, plat, now) {
   const r = (s.res && s.res[plat]) || {};
   if (r.st === 'done' || r.st === 'fail') return false;
   let next;
-  try { next = plat === 'ig' ? await socIg(env, s, r) : plat === 'yt' ? await socYt(env, s, r) : await socFb(env, s, r); }
+  try { next = plat === 'ig' ? await socIg(env, s, r) : plat === 'yt' ? await socYt(env, s, r) : plat === 'li' ? await socLi(env, s, r) : await socFb(env, s, r); }
   catch (e) { const n = (r.n || 0) + 1; next = { ...r, n, err: String(e && e.message || e).slice(0, 200), ...(n >= SOC_TRIES ? { st: 'fail' } : {}) }; }
   const cur = (await readDoc(env, path)) || s;
   await putDoc(env, path, JSON.stringify({ ...cur, res: { ...(cur.res || {}), [plat]: { ...next, at: now } } }), false, 'social');
-  const name = plat === 'ig' ? 'Instagram' : plat === 'yt' ? 'YouTube' : 'Facebook';
+  const name = plat === 'ig' ? 'Instagram' : plat === 'yt' ? 'YouTube' : plat === 'li' ? 'LinkedIn' : 'Facebook';
   if (next.st === 'done') await socNote(env, path.slice(6), plat, true, s, 'Posted on ' + name, next.link);
   if (next.st === 'fail') await socNote(env, path.slice(6), plat, false, s, name + ' post failed: ' + next.err);
   return true;
@@ -1841,7 +1903,7 @@ export async function socialSweep(env, now = Date.now()) {
     const s = JSON.parse(row.data || '{}');
     if (s.make && !s.video) continue; // a staff video still being made into a Reel (marketing/make-reels.mjs)
     const bad = socCheck(s);
-    const on = { ig: s.on?.ig !== false, fb: s.on?.fb !== false, yt: s.on?.yt !== false };
+    const on = { ig: s.on?.ig !== false, fb: s.on?.fb !== false, yt: s.on?.yt !== false, li: s.on?.li === true };
     if (bad) {
       if (!s.res?.check) { await putDoc(env, row.path, JSON.stringify({ ...s, res: { ...(s.res || {}), check: bad } }), false, 'social'); await socNote(env, row.path.slice(6), 'all', false, s, 'Not posted: ' + bad); }
       continue;
@@ -2055,6 +2117,8 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'POST' && p === '/api/invite') return inviteSend(req, env, me, body);
     if (method === 'POST' && p === '/api/invite/import') return inviteImport(req, env, me, body);
     if (method === 'POST' && p === '/api/invite/draw') return inviteDraw(env, me);
+    if (method === 'GET' && p === '/api/social/links') return socLinks(env, me);
+    if (method === 'POST' && p === '/api/social/connect') return socConnect(env, me, body);
     if (method === 'GET' && p === '/api/signup/stuck') return signupStuck(env, me);
     if (method === 'POST' && p === '/api/signup/stuck') return signupStuckAct(req, env, me, body);
     if (method === 'GET' && p === '/api/articles') return archiveArticles(env, me);

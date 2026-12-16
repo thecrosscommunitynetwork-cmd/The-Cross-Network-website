@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB } from './web-api.js';
+import { liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -1266,6 +1266,48 @@ test('weekly social posts: only approved posts go out, on time, and only to The 
   // the clock endpoint works from outside, without a sign-in
   const t = await handleApi(new Request(ORIGIN + '/api/social/tick', { method: 'POST' }), env);
   assert.equal(t.status, 200);
+});
+
+test('LinkedIn: only posts ticked for LinkedIn go there; videos upload natively; staff-only connect', async () => {
+  const { env, call, signIn } = setup();
+  const boss = await signIn('boss@example.org'), mem = await signIn('m@example.org');
+  const calls = [];
+  globalThis.fetch = async (u, o) => {
+    const url = String(u), slug = url.split('/').pop().split('?')[0], a = o && o.body ? JSON.parse(o.body).arguments : null;
+    calls.push({ slug, a, url });
+    if (url.includes('/connected_accounts?')) return new Response(JSON.stringify({ items: [{ toolkit: { slug: 'linkedin' }, status: 'ACTIVE' }] }));
+    if (url.includes('/auth_configs')) return new Response(JSON.stringify({ items: [{ id: 'ac_li' }] }));
+    if (url.endsWith('/connected_accounts/link')) return new Response(JSON.stringify({ redirect_url: 'https://connect.composio.dev/link/x' }));
+    const data = slug === 'LINKEDIN_UPLOAD_VIDEO' ? { video_urn: 'urn:li:video:V1', status: 'AVAILABLE' }
+      : slug === 'LINKEDIN_CREATE_VIDEO_POST' ? { post_id: 'urn:li:share:77', status: 'PUBLISHED' }
+      : slug.startsWith('FACEBOOK') ? { response_data: { id: SOC_FB + '_9' } } : { id: 'c' + calls.length };
+    return new Response(JSON.stringify({ successful: true, data }), { status: 200 });
+  };
+  env.COMPOSIO_API_KEY = 'ak_test';
+  const F = 'https://themagpyemap.co.uk/api/file/', now = Date.now();
+  const put = (p, d) => call('PUT', '/api/doc', { cookie: boss, body: { p, d } });
+  const reel = { week: '2026-W51', when: now - 60e3, kind: 'reel', title: 'Pier', fb: 'Wigan Pier \u2014 a \u201Cgem\u201D', video: F + 'fvid01', cover: F + 'fimg01', images: [], ok: true };
+  await put('spost/a', { ...reel, on: { ig: false, fb: true } });
+  await put('spost/b', { ...reel, title: 'Pier 2', on: { ig: false, fb: false, li: true } });
+  await socialSweep(env, now + 61e3);
+  const li = calls.filter(c => c.slug.startsWith('LINKEDIN'));
+  assert.equal(li.length, 2, 'only the ticked post goes to LinkedIn');
+  assert.equal(li[0].slug, 'LINKEDIN_UPLOAD_VIDEO'); assert.equal(li[0].a.video_url, F + 'fvid01');
+  assert.equal(li[1].a.video_urn, 'urn:li:video:V1'); assert.equal(li[1].a.commentary, 'Wigan Pier, a "gem"');
+  const d = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs;
+  assert.equal(d.find(x => x.p === 'spost/b').d.res.li.st, 'done');
+  assert.ok(d.some(x => x.p === 'snote/b-li' && /Posted on LinkedIn/.test(x.d.msg) && /linkedin\.com/.test(x.d.link)));
+  assert.equal(liText({ fb: 'a\u200Bb \u2013 c\u2026' }), 'ab - c...');
+  // connect and status are staff only, and the sign-in link only goes back to the staff member who asked
+  assert.equal((await call('GET', '/api/social/links', { cookie: mem })).status, 403);
+  assert.equal((await call('POST', '/api/social/connect', { cookie: mem, body: { app: 'linkedin' } })).status, 403);
+  assert.equal((await call('POST', '/api/social/connect', { cookie: boss, body: { app: 'gmail' } })).status, 400);
+  assert.equal((await call('GET', '/api/social/links', { cookie: boss })).j.apps.linkedin, 'ACTIVE');
+  const c = await call('POST', '/api/social/connect', { cookie: boss, body: { app: 'linkedin' } });
+  assert.equal(c.j.url, 'https://connect.composio.dev/link/x');
+  // people found for LinkedIn and the on/off switch are staff only
+  assert.equal((await call('PUT', '/api/doc', { cookie: mem, body: { p: 'lcfg/site', d: { on: true } } })).status, 403);
+  assert.equal((await put('lcfg/site', { on: true })).status, 200);
 });
 
 test('Muse submissions: key needed, saved as pending with private photos, only staff approve or reject', async () => {
