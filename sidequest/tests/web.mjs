@@ -63,8 +63,8 @@ try {
   await p.click('#homeLink'); await p.waitForLoadState('load'); await wait(800);
   log('logo-goes-home', !(await p.url()).includes('#') && await p.isVisible('#v-map') && !(await p.isVisible('#welcome')), await p.url());
   // visitors who haven't joined: Map, What's on, More, red switch, then Explore and Heritage greyed; no Compete, no report button
-  log('guest-tab-order', await p.evaluate(() => [...document.querySelectorAll('#pubTabs > *')].filter(e => e.offsetParent).sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(e => e.id || e.getAttribute('href')).join(' ')) === '#map #news #whatson #more netSw #archives #heritage');
-  log('guest-archives-heritage-grey', await p.evaluate(() => ['archives', 'heritage'].every(v => document.querySelector('#pubTabs a[href="#' + v + '"]').classList.contains('lk'))));
+  log('guest-tab-order', await p.evaluate(() => [...document.querySelectorAll('#pubTabs > *')].filter(e => e.offsetParent).sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(e => e.id || e.getAttribute('href')).join(' ')) === '#map #archives netSw #whatson #more');
+  log('guest-archives-heritage-grey', await p.evaluate(() => ['archives'].every(v => document.querySelector('#pubTabs a[href="#' + v + '"]').classList.contains('lk')) && ['heritage'].every(v => document.querySelector('#v-more .menu a[href="#' + v + '"]').classList.contains('lk'))));
   log('guest-no-report-button', !(await p.isVisible('#probBtn')));
   const lyrT = await p.evaluate(() => { drawChips(); return [...document.querySelectorAll('#lyrPanel section')].map(x => x.textContent).join(' | '); });
   log('guest-layers-locked', /Members only.*Memorials/.test(lyrT) && /Members only.*Suggested by locals/.test(lyrT) && /Members only.*Parks/.test(lyrT) && !/Free for everyone[^|]*(Memorials|Suggested by locals|Parks)/.test(lyrT), lyrT.slice(0, 400));
@@ -74,7 +74,7 @@ try {
   await p.goto(BASE + '/#map'); await wait(800);
   log('guest-other-areas-grey', await p.evaluate(() => { viewMenu(true); const r = [...document.querySelectorAll('#viewMenu .vopt')]; viewMenu(false); return r.length > 1 && r.every(b => (b.dataset.view === 'local') !== b.classList.contains('lk')); }));
   // the big red network switch: visitors see it locked
-  log('switch-in-middle-of-menu', await p.evaluate(() => { const t = [...document.querySelectorAll('#pubTabs > *')]; return t.length === 8 && t[4].id === 'netSw'; }));
+  log('switch-in-middle-of-menu', await p.evaluate(() => { const t = [...document.querySelectorAll('#pubTabs > *')]; return t.length === 5 && t[2].id === 'netSw'; }));
   log('switch-locked-for-visitors', await p.evaluate(() => document.getElementById('netSw').classList.contains('lk')));
   await p.click('#netSw'); await wait(300);
   const lockedT = await p.textContent('#netList');

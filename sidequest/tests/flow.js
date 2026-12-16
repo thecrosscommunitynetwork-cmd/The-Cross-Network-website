@@ -489,7 +489,7 @@ await as(false,'guest1');await go('whatson');await p.waitForTimeout(300);
  log('guest-sees-whatson',(await p.textContent('#evList')).includes('Mesnes Park picnic')&&(await p.textContent('#calDayH')).includes(String(d.getDate()))&&!(await p.isVisible('#evForm')),'')}
 await p.screenshot({path:D+'/46-whatson.png'});
 await go('business');await p.waitForTimeout(200);log('guest-sees-business',await p.isVisible('#v-business'),'');
-log('guest-tabs-locked',await p.$eval('#pubTabs a[href="#heritage"]',a=>a.classList.contains('lk'))&&await p.$eval('#pubTabs a[href="#archives"]',a=>a.classList.contains('lk'))&&!(await p.$eval('#pubTabs a[href="#whatson"]',a=>a.classList.contains('lk'))),'');
+log('guest-tabs-locked',await p.$eval('#v-more .menu a[href="#heritage"]',a=>a.classList.contains('lk'))&&await p.$eval('#pubTabs a[href="#archives"]',a=>a.classList.contains('lk'))&&!(await p.$eval('#pubTabs a[href="#whatson"]',a=>a.classList.contains('lk'))),'');
 await go('map');await p.waitForTimeout(300);log('guest-map-no-places',!(await p.$('#mapBox [data-place=faceofwigan]')),'');
 await p.click('#postBtn').catch(()=>{});await p.waitForTimeout(300);log('guest-share-gated',(await p.evaluate(()=>location.hash))==='#gate'&&!!(await p.$('#regForm')),await p.evaluate(()=>location.hash));
 STORE['promo/FLYER1']={where:'Flyers at Wigan Library',offer:'d14',spots:50,note:'Enjoy!',on:true,t:Date.now()};
@@ -828,7 +828,7 @@ await as(false,'visitor1');await go('map');await p.waitForTimeout(300);
  log('news-three-reactions',await p.evaluate(()=>document.querySelectorAll('#newsList .nw')[0].querySelectorAll('[data-rx]').length)===3&&!!(await p.$('#newsList [data-rx=love]'))&&!(await p.$('#newsList [data-rx=smile]')),'');
  log('news-reply-wording',(await p.textContent('#newsList form[data-ncom] button')).trim()==='Reply','');
  await go('map');await p.waitForTimeout(50);STORE['news/nbell1']={uid:'someone2',by:'Sue',kind:'update',text:'Fresh news for the bell',tags:[],imgs:[],t:Date.now()};await p.reload();await p.waitForTimeout(600);
- log('whats-new-tab-before-whatson',await p.evaluate(()=>{const t=[...document.querySelectorAll('#pubTabs a')].map(a=>a.getAttribute('href'));return t.indexOf('#news')===t.indexOf('#whatson')-1&&document.querySelector('#pubTabs a[href="#news"]').textContent.includes("What's New")&&!document.querySelector('#v-more .menu a[href="#news"]')&&document.querySelector('#v-news .vt .no16').textContent==='16+'}),'');
+ log('whats-new-tab-before-whatson',await p.evaluate(()=>{const t=[...document.querySelectorAll('#pubTabs a')].map(a=>a.getAttribute('href'));return t.join(' ')==='#map #archives #whatson #more'&&document.querySelector('#v-more .menu a[href="#news"]').textContent.includes("What's New")&&document.querySelector('#v-news .vt .no16').textContent==='16+'}),'');
  log('news-dot-green-in-more',(await p.textContent('#newsDot')).trim()==='1'&&await p.evaluate(()=>!document.getElementById('newsDot').classList.contains('hide')&&getComputedStyle(document.getElementById('newsDot')).backgroundColor==='rgb(46, 125, 50)'),'');
  log('bell-green-with-number',await p.evaluate(()=>getComputedStyle(document.getElementById('bellBtn')).backgroundColor)==='rgb(46, 125, 50)'&&await p.evaluate(()=>document.getElementById('bellBtn').classList.contains('hot'))&&(await p.textContent('#bellDot')).trim()==='1'&&await p.isVisible('#bellBtn'),await p.textContent('#bellDot'));
  await p.screenshot({path:D+'/61-bell.png'});
