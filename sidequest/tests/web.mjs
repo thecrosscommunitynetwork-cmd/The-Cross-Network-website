@@ -464,6 +464,13 @@ try {
         const opened = await a.evaluate(() => { const c = document.querySelector('#socList [data-sp]') || document.getElementById('socCard'), r = c.getBoundingClientRect(); let d = c.parentElement; while (d && d.tagName !== 'DETAILS') d = d.parentElement; return (!d || d.open) && r.top >= 0 && r.top < innerHeight; });
         log('flag-social-waiting', !!flag && /need|Social posts|waiting|Report|review/i.test(bar) && opened, bar.slice(0, 80));
       }
+      { // the "Needs you" tile on the Dashboard opens the list and it stays open
+        await a.evaluate(() => { location.hash = '#admin'; document.getElementById('needPop') && (document.getElementById('needPop').hidden = true); }); await a.waitForTimeout(600);
+        const tile = await a.$('[data-gl="needs"]'); if (tile) { await tile.scrollIntoViewIfNeeded(); await tile.click(); await a.waitForTimeout(500); }
+        const open = await a.evaluate(() => { const p = document.getElementById('needPop'); return !!p && !p.hidden; });
+        log('needs-you-tile-opens', !!tile && open);
+        await a.keyboard.press('Escape'); await a.waitForTimeout(200);
+      }
       { // every post says which brand it is for, and the filter shows one brand at a time
         const lab = await a.evaluate(() => ['w1a', 'w1b'].map(id => { const c = document.querySelector('[data-sp="' + id + '"]'); return c ? c.querySelector('.brandb').textContent + '|' + c.classList.contains('tc') : ''; }));
         await a.click('[data-socb="tc"]'); await a.waitForTimeout(300);

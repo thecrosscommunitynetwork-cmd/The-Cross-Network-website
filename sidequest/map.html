@@ -3292,8 +3292,9 @@ function renderGlance(){const g=$('glance');if(!g)return;const n=v=>(+v||0).toLo
     ['🗳️','To review',cmdTry(()=>allSubs.filter(x=>!reviews[x.k]).length,0),'#review','review','gl-purple'],
     ['📍','Places on the map',cmdTry(()=>allPlaces().length,0),'#aplaces','places','gl-slate']];
   g.innerHTML=T.map(([i,l,v,h,k,c])=>`<a class="gl ${c}" href="${h}" data-gl="${k}"><span class="gli" aria-hidden="true">${i}</span><b>${n(v)}</b><span>${l}</span></a>`).join('');
-  g.querySelector('[data-gl="needs"]').onclick=e=>{e.preventDefault();$('bellBtn').click()};
-  g.querySelector('[data-gl="soc"]').onclick=e=>{e.preventDefault();openSec('socCard')}}
+  // stopPropagation: otherwise the page's "tap outside closes the list" handler shut it straight away (Steve, 16 Dec)
+  g.querySelector('[data-gl="needs"]').onclick=e=>{e.preventDefault();e.stopPropagation();$('bellBtn').click()};
+  g.querySelector('[data-gl="soc"]').onclick=e=>{e.preventDefault();e.stopPropagation();goTo('#admin','Social posts')}}
 // every admin page: a sticky jump bar, one tap to reach (and open) any section
 function admJump(){ADMV.forEach(v=>{const pg=document.querySelector('#v-'+v+' .page'),bar=pg&&pg.querySelector('.asecbar');if(!bar||bar.dataset.jump)return;bar.dataset.jump='1';
   const secs=[...pg.querySelectorAll(':scope>.asec')];if(secs.length<2)return;bar.classList.add('secjump');
