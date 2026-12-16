@@ -3880,7 +3880,7 @@ function renderSoc(force){const box=$('socList');if(!box)return;cmdTry(renderCmd
       +'<div class="socmedia">'+(p.kind==='reel'&&p.video?'<video controls playsinline preload="none" src="'+esc(p.video)+'"'+(p.cover?' poster="'+esc(p.cover)+'"':'')+' aria-label="'+esc(p.title||'Video')+'"></video>':img)+'</div>'
       +'<div class="socpick" role="radiogroup" aria-label="Decision for '+esc(p.title||'this post')+'"><label><input type="radio" name="pk-'+esc(p.id)+'" value="ok" data-pick'+(pk==='ok'?' checked':'')+'> ✅ OK to post</label>'
       +'<label class="fl"><input type="radio" name="pk-'+esc(p.id)+'" value="flag" data-pick'+(pk==='flag'?' checked':'')+'> 🚩 Needs re-doing</label></div>'
-      +(pk==='flag'?'<input class="socfn" data-fnote placeholder="What should change? (optional)" value="'+esc(socFN[p.id]||'')+'" aria-label="What should change">':'')+'</div>'}).join('')||'<p class="note">Nothing waiting for you to check this week. 👍</p>';
+      +(pk==='flag'?'<textarea class="socfn" data-fnote maxlength="3000" rows="3" placeholder="What should change? You can paste new wording here (optional)" aria-label="What should change">'+esc(socFN[p.id]||'')+'</textarea>':'')+'</div>'}).join('')||'<p class="note">Nothing waiting for you to check this week. 👍</p>';
   $('socOk').disabled=!todo.length;$('socDoneN').textContent='('+done.length+')';
   $('socDone').innerHTML=done.map(p=>{const busy=socBusy(p),dis=busy?' disabled':'',imgs=p.kind==='reel'?[p.cover].filter(Boolean):(p.images||[]);
     return '<div class="socp'+(isTc(p)?' tc':'')+(busy?' done':'')+'" data-sp="'+esc(p.id)+'"><div class="socph"><b>'+(p.kind==='reel'?'🎬 Reel':'🖼️ Post')+'</b> <input type="datetime-local" data-sf="when" value="'+socLocal(p.when)+'"'+dis+' aria-label="Date and time"> '+(isTc(p)?'<span class="brandb tc">✚ THE CROSS NETWORK</span> ':'<span class="brandb mm">🗺️ MAGPYE MAP</span> ')+'<span>'+esc(p.title||'')+'</span>'+(p.site?' <a class="note" href="'+esc(p.site)+'" target="_blank" rel="noopener">'+esc(p.site.replace(/^https:\/\//,''))+'</a>':'')
@@ -3990,7 +3990,7 @@ if($('socCard')){
     else socSave(id,{[f==='igt'?'ig':'fb']:e.target.value.slice(0,f==='igt'?2200:5000)})});
   $('socList').addEventListener('change',e=>{const row=e.target.closest('[data-sp]');if(!row)return;const id=row.dataset.sp;
     if(e.target.hasAttribute('data-pick')){socPick[id]=e.target.value;renderSoc(true);if(e.target.value==='flag'){const n=document.querySelector('[data-sp="'+id+'"] [data-fnote]');if(n)n.focus()}}});
-  $('socList').addEventListener('input',e=>{if(!e.target.hasAttribute('data-fnote'))return;socFN[e.target.closest('[data-sp]').dataset.sp]=e.target.value.slice(0,300)});
+  $('socList').addEventListener('input',e=>{if(!e.target.hasAttribute('data-fnote'))return;socFN[e.target.closest('[data-sp]').dataset.sp]=e.target.value.slice(0,3000)});
   $('socOk').addEventListener('click',socSubmit);
   $('socDone').addEventListener('click',e=>{if(e.target.hasAttribute('data-socback')){socSave(e.target.closest('[data-sp]').dataset.sp,{ok:false,flag:null}).then(()=>renderSoc(true));return}
     if(!e.target.hasAttribute('data-socdel'))return;const id=e.target.closest('[data-sp]').dataset.sp;

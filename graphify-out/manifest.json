@@ -3060,9 +3060,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1797376761.8204653,
-    "seen": 1797377099.672645,
-    "ast_hash": "24a9cc6092d19af61775f3103fc1e0c6",
+    "mtime": 1797385868.082958,
+    "seen": 1797386193.8758817,
+    "ast_hash": "3d7eeeca8805897e361fc92302f05738",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -6990,27 +6990,27 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/feature-bill-owen/story.json": {
-    "mtime": 1797376412.749346,
-    "seen": 1797377099.6632168,
-    "ast_hash": "11ee22d5b520addcdf9ac172959ff43b",
+    "mtime": 1797385604.9821672,
+    "seen": 1797386193.8669798,
+    "ast_hash": "29594cf2fcd02d01a82815d22ff6d9d9",
     "semantic_hash": ""
   },
   "sidequest/marketing/feature-bill-owen/upload.mjs": {
-    "mtime": 1797376723.0617988,
-    "seen": 1797377099.6632192,
-    "ast_hash": "1faedff1cc9d7cd2c01f851af7b2159d",
+    "mtime": 1797385842.394253,
+    "seen": 1797386193.8669834,
+    "ast_hash": "a378e117100279faffd6f6d179d92de3",
     "semantic_hash": ""
   },
   "sidequest/marketing/feature-bill-owen/week-2026-12-13/queue.json": {
-    "mtime": 1797376753.3390875,
-    "seen": 1797377099.6632216,
-    "ast_hash": "2a16f7e94b0be2645f1eeaa67d76eb60",
+    "mtime": 1797385860.1479945,
+    "seen": 1797386193.8669858,
+    "ast_hash": "6e6833f163bf5099f336b9804e05e674",
     "semantic_hash": ""
   },
   "sidequest/marketing/feature-bill-owen/bill-owen-cover.jpg": {
-    "mtime": 1797376699.8451128,
-    "seen": 1797377099.6739163,
-    "ast_hash": "179face1b8252c427106fea5534a061f",
+    "mtime": 1797385831.2695787,
+    "seen": 1797386193.8770218,
+    "ast_hash": "8b8f5ccee81630e673510e8f490ed63c",
     "semantic_hash": ""
   },
   "sidequest/marketing/feature-bill-owen/ss-browning.jpg": {

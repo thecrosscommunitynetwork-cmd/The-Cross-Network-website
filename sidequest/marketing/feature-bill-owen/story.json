@@ -3,15 +3,33 @@
  "real": true,
  "aiText": "AI voice · Photo: uboat.net",
  "voice": 8,
- "hook": "He was just sixteen when his ship was torpedoed.",
+ "hook": "From a dear friend, and son of Bill Owen.",
  "endQ": "Is there a wartime story in your family? Tell us 👇",
  "endF": "Story courtesy of the family of Bill Owen",
  "endVo": "Read Bill's full story on the Magpye Map. Story courtesy of the family of Bill Owen.",
  "scenes": [
-  { "img": "ss-browning.jpg", "fit": true, "line": "In 1942, sixteen-year-old Bill Owen joined the SS Browning at Birkenhead docks." },
-  { "img": "ss-browning.jpg", "line": "She was carrying American military stores, including TNT, to North Africa." },
-  { "img": "ss-browning.jpg", "fit": true, "line": "On 12 November 1942, the German submarine U-593 torpedoed her near Oran." },
-  { "img": "ss-browning.jpg", "line": "The crew took to the lifeboats. The Browning exploded and sank." },
-  { "img": "ss-browning.jpg", "fit": true, "line": "HMS Fluellen picked up 61 survivors. Bill was one of them." }
+  {
+   "img": "ss-browning.jpg",
+   "fit": true,
+   "line": "Bill sailed on the SS Browning on the day she was torpedoed by U-593, the 12th of November 1942."
+  },
+  {
+   "img": "ss-browning.jpg",
+   "line": "On the captain's command, the crew scurried to grab their life jackets and jump into a small boat to escape."
+  },
+  {
+   "img": "ss-browning.jpg",
+   "fit": true,
+   "line": "Within what seemed like a matter of minutes, the Browning exploded and sank."
+  },
+  {
+   "img": "ss-browning.jpg",
+   "line": "HMS Fluellen picked up the survivors. Bill was one of them."
+  },
+  {
+   "img": "ss-browning.jpg",
+   "fit": true,
+   "line": "He was just sixteen years old."
+  }
  ]
 }
