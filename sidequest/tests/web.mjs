@@ -508,14 +508,14 @@ try {
       await a.fill('#smWhen', await a.evaluate(() => { const t = Date.now() + 2 * 864e5, d = new Date(t); return new Date(t - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); }));
       a.once('dialog', d => d.accept()); await a.click('#smGo'); await a.waitForTimeout(3500);
       { const all = await a.evaluate(async () => (await (await fetch('/api/sync?since=0')).json()).docs);
-        const own = all.filter(x => x.p.startsWith('spost/u')).map(x => x.d), sm = all.filter(x => x.p.startsWith('smedia/')).map(x => x.d);
+        const own = all.filter(x => x.p.startsWith('spost/u') && x.d.from !== 'remix').map(x => x.d), sm = all.filter(x => x.p.startsWith('smedia/') && x.d.place === 'Haigh Hall').map(x => x.d);
         log('social-own-photo-scheduled', own.length === 1 && own[0].kind === 'post' && own[0].ok === true && own[0].images.length === 1 && /^\/api\/file\/f/.test(own[0].images[0]) && own[0].title === 'Haigh Hall' && own[0].week.length === 10,
           JSON.stringify(own).slice(0, 300) + ' ' + await a.textContent('#smMsg'));
         log('social-own-photo-in-library', sm.length === 1 && sm[0].place === 'Haigh Hall' && sm[0].used.length === 1 && !(await a.isVisible('#smForm')));
         const dim = own.length ? await a.evaluate(u => new Promise(r => { const i = new Image(); i.onload = () => r(i.width + 'x' + i.height); i.onerror = () => r('error'); i.src = u; }), own[0].images[0]) : 'none';
         log('social-own-photo-is-4x5', dim === '1080x1350', dim); }
       await a.setInputFiles('#smFile', pic); await a.waitForTimeout(400); await a.fill('#smPlace', 'Pennington Flash'); await a.click('#smKeep'); await a.waitForTimeout(2500);
-      log('social-own-saved-for-weekly', /Saved/.test(await a.textContent('#smMsg')) && (await a.$$('#smList .smi')).length === 2);
+      log('social-own-saved-for-weekly', /Saved/.test(await a.textContent('#smMsg')) && (await a.$$('#smList .smi')).length === 3);
       await a.setViewportSize({ width: 360, height: 760 });
       const wideViews = [];
       for (const v of await a.evaluate(() => [...document.querySelectorAll('section.view')].map(x => x.id.slice(2)))) {

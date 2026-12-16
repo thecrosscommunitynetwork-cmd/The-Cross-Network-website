@@ -4236,9 +4236,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1797401715.0115092,
-    "seen": 1797403606.2610204,
-    "ast_hash": "bc21815816d3dab79dd547526cf0a4e4",
+    "mtime": 1797404215.232676,
+    "seen": 1797404560.872145,
+    "ast_hash": "af74d723ad4552df4efeb24ea67dc4bf",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
