@@ -235,6 +235,7 @@ body.guest #pubTabs a[href="#map"]{order:1}body.guest #pubTabs a[href="#news"]{o
 .fab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
 .postBtn{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;font:700 16px "Plus Jakarta Sans";padding:13px 22px;border-radius:99px;border:0;background:var(--acc);color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap;display:flex;gap:8px;align-items:center}
 .postBtn svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2}
+.gpsask{position:fixed;left:12px;right:12px;bottom:calc(110px + env(safe-area-inset-bottom));z-index:55;max-width:440px;margin:0 auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 12px 32px rgba(0,0,0,.25)}.gpsask h3{margin:0 0 6px;font-size:18px}.gpsask p{margin:0 0 10px;font-size:15px;line-height:1.45}.gpsaskb{display:flex;flex-wrap:wrap;gap:8px}
 .status{position:absolute;left:12px;top:58px;max-width:min(calc(100% - 80px),380px);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .attr{position:absolute;left:6px;bottom:2px;font-size:11px;color:var(--mut)}
 .attr a{color:inherit}
@@ -2195,15 +2196,28 @@ let placing=false,watch=null;
 function setStatus(t){$('status').textContent=t;$('status').classList.toggle('hide',!t)}
 function setMe(lat,lng,how){S.me={lat,lng,how};saveLocal();placing=false;box.classList.remove('placing');
   const n=quests().map(p=>[p,dist(lat,lng,p.lat,p.lng)]).sort((a,b)=>a[1]-b[1])[0];
-  const rd=roadAt(lat,lng),ar=areaAt(lat,lng);setStatus((rd?'You\'re on '+rd+' · ':ar?'You\'re in '+ar+' · ':'')+(n[1]<=REACH?'You\'re at '+n[0].name+'. Tap it to collect.':'Nearest quest: '+n[0].name+', '+fmtM(n[1]))+(how==='tap'?' · test location':''));
+  const rd=roadAt(lat,lng),ar=areaAt(lat,lng);setStatus((rd?'You\'re on '+rd+' · ':ar?'You\'re in '+ar+' · ':'')+(n[1]<=REACH?'You\'re at '+n[0].name+'. Tap it to collect.':'Nearest quest: '+n[0].name+', '+fmtM(n[1]))+(how==='tap'?' · 📌 your pin. Turn on location 📍 to collect points':''));
   drawMap();if(sel&&!$('peek').classList.contains('hide'))peek(sel,true);if(!$('v-explore').classList.contains('hide'))renderExplore()}
 function startPlacing(msg){placing=true;box.classList.add('placing');setStatus(msg)}
-function locate(){if(!navigator.geolocation)return startPlacing('Location isn\'t available here. Tap the map to set where you are.');setStatus('Finding you…');
-  try{if(watch!=null)navigator.geolocation.clearWatch(watch);watch=navigator.geolocation.watchPosition(p=>{if(!followed){followed=true;flyTo(p.coords.latitude,p.coords.longitude,1)}setMe(p.coords.latitude,p.coords.longitude,'gps')},()=>startPlacing('Location is off here. Tap the map to set where you are (test mode).'),{enableHighAccuracy:true,maximumAge:5000,timeout:12000})}
-  catch(e){startPlacing('Location isn\'t available here. Tap the map to set where you are.')}}
-function autoLocate(){const hint=()=>{if(!S.me)setStatus('Tap the location button to show where you are.')};
+function locate(){if(!navigator.geolocation)return startPlacing('📌 Location isn\'t available. Tap the map where you are to drop a pin.');setStatus('Finding you…');
+  try{if(watch!=null)navigator.geolocation.clearWatch(watch);watch=navigator.geolocation.watchPosition(p=>{if(!followed){followed=true;flyTo(p.coords.latitude,p.coords.longitude,1)}setMe(p.coords.latitude,p.coords.longitude,'gps')},()=>{startPlacing('📌 Location is off. Tap the map where you are to drop a pin, or allow location for this site in your phone\'s settings.');gpsAsk(true)},{enableHighAccuracy:true,maximumAge:5000,timeout:12000})}
+  catch(e){startPlacing('📌 Location isn\'t available. Tap the map where you are to drop a pin.')}}
+// Collecting points needs a real GPS fix; a dropped pin is only for browsing nearby places.
+const gpsOn=()=>!!(S.me&&S.me.how==='gps');
+// Ask every visitor once for location, with a drop-a-pin fallback (Steve, 16 Dec).
+function gpsAsk(denied){if($('welcome')||$('gpsAsk'))return;let asked=false;try{asked=!!localStorage.getItem('mm-gpsask')}catch(e){}
+  if(asked&&!denied)return;if(gpsOn())return;
+  const c=document.createElement('div');c.id='gpsAsk';c.className='gpsask';c.setAttribute('role','dialog');c.setAttribute('aria-labelledby','gpsAskT');
+  c.innerHTML='<h3 id="gpsAskT">📍 '+(denied?'Location is turned off':'Show places near you?')+'</h3><p>'+(denied?'Your phone isn\'t sharing your location with this site. To turn it on: <b>Settings › Safari › Location › Allow</b> (iPhone) or tap the 🔒 by the web address (Android). Or drop a pin where you are.':'Allow location so the map can show where you are, what\'s near you, and let you collect points at each place. It stays on your phone.')+'</p>'
+    +'<div class="gpsaskb">'+(denied?'':'<button type="button" class="btn" id="gpsYes">Allow location</button>')+'<button type="button" class="btn ghost" id="gpsPin">📌 Drop a pin instead</button><button type="button" class="btn ghost sm" id="gpsNo">Not now</button></div>';
+  document.body.appendChild(c);const shut=()=>{c.remove();try{localStorage.setItem('mm-gpsask','1')}catch(e){}};
+  if($('gpsYes'))$('gpsYes').onclick=()=>{shut();locate()};
+  $('gpsPin').onclick=()=>{shut();if(typeof go==='function'&&location.hash&&location.hash!=='#map')go('map');startPlacing('📌 Tap the map where you are to drop your pin.')};
+  $('gpsNo').onclick=()=>{shut();if(!S.me)setStatus('Tap the location button to show where you are.')};
+  (c.querySelector('#gpsYes')||c.querySelector('#gpsPin')).focus()}
+function autoLocate(){const hint=()=>{if(!gpsOn()&&!S.me)setStatus('Tap the location button to show where you are.');gpsAsk(false)};
   if(!navigator.geolocation||!navigator.permissions||!navigator.permissions.query)return hint();
-  navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')locate();else hint()}).catch(hint)}
+  navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')locate();else if(r.state==='denied'){if(!S.me)setStatus('📌 Location is off. Tap the location button or drop a pin.');let a=false;try{a=!!localStorage.getItem('mm-gpsask')}catch(e){}if(!a)gpsAsk(true)}else hint()}).catch(hint)}
 $('loc').onclick=()=>{if(S.me&&S.me.how==='gps')flyTo(S.me.lat,S.me.lng,1.2);else locate()};
 
 const LYR=[['Places',['quest','heritage','memorial','mining','art','museum','nature','views','community','gems','camp','biz','pies']],['Activity',[['photos','Photos','#2a6fdb'],['jobs','Partner jobs','#14181a']]],['Map',[['osm','Transport and services','#1d4ed8']]]];
@@ -2237,7 +2251,7 @@ const distTo=p=>S.me?dist(S.me.lat,S.me.lng,p.lat,p.lng):null;
 const dirUrl=p=>'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+p.lat.toFixed(5)+','+p.lng.toFixed(5);
 const appleUrl=p=>'https://maps.apple.com/?dirflg=d&daddr='+p.lat.toFixed(5)+','+p.lng.toFixed(5)+'&q='+encodeURIComponent(p.name);
 function lockedSheet(p){sheet('<div class="hero">'+illo(p.il||'park',3)+'</div><div class="in"><span class="tag">'+esc(CATS[p.cat]?.n||'')+'</span>'+(tier()==='guest'&&!isLocked(p.cat)?'<h2>Join free to see this place</h2><p>Join free to see places on the map, collect stamps and earn points.</p><a class="btn" href="#gate">Join free</a>':'<h2>Members only</h2><p>'+esc(CATS[p.cat]?.n||'This layer')+' are for members. Join to see this place and the rest of the members\' map.</p><a class="btn" href="#join">Become a member</a>')+'</div>')}
-function peek(id,keep){const p=P(id);if(!p)return;if(!guestTap(id))return;if(!canSee(p.cat)&&!passFor(p.id)){lockedSheet(p);return}sel=id;stBump('pv',id);spot=null;$('peek').classList.remove('spot');$('sheet').classList.add('hide');const d=distTo(p),isQ=collectable(p),near=isQ&&d!=null&&d<=reachOf(p),got=S.stamps[id];
+function peek(id,keep){const p=P(id);if(!p)return;if(!guestTap(id))return;if(!canSee(p.cat)&&!passFor(p.id)){lockedSheet(p);return}sel=id;stBump('pv',id);spot=null;$('peek').classList.remove('spot');$('sheet').classList.add('hide');const d=distTo(p),isQ=collectable(p),near=isQ&&d!=null&&d<=reachOf(p)&&gpsOn(),got=S.stamps[id];
   $('peek').innerHTML='<div class="im">'+picFor(p)+'</div><div><h3>'+esc(p.name)+'</h3><div class="sub">'+esc(CATS[p.cat].n)+(d!=null?' · '+fmtM(d):'')+'</div>'+(p.addr?'<div class="sub">'+esc(p.addr)+'</div>':'')+(locUnsure(p)?'<div class="sub locw">⚠️ '+(p.ver==='unverified'?'Location not confirmed':'Location approximate')+': check on a map before you travel</div>':'')+'<div class="row">'+
     (isQ&&!got?'<button class="btn sm" data-collect="'+id+'"'+(near?'':' disabled')+'>Collect +'+ptsFor(p)+'</button>':isQ?'<span class="tag done">Collected</span>':'')+'<button class="btn sm ghost" data-open="'+id+'">Details</button>'+(canAddPic(p)?addPicBtn(id):'')+'<a class="btn sm ghost" href="'+esc(dirUrl(p))+'" target="_blank" rel="noopener">Directions</a>'+(p.web?'<a class="btn sm ghost" href="'+esc(p.web)+'" target="_blank" rel="noopener sponsored">Website</a>':'')+'</div></div>';
   $('peek').classList.remove('hide');if(!keep)drawPins()}
@@ -2247,8 +2261,8 @@ function guestTap(id){if(!WEB||WEB.signedIn)return true;let first=null;try{first
   if(!first||first===id){try{sessionStorage.setItem(GUEST_KEY,id)}catch(e){}return true}
   openSignIn('Enjoying it? Sign in free to keep exploring. It takes a minute and needs no password.');return false}
 function openSignIn(msg){closeWelcome();if(sel||spot)closePeek();go('me');if(msg)toast(msg);setTimeout(()=>{const c=$('wCode'),e=c&&c.offsetParent?c:$('wEmail');if(e)e.focus()},80)}
-function closeWelcome(){const w=$('welcome');if(w){w.remove();try{sessionStorage.setItem('mm-welcome','1')}catch(e){}}}
-function showWelcome(){if($('welcome'))return;const w=document.createElement('div');w.className='welcome';w.id='welcome';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','wlT');
+function closeWelcome(){const w=$('welcome');if(w){w.remove();try{sessionStorage.setItem('mm-welcome','1')}catch(e){}setTimeout(()=>{if(typeof autoLocate==='function')autoLocate()},400)}}
+function showWelcome(){if($('gpsAsk'))$('gpsAsk').remove();if($('welcome'))return;const w=document.createElement('div');w.className='welcome';w.id='welcome';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','wlT');
   w.innerHTML='<div>'+document.querySelector('#homeLink svg').outerHTML.replace('width="28" height="28"','width="56" height="56"')+'<h2 id="wlT">Welcome to The Magpye Map</h2><p>Your guide to hidden gems, heritage and local stories across Wigan.</p>'+
   '<ul><li>Find places to explore near you</li><li>Collect points and swap them for rewards</li><li>Enter photo competitions and share memories</li></ul>'+
   '<div class="acts"><button class="btn" type="button" data-wl="go">Get started, it\'s free</button><button class="btn ghost" type="button" data-wl="look">Have a look around first</button></div>'+
@@ -2283,7 +2297,7 @@ function loreHtml(p){const l=loreOf(p);if(!l)return '';
     (l.w?'<p class="note">Read more: <a href="'+esc(wikiUrl(l.w))+'" target="_blank" rel="noopener">'+esc(l.w)+' on Wikipedia</a></p>':'')}
 function placeRecHtml(p){const rows=[['Type',p.sub],['Period',p.period],['Designation',p.desig],['Condition',p.cond],['Access',p.access],['County',p.cty],['Location',p.ver==='unverified'?'Not confirmed: research required':p.ver==='approximate'?'Approximate: research required':p.chk?'Checked '+p.chk:'']].filter(r=>r[1]),cs=colsOf(p),src=/^https:\/\/www\.wikidata\.org\/wiki\/Q\d+$/.test(p.wiki||'')?p.wiki:'';
   return (cs.length?'<div class="row colb">'+cs.map(k=>'<button type="button" class="tag colt" data-colgo="'+k+'">'+COLS[k].ic+' '+esc(COLS[k].n)+'</button>').join('')+'</div>':'')+(rows.length?'<dl class="rec">'+rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl>'+(src?'<p class="note">Historical source: <a href="'+esc(src)+'" target="_blank" rel="noopener">record on Wikidata</a></p>':''):'')}
-function showPlace(id){const p=P(id);if(!p)return;if(!ADM&&/^[a-z0-9-]{1,70}$/.test(id))mmStat({path:'#place/'+id});if(!canSee(p.cat)&&!passFor(p.id)){lockedSheet(p);return}sel=id;curPost='';stBump('pv',id);const d=distTo(p),isQ=collectable(p),near=isQ&&d!=null&&d<=reachOf(p),got=S.stamps[id];
+function showPlace(id){const p=P(id);if(!p)return;if(!ADM&&/^[a-z0-9-]{1,70}$/.test(id))mmStat({path:'#place/'+id});if(!canSee(p.cat)&&!passFor(p.id)){lockedSheet(p);return}sel=id;curPost='';stBump('pv',id);const d=distTo(p),isQ=collectable(p),near=isQ&&d!=null&&d<=reachOf(p)&&gpsOn(),got=S.stamps[id];
   const ps=posts.filter(o=>o.place===id),js=jobs.filter(j=>j.place===id&&j.status!=='closed'),st=stories().find(s=>s.place===id&&s.p.length);
   sheet('<div class="hero">'+picFor(p)+'</div><div class="in"><div class="row" style="margin-bottom:6px"><span class="tag">'+esc(CATS[p.cat].n)+'</span>'+(isQ?(got?'<span class="tag done">Collected</span>':near?'<span class="tag in">In reach</span>':''):'')+(d!=null?'<span class="tag">'+fmtM(d)+' away</span>':'')+'</div><h2>'+esc(p.name)+'</h2><p>'+esc(p.about||'')+'</p>'+locWarn(p)+placeRecHtml(p)+'<div id="loreBox" data-lore="'+esc(p.id)+'">'+loreHtml(p)+'</div>'+nearBizHtml(p)+(p.grade&&/^https:\/\/historicengland\.org\.uk\//.test(p.ref||'')?'<p class="note heref"><b>'+esc(p.grade)+'.</b> <a href="'+esc(p.ref)+'" target="_blank" rel="noopener">Read the official listing at Historic England</a></p>':'')+
    '<div class="card" style="margin:10px 0"><div class="note" style="font-weight:700">Address</div><p style="margin:2px 0 8px">'+esc(p.addr||'Address not added yet')+'</p><div class="row"><a class="btn sm" href="'+esc(dirUrl(p))+'" target="_blank" rel="noopener">Driving directions</a><a class="btn sm ghost" href="'+esc(appleUrl(p))+'" target="_blank" rel="noopener">Apple Maps</a><button class="btn sm ghost" data-copyaddr="'+id+'">Copy address</button><span class="note" id="cpMsg"></span></div><p class="note" style="margin:8px 0 0">'+LOC_TRAVEL+'</p>'+
@@ -2332,7 +2346,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-cmlo
     try{await db.doc('content/site').set(Object.assign({},CONTENT,{commons:cm,t:Date.now()}));CONTENT=Object.assign({},CONTENT,{commons:cm});if(sel)showPlace(sel)}catch(err){if(m){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}}}});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-win],[data-place],[data-post],[data-job],[data-close],[data-collect],[data-share],[data-movepin],[data-copyaddr],[data-enter],[data-open],[data-goto],[data-suggest],[data-memory]');if(!t)return;
   if(t.dataset.close!=null){$('sheet').classList.add('hide');if(sel)peek(sel);return}
-  if(t.dataset.collect){const p=P(t.dataset.collect);if(S.me&&collectable(p)&&dist(S.me.lat,S.me.lng,p.lat,p.lng)<=reachOf(p)){S.stamps[p.id]={t:Date.now(),pts:ptsFor(p),how:S.me.how};ST.col[p.id]=Date.now();stSave();saveLocal();pushScore();score();drawMap();$('sheet').classList.contains('hide')?peek(p.id):showPlace(p.id)}return}
+  if(t.dataset.collect){const p=P(t.dataset.collect);if(gpsOn()&&collectable(p)&&dist(S.me.lat,S.me.lng,p.lat,p.lng)<=reachOf(p)){S.stamps[p.id]={t:Date.now(),pts:ptsFor(p),how:S.me.how};ST.col[p.id]=Date.now();stSave();saveLocal();pushScore();score();drawMap();$('sheet').classList.contains('hide')?peek(p.id):showPlace(p.id)}return}
   if(t.dataset.share){openForm(t.dataset.share);return}
   if(t.dataset.suggest!=null){openForm(null,'place');return}
   if(t.dataset.memory!=null){openForm(null,'memory');return}

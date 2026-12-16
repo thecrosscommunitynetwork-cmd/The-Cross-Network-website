@@ -33,9 +33,10 @@ const srv = http.createServer(async (q, r) => {
 await new Promise(ok => srv.listen(0, ok));
 const BASE = 'http://localhost:' + srv.address().port;
 
+const noAsk = async pg => { await pg.addInitScript(() => { try { localStorage.setItem('mm-gpsask', '1'); } catch (e) {} }); return pg; };
 const R = []; const log = (id, ok, msg = '') => { R.push(ok); console.log(ok ? 'PASS' : 'FAIL', id, msg); };
 const b = await chromium.launch();
-const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+const p = await noAsk(await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage());
 const errs = []; p.on('pageerror', e => errs.push(e.message));
 const wait = ms => p.waitForTimeout(ms);
 try {
@@ -151,7 +152,7 @@ try {
   await p.setViewportSize({ width: 390, height: 844 });
 
   // the main admin sees the new member, with their details
-  { const a = await (await b.newContext({ viewport: { width: 1280, height: 900 } })).newPage(); a.on('pageerror', e => errs.push('admin: ' + e.message));
+  { const a = await noAsk(await (await b.newContext({ viewport: { width: 1280, height: 900 } })).newPage()); a.on('pageerror', e => errs.push('admin: ' + e.message));
     await a.addInitScript(() => sessionStorage.setItem('mm-welcome', '1'));
     await a.goto(BASE + '/#me'); await a.waitForTimeout(800);
     await a.fill('#wEmail', 'boss@example.org'); await a.click('#wSend'); await a.waitForTimeout(500);
@@ -209,7 +210,7 @@ try {
       // a real browser opens the emailed link, ticks the boxes and is signed in as a member
       await a.fill('#invEmail', 'ivy2@example.org'); await a.fill('#invFirst', 'Ivy'); await a.click('#invForm button'); await a.waitForTimeout(800);
       const link = (mail[mail.length - 1].text.match(/https?:\S+\/api\/invite\/open\?\S+/) || [])[0] || '';
-      const g = await (await b.newContext({ viewport: { width: 400, height: 800 } })).newPage();
+      const g = await noAsk(await (await b.newContext({ viewport: { width: 400, height: 800 } })).newPage());
       await g.goto(BASE + link.slice(link.indexOf('/api/'))); await g.check('input[name=age16]'); await g.check('input[name=agree]');
       await Promise.all([g.waitForNavigation(), g.click('button')]); await g.waitForTimeout(1500);
       const meJ = await g.evaluate(() => fetch('/api/me', { credentials: 'include' }).then(r => r.json()));
@@ -251,7 +252,7 @@ try {
       const ask = mail.find(m => m.to.includes('sam@example.org'));
       const link = ask && ask.text.match(/https:\/\/themagpyemap\.co\.uk(\/feedback\/\?j=\S+)/);
       log('ask-for-feedback-emails-customer', !!link && /How did we do\?/.test(ask.subject), ask ? ask.subject : 'no email');
-      const c = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage(); c.on('pageerror', e => errs.push('feedback: ' + e.message));
+      const c = await noAsk(await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage()); c.on('pageerror', e => errs.push('feedback: ' + e.message));
       await c.goto(BASE + link[1]); await c.waitForTimeout(800);
       log('feedback-page-greets-customer', (await c.textContent('#hi')).includes('Sam') && (await c.textContent('#what')).includes('PYE'));
       await c.click('#go'); await c.waitForTimeout(200);
@@ -559,6 +560,20 @@ try {
     await a.close(); }
   await p.goto(BASE + '/api/auth/link?e=sam%40example.org&t=nope'); await wait(800);
   log('expired-link-message', (await p.textContent('#toast')).includes('expired'));
+  { // a brand-new visitor is asked for location once; "Drop a pin" lets them tap the map, but a pin can't collect points
+    const g = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage(); g.on('pageerror', e => errs.push('gps: ' + e.message));
+    await g.goto(BASE + '/'); await g.waitForTimeout(1500);
+    const lk = await g.$('text=Have a look around first'); if (lk) { await lk.click(); await g.waitForTimeout(1200); }
+    const card = await g.$('#gpsAsk'), hasAllow = !!(await g.$('#gpsYes'));
+    if (card) { await g.click('#gpsPin'); await g.waitForTimeout(400); }
+    const placing = await g.evaluate(() => document.getElementById('status').textContent);
+    await g.mouse.click(120, 560); await g.waitForTimeout(500);
+    const st = await g.evaluate(() => document.getElementById('status').textContent);
+    await g.reload(); await g.waitForTimeout(1500);
+    const again = !!(await g.$('#gpsAsk'));
+    log('gps-ask-and-pin', !!card && hasAllow && /drop your pin/i.test(placing) && /your pin/.test(st) && !/Tap it to collect/.test(st) && !again, JSON.stringify([!!card, hasAllow, placing, st, again]));
+    await g.close();
+  }
   log('no-js-errors', errs.length === 0, JSON.stringify(errs.slice(0, 5)));
 } finally {
   await b.close(); srv.close();
