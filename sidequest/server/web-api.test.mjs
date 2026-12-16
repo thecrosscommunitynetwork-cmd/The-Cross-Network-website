@@ -1302,6 +1302,7 @@ test('LinkedIn: only posts ticked for LinkedIn go there; videos upload natively;
   assert.equal((await call('GET', '/api/social/links', { cookie: mem })).status, 403);
   assert.equal((await call('POST', '/api/social/connect', { cookie: mem, body: { app: 'linkedin' } })).status, 403);
   assert.equal((await call('POST', '/api/social/connect', { cookie: boss, body: { app: 'gmail' } })).status, 400);
+  assert.equal((await call('POST', '/api/social/connect', { cookie: boss, body: { app: 'youtube' } })).j.url, 'https://connect.composio.dev/link/x');
   assert.equal((await call('GET', '/api/social/links', { cookie: boss })).j.apps.linkedin, 'ACTIVE');
   const c = await call('POST', '/api/social/connect', { cookie: boss, body: { app: 'linkedin' } });
   assert.equal(c.j.url, 'https://connect.composio.dev/link/x');

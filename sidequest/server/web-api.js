@@ -1849,7 +1849,8 @@ async function socLi(env, s, r) {
   return { ...r, st: 'done', id, link: 'https://www.linkedin.com/feed/update/' + encodeURIComponent(id.startsWith('urn:') ? id : 'urn:li:share:' + id) + '/' };
 }
 
-// Staff: which apps the site's Composio account is connected to, and a sign-in link to connect LinkedIn.
+// Staff: which apps the site's Composio account is connected to, and a sign-in link to connect LinkedIn or YouTube
+// (YouTube must be The Cross Community Network's own channel).
 // The link goes straight to the browser of the staff member who asked; it is never stored or sent anywhere else.
 const SOC_APPS = ['linkedin', 'instagram', 'facebook', 'youtube'];
 async function cxApi(env, path, body) {
@@ -1869,13 +1870,14 @@ async function socLinks(env, me) {
 async function socConnect(env, me, body) {
   if (!me || !me.admin) return fail(403, 'Only staff can do this.');
   if (!env.COMPOSIO_API_KEY) return fail(400, 'Posting isn’t set up yet.');
-  if ((body && body.app) !== 'linkedin') return fail(400, 'Only LinkedIn can be connected here.');
-  let cfg = ((await cxApi(env, '/auth_configs?toolkit_slug=linkedin')).items || [])[0];
-  if (!cfg) cfg = (await cxApi(env, '/auth_configs', { toolkit: { slug: 'linkedin' }, auth_config: { type: 'use_composio_managed_auth' } })).auth_config;
-  if (!cfg || !cfg.id) return fail(502, 'Couldn’t start the LinkedIn sign-in.');
+  const app = body && body.app;
+  if (!['linkedin', 'youtube'].includes(app)) return fail(400, 'Only LinkedIn or YouTube can be connected here.');
+  let cfg = ((await cxApi(env, '/auth_configs?toolkit_slug=' + app)).items || [])[0];
+  if (!cfg) cfg = (await cxApi(env, '/auth_configs', { toolkit: { slug: app }, auth_config: { type: 'use_composio_managed_auth' } })).auth_config;
+  if (!cfg || !cfg.id) return fail(502, 'Couldn’t start the sign-in.');
   const l = await cxApi(env, '/connected_accounts/link', { auth_config_id: cfg.id, user_id: SOC_USER, callback_url: 'https://themagpyemap.co.uk/#admin' });
   const url = String(l.redirect_url || l.redirectUrl || '');
-  if (!/^https:\/\//.test(url)) return fail(502, 'Couldn’t start the LinkedIn sign-in.');
+  if (!/^https:\/\//.test(url)) return fail(502, 'Couldn’t start the sign-in.');
   return json({ ok: true, url });
 }
 
