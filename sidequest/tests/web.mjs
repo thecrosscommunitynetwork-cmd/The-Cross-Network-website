@@ -417,11 +417,15 @@ try {
         await a.click('[data-rxnext="0"]'); await a.waitForTimeout(800);
         const nextSaved = await a.evaluate(async p => (await (await fetch('/api/sync?since=0')).json()).docs.find(x => x.p === p).d.next, id);
         log('tagline-remix-next-week', Array.isArray(nextSaved) && nextSaved.join() === '0' && /In next week’s posts/.test(await a.textContent('#rxList')), JSON.stringify(nextSaved));
-        await a.click('[data-rxuse="1"]'); await a.waitForTimeout(300);
-        log('tagline-remix', saved.length === 1 && saved[0].d.st === 'wait' && saved[0].d.n === 10 && waitShown && /Wigan built the world/.test(rx) && /nostalgia/.test(rx) && /Caption ready/.test(await a.textContent('#smMsg')), rx.slice(0, 100));
-        await a.setInputFiles('#smFile', new URL('./photo.jpg', import.meta.url).pathname); await a.waitForTimeout(500);
-        log('tagline-remix-fills-post', /Do you remember your street/.test(await a.inputValue('#smIgT')) && await a.inputValue('#smPlace') === 'Wigan Pier');
-        await a.click('#smCancel'); await a.waitForTimeout(200);
+        await a.click('[data-rxuse="1"]'); await a.waitForTimeout(400);
+        const pick = await a.evaluate(() => { const b = document.getElementById('rxPick'); return b ? { steps: b.querySelectorAll('.rxsteps li').length, go: document.getElementById('rxpGo').disabled } : null; });
+        log('tagline-remix', saved.length === 1 && saved[0].d.st === 'wait' && saved[0].d.n === 10 && waitShown && /Wigan built the world/.test(rx) && /nostalgia/.test(rx) && pick && pick.steps === 3 && pick.go === true, rx.slice(0, 100) + ' ' + JSON.stringify(pick));
+        await a.setInputFiles('#rxpFile', new URL('./photo.jpg', import.meta.url).pathname); await a.waitForTimeout(500);
+        const picked = await a.evaluate(() => document.querySelectorAll('#rxPick .rxpic.on').length);
+        await a.evaluate(() => { const i = document.getElementById('rxpWhen'), d = new Date(Math.min(Date.now() + 2 * 3600e3, new Date(i.max).getTime())), z = n => String(n).padStart(2, '0'); i.value = d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + 'T' + z(d.getHours()) + ':' + z(d.getMinutes()); });
+        await a.click('#rxpGo'); await a.waitForTimeout(3000);
+        const made = await a.evaluate(async () => (await (await fetch('/api/sync?since=0')).json()).docs.filter(x => x.p.startsWith('spost/') && x.d.from === 'remix').map(x => x.d));
+        log('tagline-remix-schedules-post', picked === 1 && made.length === 1 && made[0].ok === true && made[0].images.length === 1 && /Do you remember your street/.test(made[0].ig) && /Scheduled for/.test(await a.textContent('#rxList')), JSON.stringify(made.map(x => [x.week, x.images.length, x.title])));
       }
       {
         // Muse sends an entry with its key; staff see it on the Review page and approve it onto the map
@@ -487,6 +491,8 @@ try {
       const sp = await a.evaluate(async () => (await (await fetch('/api/sync?since=0')).json()).docs.filter(x => x.p.startsWith('spost/w1')).map(x => x.d));
       log('social-edit-and-approve-saved', sp.length === 2 && sp.every(x => x.ok === true) && sp.some(x => x.ig === 'Changed words'), JSON.stringify(sp.map(x => [x.ok, x.ig])));
       log('social-approved-state', /Approved: 2 posts/.test(await a.textContent('#socState')));
+      { const gl = await a.evaluate(() => ({ cards: document.querySelectorAll('#socLive .glc').length, next: (document.querySelector('#socLive .glc.or') || {}).textContent || '', list: document.querySelectorAll('#glList li').length }));
+        log('social-going-live', gl.cards === 4 && /Next post goes live/.test(gl.next) && gl.list >= 1, JSON.stringify(gl)); }
       await a.click('#socPause'); await a.waitForTimeout(1200);
       log('social-pause', /to check.*Nothing goes out until you say OK/.test(await a.textContent('#socState')));
       await a.click('#socSeenBtn'); await a.waitForTimeout(300);
