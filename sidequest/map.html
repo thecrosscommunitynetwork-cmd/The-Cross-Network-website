@@ -3743,7 +3743,9 @@ const isTc=p=>p.brand==='tccn';
 function socWaiting(){const now=Date.now();return [...new Set(Object.values(spost).filter(p=>p.week&&!p.ok&&!p.flag&&!socBusy(p)&&+p.when>now-12*3600e3).map(p=>p.week))].sort()}
 function goSoc(){const w=socWaiting()[0];if(w&&w!==socWk){socWk=w;renderSoc(true)}const c=$('socCard');if(!c)return;
   for(let d=c.parentElement;d;d=d.parentElement)if(d.tagName==='DETAILS')d.open=true;
-  c.scrollIntoView({behavior:'smooth',block:'start'});c.classList.add('socflash');setTimeout(()=>c.classList.remove('socflash'),2400)}
+  // Land on the first post waiting for a tick, not the top of the box (Steve, 16 Dec)
+  const first=document.querySelector('#socList [data-sp]'),t=first||c;
+  t.scrollIntoView({behavior:'smooth',block:first?'center':'start'});t.classList.add('socflash');setTimeout(()=>t.classList.remove('socflash'),2400)}
 try{socSeen=+localStorage.getItem('mm-socseen')||0}catch(e){socSeen=0}
 const socLocal=ms=>{const d=new Date(ms);return new Date(ms-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
 const socWhen=ms=>new Date(ms).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});

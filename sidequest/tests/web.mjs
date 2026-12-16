@@ -461,7 +461,7 @@ try {
         await a.evaluate(() => { location.hash = '#admin'; document.querySelectorAll('#v-admin details').forEach(d => { d.open = false; }); }); await a.waitForTimeout(500);
         const flag = await a.$('#cmdList a[data-go="Social posts"]');
         if (flag) { await flag.click(); await a.waitForTimeout(1200); }
-        const opened = await a.evaluate(() => { const c = document.getElementById('socCard'), r = c.getBoundingClientRect(); let d = c.parentElement; while (d && d.tagName !== 'DETAILS') d = d.parentElement; return (!d || d.open) && r.top < innerHeight && r.bottom > 0; });
+        const opened = await a.evaluate(() => { const c = document.querySelector('#socList [data-sp]') || document.getElementById('socCard'), r = c.getBoundingClientRect(); let d = c.parentElement; while (d && d.tagName !== 'DETAILS') d = d.parentElement; return (!d || d.open) && r.top >= 0 && r.top < innerHeight; });
         log('flag-social-waiting', !!flag && /need|Social posts|waiting|Report|review/i.test(bar) && opened, bar.slice(0, 80));
       }
       { // every post says which brand it is for, and the filter shows one brand at a time
