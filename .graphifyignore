@@ -1,0 +1,7 @@
+# Keep the knowledge graph on our own sites and notes (skip third-party tool add-ons and built files)
+.claude/
+node_modules/
+sidequest/site/dist/
+tccn/site/dist/
+graphify-out/
+vault/
