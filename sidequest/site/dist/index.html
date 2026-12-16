@@ -3972,10 +3972,12 @@ function rxCaption(r,v){const lead=(t)=>v.line+(t&&!String(t).startsWith(v.line)
 // "Use in a post": pick 1 or 2 pictures (staff photos, the remix's own pictures, or a new upload), choose a time this week,
 // and the picture post goes straight into this week's Social posts, scheduled (staff chose it, so it counts as approved).
 let rxPk=null;
-const RX_SLOTS=[[12,15],[19,45]];
+// Daytime and evening windows (UK time, minutes); each post gets an irregular minute so the feed doesn't look automated.
+const RX_SLOTS=[[9*60+5,13*60+55],[18*60+40,21*60+35]];
+function rxOddMin(m){return m%5===0?m+2:m}
 function rxWeekEnd(){const d=new Date();d.setHours(23,59,0,0);d.setDate(d.getDate()+(6-d.getDay()));return d.getTime()}
 function rxNextSlot(){const end=rxWeekEnd(),taken=new Set(Object.values(spost).map(p=>Math.round(+p.when/6e4)));
-  for(let k=0;k<8;k++)for(const [h,m] of RX_SLOTS){const d=new Date();d.setDate(d.getDate()+k);d.setHours(h,m,0,0);const t=d.getTime();
+  for(let k=0;k<8;k++)for(const [lo,hi] of RX_SLOTS){const d=new Date();d.setDate(d.getDate()+k);const mm=rxOddMin(lo+Math.floor(Math.random()*(hi-lo)));d.setHours(Math.floor(mm/60),mm%60,0,0);const t=d.getTime();
     if(t>Date.now()+SM_PHOTO_LEAD+6e5&&t<=end&&!taken.has(Math.round(t/6e4)))return t}
   const t=new Date(Date.now()+36e5);t.setMinutes(t.getMinutes()<30?30:60,0,0);return t.getTime()}
 function rxOpen(r,i,btn){const v=r.vars[i],seen=new Set(),items=[];

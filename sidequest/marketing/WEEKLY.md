@@ -57,6 +57,13 @@ Network** (id `420313497842997`). These ids are fixed in the server code and nev
 7. **Load it.** `node load-week.mjs week-<new Sunday>` with `USED=<smedia ids>`, `PERF=week-<new Sunday>/perf.json` and
    a one-line `REPORT="…"` summary of step 1. Reels also go to YouTube as Shorts once `SOC_YT` is set in
    `sidequest/server/web-api.js`; give each Reel in `queue.json` a `yt: {title, desc, tags}` (see `hashtags.md`). The posts appear in the admin panel, not approved.
+7a. **Irregular posting times (Steve, 16 Dec 2026).** Never use the same clock times every day, and never times
+   ending in :00 or :05 (looks like a bot). After loading the week (and any time posts are added), run
+   `node shuffle-times.mjs plan <first day>` then `node shuffle-times.mjs apply <first day>`: it gives every post that
+   hasn't gone out a different odd time each day (daytime 09:05–13:55, TCCN 15:40–18:25, evening 18:40–21:35),
+   keeping each post's day and order. It only moves times; it never posts or approves anything.
+   The 12:15 / 17:30 / 19:45 times written above are now just which band a post sits in, not the real time.
+
 7b. **TCCN daily video.** One video a day at 17:30 advertising The Cross Network's services (drone, media, heritage/Roots,
    websites with automation, custom apparel, design). Add the next 7 entries to `tccn-ads/ads.json` (wording only from the
    TCCN site pages; rotate services, favour the ones that did best), then run
