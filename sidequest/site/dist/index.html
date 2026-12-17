@@ -235,7 +235,7 @@ body.guest #probBtn{display:none!important}
 .fab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
 .postBtn{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;font:700 16px "Plus Jakarta Sans";padding:13px 22px;border-radius:99px;border:0;background:var(--acc);color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap;display:flex;gap:8px;align-items:center}
 .postBtn svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2}
-.soclinks .btn{margin-left:6px}.socli{display:block;margin:8px 0 0;font-weight:600}.leadl{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}.leadl li{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.leadl .note{display:block;margin-top:2px}.leadl .socbar{margin:6px 0 0}
+.soclinks .btn{margin-left:6px}.socli{display:block;margin:8px 0 0;font-weight:600}.presst{width:100%;margin-top:8px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:10px;box-sizing:border-box}.leadl{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}.leadl li{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.leadl .note{display:block;margin-top:2px}.leadl .socbar{margin:6px 0 0}
 .gpsask{position:fixed;left:12px;right:12px;bottom:calc(110px + env(safe-area-inset-bottom));z-index:55;max-width:440px;margin:0 auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 12px 32px rgba(0,0,0,.25)}.gpsask h3{margin:0 0 6px;font-size:18px}.gpsask p{margin:0 0 10px;font-size:15px;line-height:1.45}.gpsaskb{display:flex;flex-wrap:wrap;gap:8px}
 .status{position:absolute;left:12px;top:58px;max-width:min(calc(100% - 80px),380px);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .attr{position:absolute;left:6px;bottom:2px;font-size:11px;color:var(--mut)}
@@ -656,6 +656,10 @@ body.guest #pts{display:none}
       <p class="note">Each Sunday the weekly routine looks on LinkedIn for people in the North West who may want our work: heritage and local history, small businesses wanting a website, schools, charities and CICs. <b>It costs about 30p a week (never more than £2)</b> and only runs while this is switched on. Nobody is ever messaged automatically: you decide who to contact.</p>
       <p class="socbar"><label class="tick"><input type="checkbox" id="leadOn"> <b>Weekly search on</b></label> <span class="note" id="leadMsg"></span></p>
       <div id="leadList"></div></details>
+    <details class="socdone" id="pressBox"><summary>📰 Journalist requests (Qwoted) <span class="note" id="pressN"></span></summary>
+      <p class="note">Each morning the routine looks on Qwoted for journalists asking for experts in heritage, Wigan, CICs, community, drones or websites, and writes a pitch from you for the best ones. <b>Nothing is sent unless you tick “Send” and press OKAY.</b> You can change the words first.</p>
+      <div id="pressList"></div>
+      <p class="socbar"><button class="btn sm" id="pressOk" type="button">OKAY</button> <span class="note" id="pressMsg"></span></p></details>
     <h4 class="smh">📷 Your own photo or video post <span class="note">pick a photo or video, then choose when it goes out</span></h4>
     <p class="note">Photos become a picture post sized for Instagram and Facebook. A video becomes a Reel, up to 1 minute. Only add footage you're happy to share publicly, with no children who can be identified and no car number plates.</p>
     <p class="socbar"><label class="btn" for="smFile">➕ Choose photos or a video</label><input id="smFile" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm" multiple class="vh"> <span class="note" id="smMsg"></span></p>
@@ -3363,6 +3367,7 @@ function renderCmd(){cmdTry(admJump);const L=$('cmdList');if(!L)return;tagPillar
   add('act',cmdTry(()=>Object.values(secQ).filter(q=>q&&q.open).length,0),'🚨','Safety alerts to check','#members','Safety');
   add('act',cmdTry(()=>allFlags.filter(x=>!fres[x.k]).length,0),'🚩','Reports from members to check','#review','Report');
   add('act',cmdTry(()=>socWaiting().length,0),'📣','Social posts waiting for your approval','#admin','Social posts');
+  add('act',cmdTry(()=>Object.values(press).filter(x=>x.status==='new').length,0),'📰','Journalist requests with a pitch ready for you','#admin','Journalist requests');
   add('act',cmdTry(()=>Object.values(pjobs).filter(j=>j.status!=='done').length,0),'💷','Paid jobs waiting to be done','#admin','Paid jobs');
   add('soon',cmdTry(()=>allSubs.filter(x=>!reviews[x.k]).length,0),'🗳️','Posts and photos waiting for review','#review','Waiting for review');
   add('soon',cmdTry(()=>Object.values(aisub).filter(x=>x&&x.status==='pending').length,0),'🤖','Entries from Muse and AI helpers','#review','Muse');
@@ -3927,7 +3932,7 @@ function renderSoc(force){const box=$('socList');if(!box)return;cmdTry(renderCmd
       +'<div class="g2"><label>Instagram caption<textarea data-sf="igt"'+dis+'>'+esc(p.ig||'')+'</textarea></label><label>Facebook caption<textarea data-sf="fbt"'+dis+'>'+esc(p.fb||'')+'</textarea></label></div>'
       +'<div class="socst">'+(socMaking(p)?(p.make.err?'🔴 The Reel couldn’t be made: '+esc(p.make.err):'🎬 Being made into a Reel. Ready within about an hour.'):socSt(p,'ig')+socSt(p,'fb')+(p.kind==='reel'&&(p.res||{}).yt?socSt(p,'yt'):''))+'</div></div>'}).join('')}
 // LinkedIn: connection status and the Connect button (the sign-in link opens straight in this browser, nowhere else)
-let leads={},lcfg={};
+let leads={},lcfg={},press={};
 async function socLinksLoad(){const el=$('socLinks');if(!el)return;try{const j=await (await fetch('/api/social/links',{headers:{'x-magpye':'1'}})).json();if(!j.ok||j.off){el.textContent='';return}
   const st=k=>(j.apps||{})[k],li=st('linkedin');
   el.innerHTML='Connected: '+[['instagram','Instagram'],['facebook','Facebook'],['linkedin','LinkedIn'],['youtube','YouTube']].map(([k,n])=>(st(k)==='ACTIVE'?'✅ ':'⚪ ')+n+(st(k)&&st(k)!=='ACTIVE'?' ('+esc(String(st(k)).toLowerCase())+')':'')).join(' · ')
@@ -3948,6 +3953,22 @@ document.addEventListener('change',async e=>{if(e.target.id!=='leadOn')return;co
   catch(err){e.target.checked=!on;$('leadMsg').textContent='Couldn’t save. Please try again.'}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-lkeep],[data-lhide]');if(!b)return;const id=b.closest('[data-lead]').dataset.lead,l=leads[id];if(!l)return;
   const d=Object.assign({},l,{status:b.hasAttribute('data-lkeep')?'kept':'hidden'});delete d.id;try{await db.doc('lead/'+id).set(d);leads[id]=Object.assign({id},d);renderLeads()}catch(err){}});
+const PRESS_ST={approved:'Sending next run',sent:'Sent',skipped:'Skipped',failed:'Didn’t send'};
+function renderPress(){const box=$('pressList');if(!box)return;
+  const all=Object.values(press).filter(x=>x.status!=='skipped').sort((a,b)=>(a.status==='new'?0:1)-(b.status==='new'?0:1)||(a.deadline||9e15)-(b.deadline||9e15)),nw=all.filter(x=>x.status==='new').length;
+  $('pressN').textContent=all.length?all.length+' request'+(all.length>1?'s':'')+(nw?', '+nw+' waiting for you':''):'';$('pressOk').hidden=!nw;
+  box.innerHTML=all.length?'<ul class="leadl">'+all.slice(0,60).map(x=>{const nw=x.status==='new';return '<li data-press="'+esc(x.id)+'"><div><b>'+esc(x.title||'')+'</b>'+(nw?'':' <span class="pill approved">'+esc(PRESS_ST[x.status]||x.status)+'</span>')
+    +'<span class="note">'+esc(x.outlet||'')+(x.deadline?' · deadline '+new Date(x.deadline).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'')+(x.site?' · for '+esc(x.site):'')+(x.why?' · '+esc(x.why):'')+'</span></div>'
+    +(nw?'<textarea class="presst" rows="6" maxlength="3000" aria-label="Pitch text">'+esc(x.pitch||'')+'</textarea><p class="socbar"><label class="tick"><input type="checkbox" data-psend> ✅ Send</label> <label class="tick"><input type="checkbox" data-pskip> ⏭ Skip</label>':'<p class="socbar">')
+    +(/^https:\/\/app\.qwoted\.com\//.test(x.url||'')?' <a class="btn sm ghost" href="'+esc(x.url)+'" target="_blank" rel="noopener">Open on Qwoted</a>':'')+(x.err?' <span class="note">'+esc(x.err)+'</span>':'')+'</p></li>'}).join('')+'</ul>'
+    :'<p class="note">No requests yet. They appear here after the morning check once Qwoted is connected.</p>'}
+document.addEventListener('change',e=>{const t=e.target;if(!t.matches('[data-psend],[data-pskip]')||!t.checked)return;const o=t.closest('li').querySelector(t.matches('[data-psend]')?'[data-pskip]':'[data-psend]');if(o)o.checked=false});
+document.addEventListener('click',async e=>{if(e.target.id!=='pressOk')return;const lis=[...document.querySelectorAll('#pressList li[data-press]')];let n=0,k=0;
+  try{for(const li of lis){const id=li.dataset.press,x=press[id];if(!x||x.status!=='new')continue;const send=li.querySelector('[data-psend]'),skip=li.querySelector('[data-pskip]');if(!(send&&send.checked)&&!(skip&&skip.checked))continue;
+    const d=Object.assign({},x,send.checked?{status:'approved',pitch:li.querySelector('textarea').value.trim().slice(0,3000),by:(myMemb&&myMemb.name)||'staff',ok:Date.now()}:{status:'skipped'});delete d.id;
+    await db.doc('press/'+id).set(d);press[id]=Object.assign({id},d);send.checked?n++:k++}
+    $('pressMsg').textContent=n||k?(n?n+' to send':'')+(n&&k?', ':'')+(k?k+' skipped':''):'Tick Send or Skip on a request first.';renderPress()}
+  catch(err){$('pressMsg').textContent='Couldn’t save. Please try again.'}});
 async function socSave(id,ch){const p=spost[id];if(!p)return;const d=Object.assign({},p,ch);delete d.id;
   try{await db.doc('spost/'+id).set(d);spost[id]=Object.assign({id},d);$('socMsg').textContent='Saved'}catch(e){$('socMsg').textContent='Couldn’t save. Please try again.'}}
 async function socSubmit(){const ids=Object.keys(socPick).filter(id=>spost[id]&&!spost[id].ok&&!spost[id].flag);
@@ -4302,7 +4323,7 @@ if(S.lyr&&typeof S.lyr==='object')Object.keys(layers).forEach(k=>{if(typeof S.ly
   if(isAdmin){db.collection('need').limit(3000).onSnapshot(s=>{needs={};docs(s).forEach(x=>needs[x.id]=x);if(location.hash==='#insights')renderInsights()},()=>{});db.doc('content/network').onSnapshot(d=>{if(netDirty)return;netDoc=d.exists?d.data():null;if(netDoc&&Array.isArray(netDoc.sites)&&netDoc.sites.length){NETS=netDoc.sites;netGot=true}renderNetEd();netFetch()},()=>{});db.doc('inset/site').onSnapshot(d=>{inSet=d.exists?d.data():{};renderInSet()},()=>{});db.collection('intel').limit(5000).onSnapshot(s=>{intel={};docs(s).forEach(x=>intel[x.id]=x);if(location.hash==='#insights'&&!document.activeElement?.closest?.('#rgForm'))renderInsights()},()=>{})}
   if(isAdmin)db.collection('fback').limit(2000).onSnapshot(s=>{fbacks={};docs(s).forEach(x=>fbacks[x.id]=x);renderPaid();if(location.hash==='#members')renderMembers()},()=>{});
   if(isAdmin)db.doc('content/dupes').onSnapshot(d=>{const o=d.exists&&d.data().ok;dupOk=o&&typeof o==='object'?o:{};dupSoon()},()=>{});
-  if(isAdmin){db.collection('spost').limit(2000).onSnapshot(s=>{spost={};docs(s).forEach(x=>spost[x.id]=x);renderSoc()},()=>{});db.collection('snote').limit(500).onSnapshot(s=>{snote={};docs(s).forEach(x=>snote[x.id]=x);renderSoc()},()=>{});db.collection('smedia').limit(1000).onSnapshot(s=>{smedia={};docs(s).forEach(x=>smedia[x.id]=x);renderSm()},()=>{});db.collection('sperf').limit(60).onSnapshot(s=>{sperf={};docs(s).forEach(x=>sperf[x.id]=x);renderPerf()},()=>{});db.collection('lead').limit(1000).onSnapshot(s=>{leads={};docs(s).forEach(x=>leads[x.id]=x);renderLeads()},()=>{});db.collection('lcfg').limit(5).onSnapshot(s=>{lcfg=(docs(s).find(x=>x.id==='site'))||{};renderLeads()},()=>{});socLinksLoad();db.collection('aisub').limit(500).onSnapshot(s=>{aisub={};docs(s).forEach(x=>aisub[x.id]=x);renderAi()},()=>{});db.collection('sidea').limit(200).onSnapshot(s=>{sidea={};docs(s).forEach(x=>sidea[x.id]=x);renderRx()},()=>{})}
+  if(isAdmin){db.collection('spost').limit(2000).onSnapshot(s=>{spost={};docs(s).forEach(x=>spost[x.id]=x);renderSoc()},()=>{});db.collection('snote').limit(500).onSnapshot(s=>{snote={};docs(s).forEach(x=>snote[x.id]=x);renderSoc()},()=>{});db.collection('smedia').limit(1000).onSnapshot(s=>{smedia={};docs(s).forEach(x=>smedia[x.id]=x);renderSm()},()=>{});db.collection('sperf').limit(60).onSnapshot(s=>{sperf={};docs(s).forEach(x=>sperf[x.id]=x);renderPerf()},()=>{});db.collection('press').limit(500).onSnapshot(s=>{press={};docs(s).forEach(x=>press[x.id]=x);renderPress();cmdTry(renderCmd)},()=>{});db.collection('lead').limit(1000).onSnapshot(s=>{leads={};docs(s).forEach(x=>leads[x.id]=x);renderLeads()},()=>{});db.collection('lcfg').limit(5).onSnapshot(s=>{lcfg=(docs(s).find(x=>x.id==='site'))||{};renderLeads()},()=>{});socLinksLoad();db.collection('aisub').limit(500).onSnapshot(s=>{aisub={};docs(s).forEach(x=>aisub[x.id]=x);renderAi()},()=>{});db.collection('sidea').limit(200).onSnapshot(s=>{sidea={};docs(s).forEach(x=>sidea[x.id]=x);renderRx()},()=>{})}
   if(isAdmin){db.collection('pjob').limit(2000).onSnapshot(s=>{pjobs={};docs(s).forEach(x=>pjobs[x.id]=x);renderPaid();if(location.hash==='#members')renderMembers()},()=>{});
     db.collection('hold').limit(5).onSnapshot(s=>{holdDoc=docs(s).find(x=>x.id==='site')||{};holdLoaded=true;renderPaid()},()=>{holdLoaded=true;renderPaid()})}
   if(isAdmin)db.collection('memb').limit(5000).onSnapshot(s=>{allMemb={};docs(s).forEach(x=>allMemb[x.id]=x);if(location.hash==='#members')renderMembers()},()=>{});

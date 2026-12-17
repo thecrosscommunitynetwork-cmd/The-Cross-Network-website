@@ -488,6 +488,22 @@ try {
         await a.uncheck('#leadOn'); await a.waitForTimeout(800);
         log('linkedin-tick-and-leads-switch', li && li.li === true && cfg && cfg.on === true && /Weekly search on/.test(await a.textContent('#leadBox')), JSON.stringify([li, cfg && cfg.on]));
       }
+      { // journalist requests: only ticked pitches become "approved", with Steve's edited words; skip hides it
+        await a.evaluate(async () => {
+          const put = (p, d) => fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p, d }) });
+          await put('press/q-1', { qid: '1', title: 'Heritage experts wanted', outlet: 'Test Times', deadline: Date.now() + 864e5, url: 'https://app.qwoted.com/i/abc', pitch: 'Draft one', site: 'Magpye Map', status: 'new' });
+          await put('press/q-2', { qid: '2', title: 'Drone tips', outlet: 'Test Weekly', url: 'https://app.qwoted.com/i/def', pitch: 'Draft two', status: 'new' });
+        });
+        await a.waitForTimeout(2500);
+        await a.evaluate(() => { document.getElementById('pressBox').open = true; });
+        const flagged = await a.evaluate(() => /Journalist requests/.test(document.getElementById('cmdList') ? document.getElementById('cmdList').textContent : ''));
+        await a.fill('#pressList [data-press="q-1"] textarea', 'Edited pitch');
+        await a.check('#pressList [data-press="q-1"] [data-psend]'); await a.check('#pressList [data-press="q-2"] [data-pskip]');
+        await a.click('#pressOk'); await a.waitForTimeout(1500);
+        const got = await a.evaluate(async () => { const d = (await (await fetch('/api/sync?since=0')).json()).docs; const f = id => (d.find(x => x.p === 'press/' + id) || {}).d || {}; return [f('q-1').status, f('q-1').pitch, f('q-2').status]; });
+        const shown = await a.textContent('#pressList');
+        log('press-send-and-skip', got[0] === 'approved' && got[1] === 'Edited pitch' && got[2] === 'skipped' && !/Drone tips/.test(shown) && flagged, JSON.stringify([got, flagged]));
+      }
       { // review layout: the picture or video shows, the words are hidden, OKAY needs a tick first
         const look = await a.evaluate(() => ({ vid: !!document.querySelector('#socList [data-sp="w1b"] video[src]'), img: !!document.querySelector('#socList [data-sp="w1a"] img'), words: !!document.querySelector('#socList textarea') }));
         await a.click('#socOk'); await a.waitForTimeout(300);

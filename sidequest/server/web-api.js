@@ -71,6 +71,7 @@ const RULES = {
   // lead/<id>: people on LinkedIn who may be interested in our work, found by the weekly routine (marketing/leads.mjs)
   // only while lcfg/site has on:true. Staff only; nothing ever messages them automatically. Name, headline, place, URL.
   lead: ['admin', 'admin'], lcfg: ['admin', 'admin'],
+  press: ['admin', 'admin'], // Qwoted journalist requests and pitches; staff tick which to send
   // aisub/<id>: finished heritage entries sent by Muse (Carina's assistant) through /api/ai-submissions. They wait
   // here until staff approve or reject them on the Review page; their photos stay private until then.
   // ailog/<id>: every accepted or refused attempt to send one. Only the server writes either.

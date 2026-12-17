@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1797442641.0002797,
-    "seen": 1797443066.847832,
-    "ast_hash": "a097cb6706229690006c864aad3b356b",
+    "mtime": 1797548791.8907292,
+    "seen": 1797549054.4882424,
+    "ast_hash": "f3b52fd43ffda2c10d2f52263908de52",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -1188,9 +1188,9 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1797442488.8829863,
-    "seen": 1797443066.8467767,
-    "ast_hash": "6f08ce8af9d536663d602acaec8f9918",
+    "mtime": 1797548757.5388415,
+    "seen": 1797549054.4861882,
+    "ast_hash": "12630d225217efcc96736a6971a5ebf7",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
@@ -1206,9 +1206,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1797437602.9237087,
-    "seen": 1797437956.150931,
-    "ast_hash": "2c33302eadb38b19386232e099326332",
+    "mtime": 1797548826.1414673,
+    "seen": 1797549054.486611,
+    "ast_hash": "2e61ee6fb7dee8b4bd13fa3bf9240c34",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -3999,6 +3999,18 @@
     "mtime": 1797443060.8640733,
     "seen": 1797443066.8475082,
     "ast_hash": "5afcfc04ce90c01ae8fa6381a264658a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/press.mjs": {
+    "mtime": 1797548791.89939,
+    "seen": 1797549054.4840696,
+    "ast_hash": "50cf96a411b2e11505699b632ab8f004",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/PRESS.md": {
+    "mtime": 1797548811.0787303,
+    "seen": 1797549054.4882462,
+    "ast_hash": "02f3c220cdc485693219742586367755",
     "semantic_hash": ""
   },
   "package-lock.json": {
