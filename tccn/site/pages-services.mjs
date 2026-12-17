@@ -100,7 +100,7 @@ ${impact('Your website helps fund local projects', 'TCCN is a Community Interest
 ${quick('Web design in Wigan: the quick answer', 'TCCN (The Cross Community Network CIC) designs and builds bespoke websites for businesses, charities and community groups in Wigan, Greater Manchester and the North West. Services include custom design and build, mobile-first layouts, local SEO, branding, e-commerce and booking, plus hosting and care.')}
 ${faqBlock(faqs, 'Web design: questions & answers')}
 ${ctaBand('Tell us about your website', 'We’ll reply with a fixed quote. Free, with no obligation.')}`;
-  return { path: '/web-design', title: 'Web Design in Wigan', image: 'services-design', desc: 'Bespoke, fast, mobile-first websites with local SEO for Wigan businesses, charities and community groups. Fixed quotes from a Wigan Community Interest Company.', body, ld: [faqLd(faqs), crumbs([['/web-design', 'Web Design']])] };
+  return { path: '/web-design', title: 'Web Design in Wigan', image: 'services-design', desc: 'Bespoke, fast, mobile-first websites with local SEO for Wigan businesses, charities and community groups. Fixed quotes from a Wigan Community Interest Company.', body, ld: [faqLd(faqs), crumbs([['/web-design', 'Web Design']]), { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Web design', provider: { '@id': 'https://thecrossnetwork.co.uk/#org' }, areaServed: ['Wigan', 'Greater Manchester', 'North West England'] }] };
 }
 
 // ---------------- Media
@@ -123,7 +123,7 @@ ${impact('How media work funds local projects', 'Every commercial shoot is price
 ${quick('Media services in Wigan: the quick answer', 'TCCN (The Cross Community Network CIC) is a Wigan-based media producer offering photography, video, filming, editing, podcasting and storytelling for businesses, community groups and heritage projects across Greater Manchester and the North West. Profits are reinvested in community projects.')}
 ${faqBlock(faqs, 'Media: questions & answers')}
 ${ctaBand()}`;
-  return { path: '/media', title: 'Media Production in Wigan', image: 'hero', desc: 'Video production, photography, podcasting and editing for businesses, charities and heritage projects in Wigan and the North West.', body, ld: [faqLd(faqs), crumbs([['/media', 'Media']])] };
+  return { path: '/media', title: 'Media Production in Wigan', image: 'hero', desc: 'Video production, photography, podcasting and editing for businesses, charities and heritage projects in Wigan and the North West.', body, ld: [faqLd(faqs), crumbs([['/media', 'Media']]), { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Media production', provider: { '@id': 'https://thecrossnetwork.co.uk/#org' }, areaServed: ['Wigan', 'Greater Manchester', 'North West England'] }] };
 }
 
 // ---------------- Design & print
@@ -144,7 +144,7 @@ const PORTFOLIO = [
 export function printPage(faqs) {
   const cats = [...new Set(PORTFOLIO.map(p => p[2]))];
   const body = hero({
-    eyebrow: 'Design & print', trail: [[null, 'Design & Print']], h1: 'We design. We print. The community wins.',
+    eyebrow: 'Design & print', trail: [[null, 'Design & Print']], h1: 'Design & print in Wigan: tote bags, t-shirts, signs and flyers',
     lead: 'Clothing, tote bags, signage, posters, flyers and branding, designed and printed in Wigan. Profits go back into our Art, Media and Heritage projects.',
     ctas: btn('/contact?s=print', 'Get a print quote') + btn('#work', 'See our work', 'ghost'),
     image: 'tote-coffee-in-hand', alt: 'Yellow tote bag printed by TCCN with “Coffee in hand, chaos in tote”', whole: true,
@@ -161,13 +161,13 @@ ${impact('Buy a tee, fund a workshop', 'There are no shareholders and no dividen
 ${quick('Printing in Wigan: the quick answer', 'TCCN (The Cross Community Network CIC) runs a community-owned design and print service in Wigan: custom clothing, workwear, tote bags, t-shirts and hoodies, flyers, posters, banners, signage, vehicle graphics, business cards and branding packs. Profits are reinvested in local Art, Media and Heritage projects.')}
 ${faqBlock(faqs, 'Design & print: questions & answers')}
 ${ctaBand('Got a print job in mind?', 'Tell us what you need. We’ll quote, design and print.')}`;
-  return { path: '/design-print', title: 'Design & Print in Wigan', image: 'tote-coffee-in-hand', desc: 'Custom tote bags, t-shirts, workwear, signage, flyers and branding designed and printed in Wigan by a Community Interest Company.', body, ld: [faqLd(faqs), crumbs([['/design-print', 'Design & Print']])] };
+  return { path: '/design-print', title: 'Design & Print in Wigan', image: 'tote-coffee-in-hand', desc: 'Custom tote bags, t-shirts, workwear, signage, flyers and branding designed and printed in Wigan by a Community Interest Company.', body, ld: [faqLd(faqs), crumbs([['/design-print', 'Design & Print']]), { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Design and printing', provider: { '@id': 'https://thecrossnetwork.co.uk/#org' }, areaServed: ['Wigan', 'Greater Manchester', 'North West England'] }] };
 }
 
 // ---------------- Courses
 export function coursesPage(faqs) {
   const body = hero({
-    eyebrow: 'Courses & workshops', trail: [[null, 'Courses']], h1: 'Workshops with hands, hearts and history',
+    eyebrow: 'Courses & workshops', trail: [[null, 'Courses']], h1: 'Courses & community workshops in Wigan',
     lead: 'Creative and heritage-led sessions that bring people together, build confidence and make space for connection. Built around your group, never off the shelf.',
     ctas: btn('/contact?s=course', 'Enquire about a workshop') + waBtn('WhatsApp us', 'Hi TCCN, I’d like to ask about a workshop.'),
     image: 'courses', alt: 'People taking part in a creative workshop',
@@ -186,5 +186,5 @@ ${card('Digital confidence', 'From TechMates-style drop-ins to design and creati
 <section class="sec alt"><div class="wrap narrow"><p class="eyebrow">Accessibility</p><h2>Everyone deserves to feel included</h2><p class="lead">Our community work is grounded in lived experience. Tell us about any barriers to taking part and we’ll talk through how to make your session welcoming: format, pace, location and support.</p>${btn('/about', 'About our community purpose', 'ghost')}</div></section>
 ${faqBlock(faqs, 'Courses: questions & answers')}
 ${ctaBand('Plan a session with us', `Tell us about your group and we’ll shape the session around you. Or email ${EMAIL}.`)}`;
-  return { path: '/courses', title: 'Courses & Community Workshops in Wigan', image: 'courses', desc: 'Art, media, heritage, team-building and wellbeing workshops in Wigan, shaped around your group by a Community Interest Company.', body, ld: [faqLd(faqs), crumbs([['/courses', 'Courses']])] };
+  return { path: '/courses', title: 'Courses & Community Workshops in Wigan', image: 'courses', desc: 'Art, media, heritage, team-building and wellbeing workshops in Wigan, shaped around your group by a Community Interest Company.', body, ld: [faqLd(faqs), crumbs([['/courses', 'Courses']]), { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Courses and community workshops', provider: { '@id': 'https://thecrossnetwork.co.uk/#org' }, areaServed: ['Wigan', 'Greater Manchester', 'North West England'] }] };
 }

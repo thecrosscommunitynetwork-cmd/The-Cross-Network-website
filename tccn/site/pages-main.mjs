@@ -6,7 +6,7 @@ const svcImg = { drone: ['drone-rooftop', 'Drone view of a roof in Wigan'], web:
 export function homePage(posts) {
   const body = `<section class="home-hero"><div class="wrap hh-in">
 <div class="hh-txt"><p class="eyebrow">Professional services · Community impact · Lasting stories</p>
-<h1>Work that looks good, <em>and does good</em>, in Wigan.</h1>
+<h1>Drone, web, media &amp; print in Wigan: <em>work that does good</em>.</h1>
 <p class="lead">We’re The Cross Community Network: a Wigan Community Interest Company offering drone, web, media, design and print services. Every job helps fund our community, wellbeing and heritage work.</p>
 <div class="ctas">${btn('/contact', 'Hire us for a project')}${waBtn('WhatsApp us', 'Hi TCCN, ')}</div>
 <ul class="hh-facts"><li>${icon('shield')}Registered CIC No. 16834292</li><li>${icon('pin')}Based in Wigan, working across the North West</li><li>${icon('heart')}Profits reinvested locally</li></ul></div>
@@ -62,7 +62,7 @@ ${ctaBand('Want to work with us?', 'A project, a partnership, or just an idea. W
 
 export function eventsPage(posts, faqs) {
   const body = hero({
-    eyebrow: 'Community', trail: [[null, 'Community']], h1: 'Events, drop-ins & community',
+    eyebrow: 'Community', trail: [[null, 'Community']], h1: 'Community events & drop-ins in Wigan',
     lead: 'Community support, skills, volunteering, creativity and heritage across Wigan and Greater Manchester. Come along, take part, or bring an idea.',
     ctas: btn('#techmates', 'TechMates drop-ins') + btn('https://vcfse.co.uk', 'VCFSE Wigan hub ↗', 'ghost'), image: 'techmates-hindley-poster', alt: 'TechMates Hindley poster, Chapter One library', whole: true,
   }) + `

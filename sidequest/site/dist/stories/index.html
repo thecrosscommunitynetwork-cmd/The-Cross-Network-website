@@ -104,7 +104,7 @@ const done=()=>{S.cancel();mark(null);set('idle','🔊','Finished');i=0};
 go.addEventListener('click',()=>{if(state==='idle'){q=els().flatMap(chunks);i=0;S.cancel();set('playing','⏸','Reading');next()}else if(state==='playing'){S.pause();set('paused','▶','Paused')}else{S.resume();set('playing','⏸','Reading');if(!S.speaking)next()}});
 stop.addEventListener('click',()=>{done();st.textContent='Stopped'});
 addEventListener('pagehide',()=>S.cancel());})();</script>
-<footer><p><a href="/">Open the map</a><a href="/places/">Places</a><a href="/stories/">Heritage stories</a><a href="/articles/">From the archives</a><a href="/collections/">Collections</a><a href="/guides/">Guides</a><a href="/link-to-us/">Add the map to your site</a><a href="/sources/">Sources</a><a href="/services/">Services</a><a href="/faq/">Questions</a><a href="/privacy/">Privacy</a></p>
+<footer><p><a href="/">Open the map</a><a href="/places/">Places</a><a href="/stories/">Heritage stories</a><a href="/articles/">From the archives</a><a href="/collections/">Collections</a><a href="/guides/">Guides</a><a href="/link-to-us/">Add the map to your site</a><a href="/sources/">Sources</a><a href="/services/">Services</a><a href="/faq/">Questions</a><a href="/privacy/">Privacy</a></p><p class="note">© 2026 The Cross Community Network CIC · Company No. 16834292 · <a href="mailto:info@thecrossnetwork.co.uk">info@thecrossnetwork.co.uk</a></p>
 <p>The Magpye Map is made by The Cross Community Network CIC. <a href="/#contact">Message us</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p></footer>
 </body>
 </html>

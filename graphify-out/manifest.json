@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1797548791.8907292,
-    "seen": 1797549054.4882424,
-    "ast_hash": "f3b52fd43ffda2c10d2f52263908de52",
+    "mtime": 1797549585.6616929,
+    "seen": 1797549948.9310129,
+    "ast_hash": "83d7615b442f79539ea24d7a58f4fea7",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1797362698.7610304,
-    "seen": 1797363027.488547,
-    "ast_hash": "9adf99d685f549bce288e601d5cc2e8e",
+    "mtime": 1797549585.6470113,
+    "seen": 1797549948.929544,
+    "ast_hash": "667f14c6a3428e62c3ea68331d669bfa",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
@@ -1206,9 +1206,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1797548826.1414673,
-    "seen": 1797549054.486611,
-    "ast_hash": "2e61ee6fb7dee8b4bd13fa3bf9240c34",
+    "mtime": 1797549290.5041506,
+    "seen": 1797549948.9297945,
+    "ast_hash": "c03db93088c17b7fab619e863759ccf6",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -1656,15 +1656,15 @@
     "semantic_hash": ""
   },
   "tccn/site/pages-main.mjs": {
-    "mtime": 1796856192.4124334,
-    "seen": 1796856927.165289,
-    "ast_hash": "126f7475e5115d1198b49d63662939f3",
+    "mtime": 1797549342.1915514,
+    "seen": 1797549948.9303129,
+    "ast_hash": "88cc46e213d461849e704c5c5f80e33b",
     "semantic_hash": ""
   },
   "tccn/site/pages-services.mjs": {
-    "mtime": 1796856183.5821846,
-    "seen": 1796856927.165293,
-    "ast_hash": "eff6eecdf4383048b036fcff44bde129",
+    "mtime": 1797549342.1912045,
+    "seen": 1797549948.9303546,
+    "ast_hash": "e434040b70722d7c60fb68280c19b0ab",
     "semantic_hash": ""
   },
   "tccn/site/serve.mjs": {
@@ -3564,9 +3564,9 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1797423273.6356182,
-    "seen": 1797423527.5052836,
-    "ast_hash": "d0d1b2e816cbd6e1b638bda7902f8148",
+    "mtime": 1797549946.5344093,
+    "seen": 1797549948.9304519,
+    "ast_hash": "ef3423ecc409f71390d7c4a6cfe00c0f",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {

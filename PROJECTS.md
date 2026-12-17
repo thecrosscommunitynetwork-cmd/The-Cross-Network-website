@@ -10,6 +10,9 @@ Last updated: 14 December 2026
 - New TCCN website live at thecrossnetwork.co.uk.
 
 ## Waiting on you
+- **VCFSE:** press **Publish** in Lovable to put the company number in the VCFSE footer (done 17 Dec, not yet published).
+- **Qwoted (journalist requests):** make a free Qwoted account ("source / brand"), then connect your PC so I can sign in and start the morning check. Steps in `sidequest/marketing/PRESS.md`.
+- **Free local listings (biggest local SEO win, only you can do these):** check or claim the free Google Business Profile, Bing Places and Apple Business Connect listings for TCCN, using exactly: The Cross Community Network CIC, Wigan, info@thecrossnetwork.co.uk, thecrossnetwork.co.uk. Then ask happy customers for Google reviews.
 1. **Google Search Console:** Magpye Map verified 14 Dec (HTML file, keep googlea8e6dc6e7fd171a4.html in build.mjs). Submit sitemap.xml if not done.
 2. **Christmas folklore videos:** press **Approve this week** in the admin Social posts box (7 videos, 19:45 on 20–26 Dec).
 3. **Local groups idea:** your message was cut off at "find an event that's happening at XYZ by …".

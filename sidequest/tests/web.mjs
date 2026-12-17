@@ -496,6 +496,7 @@ try {
         });
         await a.waitForTimeout(2500);
         await a.evaluate(() => { document.getElementById('pressBox').open = true; });
+        await a.waitForSelector('#pressList [data-press="q-1"] textarea', { timeout: 20000 }); await a.waitForTimeout(300);
         const flagged = await a.evaluate(() => /Journalist requests/.test(document.getElementById('cmdList') ? document.getElementById('cmdList').textContent : ''));
         await a.fill('#pressList [data-press="q-1"] textarea', 'Edited pitch');
         await a.check('#pressList [data-press="q-1"] [data-psend]'); await a.check('#pressList [data-press="q-2"] [data-pskip]');
