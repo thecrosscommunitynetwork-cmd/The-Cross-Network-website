@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" role="img" aria-label="Standish Plumbing &amp; Heating logo">
+  <title>Standish Plumbing &amp; Heating</title>
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82d6"/><stop offset="1" stop-color="#1d5fb4"/></linearGradient>
+    <linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef7a4a"/><stop offset="1" stop-color="#d23a2a"/></linearGradient>
+  </defs>
+  <text x="200" y="62" text-anchor="middle" font-family="'Arial Rounded MT Bold','Nunito','Segoe UI',Arial,sans-serif" font-weight="800" font-size="58" fill="#e0573a" letter-spacing="1">Standish</text>
+  <!-- ring: blue left half, red right half -->
+  <path d="M200 98 A105 105 0 0 0 200 308" fill="none" stroke="url(#b)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M200 98 A105 105 0 0 1 200 308" fill="none" stroke="url(#r)" stroke-width="16" stroke-linecap="round"/>
+  <!-- blue flame (cold) -->
+  <path d="M196 104 C150 150 214 178 176 222 C150 252 168 284 200 300 C176 274 186 246 206 226 C234 196 214 150 196 104 Z" fill="url(#b)"/>
+  <!-- red flame (hot) -->
+  <path d="M212 122 C250 160 196 190 226 232 C246 260 232 290 204 304 C252 296 272 256 252 220 C236 192 248 160 212 122 Z" fill="url(#r)"/>
+  <text x="200" y="362" text-anchor="middle" font-family="'Arial Rounded MT Bold','Nunito','Segoe UI',Arial,sans-serif" font-weight="800" font-size="40" fill="#e0573a">Plumbing</text>
+  <text x="200" y="408" text-anchor="middle" font-family="'Arial Rounded MT Bold','Nunito','Segoe UI',Arial,sans-serif" font-weight="800" font-size="40" fill="#e0573a">&amp; Heating</text>
+</svg>
