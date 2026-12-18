@@ -20,6 +20,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}
 .hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 14px}.hero h1 em{font-style:normal;color:var(--red)}
 .hero p{font-size:19px;color:var(--soft);margin:0 0 22px}.hero img{width:100%;max-width:320px;justify-self:center}
+.gs{display:inline-block;background:#fff;border:2px solid #f2c400;border-radius:10px;padding:6px 14px;font-weight:700;color:var(--ink);font-size:16px;margin:-6px 0 20px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 section{padding:52px 0}section h2{font-size:30px;margin:0 0 8px}.lead{color:var(--soft);margin:0 0 26px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
@@ -53,7 +54,8 @@ footer{background:var(--ink);color:#cfd6df;padding:28px 0;font-size:15px}footer 
 <div class="hero"><div class="wrap">
   <div>
     <h1>Plumbing &amp; heating you can rely on in <em>Standish</em> and around Wigan</h1>
-    <p>Boiler servicing, repairs and plumbing work from Rob Bodie, your local engineer.</p>
+    <p>Boiler servicing, repairs and plumbing work from Rob Bodie, your local <b>Gas Safe registered</b> engineer.</p>
+    <p class="gs">✔ Gas Safe registered<span id="gsno"></span></p>
     <div class="cta"><a class="btn" href="#contact">Ask for a quote</a><a class="btn alt" href="tel:+447815915866">Call Rob</a></div>
   </div>
   <img src="logo-new.png" alt="Standish Plumbing &amp; Heating logo" width="320" height="295">
@@ -78,7 +80,7 @@ footer{background:var(--ink);color:#cfd6df;padding:28px 0;font-size:15px}footer 
   <div>
     <h2>Contact Rob</h2>
     <p class="lead">Send a message and Rob will get back to you.</p>
-    <p>📞 <a href="tel:+447815915866">07815 915866</a><br>✉️ <a href="mailto:standishph@gmail.com">standishph@gmail.com</a><br>📍 Standish, Wigan</p>
+    <p>✔ Gas Safe registered engineer<br>📞 <a href="tel:+447815915866">07815 915866</a><br>✉️ <a href="mailto:standishph@gmail.com">standishph@gmail.com</a><br>📍 Standish, Wigan</p>
   </div>
   <form id="contactForm" novalidate>
     <label>Your name<input name="name" autocomplete="name" required></label>
