@@ -8,6 +8,7 @@ Last updated: 14 December 2026
 - Stories and legends pages with picture headers, tags and topic pages.
 - From the archives: 12 Past Forward articles, full text for paying members.
 - New TCCN website live at thecrossnetwork.co.uk.
+- Money made simple (thecrossnetwork.co.uk/money, linked in the footer): interactive savings sliders, start-early race, inflation, money pots (bank, ISAs, Lifetime ISA, Junior ISA, SIPP) and shares, bonds and ETFs for young people. Live 19 Dec.
 
 ## Waiting on you
 - **VCFSE:** press **Publish** in Lovable to put the company number in the VCFSE footer (done 17 Dec, not yet published).
