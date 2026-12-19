@@ -51,13 +51,13 @@
     $('iNote').style.setProperty('--s', Math.max(0.35, v / 100));
   }
 
-  // pots
-  const pots = document.querySelectorAll('.pot'), infos = document.querySelectorAll('.potinfo');
-  function pick(id) {
-    pots.forEach(b => b.setAttribute('aria-pressed', b.dataset.pot === id));
-    infos.forEach(d => { d.hidden = d.dataset.for !== id; });
-  }
-  pots.forEach(b => b.addEventListener('click', () => pick(b.dataset.pot)));
+  // account guide: filter by group
+  const chips = document.querySelectorAll('.chip'), accs = document.querySelectorAll('.acc');
+  chips.forEach(c => c.addEventListener('click', () => {
+    const f = c.dataset.f;
+    chips.forEach(x => x.setAttribute('aria-pressed', x === c));
+    accs.forEach(a => { a.hidden = f !== 'all' && a.dataset.g !== f; });
+  }));
 
   // basket demo: 30 made-up companies, each up or down in a year
   const dots = $('bDots');
@@ -72,5 +72,5 @@
   [amt, yrs, rate].forEach(el => el.addEventListener('input', drawGrowth));
   [rA, rB].forEach(el => el.addEventListener('input', drawRace));
   [iY, iR].forEach(el => el.addEventListener('input', drawShrink));
-  drawGrowth(); drawShrink(); pick('easy'); roll();
+  drawGrowth(); drawShrink(); roll();
 }

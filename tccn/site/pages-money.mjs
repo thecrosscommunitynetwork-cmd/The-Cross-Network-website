@@ -2,15 +2,29 @@
 // The sliders and charts are drawn by /money.js; styles in /money.css (the site's CSP allows only our own files).
 import { crumbs, faqLd, esc } from './lib.mjs';
 
-const POTS = [
-  ['bank', 'Bank account', '#2f6fe4', 'Everyday money', 'Where your pay or pocket money lands. Easy to spend with a card. Usually pays little or no interest.', 'Any time', 'Very low', 'Spending money and bills'],
-  ['easy', 'Easy-access (open) cash ISA', '#14a3a3', 'Save and still reach it', 'A savings pot that pays interest, and the interest is tax-free. You can usually take money out when you need it.', 'Any time (check the rules)', 'Very low', 'An emergency fund: aim for a few months of costs'],
-  ['fixed', 'Fixed-rate cash ISA', '#7b4fd6', 'Lock it in for a better rate', 'You agree to leave the money for a set time (often 1 to 5 years) and get a fixed interest rate. Taking it out early usually costs a penalty.', 'At the end of the term', 'Very low', 'Money you won’t need for a while'],
-  ['ss', 'Stocks & shares ISA', '#e0473a', 'Invest, tax-free', 'Your money buys investments like shares, bonds and funds. Any growth is tax-free. It can go up and down, so it suits 5+ years.', 'Any time, but the value changes', 'Medium to high', 'Long-term goals'],
-  ['lisa', 'Lifetime ISA', '#f2a91f', 'A boost for your first home', 'Age 18 to 39 to open. Put in up to £4,000 a year and the government adds 25% (up to £1,000 a year). For a first home or after age 60, or you pay a 25% charge to take it out.', 'First home or age 60', 'Low or medium (cash or shares)', 'Saving for a first home'],
-  ['jisa', 'Junior ISA', '#ef6aa8', 'For under-18s', 'Opened by a parent or guardian. Family can put in up to £9,000 a year. It becomes yours at 18.', 'At 18', 'Low or medium (cash or shares)', 'Giving young people a head start'],
-  ['sipp', 'SIPP (a pension you choose)', '#1b8a4c', 'Money for later life', 'A self-invested personal pension. If you pay in £80, the government usually adds £20. You can’t take it out until age 55 (57 from April 2028).', 'From 55 (57 from 2028)', 'Medium to high', 'Retirement, a long way off'],
+// The account guide. risk: 1 (very safe) to 5 (can fall a lot). Kept simple for young readers; check rules before relying on them.
+const GROUPS = [['everyday', 'Everyday', '#2f6fe4'], ['save', 'Savings', '#14a3a3'], ['isa', 'Tax-free ISAs', '#7b4fd6'], ['pension', 'Pensions', '#1b8a4c'], ['invest', 'Investing', '#e0473a']];
+const ACCOUNTS = [
+  ['everyday', 'Current account', 'The account your wages or pocket money go into. Comes with a debit card for spending and paying bills. Usually pays little or no interest.', 'Often from 11 (teen accounts), 18 for a full account', 'Any time', 1, 'Yes, up to £120,000 per person per bank'],
+  ['save', 'Easy-access savings', 'A savings account you can pay into and take out of whenever you like. Pays interest, but usually less than accounts that lock your money away.', 'Any age (under 16s with a parent)', 'Any time', 1, 'Yes, up to £120,000 per person per bank'],
+  ['save', 'Regular saver', 'You promise to pay in a set amount each month, often for a year. In return the interest rate is often higher. Good for building the saving habit.', 'Varies by bank', 'Usually after the term; some limit withdrawals', 1, 'Yes, up to £120,000 per person per bank'],
+  ['save', 'Notice account', 'You have to tell the bank in advance (for example 30 to 120 days) before taking money out. The wait usually earns a better rate.', 'Usually 16 or 18+', 'After the notice period', 1, 'Yes, up to £120,000 per person per bank'],
+  ['save', 'Fixed-rate savings (bond)', 'You lock money away for a set time, like 1 to 5 years, at a fixed rate. You usually can’t take it out early, or you pay a penalty.', 'Usually 16 or 18+', 'At the end of the term', 1, 'Yes, up to £120,000 per person per bank'],
+  ['save', 'Premium Bonds', 'Run by NS&I, which is backed by the government. Instead of interest, each £1 bond goes into a monthly prize draw, from £25 up to £1 million. You might win nothing.', 'Buy your own from 16; parents can buy for under 16s', 'Any time', 1, 'Yes, 100% backed by HM Treasury'],
+  ['isa', 'Cash ISA (easy-access or fixed)', 'A savings account where the interest is tax-free. Easy-access lets you take money out; fixed locks it for a better rate. Counts towards your £20,000 yearly ISA allowance.', 'Adults (check the rules for 16 and 17-year-olds)', 'Easy-access: any time. Fixed: end of term', 1, 'Yes, up to £120,000 per person per bank'],
+  ['isa', 'Stocks & shares ISA', 'Your money is invested in shares, bonds or funds, and any growth or income is tax-free. It can go down as well as up, so it suits 5 years or more.', '18+', 'Any time, but the value changes', 4, 'Not against falls in value'],
+  ['isa', 'Lifetime ISA', 'Save up to £4,000 a year and the government adds 25% (up to £1,000). For your first home (up to £450,000) or after 60. Take it out for anything else and you pay a 25% charge.', 'Open between 18 and 39', 'First home or age 60', 2, 'Cash version yes; shares version not against falls'],
+  ['isa', 'Junior ISA', 'A tax-free account for under-18s, opened by a parent or guardian. Anyone can pay in, up to £9,000 a year in total. Cash or investments. It becomes yours at 18.', 'Under 18', 'At 18 (then it’s yours)', 2, 'Cash version yes; shares version not against falls'],
+  ['pension', 'Workplace pension', 'When you work, your employer usually signs you up. You pay in, your employer pays in too (at least 3% of qualifying earnings), and the government adds tax relief. Free money: don’t opt out without thinking.', 'Automatic from 22 if you earn over £10,000; you can ask to join from 16', 'From 55 (57 from April 2028)', 3, 'Depends on the scheme; investments can fall'],
+  ['pension', 'SIPP (self-invested personal pension)', 'A pension you open and choose the investments for yourself. Pay in £80 and the government usually tops it up to £100. Great for the very long term.', '18+ (a Junior SIPP can be opened by a parent)', 'From 55 (57 from April 2028)', 4, 'Not against falls in value'],
+  ['pension', 'Junior SIPP', 'A pension a parent opens for a child. Up to £2,880 a year paid in becomes £3,600 with government top-up. Can’t be touched until pension age, so it has decades to grow.', 'Under 18', 'From 57 (pension age)', 4, 'Not against falls in value'],
+  ['invest', 'Shares (stocks)', 'A tiny slice of one company. If the company does well, your share can rise in value and may pay dividends. If it does badly, you can lose money.', 'Usually 18+, or inside a Junior ISA', 'Sell any time the market is open', 5, 'Not against falls in value'],
+  ['invest', 'Bonds and gilts', 'A loan to a government or company that pays you interest and gives your money back on a set date. Gilts are UK government bonds. Usually steadier than shares.', 'Usually 18+, or inside an ISA or pension', 'At the end date, or sell earlier (price may differ)', 2, 'Not against falls in value'],
+  ['invest', 'Funds and index funds', 'One pot of money from lots of people, spread over many investments. An index fund simply copies a list, like the 100 biggest UK companies, so fees are often low.', 'Usually 18+, or inside a Junior ISA', 'Sell any time, value changes daily', 3, 'Not against falls in value'],
+  ['invest', 'ETFs (exchange-traded funds)', 'A fund you buy and sell like a share during the day. One ETF can hold hundreds of companies or bonds, so your money is spread out.', 'Usually 18+, or inside a Junior ISA', 'Sell any time the market is open', 3, 'Not against falls in value'],
 ];
+const RISK = ['', 'Very safe', 'Low', 'Medium', 'Higher', 'Can fall a lot'];
+
 
 const FAQ = [
   { q: 'What is an ISA?', a: 'An Individual Savings Account: a wrapper that keeps the interest or growth on your money free of tax. Adults can put in up to £20,000 each tax year in total across their ISAs.' },
@@ -20,8 +34,9 @@ const FAQ = [
 ];
 
 export function moneyPage() {
-  const pot = ([id, name, col, tag, what, when, risk, best]) => `<button class="pot" type="button" data-pot="${id}" data-c="${col}" aria-pressed="false"><span class="jar" aria-hidden="true"><i></i></span><b>${esc(name)}</b><small>${esc(tag)}</small></button>`;
-  const potInfo = POTS.map(([id, name, col, tag, what, when, risk, best]) => `<div class="potinfo" data-for="${id}" data-c="${col}" hidden><h3>${esc(name)}</h3><p>${esc(what)}</p><dl><div><dt>Get your money</dt><dd>${esc(when)}</dd></div><div><dt>Risk</dt><dd>${esc(risk)}</dd></div><div><dt>Good for</dt><dd>${esc(best)}</dd></div></dl></div>`).join('');
+  const col = g => GROUPS.find(x => x[0] === g)[2];
+  const card = ([g, name, what, age, access, risk, prot]) => `<article class="acc" data-g="${g}" data-c="${col(g)}"><p class="acc-g"><span class="jar" aria-hidden="true"><i></i></span>${esc(GROUPS.find(x => x[0] === g)[1])}</p><h3>${esc(name)}</h3><p>${esc(what)}</p>
+<dl><div><dt>Who can have one</dt><dd>${esc(age)}</dd></div><div><dt>Get your money</dt><dd>${esc(access)}</dd></div><div><dt>Risk</dt><dd><span class="meter" aria-hidden="true">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= risk ? 'on' : ''}"></i>`).join('')}</span>${RISK[risk]}</dd></div><div><dt>Protected if the firm fails?</dt><dd>${esc(prot)}</dd></div></dl></article>`;
   const body = `<link rel="stylesheet" href="/money.css?v=__V__">
 <section class="mhero"><div class="wrap mhero-in">
 <div class="mintro"><nav class="bc" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Money made simple</span></nav>
@@ -55,12 +70,12 @@ export function moneyPage() {
 <div class="shrink"><div class="note10"><span>£100 today</span><b>£100</b></div><div class="arrow" aria-hidden="true">→</div><div class="note10 later" id="iNote"><span>buys what this buys now</span><b id="iVal">£74</b></div></div>
 </div></section>
 
-<section class="sec mpots"><div class="wrap">
-<h2>Different pots for different jobs</h2>
-<p class="lead">Tap a pot to see what it’s for.</p>
-<div class="pots">${POTS.map(pot).join('')}</div>
-<div class="potbox">${potInfo}</div>
-<p class="note">Adults can put up to £20,000 a year into ISAs in total. From 6 April 2027, the government plans to limit cash ISAs to £12,000 of that for under-65s. Rules change, so always check before you open one.</p>
+<section class="sec mpots" id="accounts"><div class="wrap">
+<h2>Every kind of account, explained</h2>
+<p class="lead">Different pots do different jobs. Pick a group, or see them all.</p>
+<div class="chips" role="group" aria-label="Show accounts"><button type="button" class="chip" data-f="all" aria-pressed="true">All</button>${GROUPS.map(([g, n, c]) => `<button type="button" class="chip" data-f="${g}" data-c="${c}" aria-pressed="false">${n}</button>`).join('')}</div>
+<div class="accs" id="accs">${ACCOUNTS.map(card).join('')}</div>
+<p class="note">Adults can put up to £20,000 a year into ISAs in total. From 6 April 2027 the government plans to limit cash ISAs to £12,000 of that for under-65s. Savings protection is through the Financial Services Compensation Scheme (FSCS). Rules and limits change, so always check before you open an account.</p>
 </div></section>
 
 <section class="sec minvest"><div class="wrap">
