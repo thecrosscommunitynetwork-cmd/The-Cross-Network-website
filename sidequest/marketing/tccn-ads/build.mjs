@@ -27,6 +27,7 @@ const SVC_TAGS = {
   'Media': ['#VideoProduction', '#ContentCreation', '#Photography', '#Podcasting'],
   'Heritage': ['#FamilyHistory', '#Genealogy', '#Surnames', '#ChristmasGifts'],
   'Design & branding': ['#LogoDesign', '#Branding', '#SmallBusinessUK', '#PrintDesign'],
+  'Money': ['#MoneyTips', '#SavingTips', '#PersonalFinanceUK', '#FinancialEducation'],
   'All our services': ['#CommunityInterestCompany', '#SocialEnterprise', '#ShopLocal', '#NorthWestEngland'],
 };
 const tagsFor = svc => [...BASE_TAGS, ...(SVC_TAGS[svc] || [])].join(' ');
@@ -43,9 +44,9 @@ for (const ad of ads) {
       if (!fs.existsSync(out)) execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(TCCN_IMG, path.basename(sc.img, '.jpg') + '.webp'), '-q:v', '2', out]);
     }
     const spec = path.join(HERE, ad.id + '.json');
-    fs.writeFileSync(spec, JSON.stringify({ headline: ad.headline, real: true, aiText: 'AI voice', brand: 'The Cross Network', url: 'thecrossnetwork.co.uk',
+    fs.writeFileSync(spec, JSON.stringify({ headline: ad.headline, real: true, aiText: 'AI voice', brand: 'The Cross Network', url: ad.url || 'thecrossnetwork.co.uk',
       voice: VOICE, hook: ad.hook, endQ: ad.endQ, endF: 'Follow the page for more',
-      endVo: 'Follow the page, or visit the cross network dot co dot uk.', scenes: ad.scenes }, null, 1));
+      endVo: ad.endVo || 'Follow the page, or visit the cross network dot co dot uk.', scenes: ad.scenes }, null, 1));
     console.log(execFileSync('node', [path.join(STORY, 'story.js'), spec, reel], { encoding: 'utf8' }).trim().split('\n')[0]);
     // put the title, description and website into the video file itself
     const tmp = reel.replace(/\.mp4$/, '-m.mp4');
@@ -55,17 +56,17 @@ for (const ad of ads) {
     fs.unlinkSync(spec);
   }
   const id = 'fwtc' + ad.date.slice(5).replace('-', '') + ad.id; // e.g. fwtc1216t01
-  const body = [ad.hook, '', ...ad.scenes.map(s => s.line)].join('\n');
-  const link = `${SITE}/${ad.page ? ad.page + '/' : ''}`;
+  const body = [ad.hook, '', ...ad.scenes.map(s => s.line), ...(ad.disclose ? ['', ad.disclose] : [])].join('\n');
+  const link = ad.site || `${SITE}/${ad.page ? ad.page + '/' : ''}`;
   const note = `Voice: ${voice.narrator}, an AI narrator (${voice.credit.replace(/^Voice: /, '')}). Photos and screenshots are our own.`;
   const wk = sunday(ad.date);
   (queues[wk] ||= []).push({
-    id: 'tccn-' + ad.id, kind: 'reel', when: Date.parse(ad.date + 'T17:30:00Z'), title: 'TCCN: ' + ad.headline,
+    id: 'tccn-' + ad.id, kind: 'reel', when: Date.parse(ad.date + 'T' + (ad.time || '17:30') + ':00Z'), title: 'TCCN: ' + ad.headline,
     video: FILES + id + 'reel', cover: FILES + id + 'cover', file: reel,
     brand: 'tccn', site: link,
-    ig: `[TCCN] ${ad.headline}\n\n${body}\n\n👉 Follow the page or visit thecrossnetwork.co.uk (link in bio)\n${note}\n\n${tagsFor(ad.service)}`,
-    fb: `${ad.headline} | The Cross Network\n\n${body}\n\n👉 Follow the page or visit ${link}\n${note}\n\n${tagsFor(ad.service)}`,
-    yt: { title: `${ad.headline} | The Cross Network, Wigan #Shorts`, desc: `${body}\n\nWebsite: ${link}\nThe Cross Community Network CIC, Wigan.\n${note}\n\n${tagsFor(ad.service)}`,
+    ig: `[TCCN] ${ad.headline}\n\n${body}\n\n👉 ${ad.ref ? 'Try Plum here: ' + ad.ref + '\nOur free money guide: ' + link : 'Follow the page or visit thecrossnetwork.co.uk (link in bio)'}\n${note}\n\n${tagsFor(ad.service)}`,
+    fb: `${ad.headline} | The Cross Network\n\n${body}\n\n👉 ${ad.ref ? 'Try it here: ' + ad.ref + '\nOr read our free money guide: ' + link : 'Follow the page or visit ' + link}\n${note}\n\n${tagsFor(ad.service)}`,
+    yt: { title: `${ad.headline} | The Cross Network, Wigan #Shorts`, desc: `${body}\n\n${ad.ref ? 'Try it here: ' + ad.ref + '\n' : ''}Website: ${link}\nThe Cross Community Network CIC, Wigan.\n${note}\n\n${tagsFor(ad.service)}`,
       tags: ['The Cross Network', 'TCCN', 'Wigan', ad.service, 'Community Interest Company', 'Wigan business'] },
   });
 }

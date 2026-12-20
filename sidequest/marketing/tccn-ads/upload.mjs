@@ -27,7 +27,7 @@ const q = (sql, params = []) => api('/' + db.uuid + '/query', { sql, params });
 const ads = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(HERE, 'ads.json'), 'utf8')).ads.map(a => [a.id, a]));
 const list = [];
 for (const f of fs.readdirSync(path.join(HERE, 'reels')).sort()) {
-  const m = f.match(/^(t\d\d)(-cover\.jpg|\.mp4)$/); if (!m || !ads[m[1]]) continue;
+  const m = f.match(/^([a-z]+\d+)(-cover\.jpg|\.mp4)$/); if (!m || !ads[m[1]]) continue;
   const cover = m[2] !== '.mp4';
   list.push({ key: m[1] + (cover ? '-cover' : '-reel'), id: 'fwtc' + ads[m[1]].date.slice(5).replace('-', '') + m[1] + (cover ? 'cover' : 'reel'), file: path.join(HERE, 'reels', f), type: cover ? 'image/jpeg' : 'video/mp4' });
 }
