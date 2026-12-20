@@ -2,6 +2,7 @@
 
 Last updated: 14 December 2026
 
+- **20 Dec 2026:** TCCN "What do you need?" enquiry page live at thecrossnetwork.co.uk/get-started ("Start a project" buttons go there). Each enquiry gets a thank-you email and info@ gets a notice; opt-in follow-ups on day 2 and day 7 with a stop link. Enquiries show in the Magpye admin panel (Insights → 🧲 TCCN enquiries). Map places can now hold a YouTube video (place editor → "YouTube video"), played only when a visitor presses play. Social posts review now has "🚀 Post today". Plum referral box on /money until 7 Jan (reminder set to remove the code).
 ## Recently finished
 - Listen button (speaker icon) on every picture page and archive article.
 - Fuller place pages for search engines: nearby places, "Questions people ask", short titles, IndexNow.

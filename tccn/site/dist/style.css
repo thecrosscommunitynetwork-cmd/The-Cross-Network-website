@@ -269,3 +269,17 @@ dialog.join{position:fixed}
 .form-ok{color:#1a7f3c;font-weight:700;margin-top:.6em}
 
 .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* "What do you need?" enquiry page */
+.needs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px}
+.need{display:block;cursor:pointer;position:relative}.need input{position:absolute;opacity:0;width:1px;height:1px}
+.need-in{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;height:100%;padding:16px;border:2px solid var(--line);border-radius:16px;background:#fff;transition:border-color .15s,background .15s,transform .15s}
+.need-in .ic{grid-row:span 2;width:30px;height:30px;color:var(--ember)}.need-in b{font-size:1.05rem}.need-in small{color:var(--muted,#555);line-height:1.45}
+.need:hover .need-in{transform:translateY(-2px)}
+.need input:checked+.need-in{border-color:var(--ember);background:var(--emberbg)}
+.need input:checked+.need-in b::after{content:" ✓";color:var(--ember)}
+.need input:focus-visible+.need-in{outline:3px solid var(--ember);outline-offset:2px}
+.lead-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+.lead-f .tick{display:flex;gap:10px;align-items:flex-start;font-weight:500}.lead-f .tick input{margin-top:.3em;width:20px;height:20px;flex:none}
+.lead-f .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lead-alt{margin-top:14px;text-align:center}

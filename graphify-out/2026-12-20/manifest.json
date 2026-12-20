@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1797549585.6616929,
-    "seen": 1797549948.9310129,
-    "ast_hash": "83d7615b442f79539ea24d7a58f4fea7",
+    "mtime": 1797740704.8507748,
+    "seen": 1797741369.838701,
+    "ast_hash": "d134d568ce8c56c69826c4c21c271317",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1797549585.6470113,
-    "seen": 1797549948.929544,
-    "ast_hash": "667f14c6a3428e62c3ea68331d669bfa",
+    "mtime": 1797740956.3370967,
+    "seen": 1797741369.8375602,
+    "ast_hash": "97fb88c0b5e58b629a633d6a245a8d6b",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
@@ -1188,15 +1188,15 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1797548757.5388415,
-    "seen": 1797549054.4861882,
-    "ast_hash": "12630d225217efcc96736a6971a5ebf7",
+    "mtime": 1797741281.9608474,
+    "seen": 1797741369.8375564,
+    "ast_hash": "8f7f22045bfe7fc5b8eff1755ccfdfb4",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1797442488.8928354,
-    "seen": 1797443066.846779,
-    "ast_hash": "4d88a3f0f366a901826edac9f1bd4516",
+    "mtime": 1797741313.5414457,
+    "seen": 1797741369.8375585,
+    "ast_hash": "3ffaf841921bf869e8951e5570d8834b",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
@@ -3804,33 +3804,33 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/tccn-ads/ads.json": {
-    "mtime": 1797371037.0566156,
-    "seen": 1797374942.6776738,
-    "ast_hash": "d58ba4c2ee7927b63e26b4238df0af36",
+    "mtime": 1797740215.653319,
+    "seen": 1797741369.8367085,
+    "ast_hash": "71915efe1ccf1b33683a6836827a7980",
     "semantic_hash": ""
   },
   "sidequest/marketing/tccn-ads/build.mjs": {
-    "mtime": 1797371178.0002553,
-    "seen": 1797374942.6776755,
-    "ast_hash": "4c1085c1cf9c31aef8fef0ac1b496cce",
+    "mtime": 1797740215.6527348,
+    "seen": 1797741369.8367107,
+    "ast_hash": "f68f3388e354861a5cd893788a37861e",
     "semantic_hash": ""
   },
   "sidequest/marketing/tccn-ads/upload.mjs": {
-    "mtime": 1797371534.2407515,
-    "seen": 1797374942.6776772,
-    "ast_hash": "b1134d3fcbdf0cc5aefc07f132269c59",
+    "mtime": 1797740215.652366,
+    "seen": 1797741369.8367126,
+    "ast_hash": "9f89f8b01aac99c68d1199a12637a1aa",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-13/tccn/queue.json": {
-    "mtime": 1797373366.604754,
-    "seen": 1797374942.6781435,
+    "mtime": 1797740215.8042433,
+    "seen": 1797741369.8372264,
     "ast_hash": "127d1f3b044e7a84e69f9f15474a05b5",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/tccn/queue.json": {
-    "mtime": 1797373366.604754,
-    "seen": 1797374942.6782854,
-    "ast_hash": "8003a760e6ca9039ddb875ffb714a34e",
+    "mtime": 1797740215.8082433,
+    "seen": 1797741369.8374343,
+    "ast_hash": "28e734c207a9878037396f4d3e9ec5ee",
     "semantic_hash": ""
   },
   "sidequest/marketing/tccn-ads/img/c-ste-handyman-print.jpg": {
@@ -4086,21 +4086,21 @@
     "semantic_hash": ""
   },
   "tccn/site/money.css": {
-    "mtime": 1797718471.757247,
-    "seen": 1797727690.889493,
-    "ast_hash": "3acbc07c2f1485bab93ebc3b2adaf4ef",
+    "mtime": 1797739533.9180205,
+    "seen": 1797741369.838107,
+    "ast_hash": "8078e5d5e6fb7fbdc6747effeec84b5d",
     "semantic_hash": ""
   },
   "tccn/site/money.js": {
-    "mtime": 1797718407.7617974,
-    "seen": 1797727690.8894958,
-    "ast_hash": "8dbe7b51b79d4fb65d3645c835c1008f",
+    "mtime": 1797739341.153627,
+    "seen": 1797741369.838109,
+    "ast_hash": "25feb7bd7b4f72b2cbe8ab74d327280a",
     "semantic_hash": ""
   },
   "tccn/site/pages-money.mjs": {
-    "mtime": 1797718397.39675,
-    "seen": 1797727690.8895288,
-    "ast_hash": "522d435474d924163b5773cb69044406",
+    "mtime": 1797739496.6357644,
+    "seen": 1797741369.8381379,
+    "ast_hash": "a8f199ba2728a75937bd9a4f0fbbca96",
     "semantic_hash": ""
   },
   "prospects/standish-plumbing/index.html": {
@@ -4221,6 +4221,24 @@
     "mtime": 1797602844.629285,
     "seen": 1797727690.8917267,
     "ast_hash": "5fa54eee6d0fc7f0532cdfe288e93b88",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/money-accounts.png": {
+    "mtime": 1797739792.0322182,
+    "seen": 1797741369.8417382,
+    "ast_hash": "4d792e6e56ea4ee94457b811496ad7c7",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/money-plum.png": {
+    "mtime": 1797739791.733489,
+    "seen": 1797741369.8417406,
+    "ast_hash": "479a0a0532360022cfb4a47a3af1ee73",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/money-sliders.png": {
+    "mtime": 1797739791.8734772,
+    "seen": 1797741369.841742,
+    "ast_hash": "2bcfd4aea6678f22bb7479ff58c19465",
     "semantic_hash": ""
   },
   "package-lock.json": {

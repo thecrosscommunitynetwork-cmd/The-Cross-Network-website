@@ -82,12 +82,12 @@ function header(path) {
 <div class="dd-p" id="dd-svc">${SERVICES.map(([u, t, d, i]) => `<a href="${u}"${cur(u)}>${icon(i)}<span><b>${t}</b><small>${d}</small></span></a>`).join('')}</div></div>
 ${NAV.map(([u, t]) => `<a href="${u}"${cur(u)}>${t}</a>`).join('')}
 </nav>
-<a class="btn sm hd-cta" href="/contact">Start a project</a>
+<a class="btn sm hd-cta" href="/get-started">Start a project</a>
 <button class="menu-b" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">${icon('menu')}</button>
 </div>
 <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
 <p class="mnav-h">Services</p>${SERVICES.map(([u, t, , i]) => `<a href="${u}"${cur(u)}>${icon(i)} ${t}</a>`).join('')}
-<p class="mnav-h">Explore</p>${[['/', 'Home'], ...NAV, ['/growth-hub', 'Growth Hub'], ['/partners', 'Partners'], ['/contact', 'Contact']].map(([u, t]) => `<a href="${u}"${cur(u)}>${t}</a>`).join('')}
+<p class="mnav-h">Explore</p>${[['/', 'Home'], ...NAV, ['/growth-hub', 'Growth Hub'], ['/partners', 'Partners'], ['/get-started', 'What do you need?'], ['/contact', 'Contact']].map(([u, t]) => `<a href="${u}"${cur(u)}>${t}</a>`).join('')}
 <a class="btn" href="${wa('Hi TCCN, ')}" rel="noopener">${icon('chat')} WhatsApp us</a>
 </nav></header>`;
 }
@@ -239,7 +239,7 @@ export function joinDialog() {
 export const reviewsBlock = (h = 'What our customers say') => `<section class="sec alt" data-reviews hidden><div class="wrap"><p class="eyebrow">Customer feedback</p><h2>${h}</h2><div class="reviews" data-reviewlist></div></div></section>`;
 
 export function ctaBand(h = 'Got a project in mind?', p = 'Tell us what you need. A real person replies, usually within one working day.') {
-  return `<section class="band"><div class="wrap band-in"><div><h2>${h}</h2><p>${p}</p></div><div class="ctas">${btn('/contact', 'Start a project')}${waBtn('WhatsApp us', 'Hi TCCN, I have a project I’d like to talk about.', 'light')}</div></div></section>`;
+  return `<section class="band"><div class="wrap band-in"><div><h2>${h}</h2><p>${p}</p></div><div class="ctas">${btn('/get-started', 'Start a project')}${waBtn('WhatsApp us', 'Hi TCCN, I have a project I’d like to talk about.', 'light')}</div></div></section>`;
 }
 
 // ---- tiny markdown (headings, lists, bold, italics, links, paragraphs)
