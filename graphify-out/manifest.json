@@ -1632,9 +1632,9 @@
     "semantic_hash": ""
   },
   "tccn/site/build.mjs": {
-    "mtime": 1797256898.846039,
-    "seen": 1797256954.2189014,
-    "ast_hash": "af385cae845e8f8154634736521d247a",
+    "mtime": 1797717275.9444358,
+    "seen": 1797727690.8894475,
+    "ast_hash": "a3d66c725c425cb7a39457a49da883e6",
     "semantic_hash": ""
   },
   "tccn/site/check.mjs": {
@@ -1650,9 +1650,9 @@
     "semantic_hash": ""
   },
   "tccn/site/lib.mjs": {
-    "mtime": 1797256791.2714777,
-    "seen": 1797256954.2189667,
-    "ast_hash": "2dba03e6e094220cd1c3fcc0fbea9ae1",
+    "mtime": 1797717275.965014,
+    "seen": 1797727690.8894904,
+    "ast_hash": "7add0c547a4356fbb22d4f598fdb6bcb",
     "semantic_hash": ""
   },
   "tccn/site/pages-main.mjs": {
@@ -3564,9 +3564,9 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1797549946.5344093,
-    "seen": 1797549948.9304519,
-    "ast_hash": "ef3423ecc409f71390d7c4a6cfe00c0f",
+    "mtime": 1797717440.8666117,
+    "seen": 1797727690.889636,
+    "ast_hash": "d709523b235f36519df3d970d98dcbc3",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
@@ -4011,6 +4011,216 @@
     "mtime": 1797548811.0787303,
     "seen": 1797549054.4882462,
     "ast_hash": "02f3c220cdc485693219742586367755",
+    "semantic_hash": ""
+  },
+  "prospects/deploy-demo.mjs": {
+    "mtime": 1797582831.477717,
+    "seen": 1797727690.8872275,
+    "ast_hash": "7f799cb47c27ba5b8f024947533d06f2",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/3d/export3.py": {
+    "mtime": 1797610483.7821877,
+    "seen": 1797727690.887935,
+    "ast_hash": "adc9248ab4b837eacfeb878532dc8e7f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/3d/film4.py": {
+    "mtime": 1797610483.782213,
+    "seen": 1797727690.887937,
+    "ast_hash": "094a716daf2aa5eca3f0bd0e7d8bacd6",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/3d/rig.js": {
+    "mtime": 1797610483.7767034,
+    "seen": 1797727690.8879387,
+    "ast_hash": "567d066417b1f914a63255a67cb616cd",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/3d/rig/rig.json": {
+    "mtime": 1797610483.7799478,
+    "seen": 1797727690.8879406,
+    "ast_hash": "4d7aece0fda234ada0787ee1ee585da5",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/3d/rigshots.cjs": {
+    "mtime": 1797610483.7768579,
+    "seen": 1797727690.8879426,
+    "ast_hash": "e50c29713abd4e75ae2a33c9e1148a3d",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/film.py": {
+    "mtime": 1797602844.6321712,
+    "seen": 1797727690.8879445,
+    "ast_hash": "fd2db026023d3809fb312f804b1b70b4",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/film2.py": {
+    "mtime": 1797604095.6319418,
+    "seen": 1797727690.8879461,
+    "ast_hash": "c16dbecf73533004fe977c32979e7be6",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/film3.py": {
+    "mtime": 1797605665.0112388,
+    "seen": 1797727690.8879476,
+    "ast_hash": "bf7a2163733ec8d2ef1e6cf17b88db15",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/puppet.py": {
+    "mtime": 1797604095.6319635,
+    "seen": 1797727690.8879502,
+    "ast_hash": "7f48c8ade21a4aab3b6c8c04f506b4a2",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/puppet2.py": {
+    "mtime": 1797605665.0112936,
+    "seen": 1797727690.8879519,
+    "ast_hash": "cc1c8a4231a4bcff958fa058adb465a7",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-20/perf.json": {
+    "mtime": 1797727649.1863744,
+    "seen": 1797727690.888674,
+    "ast_hash": "3443a74425e32f7b8660972a774b3990",
+    "semantic_hash": ""
+  },
+  "tccn/site/money.css": {
+    "mtime": 1797718471.757247,
+    "seen": 1797727690.889493,
+    "ast_hash": "3acbc07c2f1485bab93ebc3b2adaf4ef",
+    "semantic_hash": ""
+  },
+  "tccn/site/money.js": {
+    "mtime": 1797718407.7617974,
+    "seen": 1797727690.8894958,
+    "ast_hash": "8dbe7b51b79d4fb65d3645c835c1008f",
+    "semantic_hash": ""
+  },
+  "tccn/site/pages-money.mjs": {
+    "mtime": 1797718397.39675,
+    "seen": 1797727690.8895288,
+    "ast_hash": "522d435474d924163b5773cb69044406",
+    "semantic_hash": ""
+  },
+  "prospects/standish-plumbing/index.html": {
+    "mtime": 1797582758.707689,
+    "seen": 1797727690.8897069,
+    "ast_hash": "cf2c5d390238a75835bc830773f4685f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/3d/rig.html": {
+    "mtime": 1797610483.776799,
+    "seen": 1797727690.8900034,
+    "ast_hash": "4f782105cc90f534cf104e277ffacc85",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/weeks/2026-12-13.md": {
+    "mtime": 1797727684.6638284,
+    "seen": 1797727690.8902206,
+    "ast_hash": "73d42db2bba5407832d75ad88b1dc7c9",
+    "semantic_hash": ""
+  },
+  "prospects/standish-plumbing/logo-new.png": {
+    "mtime": 1797582595.841703,
+    "seen": 1797727690.8908935,
+    "ast_hash": "690ae27fd0cc4a105ff68f377b928733",
+    "semantic_hash": ""
+  },
+  "prospects/standish-plumbing/logo-small.png": {
+    "mtime": 1797582608.0657036,
+    "seen": 1797727690.890895,
+    "ast_hash": "93724ba74b8762e0d3244121594ed6e1",
+    "semantic_hash": ""
+  },
+  "prospects/standish-plumbing/logo.svg": {
+    "mtime": 1797582504.8112924,
+    "seen": 1797727690.8908966,
+    "ast_hash": "42547ee8aa3f914f188c08f06f12a4f8",
+    "semantic_hash": ""
+  },
+  "prospects/standish-plumbing/preview-desktop.png": {
+    "mtime": 1797582759.5057125,
+    "seen": 1797727690.890898,
+    "ast_hash": "b14f17af3b2bb5c4638cc07b1db65f78",
+    "semantic_hash": ""
+  },
+  "prospects/standish-plumbing/preview-phone.png": {
+    "mtime": 1797582759.8177125,
+    "seen": 1797727690.890899,
+    "ast_hash": "e4d86f7cd43987b52c95cf9852b56be6",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/colab/maggie_start.png": {
+    "mtime": 1797616957.6638687,
+    "seen": 1797727690.8909397,
+    "ast_hash": "3843790f8373a8261d42c277aa9bf6da",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/3d/rig/back.png": {
+    "mtime": 1797610483.7786973,
+    "seen": 1797727690.8917148,
+    "ast_hash": "442a9ef657ba367f4ea3ab7096d3a07c",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/3d/rig/body.png": {
+    "mtime": 1797610483.7789092,
+    "seen": 1797727690.8917162,
+    "ast_hash": "0ef8553278a983ae872c3a6abaaee561",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/3d/rig/depth.png": {
+    "mtime": 1797610483.7791505,
+    "seen": 1797727690.8917177,
+    "ast_hash": "8a035d39847854ebaf9c46b31ec72278",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/3d/rig/head.png": {
+    "mtime": 1797610483.7792583,
+    "seen": 1797727690.8917186,
+    "ast_hash": "6a541a3a6edb48d31a026adde4715ff4",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/3d/rig/head_blink.png": {
+    "mtime": 1797610483.779366,
+    "seen": 1797727690.8917198,
+    "ast_hash": "6a8313046bfd69613e34841def62cdc7",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/3d/rig/jaw.png": {
+    "mtime": 1797610483.7795131,
+    "seen": 1797727690.891721,
+    "ast_hash": "0ec8cd1854989a1c619c166032fea38c",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/3d/rig/lleg.png": {
+    "mtime": 1797610483.7795706,
+    "seen": 1797727690.8917222,
+    "ast_hash": "c5e50f06674dcad0a941ad546834eb56",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/3d/rig/lwing.png": {
+    "mtime": 1797610483.7796242,
+    "seen": 1797727690.8917232,
+    "ast_hash": "e036154f31cca4cd677fa687c7e18919",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/3d/rig/rleg.png": {
+    "mtime": 1797610483.7797873,
+    "seen": 1797727690.8917243,
+    "ast_hash": "c5d67a33f59683df602176e770a066bc",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/3d/rig/rwing.png": {
+    "mtime": 1797610483.7798634,
+    "seen": 1797727690.8917253,
+    "ast_hash": "3cd8739b18cf72fec9cb8343724b3674",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie/maggie_cut.png": {
+    "mtime": 1797602844.629285,
+    "seen": 1797727690.8917267,
+    "ast_hash": "5fa54eee6d0fc7f0532cdfe288e93b88",
     "semantic_hash": ""
   },
   "package-lock.json": {

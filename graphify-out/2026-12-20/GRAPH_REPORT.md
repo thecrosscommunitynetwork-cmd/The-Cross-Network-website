@@ -1,0 +1,505 @@
+# Graph Report - The-Cross-Network-website  (2026-12-17)
+
+## Corpus Check
+- 149 files · ~300,927 words
+- Verdict: corpus is large enough that graph structure adds value.
+- Unclassified: 16 file(s) not represented in the graph (top: (none) 10, .overpass 3, .ttf 1)
+
+## Summary
+- 1392 nodes · 2469 edges · 98 communities (86 shown, 12 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 17 edges (avg confidence: 0.87)
+- Token cost: 0 input · 0 output
+
+## Graph Freshness
+- Built from commit: `e3f19b8b`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
+
+## Community Hubs (Navigation)
+- Magpye marketing: flagged.mjs + deploy.mjs
+- Magpye marketing: week-2026-12-06/schedule.md
+- Magpye Map: start.js
+- Magpye server: ledger.js + stripe.js
+- Magpye site build: deploy.mjs
+- Magpye marketing: week-2026-12-07/build.js + week-2026-12-07/posts.js
+- Magpye marketing: week-2026-12-06/build.js
+- TCCN website: lib.mjs + build.mjs
+- Magpye marketing: load-week.mjs
+- ref_node_path
+- feedbackSend
+- Tools that run our 3 websites
+- Morning journalist requests (Qwoted)
+- Magpye server: web-api.js + web-api.test.mjs
+- Magpye Map: widget.js
+- Docs: README.md
+- Magpye marketing: week-2026-12-13/schedule.md
+- Magpye site build: check.mjs + serve.mjs
+- TCCN website: drone-mapping-explained.md
+- Magpye marketing: week-2026-12-07/schedule.md
+- Magpye marketing: weeks/2026-12-07.md
+- Magpye Map: widget.js (2)
+- Project notes: package.json
+- Magpye Map: business-onboarding.md + moderation.md
+- Magpye site build: build.mjs + node:crypto
+- Magpye site build: build.mjs
+- Magpye site build: ical.js + ical.test.mjs
+- TCCN website: local-seo-for-wigan-businesses.md
+- Magpye marketing: prelaunch.md
+- Magpye tests: flow.js
+- Magpye tests: web.mjs
+- Magpye marketing: README.md
+- TCCN website: check.mjs + node:http
+- Magpye marketing: week-2026-12-20/stories/upload.mjs
+- Magpye server: web-api.js
+- Magpye docs: POI-SOURCES.md
+- Magpye marketing: week-2026-12-06/posts.js + week-2026-12-06/queue.js
+- Magpye docs: AI-SUBMISSIONS.md
+- Magpye server: web-api.js (2)
+- Magpye marketing: weeks/2026-12-06.md
+- Magpye marketing: remix.mjs
+- Magpye docs: payments-finance-plan.md
+- Magpye marketing: commons.mjs
+- Magpye Map: worker.js
+- Project notes: CLAUDE.md
+- Magpye Map: QA-REPORT.md
+- Magpye docs: pricing.md
+- Magpye marketing: week-2026-12-13/build.js
+- Magpye site build: README.md
+- Magpye marketing: tccn-ads/build.mjs
+- Magpye marketing: week-2026-12-07/schedule.js
+- Magpye tests: README.md
+- TCCN website: website-for-a-charity-or-community-group.md
+- Magpye marketing: pie-partners.md
+- Magpye server: web-api.js (3)
+- route
+- Magpye marketing: REMIX.md
+- logErr
+- Magpye docs: 2026-12-14.md
+- Magpye marketing: publishing.md
+- Magpye server: web-api.js (6)
+- Magpye marketing: hashtags.md
+- Magpye marketing: story/story.js + render.js
+- Magpye marketing: make-reels.mjs
+- TCCN website: drone-roof-survey-guide.md
+- TCCN website: one-year-in-and-were-only-just-getting-started.md
+- Magpye marketing: story/get-voices.sh
+- Magpye marketing: week-2026-12-13/posts.js + week-2026-12-13/queue.js
+- TCCN website: README.md
+- Magpye marketing: WEEKLY.md
+- TCCN website: the-magpye-map-and-vcfse-connect.md
+- Magpye marketing: member-photos.mjs
+- TCCN website: custom-printed-clothing-and-tote-bags-guide.md
+- Magpye site build: build.mjs (2)
+- TCCN website: how-to-start-a-cic-in-wigan.md
+- TCCN website: how-to-trace-your-family-history-in-wigan.md
+- Magpye marketing: week-2026-12-06/upload.mjs
+- Magpye Map: build.py
+- TCCN website: drone-photography-for-heritage-buildings.md
+- Magpye marketing: tccn-ads/upload.mjs
+- Project notes: HOW-TO-ASK.md
+- Magpye docs: press-release-magpye-map.md
+- Magpye marketing: week-2026-12-13/upload.mjs
+- Magpye docs: link-to-us-list.md
+- Magpye marketing: week-2026-12-13/stories/build.mjs + week-2026-12-20/stories/bu
+- Project notes: PROJECTS.md
+- Magpye marketing: week-2026-12-13/stories/upload.mjs
+- Magpye marketing: archive-audio.mjs + remix.mjs
+- TCCN website: deploy.mjs
+- Magpye marketing: feature-bill-owen/upload.mjs
+- memberRemove
+- Magpye site build: build.mjs (3)
+- TCCN website: build.mjs
+
+## God Nodes (most connected - your core abstractions)
+1. `route()` - 70 edges
+2. `json()` - 52 edges
+3. `fail()` - 47 edges
+4. `readDoc()` - 44 edges
+5. `putDoc()` - 43 edges
+6. `Best-websites-a-programmer-should-visit` - 36 edges
+7. `limit()` - 34 edges
+8. `sha()` - 29 edges
+9. `Posts: Sun 6 to Sat 12 December 2026` - 29 edges
+10. `Posts: Sun 13 to Sat 19 December 2026` - 29 edges
+
+## Surprising Connections (you probably didn't know these)
+- `Finance server (stage 1)` --references--> `handleEvent()`  [INFERRED]
+  sidequest/server/README.md → sidequest/server/stripe.js
+- `Toolbox` --references--> `auditTrail()`  [INFERRED]
+  sidequest/playbooks/monthly-finance.md → sidequest/server/ledger.js
+- `Toolbox` --references--> `ledgerCsv()`  [INFERRED]
+  sidequest/playbooks/monthly-finance.md → sidequest/server/ledger.js
+- `handleAcc()` --calls--> `handleApi()`  [EXTRACTED]
+  sidequest/server/web-api.test.mjs → sidequest/server/web-api.js
+- `stripeCall()` --calls--> `handleApi()`  [EXTRACTED]
+  sidequest/server/web-api.test.mjs → sidequest/server/web-api.js
+
+## Import Cycles
+- None detected.
+
+## Communities (98 total, 12 thin omitted)
+
+### Community 0 - "Magpye marketing: flagged.mjs + deploy.mjs"
+Cohesion: 0.28
+Nodes (6): api(), [cmd, id, file], db, q(), clean(), tidy()
+
+### Community 1 - "Magpye marketing: week-2026-12-06/schedule.md"
+Cohesion: 0.07
+Nodes (29): p01 · Sun 6 Dec 07:45 · Wigan has a hidden side., p02 · Sun 6 Dec 12:15 · There's a pier in Wigan… and no sea., p03 · Sun 6 Dec 17:15 · 5 free places for a winter walk., p04 · Sun 6 Dec 19:45 · Wigan had a Civil War battle., p05 · Mon 7 Dec 07:45 · Rub the shoe for luck., p06 · Mon 7 Dec 12:15 · 21 locks. 200 feet., p07 · Mon 7 Dec 17:15 · Why did old halls have moats?, p08 · Mon 7 Dec 19:45 · One steam engine ran this whole mill. (+21 more)
+
+### Community 2 - "Magpye Map: start.js"
+Cohesion: 0.08
+Nodes (30): bars(), change(), coin(), dayAt(), dayOf(), dayOfYear(), daysFrom(), daysInMonth() (+22 more)
+
+### Community 3 - "Magpye server: ledger.js + stripe.js"
+Cohesion: 0.08
+Nodes (38): BANDS, oddMinute(), pickTimes(), Toolbox, addExpense(), addSupplier(), aprilYear(), audit() (+30 more)
+
+### Community 4 - "Magpye site build: deploy.mjs"
+Cohesion: 0.18
+Nodes (10): API, ARTICLES, DIST, fd, files, H, HERE, REDIRECTS (+2 more)
+
+### Community 5 - "Magpye marketing: week-2026-12-07/build.js + week-2026-12-07/posts.js"
+Cohesion: 0.25
+Nodes (6): { chromium }, { execFileSync }, fs, path, H, POSTS
+
+### Community 6 - "Magpye marketing: week-2026-12-06/build.js"
+Cohesion: 0.25
+Nodes (8): { chromium }, { execFileSync, spawn }, fs, img, music(), out, path, renderReel()
+
+### Community 7 - "TCCN website: lib.mjs + build.mjs"
+Cohesion: 0.08
+Nodes (84): CACHE, css, DIST, FAQ, GROUPS, HERE, JDIR, js (+76 more)
+
+### Community 8 - "Magpye marketing: load-week.mjs"
+Cohesion: 0.38
+Nodes (6): api(), db, HERE, put(), q(), queue
+
+### Community 9 - "ref_node_path"
+Cohesion: 0.25
+Nodes (4): form, H, HERE, HERE
+
+### Community 10 - "feedbackSend"
+Cohesion: 0.29
+Nodes (8): addrText(), fbJob(), feedbackCheck(), feedbackSend(), firstOf(), mailTo(), money(), payJob()
+
+### Community 11 - "Tools that run our 3 websites"
+Cohesion: 0.22
+Nodes (8): Making videos and pictures (all free, run here), Notes and tests, Secret keys the Magpye Map uses, Shared by all the sites, The Cross Network (thecrossnetwork.co.uk), The Magpye Map (themagpyemap.co.uk), Tools that run our 3 websites, VCFSE (vcfse.co.uk)
+
+### Community 12 - "Morning journalist requests (Qwoted)"
+Cohesion: 0.33
+Nodes (5): Each morning, Morning journalist requests (Qwoted), Never, One-time setup (with Steve, on his PC), Where it runs
+
+### Community 13 - "Magpye server: web-api.js + web-api.test.mjs"
+Cohesion: 0.09
+Nodes (26): openLocal(), anClean(), anCount(), anHit(), anPrivate(), handleApi(), isoWeek(), NET_DEFAULT (+18 more)
+
+### Community 19 - "Magpye Map: widget.js"
+Cohesion: 0.17
+Nodes (17): bars(), count(), dayAt(), dayOf(), fact(), formatOf(), FORMATS, fresh() (+9 more)
+
+### Community 23 - "Docs: README.md"
+Cohesion: 0.05
+Nodes (37): 🐚 Bash and Shell scripting, Best-websites-a-programmer-should-visit, 📝 Blogs of Developers, 🔄 Building a Simple Compiler/Interpreter, 👶 Coding practice for beginners, 🎨 Coding Style, ⚔️  Competitive programming, 📖 Computer Books (+29 more)
+
+### Community 40 - "Magpye marketing: week-2026-12-13/schedule.md"
+Cohesion: 0.07
+Nodes (29): p01 · Sun 13 Dec 07:45 · Haigh Hall on a winter morning., p02 · Sun 13 Dec 12:15 · The house where beef was knighted?, p03 · Sun 13 Dec 17:15 · This windmill never ground any corn., p04 · Sun 13 Dec 19:45 · The hill of the Pendle witches., p05 · Mon 14 Dec 07:45 · Wigan's first free library., p06 · Mon 14 Dec 12:15 · Maybe the oldest major railway viaduct in the world., p07 · Mon 14 Dec 17:15 · A goldsmith bought this hall in 1596., p08 · Mon 14 Dec 19:45 · Two local men. Two Victoria Crosses. (+21 more)
+
+### Community 64 - "Magpye site build: check.mjs + serve.mjs"
+Cohesion: 0.14
+Nodes (12): { chromium }, DIST, dupUrls, hdrs, links, outside, PIXEL, R (+4 more)
+
+### Community 68 - "TCCN website: drone-mapping-explained.md"
+Cohesion: 0.10
+Nodes (20): 10. Is it legal to operate drones commercially in the UK?, 11. How can The Cross Community Network help?, 1. What is drone mapping?, 2. How accurate is drone mapping?, 3. What industries can benefit from drone technology?, 4. Can consumer drones be used for professional work?, 5. What is the difference between photogrammetry and LiDAR?, 6. How much does professional drone mapping cost? (+12 more)
+
+### Community 73 - "Magpye marketing: week-2026-12-07/schedule.md"
+Cohesion: 0.09
+Nodes (22): Fri 11 Dec, 07:45: These hills in Ashton aren't natural. (`d5a`), Fri 11 Dec, 12:30: Get your shop on the map before launch. (`d5b`), Fri 11 Dec, 19:30: 3 free places to go this weekend. (`d5c`), Mon 7 Dec, 07:45: Wigan has a hidden side. (`d1a`), Mon 7 Dec, 12:30: There's a pier in Wigan… and no sea. (`d1b`), Mon 7 Dec, 19:30: One place in Wigan everyone should see once. (`d1c`), Posts: week of Monday 7 December 2026, Sat 12 Dec, 09:30: Tell me you're from Wigan without telling me you're from Wigan. (`d6a`) (+14 more)
+
+### Community 74 - "Magpye marketing: weeks/2026-12-07.md"
+Cohesion: 0.11
+Nodes (18): Before you post: 2 decisions, Done means: checked, Facebook, Facebook: memories appeal in one local history group (hook 13), Facebook (text only; questions get the most comments), Facebook (with `fb-landscape.png`), Friday 11 December, Instagram Reel and TikTok: the pier with no sea (hook 1) (+10 more)
+
+### Community 79 - "Magpye Map: widget.js (2)"
+Cohesion: 0.17
+Nodes (17): bars(), count(), dayAt(), dayOf(), fact(), formatOf(), FORMATS, fresh() (+9 more)
+
+### Community 90 - "Project notes: package.json"
+Cohesion: 0.11
+Nodes (18): bugs, url, description, devDependencies, hyperframes@^0.10.10, homepage, name, private (+10 more)
+
+### Community 97 - "Magpye Map: business-onboarding.md + moderation.md"
+Cohesion: 0.06
+Nodes (28): Done means, Playbook: welcoming a business, Rules, Steps, Toolbox, Done means, Playbook: clearing the review queue, Rules (+20 more)
+
+### Community 99 - "Magpye site build: build.mjs + node:crypto"
+Cohesion: 0.05
+Nodes (33): a, app, ARTICLES, b, CAT, { chromium }, COL_PIC, COL_SLUG (+25 more)
+
+### Community 123 - "Magpye site build: build.mjs"
+Cohesion: 0.28
+Nodes (9): bg(), credit(), esc(), loreHtml(), loreOf(), md(), mdRaw(), related() (+1 more)
+
+### Community 142 - "Magpye site build: ical.js + ical.test.mjs"
+Cohesion: 0.19
+Nodes (18): dayNum(), dnOf(), eventsBetween(), first(), inUK(), isoOf(), occurrences(), pad() (+10 more)
+
+### Community 151 - "TCCN website: local-seo-for-wigan-businesses.md"
+Cohesion: 0.17
+Nodes (11): 1. Set up your Google Business Profile, 2. Keep your details the same everywhere, 3. Ask for reviews, and reply to them, 4. Give each service its own page, 5. Make your website fast and mobile-friendly, 6. Add your site to Google Search Console, 7. Get mentioned and linked locally, 8. Post useful updates (+3 more)
+
+### Community 154 - "Magpye marketing: prelaunch.md"
+Cohesion: 0.11
+Nodes (17): 1. "Founding 100" (the money one), 2. "Have you walked past this?" (the reach one), 3. "Then and now" (the community one), 4-week calendar, Calls to action, Hooks: first lines that stop the scroll, Local Facebook groups to approach, Rules (from `README.md`, repeated because they matter) (+9 more)
+
+### Community 156 - "Magpye tests: flow.js"
+Cohesion: 0.29
+Nodes (4): {chromium}, fs, MOCK, R
+
+### Community 161 - "Magpye tests: web.mjs"
+Cohesion: 0.14
+Nodes (7): { chromium }, env, errs, mail, R, require, srv
+
+### Community 179 - "Magpye marketing: README.md"
+Cohesion: 0.11
+Nodes (18): 4-week launch plan, Brand basics, Captions to paste, Competition teaser (from spring 2027), Graphics (`graphics/`), Launch (all platforms), Lessons from creators worth copying, Memories appeal (+10 more)
+
+### Community 183 - "TCCN website: check.mjs + node:http"
+Cohesion: 0.11
+Nodes (15): errs, HERE, hits, ideas, nav, pages, q, require (+7 more)
+
+### Community 191 - "Magpye marketing: week-2026-12-20/stories/upload.mjs"
+Cohesion: 0.29
+Nodes (7): { ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID, TOKEN = process.env.CLOUDFLARE_API_TOKEN }, api(), db, HERE, list, media, q()
+
+### Community 203 - "Magpye server: web-api.js"
+Cohesion: 0.21
+Nodes (21): cleanName(), daysTo(), digestNow(), emailGate(), escHtml(), eventMail(), feedbackAsk(), fundLine() (+13 more)
+
+### Community 219 - "Magpye marketing: week-2026-12-06/posts.js + week-2026-12-06/queue.js"
+Cohesion: 0.21
+Nodes (9): DAYS, POSTS, RAW, SLOTS, TAGS, at(), fs, path (+1 more)
+
+### Community 229 - "Magpye docs: AI-SUBMISSIONS.md"
+Cohesion: 0.22
+Nodes (8): Address, Answers, Magpye Map: AI submissions (Muse), One-hour access for other AI helpers (access codes), Review (staff), Safety, The key, What Muse sends
+
+### Community 243 - "Magpye server: web-api.js (2)"
+Cohesion: 0.12
+Nodes (30): addFreeDays(), aiAccessAdmin(), aiCodeFor(), aiPasses(), aiSecret(), autoDraw(), banNet(), drawOne() (+22 more)
+
+### Community 266 - "Magpye marketing: weeks/2026-12-06.md"
+Cohesion: 0.25
+Nodes (7): Search check (13 Dec), Site visits: 156 in all (picture posts 84, Reels 72), Social posts: how the week of Sun 6 to Sat 12 December 2026 went, What it suggests (small numbers, so treat as hints), What we could measure, and what we couldn't, What we're changing this week, What went out
+
+### Community 269 - "Magpye marketing: remix.mjs"
+Cohesion: 0.36
+Nodes (7): api(), [cmd, id, file], db, HERE, put(), q(), read()
+
+### Community 294 - "Magpye docs: payments-finance-plan.md"
+Cohesion: 0.15
+Nodes (12): 1. What exists today, 2. Architecture, 3. Modules (each its own file under `sidequest/server/`), 4. Database (D1) tables, 5. Stripe flows, 6. Finance screens (admin, role `finance` or `owner`), 7. Security, 8. Build order (+4 more)
+
+### Community 295 - "Magpye marketing: commons.mjs"
+Cohesion: 0.28
+Nodes (8): credits, get(), pages, pick, [q, nArg, out], strip(), UA, wait()
+
+### Community 341 - "Project notes: CLAUDE.md"
+Cohesion: 0.25
+Nodes (7): Before every task, graphify, Hard rules, How much to do without asking, How to talk, The sites, Working with Steve (owner, The Cross Community Network CIC)
+
+### Community 356 - "Magpye Map: QA-REPORT.md"
+Cohesion: 0.17
+Nodes (11): Bugs fixed, Checked and working, Follow-up 2: business directory, Follow-up 3: invoices, renewals, export, map layers, website, Follow-up 4: dropdowns, autofill, add your own place, Follow-up: new features, 4 December 2026, ISSUE-001 (high): the leaderboard ignored approved posts and jobs, ISSUE-002 (medium): two competitions starting on the same day overwrote each other (+3 more)
+
+### Community 358 - "Magpye docs: pricing.md"
+Cohesion: 0.20
+Nodes (9): Before you take payments, Business listings, Donations, Membership, Photo competitions (per competition week), Recommended prices, The Magpye Map: recommended prices, What similar things cost (+1 more)
+
+### Community 359 - "Magpye marketing: week-2026-12-13/build.js"
+Cohesion: 0.25
+Nodes (8): { chromium }, { execFileSync, spawn }, fs, img, music(), out, path, renderReel()
+
+### Community 360 - "Magpye site build: README.md"
+Cohesion: 0.25
+Nodes (7): Deploying, Limits of the static site, Live site, Map data, Other ways, The Magpye Map website (Cloudflare Pages), What the build adds
+
+### Community 361 - "Magpye marketing: tccn-ads/build.mjs"
+Cohesion: 0.17
+Nodes (9): { ads }, BASE_TAGS, HERE, only, queues, STORY, SVC_TAGS, TCCN_IMG (+1 more)
+
+### Community 363 - "Magpye marketing: week-2026-12-07/schedule.js"
+Cohesion: 0.22
+Nodes (4): DATES, fs, ics, path
+
+### Community 368 - "TCCN website: website-for-a-charity-or-community-group.md"
+Cohesion: 0.20
+Nodes (9): Data protection, Help people find you on Google, How we can help, Keeping costs down, Make it accessible, Make it work on phones, Pages most groups need, Start with what people come to find (+1 more)
+
+### Community 370 - "Magpye marketing: pie-partners.md"
+Cohesion: 0.29
+Nodes (6): Message you can send (email, Facebook or Instagram DM, or say it in person), Once a shop says yes, Pie partners: the Wigan Pie layer 🥧, What we ask, What we offer, Who to approach first
+
+### Community 374 - "Magpye server: web-api.js (3)"
+Cohesion: 0.04
+Nodes (68): ageFrom(), AI_CATS, AI_PEND, AI_TYPES, allowed(), AN_KEEP_DAYS, AN_KINDS, AN_SITES (+60 more)
+
+### Community 376 - "route"
+Cohesion: 0.10
+Nodes (43): aiDecide(), aiNum(), aiParas(), archiveArticles(), authStart(), cxApi(), fail(), getFile() (+35 more)
+
+### Community 377 - "Magpye marketing: REMIX.md"
+Cohesion: 0.50
+Nodes (3): How the hourly job does it, Tagline remix: one message, many ways to say it, The feelings to rotate through
+
+### Community 378 - "logErr"
+Cohesion: 0.24
+Nodes (11): clean(), countVisit(), feed(), fromSkiddle(), fromTicketmaster(), getJson(), httpsOnly(), inUK() (+3 more)
+
+### Community 379 - "Magpye docs: 2026-12-14.md"
+Cohesion: 0.13
+Nodes (14): Context, Context, Context, Grow thin pages from your own data, not invented text, Growth log: 14 December 2026, Pictures from free libraries: host them yourself, fetch them slowly, Related, Root Cause / Core Insight (+6 more)
+
+### Community 382 - "Magpye server: web-api.js (6)"
+Cohesion: 0.20
+Nodes (21): aiAccess(), aiLog(), aiSubmit(), authLink(), authVerify(), b64u(), checkCode(), declKey() (+13 more)
+
+### Community 385 - "Magpye marketing: hashtags.md"
+Cohesion: 0.33
+Nodes (5): Calls to action (rotate them; every post ends with one), Hashtag sets (pick one set per post: #MagpyeMap plus up to 4 more), Hashtags and key words for the weekly posts, What people search for most (UK, a month), YouTube Shorts
+
+### Community 386 - "Magpye marketing: story/story.js + render.js"
+Cohesion: 0.18
+Nodes (7): {chromium}, path, { chromium }, { execFileSync, spawn }, fs, path, [spec, outFile]
+
+### Community 390 - "Magpye marketing: make-reels.mjs"
+Cohesion: 0.14
+Nodes (16): clean(), PLACE, tidy(), TOPICS, WEEK_CAP_USD, api(), FONT, HERE (+8 more)
+
+### Community 392 - "TCCN website: drone-roof-survey-guide.md"
+Cohesion: 0.25
+Nodes (7): How much does a drone roof survey cost in Wigan?, How to book a drone roof survey with The Cross Community Network, Is it legal to fly a drone over my property?, What does a drone roof survey entail?, What is a drone roof survey?, When is a drone roof survey especially useful?, Why choose a drone survey over scaffolding or ladders?
+
+### Community 393 - "TCCN website: one-year-in-and-were-only-just-getting-started.md"
+Cohesion: 0.25
+Nodes (7): Building connections across Wigan and Bolton, Here’s to year two, Hopes & Dreams, Looking towards 2027, One year on ~ what have we learnt?, Our green space work, TechMates at Hindley Library
+
+### Community 395 - "Magpye marketing: week-2026-12-13/posts.js + week-2026-12-13/queue.js"
+Cohesion: 0.19
+Nodes (10): CTA, DAYS, POSTS, RAW, SLOTS, TAGS, at(), fs (+2 more)
+
+### Community 396 - "TCCN website: README.md"
+Cohesion: 0.29
+Nodes (6): Build, check, deploy, Folders, Going live (later), Insights: website statistics, suggestions and research registers, Payments and HOLD (run from the Magpye Map admin), The Cross Network website (TheCrossNetwork.co.uk)
+
+### Community 397 - "Magpye marketing: WEEKLY.md"
+Cohesion: 0.40
+Nodes (4): Rules, The steps, The weekly social posts: what happens every Sunday at 12am (UK time), Where posts may go
+
+### Community 400 - "TCCN website: the-magpye-map-and-vcfse-connect.md"
+Cohesion: 0.29
+Nodes (6): Free for everyone, Get involved, Guides and collections, How they fit together, The Magpye Map: Wigan's heritage in your pocket, VCFSE Connect: support for Wigan's community sector
+
+### Community 401 - "Magpye marketing: member-photos.mjs"
+Cohesion: 0.40
+Nodes (5): api(), db, ok, out, q()
+
+### Community 404 - "TCCN website: custom-printed-clothing-and-tote-bags-guide.md"
+Cohesion: 0.22
+Nodes (8): Caring for printed items, Choosing the garment, Common decoration methods, Getting your artwork right, How we can help, Quantities and timings, Start with the purpose, Sustainability
+
+### Community 406 - "Magpye site build: build.mjs (2)"
+Cohesion: 0.29
+Nodes (7): chips(), colsOf(), placeLd(), recRows(), slug(), sSlug(), tagSlug()
+
+### Community 407 - "TCCN website: how-to-start-a-cic-in-wigan.md"
+Cohesion: 0.22
+Nodes (8): Common mistakes to avoid, Help in Wigan, Is a CIC right for you?, Key features of a CIC, Limited by guarantee or by shares?, Official sources, Policies you'll need, Step by step
+
+### Community 408 - "TCCN website: how-to-trace-your-family-history-in-wigan.md"
+Cohesion: 0.22
+Nodes (8): Bring your history to life, Free places to search, How we can help, Key records to look for, Local archives and help in Wigan, Start with what you already know, Tips for success, Work backwards, one step at a time
+
+### Community 410 - "Magpye marketing: week-2026-12-06/upload.mjs"
+Cohesion: 0.29
+Nodes (7): { ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID, TOKEN = process.env.CLOUDFLARE_API_TOKEN }, api(), db, HERE, list, media, q()
+
+### Community 411 - "Magpye Map: build.py"
+Cohesion: 0.15
+Nodes (9): wy(), build(), enc(), load(), proj(), rings(), simplify(), wx() (+1 more)
+
+### Community 412 - "TCCN website: drone-photography-for-heritage-buildings.md"
+Cohesion: 0.25
+Nodes (7): How we can help, Permissions to sort out first, Photos, video, mapping or 3D?, Safety on the day, What drone imagery is useful for, What you should receive, Working with your surveyor or architect
+
+### Community 413 - "Magpye marketing: tccn-ads/upload.mjs"
+Cohesion: 0.25
+Nodes (8): { ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID, TOKEN = process.env.CLOUDFLARE_API_TOKEN }, ads, api(), db, HERE, list, media, q()
+
+### Community 415 - "Project notes: HOW-TO-ASK.md"
+Cohesion: 0.29
+Nodes (6): Asking well: three parts, How to get the best from Claude, Ready-made requests (copy and change the words in brackets), Tips, What Claude can do for you, What Claude can't do
+
+### Community 416 - "Magpye docs: press-release-magpye-map.md"
+Cohesion: 0.40
+Nodes (4): Free heritage map puts 550 historic places across Wigan and the North West in your pocket, Notes for editors, Press release (ready to send), Who to send it to (check each address on their website first)
+
+### Community 417 - "Magpye marketing: week-2026-12-13/upload.mjs"
+Cohesion: 0.29
+Nodes (7): { ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID, TOKEN = process.env.CLOUDFLARE_API_TOKEN }, api(), db, HERE, list, media, q()
+
+### Community 421 - "Magpye marketing: week-2026-12-13/stories/build.mjs + week-2026-12-20/stories/bu"
+Cohesion: 0.12
+Nodes (14): HERE, only, picksFile, SLOT, spec, STORY, TAGS, HERE (+6 more)
+
+### Community 422 - "Project notes: PROJECTS.md"
+Cohesion: 0.25
+Nodes (7): Linda, AI presenter for TCCN (ON HOLD, Steve will come back to it), Next ideas (not started), Projects: what's built, what's waiting on you, what's next, Recently finished, Recently finished (VCFSE), Waiting on others, Waiting on you
+
+### Community 423 - "Magpye marketing: week-2026-12-13/stories/upload.mjs"
+Cohesion: 0.29
+Nodes (7): { ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID, TOKEN = process.env.CLOUDFLARE_API_TOKEN }, api(), db, HERE, list, media, q()
+
+### Community 424 - "Magpye marketing: archive-audio.mjs + remix.mjs"
+Cohesion: 0.22
+Nodes (10): api(), articles, articlesPath, db, [dir, idsFile], HERE, ids, q() (+2 more)
+
+### Community 426 - "TCCN website: deploy.mjs"
+Cohesion: 0.22
+Nodes (8): DIST, fd, files, H, HERE, R, TEXT, TYPES
+
+### Community 429 - "Magpye marketing: feature-bill-owen/upload.mjs"
+Cohesion: 0.29
+Nodes (7): { ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID, TOKEN = process.env.CLOUDFLARE_API_TOKEN }, api(), db, HERE, list, media, q()
+
+### Community 430 - "memberRemove"
+Cohesion: 0.32
+Nodes (8): lastOnline(), memberRemove(), owners(), remindOff(), remindOne(), remindSweep(), remindToken(), sendReminder()
+
+### Community 432 - "Magpye site build: build.mjs (3)"
+Cohesion: 0.50
+Nodes (4): fitDesc(), head(), ld(), page()
+
+## Knowledge Gaps
+- **12 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+
+## Suggested Questions
+_Questions this graph is uniquely positioned to answer:_
+
+- **Why does `Toolbox` connect `Magpye server: ledger.js + stripe.js` to `Magpye Map: business-onboarding.md + moderation.md`?**
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
+- **Should `Magpye marketing: week-2026-12-06/schedule.md` be split into smaller, more focused modules?**
+  _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
+- **Why does `Playbook: the monthly money report` connect `Magpye Map: business-onboarding.md + moderation.md` to `Magpye server: ledger.js + stripe.js`?**
+  _High betweenness centrality (0.024) - this node is a cross-community bridge._
+- **Should `Magpye Map: start.js` be split into smaller, more focused modules?**
+  _Cohesion score 0.07777777777777778 - nodes in this community are weakly interconnected._
+- **Why does `openLocal()` connect `Magpye server: web-api.js + web-api.test.mjs` to `Magpye tests: web.mjs`, `Magpye server: ledger.js + stripe.js`?**
+  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+- **Should `Magpye server: ledger.js + stripe.js` be split into smaller, more focused modules?**
+  _Cohesion score 0.07801418439716312 - nodes in this community are weakly interconnected._
+- **Should `TCCN website: lib.mjs + build.mjs` be split into smaller, more focused modules?**
+  _Cohesion score 0.07692307692307693 - nodes in this community are weakly interconnected._
