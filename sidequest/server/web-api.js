@@ -57,7 +57,7 @@ const RULES = {
   fback: ['admin', 'admin'],
   // community needs and suggestions sent from TheCrossNetwork site (/api/tccn/suggest), and the team's research
   // registers: organisations, funding, heritage records, planning, market demand, industry news and project outcomes
-  need: ['admin', 'admin'], intel: ['admin', 'admin'],
+  need: ['admin', 'admin'], intel: ['admin', 'admin'], tlead: ['admin', 'admin'], // tlead: enquiries from the TCCN 'What do you need?' page
   // Insights emails: inset/site turns the weekly summary and funding deadline reminders on or off (both on by default)
   inset: ['admin', 'admin'],
   // weekly social posts (spost/<id>) staff approve in the admin panel, and the notices the site leaves after posting
@@ -1646,6 +1646,90 @@ async function needSend(req, env, cors) {
   return out({ ok: true }, 200);
 }
 
+// ---------- TCCN enquiries: the "What do you need?" page on thecrossnetwork.co.uk ----------
+// Saves the enquiry for staff (tlead/<id>, shown in the admin panel), emails the person a thank-you and the team a notice.
+// If the person ticked it, two short follow-up emails go out (2 days and 7 days later), each with a one-click stop link.
+// Pages has no timer, so follow-ups ride along on ordinary visits (leadSweep, at most one check an hour).
+const TCCN = 'https://thecrossnetwork.co.uk';
+export const LEAD_NEEDS = {
+  websites: ['A website', TCCN + '/web-design/', 'Bespoke, fast, mobile-first websites with local SEO for Wigan businesses, charities and community groups, with fixed quotes.'],
+  community: ['Community work', TCCN + '/events/', 'Community drop-ins, TechMates digital help at Hindley Library, volunteering, and art, media, heritage and wellbeing workshops shaped around your group.'],
+  apparel: ['Clothing and print', TCCN + '/design-print/', 'Custom tote bags, t-shirts, workwear, signage, flyers and branding, designed and printed in Wigan.'],
+  roots: ['Roots: family heritage', TCCN + '/roots/', 'Surname history certificates from £29.99 plus postage: your name’s meaning and origins, ready to frame.'],
+  drone: ['Drone and aerial work', TCCN + '/drone-services/', 'Drone roof checks, aerial photography, video, mapping and heritage documentation across Wigan, Greater Manchester and the North West.'],
+  map: ['The Magpye Map', 'https://themagpyemap.co.uk/', 'Our free interactive heritage map of Wigan and the North West, with places, stories and old photos.'],
+};
+export const LEAD_FOLLOW_DAYS = [2, 7];
+const LEAD_ID = /^l[a-z0-9]{6,20}$/, LEAD_TOK = /^[A-Za-z0-9_-]{20,40}$/;
+const leadNeedLines = needs => needs.map(k => '- ' + LEAD_NEEDS[k][0] + ': ' + LEAD_NEEDS[k][1]);
+async function tccnLead(req, env, cors) {
+  const b = await req.json().catch(() => ({})), out = (o, st) => json(o, st, cors);
+  if (str(b.website, 200).trim()) return out({ ok: true }, 200); // honeypot: bots fill the hidden field
+  const first = cleanName(b.first), email = String(b.email || '').trim().toLowerCase(), phone = str(b.phone, 30).replace(/[^0-9+() -]/g, '').trim();
+  const needs = [...new Set((Array.isArray(b.needs) ? b.needs : []).filter(k => Object.hasOwn(LEAD_NEEDS, k)))].slice(0, 6);
+  const msg = str(b.msg, 1000).trim();
+  if (first.length < 2) return out({ ok: false, error: 'Please add your first name.' }, 400);
+  if (!EMAIL_RE.test(email) || email.length > 200) return out({ ok: false, error: 'Please add a valid email address.' }, 400);
+  if (!needs.length) return out({ ok: false, error: 'Please pick at least one thing you need.' }, 400);
+  if (b.agree !== true) return out({ ok: false, error: 'Please agree to the privacy policy so we can reply.' }, 400);
+  if (scanEmail(email)) { await emailGate(env, email, 'TCCN enquiry'); return out({ ok: false, error: 'We can’t accept that email address. Please use your normal personal or work email.' }, 400); }
+  const bad = scanText(msg + ' ' + first);
+  if (bad && bad.level === 'block') return out({ ok: false, error: 'Please remove links or code from your message.' }, 400);
+  const ip = await sha('lead:' + (req.headers.get('cf-connecting-ip') || 'local'));
+  if (!await limit(env.DB, 'lead:' + ip, 5, 3600e3) || !await limit(env.DB, 'lead:e:' + email, 3, 864e5)) return out({ ok: false, error: 'Thanks, we’ve already had your enquiry. We’ll be in touch.' }, 429);
+  const now = Date.now(), id = 'l' + now.toString(36) + rand(4).replace(/[^A-Za-z0-9]/g, 'x').toLowerCase(), tok = rand(18);
+  const follow = b.follow === true;
+  await putDoc(env, 'tlead/' + id, JSON.stringify({ first, email, phone, needs, msg, flag: bad ? bad.why : '', follow, sent: 0, next: follow ? now + LEAD_FOLLOW_DAYS[0] * 864e5 : 0,
+    stopH: await sha('lead:' + id + ':' + tok), status: 'new', src: str(b.src, 60), t: now }), false, 'tccn');
+  const stop = 'https://themagpyemap.co.uk/api/tccn/lead/stop?i=' + id + '&k=' + tok;
+  const names = needs.map(k => LEAD_NEEDS[k][0]).join(', ');
+  const text = ['Hello ' + first + ',', '', 'Thank you for getting in touch with The Cross Network. You asked about: ' + names + '.', 'One of the team will reply to this email address soon. You can also just reply to this email.', '',
+    'While you wait, here’s more about each:', ...leadNeedLines(needs), '', ...(follow ? ['You asked for two short follow-up emails. Stop them any time: ' + stop, ''] : []), 'The Cross Community Network CIC, Wigan', 'info@thecrossnetwork.co.uk'].join('\n');
+  const html = '<p>Hello ' + escHtml(first) + ',</p><p>Thank you for getting in touch with The Cross Network. You asked about: <b>' + escHtml(names) + '</b>.</p><p>One of the team will reply to this email address soon. You can also just reply to this email.</p><p>While you wait, here’s more about each:</p><ul>' +
+    needs.map(k => '<li><a href="' + LEAD_NEEDS[k][1] + '">' + escHtml(LEAD_NEEDS[k][0]) + '</a></li>').join('') + '</ul>' + (follow ? '<p style="color:#666">You asked for two short follow-up emails. <a href="' + stop + '">Stop them</a> any time.</p>' : '') + '<p>The Cross Community Network CIC, Wigan</p>';
+  const ok = await sendFrom(env, tccnFrom(env), email, 'Thanks for getting in touch with The Cross Network', text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk');
+  await sendFrom(env, tccnFrom(env), env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk', 'New TCCN enquiry: ' + names, ['New enquiry from the "What do you need?" page.', '', 'Name: ' + first, 'Email: ' + email, 'Phone: ' + (phone || 'not given'),
+    'Needs: ' + names, 'Follow-up emails: ' + (follow ? 'yes' : 'no'), '', 'Message:', msg || '(none)', '', 'See all enquiries in the admin panel: https://themagpyemap.co.uk/map#admin'].join('\n'), null, email);
+  return out({ ok: true, mailed: ok }, 200);
+}
+const LEAD_MAILS = [
+  { subject: 'A little more about what we can do', lines: (d) => ['Hello ' + d.first + ',', '', 'A couple of days ago you asked us about ' + d.needs.map(k => LEAD_NEEDS[k][0]).join(', ') + '. Here’s a little more:', '',
+    ...d.needs.flatMap(k => [LEAD_NEEDS[k][0] + ': ' + LEAD_NEEDS[k][2], LEAD_NEEDS[k][1], '']), 'Got a question? Just reply to this email and one of the team will answer.'] },
+  { subject: 'Who we are, and how your work helps Wigan', lines: (d) => ['Hello ' + d.first + ',', '', 'The Cross Community Network is a Community Interest Company in Wigan. We combine creative and technical services with community support, wellbeing and heritage work.',
+    'Profits go back into our Art, Media and Heritage projects.', '', 'We also run The Magpye Map, a free interactive heritage map of Wigan and the North West: https://themagpyemap.co.uk/', '',
+    'If you’d still like help with ' + d.needs.map(k => LEAD_NEEDS[k][0]).join(', ') + ', just reply to this email.', 'This is the last follow-up email we’ll send.'] },
+];
+export async function leadSweep(env, now = Date.now()) {
+  if (!await limit(env.DB, 'lead-sweep', 1, INS_SWEEP_MS, now)) return null;
+  const { results } = await env.DB.prepare("SELECT path, data FROM docs WHERE coll='tlead' AND del=0").all();
+  let sent = 0;
+  for (const r of results || []) {
+    const d = JSON.parse(r.data);
+    if (!d.follow || !(d.next > 0) || d.next > now || d.sent >= LEAD_MAILS.length || d.status === 'done') continue;
+    const m = LEAD_MAILS[d.sent], id = r.path.slice(6);
+    // the stop link needs a fresh token: we only keep its hash
+    const tok = rand(18), stop = 'https://themagpyemap.co.uk/api/tccn/lead/stop?i=' + id + '&k=' + tok;
+    const text = [...m.lines(d), '', 'The Cross Community Network CIC, Wigan', 'info@thecrossnetwork.co.uk', '', 'Don’t want these emails? Stop them here: ' + stop].join('\n');
+    const html = text.split('\n').map(l => l ? '<p>' + escHtml(l).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1">$1</a>') + '</p>' : '').join('');
+    if (!await sendFrom(env, tccnFrom(env), d.email, m.subject, text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk')) continue;
+    d.sent++; d.stopH = await sha('lead:' + id + ':' + tok);
+    d.next = d.sent < LEAD_MAILS.length ? d.t + LEAD_FOLLOW_DAYS[d.sent] * 864e5 : 0;
+    await putDoc(env, r.path, JSON.stringify(d), false, 'tccn');
+    sent++;
+  }
+  return { sent };
+}
+async function leadStop(env, url) {
+  const id = url.searchParams.get('i') || '', tok = url.searchParams.get('k') || '';
+  const page = (msg, st = 200) => new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>The Cross Network</title><body style="font:18px/1.5 system-ui,sans-serif;max-width:520px;margin:12vh auto;padding:0 20px"><h1 style="font-size:1.4rem">The Cross Network</h1><p>' + msg + '</p><p><a href="' + TCCN + '/">Back to thecrossnetwork.co.uk</a></p>', { status: st, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+  if (!LEAD_ID.test(id) || !LEAD_TOK.test(tok)) return page('That link isn’t right. Email info@thecrossnetwork.co.uk and we’ll stop the emails for you.', 400);
+  const d = await readDoc(env, 'tlead/' + id);
+  if (!d || !d.stopH || !sameStr(d.stopH, await sha('lead:' + id + ':' + tok))) return page('That link has expired. Email info@thecrossnetwork.co.uk and we’ll stop the emails for you.', 400);
+  d.follow = false; d.next = 0; d.stopped = Date.now();
+  await putDoc(env, 'tlead/' + id, JSON.stringify(d), false, 'tccn');
+  return page('Done. We won’t send you any more follow-up emails. If you’re still waiting for a reply to your enquiry, we’ll still answer it.');
+}
+
 // ---------- Insights emails: a weekly summary and funding deadline reminders, to the team inbox ----------
 // Pages has no timer, so these ride along on ordinary visits (at most one check an hour). Each email is sent once:
 // the weekly summary once per week from Monday 08:00 UTC, a funding reminder 14 days and 3 days before each deadline.
@@ -2083,12 +2167,19 @@ async function route(req, env, url, p, method, net, ctx) {
       if (method === 'POST') return p === '/api/tccn/join' ? tccnJoin(req, env, cors) : p === '/api/tccn/verify' ? tccnVerify(req, env, cors)
         : p === '/api/tccn/signin' ? tccnSignin(req, env, cors) : tccnSigninCheck(req, env, cors);
     }
+    if (p === '/api/tccn/lead') {
+      const cors = tccnCors(req);
+      if (!cors) return fail(403, 'Request refused.');
+      if (method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' } });
+      if (method === 'POST') return tccnLead(req, env, cors);
+    }
+    if (method === 'GET' && p === '/api/tccn/lead/stop') return leadStop(env, url);
     if (p === '/api/hit' || p === '/api/tccn/suggest') {
       // statistics come from both sites; suggestions from TheCrossNetwork site
       const cors = tccnCors(req), own = !req.headers.get('origin') || req.headers.get('origin') === url.origin;
       if (!cors && !(p === '/api/hit' && own)) return fail(403, 'Request refused.');
       if (method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' } });
-      if (method === 'POST' && p === '/api/hit' && ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(insightsSweep(env).catch(e => logErr(env, 'insights-sweep', e && e.message)));
+      if (method === 'POST' && p === '/api/hit' && ctx && typeof ctx.waitUntil === 'function') { ctx.waitUntil(insightsSweep(env).catch(e => logErr(env, 'insights-sweep', e && e.message))); ctx.waitUntil(leadSweep(env).catch(e => logErr(env, 'lead-sweep', e && e.message))); }
       if (method === 'POST') return p === '/api/hit' ? anHit(req, env, cors) : needSend(req, env, cors);
     }
     if (method === 'GET' && p === '/api/tccn/status') return tccnStatus(req, env);
@@ -2104,7 +2195,7 @@ async function route(req, env, url, p, method, net, ctx) {
     if (net && !me?.owner && p !== '/api/me' && await isBanned(env, net)) return fail(403, 'Access from this device or network has been blocked. Contact us if you think this is a mistake.');
     if (me && net && (method !== 'GET' || p === '/api/sync')) await noteSeen(env, me, net);
     // the automatic sign-in reminders ride along on ordinary visits (Pages has no timer), after the reply is sent
-    if (p === '/api/sync' && ctx && typeof ctx.waitUntil === 'function') { ctx.waitUntil(remindSweep(env).catch(e => logErr(env, 'remind-sweep', e && e.message))); ctx.waitUntil(insightsSweep(env).catch(e => logErr(env, 'insights-sweep', e && e.message))); ctx.waitUntil(socialSweep(env).catch(e => logErr(env, 'social-sweep', e && e.message))); }
+    if (p === '/api/sync' && ctx && typeof ctx.waitUntil === 'function') { ctx.waitUntil(remindSweep(env).catch(e => logErr(env, 'remind-sweep', e && e.message))); ctx.waitUntil(insightsSweep(env).catch(e => logErr(env, 'insights-sweep', e && e.message))); ctx.waitUntil(leadSweep(env).catch(e => logErr(env, 'lead-sweep', e && e.message))); ctx.waitUntil(socialSweep(env).catch(e => logErr(env, 'social-sweep', e && e.message))); }
     if (method === 'GET' && p === '/api/me') return json(me ? { ok: true, signedIn: true, id: me.id, email: me.email, admin: me.admin, owner: me.owner } : { ok: true, signedIn: false });
     if (method === 'GET' && p === '/api/visits') return visitCounts(env, me);
     if (method === 'GET' && p === '/api/insights') return insights(env, me, url);

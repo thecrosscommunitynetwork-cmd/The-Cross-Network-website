@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB } from './web-api.js';
+import { liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, leadSweep } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -1599,4 +1599,65 @@ test('archive read-aloud audio: paying members and staff only, and iPhone range 
   assert.deepEqual([...new Uint8Array(await part.arrayBuffer())], [0, 1]);
   const tail = await get(boss, 'bytes=990-');
   assert.equal(tail.status, 206); assert.equal((await tail.arrayBuffer()).byteLength, 10);
+});
+
+test('TCCN enquiries: thank-you and team emails, opt-in follow-ups on day 2 and 7, stop link, staff-only', async () => {
+  const { env, mail, call, signIn } = setup();
+  const TC = 'https://thecrossnetwork.co.uk', DAY = 864e5;
+  let ip = 10;
+  const send = async (body, origin = TC) => {
+    const r = await handleApi(new Request(ORIGIN + '/api/tccn/lead', { method: 'POST', headers: { origin, 'content-type': 'application/json', 'cf-connecting-ip': '9.9.9.' + (ip++) }, body: JSON.stringify(body) }), env);
+    return { status: r.status, j: await r.json() };
+  };
+  const good = { first: 'Jo', email: 'Jo@Example.org', needs: ['websites', 'drone', 'nonsense'], msg: 'Need a site for my cafe', agree: true, follow: true };
+  assert.equal((await send(good, 'https://evil.example')).status, 403);
+  assert.equal((await send({ ...good, needs: [] })).status, 400);
+  assert.equal((await send({ ...good, agree: false })).status, 400);
+  assert.equal((await send({ ...good, email: 'nope' })).status, 400);
+  assert.equal((await send({ ...good, msg: 'see javascript:alert(1)' })).status, 400);
+  const before = mail.length;
+  // honeypot: looks fine to the bot, saves nothing, sends nothing
+  assert.equal((await send({ ...good, website: 'http://spam' })).status, 200);
+  assert.equal(mail.length, before);
+  const ok = await send(good);
+  assert.equal(ok.status, 200);
+  const sent = mail.slice(before);
+  assert.equal(sent.length, 2);
+  const thanks = sent.find(m => JSON.stringify(m.to).includes('jo@example.org')), team = sent.find(m => m.subject.startsWith('New TCCN enquiry'));
+  assert.match(thanks.text, /You asked about: A website, Drone and aerial work\./);
+  assert.match(thanks.text, /api\/tccn\/lead\/stop\?i=l[a-z0-9]+&k=/);
+  assert.ok(JSON.stringify(team.to).includes('info@thecrossnetwork.co.uk') && team.text.includes('Need a site for my cafe'));
+  // staff only
+  const mem = await signIn('m@example.org'), boss = await signIn('boss@example.org');
+  assert.ok(!(await call('GET', '/api/sync?since=0', { cookie: mem })).j.docs.some(d => d.p.startsWith('tlead/')));
+  const lead = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs.find(d => d.p.startsWith('tlead/'));
+  assert.deepEqual(lead.d.needs, ['websites', 'drone']);
+  assert.equal(lead.d.email, 'jo@example.org');
+  assert.ok(!('stop' in lead.d));
+  // follow-ups: nothing on day 1, the first on day 2, the second on day 7, then no more
+  const t0 = lead.d.t, n0 = mail.length;
+  assert.deepEqual(await leadSweep(env, t0 + DAY), { sent: 0 });
+  assert.deepEqual(await leadSweep(env, t0 + 2 * DAY + 60e3), { sent: 1 });
+  assert.equal(mail.at(-1).subject, 'A little more about what we can do');
+  assert.match(mail.at(-1).text, /Drone and aerial work: Drone roof checks/);
+  assert.equal(await leadSweep(env, t0 + 2 * DAY + 120e3), null); // at most one check an hour
+  assert.deepEqual(await leadSweep(env, t0 + 7 * DAY + 60e3), { sent: 1 });
+  assert.match(mail.at(-1).text, /last follow-up/);
+  assert.deepEqual(await leadSweep(env, t0 + 9 * DAY), { sent: 0 });
+  assert.equal(mail.length, n0 + 2);
+  // without the tick, no follow-ups; the stop link works and a wrong one doesn't
+  await send({ ...good, email: 'sam@example.org', follow: false });
+  await send({ ...good, email: 'pat@example.org' });
+  const stopUrl = mail.slice().reverse().find(m => JSON.stringify(m.to).includes('pat@example.org')).text.match(/https:\/\/themagpyemap\.co\.uk(\/api\/tccn\/lead\/stop\?\S+)/)[1];
+  const bad = await handleApi(new Request(ORIGIN + stopUrl.replace(/k=[^&]+/, 'k=' + 'x'.repeat(24))), env);
+  assert.equal(bad.status, 400);
+  const good2 = await handleApi(new Request(ORIGIN + stopUrl), env);
+  assert.equal(good2.status, 200);
+  assert.match(await good2.text(), /won’t send you any more/);
+  const n1 = mail.length;
+  assert.deepEqual(await leadSweep(env, Date.now() + 3 * DAY), { sent: 0 });
+  assert.equal(mail.length, n1);
+  // one email can't flood the box
+  await send({ ...good, email: 'lots@example.org' }); await send({ ...good, email: 'lots@example.org' }); await send({ ...good, email: 'lots@example.org' });
+  assert.equal((await send({ ...good, email: 'lots@example.org' })).status, 429);
 });

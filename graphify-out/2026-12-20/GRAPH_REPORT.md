@@ -1,17 +1,17 @@
-# Graph Report - The-Cross-Network-website  (2026-12-17)
+# Graph Report - The-Cross-Network-website  (2026-12-20)
 
 ## Corpus Check
-- 149 files · ~300,927 words
+- 165 files · ~308,516 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 16 file(s) not represented in the graph (top: (none) 10, .overpass 3, .ttf 1)
+- Unclassified: 18 file(s) not represented in the graph (top: (none) 10, .overpass 3, .ipynb 2)
 
 ## Summary
-- 1392 nodes · 2469 edges · 98 communities (86 shown, 12 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 17 edges (avg confidence: 0.87)
+- 1493 nodes · 2621 edges · 102 communities (90 shown, 12 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 21 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e3f19b8b`
+- Built from commit: `2cbaf410`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -30,6 +30,10 @@
 - Tools that run our 3 websites
 - Morning journalist requests (Qwoted)
 - Magpye server: web-api.js + web-api.test.mjs
+- rig.js
+- rigshots.cjs
+- Social posts review: week of Sunday 13 December 2026
+- money.js
 - Magpye Map: widget.js
 - Docs: README.md
 - Magpye marketing: week-2026-12-13/schedule.md
@@ -93,7 +97,7 @@
 - TCCN website: how-to-start-a-cic-in-wigan.md
 - TCCN website: how-to-trace-your-family-history-in-wigan.md
 - Magpye marketing: week-2026-12-06/upload.mjs
-- Magpye Map: build.py
+- build.py
 - TCCN website: drone-photography-for-heritage-buildings.md
 - Magpye marketing: tccn-ads/upload.mjs
 - Project notes: HOW-TO-ASK.md
@@ -137,11 +141,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (98 total, 12 thin omitted)
+## Communities (102 total, 12 thin omitted)
 
 ### Community 0 - "Magpye marketing: flagged.mjs + deploy.mjs"
-Cohesion: 0.28
-Nodes (6): api(), [cmd, id, file], db, q(), clean(), tidy()
+Cohesion: 0.16
+Nodes (10): [dir, branch], fd, files, T, api(), [cmd, id, file], db, q() (+2 more)
 
 ### Community 1 - "Magpye marketing: week-2026-12-06/schedule.md"
 Cohesion: 0.07
@@ -168,8 +172,8 @@ Cohesion: 0.25
 Nodes (8): { chromium }, { execFileSync, spawn }, fs, img, music(), out, path, renderReel()
 
 ### Community 7 - "TCCN website: lib.mjs + build.mjs"
-Cohesion: 0.08
-Nodes (84): CACHE, css, DIST, FAQ, GROUPS, HERE, JDIR, js (+76 more)
+Cohesion: 0.07
+Nodes (91): CACHE, css, DIST, FAQ, GROUPS, HERE, JDIR, js (+83 more)
 
 ### Community 8 - "Magpye marketing: load-week.mjs"
 Cohesion: 0.38
@@ -194,6 +198,22 @@ Nodes (5): Each morning, Morning journalist requests (Qwoted), Never, One-time s
 ### Community 13 - "Magpye server: web-api.js + web-api.test.mjs"
 Cohesion: 0.09
 Nodes (26): openLocal(), anClean(), anCount(), anHit(), anPrivate(), handleApi(), isoWeek(), NET_DEFAULT (+18 more)
+
+### Community 14 - "rig.js"
+Cohesion: 0.08
+Nodes (24): back, bird, body, camera, dc, dctx, depthAt(), head (+16 more)
+
+### Community 15 - "rigshots.cjs"
+Cohesion: 0.25
+Nodes (6): {chromium}, fs, http, path, srv, T
+
+### Community 16 - "Social posts review: week of Sunday 13 December 2026"
+Cohesion: 0.25
+Nodes (7): Bottom 5 (site visits), By kind, Headline figures, Search check (step 8), Social posts review: week of Sunday 13 December 2026, Top 5 (site visits), What to change
+
+### Community 17 - "money.js"
+Cohesion: 0.47
+Nodes (3): drawGrowth(), drawRace(), setWidths()
 
 ### Community 19 - "Magpye Map: widget.js"
 Cohesion: 0.17
@@ -427,9 +447,9 @@ Nodes (8): Bring your history to life, Free places to search, How we can help, K
 Cohesion: 0.29
 Nodes (7): { ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID, TOKEN = process.env.CLOUDFLARE_API_TOKEN }, api(), db, HERE, list, media, q()
 
-### Community 411 - "Magpye Map: build.py"
-Cohesion: 0.15
-Nodes (9): wy(), build(), enc(), load(), proj(), rings(), simplify(), wx() (+1 more)
+### Community 411 - "build.py"
+Cohesion: 0.06
+Nodes (20): wy(), build(), enc(), load(), proj(), rings(), simplify(), wx() (+12 more)
 
 ### Community 412 - "TCCN website: drone-photography-for-heritage-buildings.md"
 Cohesion: 0.25
@@ -490,16 +510,16 @@ Nodes (4): fitDesc(), head(), ld(), page()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Toolbox` connect `Magpye server: ledger.js + stripe.js` to `Magpye Map: business-onboarding.md + moderation.md`?**
-  _High betweenness centrality (0.025) - this node is a cross-community bridge._
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
 - **Should `Magpye marketing: week-2026-12-06/schedule.md` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
 - **Why does `Playbook: the monthly money report` connect `Magpye Map: business-onboarding.md + moderation.md` to `Magpye server: ledger.js + stripe.js`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
 - **Should `Magpye Map: start.js` be split into smaller, more focused modules?**
   _Cohesion score 0.07777777777777778 - nodes in this community are weakly interconnected._
 - **Why does `openLocal()` connect `Magpye server: web-api.js + web-api.test.mjs` to `Magpye tests: web.mjs`, `Magpye server: ledger.js + stripe.js`?**
-  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+  _High betweenness centrality (0.021) - this node is a cross-community bridge._
 - **Should `Magpye server: ledger.js + stripe.js` be split into smaller, more focused modules?**
   _Cohesion score 0.07801418439716312 - nodes in this community are weakly interconnected._
 - **Should `TCCN website: lib.mjs + build.mjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.07692307692307693 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06828282828282828 - nodes in this community are weakly interconnected._
