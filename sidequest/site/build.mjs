@@ -205,7 +205,7 @@ ${[trail, ...data].map(ld).join('\n')}
 <nav class="crumbs" aria-label="Breadcrumb">${bc.map(([n, u], i) => i < bc.length - 1 ? `<a href="${u}">${esc(n)}</a> › ` : esc(n)).join('')}</nav>
 ${body}
 </main>${wide ? `<script>${LISTEN_JS}</script>` : ''}
-<footer><p><a href="/">Open the map</a><a href="/places/">Places</a><a href="/stories/">Heritage stories</a><a href="/articles/">From the archives</a><a href="/collections/">Collections</a><a href="/guides/">Guides</a><a href="/link-to-us/">Add the map to your site</a><a href="/sources/">Sources</a><a href="/services/">Services</a><a href="/faq/">Questions</a><a href="/privacy/">Privacy</a></p><p class="note">© ${new Date().getFullYear()} The Cross Community Network CIC · Company No. 16834292 · <a href="mailto:info@thecrossnetwork.co.uk">info@thecrossnetwork.co.uk</a></p>
+<footer><p><a href="/">Open the map</a><a href="/places/">Places</a><a href="/stories/">Heritage stories</a><a href="/articles/">From the archives</a><a href="/collections/">Collections</a><a href="/guides/">Guides</a><a href="/link-to-us/">Add the map to your site</a><a href="/sources/">Sources</a><a href="/services/">Services</a><a href="/faq/">Questions</a><a href="/privacy/">Privacy</a></p><p class="note">📱 iPhone and Android apps coming soon. <a href="/#more">Add the map to your home screen today</a>.</p><p class="note">© ${new Date().getFullYear()} The Cross Community Network CIC · Company No. 16834292 · <a href="mailto:info@thecrossnetwork.co.uk">info@thecrossnetwork.co.uk</a></p>
 <p>${NAME} is made by ${ORG}. <a href="/#contact">Message us</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p></footer>
 </body>
 </html>

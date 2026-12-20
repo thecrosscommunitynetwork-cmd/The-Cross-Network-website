@@ -535,6 +535,13 @@ body.guest #pts{display:none}
     <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><div>About<span>Who runs this and how to take part safely</span></div></a>
     <a href="#privacy"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div>Privacy policy<span>What we collect, why, and your rights</span></div></a>
   </div>
+  <div class="card" id="appCard" style="margin-top:14px"><h3>📱 The Magpye Map on your phone</h3>
+    <p><b>iPhone app and Android app: coming soon.</b></p>
+    <div id="appAdd"><p class="note">You can put the map on your home screen today. It opens full screen, like an app.</p>
+    <button type="button" class="btn hide" id="appInstall">Add to home screen</button>
+    <ul class="note" style="margin:8px 0 0 18px"><li><b>iPhone:</b> open this site in Safari, tap the Share button (square with an arrow), then <b>Add to Home Screen</b>.</li><li><b>Android:</b> open this site in Chrome, tap the ⋮ menu, then <b>Add to Home screen</b> or <b>Install app</b>.</li></ul></div>
+    <p class="note hide" id="appHave">✅ You're using the map from your home screen.</p>
+  </div>
 </div></section>
 
 <section id="v-jobs" class="view hide"><div class="page">
@@ -4356,6 +4363,13 @@ if(S.lyr&&typeof S.lyr==='object')Object.keys(layers).forEach(k=>{if(typeof S.ly
       db.collection('ban').limit(5000).onSnapshot(s=>{banMap={};s.docs.filter(d=>d.exists).forEach(d=>banMap[d.id]=d.data());ar()},()=>{})}}
   pushScore();route()}catch(e){ready=true;if(location.hash==='#signin-expired'){location.hash='#me';toast('That sign-in link has expired or was already used. Ask for a new code.')}route();renderMe()}})();
 }
+</script>
+<script>
+(function(){var ev=null,b=document.getElementById('appInstall');
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){document.getElementById('appAdd').classList.add('hide');document.getElementById('appHave').classList.remove('hide');}
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;b.classList.remove('hide');});
+b.addEventListener('click',function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){ev=null;b.classList.add('hide');});});
+})();
 </script>
 </body>
 </html>
