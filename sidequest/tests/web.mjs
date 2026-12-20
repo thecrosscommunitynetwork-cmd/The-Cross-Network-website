@@ -179,6 +179,20 @@ try {
       log('leaderboard-opens-profile', sh.includes('Boss the Explorer') && sh.includes('Places added'), sh.slice(0, 160));
       await a.evaluate(() => document.querySelector('#sheet [data-close]')?.click());
       log('share-form-video-link', await a.evaluate(() => !!document.getElementById('fVid')));
+      // Magpye Explorer: locked "coming soon" for everyone else, open for staff, with places near you and a day-out planner
+      { await p.goto(BASE + '/#xplore'); await p.waitForTimeout(1200);
+        const lock = await p.textContent('#xpBody');
+        log('explorer-locked-coming-soon', lock.includes('Coming soon') && lock.includes('Surprise me') && !(await p.isVisible('#xpMi')), lock.slice(0, 120));
+        await a.goto(BASE + '/#xplore'); await a.waitForTimeout(1500);
+        const open = await a.textContent('#xpBody');
+        const first = await a.$('#xpBody .xprow');
+        let added = false;
+        if (first) { await first.click(); await a.waitForTimeout(700); await a.evaluate(() => document.querySelector('#peek [data-open]')?.click()); await a.waitForTimeout(700); added = await a.evaluate(() => { const d = document.querySelector('#sheet [data-xpd]'); if (d) d.click(); return !!d; }); await a.waitForTimeout(800); }
+        await a.goto(BASE + '/#more'); await a.goto(BASE + '/#xplore'); await a.waitForTimeout(1200);
+        const after = await a.textContent('#xpBody');
+        log('explorer-open-for-staff', open.includes('Around me') && open.includes("This week's challenge") && open.includes('explorer passport') && !!first, open.slice(0, 200));
+        log('explorer-day-out-add', added && /My day out\s*1/.test(after), String(added) + ' ' + (after.match(/My day out\s*\d+/) || [''])[0]);
+        await a.screenshot({ path: '/tmp/claude-0/s/850358784060/scratchpad/xplore.png', fullPage: false }); }
       await a.goto(BASE + '/#members'); await a.waitForTimeout(1500); }
     { a.once('dialog', d => d.accept('Work account')); await a.click('#memList [data-mlab]'); await a.waitForTimeout(2000);
       const lt = await a.textContent('#memList'); const open = await a.$eval('#memList details', el => el.open);

@@ -36,6 +36,12 @@ Last updated: 14 December 2026
 ## Waiting on others
 - **JAFCO Tools (web design lead):** email and mock-up sent 14 Dec to sales@jafcotools.com (supplies enquiry for CIC projects + website offer). Mock-up in prospects/jafco/. If they agree: quote, written scope, backup, separate WordPress 'Shop manager' user with an Application Password.
 
+- **Magpye Explorer and member profiles (20 Dec 2026, live):**
+  - Compared with Atlas Obscura: they use Apple's web map (MapKit JS), member "Added by" credits, member profiles and area leaderboards. Their place text is copyright, so only use it as leads and write our own.
+  - Live: member profiles (name, 200-letter bio, photo for 16+) checked in Review before showing; tap a leaderboard name to see it; "Added by" on member places; YouTube link on member pins.
+  - Live but locked 🔐 "Coming soon": More, then Magpye Explorer. Around me (5/10/25/50 miles + Surprise me), bucket list, visited, collections with sharing, day-out planner with Google directions and places along the way, weekly challenge (badge + 100 points), hidden gem of the week (staff can pick it and write the story), explorer passport.
+  - To let people in: Admin, then promo codes, offer "Unlock Magpye Explorer", set "How many places" (e.g. 100). Or give one member access on the Members page.
+  - Next: Steve to choose a code and how many places; check the weekly challenges suit him.
 ## Next ideas (not started)
 - **Magpye Map iPhone app, then Android (started planning 20 Dec 2026):**
   1. Done 20 Dec: the map was already installable (app manifest and icons). Added a "📱 iPhone and Android apps coming soon" card at the bottom of More, with home-screen steps and an install button on Android, plus a line in every page footer.

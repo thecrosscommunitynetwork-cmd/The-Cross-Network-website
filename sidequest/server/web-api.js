@@ -16,7 +16,9 @@ const RULES = {
   reviews: ['view', 'owner'], posts: ['view', 'owner'], jobs: ['view', 'admin'], places: ['view', 'admin'],
   pois: ['view', 'admin'], comps: ['view', 'admin'], content: ['view', 'admin'],
   board: ['view', 'owner'], 'board/{self}': ['view', 'interact'],
-  pq: ['admin', 'admin'], 'pq/{self}': ['interact', 'interact'], pubp: ['view', 'admin'], // member profiles: pq waits for staff, pubp is what everyone sees
+  pq: ['admin', 'admin'], 'pq/{self}': ['interact', 'interact'], pubp: ['view', 'admin'],
+  xplus: ['admin', 'admin'], 'xplus/{self}': ['interact', 'admin'], xp: ['owner', 'owner'], 'xp/{self}': ['interact', 'interact'], xpset: ['view', 'admin'], // Magpye Explorer early access, members' own lists, gem of the week
+  // member profiles: pq waits for staff, pubp is what everyone sees
   reacts: ['view', 'owner'], 'reacts/{self}': ['view', 'interact'],
   flags: ['admin', 'admin'], 'flags/{self}': ['interact', 'interact'], fres: ['admin', 'admin'],
   msgs: ['admin', 'admin'], 'msgs/{self}': ['interact', 'admin'],
@@ -375,7 +377,7 @@ async function safetyGate(env, me, where, found, sample) {
 }
 // ---------- promotion codes ----------
 // what a code can give: a free pass of so many days, or an offer the team honours at checkout (with the note)
-export const PROMO_OFFERS = { d3: { days: 3 }, d7: { days: 7 }, d14: { days: 14 }, d30: { days: 30 }, half12: { days: 0 } };
+export const PROMO_OFFERS = { d3: { days: 3 }, d7: { days: 7 }, d14: { days: 14 }, d30: { days: 30 }, half12: { days: 0 }, xplus: { days: 0 } };
 export const PROMO_RE = /^[A-Z0-9][A-Z0-9-]{2,19}$/, PROMO_TRIES_HOUR = 10;
 export const promoCode = v => String(v ?? '').toUpperCase().replace(/\s+/g, '').slice(0, 20);
 export async function promoUse(env, me, body) {
@@ -388,6 +390,7 @@ export async function promoUse(env, me, body) {
   const p = await readDoc(env, 'promo/' + code);
   if (!p) { const rc = await readDoc(env, 'refc/' + code); if (rc && rc.uid) return refUse(env, me, code, rc.uid); }
   if (!p || p.on === false) return fail(404, 'We don\'t recognise that code. Check it against your flyer.');
+  if (p.offer === 'xplus') return fail(400, 'That code unlocks Magpye Explorer. Enter it on the Magpye Explorer page (More, then Magpye Explorer).');
   const spots = Math.max(0, Math.floor(+p.spots || 0));
   if (spots) {
     const used = (await env.DB.prepare("SELECT count(*) n FROM docs WHERE coll='promouse' AND del=0 AND json_extract(data,'$.code')=?1").bind(code).first())?.n || 0;
@@ -399,6 +402,25 @@ export async function promoUse(env, me, body) {
   if (days) { const until = await addFreeDays(env, me.id, days, 'promo ' + code, t); if (until) use.until = until; }
   await putDoc(env, 'promouse/' + me.id, JSON.stringify(use), false, me.id);
   return json({ ok: true, ...use });
+}
+// Magpye Explorer early access: a promo code with the 'xplus' offer, for the first <spots> members who enter it.
+export async function xplusUse(env, me, body) {
+  if (!me) return fail(401, 'Sign in first.');
+  const code = promoCode(body.code);
+  if (!PROMO_RE.test(code)) return fail(400, 'That code doesn\'t look right. Codes are letters and numbers.');
+  const had = await readDoc(env, 'xplus/' + me.id);
+  if (had && had.on) return fail(409, 'You already have Magpye Explorer. Enjoy!');
+  if (!await limit(env.DB, 'xplus:' + me.id, PROMO_TRIES_HOUR, 3600e3)) return fail(429, 'Too many tries. Please try again in an hour.');
+  const p = await readDoc(env, 'promo/' + code);
+  if (!p || p.on === false || p.offer !== 'xplus') return fail(404, 'We don\'t recognise that code.');
+  const spots = Math.max(0, Math.floor(+p.spots || 0));
+  if (spots) {
+    const used = (await env.DB.prepare("SELECT count(*) n FROM docs WHERE coll='xplus' AND del=0 AND json_extract(data,'$.code')=?1").bind(code).first())?.n || 0;
+    if (used >= spots) return fail(410, 'Sorry, all ' + spots + ' early-access places for this code have gone.');
+  }
+  const t = Date.now();
+  await putDoc(env, 'xplus/' + me.id, JSON.stringify({ on: true, code, t }), false, me.id);
+  return json({ ok: true, code, t });
 }
 // free membership for so many days, added on to any free time already there. Members with an ongoing
 // paid membership are left alone (returns null), as their membership already covers it.
@@ -2226,6 +2248,7 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'POST' && p === '/api/feedback') return feedbackSend(req, env, body);
     if (method === 'POST' && p === '/api/job/feedback-ask') return feedbackAsk(env, me, body);
     if (method === 'POST' && p === '/api/promo/use') return promoUse(env, me, body);
+    if (method === 'POST' && p === '/api/xplus/use') return xplusUse(env, me, body);
     if (method === 'POST' && p === '/api/ref/code') return refCode(env, me);
     if (method === 'POST' && p === '/api/remind') return remindOne(env, me, body);
     if (method === 'POST' && p === '/api/news/post') return newsPost(env, me, body);

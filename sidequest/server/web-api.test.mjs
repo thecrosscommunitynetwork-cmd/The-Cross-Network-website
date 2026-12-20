@@ -109,6 +109,11 @@ test('access rules: own docs, admin-only docs and public docs', () => {
   assert.equal(allowed('pq/u2', 'read', user), false);
   assert.equal(allowed('pubp/u1', 'write', user), false);
   assert.equal(allowed('pubp/u1', 'read', null), true);
+  assert.equal(allowed('xplus/u1', 'read', user), true);
+  assert.equal(allowed('xplus/u1', 'write', user), false);
+  assert.equal(allowed('xp/u1', 'write', user), true);
+  assert.equal(allowed('xp/u2', 'read', user), false);
+  assert.equal(allowed('xpset/gem', 'write', user), false);
   assert.equal(allowed('memb/u1', 'write', admin), true);
   assert.equal(allowed('flags/u2', 'read', user), false);
   assert.equal(allowed('staff/a1', 'write', admin), true);
@@ -663,6 +668,26 @@ test('promotion codes: staff make them; a member uses one once; only staff see w
   // guessing is limited
   for (let i = 0; i < 10; i++) await call('POST', '/api/promo/use', { cookie: ann, body: { code: 'GUESS' + i } });
   assert.equal((await call('POST', '/api/promo/use', { cookie: ann, body: { code: 'LIB01' } })).status, 429);
+});
+
+test('Magpye Explorer early access: a code unlocks it for the first members only; staff can see who', async () => {
+  const { call, signIn } = setup();
+  const sam = await signIn('sam@example.org'), ann = await signIn('ann@example.org'), boss = await signIn('boss@example.org');
+  const samId = (await call('GET', '/api/me', { cookie: sam })).j.id;
+  await call('PUT', '/api/doc', { cookie: boss, body: { p: 'promo/XPLORE1', d: { where: 'Early access', offer: 'xplus', spots: 1 } } });
+  assert.equal((await call('POST', '/api/xplus/use', { body: { code: 'XPLORE1' } })).status, 401);
+  assert.equal((await call('POST', '/api/xplus/use', { cookie: sam, body: { code: 'NOPE99' } })).status, 404);
+  // the normal promo box points people to the Explorer page instead
+  assert.equal((await call('POST', '/api/promo/use', { cookie: sam, body: { code: 'XPLORE1' } })).status, 400);
+  const ok = await call('POST', '/api/xplus/use', { cookie: sam, body: { code: ' xplore1 ' } });
+  assert.equal(ok.status, 200);
+  assert.equal((await call('POST', '/api/xplus/use', { cookie: sam, body: { code: 'XPLORE1' } })).status, 409);
+  // only 1 place, so the next member is told they've gone
+  assert.equal((await call('POST', '/api/xplus/use', { cookie: ann, body: { code: 'XPLORE1' } })).status, 410);
+  // members can't give themselves access
+  assert.equal((await call('PUT', '/api/doc', { cookie: ann, body: { p: 'xplus/x', d: { on: true } } })).status, 403);
+  const acc = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs.find(d => d.p === 'xplus/' + samId)?.d;
+  assert.equal(acc.on, true); assert.equal(acc.code, 'XPLORE1');
 });
 
 test('promotion codes: free passes add membership days; limited places run out; other offers carry the team note', async () => {
