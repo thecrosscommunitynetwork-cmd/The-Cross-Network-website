@@ -72,5 +72,6 @@
   [amt, yrs, rate].forEach(el => el.addEventListener('input', drawGrowth));
   [rA, rB].forEach(el => el.addEventListener('input', drawRace));
   [iY, iR].forEach(el => el.addEventListener('input', drawShrink));
+  document.querySelectorAll('[data-until]').forEach(el => { if (Date.now() >= +el.dataset.until) el.remove(); });
   drawGrowth(); drawShrink(); roll();
 }

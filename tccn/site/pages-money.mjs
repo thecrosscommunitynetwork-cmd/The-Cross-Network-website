@@ -33,11 +33,20 @@ const FAQ = [
   { q: 'Where can I get free money help?', a: 'MoneyHelper is a free service backed by the government. You can read guides, use their tools, or talk to someone. This page is a simple guide, not financial advice.' },
 ];
 
+// Featured Plum referral (Steve, 20 Dec 2026): shown for 17 days, hidden from 7 Jan 2027.
+const FEAT_UNTIL = Date.UTC(2027, 0, 7);
+
 export function moneyPage() {
   const col = g => GROUPS.find(x => x[0] === g)[2];
   const card = ([g, name, what, age, access, risk, prot]) => `<article class="acc" data-g="${g}" data-c="${col(g)}"><p class="acc-g"><span class="jar" aria-hidden="true"><i></i></span>${esc(GROUPS.find(x => x[0] === g)[1])}</p><h3>${esc(name)}</h3><p>${esc(what)}</p>
 <dl><div><dt>Who can have one</dt><dd>${esc(age)}</dd></div><div><dt>Get your money</dt><dd>${esc(access)}</dd></div><div><dt>Risk</dt><dd><span class="meter" aria-hidden="true">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= risk ? 'on' : ''}"></i>`).join('')}</span>${RISK[risk]}</dd></div><div><dt>Protected if the firm fails?</dt><dd>${esc(prot)}</dd></div></dl></article>`;
   const body = `<link rel="stylesheet" href="/money.css?v=__V__">
+${Date.now() < FEAT_UNTIL ? `<section class="mfeat" data-until="${FEAT_UNTIL}" aria-label="Featured app"><div class="wrap mfeat-in">
+<p class="mfeat-tag">⭐ Featured app</p>
+<div class="mfeat-txt"><p class="mfeat-name">Plum</p><p>An app that helps you save, gives you pots to invest in, and helps you track your spending.</p>
+<p class="mfeat-small">For over-18s. Investments can fall as well as rise. This is a referral link, so TCCN may get a reward if you join. It isn’t financial advice.</p></div>
+<a class="btn mfeat-btn" href="https://withplum.com/referral?referralCode=hPy5Eev6E1" target="_blank" rel="sponsored noopener">Try Plum</a>
+</div></section>` : ''}
 <section class="mhero"><div class="wrap mhero-in">
 <div class="mintro"><nav class="bc" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Money made simple</span></nav>
 <h1>Money made simple</h1>
@@ -103,7 +112,7 @@ export function moneyPage() {
 </div></section>
 <script src="/money.js?v=__V__" defer></script>`;
   return {
-    path: '/money', title: 'Money Made Simple', desc: 'A free, interactive guide for young people: how saving early grows, ISAs, pensions, shares, bonds and ETFs explained simply.', body,
-    ld: [crumbs([['/money', 'Money made simple']]), faqLd(FAQ)],
+    path: '/money', title: 'Money Made Simple: Saving, ISAs and Pensions Explained', desc: 'Free interactive money guide for young people in the UK. Move the sliders to see how saving early grows, and learn how ISAs, pensions, shares, bonds and ETFs work.', body,
+    ld: [crumbs([['/money', 'Money made simple']]), faqLd(FAQ), { '@context': 'https://schema.org', '@type': 'LearningResource', name: 'Money Made Simple', url: 'https://thecrossnetwork.co.uk/money', inLanguage: 'en-GB', isAccessibleForFree: true, learningResourceType: 'Interactive guide', educationalLevel: 'Beginner', audience: { '@type': 'EducationalAudience', educationalRole: 'student' }, teaches: ['Compound interest', 'Saving early', 'Inflation', 'ISAs', 'Junior ISA', 'Lifetime ISA', 'Pensions', 'SIPP', 'Shares', 'Bonds', 'ETFs'], provider: { '@type': 'Organization', name: 'The Cross Community Network CIC', url: 'https://thecrossnetwork.co.uk/' } }],
   };
 }
