@@ -1,7 +1,7 @@
 # Graph Report - The-Cross-Network-website  (2026-12-20)
 
 ## Corpus Check
-- 167 files · ~312,790 words
+- 167 files · ~313,659 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 18 file(s) not represented in the graph (top: (none) 10, .overpass 3, .ipynb 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `00bbbcbc`
+- Built from commit: `334b1c7c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -131,9 +131,9 @@
   sidequest/playbooks/monthly-finance.md → sidequest/server/ledger.js
 - `Toolbox` --references--> `ledgerCsv()`  [INFERRED]
   sidequest/playbooks/monthly-finance.md → sidequest/server/ledger.js
-- `setup()` --calls--> `openLocal()`  [EXTRACTED]
-  sidequest/server/web-api.test.mjs → sidequest/server/d1-local.mjs
 - `handleAcc()` --calls--> `handleApi()`  [EXTRACTED]
+  sidequest/server/web-api.test.mjs → sidequest/server/web-api.js
+- `stripeCall()` --calls--> `handleApi()`  [EXTRACTED]
   sidequest/server/web-api.test.mjs → sidequest/server/web-api.js
 
 ## Import Cycles
@@ -500,15 +500,15 @@ Nodes (4): fitDesc(), head(), ld(), page()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Toolbox` connect `Magpye server: ledger.js + stripe.js` to `Magpye Map: business-onboarding.md + moderation.md`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+  _High betweenness centrality (0.028) - this node is a cross-community bridge._
 - **Should `Magpye marketing: week-2026-12-06/schedule.md` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
 - **Why does `Playbook: the monthly money report` connect `Magpye Map: business-onboarding.md + moderation.md` to `Magpye server: ledger.js + stripe.js`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
 - **Should `Magpye Map: start.js` be split into smaller, more focused modules?**
   _Cohesion score 0.07777777777777778 - nodes in this community are weakly interconnected._
 - **Why does `openLocal()` connect `TCCN website: check.mjs + node:http` to `Magpye server: ledger.js + stripe.js`, `Magpye server: web-api.js + web-api.test.mjs`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **Should `Magpye server: ledger.js + stripe.js` be split into smaller, more focused modules?**
   _Cohesion score 0.07801418439716312 - nodes in this community are weakly interconnected._
 - **Should `TCCN website: lib.mjs + build.mjs` be split into smaller, more focused modules?**

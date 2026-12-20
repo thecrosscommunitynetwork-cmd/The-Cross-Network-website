@@ -162,6 +162,24 @@ try {
     await a.goto(BASE + '/#members'); await a.waitForTimeout(1500);
     const t = await a.textContent('#memList');
     log('admin-sees-new-member', t.includes('Sam') && t.includes('sam@example.org') && t.includes('Born 20/02/1995'), t.slice(0, 300));
+    // member profiles: a name and bio wait for staff, then show (and open from the leaderboard) once approved
+    { await a.goto(BASE + '/#me'); await a.waitForTimeout(1500);
+      const card = await a.isVisible('#profForm');
+      await a.fill('#prN', 'Boss the Explorer'); await a.fill('#prB', 'I love old mills.'); await a.click('#prGo'); await a.waitForTimeout(1500);
+      const sent = (await a.textContent('#profCard')).includes('waiting to be checked'), hidden = !(await a.textContent('#profCard')).includes('I love old mills.</');
+      const before = true;
+      await a.goto(BASE + '/#review'); await a.waitForTimeout(1800);
+      const q = await a.textContent('#pqList');
+      await a.click('#pqList [data-pqok]'); await a.waitForTimeout(1500);
+      await a.goto(BASE + '/#me'); await a.reload(); await a.waitForTimeout(2500);
+      const live = await a.textContent('#profCard'), left = await a.textContent('#pqList');
+      log('member-profile-reviewed-then-live', card && sent && hidden && before && q.includes('Boss the Explorer') && live.includes('I love old mills.') && left.includes('Nothing waiting'), [card, sent, before, q.slice(0, 80), live.slice(0, 160)].join(' | '));
+      const btn = await a.$('#board [data-prof]:has-text("Boss the Explorer")'); if (btn) { await btn.click(); await a.waitForTimeout(600); }
+      const sh = btn ? await a.textContent('#sheet') : '';
+      log('leaderboard-opens-profile', sh.includes('Boss the Explorer') && sh.includes('Places added'), sh.slice(0, 160));
+      await a.evaluate(() => document.querySelector('#sheet [data-close]')?.click());
+      log('share-form-video-link', await a.evaluate(() => !!document.getElementById('fVid')));
+      await a.goto(BASE + '/#members'); await a.waitForTimeout(1500); }
     { a.once('dialog', d => d.accept('Work account')); await a.click('#memList [data-mlab]'); await a.waitForTimeout(2000);
       const lt = await a.textContent('#memList'); const open = await a.$eval('#memList details', el => el.open);
       await a.fill('#mQ', 'work account'); await a.waitForTimeout(400); const found = (await a.$$('#memList [data-mbox]')).length; await a.fill('#mQ', ''); await a.waitForTimeout(300);

@@ -103,6 +103,12 @@ test('access rules: own docs, admin-only docs and public docs', () => {
   assert.equal(allowed('board/u2', 'read', null), true);
   assert.equal(allowed('memb/u1', 'read', user), true);
   assert.equal(allowed('memb/u1', 'write', user), false);
+  // member profiles: a member can send their own for checking, but only staff can make it public
+  assert.equal(allowed('pq/u1', 'write', user), true);
+  assert.equal(allowed('pq/u2', 'write', user), false);
+  assert.equal(allowed('pq/u2', 'read', user), false);
+  assert.equal(allowed('pubp/u1', 'write', user), false);
+  assert.equal(allowed('pubp/u1', 'read', null), true);
   assert.equal(allowed('memb/u1', 'write', admin), true);
   assert.equal(allowed('flags/u2', 'read', user), false);
   assert.equal(allowed('staff/a1', 'write', admin), true);

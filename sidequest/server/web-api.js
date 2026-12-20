@@ -16,6 +16,7 @@ const RULES = {
   reviews: ['view', 'owner'], posts: ['view', 'owner'], jobs: ['view', 'admin'], places: ['view', 'admin'],
   pois: ['view', 'admin'], comps: ['view', 'admin'], content: ['view', 'admin'],
   board: ['view', 'owner'], 'board/{self}': ['view', 'interact'],
+  pq: ['admin', 'admin'], 'pq/{self}': ['interact', 'interact'], pubp: ['view', 'admin'], // member profiles: pq waits for staff, pubp is what everyone sees
   reacts: ['view', 'owner'], 'reacts/{self}': ['view', 'interact'],
   flags: ['admin', 'admin'], 'flags/{self}': ['interact', 'interact'], fres: ['admin', 'admin'],
   msgs: ['admin', 'admin'], 'msgs/{self}': ['interact', 'admin'],
