@@ -48,6 +48,7 @@ body.adm header{background:var(--ink);color:var(--bg);border-color:var(--ink)}bo
 .mdot{width:22px;height:22px;border-radius:6px;flex:none;display:inline-grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
 .mdot.red{background:#c62828}.mdot.orange{background:#ef6c00}.mdot.green{background:#2e7d32}
 .holdc{border:2px solid var(--line)}.holdc.on{border-color:#c62828;background:#fff4f2}.holdbtn{font-size:16px;padding:12px 18px}.holdc.on .holdbtn{background:#2e7d32;border-color:#2e7d32}.holdc:not(.on) .holdbtn{background:#c62828;border-color:#c62828}
+html.inapp a[href*="stripe.com"],html.inapp .no-app{display:none!important}
 #payCard .rcrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:8px 0;border-top:1px solid var(--line)}#payCard .rcode,.pjob .rcode{font:700 14px/1.4 ui-monospace,monospace;letter-spacing:1px;background:#fff4c2;color:#3a2e00;border-radius:6px;padding:2px 8px}
 .pjob{border:1px solid var(--line);border-left:6px solid #c62828;border-radius:12px;padding:10px 12px;margin:8px 0}.pjob.working{border-left-color:#ef6c00}.pjob.done{border-left-color:#2e7d32;opacity:.75}.pjob p{margin:2px 0}.pill.paidjob{background:#c62828;color:#fff}.fbi{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card,#fff)}.fbi.pub{border-left:6px solid #2e7d32}.fbi.hid{border-left:6px solid #9e9e9e}.fstars{color:#e0a100;letter-spacing:2px;font-size:17px}
 .mbox{border:1px solid var(--line);border-left:8px solid #2e7d32;border-radius:14px;margin:10px 0;background:var(--bg)}
@@ -1875,6 +1876,9 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-rwgo
 const safeUrl=u=>typeof u==='string'&&(u.startsWith('https://')||u.startsWith('/_blob/')||/^\/api\/file\/f[A-Za-z0-9]{10,20}$/.test(u)||u.startsWith('data:image/'))?u:'';
 const fmtM=m=>m<1000?Math.round(m)+' m':(m<10000?(m/1000).toFixed(1):Math.round(m/1000))+' km';
 const $=id=>document.getElementById(id);
+// Inside the iPhone/Android app (its browser adds "MagpyeMapApp" to the user agent): app stores don't allow
+// paying through the website, so payment buttons are hidden there. Memberships are managed on the website.
+const IN_APP=/MagpyeMapApp/.test(navigator.userAgent);if(IN_APP)document.documentElement.classList.add('inapp');
 const LS='wsq-map-v1';
 let S={team:'',stamps:{},me:null};
 try{Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}

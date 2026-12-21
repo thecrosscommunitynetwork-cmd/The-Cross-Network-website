@@ -667,11 +667,11 @@ for (const f of fs.readdirSync(path.join(ROOT, 'marketing/graphics/arc'))) fs.co
 // PNG icons, drawn with the browser that ships with Playwright
 const { chromium } = createRequire(import.meta.url)('playwright');
 const br = await chromium.launch(); const pg = await br.newPage();
-for (const [f, size, pad] of [['icon-192.png', 192, 0], ['icon-512.png', 512, 0], ['icon-512-maskable.png', 512, 0.12], ['apple-touch-icon.png', 180, 0.1]]) {
+for (const [f, size, pad] of [['icon-192.png', 192, 0], ['icon-512.png', 512, 0], ['icon-512-maskable.png', 512, 0.12], ['apple-touch-icon.png', 180, 0.1], ['app-icon-1024.png', 1024, 0.1]]) {
   await pg.setViewportSize({ width: size, height: size });
   const inner = Math.round(size * (1 - pad * 2));
   await pg.setContent(`<body style="margin:0;background:#b3261e;display:grid;place-items:center;height:${size}px">${LOGO.replace('width="28" height="28"', `width="${inner}" height="${inner}"`)}</body>`);
   await pg.screenshot({ path: path.join(OUT, f) });
 }
 await br.close();
-console.log(`Built ${Object.keys(files).length + 6} files for ${SITE} in ${path.relative(process.cwd(), OUT)}`);
+console.log(`Built ${Object.keys(files).length + 7} files for ${SITE} in ${path.relative(process.cwd(), OUT)}`);

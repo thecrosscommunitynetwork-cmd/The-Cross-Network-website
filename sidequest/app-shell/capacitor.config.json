@@ -1,0 +1,19 @@
+{
+  "appId": "uk.co.themagpyemap.app",
+  "appName": "Magpye Map",
+  "webDir": "www",
+  "appendUserAgent": "MagpyeMapApp/1.0",
+  "server": {
+    "url": "https://themagpyemap.co.uk",
+    "cleartext": false,
+    "errorPath": "offline.html"
+  },
+  "ios": {
+    "contentInset": "never",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#ffffff", "showSpinner": false },
+    "StatusBar": { "style": "DEFAULT", "overlaysWebView": true }
+  }
+}

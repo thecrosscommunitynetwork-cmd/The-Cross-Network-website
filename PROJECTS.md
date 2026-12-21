@@ -49,6 +49,7 @@ Last updated: 14 December 2026
   2. Then: wrap it as an App Store app. Swift Testing only matters if we write native Swift code.
   - Apple fee waiver (checked on Apple's page 20 Dec): needs a nonprofit, school or government body, not one person, and the app must not sell digital goods or services. Not checked: whether Apple counts a CIC as a nonprofit. Steve to ask Apple when enrolling as an organisation.
   - Paid memberships must stay on the website, not inside the app, or the waiver is lost.
+  - App shell built (21 Dec): `sidequest/app-shell` (Capacitor, opens themagpyemap.co.uk, payment buttons hidden in the app). Free GitHub Mac build: `.github/workflows/ios-app.yml` (unsigned). After Apple approves: signing + TestFlight, then **Apple Maps (MapKit JS)**, which Steve wants first; it needs the membership (free up to 250,000 map views a day).
   - 21 Dec: Steve now has a DUNS number for TCCN. Steve enrolled TCCN in the Apple Developer Program as an organisation (21 Dec). Fee waiver also requested. Waiting on Apple's reply to both; don't pay until they answer the waiver.
 - News feed: events, shout-outs and private feedback.
 - Site reviews: members rate 1 to 5 stars.

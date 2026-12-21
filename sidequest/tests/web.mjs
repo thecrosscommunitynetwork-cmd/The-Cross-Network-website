@@ -258,6 +258,13 @@ try {
       log('dashboard-lists-paid-job', pj.includes('PAID JOB') && pj.includes('PYE') && pj.includes('£34.99') && pj.includes('1 Pier St'), pj.slice(0, 200));
       const chk = async c => { await a.fill('#rcCode', c); await a.click('#rcCheck button'); await a.waitForTimeout(300); return a.textContent('#rcOut'); };
       const okC = await chk('mag-test-ab23'), badC = await chk('MAG-FAKE-ZZ99');
+      { const ua = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile MagpyeMapApp/1.0';
+        const ap = await noAsk(await (await b.newContext({ viewport: { width: 390, height: 844 }, userAgent: ua })).newPage());
+        await ap.goto(BASE + '/'); await ap.waitForTimeout(800);
+        const probe = p => p.evaluate(() => { const x = document.createElement('a'); x.href = 'https://buy.stripe.com/test_x'; x.textContent = 'Pay'; document.body.append(x);
+          const r = { inapp: document.documentElement.classList.contains('inapp'), shown: getComputedStyle(x).display !== 'none' }; x.remove(); return r; });
+        const inApp = await probe(ap), web = await probe(a);
+        log('in-app-hides-payment-links', inApp.inapp && !inApp.shown && !web.inapp && web.shown, JSON.stringify({ inApp, web })); await ap.close(); }
       log('payment-code-checker', pj.includes('MAG-TEST-AB23') && okC.startsWith('✅') && okC.includes('Sam Pye') && badC.startsWith('❌'), okC + ' | ' + badC);
       const light = () => a.$eval('#pjLight', el => el.className + ' ' + document.getElementById('pjKey').textContent);
       log('light-red-for-new-job', /\bred\b/.test(await light()) && (await light()).includes('1 new'), await light());

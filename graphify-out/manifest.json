@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1797883021.6654656,
-    "seen": 1797883425.361444,
-    "ast_hash": "4e96a3be5520be9d82be1901b052869d",
+    "mtime": 1797887220.3295462,
+    "seen": 1797887715.9097574,
+    "ast_hash": "aa59571226a4927d5b01c85594f86127",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1797805165.465249,
-    "seen": 1797805564.399732,
-    "ast_hash": "8850b9549a63436b61d6310f8e90cc95",
+    "mtime": 1797887306.4976346,
+    "seen": 1797887715.908687,
+    "ast_hash": "9a554de2070d39fd123efc5e989d37ac",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
@@ -1206,9 +1206,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1797883031.4111438,
-    "seen": 1797883425.3603818,
-    "ast_hash": "f595880ff328da7e2af2ab6f863fd487",
+    "mtime": 1797887229.2326846,
+    "seen": 1797887715.9088328,
+    "ast_hash": "665f42ef8c26d85d1077bd6d1c1b6397",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -3564,9 +3564,9 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1797883421.9945827,
-    "seen": 1797883425.3610063,
-    "ast_hash": "2accce58f8644f8e3085747f749ab830",
+    "mtime": 1797887708.543719,
+    "seen": 1797887715.9094102,
+    "ast_hash": "c5b1d60740bf83d30429e19783edde8f",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
@@ -4517,10 +4517,136 @@
     "ast_hash": "afe345e254bb3650fe5763af60470d55",
     "semantic_hash": ""
   },
+  ".github/workflows/ios-app.yml": {
+    "mtime": 1797887317.058622,
+    "seen": 1797887715.906598,
+    "ast_hash": "ec6580aa2c72a070e1bc55b0134cd45b",
+    "semantic_hash": ""
+  },
+  "sidequest/app-shell/capacitor.config.json": {
+    "mtime": 1797887250.9463391,
+    "seen": 1797887715.9066913,
+    "ast_hash": "e439ffb5372cf6c36fd157e92b2feed4",
+    "semantic_hash": ""
+  },
+  "sidequest/app-shell/ios/App/App/App.swift": {
+    "mtime": 1797009314.0,
+    "seen": 1797887715.906694,
+    "ast_hash": "e99f3dcfba887ff94ad989df60cbea60",
+    "semantic_hash": ""
+  },
+  "sidequest/app-shell/ios/App/App/AppDelegate.swift": {
+    "mtime": 1797009314.0,
+    "seen": 1797887715.9066954,
+    "ast_hash": "47f38d377f9978ecb81289232f790d87",
+    "semantic_hash": ""
+  },
+  "sidequest/app-shell/ios/App/App/Assets.xcassets/AppIcon.appiconset/Contents.json": {
+    "mtime": 1797009314.0,
+    "seen": 1797887715.9066973,
+    "ast_hash": "7453c3002126811a57c38b2740f990cf",
+    "semantic_hash": ""
+  },
+  "sidequest/app-shell/ios/App/App/Assets.xcassets/Contents.json": {
+    "mtime": 1797009314.0,
+    "seen": 1797887715.906698,
+    "ast_hash": "31cc68f34934a99c0b0c1bebde56309c",
+    "semantic_hash": ""
+  },
+  "sidequest/app-shell/ios/App/App/Assets.xcassets/Splash.imageset/Contents.json": {
+    "mtime": 1797009314.0,
+    "seen": 1797887715.9066992,
+    "ast_hash": "1162e1cddd7ea769bcacdd1aa7b4ac72",
+    "semantic_hash": ""
+  },
+  "sidequest/app-shell/ios/App/App/CapacitorView.swift": {
+    "mtime": 1797009314.0,
+    "seen": 1797887715.9067006,
+    "ast_hash": "6d4a5dc91fb3351370430619378d99c7",
+    "semantic_hash": ""
+  },
+  "sidequest/app-shell/ios/App/App/SceneDelegate.swift": {
+    "mtime": 1797009314.0,
+    "seen": 1797887715.9067018,
+    "ast_hash": "c2c33a38a897f07f41fc1ce308ea5f7e",
+    "semantic_hash": ""
+  },
+  "sidequest/app-shell/ios/App/CapApp-SPM/Package.swift": {
+    "mtime": 1797887284.2335136,
+    "seen": 1797887715.906703,
+    "ast_hash": "754d3514f4ccc635fea5561182e12353",
+    "semantic_hash": ""
+  },
+  "sidequest/app-shell/ios/App/CapApp-SPM/Sources/CapApp-SPM/CapApp-SPM.swift": {
+    "mtime": 1797009314.0,
+    "seen": 1797887715.9067042,
+    "ast_hash": "0d92cb44a62bc3f2d73464a2e4f9a890",
+    "semantic_hash": ""
+  },
+  "sidequest/app-shell/package.json": {
+    "mtime": 1797887241.929512,
+    "seen": 1797887715.9067054,
+    "ast_hash": "3d6019b2851421c11a99900110c55b62",
+    "semantic_hash": ""
+  },
+  "sidequest/app-shell/README.md": {
+    "mtime": 1797887324.973515,
+    "seen": 1797887715.9095778,
+    "ast_hash": "c160e62b65a892d9c205ef225332d4c1",
+    "semantic_hash": ""
+  },
+  "sidequest/app-shell/ios/App/CapApp-SPM/README.md": {
+    "mtime": 1797009314.0,
+    "seen": 1797887715.9095795,
+    "ast_hash": "d256f6b5922d4249607779141357d565",
+    "semantic_hash": ""
+  },
+  "sidequest/app-shell/www/index.html": {
+    "mtime": 1797887250.9483454,
+    "seen": 1797887715.909581,
+    "ast_hash": "d0118dbb5fd8d94bf7c213e94aace2bf",
+    "semantic_hash": ""
+  },
+  "sidequest/app-shell/www/offline.html": {
+    "mtime": 1797887250.9497852,
+    "seen": 1797887715.9095821,
+    "ast_hash": "e18363bbe4c58fe25996024e5c32443f",
+    "semantic_hash": ""
+  },
+  "sidequest/app-shell/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png": {
+    "mtime": 1797887307.6608255,
+    "seen": 1797887715.9113069,
+    "ast_hash": "b9af7670065dcd1ff4e5ff524454467b",
+    "semantic_hash": ""
+  },
+  "sidequest/app-shell/ios/App/App/Assets.xcassets/Splash.imageset/splash-2732x2732-1.png": {
+    "mtime": 1797009314.0,
+    "seen": 1797887715.9113088,
+    "ast_hash": "958532b95c3e7d4997327dc977b80600",
+    "semantic_hash": ""
+  },
+  "sidequest/app-shell/ios/App/App/Assets.xcassets/Splash.imageset/splash-2732x2732-2.png": {
+    "mtime": 1797009314.0,
+    "seen": 1797887715.9113102,
+    "ast_hash": "958532b95c3e7d4997327dc977b80600",
+    "semantic_hash": ""
+  },
+  "sidequest/app-shell/ios/App/App/Assets.xcassets/Splash.imageset/splash-2732x2732.png": {
+    "mtime": 1797009314.0,
+    "seen": 1797887715.9113111,
+    "ast_hash": "958532b95c3e7d4997327dc977b80600",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
     "mtime": 1796348216.9386766,
     "seen": 1796349035.9302285,
     "ast_hash": "9d9cb866fcd2076ed17afa82c9eaab54",
+    "semantic_hash": ""
+  },
+  "sidequest/app-shell/package-lock.json": {
+    "mtime": 1797887241.941512,
+    "seen": 1797887715.923201,
+    "ast_hash": "7f13aa16617d8f3acaee4af949f159f7",
     "semantic_hash": ""
   }
 }
