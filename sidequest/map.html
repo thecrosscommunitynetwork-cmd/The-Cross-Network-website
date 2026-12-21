@@ -296,6 +296,42 @@ body.adm .card.cfull{background:var(--bg)}
 .menu a{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-weight:700}
 .menu a span{font-weight:400;font-size:14px;color:var(--mut);display:block}
 .menu a svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.8}
+/* More page: colourful bento tiles (white text on deep colours, all at least 4.5:1) */
+#v-more .vt{font-size:clamp(30px,7vw,44px);background:linear-gradient(90deg,#b3261e,#ad1457,#4527a0,#0d47a1,#00695c);-webkit-background-clip:text;background-clip:text;color:transparent}
+#v-more .mlede{font-weight:600;margin:4px 0 0}
+#v-more .menu{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;grid-auto-flow:dense}
+#v-more .menu a{--c1:#b3261e;--c2:#d84315;position:relative;overflow:hidden;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;min-height:150px;padding:16px;border:0;border-radius:22px;color:#fff;background:linear-gradient(140deg,var(--c1) 0%,var(--c1) 45%,var(--c2) 140%);box-shadow:0 6px 0 rgba(0,0,0,.18),0 10px 22px rgba(0,0,0,.12);transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s;animation:mPop .5s cubic-bezier(.34,1.56,.64,1) both}
+#v-more .menu a::before{content:'';position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.14);right:-34px;top:-40px;animation:mFloat 6s ease-in-out infinite alternate;pointer-events:none}
+#v-more .menu a::after{content:'';position:absolute;width:56px;height:56px;border-radius:18px;background:rgba(255,255,255,.1);left:-14px;bottom:-18px;transform:rotate(25deg);pointer-events:none}
+#v-more .menu a div{position:relative;z-index:1;font-size:17px;line-height:1.25}
+#v-more .menu a span{color:rgba(255,255,255,.92);font-size:13.5px;margin-top:4px;line-height:1.35}
+#v-more .menu a svg{position:relative;z-index:1;width:46px;height:46px;padding:10px;border-radius:16px;background:rgba(255,255,255,.22);stroke:#fff;stroke-width:2;box-sizing:border-box;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+#v-more .menu a:hover,#v-more .menu a:focus-visible{transform:translateY(-4px) rotate(-1.2deg) scale(1.02);box-shadow:0 10px 0 rgba(0,0,0,.18),0 18px 30px rgba(0,0,0,.18)}
+#v-more .menu a:nth-child(even):hover,#v-more .menu a:nth-child(even):focus-visible{transform:translateY(-4px) rotate(1.2deg) scale(1.02)}
+#v-more .menu a:hover svg,#v-more .menu a:focus-visible svg{transform:rotate(-12deg) scale(1.12)}
+#v-more .menu a:active{transform:translateY(2px) scale(.98);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+#v-more .menu a:focus-visible{outline:4px solid #ffd166;outline-offset:3px}
+#v-more .menu a.big{grid-column:span 2;min-height:170px}
+#v-more .menu a.big div{font-size:21px}
+#v-more .menu a.lk{opacity:.72;filter:saturate(.6)}
+#v-more .menu .mtag{position:absolute;top:12px;right:12px;z-index:2;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#ffd166;color:#3b2500;padding:4px 9px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.2);animation:mWiggle 2.6s ease-in-out infinite}
+#v-more .menu a:nth-child(10n+1){--c1:#4527a0;--c2:#ad1457}
+#v-more .menu a:nth-child(10n+2){--c1:#ad1457;--c2:#e65100}
+#v-more .menu a:nth-child(10n+3){--c1:#6d4c41;--c2:#bf360c}
+#v-more .menu a:nth-child(10n+4){--c1:#0d47a1;--c2:#00838f}
+#v-more .menu a:nth-child(10n+5){--c1:#00695c;--c2:#2e7d32}
+#v-more .menu a:nth-child(10n+6){--c1:#b3261e;--c2:#ad1457}
+#v-more .menu a:nth-child(10n+7){--c1:#2e7d32;--c2:#00695c}
+#v-more .menu a:nth-child(10n+8){--c1:#bf360c;--c2:#b3261e}
+#v-more .menu a:nth-child(10n+9){--c1:#283593;--c2:#6a1b9a}
+#v-more .menu a:nth-child(10n){--c1:#6a1b9a;--c2:#283593}
+#v-more .menu a:nth-child(1){animation-delay:0ms}#v-more .menu a:nth-child(2){animation-delay:40ms}#v-more .menu a:nth-child(3){animation-delay:80ms}#v-more .menu a:nth-child(4){animation-delay:120ms}#v-more .menu a:nth-child(5){animation-delay:160ms}#v-more .menu a:nth-child(6){animation-delay:200ms}#v-more .menu a:nth-child(7){animation-delay:240ms}#v-more .menu a:nth-child(8){animation-delay:280ms}#v-more .menu a:nth-child(9){animation-delay:320ms}#v-more .menu a:nth-child(10){animation-delay:360ms}#v-more .menu a:nth-child(11){animation-delay:400ms}#v-more .menu a:nth-child(12){animation-delay:440ms}#v-more .menu a:nth-child(13){animation-delay:480ms}#v-more .menu a:nth-child(14){animation-delay:520ms}#v-more .menu a:nth-child(15){animation-delay:560ms}#v-more .menu a:nth-child(16){animation-delay:600ms}#v-more .menu a:nth-child(17){animation-delay:640ms}#v-more .menu a:nth-child(18){animation-delay:680ms}#v-more .menu a:nth-child(19){animation-delay:720ms}#v-more .menu a:nth-child(20){animation-delay:760ms}
+@keyframes mPop{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes mFloat{to{transform:translate(-14px,16px) scale(1.15)}}
+@keyframes mWiggle{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-8deg)}90%{transform:rotate(8deg)}95%{transform:rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){#v-more .menu a,#v-more .menu a::before,#v-more .menu .mtag{animation:none}#v-more .menu a,#v-more .menu a svg{transition:none}#v-more .menu a:hover,#v-more .menu a:focus-visible{transform:none}}
+@media (max-width:380px){#v-more .menu{grid-template-columns:1fr 1fr;gap:10px}#v-more .menu a{min-height:140px;padding:14px}}
+
 form.f{display:grid;gap:12px}
 label{font-weight:600;font-size:14px}
 .f label{display:grid;gap:5px}
@@ -524,17 +560,18 @@ body.guest #pts{display:none}
 
 <section id="v-more" class="view hide"><div class="page">
   <h2 class="vt">More</h2>
+  <p class="lede mlede">Everything else on the Magpye Map. Pick a tile and go exploring! ✨</p>
   <div class="menu">
-    <a href="#xplore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><div>Magpye Explorer 🔐<span>Coming soon: places near you, bucket list, day-out planner, weekly challenges and your explorer passport</span></div></a>
+    <a href="#xplore" class="big"><em class="mtag">New</em><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><div>Magpye Explorer 🔐<span>Coming soon: places near you, bucket list, day-out planner, weekly challenges and your explorer passport</span></div></a>
     <a href="#news"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7M7 17h4"/></svg><div>What's New (16+)<span>Posts, news and shout-outs from members</span></div></a>
-    <a href="#heritage"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg><div>Heritage<span>Stories, folklore and legends from around the borough</span></div></a>
-    <a href="#compete"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M9 17h6v4H9z"/></svg><div>Compete<span>Photo competitions, points and the leaderboard</span></div></a>
+    <a href="#heritage" class="big"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg><div>Heritage<span>Stories, folklore and legends from around the borough</span></div></a>
+    <a href="#compete" class="big"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M9 17h6v4H9z"/></svg><div>Compete<span>Photo competitions, points and the leaderboard</span></div></a>
     <a href="#services"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM9 7V5h6v2"/><circle cx="12" cy="13" r="3"/></svg><div>Services<span>Photography, drone work, workwear printing and apps. Get a quote</span></div></a>
     <a href="#contact"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><div>Message us<span>Ask a question, flag something or report a problem</span></div></a>
-    <a href="#whatson"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div>What's on<span>Events, markets and open days around Wigan</span></div></a>
+    <a href="#whatson" class="big"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div>What's on<span>Events, markets and open days around Wigan</span></div></a>
     <a href="#business"><svg viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v2a3 3 0 0 1-5.3 2 3 3 0 0 1-5.4 0A3 3 0 0 1 4 11zM5 13v7h14v-7M10 20v-4h4v4"/></svg><div>Local businesses<span>Places to eat, shop and stay, and how to list yours</span></div></a>
     <a href="#bizjoin"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M12 10v6M9 13h6"/></svg><div>Add your business<span>Your logo, website and description on the map, from £10 a month</span></div></a>
-    <a href="#me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><div>Your account<span>Membership, messages, your posts and the leaderboard</span></div></a>
+    <a href="#me" class="big"><em class="mtag">New</em><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><div>Your account<span>Membership, messages, your posts and the leaderboard</span></div></a>
     <a href="#review" id="revLink" class="hide"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><div>Review queue <b id="revN" class="dot" style="position:static">0</b><span>Approve or reject posts before they go public</span></div></a>
     <a href="#gallery"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><div>Photos<span>Every approved photo, memory and competition entry</span></div></a>
     <a href="#archives"><svg viewBox="0 0 24 24"><path d="M4 4h16v4H4zM5 8v12h14V8M10 12h4"/></svg><div>From the archives 🔒<span>Stories of Wigan and Leigh from the archives. For paying members</span></div></a>
