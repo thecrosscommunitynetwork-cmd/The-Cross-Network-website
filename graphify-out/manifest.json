@@ -1662,9 +1662,9 @@
     "semantic_hash": ""
   },
   "tccn/site/pages-services.mjs": {
-    "mtime": 1797841917.011348,
-    "seen": 1797841983.3303053,
-    "ast_hash": "ad7fca430e441eecdc6027db5238f0c2",
+    "mtime": 1797842105.4772036,
+    "seen": 1797842179.7817304,
+    "ast_hash": "1593580f0123fe5a43e1afa4ab25fb10",
     "semantic_hash": ""
   },
   "tccn/site/serve.mjs": {
