@@ -41,7 +41,8 @@ Last updated: 14 December 2026
   - Live: member profiles (name, 200-letter bio, photo for 16+) checked in Review before showing; tap a leaderboard name to see it; "Added by" on member places; YouTube link on member pins.
   - Live but locked 🔐 "Coming soon": More, then Magpye Explorer. Around me (5/10/25/50 miles + Surprise me), bucket list, visited, collections with sharing, day-out planner with Google directions and places along the way, weekly challenge (badge + 100 points), hidden gem of the week (staff can pick it and write the story), explorer passport.
   - To let people in: Admin, then promo codes, offer "Unlock Magpye Explorer", set "How many places" (e.g. 100). Or give one member access on the Members page.
-  - Next: Steve to choose a code and how many places; check the weekly challenges suit him.
+  - Early-access code MAGPYE27 is live for the first 50 members (21 Dec). Profile photos must be the member's own face; staff tick a box to confirm before approving.
+  - Next: check the weekly challenges suit Steve.
 ## Next ideas (not started)
 - **Magpye Map iPhone app, then Android (started planning 20 Dec 2026):**
   1. Done 20 Dec: the map was already installable (app manifest and icons). Added a "📱 iPhone and Android apps coming soon" card at the bottom of More, with home-screen steps and an install button on Android, plus a line in every page footer.
