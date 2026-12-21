@@ -283,3 +283,7 @@ dialog.join{position:fixed}
 .lead-f .tick{display:flex;gap:10px;align-items:flex-start;font-weight:500}.lead-f .tick input{margin-top:.3em;width:20px;height:20px;flex:none}
 .lead-f .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .lead-alt{margin-top:14px;text-align:center}
+
+.prices.p3{grid-template-columns:repeat(3,1fr)}@media (max-width:900px){.prices.p3{grid-template-columns:1fr}}
+.price .pl{margin:.6em 0 0;padding-left:1.1em}.price .pl li{margin:.25em 0}.price .mut,.mut{color:var(--mut);font-size:.9rem}
+.mt40{margin-top:40px}.mt28{margin-top:28px}.mt18{margin-top:18px}
