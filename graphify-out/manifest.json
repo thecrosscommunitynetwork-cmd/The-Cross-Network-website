@@ -1662,9 +1662,9 @@
     "semantic_hash": ""
   },
   "tccn/site/pages-services.mjs": {
-    "mtime": 1797842105.4772036,
-    "seen": 1797842179.7817304,
-    "ast_hash": "1593580f0123fe5a43e1afa4ab25fb10",
+    "mtime": 1797842790.1836178,
+    "seen": 1797842860.0205653,
+    "ast_hash": "073a89afb9ff237c8dbe6f7a776e17c8",
     "semantic_hash": ""
   },
   "tccn/site/serve.mjs": {
@@ -1674,9 +1674,9 @@
     "semantic_hash": ""
   },
   "tccn/site/style.css": {
-    "mtime": 1797841785.0968978,
-    "seen": 1797841859.8599577,
-    "ast_hash": "f8474c84b6982557549138f49ca29c39",
+    "mtime": 1797842790.1836178,
+    "seen": 1797842860.0206172,
+    "ast_hash": "975c5aa504e4dd51e2e446dab77b7ec1",
     "semantic_hash": ""
   },
   "tccn/README.md": {
@@ -4251,6 +4251,72 @@
     "mtime": 1797741425.3367963,
     "seen": 1797742008.0689416,
     "ast_hash": "c8309b66aed4a5a05497dcf5082648c1",
+    "semantic_hash": ""
+  },
+  "prospects/demo-shop/index.html": {
+    "mtime": 1797842736.2702923,
+    "seen": 1797842860.0207183,
+    "ast_hash": "703eb115a99f81f8b05aedf360002533",
+    "semantic_hash": ""
+  },
+  "prospects/gidlow-plaice/index.html": {
+    "mtime": 1797842386.253611,
+    "seen": 1797842860.0207212,
+    "ast_hash": "752ff12bb8f20d8a4eb0cdc20ae73659",
+    "semantic_hash": ""
+  },
+  "prospects/poets-corner/index.html": {
+    "mtime": 1797842516.987278,
+    "seen": 1797842860.0207407,
+    "ast_hash": "b459506a3b33e1c1d258ae95147c7677",
+    "semantic_hash": ""
+  },
+  "prospects/demo-shop/basket-desktop.png": {
+    "mtime": 1797842737.6934783,
+    "seen": 1797842860.0220327,
+    "ast_hash": "f5dbb73f433c42feee951a8d0ba7da10",
+    "semantic_hash": ""
+  },
+  "prospects/demo-shop/basket-phone.png": {
+    "mtime": 1797842737.0454783,
+    "seen": 1797842860.0220342,
+    "ast_hash": "aa33aea4f19ae7b3c3e1be1685036778",
+    "semantic_hash": ""
+  },
+  "prospects/demo-shop/preview-desktop.png": {
+    "mtime": 1797842737.6014783,
+    "seen": 1797842860.022036,
+    "ast_hash": "c9135d62d118856d240e98ca734c5c2f",
+    "semantic_hash": ""
+  },
+  "prospects/demo-shop/preview-phone.png": {
+    "mtime": 1797842736.9974785,
+    "seen": 1797842860.022038,
+    "ast_hash": "9d1e8902211149fb11ab4f1385f9b657",
+    "semantic_hash": ""
+  },
+  "prospects/gidlow-plaice/preview-desktop.png": {
+    "mtime": 1797842387.1174657,
+    "seen": 1797842860.022039,
+    "ast_hash": "1d9b4c0bc952b69161373a0105f7e84a",
+    "semantic_hash": ""
+  },
+  "prospects/gidlow-plaice/preview-phone.png": {
+    "mtime": 1797842386.809466,
+    "seen": 1797842860.0220406,
+    "ast_hash": "f60748db96398539bda9829b3efaa4fc",
+    "semantic_hash": ""
+  },
+  "prospects/poets-corner/preview-desktop.png": {
+    "mtime": 1797842520.2334707,
+    "seen": 1797842860.0220795,
+    "ast_hash": "2b298fc628317b80403af71f47cfe330",
+    "semantic_hash": ""
+  },
+  "prospects/poets-corner/preview-phone.png": {
+    "mtime": 1797842520.0182457,
+    "seen": 1797842860.0220807,
+    "ast_hash": "e47cc4fc3f7fe64fd581b9c8f8862024",
     "semantic_hash": ""
   },
   "package-lock.json": {

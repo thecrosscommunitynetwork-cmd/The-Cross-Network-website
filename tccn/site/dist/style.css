@@ -304,3 +304,4 @@ dialog.join{position:fixed}
 .terms{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 22px}.terms summary{cursor:pointer;font-weight:700;color:var(--ink)}.terms h3{margin-top:1em}.terms p{color:var(--text)}
 .steps:has(li:nth-child(5)){grid-template-columns:repeat(5,1fr)}@media (max-width:900px){.steps:has(li:nth-child(5)){grid-template-columns:1fr 1fr}}@media (max-width:560px){.steps:has(li:nth-child(5)){grid-template-columns:1fr}}
 .plan .amt2{margin:-.4em 0 .2em;color:var(--mut)}.plan .amt2 b{font-size:1.4rem;color:var(--ember)}.terms .pl{padding-left:1.2em;margin:.8em 0 0}.terms .pl li{margin:.35em 0}
+.demo-card{padding:34px 30px}.demo-card h2{margin-top:0}
