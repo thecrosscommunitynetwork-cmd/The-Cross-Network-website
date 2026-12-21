@@ -5,3 +5,6 @@ sidequest/site/check-app.png
 sidequest/site/_worker.js
 graphify-out/cache/hook_sessions/
 sidequest/marketing/member-photos.json
+
+# Private lead lists (business contact details) - never commit
+prospects/private/
