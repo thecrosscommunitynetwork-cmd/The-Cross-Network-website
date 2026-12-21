@@ -49,7 +49,7 @@ Last updated: 14 December 2026
   2. Then: wrap it as an App Store app. Swift Testing only matters if we write native Swift code.
   - Apple fee waiver (checked on Apple's page 20 Dec): needs a nonprofit, school or government body, not one person, and the app must not sell digital goods or services. Not checked: whether Apple counts a CIC as a nonprofit. Steve to ask Apple when enrolling as an organisation.
   - Paid memberships must stay on the website, not inside the app, or the waiver is lost.
-  - 21 Dec: Steve now has a DUNS number for TCCN. Next: enrol in the Apple Developer Program as an organisation, then ask Apple about the fee waiver.
+  - 21 Dec: Steve now has a DUNS number for TCCN. Steve enrolled TCCN in the Apple Developer Program as an organisation (21 Dec). Waiting on Apple to check the details. Then, before paying, ask for the fee waiver.
 - News feed: events, shout-outs and private feedback.
 - Site reviews: members rate 1 to 5 stars.
 - Optional mobile number (WhatsApp) at sign-up.
