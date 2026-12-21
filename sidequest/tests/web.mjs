@@ -249,13 +249,16 @@ try {
       log('invite-accept-in-browser-signs-in', meJ.signedIn === true && meJ.email === 'ivy2@example.org', g.url() + ' ' + JSON.stringify(meJ).slice(0, 120)); await g.close(); }
     // a paid job from TheCrossNetwork site: red marker on the member, the job on the dashboard, then HOLD
     { const sam = await env.DB.prepare("SELECT id FROM users WHERE email='sam@example.org'").first();
-      await env.DB.prepare("INSERT INTO docs(path,coll,data,t) VALUES('pjob/cs_test_1','pjob',?1,?2)").bind(JSON.stringify({ status: 'paid', item: 'Surname certificate', surname: 'PYE', pence: 3499, cur: 'gbp', name: 'Sam Pye', email: 'sam@example.org', addr: '1 Pier St, Wigan', fields: [], uid: sam.id, sess: 'cs_test_1', t: Date.now() }), Date.now()).run();
+      await env.DB.prepare("INSERT INTO docs(path,coll,data,t) VALUES('pjob/cs_test_1','pjob',?1,?2)").bind(JSON.stringify({ status: 'paid', item: 'Surname certificate', surname: 'PYE', pence: 3499, cur: 'gbp', name: 'Sam Pye', email: 'sam@example.org', addr: '1 Pier St, Wigan', fields: [], uid: sam.id, sess: 'cs_test_1', code: 'MAG-TEST-AB23', t: Date.now() }), Date.now()).run();
       await a.reload(); await a.waitForTimeout(1800);
       const box = await a.$eval('[data-mbox="' + sam.id + '"]', el => ({ red: el.classList.contains('red'), t: el.textContent }));
       log('paid-job-red-marker-on-member', box.red && box.t.includes('PAID JOB: Surname certificate (PYE)'), box.t.slice(0, 160));
       await a.goto(BASE + '/#admin'); await a.waitForTimeout(1000);
       const pj = await a.textContent('#pjList');
       log('dashboard-lists-paid-job', pj.includes('PAID JOB') && pj.includes('PYE') && pj.includes('£34.99') && pj.includes('1 Pier St'), pj.slice(0, 200));
+      const chk = async c => { await a.fill('#rcCode', c); await a.click('#rcCheck button'); await a.waitForTimeout(300); return a.textContent('#rcOut'); };
+      const okC = await chk('mag-test-ab23'), badC = await chk('MAG-FAKE-ZZ99');
+      log('payment-code-checker', pj.includes('MAG-TEST-AB23') && okC.startsWith('✅') && okC.includes('Sam Pye') && badC.startsWith('❌'), okC + ' | ' + badC);
       const light = () => a.$eval('#pjLight', el => el.className + ' ' + document.getElementById('pjKey').textContent);
       log('light-red-for-new-job', /\bred\b/.test(await light()) && (await light()).includes('1 new'), await light());
       await a.click('[data-pjset="cs_test_1"][data-v="working"]'); await a.waitForTimeout(800);

@@ -395,6 +395,33 @@ test('a paid pass unlocks once, and never for less than its price', async () => 
   assert.ok((await call('GET', '/api/sync?since=0', { cookie: c })).j.docs.some(d => d.p === 'pown/' + me));
 });
 
+test('every confirmed payment gets a code in the member\'s history and the payment log', async () => {
+  const { env, call, signIn } = setup();
+  env.STRIPE_WEBHOOK_SECRET = 'whsec_test';
+  const c = await signIn('buyer@example.org'), me = (await call('GET', '/api/me', { cookie: c })).j.id;
+  await put(env, 'passes/pits', { name: 'Pit Heritage Trail', pence: 300, stops: ['astley'] });
+  await stripeCall(env, paid('evt_r1', me + '.p.pits', 300));
+  const jr = await stripeCall(env, paid('evt_r2', 'jcert-pye-m1abc', 3499, { customer_details: { email: 'Buyer@example.org' } }));
+  assert.equal(jr.j.result, 'paid job cs_evt_r2');
+  const list = (await doc(env, 'rcpt/' + me)).list;
+  assert.equal(list.length, 2);
+  for (const x of list) assert.match(x.code, /^MAG-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/);
+  assert.notEqual(list[0].code, list[1].code);
+  assert.deepEqual(list.map(x => x.item), ['Surname certificate', 'Explorer pass']);
+  // the same code is on the paid job and in the payment log, so staff can check it
+  assert.equal((await doc(env, 'pjob/cs_evt_r2')).code, list[0].code);
+  assert.equal((await doc(env, 'payev/evt_r2')).code, list[0].code);
+  // a failed payment gets no code
+  await stripeCall(env, paid('evt_r3', me + '.p.pits', 100));
+  assert.equal((await doc(env, 'payev/evt_r3')).code, '');
+  assert.equal((await doc(env, 'rcpt/' + me)).list.length, 2);
+  // members can read their own history but can't write a code into it
+  assert.ok((await call('GET', '/api/sync?since=0', { cookie: c })).j.docs.some(d => d.p === 'rcpt/' + me));
+  assert.equal((await call('PUT', '/api/doc', { cookie: c, body: { p: 'rcpt/' + me, d: { list: [{ code: 'MAG-FAKE-FAKE' }] } } })).status, 403);
+  const other = await signIn('nosy@example.org');
+  assert.ok(!(await call('GET', '/api/sync?since=0', { cookie: other })).j.docs.some(d => d.p === 'rcpt/' + me));
+});
+
 test('a paid listing goes live, and monthly renewals extend it', async () => {
   const { env } = setup();
   env.STRIPE_WEBHOOK_SECRET = 'whsec_test';

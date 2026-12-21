@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1797437593.767304,
-    "seen": 1797437956.1513581,
-    "ast_hash": "98827ffc925dcbe01eca5e9e88104a15",
+    "mtime": 1797844405.6594517,
+    "seen": 1797844631.8319383,
+    "ast_hash": "8d1cb4a647b2de14148cf31e8d035e9a",
     "semantic_hash": ""
   },
   "docs/best-websites-for-programmers/README.md": {
@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1797820125.5172448,
-    "seen": 1797820539.5947485,
-    "ast_hash": "5fe15f1965fb688a349174d69e5edd30",
+    "mtime": 1797871215.1283865,
+    "seen": 1797871604.1271067,
+    "ast_hash": "2b10f950cee10a4de45a9282274ff76a",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -4317,6 +4317,204 @@
     "mtime": 1797842520.0182457,
     "seen": 1797842860.0220807,
     "ast_hash": "e47cc4fc3f7fe64fd581b9c8f8862024",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/.hyperframes/artifacts/checks/9e6e5d1c-83f4-404a-8cc2-f839a039e7b7.json": {
+    "mtime": 1797844547.053592,
+    "seen": 1797844631.8304324,
+    "ast_hash": "3171b31295487d462c185f83cc749e88",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/.hyperframes/artifacts/checks/d2c8934d-1355-4055-92aa-5cd0d6f63dbd.json": {
+    "mtime": 1797844452.4655886,
+    "seen": 1797844631.8304343,
+    "ast_hash": "62b0d667cad947759813b5c45b55594b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/.hyperframes/artifacts/snapshots/300587f9-72d0-4355-a407-32282b43dd28/.capture-owner.json": {
+    "mtime": 1797844468.9630969,
+    "seen": 1797844631.8304355,
+    "ast_hash": "e559b38a03b8f6c815f65ff883aa3394",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/.hyperframes/artifacts/snapshots/331e3283-7c66-4791-bdee-004dc036dc3a/.capture-owner.json": {
+    "mtime": 1797844531.3305125,
+    "seen": 1797844631.8304372,
+    "ast_hash": "268cda82ac8ef2d9b80ac8530e084179",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/.hyperframes/artifacts/snapshots/819dbd71-d36b-41f0-9e92-072a99df855d/.capture-owner.json": {
+    "mtime": 1797844550.325807,
+    "seen": 1797844631.8304381,
+    "ast_hash": "247fccea64c2064177629cffef582e55",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/.hyperframes/cache/check.json": {
+    "mtime": 1797844547.073592,
+    "seen": 1797844631.8304393,
+    "ast_hash": "7b1e72a98a9111a211f443c9cae6abda",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/.hyperframes/render-outputs.json": {
+    "mtime": 1797844558.4695923,
+    "seen": 1797844631.8304408,
+    "ast_hash": "46e3849506e34b8bce3a307731f17072",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/.hyperframes/video-state.json": {
+    "mtime": 1797844617.6409142,
+    "seen": 1797844631.830442,
+    "ast_hash": "55ed6edced6d773a1905657cd03d6340",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/hyperframes.json": {
+    "mtime": 1797844368.4415855,
+    "seen": 1797844631.8304434,
+    "ast_hash": "7b33c6cb9ecfe380a4657c509ff8af33",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/meta.json": {
+    "mtime": 1797844368.437444,
+    "seen": 1797844631.8304446,
+    "ast_hash": "4c290b55765a424787a6558e5e80eb74",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/package.json": {
+    "mtime": 1797844368.4415855,
+    "seen": 1797844631.8304458,
+    "ast_hash": "38a87c657b837d3bcfd6cf777b52029e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/AGENTS.md": {
+    "mtime": 1797844368.4415855,
+    "seen": 1797844631.8323689,
+    "ast_hash": "c66d6e26aab72769b62e2ceceee3cb33",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/CLAUDE.md": {
+    "mtime": 1797844368.4436784,
+    "seen": 1797844631.8323703,
+    "ast_hash": "0ec547272a7c38a70d23d590c2e09740",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/compositions/cta.html": {
+    "mtime": 1797844541.6443481,
+    "seen": 1797844631.8323712,
+    "ast_hash": "12d0b1615d18380298e7a576819986e2",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/compositions/hook.html": {
+    "mtime": 1797844459.4074855,
+    "seen": 1797844631.8323722,
+    "ast_hash": "a1c1d8c51e2d5403f3ad062694cb238b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/compositions/pins.html": {
+    "mtime": 1797844432.4495878,
+    "seen": 1797844631.8323736,
+    "ast_hash": "d235729d092b145a1c3fe49f295f1ca0",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/index.html": {
+    "mtime": 1797844509.2836514,
+    "seen": 1797844631.8323746,
+    "ast_hash": "bd8998e1f727ddb38ff4ef711b5840e3",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/.hyperframes/artifacts/snapshots/300587f9-72d0-4355-a407-32282b43dd28/contact-sheet.jpg": {
+    "mtime": 1797844468.961589,
+    "seen": 1797844631.8344543,
+    "ast_hash": "d9dcd70ff5c262a82129b3d1c2b214e4",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/.hyperframes/artifacts/snapshots/331e3283-7c66-4791-bdee-004dc036dc3a/contact-sheet.jpg": {
+    "mtime": 1797844531.3295915,
+    "seen": 1797844631.8344557,
+    "ast_hash": "1609cadc064474b3db562eb04520715a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/.hyperframes/artifacts/snapshots/819dbd71-d36b-41f0-9e92-072a99df855d/contact-sheet.jpg": {
+    "mtime": 1797844550.321592,
+    "seen": 1797844631.8344574,
+    "ast_hash": "31d336903b519ef88b1a72613063b4a2",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/.hyperframes/artifacts/snapshots/819dbd71-d36b-41f0-9e92-072a99df855d/frame-00-at-19.5s.png": {
+    "mtime": 1797844549.453592,
+    "seen": 1797844631.8344588,
+    "ast_hash": "4b37885150d8edf2aea576d0ec1a8ebc",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/.hyperframes/artifacts/snapshots/819dbd71-d36b-41f0-9e92-072a99df855d/frame-01-at-22s.png": {
+    "mtime": 1797844549.773592,
+    "seen": 1797844631.8344607,
+    "ast_hash": "d839ce93fd65bd75fc72a2797e9a715d",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/.hyperframes/artifacts/snapshots/819dbd71-d36b-41f0-9e92-072a99df855d/frame-02-at-25.75s.png": {
+    "mtime": 1797844550.0535922,
+    "seen": 1797844631.8344617,
+    "ast_hash": "443f9a9f3829952515f7a6f6563d2cee",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/assets/vo/v1.wav": {
+    "mtime": 1797844493.76159,
+    "seen": 1797844631.8427022,
+    "ast_hash": "731d7f1b5303828ade05c95585c0f084",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/assets/vo/v10.wav": {
+    "mtime": 1797844500.8655903,
+    "seen": 1797844631.8427036,
+    "ast_hash": "0d41c6af8ed580ba2b8c1dd858f0d37f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/assets/vo/v2.wav": {
+    "mtime": 1797844494.56959,
+    "seen": 1797844631.8427045,
+    "ast_hash": "e98c90350f9a90faebe4d9783e57ab2e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/assets/vo/v3.wav": {
+    "mtime": 1797844495.47759,
+    "seen": 1797844631.842706,
+    "ast_hash": "aad105d99fdc9dd15774c8fd875518ed",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/assets/vo/v4.wav": {
+    "mtime": 1797844496.14159,
+    "seen": 1797844631.8427072,
+    "ast_hash": "f928b7d2487f2183a11562024077346a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/assets/vo/v5.wav": {
+    "mtime": 1797844496.7775903,
+    "seen": 1797844631.842708,
+    "ast_hash": "6eafea1c8ff9e10ec0517aa78ba899b7",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/assets/vo/v6.wav": {
+    "mtime": 1797844497.4695902,
+    "seen": 1797844631.8427093,
+    "ast_hash": "c60d60bfb8326c90e33657f3507e92de",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/assets/vo/v7.wav": {
+    "mtime": 1797844498.2015903,
+    "seen": 1797844631.8427103,
+    "ast_hash": "127b785310370e0db9fc32982f319e4d",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/assets/vo/v8.wav": {
+    "mtime": 1797844499.0055902,
+    "seen": 1797844631.842711,
+    "ast_hash": "aaf9f6b71c3feefca7421e8485b59a70",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/magpye-promo/assets/vo/v9.wav": {
+    "mtime": 1797844499.8495903,
+    "seen": 1797844631.8427126,
+    "ast_hash": "afe345e254bb3650fe5763af60470d55",
     "semantic_hash": ""
   },
   "package-lock.json": {

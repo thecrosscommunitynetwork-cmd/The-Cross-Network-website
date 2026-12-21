@@ -35,7 +35,8 @@ const RULES = {
   rewards: ['view', 'admin'], redeem: ['admin', 'admin'], 'redeem/{self}': ['interact', 'interact'],
   rstat: ['view', 'admin'], prof: ['owner', 'owner'], 'prof/{self}': ['interact', 'interact'],
   mem: ['admin', 'admin'], 'mem/{self}': ['interact', 'interact'],
-  passes: ['view', 'admin'], pown: ['admin', 'admin'], 'pown/{self}': ['interact', 'admin'], payev: ['owner', 'owner'],
+  passes: ['view', 'admin'], pown: ['admin', 'admin'], 'pown/{self}': ['interact', 'admin'],
+  rcpt: ['admin', 'admin'], 'rcpt/{self}': ['interact', 'admin'], // payment codes: written only by the Stripe webhook, members read their own payev: ['owner', 'owner'],
   // news feed: a 16+ zone. People post and comment through /api/news/*, which checks age, author and limits.
   // Posts from members who aren't trusted yet wait in newsq/<member> until an admin approves them.
   news: ['adult', 'admin'], ncom: ['adult', 'admin'], newsq: ['admin', 'admin'], 'newsq/{self}': ['interact', 'admin'],
@@ -1458,6 +1459,31 @@ async function inviteAccept(req, env, url) {
   await putDoc(env, 'minv/' + id, JSON.stringify({ ...inv, status: 'accepted', tokH: '', uid: u.id, acceptedAt: now }), false, u.id);
   return new Response(null, { status: 303, headers: { location: '/#me', 'cache-control': 'no-store', 'set-cookie': cookie } });
 }
+// ---------- payment codes ----------
+// Every payment Stripe confirms (signature checked above) gets a code like MAG-7KQ2-XP4M.
+// It goes in the member's payment history (rcpt/<uid>) and the payment log, so staff can check a code is real.
+const RCPT_ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', RCPT_MAX = 200;
+function receiptCode() {
+  const b = crypto.getRandomValues(new Uint8Array(8));
+  const s = Array.from(b, x => RCPT_ABC[x % RCPT_ABC.length]).join('');
+  return 'MAG-' + s.slice(0, 4) + '-' + s.slice(4);
+}
+async function addReceipt(env, uid, r) {
+  const code = receiptCode();
+  if (!uid) return code;
+  const doc = (await readDoc(env, 'rcpt/' + uid)) || {}, list = Array.isArray(doc.list) ? doc.list : [];
+  const same = list.find(x => x && x.sess && x.sess === r.sess);
+  if (same) return same.code;
+  await putDoc(env, 'rcpt/' + uid, JSON.stringify({ list: [{ code, ...r, t: Date.now() }, ...list].slice(0, RCPT_MAX) }), false, 'stripe');
+  return code;
+}
+const PAID_OK = /^(pass |paid job |listing )/;
+async function payerUid(env, o, pm) {
+  if (pm) return pm[1];
+  const email = str(o.customer_details?.email || o.customer_email, 200).toLowerCase();
+  const u = email ? await env.DB.prepare('SELECT id FROM users WHERE lower(email)=?1').bind(email).first() : null;
+  return u ? u.id : '';
+}
 const PASS_REF = /^(u[A-Za-z0-9]{4,40})\.p\.([A-Za-z0-9_-]{1,60})$/, BIZ_REF = /^b[A-Za-z0-9_.-]{1,99}$/, SUB_RE = /^sub_[A-Za-z0-9]{4,100}$/;
 async function stripeWebhook(req, env) {
   const raw = await req.text();
@@ -1474,16 +1500,26 @@ async function stripeWebhook(req, env) {
     // newer Stripe API versions move an invoice's subscription under parent.subscription_details
     const subId = String(o.subscription?.id || o.subscription || o.parent?.subscription_details?.subscription || '');
     const sub = SUB_RE.test(subId) ? subId : '';
-    let result = 'ignored';
+    let result = 'ignored', code = '';
     if (ev.type === 'checkout.session.completed' && o.payment_status === 'paid') {
       const ref = String(o.client_reference_id || ''), pence = +o.amount_total || 0, pm = PASS_REF.exec(ref);
       result = pm ? await payPass(env, pm[1], pm[2], pence, String(o.id || '').slice(0, 100)) : BIZ_REF.test(ref) ? await payBiz(env, ref, pence, sub)
         : JOB_REF.test(ref) || (!ref && o.payment_link) ? await payJob(env, o, ref) : 'no reference';
+      if (PAID_OK.test(result)) {
+        const sess = str(o.id, 100), jm = JOB_REF.exec(ref) || [];
+        const item = pm ? 'Explorer pass' : BIZ_REF.test(ref) ? 'Business listing' : JOB_KINDS[jm[1]] || 'TheCrossNetwork payment';
+        code = await addReceipt(env, await payerUid(env, o, pm), { item, pence, cur: str(o.currency || 'gbp', 3), sess });
+        if (result.startsWith('paid job ')) {
+          const j = await readDoc(env, 'pjob/' + sess);
+          if (j) await putDoc(env, 'pjob/' + sess, JSON.stringify({ ...j, code }), false, 'stripe');
+        }
+      }
     } else if (ev.type === 'invoice.paid' && o.billing_reason === 'subscription_cycle' && sub) {
       const row = await env.DB.prepare("SELECT path FROM docs WHERE coll='biz' AND del=0 AND json_extract(data,'$.sub')=?1").bind(sub).first();
       result = row ? await payBiz(env, row.path.slice(4), +o.amount_paid || 0, sub) : 'no listing for subscription';
+      if (PAID_OK.test(result)) code = await addReceipt(env, await payerUid(env, o, null), { item: 'Business listing renewal', pence: +o.amount_paid || 0, cur: str(o.currency || 'gbp', 3), sess: str(o.id, 100) });
     }
-    await putDoc(env, logPath, JSON.stringify({ type: String(ev.type).slice(0, 60), result, pence: +(o.amount_total ?? o.amount_paid) || 0, t: Date.now() }), false, 'stripe');
+    await putDoc(env, logPath, JSON.stringify({ type: String(ev.type).slice(0, 60), result, code, pence: +(o.amount_total ?? o.amount_paid) || 0, t: Date.now() }), false, 'stripe');
     return json({ ok: true, result });
   } catch (e) {
     await env.DB.prepare('DELETE FROM docs WHERE path=?1').bind(logPath).run();
