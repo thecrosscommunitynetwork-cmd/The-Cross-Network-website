@@ -1620,9 +1620,9 @@
     "semantic_hash": ""
   },
   "tccn/content/faqs.json": {
-    "mtime": 1796685519.4840405,
-    "seen": 1796686403.275164,
-    "ast_hash": "d0a51f6bca817f87e19a27f07ca14579",
+    "mtime": 1797841269.2073946,
+    "seen": 1797841346.8880641,
+    "ast_hash": "3c1b4da53a6f9187461eb7c1248aa0f1",
     "semantic_hash": ""
   },
   "tccn/site/app.js": {
@@ -1662,9 +1662,9 @@
     "semantic_hash": ""
   },
   "tccn/site/pages-services.mjs": {
-    "mtime": 1797821610.549775,
-    "seen": 1797821672.6107929,
-    "ast_hash": "85e21567b9ae4ff0b69ea005874a8a06",
+    "mtime": 1797841259.5872808,
+    "seen": 1797841346.8882601,
+    "ast_hash": "ea56760ee420aa0ff09c21895d8cb16f",
     "semantic_hash": ""
   },
   "tccn/site/serve.mjs": {
@@ -1674,9 +1674,9 @@
     "semantic_hash": ""
   },
   "tccn/site/style.css": {
-    "mtime": 1797821610.5503194,
-    "seen": 1797821672.610848,
-    "ast_hash": "d6597697f9e3da1665fc2b275ab1d37d",
+    "mtime": 1797841259.5878253,
+    "seen": 1797841346.8883083,
+    "ast_hash": "ebfeec79f6373aa7b9b5404ae2adfd43",
     "semantic_hash": ""
   },
   "tccn/README.md": {
