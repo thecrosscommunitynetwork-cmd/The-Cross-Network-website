@@ -1620,9 +1620,9 @@
     "semantic_hash": ""
   },
   "tccn/content/faqs.json": {
-    "mtime": 1797841269.2073946,
-    "seen": 1797841346.8880641,
-    "ast_hash": "3c1b4da53a6f9187461eb7c1248aa0f1",
+    "mtime": 1797841917.0132225,
+    "seen": 1797841983.330016,
+    "ast_hash": "b6ac13c5f5ba197343383945a09fd6cf",
     "semantic_hash": ""
   },
   "tccn/site/app.js": {
@@ -1662,9 +1662,9 @@
     "semantic_hash": ""
   },
   "tccn/site/pages-services.mjs": {
-    "mtime": 1797841785.0968978,
-    "seen": 1797841859.8598845,
-    "ast_hash": "a3515c788ca328e540a2f0c22ebe283b",
+    "mtime": 1797841917.011348,
+    "seen": 1797841983.3303053,
+    "ast_hash": "ad7fca430e441eecdc6027db5238f0c2",
     "semantic_hash": ""
   },
   "tccn/site/serve.mjs": {
