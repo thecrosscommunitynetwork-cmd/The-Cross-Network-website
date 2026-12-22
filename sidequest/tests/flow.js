@@ -289,6 +289,11 @@ delete STORE['staff/mod1'];
 await as(false,'visitor3');await go('me');await p.waitForTimeout(300);log('askremove-available',!!(await p.$('[data-askremove]')),'');
 await go('map');await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(300);log('commons-visitor-sees-shown',(await p.$$('#sheet .cm')).length===2&&!(await p.$('#sheet [data-cmset]')),'');
 log('place-link-shown',!!(await p.$('#sheet a[href="https://example.org/pier-history"]'))&&!(await p.$('#sheet [data-pcard]')),'');
+log('place-share-buttons',!!(await p.$('#sheet .share a[href*="facebook.com/sharer"][href*="themagpyemap.co.uk%2Fplaces%2F"]')),'');
+await p.keyboard.press('Escape');await go('map');await p.click('#findChip');await p.fill('#mfQ','Leigh');await p.waitForTimeout(150);const ft=await p.textContent('#mfRes');await p.click('#mfRes [data-findtown="Leigh"]');await p.waitForTimeout(200);
+log('map-find-town',ft.includes('Leigh')&&(await p.isHidden('#findPanel')),ft.slice(0,80));
+await p.click('#findChip');await p.fill('#mfQ','pier');await p.waitForTimeout(150);await p.click('#mfRes [data-findplace]');await p.waitForTimeout(300);log('map-find-place',(await p.isVisible('#sheet'))&&(await p.textContent('#sheet')).toLowerCase().includes('pier'),'');
+await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(300);
 await p.click('#sheet [data-vlink]');await p.waitForTimeout(200);await p.fill('#vlU','https://youtu.be/HuDkEFwo0aY');await p.fill('#vlName','Visitor Three');await p.fill('#vlE','v3@example.org');await p.check('#vlOk');await p.$eval('#vlF',f=>f.requestSubmit());
 for(let i=0;i<20&&!(STORE['inbox/visitor3']?.subs||[]).some(x=>x.kind==='vlink');i++)await p.waitForTimeout(100);
 log('member-sends-video',(STORE['inbox/visitor3']?.subs||[]).some(x=>x.kind==='vlink'&&x.yt==='HuDkEFwo0aY'&&x.place==='pier'),'');
@@ -553,7 +558,7 @@ await p.click('[data-freeze=free9]');await p.click('[data-freeze=free9]');await 
  log('safety-panel',(await p.textContent('[data-mbox=free9]')).includes('shortened link')&&(await p.textContent('[data-mbox=free9]')).includes('203.0.113.7'),'');
  log('safety-dashboard-filter',await p.evaluate(()=>[...document.querySelectorAll('#mF option')].some(o=>o.value==='safety')),'');
  await p.click('[data-secok=free9]');for(let i=0;i<20&&STORE['secq/free9'].open;i++)await p.waitForTimeout(100);log('safety-mark-reviewed',STORE['secq/free9'].open===false,'');
- p.once('dialog',d=>d.accept());await p.click('[data-ban=free9]');for(let i=0;i<20&&!STORE['ban/ddevhashB'];i++)await p.waitForTimeout(100);
+ await p.click('[data-fold="net-free9"] summary');log('devices-box-closed-then-opens',await p.isVisible('[data-ban=free9]'),'');p.once('dialog',d=>d.accept());await p.click('[data-ban=free9]');for(let i=0;i<20&&!STORE['ban/ddevhashB'];i++)await p.waitForTimeout(100);
  log('safety-block-for-good',!!STORE['ban/iiphashA']&&!!STORE['ban/ddevhashB']&&STORE['susp/free9']?.on===true,'');
  await p.waitForTimeout(300);await p.screenshot({path:D+'/58-safety.png'});
  await p.click('[data-unban=free9]');for(let i=0;i<20&&STORE['ban/ddevhashB'];i++)await p.waitForTimeout(100);log('safety-lift-block',!STORE['ban/iiphashA']&&!STORE['ban/ddevhashB'],'');}

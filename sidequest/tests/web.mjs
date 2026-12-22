@@ -165,7 +165,7 @@ try {
     // member profiles: a name and bio wait for staff, then show (and open from the leaderboard) once approved
     { await a.goto(BASE + '/#me'); await a.waitForTimeout(1500);
       const card = await a.isVisible('#profForm');
-      await a.fill('#prN', 'Boss the Explorer'); await a.fill('#prB', 'I love old mills.'); await a.click('#prGo'); await a.waitForTimeout(1500);
+      await a.fill('#prN', 'Boss the Explorer'); await a.fill('#prB', 'I love old mills.'); await a.fill('#prW', 'Retired miner'); await a.check('#profForm input[name=prL][value="Camping"]'); await a.fill('#prO', 'Canal boating'); await a.fill('#prPet', 'Bella the spaniel'); await a.fill('#prL1', 'https://example.org/my-walks'); await a.click('#prGo'); await a.waitForTimeout(1500);
       const sent = (await a.textContent('#profCard')).includes('waiting to be checked'), hidden = !(await a.textContent('#profCard')).includes('I love old mills.</');
       const before = true;
       await a.goto(BASE + '/#review'); await a.waitForTimeout(1800);
@@ -173,10 +173,10 @@ try {
       await a.click('#pqList [data-pqok]'); await a.waitForTimeout(1500);
       await a.goto(BASE + '/#me'); await a.reload(); await a.waitForTimeout(2500);
       const live = await a.textContent('#profCard'), left = await a.textContent('#pqList');
-      log('member-profile-reviewed-then-live', card && sent && hidden && before && q.includes('Boss the Explorer') && live.includes('I love old mills.') && left.includes('Nothing waiting'), [card, sent, before, q.slice(0, 80), live.slice(0, 160)].join(' | '));
+      log('member-profile-reviewed-then-live', card && sent && hidden && before && q.includes('Boss the Explorer') && live.includes('I love old mills.') && live.includes('Retired miner') && live.includes('Camping') && live.includes('Canal boating') && live.includes('Bella the spaniel') && live.includes('example.org') && left.includes('Nothing waiting'), [card, sent, before, q.slice(0, 80), live.slice(0, 160)].join(' | '));
       const btn = await a.$('#board [data-prof]:has-text("Boss the Explorer")'); if (btn) { await btn.click(); await a.waitForTimeout(600); }
       const sh = btn ? await a.textContent('#sheet') : '';
-      log('leaderboard-opens-profile', sh.includes('Boss the Explorer') && sh.includes('Places added'), sh.slice(0, 160));
+      log('leaderboard-opens-profile', sh.includes('Boss the Explorer') && sh.includes('Places added') && sh.includes('Shared on the map') && sh.includes('Camping'), sh.slice(0, 160));
       await a.evaluate(() => document.querySelector('#sheet [data-close]')?.click());
       log('share-form-video-link', await a.evaluate(() => !!document.getElementById('fVid')));
       // Magpye Explorer: locked "coming soon" for everyone else, open for staff, with places near you and a day-out planner

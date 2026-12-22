@@ -617,7 +617,7 @@ export async function publishOwn(env, me, body) {
   const post = {
     kind: sub.kind, place: str(sub.place, 60), comp: '', task: null, title: str(sub.title, 120), year: str(sub.year, 20),
     story: str(sub.story, 3000), tags: Array.isArray(sub.tags) ? sub.tags.slice(0, 10).map(x => str(x, 40)) : [],
-    by: str(sub.name, 80).trim().split(/\s+/)[0].slice(0, 20), img: str(sub.img, 300),
+    by: str(sub.name, 80).trim().split(/\s+/)[0].slice(0, 20), byU: me.id, img: str(sub.img, 300),
     more: Array.isArray(sub.more) ? sub.more.slice(0, 10).map(x => str(x, 300)) : [], hash: str(sub.hash, 80),
     lat: own ? sub.lat : near ? +body.lat : null, lng: own ? sub.lng : near ? +body.lng : null, auto: true, t,
   };
