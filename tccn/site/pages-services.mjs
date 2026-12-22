@@ -116,6 +116,11 @@ const MEDIA_VIDEOS = [
     date: '2026-12-21', dur: 'PT12M50S', place: 'Pretoria Pit, Westhoughton',
     about: 'A tribute film by The Cross Community Network CIC to the 344 men and boys who died in the Pretoria Pit explosion near Westhoughton on 21 December 1910.',
     tags: ['Pretoria Pit', 'Pretoria Pit disaster', '1910', 'Westhoughton', 'Wigan', 'mining heritage', 'Lancashire history'] },
+  { fb: '4144769732486466', yt: '', w: 1080, h: 1920, title: 'Devil’s Tunnel, Lower Ince: community in action', len: '1 min 51',
+    note: 'A community clean-up day at Devil’s Tunnel, Lower Ince.',
+    date: '2026-11-29', dur: 'PT1M51S', place: 'Devil’s Tunnel, Lower Ince, Wigan',
+    about: 'Volunteers and local businesses clean up Devil’s Tunnel in Lower Ince, Wigan, with support from funders including Wigan Council’s Brighter Borough. Filmed and edited by The Cross Community Network CIC.',
+    tags: ['Devil’s Tunnel', 'Lower Ince', 'Wigan', 'community clean-up', 'volunteering', 'Brighter Borough'] },
 ];
 // Search details (schema.org VideoObject) for each video, so Google can show it in video results.
 const SITE_URL = 'https://thecrossnetwork.co.uk';
@@ -132,8 +137,8 @@ const fbVideo = v => {
   const play = v.yt
     ? `<button type="button" class="fbv-play has-thumb" data-ytv="${v.yt}" aria-label="Play video: ${v.title}">${v.thumb ? img(v.thumb, '', { cls: 'fbv-thumb' }) : `<img class="fbv-thumb" src="https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">`}<span class="fbv-icon" aria-hidden="true">▶</span></button>`
     : `<a class="fbv-play" href="${fbUrl(v)}" target="_blank" rel="noopener" aria-label="Watch on Facebook: ${v.title}">${inner}<span class="fbv-n">${v.len} · Opens on Facebook</span></a>`;
-  return `<figure class="fbv" id="video-${v.yt || v.fb}"><div class="${cls}">${play}</div>
-<figcaption>${v.yt ? `To watch on YouTube, <a href="https://www.youtube.com/watch?v=${v.yt}" rel="noopener" target="_blank" aria-label="Watch ${v.title} on YouTube">press here</a>` : `${v.note} <a href="${fbUrl(v)}" rel="noopener" target="_blank">Watch on Facebook</a>`}</figcaption></figure>`;
+  return `<figure class="fbv${v.h > v.w ? ' fbv-tall' : ''}" id="video-${v.yt || v.fb}"><div class="${cls}">${play}</div>
+<figcaption>${v.yt ? `To watch on YouTube, <a href="https://www.youtube.com/watch?v=${v.yt}" rel="noopener" target="_blank" aria-label="Watch ${v.title} on YouTube">press here</a>` : `To watch on Facebook, <a href="${fbUrl(v)}" rel="noopener" target="_blank" aria-label="Watch ${v.title} on Facebook">press here</a>`}</figcaption></figure>`;
 };
 export function mediaPage(faqs) {
   const body = hero({

@@ -1,17 +1,17 @@
 # Graph Report - The-Cross-Network-website  (2026-12-22)
 
 ## Corpus Check
-- 194 files · ~331,598 words
+- 194 files · ~331,661 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 27 file(s) not represented in the graph (top: (none) 14, .overpass 3, .plist 2)
 
 ## Summary
-- 1634 nodes · 2817 edges · 112 communities (96 shown, 16 thin omitted)
+- 1634 nodes · 2818 edges · 112 communities (96 shown, 16 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 24 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `532c6e93`
+- Built from commit: `ddc49e8a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -554,6 +554,6 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `Magpye Map: start.js` be split into smaller, more focused modules?**
   _Cohesion score 0.07777777777777778 - nodes in this community are weakly interconnected._
 - **Why does `openLocal()` connect `Magpye server: web-api.js + web-api.test.mjs` to `Magpye server: ledger.js + stripe.js`, `TCCN website: check.mjs + node:http`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
+  _High betweenness centrality (0.015) - this node is a cross-community bridge._
 - **Should `Magpye server: ledger.js + stripe.js` be split into smaller, more focused modules?**
   _Cohesion score 0.07801418439716312 - nodes in this community are weakly interconnected._

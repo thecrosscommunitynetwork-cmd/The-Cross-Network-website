@@ -1662,9 +1662,9 @@
     "semantic_hash": ""
   },
   "tccn/site/pages-services.mjs": {
-    "mtime": 1797920864.5217905,
-    "seen": 1797920920.9115608,
-    "ast_hash": "31ebd0ac5990a07fc3d60d97e204deda",
+    "mtime": 1797936742.2830102,
+    "seen": 1797936788.223319,
+    "ast_hash": "692773747d810ae308ad8de1f2020fd1",
     "semantic_hash": ""
   },
   "tccn/site/serve.mjs": {
@@ -1674,9 +1674,9 @@
     "semantic_hash": ""
   },
   "tccn/site/style.css": {
-    "mtime": 1797920864.5231543,
-    "seen": 1797920920.911627,
-    "ast_hash": "ab7e3f2742fcfdff66f1a231dd458294",
+    "mtime": 1797936691.919004,
+    "seen": 1797936788.2233758,
+    "ast_hash": "04012a885fb2fa9338e09afd263460b2",
     "semantic_hash": ""
   },
   "tccn/README.md": {

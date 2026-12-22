@@ -1626,15 +1626,15 @@
     "semantic_hash": ""
   },
   "tccn/site/app.js": {
-    "mtime": 1797917169.9319677,
-    "seen": 1797917237.517182,
-    "ast_hash": "2f727ffc0e8fef9a63c9f59746b7b03c",
+    "mtime": 1797920817.040976,
+    "seen": 1797920920.9113429,
+    "ast_hash": "72a25a4e21269d8ee56e5bbf2760319a",
     "semantic_hash": ""
   },
   "tccn/site/build.mjs": {
-    "mtime": 1797918925.130301,
-    "seen": 1797918994.1320894,
-    "ast_hash": "18674296e0ec207c62b9938772fed8ba",
+    "mtime": 1797920757.4393687,
+    "seen": 1797920920.9113472,
+    "ast_hash": "fb1ba2d7284693a41c9c5fff21b78d07",
     "semantic_hash": ""
   },
   "tccn/site/check.mjs": {
@@ -1662,9 +1662,9 @@
     "semantic_hash": ""
   },
   "tccn/site/pages-services.mjs": {
-    "mtime": 1797918925.1288416,
-    "seen": 1797918994.1323116,
-    "ast_hash": "7b4ab6f7b40ae99f519ed76a115c3a56",
+    "mtime": 1797920864.5217905,
+    "seen": 1797920920.9115608,
+    "ast_hash": "31ebd0ac5990a07fc3d60d97e204deda",
     "semantic_hash": ""
   },
   "tccn/site/serve.mjs": {
@@ -1674,9 +1674,9 @@
     "semantic_hash": ""
   },
   "tccn/site/style.css": {
-    "mtime": 1797918925.1296847,
-    "seen": 1797918994.1323938,
-    "ast_hash": "d01a5fd724f1ff2225b2e088b92cbb93",
+    "mtime": 1797920864.5231543,
+    "seen": 1797920920.911627,
+    "ast_hash": "ab7e3f2742fcfdff66f1a231dd458294",
     "semantic_hash": ""
   },
   "tccn/README.md": {
@@ -4677,6 +4677,12 @@
     "mtime": 1797916436.6523917,
     "seen": 1797916876.9462702,
     "ast_hash": "2af7562ae0cc991df8cd694854a3ce43",
+    "semantic_hash": ""
+  },
+  "tccn/assets/pretoria-pit-thumb.png": {
+    "mtime": 1797920757.4229748,
+    "seen": 1797920920.9261894,
+    "ast_hash": "be726c4ba08ec6aac1482aacd0bca5f2",
     "semantic_hash": ""
   },
   "package-lock.json": {
