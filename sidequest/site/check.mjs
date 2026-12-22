@@ -18,6 +18,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 const srv = http.createServer((q, r) => {
   // no real API here: answer as a signed-out visitor
   if (q.url.startsWith('/api/me')) { r.writeHead(200, { 'content-type': 'application/json' }); return r.end('{"ok":true,"signedIn":false}'); }
+  if (q.url.startsWith('/api/articles/pins')) { r.writeHead(200, { 'content-type': 'application/json' }); return r.end('{"ok":true,"pins":[]}'); } // archive story pins (the worker serves them)
   if (q.url.startsWith('/api/hit')) { r.writeHead(200, { 'content-type': 'application/json' }); return r.end('{"ok":true}'); } // our own statistics
   let f = decodeURIComponent(q.url.split(/[?#]/)[0]); if (f.endsWith('/')) f += 'index.html';
   const p = path.join(DIST, f);

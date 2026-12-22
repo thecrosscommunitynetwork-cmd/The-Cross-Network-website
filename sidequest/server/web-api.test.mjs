@@ -1637,6 +1637,11 @@ test('From the archives: full articles only for paying members and staff', async
   assert.ok(pit && pit.p[0] === '<b>text</b>' && !('evil' in pit), 'approved story is added, unknown fields dropped (text is escaped when shown)');
   assert.deepEqual(pit.src, [['Wiki', 'https://en.wikipedia.org/wiki/X']], 'only https sources are kept');
   assert.equal(pit.loc.name, 'Westhoughton');
+  await env.DB.prepare("INSERT INTO docs (path, coll, data, t) VALUES ('arcloc/a', 'arcloc', ?1, 3)").bind(JSON.stringify({ name: 'Wigan Pier', lat: 53.54, lng: -2.64 })).run();
+  const pins = (await call('GET', '/api/articles/pins')).j.pins;
+  assert.deepEqual(pins.map(x => x.slug).sort(), ['a', 'pit'], 'signed-out visitors get pins for located stories only');
+  assert.ok(pins.every(x => !('p' in x)), 'pins never carry the full text');
+  assert.equal(pins.find(x => x.slug === 'a').loc.name, 'Wigan Pier', 'a staff-set location is used');
   const mem = { id: 'm1', admin: false };
   assert.equal(allowed('arcq/x', 'read', mem), false, 'members cannot read waiting stories');
   assert.equal(allowed('arcp/y', 'read', mem), false, 'approved stories only reach members through /api/articles');

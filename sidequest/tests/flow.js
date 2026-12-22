@@ -298,6 +298,11 @@ await p.click('#sheet [data-vlink]');await p.waitForTimeout(200);await p.fill('#
 for(let i=0;i<20&&!(STORE['inbox/visitor3']?.subs||[]).some(x=>x.kind==='vlink');i++)await p.waitForTimeout(100);
 log('member-sends-video',(STORE['inbox/visitor3']?.subs||[]).some(x=>x.kind==='vlink'&&x.yt==='HuDkEFwo0aY'&&x.place==='pier'),'');
 await p.keyboard.press('Escape');await go('castles');await p.waitForTimeout(200);await p.route('https://www.google.com/**',r=>r.fulfill({body:'<p>map</p>',contentType:'text/html'}));await p.click('#castleGo');await p.waitForTimeout(200);log('member-sees-castles',(await p.getAttribute('#castleBox iframe','src')||'').includes('google.com/maps/d/embed?mid=1sM4auVeZxtXn3YJJYO-xSKf9f9Y'),'');await go('map');
+await p.keyboard.press('Escape');await go('map');await p.evaluate(()=>{const pr={lat:53.5426,lng:-2.6418};arcPinsSet([{slug:'tpin',t:'Test pier story',sum:'A story told at the pier.',cat:'Folklore and legend',loc:{name:'By the pier',lat:pr.lat+0.0005,lng:pr.lng}}])});await p.waitForTimeout(300);
+log('arc-pin-drawn',await p.evaluate(()=>document.body.innerHTML.includes('arc-tpin')),'');
+await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(300);log('place-links-story',(await p.textContent('#sheet')).includes('Test pier story')&&!!(await p.$('#sheet [data-arcopen="tpin"]')),'');
+await p.evaluate(()=>showPlace('arc-tpin'));await p.waitForTimeout(300);log('story-pin-links-place',!!(await p.$('#sheet [data-arcopen="tpin"]'))&&!!(await p.$('#sheet [data-place="pier"]')),'');
+await p.keyboard.press('Escape');await p.evaluate(()=>arcPinsSet([]));
 STORE['arcq/tst']={slug:'tst',t:'Test ghost story',cat:'Mysteries',when:'1800s',sum:'s',p:['First para.','Second para.'],src:[['Src','https://example.org/a']],loc:{name:'Wigan',lat:53.54,lng:-2.63}};
 await as(true,'admin1');await go('review');await p.waitForTimeout(400);
 log('arcq-listed',(await p.textContent('#arqN'))==='1'&&(await p.textContent('#arqList')).includes('Test ghost story'),'');

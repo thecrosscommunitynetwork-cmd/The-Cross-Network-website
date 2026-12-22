@@ -82,6 +82,8 @@ const RULES = {
   aisub: ['admin', 'owner'], ailog: ['admin', 'owner'],
   // archive stories: arcq waits for staff to check; arcp is approved and sent only to paying members by /api/articles
   arcq: ['admin', 'admin'], arcp: ['admin', 'admin'],
+  // arcloc/<slug>: the map location staff give an archive story ({name, lat, lng}); public, like the pins it makes
+  arcloc: ['view', 'admin'],
   // mlabel/<member>: a short label staff give an account (to tell apart accounts with the same name)
   mlabel: ['admin', 'admin'],
   // people who declined an event invite: never emailed again (staff can see the list; only the server writes it)
@@ -1347,6 +1349,22 @@ async function archiveArticles(env, me) {
   const extra = results.map(r => { try { return cleanStory(JSON.parse(r.data)); } catch (e) { return null; } }).filter(a => a && !have.has(a.slug));
   return json({ ok: true, articles: base.concat(extra) });
 }
+// Map pins for archive stories: title, summary and location only (the full text stays for paying members).
+// A location set by staff (arcloc/<slug>) wins over one written in the story.
+export async function archivePins(env) {
+  const { results: locs = [] } = await env.DB.prepare("SELECT path, data FROM docs WHERE coll='arcloc' AND del=0 LIMIT 1000").all();
+  const over = {};
+  for (const r of locs) { try { over[r.path.slice(7)] = JSON.parse(r.data); } catch (e) { /* skip a bad row */ } }
+  const { results = [] } = await env.DB.prepare("SELECT data FROM docs WHERE coll='arcp' AND del=0 LIMIT 500").all();
+  const all = (globalThis.MAGPYE_ARTICLES || []).concat(results.map(r => { try { return JSON.parse(r.data); } catch (e) { return null; } }));
+  const seen = new Set(), pins = [];
+  for (const raw of all) {
+    const a = cleanStory(raw ? Object.assign({}, raw, over[raw.slug] ? { loc: over[raw.slug] } : {}) : null);
+    if (!a || seen.has(a.slug) || !a.loc || !Number.isFinite(a.loc.lat) || !Number.isFinite(a.loc.lng)) continue;
+    seen.add(a.slug); pins.push({ slug: a.slug, t: a.t, sum: a.sum, cat: a.cat, loc: a.loc });
+  }
+  return json({ ok: true, pins }, 200, { 'cache-control': 'public, max-age=120' });
+}
 // Stories staff approved in the admin panel: keep only the fields the archive shows, as plain text and https links.
 export function cleanStory(a) {
   if (!a || typeof a !== 'object') return null;
@@ -2294,6 +2312,7 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'GET' && p === '/api/signup/stuck') return signupStuck(env, me);
     if (method === 'POST' && p === '/api/signup/stuck') return signupStuckAct(req, env, me, body);
     if (method === 'GET' && p === '/api/articles') return archiveArticles(env, me);
+    if (method === 'GET' && p === '/api/articles/pins') return archivePins(env);
     if (method === 'GET' && p === '/api/widget/today') return widgetToday(env);
     if (method === 'POST' && p === '/api/invite/delete') return inviteDelete(env, me, body);
     if (method === 'POST' && p === '/api/member/remove') return memberRemove(env, me, body);
