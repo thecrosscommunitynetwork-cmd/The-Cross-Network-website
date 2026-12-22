@@ -30,8 +30,8 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1797887220.3295462,
-    "seen": 1797887715.9097574,
+    "mtime": 1797938904.4439027,
+    "seen": 1797939124.0940762,
     "ast_hash": "aa59571226a4927d5b01c85594f86127",
     "semantic_hash": ""
   },
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1797887306.4976346,
-    "seen": 1797887715.908687,
-    "ast_hash": "9a554de2070d39fd123efc5e989d37ac",
+    "mtime": 1797938904.4452798,
+    "seen": 1797939124.0929167,
+    "ast_hash": "09bca89a3e1d9a3587ffee58f354b05c",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
@@ -1206,9 +1206,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1797887229.2326846,
-    "seen": 1797887715.9088328,
-    "ast_hash": "665f42ef8c26d85d1077bd6d1c1b6397",
+    "mtime": 1797938904.4460301,
+    "seen": 1797939124.0930834,
+    "ast_hash": "7ec07cb285656be059884e65428a3b74",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -1662,9 +1662,9 @@
     "semantic_hash": ""
   },
   "tccn/site/pages-services.mjs": {
-    "mtime": 1797936742.2830102,
-    "seen": 1797936788.223319,
-    "ast_hash": "692773747d810ae308ad8de1f2020fd1",
+    "mtime": 1797936866.6383386,
+    "seen": 1797939124.0935092,
+    "ast_hash": "666b9b22aae9a69b05ced4b6b9849e8b",
     "semantic_hash": ""
   },
   "tccn/site/serve.mjs": {
@@ -3564,9 +3564,9 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1797887708.543719,
-    "seen": 1797887715.9094102,
-    "ast_hash": "c5b1d60740bf83d30429e19783edde8f",
+    "mtime": 1797939119.554601,
+    "seen": 1797939124.0936143,
+    "ast_hash": "7dd1670be7d683e46105d89a54506917",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
@@ -4683,6 +4683,30 @@
     "mtime": 1797920757.4229748,
     "seen": 1797920920.9261894,
     "ast_hash": "be726c4ba08ec6aac1482aacd0bca5f2",
+    "semantic_hash": ""
+  },
+  "sidequest/vr/vr.bundle.js": {
+    "mtime": 1797938568.3324907,
+    "seen": 1797939124.0930855,
+    "ast_hash": "8f0436736af08d56dd670a39bd1e0b91",
+    "semantic_hash": ""
+  },
+  "sidequest/vr/vr.js": {
+    "mtime": 1797938568.2479718,
+    "seen": 1797939124.0930872,
+    "ast_hash": "8c46dba03e7cef4f8d7bd562ac4b3e46",
+    "semantic_hash": ""
+  },
+  "sidequest/vr/README.md": {
+    "mtime": 1797938480.6772866,
+    "seen": 1797939124.0948484,
+    "ast_hash": "ee000a5779cead645367e19a28d10e0c",
+    "semantic_hash": ""
+  },
+  "sidequest/vr/index.html": {
+    "mtime": 1797938547.6863122,
+    "seen": 1797939124.09485,
+    "ast_hash": "6f5c5b3112ab79b7b64de759567161d3",
     "semantic_hash": ""
   },
   "package-lock.json": {

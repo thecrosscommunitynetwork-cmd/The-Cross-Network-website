@@ -55,3 +55,9 @@ Last updated: 14 December 2026
 - Site reviews: members rate 1 to 5 stars.
 - Optional mobile number (WhatsApp) at sign-up.
 - Sign-up spin wheel for the first 100 new members (January).
+
+## Magpye Map in VR (in progress, NOT live: Steve wants it fully built first)
+- Started 22 Dec 2026 for Meta Quest 2/3 (works in the Quest browser, no app). Code in `sidequest/vr/` (see its README).
+- Built so far: Map room (round table map of the Wigan area, 155 public places within 30 km, point at a pin to read about it, zoom/slide) and Cinema room (big screen playing our 21 hosted story films, labelled AI pictures and narrators).
+- Only built with `VR_PREVIEW=1`; a normal build and deploy leave it out. No link on the site yet.
+- Next: Steve tries it on his Quest when ready; then decide what else it needs before going live.

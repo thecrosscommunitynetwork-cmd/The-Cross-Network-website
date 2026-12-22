@@ -265,6 +265,13 @@ try {
           const r = { inapp: document.documentElement.classList.contains('inapp'), shown: getComputedStyle(x).display !== 'none' }; x.remove(); return r; });
         const inApp = await probe(ap), web = await probe(a);
         log('in-app-hides-payment-links', inApp.inapp && !inApp.shown && !web.inapp && web.shown, JSON.stringify({ inApp, web })); await ap.close(); }
+      if (process.env.VR_PREVIEW === '1') { const vp = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage(), errs = [];
+        vp.on('pageerror', e => errs.push(e.message));
+        await vp.goto(BASE + '/vr/'); await vp.waitForTimeout(2500);
+        const places = await vp.evaluate(() => fetch('/vr/places.json').then(r => r.json())), films = await vp.evaluate(() => fetch('/vr/films.json').then(r => r.json()));
+        const canvas = await vp.$('#vr canvas');
+        log('vr-page-loads', !!canvas && !errs.length && places.length > 50 && places.every(p => p.length === 6) && films.length > 0 && films.every(f => f.v.startsWith('/api/file/') && f.ai), JSON.stringify({ errs, places: places.length, films: films.length }));
+        await vp.context().close(); }
       log('payment-code-checker', pj.includes('MAG-TEST-AB23') && okC.startsWith('✅') && okC.includes('Sam Pye') && badC.startsWith('❌'), okC + ' | ' + badC);
       const light = () => a.$eval('#pjLight', el => el.className + ' ' + document.getElementById('pjKey').textContent);
       log('light-red-for-new-job', /\bred\b/.test(await light()) && (await light()).includes('1 new'), await light());

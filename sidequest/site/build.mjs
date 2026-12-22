@@ -425,6 +425,27 @@ put('guides/index.html', page({
   ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Magpye Map guides', itemListElement: GUIDES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + `/guides/${g.slug}/` })) }],
 }));
 // "Add this map to your website": a small box other sites can embed, linking back to the Magpye Map
+// Magpye Map in VR (/vr/): the page, its bundled 3D code, the public places near Wigan and the story films we host.
+// Not live yet: Steve wants it fully built first, so it is only built with VR_PREVIEW=1.
+if (process.env.VR_PREVIEW === '1') {
+put('vr/index.html', fs.readFileSync(path.join(ROOT, 'vr/index.html'), 'utf8'));
+put('vr/vr.bundle.js', fs.readFileSync(path.join(ROOT, 'vr/vr.bundle.js'), 'utf8'));
+{
+  const near = p => Math.hypot((p.lat - 53.545) * 110.57, (p.lng + 2.632) * 111.32 * Math.cos(53.545 * Math.PI / 180)) <= 30;
+  put('vr/places.json', JSON.stringify(PLACES.filter(near).map(p => [p.name, slug(p), +p.lat.toFixed(4), +p.lng.toFixed(4), CAT[p.cat] || '', String(p.about || '').slice(0, 420)])));
+  const films = [], MK = path.join(ROOT, 'marketing');
+  for (const w of fs.readdirSync(MK).filter(d => /^week-\d{4}-\d\d-\d\d$/.test(d)).sort().reverse()) {
+    const dir = path.join(MK, w, 'stories');
+    if (!fs.existsSync(path.join(dir, 'stories.json')) || !fs.existsSync(path.join(dir, 'media.json'))) continue;
+    const st = JSON.parse(fs.readFileSync(path.join(dir, 'stories.json'), 'utf8')), media = JSON.parse(fs.readFileSync(path.join(dir, 'media.json'), 'utf8'));
+    for (const x of (Array.isArray(st) ? st : st.stories || [])) {
+      const v = media[x.id + '-reel'], c = media[x.id + '-cover'];
+      if (v) films.push({ t: x.headline, v: new URL(v).pathname, c: c ? new URL(c).pathname : '', ai: true });
+    }
+  }
+  put('vr/films.json', JSON.stringify(films));
+}
+}
 put('embed/places.json', JSON.stringify(PLACES.map(p => [p.name, slug(p), +p.lat.toFixed(4), +p.lng.toFixed(4), CAT[p.cat] || ''])));
 put('embed/embed.js', `(async () => {
   const q = new URLSearchParams(location.search), all = await (await fetch('/embed/places.json')).json();
