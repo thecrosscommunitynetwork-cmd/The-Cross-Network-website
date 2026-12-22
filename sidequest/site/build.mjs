@@ -617,7 +617,7 @@ put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http:
 // IndexNow key (public by design): lets Bing and other IndexNow search engines recrawl changed pages quickly
 put('7baa135a081547dcb3c69448136ee40d.txt', '7baa135a081547dcb3c69448136ee40d');
 put('googlea8e6dc6e7fd171a4.html', 'google-site-verification: googlea8e6dc6e7fd171a4.html');
-put('robots.txt', `# ${NAME}\n# Search engines and AI assistants are welcome to read and cite these pages.\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+put('robots.txt', `# ${NAME}\n# Search engines and AI assistants are welcome to read and cite these pages.\nUser-agent: *\nAllow: /\n# the site's behind-the-scenes connections are not pages (photos and films under /api/file/ are fine)\nDisallow: /api/\nAllow: /api/file/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 put('llms.txt', `# ${NAME}
 
 > ${DESC}
@@ -660,7 +660,7 @@ put('_headers', `/*
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 `);
-put('_redirects', `/map / 301\n/index.html / 301\n`);
+put('_redirects', `/map / 301\n/index.html / 301\n/events /#whatson 301\n/events/ /#whatson 301\n/_blob/ / 301\n/_blob / 301\n`);
 // the private page customers reach from the feedback email (not in the sitemap, never indexed)
 put('feedback/index.html', fs.readFileSync(new URL('./feedback.html', import.meta.url), 'utf8'));
 put('icon.svg', LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"'));

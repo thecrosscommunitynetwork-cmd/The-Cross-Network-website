@@ -49,6 +49,12 @@ globalThis.MAGPYE_ARTICLES=${ARTICLES};
 const F=${JSON.stringify(files)};
 const H=${JSON.stringify(H)};
 const R=${JSON.stringify(REDIRECTS)};
+// Place links sometimes get cut short when shared (e.g. /places/lancaster-). Send them to the place they start, or to the list.
+const PLACE_PICK={'lancaster':'lancaster-castle'};
+const placeGuess=p=>{const part=p.slice(8).split('/')[0].toLowerCase().replace(/[^a-z0-9-]/g,'').replace(/-+$/,'');if(!part)return null;
+  if(PLACE_PICK[part])return '/places/'+PLACE_PICK[part]+'/';
+  const m=Object.keys(F).filter(k=>k.startsWith('/places/'+part)&&k.endsWith('/index.html')&&k.split('/').length===4);
+  return m.length===1?m[0].slice(0,-10):'/places/'};
 const bin={};const body=f=>{if(!f.b)return f.d;if(!bin[f.d.length+f.t])bin[f.d.length+f.t]=Uint8Array.from(atob(f.d),c=>c.charCodeAt(0));return bin[f.d.length+f.t]};
 export default{async fetch(req,env,ctx){const u=new URL(req.url);let p=decodeURIComponent(u.pathname);
   if(p.startsWith('/api/')){let r;try{r=await handleApi(req,env||{},ctx)}catch(e){r=new Response(JSON.stringify({ok:false,error:'Something went wrong. Please try again.'}),{status:500,headers:{'content-type':'application/json'}})}const h=new Headers(r.headers);for(const[k,v]of Object.entries(H.all))if(!h.has(k))h.set(k,v);return new Response(r.body,{status:r.status,headers:h})}
@@ -57,6 +63,7 @@ export default{async fetch(req,env,ctx){const u=new URL(req.url);let p=decodeURI
   if(req.method!=='GET'&&req.method!=='HEAD')return new Response('Method not allowed',{status:405,headers:{...H.all,allow:'GET, HEAD'}});
   let f=F[p]||F[p.replace(/\\/?$/,'/')+'index.html'];
   if(!f&&!p.endsWith('/')&&F[p+'/index.html'])return Response.redirect(new URL(p+'/'+u.search,u).toString(),301);
+  if(!f&&p.startsWith('/places/')){const g=placeGuess(p);if(g)return Response.redirect(new URL(g,u).toString(),301)}
   const st=f?200:404;if(!f)f=F['/404.html'];
   const h={...H.all,'content-type':f.t,'cache-control':p.startsWith('/fonts/')?(H.fonts['Cache-Control']||'public, max-age=31536000'):f.t.startsWith('text/html')?'public, max-age=300':/\.(webp|png|svg|jpg)$/.test(p)?'public, max-age=2592000':'public, max-age=86400'};
   if(p.startsWith('/embed/')){delete h['X-Frame-Options'];Object.assign(h,H.embed)}
