@@ -116,7 +116,7 @@ const MEDIA_VIDEOS = [
     date: '2026-12-21', dur: 'PT12M50S', place: 'Pretoria Pit, Westhoughton',
     about: 'A tribute film by The Cross Community Network CIC to the 344 men and boys who died in the Pretoria Pit explosion near Westhoughton on 21 December 1910.',
     tags: ['Pretoria Pit', 'Pretoria Pit disaster', '1910', 'Westhoughton', 'Wigan', 'mining heritage', 'Lancashire history'] },
-  { fb: '4144769732486466', yt: '', w: 1080, h: 1920, title: 'Devil’s Tunnel, Lower Ince: community in action', len: '1 min 51',
+  { hidden: true, fb: '4144769732486466', yt: '', w: 1080, h: 1920, title: 'Devil’s Tunnel, Lower Ince: community in action', len: '1 min 51',
     note: 'A community clean-up day at Devil’s Tunnel, Lower Ince.',
     date: '2026-11-29', dur: 'PT1M51S', place: 'Devil’s Tunnel, Lower Ince, Wigan',
     about: 'Volunteers and local businesses clean up Devil’s Tunnel in Lower Ince, Wigan, with support from funders including Wigan Council’s Brighter Borough. Filmed and edited by The Cross Community Network CIC.',
@@ -156,13 +156,13 @@ ${card('Heritage & community storytelling', 'Archive-led films and photo essays 
 ${card('Social content packages', 'Monthly shoots giving you a steady stream of reels, stills and captions.')}
 </div></div></section>
 <section class="sec"><div class="wrap"><p class="eyebrow">Our work</p><h2>Films we’ve made</h2><p class="lead">Real projects, filmed and edited by our team.</p><div class="fbvs">
-${MEDIA_VIDEOS.map(fbVideo).join('')}
+${MEDIA_VIDEOS.filter(v => !v.hidden).map(fbVideo).join('')}
 </div></div></section>
 ${impact('How media work funds local projects', 'Every commercial shoot is priced fairly, and the surplus goes into community work: inclusive workshops, SEND and carer projects, mental health and veteran support, and heritage recording across the Wigan borough.')}
 ${quick('Media services in Wigan: the quick answer', 'TCCN (The Cross Community Network CIC) is a Wigan-based media producer offering photography, video, filming, editing, podcasting and storytelling for businesses, community groups and heritage projects across Greater Manchester and the North West. Profits are reinvested in community projects.')}
 ${faqBlock(faqs, 'Media: questions & answers')}
 ${ctaBand()}`;
-  return { path: '/media', title: 'Media Production in Wigan', image: 'hero', desc: 'Video production, photography, podcasting and editing for businesses, charities and heritage projects in Wigan and the North West.', body, ld: [faqLd(faqs), crumbs([['/media', 'Media']]), ...MEDIA_VIDEOS.map(videoLd), { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Media production', provider: { '@id': 'https://thecrossnetwork.co.uk/#org' }, areaServed: ['Wigan', 'Greater Manchester', 'North West England'] }] };
+  return { path: '/media', title: 'Media Production in Wigan', image: 'hero', desc: 'Video production, photography, podcasting and editing for businesses, charities and heritage projects in Wigan and the North West.', body, ld: [faqLd(faqs), crumbs([['/media', 'Media']]), ...MEDIA_VIDEOS.filter(v => !v.hidden).map(videoLd), { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Media production', provider: { '@id': 'https://thecrossnetwork.co.uk/#org' }, areaServed: ['Wigan', 'Greater Manchester', 'North West England'] }] };
 }
 
 // ---------------- Design & print
