@@ -1,17 +1,17 @@
 # Graph Report - The-Cross-Network-website  (2026-12-22)
 
 ## Corpus Check
-- 194 files · ~331,522 words
+- 194 files · ~331,598 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 27 file(s) not represented in the graph (top: (none) 14, .overpass 3, .plist 2)
 
 ## Summary
-- 1632 nodes · 2814 edges · 113 communities (96 shown, 17 thin omitted)
+- 1634 nodes · 2817 edges · 112 communities (96 shown, 16 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 24 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ca604881`
+- Built from commit: `532c6e93`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -45,7 +45,7 @@
 - HyperFrames Composition Project
 - HyperFrames Composition Project
 - app-shell/package.json
-- web.mjs
+- leads.mjs
 - newsPost
 - PackageDescription
 - CapApp-SPM/README.md
@@ -121,7 +121,6 @@
 - TCCN website: deploy.mjs
 - Magpye marketing: feature-bill-owen/upload.mjs
 - Magpye site build: build.mjs (3)
-- TCCN website: build.mjs
 
 ## God Nodes (most connected - your core abstractions)
 1. `route()` - 74 edges
@@ -150,7 +149,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (113 total, 17 thin omitted)
+## Communities (112 total, 16 thin omitted)
 
 ### Community 0 - "Magpye marketing: flagged.mjs + deploy.mjs"
 Cohesion: 0.16
@@ -182,7 +181,7 @@ Nodes (8): { chromium }, { execFileSync, spawn }, fs, img, music(), out, path, r
 
 ### Community 7 - "TCCN website: lib.mjs + build.mjs"
 Cohesion: 0.06
-Nodes (99): CACHE, css, DIST, FAQ, GROUPS, HERE, JDIR, js (+91 more)
+Nodes (102): CACHE, css, DIST, FAQ, GROUPS, HERE, JDIR, js (+94 more)
 
 ### Community 8 - "Magpye marketing: load-week.mjs"
 Cohesion: 0.38
@@ -268,9 +267,9 @@ Nodes (7): Commands, Documentation, HyperFrames Composition Project, Key Rules, 
 Cohesion: 0.12
 Nodes (21): @capacitor/cli, @capacitor/core, @capacitor/geolocation, @capacitor/ios, @capacitor/share, @capacitor/splash-screen, @capacitor/status-bar, dependencies (+13 more)
 
-### Community 30 - "web.mjs"
-Cohesion: 0.14
-Nodes (7): { chromium }, env, errs, mail, R, require, srv
+### Community 30 - "leads.mjs"
+Cohesion: 0.33
+Nodes (5): clean(), PLACE, tidy(), TOPICS, WEEK_CAP_USD
 
 ### Community 31 - "newsPost"
 Cohesion: 0.33
@@ -337,8 +336,8 @@ Cohesion: 0.11
 Nodes (18): 4-week launch plan, Brand basics, Captions to paste, Competition teaser (from spring 2027), Graphics (`graphics/`), Launch (all platforms), Lessons from creators worth copying, Memories appeal (+10 more)
 
 ### Community 183 - "TCCN website: check.mjs + node:http"
-Cohesion: 0.11
-Nodes (15): errs, HERE, hits, ideas, nav, pages, q, require (+7 more)
+Cohesion: 0.06
+Nodes (22): { chromium }, env, errs, mail, R, require, srv, errs (+14 more)
 
 ### Community 191 - "Magpye marketing: week-2026-12-20/stories/upload.mjs"
 Cohesion: 0.29
@@ -361,8 +360,8 @@ Cohesion: 0.25
 Nodes (7): Search check (13 Dec), Site visits: 156 in all (picture posts 84, Reels 72), Social posts: how the week of Sun 6 to Sat 12 December 2026 went, What it suggests (small numbers, so treat as hints), What we could measure, and what we couldn't, What we're changing this week, What went out
 
 ### Community 269 - "Magpye marketing: remix.mjs"
-Cohesion: 0.36
-Nodes (7): api(), [cmd, id, file], db, HERE, put(), q(), read()
+Cohesion: 0.31
+Nodes (8): api(), [cmd, id, file], db, HERE, put(), q(), read(), slug()
 
 ### Community 294 - "Magpye docs: payments-finance-plan.md"
 Cohesion: 0.15
@@ -433,8 +432,8 @@ Cohesion: 0.18
 Nodes (7): {chromium}, path, { chromium }, { execFileSync, spawn }, fs, path, [spec, outFile]
 
 ### Community 390 - "Magpye marketing: make-reels.mjs"
-Cohesion: 0.14
-Nodes (16): clean(), PLACE, tidy(), TOPICS, WEEK_CAP_USD, api(), FONT, HERE (+8 more)
+Cohesion: 0.24
+Nodes (11): api(), FONT, HERE, makeReel(), note(), probe(), putDoc(), q() (+3 more)
 
 ### Community 392 - "TCCN website: drone-roof-survey-guide.md"
 Cohesion: 0.25
@@ -521,8 +520,8 @@ Cohesion: 0.29
 Nodes (7): { ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID, TOKEN = process.env.CLOUDFLARE_API_TOKEN }, api(), db, HERE, list, media, q()
 
 ### Community 424 - "Magpye marketing: archive-audio.mjs + remix.mjs"
-Cohesion: 0.22
-Nodes (10): api(), articles, articlesPath, db, [dir, idsFile], HERE, ids, q() (+2 more)
+Cohesion: 0.24
+Nodes (9): api(), articles, articlesPath, db, [dir, idsFile], HERE, ids, q() (+1 more)
 
 ### Community 426 - "TCCN website: deploy.mjs"
 Cohesion: 0.22
@@ -538,23 +537,23 @@ Nodes (4): fitDesc(), head(), ld(), page()
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `PackageDescription`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 936 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **17 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 937 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **16 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `openLocal()` connect `Magpye server: web-api.js + web-api.test.mjs` to `Magpye server: ledger.js + stripe.js`, `web.mjs`?**
-  _High betweenness centrality (0.017) - this node is a cross-community bridge._
+- **Why does `Toolbox` connect `Magpye server: ledger.js + stripe.js` to `Magpye Map: business-onboarding.md + moderation.md`?**
+  _High betweenness centrality (0.021) - this node is a cross-community bridge._
 - **What connects `PackageDescription` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Magpye marketing: week-2026-12-06/schedule.md` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
-- **Why does `Toolbox` connect `Magpye server: ledger.js + stripe.js` to `Magpye Map: business-onboarding.md + moderation.md`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+- **Why does `Playbook: the monthly money report` connect `Magpye Map: business-onboarding.md + moderation.md` to `Magpye server: ledger.js + stripe.js`?**
+  _High betweenness centrality (0.020) - this node is a cross-community bridge._
 - **Should `Magpye Map: start.js` be split into smaller, more focused modules?**
   _Cohesion score 0.07777777777777778 - nodes in this community are weakly interconnected._
-- **Why does `Playbook: the monthly money report` connect `Magpye Map: business-onboarding.md + moderation.md` to `Magpye server: ledger.js + stripe.js`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+- **Why does `openLocal()` connect `Magpye server: web-api.js + web-api.test.mjs` to `Magpye server: ledger.js + stripe.js`, `TCCN website: check.mjs + node:http`?**
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._
 - **Should `Magpye server: ledger.js + stripe.js` be split into smaller, more focused modules?**
   _Cohesion score 0.07801418439716312 - nodes in this community are weakly interconnected._

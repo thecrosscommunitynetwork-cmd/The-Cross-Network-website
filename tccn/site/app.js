@@ -368,7 +368,7 @@
 // Films (Media page): load YouTube's player only after the visitor presses play.
 (() => {
   document.addEventListener('click', e => {
-    const b = e.target.closest('[data-ytv]'); if (!b) return;
+    const go = e.target.closest('[data-ytplay]'), b = go ? go.closest('figure')?.querySelector('[data-ytv]') : e.target.closest('[data-ytv]'); if (!b) return; if (go) go.remove();
     const id = b.dataset.ytv; if (!/^[\w-]{11}$/.test(id)) return;
     const f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';

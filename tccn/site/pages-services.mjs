@@ -111,7 +111,7 @@ ${ctaBand('Tell us about your website', 'We’ll reply with a fixed quote. Free,
 // YouTube (set yt: the id from youtube.com/watch?v=<id>) or, until it's on YouTube, opens on Facebook (fb).
 // Nothing loads from YouTube until the visitor presses play (app.js), so no cookies are set by opening the page.
 const MEDIA_VIDEOS = [
-  { fb: '', yt: 'HuDkEFwo0aY', w: 824, h: 720, title: 'Pretoria Pit: 344 lives, never forgotten', len: '12 min 50',
+  { fb: '', yt: 'HuDkEFwo0aY', w: 1920, h: 1080, thumb: 'pretoria-pit-thumb', title: 'Pretoria Pit: 344 lives, never forgotten', len: '12 min 50',
     note: 'Our tribute to the 344 men and boys who died in the Pretoria Pit explosion on 21 December 1910.',
     date: '2026-12-21', dur: 'PT12M50S', place: 'Pretoria Pit, Westhoughton',
     about: 'A tribute film by The Cross Community Network CIC to the 344 men and boys who died in the Pretoria Pit explosion near Westhoughton on 21 December 1910.',
@@ -121,7 +121,7 @@ const MEDIA_VIDEOS = [
 const SITE_URL = 'https://thecrossnetwork.co.uk';
 const fbUrl = v => 'https://www.facebook.com/reel/' + v.fb + '/';
 const videoLd = v => ({ '@context': 'https://schema.org', '@type': 'VideoObject', name: v.title, description: v.about || v.note,
-  thumbnailUrl: [v.yt ? 'https://i.ytimg.com/vi/' + v.yt + '/hqdefault.jpg' : SITE_URL + '/img/hero.webp'], uploadDate: v.date + 'T12:00:00+00:00', duration: v.dur,
+  thumbnailUrl: [v.thumb ? SITE_URL + '/img/' + v.thumb + '.webp' : v.yt ? 'https://i.ytimg.com/vi/' + v.yt + '/hqdefault.jpg' : SITE_URL + '/img/hero.webp'], uploadDate: v.date + 'T12:00:00+00:00', duration: v.dur,
   ...(v.yt ? { embedUrl: 'https://www.youtube-nocookie.com/embed/' + v.yt } : {}),
   url: SITE_URL + '/media#video-' + (v.yt || v.fb), inLanguage: 'en-GB', keywords: (v.tags || []).join(', '),
   contentLocation: v.place ? { '@type': 'Place', name: v.place } : undefined,
@@ -130,10 +130,10 @@ const VRATIO = { '824x720': 'r-824-720', '1080x1920': 'r-9-16', '1920x1080': 'r-
 const fbVideo = v => {
   const cls = 'fbv-box ' + (VRATIO[v.w + 'x' + v.h] || 'r-16-9'), inner = `<span class="fbv-icon" aria-hidden="true">▶</span><span class="fbv-t">${v.title}</span>`;
   const play = v.yt
-    ? `<button type="button" class="fbv-play has-thumb" data-ytv="${v.yt}" aria-label="Play video: ${v.title}"><img class="fbv-thumb" src="https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">${inner}<span class="fbv-n">${v.len}</span></button>`
+    ? `<button type="button" class="fbv-play has-thumb" data-ytv="${v.yt}" aria-label="Play video: ${v.title}">${v.thumb ? img(v.thumb, '', { cls: 'fbv-thumb' }) : `<img class="fbv-thumb" src="https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">`}<span class="fbv-icon" aria-hidden="true">▶</span></button>`
     : `<a class="fbv-play" href="${fbUrl(v)}" target="_blank" rel="noopener" aria-label="Watch on Facebook: ${v.title}">${inner}<span class="fbv-n">${v.len} · Opens on Facebook</span></a>`;
   return `<figure class="fbv" id="video-${v.yt || v.fb}"><div class="${cls}">${play}</div>
-<figcaption>${v.note} ${v.yt ? `<a href="https://www.youtube.com/watch?v=${v.yt}" rel="noopener" target="_blank">Watch on YouTube</a>` : `<a href="${fbUrl(v)}" rel="noopener" target="_blank">Watch on Facebook</a>`}</figcaption></figure>`;
+<figcaption>${v.yt ? `<strong class="fbv-cap">${v.title}</strong> <span class="fbv-len">${v.len}</span><br>` : ''}${v.note} ${v.yt ? `<a href="https://www.youtube.com/watch?v=${v.yt}" rel="noopener" target="_blank">Watch on YouTube</a>` : `<a href="${fbUrl(v)}" rel="noopener" target="_blank">Watch on Facebook</a>`}</figcaption></figure>`;
 };
 export function mediaPage(faqs) {
   const body = hero({

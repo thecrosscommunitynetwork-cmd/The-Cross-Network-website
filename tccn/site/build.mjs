@@ -20,7 +20,7 @@ const A = p => path.join(ROOT, 'assets', p);
 // name -> [source, max size]
 const PHOTO = 1100, LOGO = 360;
 const SOURCES = {
-  'ccn-logo': [A('ccn-logo.webp'), LOGO], maggie: [A('maggie.webp'), LOGO],
+  'pretoria-pit-thumb': [A('pretoria-pit-thumb.png'), 1280], 'ccn-logo': [A('ccn-logo.webp'), LOGO], maggie: [A('maggie.webp'), LOGO],
   'og-default': [A('from-github/og-default.jpg'), 1200], hero: [A('from-github/hero.jpg'), PHOTO],
   courses: [A('from-github/courses.jpg'), PHOTO], 'services-design': [A('from-github/services-design.jpg'), PHOTO],
   'drone-aerial': [A('from-github/drone-aerial.jpg'), PHOTO], 'drone-pilot': [A('from-github/drone-pilot.jpg'), PHOTO], 'drone-rooftop': [A('from-github/drone-rooftop.jpg'), PHOTO],
