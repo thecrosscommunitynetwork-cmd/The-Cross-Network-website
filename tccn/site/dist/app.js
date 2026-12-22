@@ -365,14 +365,14 @@
   }
 })();
 
-// Facebook videos (Media page): load Facebook's player only after the visitor presses play.
+// Films (Media page): load YouTube's player only after the visitor presses play.
 (() => {
   document.addEventListener('click', e => {
-    const b = e.target.closest('[data-fbv]'); if (!b) return;
-    const id = b.dataset.fbv; if (!/^\d{5,25}$/.test(id)) return;
+    const b = e.target.closest('[data-ytv]'); if (!b) return;
+    const id = b.dataset.ytv; if (!/^[\w-]{11}$/.test(id)) return;
     const f = document.createElement('iframe');
-    f.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent('https://www.facebook.com/reel/' + id + '/') + '&show_text=false&autoplay=true';
-    f.title = b.getAttribute('aria-label') || 'Video'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.loading = 'lazy';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+    f.title = b.getAttribute('aria-label') || 'Video'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
     b.replaceWith(f);
   });
 })();

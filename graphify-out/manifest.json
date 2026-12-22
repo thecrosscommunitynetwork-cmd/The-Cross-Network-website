@@ -1626,15 +1626,15 @@
     "semantic_hash": ""
   },
   "tccn/site/app.js": {
-    "mtime": 1797916598.4533713,
-    "seen": 1797916876.9310837,
-    "ast_hash": "3e1ba0c3c07d64957506bdf0552689ef",
+    "mtime": 1797917169.9319677,
+    "seen": 1797917237.517182,
+    "ast_hash": "2f727ffc0e8fef9a63c9f59746b7b03c",
     "semantic_hash": ""
   },
   "tccn/site/build.mjs": {
-    "mtime": 1797916598.4543476,
-    "seen": 1797916876.931087,
-    "ast_hash": "d4ffab81f06528f53d5b5dd6d5861287",
+    "mtime": 1797917169.933308,
+    "seen": 1797917237.5171854,
+    "ast_hash": "581ec94161209c9d96850a0b6fc8b159",
     "semantic_hash": ""
   },
   "tccn/site/check.mjs": {
@@ -1656,15 +1656,15 @@
     "semantic_hash": ""
   },
   "tccn/site/pages-main.mjs": {
-    "mtime": 1797916662.4814813,
-    "seen": 1797916876.9311821,
-    "ast_hash": "4b07bb947f7367c92be60ac3865abb8c",
+    "mtime": 1797917169.9342382,
+    "seen": 1797917237.517306,
+    "ast_hash": "292f53d1c382ffe9635320490105f544",
     "semantic_hash": ""
   },
   "tccn/site/pages-services.mjs": {
-    "mtime": 1797916827.915829,
-    "seen": 1797916876.931229,
-    "ast_hash": "5d4b3aa73453f81c056a8c0e3d83436b",
+    "mtime": 1797917169.9311266,
+    "seen": 1797917237.5173566,
+    "ast_hash": "e98d80d175852612c047573a7cfbe8d0",
     "semantic_hash": ""
   },
   "tccn/site/serve.mjs": {
@@ -1674,9 +1674,9 @@
     "semantic_hash": ""
   },
   "tccn/site/style.css": {
-    "mtime": 1797916598.4540508,
-    "seen": 1797916876.9312901,
-    "ast_hash": "60328b5c3a44a24b41c056c9057dad90",
+    "mtime": 1797917169.9326837,
+    "seen": 1797917237.5174298,
+    "ast_hash": "27f1789aa365d8d5078863d287c54508",
     "semantic_hash": ""
   },
   "tccn/README.md": {
@@ -1716,9 +1716,9 @@
     "semantic_hash": ""
   },
   "tccn/content/legal/cookies.html": {
-    "mtime": 1797916662.4807792,
-    "seen": 1797916876.9329913,
-    "ast_hash": "1461eaa941d74a83c0b246246362d235",
+    "mtime": 1797917169.9337249,
+    "seen": 1797917237.5197744,
+    "ast_hash": "d8452fba7b0e7d5061016eca88519773",
     "semantic_hash": ""
   },
   "tccn/content/legal/privacy-lovable-original.html": {

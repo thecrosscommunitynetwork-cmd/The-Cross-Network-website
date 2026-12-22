@@ -306,12 +306,13 @@ dialog.join{position:fixed}
 .plan .amt2{margin:-.4em 0 .2em;color:var(--mut)}.plan .amt2 b{font-size:1.4rem;color:var(--ember)}.terms .pl{padding-left:1.2em;margin:.8em 0 0}.terms .pl li{margin:.35em 0}
 .demo-card{padding:34px 30px}.demo-card h2{margin-top:0}
 
-.fbvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,320px));gap:22px;margin-top:18px}
-.fbv{margin:0}.fbv-box{position:relative;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:var(--ink);box-shadow:var(--sh2)}
+.fbvs{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin-top:18px}
+.fbv{margin:0;width:min(100%,640px)}.fbv-box{position:relative;border-radius:var(--r);overflow:hidden;background:var(--ink);box-shadow:var(--sh2)}
+.r-824-720{aspect-ratio:824/720}.r-16-9{aspect-ratio:16/9}.r-9-16{aspect-ratio:9/16;max-width:360px;margin:0 auto}
 .fbv-play,.fbv-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.fbv-play{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:6px;padding:22px;text-align:left;color:#fff;cursor:pointer;font:inherit;background:radial-gradient(120% 80% at 30% 20%,#2b3550 0%,var(--ink) 60%)}
+.fbv-play{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:6px;padding:22px;text-align:left;color:#fff;cursor:pointer;font:inherit;text-decoration:none;background:radial-gradient(120% 80% at 30% 20%,#2b3550 0%,var(--ink) 60%)}
 .fbv-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:var(--ember);display:grid;place-items:center;font-size:28px;padding-left:5px;transition:transform .2s}
 .fbv-play:hover .fbv-icon,.fbv-play:focus-visible .fbv-icon{transform:translate(-50%,-50%) scale(1.08)}
 .fbv-play:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 .fbv-t{font:700 19px/1.25 Georgia,serif}.fbv-n{font-size:13px;opacity:.8}
-.fbv figcaption{font-size:14px;color:var(--mut);margin-top:10px}
+.fbv figcaption{font-size:14px;color:var(--mut);margin-top:10px;text-align:center}
