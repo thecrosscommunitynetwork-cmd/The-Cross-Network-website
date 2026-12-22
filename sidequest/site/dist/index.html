@@ -674,6 +674,9 @@ body.guest #pts{display:none}
   <h2 class="acat">👤 Profile updates <span class="pill pending" id="pqN">0</span></h2>
   <p class="note">Members' profile photos and bios. Nothing shows publicly until you approve it.</p>
   <div id="pqList"></div>
+  <h2 class="acat">📜 Stories waiting for checking <span class="pill pending" id="arqN">0</span></h2>
+  <p class="note">Archive stories found and reworded for you. Check the facts, the sources and the location, change anything you need, then Approve. Approved stories go on the Archives page for paying members.</p>
+  <div id="arqList"></div>
   <h2 class="acat">🤖 From Muse and AI helpers <span class="pill pending" id="aiN">0</span></h2>
   <div class="card" id="aiaCard" style="margin:10px 0"><h3>🔑 AI helper access code</h3>
     <p class="note">Let an AI helper add places, details and photos for one hour. Everything it sends waits here for review. Turn codes on, give the helper the 6-digit code (it changes every 30 seconds and works once), and it gets a pass that lasts 1 hour. Codes switch off by themselves after 15 minutes.</p>
@@ -1106,7 +1109,8 @@ body.guest #pts{display:none}
   <a href="#map"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Map</a>
   <a href="#archives" aria-label="From the archives"><svg viewBox="0 0 24 24"><path d="M4 4h16v4H4zM5 8v12h14V8M10 12h4"/></svg>Archives</a>
   <button type="button" class="netsw" id="netSw" aria-haspopup="dialog" aria-label="Switch to another of our sites (members)"><span class="netsw-b"><svg viewBox="0 0 24 24"><path d="M5 8h13l-3.5-3.5M19 16H6l3.5 3.5"/></svg></span>Switch</button>
-  <a href="#whatson"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/></svg>What's on</a>
+  <!-- What's on is hidden from the tabs for now (Steve, 22 Dec 2026); the page still works from More -->
+  <a href="#business" aria-label="Local business directory"><svg viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v2a3 3 0 0 1-5.3 2 3 3 0 0 1-5.4 0A3 3 0 0 1 4 11zM5 13v7h14v-7M10 20v-4h4v4"/></svg>Directory</a>
   <a href="#more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>More<b class="dot green hide" id="newsDot" style="left:calc(50% - 28px)"></b><b class="dot hide" id="moreDot"></b></a>
 </nav>
 
@@ -1962,9 +1966,9 @@ async function renderArchives(){const box=$('arcBox');if(!box)return;
     try{const r=await fetch('/api/articles',{credentials:'include'});const j=await r.json().catch(()=>({}));arcData=r.ok&&j.ok?{list:j.articles||[]}:{code:r.status,retry:true}}catch(e){arcData={code:0,retry:true}}}
   if(!arcData.list){box.innerHTML=arcData.code===401?'<div class="card"><b>🔒 Please sign in</b><p>From the archives is for paying members. Sign in to read it.</p><p><a class="btn" href="#me">Sign in</a></p></div>':arcData.code===403?'<div class="card"><b>🔒 For paying members</b><p>From the archives is part of paid membership. It helps keep the map free for everyone.</p><p><a class="btn" href="#join">See membership</a></p><p class="note">You can see the titles at <a href="/articles/">themagpyemap.co.uk/articles</a>.</p></div>':'<p class="note">The archives could not be loaded just now. Please try again.</p>';return}
   const L=arcData.list,cats=[...new Set(L.map(x=>x.cat))];
-  const ICON={'Folklore and legend':'🧚','Everyday life':'🏘️','Art and houses':'🏛️','Industry and work':'⚒️','People':'👤','Entertainment':'🎭','Sport':'🏅','War and remembrance':'🎖️'};
+  const ICON={'Dark history':'🕯️','Mysteries':'🔮','Folklore and legend':'🧚','Everyday life':'🏘️','Art and houses':'🏛️','Industry and work':'⚒️','People':'👤','Entertainment':'🎭','Sport':'🏅','War and remembrance':'🎖️'};
   const say=x=>(x.audio||'speechSynthesis' in window)?'<p class="arcsay"><button type="button" class="saybtn" data-say'+(x.audio?' data-audio="'+esc(x.audio)+'"':'')+' aria-pressed="false" aria-label="Listen to this article" title="Listen">🔊</button> <button type="button" class="saybtn sm" data-saystop hidden aria-label="Stop reading" title="Stop">⏹</button> <span class="note arcsayst" role="status" aria-live="polite">'+(x.audio?'Read by an AI voice':'')+'</span></p>':'';
-  const card=x=>'<details class="arcd"><summary>'+(x.img?'<img class="arcth" src="'+esc(x.img.src)+'" alt="" loading="lazy">':'<span class="arcth"></span>')+'<span class="arcst"><b>'+esc(x.t)+'</b><span class="arcm">'+esc(x.when)+'</span><span class="arcsum">'+esc(x.sum)+'</span></span></summary><div class="arcbody">'+say(x)+(x.img?'<figure><img src="'+esc(x.img.src)+'" alt="'+esc(x.img.alt)+'" loading="lazy"><figcaption>'+esc(x.img.cap)+' '+(x.img.link?'<a href="'+esc(x.img.link)+'" target="_blank" rel="noopener">'+esc(x.img.credit)+'</a>':'<b>'+esc(x.img.credit)+'</b>')+'</figcaption></figure>':'')+x.p.map(t=>/^## /.test(t)?'<h4 class="arch4">'+esc(t.slice(3))+'</h4>':'<p>'+esc(t)+'</p>').join('')+(x.by?'<p class="note">'+esc(x.byPre||'In his own words: ')+esc(x.by)+'.'+((x.src||[]).length?' Also using ':'')+'':'<p class="note">Written in our own words, based on an article in ')+(x.src||[]).map(r=>'<a href="'+esc(r[1])+'" target="_blank" rel="noopener">'+esc(r[0])+'</a>').join(' · ')+', with thanks.</p></div></details>';
+  const card=x=>'<details class="arcd"><summary>'+(x.img?'<img class="arcth" src="'+esc(x.img.src)+'" alt="" loading="lazy">':'<span class="arcth"></span>')+'<span class="arcst"><b>'+esc(x.t)+'</b><span class="arcm">'+esc(x.when)+'</span><span class="arcsum">'+esc(x.sum)+'</span></span></summary><div class="arcbody">'+say(x)+(x.img?'<figure><img src="'+esc(x.img.src)+'" alt="'+esc(x.img.alt)+'" loading="lazy"><figcaption>'+esc(x.img.cap)+' '+(x.img.link?'<a href="'+esc(x.img.link)+'" target="_blank" rel="noopener">'+esc(x.img.credit)+'</a>':'<b>'+esc(x.img.credit)+'</b>')+'</figcaption></figure>':'')+(x.loc&&x.loc.name?'<p class="note">📍 '+esc(x.loc.name)+(Number.isFinite(x.loc.lat)&&Number.isFinite(x.loc.lng)?' · <a href="'+esc(osmAt(x.loc.lat,x.loc.lng))+'" target="_blank" rel="noopener">see where</a>':'')+'</p>':'')+x.p.map(t=>/^## /.test(t)?'<h4 class="arch4">'+esc(t.slice(3))+'</h4>':'<p>'+esc(t)+'</p>').join('')+(x.by?'<p class="note">'+esc(x.byPre||'In his own words: ')+esc(x.by)+'.'+((x.src||[]).length?' Also using ':'')+'':'<p class="note">Written in our own words, based on an article in ')+(x.src||[]).map(r=>'<a href="'+esc(r[1])+'" target="_blank" rel="noopener">'+esc(r[0])+'</a>').join(' · ')+', with thanks.</p></div></details>';
   const feat=L.find(x=>x.feat);
   box.innerHTML=(feat?'<section class="arcfeat" aria-label="Featured story"><h3 class="arch"><span aria-hidden="true">⭐</span> Featured story</h3>'+card(feat)+'</section>':'')+'<div class="arcchips" role="group" aria-label="Show a category"><button type="button" class="arcchip on" data-arccat="" aria-pressed="true">All <small>'+L.length+'</small></button>'+cats.map(c=>'<button type="button" class="arcchip" data-arccat="'+esc(c)+'" aria-pressed="false">'+(ICON[c]||'📜')+' '+esc(c)+' <small>'+L.filter(x=>x.cat===c).length+'</small></button>').join('')+'</div>'+
     cats.map(c=>'<section class="arcsec" data-arcsec="'+esc(c)+'"><h3 class="arch"><span aria-hidden="true">'+(ICON[c]||'📜')+'</span> '+esc(c)+'</h3>'+L.filter(x=>x.cat===c).map(card).join('')+'</section>').join('')}
@@ -3315,6 +3319,34 @@ function renderPq(){const el=$('pqList');if(!el)return;const L=Object.entries(pq
 document.addEventListener('click',async e=>{const a=e.target.closest('[data-pqok],[data-pqno]');if(!a||!db||!isAdmin)return;const id=a.dataset.pqok||a.dataset.pqno,q=pqs[id],m=$('pqm-'+id);
   try{if(a.dataset.pqok&&q)await db.doc('pubp/'+id).set(Object.assign({name:String(q.name||'').slice(0,30),bio:String(q.bio||'').slice(0,200),pic:safeUrl(q.pic)||''},profExtra(q),{t:Date.now()}));await db.doc('pq/'+id).delete();toast(a.dataset.pqok?'Profile approved. It\'s live now.':'Profile change rejected.')}
   catch(err){if(m){m.textContent='Couldn\'t save: '+(err.code||err.message||'error');m.className='msg bad'}}});
+// ---------- Archive stories waiting for staff (arcq) → approved (arcp), which /api/articles sends to paying members ----------
+let arcq={},arcpN=0;
+const ARC_CATS=['Folklore and legend','Dark history','Mysteries','Everyday life','Industry and work','People','War and remembrance','Art and houses','Entertainment','Sport'];
+const osmAt=(lat,lng)=>'https://www.openstreetmap.org/?mlat='+lat+'&mlon='+lng+'#map=17/'+lat+'/'+lng;
+function renderArq(){const el=$('arqList');if(!el)return;const L=Object.entries(arcq).sort((a,b)=>(a[1].at||0)-(b[1].at||0));$('arqN').textContent=L.length;
+  el.innerHTML=L.length?L.map(([id,a])=>{const k=esc(id),loc=a.loc||{},has=Number.isFinite(+loc.lat)&&Number.isFinite(+loc.lng)&&loc.lat!==null;
+   return '<details class="card arq" style="margin:10px 0"><summary style="cursor:pointer"><b>'+esc(a.t||'Untitled')+'</b> <span class="note">· '+esc(a.cat||'')+' · '+esc(a.when||'')+(loc.name?' · 📍 '+esc(loc.name):'')+'</span></summary>'+
+    '<form class="f" data-arq="'+k+'" style="margin-top:10px"><label>Title<input name="t" maxlength="140" value="'+esc(a.t||'')+'"></label>'+
+    '<div class="g2"><label>Category<select name="cat">'+ARC_CATS.concat(ARC_CATS.includes(a.cat)||!a.cat?[]:[a.cat]).map(c=>'<option'+(c===a.cat?' selected':'')+'>'+esc(c)+'</option>').join('')+'</select></label><label>When<input name="when" maxlength="60" value="'+esc(a.when||'')+'"></label></div>'+
+    '<label>One-line summary<input name="sum" maxlength="300" value="'+esc(a.sum||'')+'"></label>'+
+    '<label>Story (leave a blank line between paragraphs)<textarea name="p" rows="12" maxlength="20000">'+esc((a.p||[]).join('\n\n'))+'</textarea></label>'+
+    '<div class="g2"><label>Location name<input name="ln" maxlength="120" value="'+esc(loc.name||'')+'"></label><label>Latitude, longitude<input name="ll" maxlength="40" value="'+(has?esc(loc.lat+', '+loc.lng):'')+'" placeholder="53.5451, -2.6325"></label></div>'+
+    (has?'<p class="note" style="margin:0"><a href="'+esc(osmAt(+loc.lat,+loc.lng))+'" target="_blank" rel="noopener">📍 Check this location on OpenStreetMap</a></p>':'<p class="note" style="margin:0">No exact location yet.</p>')+
+    '<p class="note" style="margin:8px 0 2px"><b>Sources</b></p><ul class="note" style="margin:0">'+(a.src||[]).map(r=>'<li><a href="'+esc(safeUrl(r[1]))+'" target="_blank" rel="noopener">'+esc(r[0])+'</a></li>').join('')+'</ul>'+
+    (a.check?'<p class="note" style="margin:6px 0 0">🔎 <b>Please check:</b> '+esc(a.check)+'</p>':'')+
+    '<label class="tick" style="margin-top:8px"><input type="checkbox" name="ok"> I\'ve checked the facts, sources and location.</label>'+
+    '<div class="row"><button class="btn sm" data-arqgo="ok">Approve and publish</button><button type="button" class="btn sm ghost" data-arqsave="'+k+'">Save changes</button><button type="button" class="btn sm ghost" data-arqno="'+k+'" style="color:var(--bad)">Reject</button><span class="msg" id="arqm-'+k+'"></span></div></form></details>'}).join(''):'<p class="note">Nothing waiting.</p>'}
+function arqRead(f,id){const a=Object.assign({},arcq[id]),ll=f.ll.value.split(',').map(x=>parseFloat(x));delete a.id;
+  a.t=f.t.value.trim();a.cat=f.cat.value;a.when=f.when.value.trim();a.sum=f.sum.value.trim();a.p=f.p.value.split(/\n\s*\n/).map(x=>x.replace(/\s*\n\s*/g,' ').trim()).filter(Boolean);
+  a.loc={name:f.ln.value.trim(),lat:Number.isFinite(ll[0])?ll[0]:null,lng:Number.isFinite(ll[1])?ll[1]:null};return a}
+document.addEventListener('submit',async e=>{const f=e.target.closest('[data-arq]');if(!f)return;e.preventDefault();const id=f.dataset.arq,m=$('arqm-'+id);if(!db||!isAdmin)return;
+  if(!f.ok.checked){m.textContent='Tick the box to confirm you\'ve checked it.';m.className='msg bad';return}
+  const a=arqRead(f,id);if(!a.t||!a.p.length){m.textContent='It needs a title and some text.';m.className='msg bad';return}
+  try{a.slug=String(a.slug||id).toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,80)||id;a.by=a.by||'The Cross Community Network CIC ('+new Date().toLocaleDateString('en-GB')+')';a.byPre=a.byPre||'Written by ';a.ok={by:staffName(),t:Date.now()};
+    a.at=Date.now();await db.doc('arcp/'+a.slug).set(a);await db.doc('arcq/'+id).delete();arcData=null;toast('Published on the Archives page.')}catch(err){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-arqsave],[data-arqno]');if(!b||!db||!isAdmin)return;const id=b.dataset.arqsave||b.dataset.arqno,m=$('arqm-'+id);
+  try{if(b.dataset.arqsave){const f=document.querySelector('[data-arq="'+id+'"]');await db.doc('arcq/'+id).set(arqRead(f,id));toast('Saved. It\'s still waiting for you.')}
+   else{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to reject';return}await db.doc('arcq/'+id).delete();toast('Story rejected and removed.')}}catch(err){if(m){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}}});
 // ---------- Magpye Explorer (early access) ----------
 // Locked ("coming soon") until a member has xplus/<id> (from an early-access code or given by the main admin).
 // Personal lists live in xp/<id>; the gem of the week in xpset/gem.
@@ -3652,6 +3684,7 @@ function renderCmd(){cmdTry(admJump);const L=$('cmdList');if(!L)return;tagPillar
   add('act',st.status==='red'&&!(+lock.until>now)?1:0,'🛡️','The security sweep found signs of attack','#admin','Site security');
   add('act',fails,'🛡️',fails+' daily security check'+(fails>1?'s':'')+' failed','#admin','Site security');
   add('act',cmdTry(()=>Object.values(secQ).filter(q=>q&&q.open).length,0),'🚨','Safety alerts to check','#members','Safety');
+  add('new',cmdTry(()=>Object.keys(arcq).length,0),'📜','Archive stories waiting for you to check','#review','Stories waiting for checking');
   add('act',cmdTry(()=>allFlags.filter(x=>!fres[x.k]).length,0),'🚩','Reports from members to check','#review','Report');
   add('act',cmdTry(()=>socWaiting().length,0),'📣','Social posts waiting for your approval','#admin','Social posts');
   add('act',cmdTry(()=>Object.values(press).filter(x=>x.status==='new').length,0),'📰','Journalist requests with a pitch ready for you','#admin','Journalist requests');
@@ -4600,6 +4633,7 @@ if(S.lyr&&typeof S.lyr==='object')Object.keys(layers).forEach(k=>{if(typeof S.ly
   db.doc('xpset/gem').onSnapshot(d=>{xpGem=d.exists?d.data():null;if(location.hash==='#xplore')renderXp()},()=>{});
   if(isOwner)db.collection('xplus').limit(5000).onSnapshot(s=>{allXp={};docs(s).forEach(x=>allXp[x.id]=x);if(location.hash==='#members')renderMembers()},()=>{});
   db.collection('pubp').limit(3000).onSnapshot(s=>{pubp=Object.fromEntries(docs(s).map(d=>[d.id,d]));renderBoard();renderProfCard()},()=>{});
+  if(isAdmin){db.collection('arcq').limit(300).onSnapshot(s=>{arcq=Object.fromEntries(docs(s).map(d=>[d.id,d]));renderArq();cmdTry(renderCmd)},()=>{});db.collection('arcp').limit(500).onSnapshot(s=>{arcpN=docs(s).length},()=>{})}
   if(isAdmin)db.collection('pq').limit(500).onSnapshot(s=>{pqs=Object.fromEntries(docs(s).map(d=>[d.id,d]));renderPq()},()=>{});
   db.collection('pois').limit(300).onSnapshot(s=>{poiRaw=Object.fromEntries(docs(s).map(d=>[d.id,d]));extra=docs(s).filter(p=>num(p.lat)&&num(p.lng)).map(p=>({id:'c-'+p.id,rid:p.id,name:String(p.name||'Local place'),about:String(p.about||''),addr:typeof p.addr==='string'?p.addr:'',lat:p.lat,lng:p.lng,img:p.img,cat:CATS[p.cat]&&p.cat!=='quest'?p.cat:'community',il:ILLOS.includes(p.il)?p.il:'park',story:Array.isArray(p.story)?p.story.filter(t=>typeof t==='string'&&t.trim()).slice(0,30):[],hidden:p.hidden===true,yt:typeof p.yt==='string'?p.yt:'',link:typeof p.link==='string'&&/^https:\/\//.test(p.link)?p.link.slice(0,300):'',by:typeof p.by==='string'?p.by.slice(0,20):'',byU:typeof p.byU==='string'?p.byU.slice(0,80):''}));refresh()},()=>{});
   db.doc('content/site').onSnapshot(d=>{CONTENT=d.exists?d.data():{};applyContent();if(location.hash==='#heritage')renderHeritage()},()=>{});

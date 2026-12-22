@@ -63,7 +63,7 @@ try {
   await p.click('#homeLink'); await p.waitForLoadState('load'); await wait(800);
   log('logo-goes-home', !(await p.url()).includes('#') && await p.isVisible('#v-map') && !(await p.isVisible('#welcome')), await p.url());
   // visitors who haven't joined: Map, What's on, More, red switch, then Explore and Heritage greyed; no Compete, no report button
-  log('guest-tab-order', await p.evaluate(() => [...document.querySelectorAll('#pubTabs > *')].filter(e => e.offsetParent).sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(e => e.id || e.getAttribute('href')).join(' ')) === '#map #archives netSw #whatson #more');
+  log('guest-tab-order', await p.evaluate(() => [...document.querySelectorAll('#pubTabs > *')].filter(e => e.offsetParent).sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(e => e.id || e.getAttribute('href')).join(' ')) === '#map #archives netSw #business #more');
   log('guest-archives-heritage-grey', await p.evaluate(() => ['archives'].every(v => document.querySelector('#pubTabs a[href="#' + v + '"]').classList.contains('lk')) && ['heritage'].every(v => document.querySelector('#v-more .menu a[href="#' + v + '"]').classList.contains('lk'))));
   log('guest-no-report-button', !(await p.isVisible('#probBtn')));
   const lyrT = await p.evaluate(() => { drawChips(); return [...document.querySelectorAll('#lyrPanel section')].map(x => x.textContent).join(' | '); });
@@ -129,11 +129,10 @@ try {
   // sign out
   await p.click('[data-wsignout]'); await p.waitForLoadState('load'); await wait(800);
   log('signed-out-again', !(await (await p.request.get(BASE + '/api/me')).json()).signedIn);
-  // What's on: hovering the tab offers areas across the UK; picking one shows its events and places to look
+  // What's on is off the tab bar for now (Steve, 22 Dec 2026): the Directory tab is there instead, and What's on still opens from More
   await p.setViewportSize({ width: 1366, height: 768 }); await wait(300);
-  await p.hover('#pubTabs a[href="#whatson"]'); await wait(300);
-  log('whatson-area-menu', await p.isVisible('#areaMenu') && (await p.textContent('#areaMenu')).includes('Chester'));
-  await p.click('#areaMenu [data-area=bolton]'); await wait(600);
+  log('directory-tab-not-whatson', !(await p.$('#pubTabs a[href="#whatson"]')) && !!(await p.$('#pubTabs a[href="#business"]')) && !!(await p.$('#v-more .menu a[href="#whatson"]')));
+  await p.goto(BASE + '/#whatson'); await wait(600); await p.selectOption('#evArea', 'bolton'); await wait(600);
   log('whatson-area-picked', (await p.url()).endsWith('#whatson') && (await p.textContent('#evAreaName')) === 'Bolton');
   log('whatson-links', !!(await p.$('#evMore a[href="https://www.eventbrite.co.uk/d/united-kingdom--bolton/events/"]')));
   log('skiddle-affiliate', !!(await p.$('#evMore a[href="https://www.skiddle.com/whats-on/Bolton/?sktag=16033"]')) && !!(await p.$('#evMore a[href="https://www.skiddle.com/festivals/?sktag=16033"]')));

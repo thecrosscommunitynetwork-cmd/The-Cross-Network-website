@@ -80,6 +80,8 @@ const RULES = {
   // here until staff approve or reject them on the Review page; their photos stay private until then.
   // ailog/<id>: every accepted or refused attempt to send one. Only the server writes either.
   aisub: ['admin', 'owner'], ailog: ['admin', 'owner'],
+  // archive stories: arcq waits for staff to check; arcp is approved and sent only to paying members by /api/articles
+  arcq: ['admin', 'admin'], arcp: ['admin', 'admin'],
   // mlabel/<member>: a short label staff give an account (to tell apart accounts with the same name)
   mlabel: ['admin', 'admin'],
   // people who declined an event invite: never emailed again (staff can see the list; only the server writes it)
@@ -1340,7 +1342,24 @@ async function widgetToday(env) {
 async function archiveArticles(env, me) {
   if (!me) return fail(401, 'Please sign in first.');
   if (!(await isPaidMember(env, me))) return json({ ok: false, paid: false, error: 'From the archives is for paying members.' }, 403);
-  return json({ ok: true, articles: globalThis.MAGPYE_ARTICLES || [] });
+  const base = globalThis.MAGPYE_ARTICLES || [], have = new Set(base.map(a => a.slug));
+  const { results = [] } = await env.DB.prepare("SELECT data FROM docs WHERE coll='arcp' AND del=0 ORDER BY t DESC LIMIT 500").all();
+  const extra = results.map(r => { try { return cleanStory(JSON.parse(r.data)); } catch (e) { return null; } }).filter(a => a && !have.has(a.slug));
+  return json({ ok: true, articles: base.concat(extra) });
+}
+// Stories staff approved in the admin panel: keep only the fields the archive shows, as plain text and https links.
+export function cleanStory(a) {
+  if (!a || typeof a !== 'object') return null;
+  const t = (v, n) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n), url = u => /^https:\/\/[^\s<>"]+$/.test(String(u || '')) ? String(u).slice(0, 400) : '';
+  const slug = t(a.slug, 80).toLowerCase().replace(/[^a-z0-9-]/g, '');
+  const p = (Array.isArray(a.p) ? a.p : []).map(x => t(x, 3000)).filter(Boolean).slice(0, 40);
+  if (!slug || !t(a.t, 140) || !p.length) return null;
+  const out = { slug, t: t(a.t, 140), cat: t(a.cat, 40) || 'Everyday life', when: t(a.when, 60), sum: t(a.sum, 300), p,
+    by: t(a.by, 120), byPre: t(a.byPre, 40) || 'Written by ', src: (Array.isArray(a.src) ? a.src : []).map(r => [t(r && r[0], 200), url(r && r[1])]).filter(r => r[0] && r[1]).slice(0, 10),
+    tags: (Array.isArray(a.tags) ? a.tags : []).map(x => t(x, 40)).filter(Boolean).slice(0, 10) };
+  if (a.loc && typeof a.loc === 'object') { const lat = +a.loc.lat, lng = +a.loc.lng; out.loc = { name: t(a.loc.name, 120), lat: Number.isFinite(lat) && Math.abs(lat) <= 90 ? lat : null, lng: Number.isFinite(lng) && Math.abs(lng) <= 180 ? lng : null }; }
+  if (/^fa[0-9a-f]{14}$/.test(a.audio || '')) out.audio = a.audio;
+  return out;
 }
 async function signupStuck(env, me) {
   if (!me || !me.admin) return fail(403, 'Only staff can see this.');

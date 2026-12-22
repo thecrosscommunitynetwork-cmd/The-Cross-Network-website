@@ -1628,6 +1628,18 @@ test('From the archives: full articles only for paying members and staff', async
   const p = await call('GET', '/api/articles', { cookie: paid });
   assert.equal(p.status, 200); assert.equal(p.j.articles[0].p[0], 'full text');
   assert.equal((await call('GET', '/api/articles', { cookie: boss })).status, 200, 'staff can read them');
+  // stories waiting in arcq stay hidden; approved ones in arcp join the list, cleaned
+  await env.DB.prepare("INSERT INTO docs (path, coll, data, t) VALUES ('arcq/x', 'arcq', ?1, 1)").bind(JSON.stringify({ slug: 'waiting', t: 'Waiting story', p: ['secret draft'] })).run();
+  await env.DB.prepare("INSERT INTO docs (path, coll, data, t) VALUES ('arcp/y', 'arcp', ?1, 2)").bind(JSON.stringify({ slug: 'pit', t: 'Pit story', cat: 'Industry and work', p: ['<b>text</b>'], src: [['Film', 'javascript:alert(1)'], ['Wiki', 'https://en.wikipedia.org/wiki/X']], loc: { name: 'Westhoughton', lat: 53.55, lng: -2.52 }, evil: 1 })).run();
+  const q = (await call('GET', '/api/articles', { cookie: paid })).j.articles;
+  assert.ok(!q.some(a => a.slug === 'waiting'), 'pending stories are never sent');
+  const pit = q.find(a => a.slug === 'pit');
+  assert.ok(pit && pit.p[0] === '<b>text</b>' && !('evil' in pit), 'approved story is added, unknown fields dropped (text is escaped when shown)');
+  assert.deepEqual(pit.src, [['Wiki', 'https://en.wikipedia.org/wiki/X']], 'only https sources are kept');
+  assert.equal(pit.loc.name, 'Westhoughton');
+  const mem = { id: 'm1', admin: false };
+  assert.equal(allowed('arcq/x', 'read', mem), false, 'members cannot read waiting stories');
+  assert.equal(allowed('arcp/y', 'read', mem), false, 'approved stories only reach members through /api/articles');
   delete globalThis.MAGPYE_ARTICLES;
 });
 
