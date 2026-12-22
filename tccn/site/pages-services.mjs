@@ -133,7 +133,7 @@ const fbVideo = v => {
     ? `<button type="button" class="fbv-play has-thumb" data-ytv="${v.yt}" aria-label="Play video: ${v.title}">${v.thumb ? img(v.thumb, '', { cls: 'fbv-thumb' }) : `<img class="fbv-thumb" src="https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">`}<span class="fbv-icon" aria-hidden="true">▶</span></button>`
     : `<a class="fbv-play" href="${fbUrl(v)}" target="_blank" rel="noopener" aria-label="Watch on Facebook: ${v.title}">${inner}<span class="fbv-n">${v.len} · Opens on Facebook</span></a>`;
   return `<figure class="fbv" id="video-${v.yt || v.fb}"><div class="${cls}">${play}</div>
-<figcaption>${v.yt ? `<strong class="fbv-cap">${v.title}</strong> <span class="fbv-len">${v.len}</span><br>` : ''}${v.note} ${v.yt ? `<a href="https://www.youtube.com/watch?v=${v.yt}" rel="noopener" target="_blank">Watch on YouTube</a>` : `<a href="${fbUrl(v)}" rel="noopener" target="_blank">Watch on Facebook</a>`}</figcaption></figure>`;
+<figcaption>${v.yt ? `To watch on YouTube, <a href="https://www.youtube.com/watch?v=${v.yt}" rel="noopener" target="_blank" aria-label="Watch ${v.title} on YouTube">press here</a>` : `${v.note} <a href="${fbUrl(v)}" rel="noopener" target="_blank">Watch on Facebook</a>`}</figcaption></figure>`;
 };
 export function mediaPage(faqs) {
   const body = hero({
