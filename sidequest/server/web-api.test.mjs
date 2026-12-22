@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, leadSweep } from './web-api.js';
+import { cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, leadSweep } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -1637,6 +1637,9 @@ test('From the archives: full articles only for paying members and staff', async
   assert.ok(pit && pit.p[0] === '<b>text</b>' && !('evil' in pit), 'approved story is added, unknown fields dropped (text is escaped when shown)');
   assert.deepEqual(pit.src, [['Wiki', 'https://en.wikipedia.org/wiki/X']], 'only https sources are kept');
   assert.equal(pit.loc.name, 'Westhoughton');
+  const good = cleanStory({ slug: 'x', t: 'X', p: ['y'], img: { src: 'https://upload.wikimedia.org/a.jpg', alt: 'a', credit: 'Me, CC BY-SA 4.0', link: 'https://commons.wikimedia.org/wiki/File:A.jpg' } });
+  assert.equal(good.img.credit, 'Me, CC BY-SA 4.0', 'Commons pictures are kept with their credit');
+  assert.equal(cleanStory({ slug: 'x', t: 'X', p: ['y'], img: { src: 'https://evil.example/a.jpg' } }).img, undefined, 'pictures from other sites are dropped');
   await env.DB.prepare("INSERT INTO docs (path, coll, data, t) VALUES ('arcloc/a', 'arcloc', ?1, 3)").bind(JSON.stringify({ name: 'Wigan Pier', lat: 53.54, lng: -2.64 })).run();
   const pins = (await call('GET', '/api/articles/pins')).j.pins;
   assert.deepEqual(pins.map(x => x.slug).sort(), ['a', 'pit'], 'signed-out visitors get pins for located stories only');

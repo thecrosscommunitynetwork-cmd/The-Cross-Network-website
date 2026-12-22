@@ -1377,6 +1377,10 @@ export function cleanStory(a) {
     tags: (Array.isArray(a.tags) ? a.tags : []).map(x => t(x, 40)).filter(Boolean).slice(0, 10) };
   if (a.loc && typeof a.loc === 'object') { const lat = +a.loc.lat, lng = +a.loc.lng; out.loc = { name: t(a.loc.name, 120), lat: Number.isFinite(lat) && Math.abs(lat) <= 90 ? lat : null, lng: Number.isFinite(lng) && Math.abs(lng) <= 180 ? lng : null }; }
   if (/^fa[0-9a-f]{14}$/.test(a.audio || '')) out.audio = a.audio;
+  // a picture: only from Wikimedia Commons or our own /img or /api/file, with its credit and licence link
+  if (a.img && typeof a.img === 'object' && /^(https:\/\/upload\.wikimedia\.org\/[^\s<>"]+|\/img\/[\w./-]+|\/api\/file\/[\w-]+)$/.test(String(a.img.src || ''))) {
+    out.img = { src: String(a.img.src).slice(0, 500), alt: t(a.img.alt, 200), cap: t(a.img.cap, 300), credit: t(a.img.credit, 200), link: url(a.img.link) };
+  }
   return out;
 }
 async function signupStuck(env, me) {
