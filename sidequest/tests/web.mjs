@@ -175,6 +175,8 @@ try {
       log('member-profile-reviewed-then-live', card && sent && hidden && before && q.includes('Boss the Explorer') && live.includes('I love old mills.') && live.includes('Retired miner') && live.includes('Camping') && live.includes('Canal boating') && live.includes('Bella the spaniel') && live.includes('example.org') && left.includes('Nothing waiting'), [card, sent, before, q.slice(0, 80), live.slice(0, 160)].join(' | '));
       const btn = await a.$('#board [data-prof]:has-text("Boss the Explorer")'); if (btn) { await btn.click(); await a.waitForTimeout(600); }
       const sh = btn ? await a.textContent('#sheet') : '';
+      if (process.env.SHOT_DIR && btn) await (await a.$('#sheet .pcard')).screenshot({ path: process.env.SHOT_DIR + '/profile.png' }).catch(() => {});
+      log('profile-colour-card', btn ? await a.evaluate(() => !!document.querySelector('#sheet .pcard .phero .pstats') && getComputedStyle(document.querySelector('#sheet .phero')).backgroundImage.includes('gradient')) : false);
       log('leaderboard-opens-profile', sh.includes('Boss the Explorer') && sh.includes('Places added') && sh.includes('Shared on the map') && sh.includes('Camping'), sh.slice(0, 160));
       await a.evaluate(() => document.querySelector('#sheet [data-close]')?.click());
       log('share-form-video-link', await a.evaluate(() => !!document.getElementById('fVid')));
