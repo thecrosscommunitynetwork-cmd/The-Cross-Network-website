@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1797844405.6594517,
-    "seen": 1797844631.8319383,
-    "ast_hash": "8d1cb4a647b2de14148cf31e8d035e9a",
+    "mtime": 1797977415.8388348,
+    "seen": 1797981774.4371207,
+    "ast_hash": "f1a4316cfcc01d4bc79efdb6e293f75f",
     "semantic_hash": ""
   },
   "docs/best-websites-for-programmers/README.md": {
@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1797959996.2695982,
-    "seen": 1797961363.7188923,
-    "ast_hash": "62f88b8b2d85051983c2c021c1bf5d07",
+    "mtime": 1797978550.616426,
+    "seen": 1797981774.4378064,
+    "ast_hash": "4e817fbc3f599398442df5732ba04913",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/flow.js": {
-    "mtime": 1797960376.275551,
-    "seen": 1797961363.7171783,
-    "ast_hash": "9cb1a8bd59cac0cbfe384c08aefa1b44",
+    "mtime": 1797979477.4477575,
+    "seen": 1797981774.4364047,
+    "ast_hash": "5b3769b962cca1465951f9fba98852cc",
     "semantic_hash": ""
   },
   "sidequest/tests/mock.js": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1797946498.6128514,
-    "seen": 1797948356.630672,
-    "ast_hash": "68efee4dfd4d4236aae51f7aa54454b1",
+    "mtime": 1797978297.5674942,
+    "seen": 1797981774.436309,
+    "ast_hash": "a5676f515553b8a35e22021950068481",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
@@ -1188,15 +1188,15 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1797959927.9272158,
-    "seen": 1797961363.7170258,
-    "ast_hash": "b09de7c637879245cef03000c581e224",
+    "mtime": 1797977915.5934796,
+    "seen": 1797981774.4363043,
+    "ast_hash": "e3f607c828b6e1209d2438d27fe0d208",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1797959927.9283726,
-    "seen": 1797961363.7170281,
-    "ast_hash": "4623fb20188630d6aac6c173a35fd87c",
+    "mtime": 1797977915.59477,
+    "seen": 1797981774.4363065,
+    "ast_hash": "9365ebf19d2907003267ca1f94f520bd",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
@@ -2046,9 +2046,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/WEEKLY.md": {
-    "mtime": 1797437593.7435393,
-    "seen": 1797437956.151714,
-    "ast_hash": "2c29f08209bef64c7000a0ecda83bbd7",
+    "mtime": 1797977415.839586,
+    "seen": 1797981774.4378912,
+    "ast_hash": "836703e2b53e2f754ab9e09beee516bb",
     "semantic_hash": ""
   },
   "sidequest/marketing/make-reels.mjs": {
@@ -3360,9 +3360,9 @@
     "semantic_hash": ""
   },
   "sidequest/articles.json": {
-    "mtime": 1797950039.0849319,
-    "seen": 1797951463.106671,
-    "ast_hash": "6eb71e1255b006f887b7dfccbad74864",
+    "mtime": 1797979151.640443,
+    "seen": 1797981774.434313,
+    "ast_hash": "64211c9e1cc2bf77c53f35fa34d7930e",
     "semantic_hash": ""
   },
   "sidequest/marketing/graphics/arc/alhambra-wrestlers.jpg": {
@@ -3564,9 +3564,9 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1797951475.9496896,
-    "seen": 1797953483.3578422,
-    "ast_hash": "9aee394bd4428e0d443d358591032549",
+    "mtime": 1797976005.5744517,
+    "seen": 1797981774.4371848,
+    "ast_hash": "146d99fb7b4ec0a369c990ee011ef760",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
@@ -3786,9 +3786,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/archive-audio.mjs": {
-    "mtime": 1797366641.2808733,
-    "seen": 1797367029.7409022,
-    "ast_hash": "0182dfb9ea220a07886427f2e54b75cb",
+    "mtime": 1797978558.7272112,
+    "seen": 1797981774.4344764,
+    "ast_hash": "4b3e56115ad6c34acb930ca02298fcc3",
     "semantic_hash": ""
   },
   "sidequest/tests/tone.mp3": {
@@ -4725,6 +4725,426 @@
     "mtime": 1797944658.3199165,
     "seen": 1797945740.6085296,
     "ast_hash": "5779c91caf4129606db6a5b0457132ff",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/avebury.jpg": {
+    "mtime": 1797981569.688587,
+    "seen": 1797981774.4403477,
+    "ast_hash": "2150628ff5e103a4cb7f93d71cc319a5",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/barghest-black-dogs.jpg": {
+    "mtime": 1797981569.708587,
+    "seen": 1797981774.44035,
+    "ast_hash": "615faa8e05d2f9a7db9a6542632b51e4",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/battle-abbey.jpg": {
+    "mtime": 1797981569.724587,
+    "seen": 1797981774.4403517,
+    "ast_hash": "0d75cb3d73f4cd5b9c04311fd545e5ad",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/becket-canterbury.jpg": {
+    "mtime": 1797981569.7405868,
+    "seen": 1797981774.4403536,
+    "ast_hash": "67908afe358bb691f7f81f0408b96c38",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/beeston-castle.jpg": {
+    "mtime": 1797981569.7565868,
+    "seen": 1797981774.4403558,
+    "ast_hash": "6498d306f06065b6b3be581886d0b0bd",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/blackpool-tower.jpg": {
+    "mtime": 1797981569.7725868,
+    "seen": 1797981774.4403582,
+    "ast_hash": "e52ed86a725ca2e9b0dbf240643af7d8",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/boggart-hole-clough.jpg": {
+    "mtime": 1797981569.7885869,
+    "seen": 1797981774.4403603,
+    "ast_hash": "66a629a8b216190140c44e4b737c8766",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/bosworth-field.jpg": {
+    "mtime": 1797981569.804587,
+    "seen": 1797981774.4403622,
+    "ast_hash": "45aad18bbce35589e8a0a396cc6e7bb6",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/bramall-hall.jpg": {
+    "mtime": 1797981569.820587,
+    "seen": 1797981774.4403965,
+    "ast_hash": "bf2496ce13df5bfc9b807abeac580680",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/chester-rows.jpg": {
+    "mtime": 1797981569.840587,
+    "seen": 1797981774.4404266,
+    "ast_hash": "769394959a9787a595d2775dac07a184",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/chethams-library.jpg": {
+    "mtime": 1797981569.856587,
+    "seen": 1797981774.4404283,
+    "ast_hash": "0dfcc8588b7b3976ba50c4842cb3adf5",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/chingle-hall.jpg": {
+    "mtime": 1797981569.8685868,
+    "seen": 1797981774.4404302,
+    "ast_hash": "44afee9cacd0f167210b3e09afe0e77f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/chislehurst-caves.jpg": {
+    "mtime": 1797981569.892587,
+    "seen": 1797981774.440432,
+    "ast_hash": "1f4e8e078651b60fe1acbe9a7f42cfca",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/clifton-hall-colliery-disaster.jpg": {
+    "mtime": 1797981569.912587,
+    "seen": 1797981774.440462,
+    "ast_hash": "483191d1e809f722aaee127f42c493ce",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/clitheroe-castle.jpg": {
+    "mtime": 1797981569.928587,
+    "seen": 1797981774.4404645,
+    "ast_hash": "494a903a47b570cec889322bb937db05",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/corfe-castle.jpg": {
+    "mtime": 1797981569.944587,
+    "seen": 1797981774.4404664,
+    "ast_hash": "a9516a8bc50d9d14f4a20cdc072398bc",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/coventry-cathedral-ruins.jpg": {
+    "mtime": 1797981569.9605868,
+    "seen": 1797981774.4404688,
+    "ast_hash": "b00e11a06768632f00db08d6183a818f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/creswell-crags.jpg": {
+    "mtime": 1797981569.9765868,
+    "seen": 1797981774.4404707,
+    "ast_hash": "d86887b0eb3bb1d76447482884cb5428",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/cross-bones-graveyard.jpg": {
+    "mtime": 1797981569.9965868,
+    "seen": 1797981774.4404724,
+    "ast_hash": "4eb78ab1b18dd9bfd6372d7a21db8c81",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/dover-castle.jpg": {
+    "mtime": 1797981570.0165868,
+    "seen": 1797981774.4404743,
+    "ast_hash": "1d95f5c52beda9bc42c1bc74abc1f996",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/execution-dock.jpg": {
+    "mtime": 1797981570.0285869,
+    "seen": 1797981774.440476,
+    "ast_hash": "f327a9fe39833996f8da31744973e2a0",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/eyam-plague-village.jpg": {
+    "mtime": 1797981570.044587,
+    "seen": 1797981774.4404776,
+    "ast_hash": "537a6c1ef99e29332b632ba557a551c0",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/fort-de-souville.jpg": {
+    "mtime": 1797981570.060587,
+    "seen": 1797981774.4404795,
+    "ast_hash": "a077c397dd01b0d6612a7eefe853a072",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/gawthorpe-hall.jpg": {
+    "mtime": 1797981570.076587,
+    "seen": 1797981774.4404812,
+    "ast_hash": "f0349ba1ef3e5b98c4aa14a66151b884",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/hall-i-th-wood.jpg": {
+    "mtime": 1797981570.096587,
+    "seen": 1797981774.4405355,
+    "ast_hash": "03070e00202b16388a9e551eb6b4f8ed",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/hampton-court-palace.jpg": {
+    "mtime": 1797981570.116587,
+    "seen": 1797981774.4405377,
+    "ast_hash": "446d9342b565f504dc7ad9c6a577ea31",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/highgate-cemetery.jpg": {
+    "mtime": 1797981570.132587,
+    "seen": 1797981774.4405394,
+    "ast_hash": "f6b6ec609211d17ba528ce27b5466670",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/hoghton-tower.jpg": {
+    "mtime": 1797981570.152587,
+    "seen": 1797981774.4405413,
+    "ast_hash": "674065c669256ff44132ca38f2fd36f8",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/hot-toddy.jpg": {
+    "mtime": 1797981570.168587,
+    "seen": 1797981774.440543,
+    "ast_hash": "c2dc749a4e0e9040e49d066a06fd475e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/iron-bridge.jpg": {
+    "mtime": 1797981570.184587,
+    "seen": 1797981774.4405444,
+    "ast_hash": "be70a6cb86a74a2e55e901ea827d927b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/jack-the-ripper-whitechapel.jpg": {
+    "mtime": 1797981570.204587,
+    "seen": 1797981774.4405463,
+    "ast_hash": "4cb3e5af1f5a4b39fe237d6de52574f9",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/jodrell-bank.jpg": {
+    "mtime": 1797981570.224587,
+    "seen": 1797981774.440574,
+    "ast_hash": "940a059b0b9baf3dcb1d913ab36fb096",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/kenilworth-castle.jpg": {
+    "mtime": 1797981570.240587,
+    "seen": 1797981774.4406023,
+    "ast_hash": "6fce8b9a6bdb59830b5bf4113496c728",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/lancaster-castle.jpg": {
+    "mtime": 1797981570.260587,
+    "seen": 1797981774.4406042,
+    "ast_hash": "382737fd1498126ae13ca48728d59696",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/lindow-man.jpg": {
+    "mtime": 1797981570.280587,
+    "seen": 1797981774.440655,
+    "ast_hash": "56afe3e55058677620999a563b6ca827",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/lion-salt-works.jpg": {
+    "mtime": 1797981570.296587,
+    "seen": 1797981774.4406567,
+    "ast_hash": "8b43436a663f420646f86aeabcdd9f5e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/little-london-standishgate.jpg": {
+    "mtime": 1797981570.312587,
+    "seen": 1797981774.440658,
+    "ast_hash": "d883aa7f9e41204318c8ed8f770a67c4",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/little-moreton-hall.jpg": {
+    "mtime": 1797981570.3285868,
+    "seen": 1797981774.4406602,
+    "ast_hash": "dd387828d23f0840e58b1066bbb19ea3",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/lyme-park.jpg": {
+    "mtime": 1797981570.3445868,
+    "seen": 1797981774.4406626,
+    "ast_hash": "a9221c2d5ede0ec584cdf9cfe8c78c13",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/mabs-cross-lady-mabel.jpg": {
+    "mtime": 1797981570.356587,
+    "seen": 1797981774.4406645,
+    "ast_hash": "378e374a29db90802a20ee319cdda744",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/maypole-colliery-disaster.jpg": {
+    "mtime": 1797981570.368587,
+    "seen": 1797981774.440666,
+    "ast_hash": "1cd9ba1f54c5816c7c138545a46ee91f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/metropolitan-railway-1863.jpg": {
+    "mtime": 1797981570.3845868,
+    "seen": 1797981774.4406676,
+    "ast_hash": "0f56e7be9b7a7d145326afd7008ffbe4",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/monument-great-fire.jpg": {
+    "mtime": 1797981570.4005868,
+    "seen": 1797981774.4406693,
+    "ast_hash": "c8aa667b399b02f0b74e5845394c33d3",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/national-justice-museum.jpg": {
+    "mtime": 1797981570.4165869,
+    "seen": 1797981774.4406707,
+    "ast_hash": "b8a90c760e70b9abb5f3ffc7668d8f3a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/old-operating-theatre.jpg": {
+    "mtime": 1797981570.428587,
+    "seen": 1797981774.4406722,
+    "ast_hash": "b272f4c61a63a44accb2fba5a496b0b0",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/ordsall-hall.jpg": {
+    "mtime": 1797981570.444587,
+    "seen": 1797981774.4406736,
+    "ast_hash": "09929704cd71502cb9deffc68ad10fab",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/pendle-witches.jpg": {
+    "mtime": 1797981570.460587,
+    "seen": 1797981774.440675,
+    "ast_hash": "a5fd95737ae49fadbcd9939c34a99289",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/peterloo-massacre.jpg": {
+    "mtime": 1797981570.4725869,
+    "seen": 1797981774.4406767,
+    "ast_hash": "a674cc9740ff25fd31a32fea21a548bf",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/pevensey-castle.jpg": {
+    "mtime": 1797981570.488587,
+    "seen": 1797981774.4406786,
+    "ast_hash": "9186a3dd6a2015f60256112d7f365805",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/pretoria-pit-disaster.jpg": {
+    "mtime": 1797981570.5125868,
+    "seen": 1797981774.4406805,
+    "ast_hash": "0ff74157d2eaa5733c66a6b00961d31e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/princes-in-the-tower.jpg": {
+    "mtime": 1797981570.5285869,
+    "seen": 1797981774.4406822,
+    "ast_hash": "b90d3782d4d8d4eeb8f8b9a19630cf2d",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/quarry-bank-mill.jpg": {
+    "mtime": 1797981570.5485868,
+    "seen": 1797981774.4406838,
+    "ast_hash": "754e44afa76f8c210f38ad664bcf0364",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/ross-fountain-edinburgh.jpg": {
+    "mtime": 1797981570.5685868,
+    "seen": 1797981774.4406853,
+    "ast_hash": "387e1e65871e51ddb0bf77d3b05b6760",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/royal-albert-dock.jpg": {
+    "mtime": 1797981570.580587,
+    "seen": 1797981774.4406874,
+    "ast_hash": "647c390abfb1dc1d962924ef9fa1c545",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/royal-pavilion-brighton.jpg": {
+    "mtime": 1797981570.596587,
+    "seen": 1797981774.4406893,
+    "ast_hash": "96e8c245b76002ca5b8243ba31d3da1f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/rufford-old-hall.jpg": {
+    "mtime": 1797981570.612587,
+    "seen": 1797981774.4406912,
+    "ast_hash": "66cf717f167be578d40291a63fc89e26",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/samlesbury-witches.jpg": {
+    "mtime": 1797981570.628587,
+    "seen": 1797981774.440693,
+    "ast_hash": "18dea08b1fc57f05fc48f1c8bc5fa7d9",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/smithills-hall.jpg": {
+    "mtime": 1797981570.644587,
+    "seen": 1797981774.4406948,
+    "ast_hash": "a9e70bc15cef6f4f7a163324dd044061",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/speke-hall.jpg": {
+    "mtime": 1797981570.664587,
+    "seen": 1797981774.4406962,
+    "ast_hash": "9a98d3075372f08adab2caf897e25504",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/st-pancras-betjeman.jpg": {
+    "mtime": 1797981570.6805868,
+    "seen": 1797981774.440727,
+    "ast_hash": "5f76bfa05c09b23b4102e64a917a0802",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/stonehenge.jpg": {
+    "mtime": 1797981570.6965868,
+    "seen": 1797981774.4407287,
+    "ast_hash": "d0b9ed6cfe5c1e121a73eca69bff4974",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/the-anchor-bankside.jpg": {
+    "mtime": 1797981570.7125869,
+    "seen": 1797981774.44073,
+    "ast_hash": "be17899abdaf8738bc5654caf07bf340",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/the-clink-prison.jpg": {
+    "mtime": 1797981570.728587,
+    "seen": 1797981774.4407313,
+    "ast_hash": "391a03ddd37f5837b8c3c414f093b51e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/tower-ravens.jpg": {
+    "mtime": 1797981570.748587,
+    "seen": 1797981774.4407327,
+    "ast_hash": "3069e1baff568f07229dfed60ac80a16",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/turton-tower.jpg": {
+    "mtime": 1797981570.764587,
+    "seen": 1797981774.440734,
+    "ast_hash": "ed7b51d0556bad501410aea38bd15512",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/tyburn-gallows.jpg": {
+    "mtime": 1797981570.776587,
+    "seen": 1797981774.4407356,
+    "ast_hash": "c77b54a9d64cbb60d9c57522c0b9bfdf",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/warwick-castle.jpg": {
+    "mtime": 1797981570.796587,
+    "seen": 1797981774.440763,
+    "ast_hash": "69743a424b754c05c361dd73d81242a7",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/whalley-abbey.jpg": {
+    "mtime": 1797981570.816587,
+    "seen": 1797981774.440765,
+    "ast_hash": "e04b982f5c6ed2362f4e86b33b5695b8",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/williamson-tunnels.jpg": {
+    "mtime": 1797981570.840587,
+    "seen": 1797981774.4407918,
+    "ast_hash": "46096843ac0a8d6ad7ea7e0680e2e12e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/arc/winwick-church-pig.jpg": {
+    "mtime": 1797981570.8645868,
+    "seen": 1797981774.4407933,
+    "ast_hash": "b41ce6b8391e916fb25f746f840f74b9",
     "semantic_hash": ""
   },
   "package-lock.json": {
