@@ -1,17 +1,17 @@
-# Graph Report - The-Cross-Network-website  (2026-12-21)
+# Graph Report - The-Cross-Network-website  (2026-12-22)
 
 ## Corpus Check
-- 194 files · ~330,355 words
+- 194 files · ~331,522 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 27 file(s) not represented in the graph (top: (none) 14, .overpass 3, .plist 2)
 
 ## Summary
-- 1629 nodes · 2809 edges · 113 communities (96 shown, 17 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 22 edges (avg confidence: 0.86)
+- 1632 nodes · 2814 edges · 113 communities (96 shown, 17 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 24 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7be555eb`
+- Built from commit: `ca604881`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -126,9 +126,9 @@
 ## God Nodes (most connected - your core abstractions)
 1. `route()` - 74 edges
 2. `json()` - 54 edges
-3. `fail()` - 48 edges
-4. `putDoc()` - 48 edges
-5. `readDoc()` - 48 edges
+3. `putDoc()` - 48 edges
+4. `readDoc()` - 48 edges
+5. `fail()` - 48 edges
 6. `limit()` - 37 edges
 7. `Best-websites-a-programmer-should-visit` - 36 edges
 8. `sha()` - 32 edges
@@ -138,9 +138,9 @@
 ## Surprising Connections (you probably didn't know these)
 - `Finance server (stage 1)` --references--> `handleEvent()`  [INFERRED]
   sidequest/server/README.md → sidequest/server/stripe.js
-- `Toolbox` --references--> `ledgerCsv()`  [INFERRED]
-  sidequest/playbooks/monthly-finance.md → sidequest/server/ledger.js
 - `Toolbox` --references--> `auditTrail()`  [INFERRED]
+  sidequest/playbooks/monthly-finance.md → sidequest/server/ledger.js
+- `Toolbox` --references--> `ledgerCsv()`  [INFERRED]
   sidequest/playbooks/monthly-finance.md → sidequest/server/ledger.js
 - `.body` --calls--> `CapacitorView`  [INFERRED]
   sidequest/app-shell/ios/App/App/App.swift → sidequest/app-shell/ios/App/App/CapacitorView.swift
@@ -182,7 +182,7 @@ Nodes (8): { chromium }, { execFileSync, spawn }, fs, img, music(), out, path, r
 
 ### Community 7 - "TCCN website: lib.mjs + build.mjs"
 Cohesion: 0.06
-Nodes (96): CACHE, css, DIST, FAQ, GROUPS, HERE, JDIR, js (+88 more)
+Nodes (99): CACHE, css, DIST, FAQ, GROUPS, HERE, JDIR, js (+91 more)
 
 ### Community 8 - "Magpye marketing: load-week.mjs"
 Cohesion: 0.38
@@ -538,23 +538,23 @@ Nodes (4): fitDesc(), head(), ld(), page()
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `PackageDescription`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 935 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 936 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **17 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Toolbox` connect `Magpye server: ledger.js + stripe.js` to `Magpye Map: business-onboarding.md + moderation.md`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
+- **Why does `openLocal()` connect `Magpye server: web-api.js + web-api.test.mjs` to `Magpye server: ledger.js + stripe.js`, `web.mjs`?**
+  _High betweenness centrality (0.017) - this node is a cross-community bridge._
 - **What connects `PackageDescription` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Magpye marketing: week-2026-12-06/schedule.md` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
-- **Why does `Playbook: the monthly money report` connect `Magpye Map: business-onboarding.md + moderation.md` to `Magpye server: ledger.js + stripe.js`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
+- **Why does `Toolbox` connect `Magpye server: ledger.js + stripe.js` to `Magpye Map: business-onboarding.md + moderation.md`?**
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
 - **Should `Magpye Map: start.js` be split into smaller, more focused modules?**
   _Cohesion score 0.07777777777777778 - nodes in this community are weakly interconnected._
-- **Why does `openLocal()` connect `Magpye server: web-api.js + web-api.test.mjs` to `Magpye server: ledger.js + stripe.js`, `web.mjs`?**
-  _High betweenness centrality (0.017) - this node is a cross-community bridge._
+- **Why does `Playbook: the monthly money report` connect `Magpye Map: business-onboarding.md + moderation.md` to `Magpye server: ledger.js + stripe.js`?**
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
 - **Should `Magpye server: ledger.js + stripe.js` be split into smaller, more focused modules?**
   _Cohesion score 0.07801418439716312 - nodes in this community are weakly interconnected._

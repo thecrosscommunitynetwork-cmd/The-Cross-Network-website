@@ -364,3 +364,15 @@
     $$('main .sec .wrap > *').forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('rv'); io.observe(el); } });
   }
 })();
+
+// Facebook videos (Media page): load Facebook's player only after the visitor presses play.
+(() => {
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-fbv]'); if (!b) return;
+    const id = b.dataset.fbv; if (!/^\d{5,25}$/.test(id)) return;
+    const f = document.createElement('iframe');
+    f.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent('https://www.facebook.com/reel/' + id + '/') + '&show_text=false&autoplay=true';
+    f.title = b.getAttribute('aria-label') || 'Video'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.loading = 'lazy';
+    b.replaceWith(f);
+  });
+})();

@@ -107,6 +107,26 @@ ${ctaBand('Tell us about your website', 'We’ll reply with a fixed quote. Free,
 }
 
 // ---------------- Media
+// Facebook videos from TCCN's own Page. Nothing loads from Facebook until the visitor presses play
+// (app.js swaps in Facebook's player), so no Facebook cookies are set just by opening the page.
+// To add a video: put its id from facebook.com/reel/<id> in this list.
+const MEDIA_VIDEOS = [
+  { id: '4144769732486466', title: 'Devil’s Tunnel, Lower Ince: community in action', note: 'A community clean-up day we filmed and edited for Facebook.', len: '1 min 51',
+    date: '2026-11-29', dur: 'PT1M51S', place: 'Devil’s Tunnel, Lower Ince, Wigan',
+    about: 'Volunteers and local businesses clean up Devil’s Tunnel in Lower Ince, Wigan, with support from funders including Wigan Council’s Brighter Borough. Filmed and edited by The Cross Community Network CIC.',
+    tags: ['Devil’s Tunnel', 'Lower Ince', 'Wigan', 'community clean-up', 'volunteering', 'Brighter Borough'] },
+];
+// Search details (schema.org VideoObject) for each video, so Google can show it in video results.
+const SITE_URL = 'https://thecrossnetwork.co.uk';
+const videoLd = v => ({ '@context': 'https://schema.org', '@type': 'VideoObject', name: v.title, description: v.about || v.note,
+  thumbnailUrl: [SITE_URL + '/img/' + (v.thumb || 'hero') + '.webp'], uploadDate: v.date + 'T12:00:00+00:00', duration: v.dur,
+  embedUrl: 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent('https://www.facebook.com/reel/' + v.id + '/'),
+  url: SITE_URL + '/media#video-' + v.id, inLanguage: 'en-GB', keywords: (v.tags || []).join(', '),
+  contentLocation: v.place ? { '@type': 'Place', name: v.place } : undefined,
+  publisher: { '@id': SITE_URL + '/#org' }, creator: { '@id': SITE_URL + '/#org' } });
+const fbVideo = v => `<figure class="fbv" id="video-${v.id}"><div class="fbv-box"><button type="button" class="fbv-play" data-fbv="${v.id}" aria-label="Play video: ${v.title}">
+<span class="fbv-icon" aria-hidden="true">▶</span><span class="fbv-t">${v.title}</span><span class="fbv-n">${v.len} · Plays from Facebook</span></button></div>
+<figcaption>${v.note} <a href="https://www.facebook.com/reel/${v.id}" rel="noopener" target="_blank">Watch on Facebook</a></figcaption></figure>`;
 export function mediaPage(faqs) {
   const body = hero({
     eyebrow: 'Media production', trail: [[null, 'Media']], h1: 'Media production in Wigan',
@@ -122,11 +142,14 @@ ${card('Editing & post-production', 'Colour, sound, subtitles, motion graphics a
 ${card('Heritage & community storytelling', 'Archive-led films and photo essays capturing Wigan’s people, places and history.')}
 ${card('Social content packages', 'Monthly shoots giving you a steady stream of reels, stills and captions.')}
 </div></div></section>
+<section class="sec"><div class="wrap"><p class="eyebrow">Our work</p><h2>Films we’ve made</h2><p class="lead">Real projects, filmed and edited by our team.</p><div class="fbvs">
+${MEDIA_VIDEOS.map(fbVideo).join('')}
+</div></div></section>
 ${impact('How media work funds local projects', 'Every commercial shoot is priced fairly, and the surplus goes into community work: inclusive workshops, SEND and carer projects, mental health and veteran support, and heritage recording across the Wigan borough.')}
 ${quick('Media services in Wigan: the quick answer', 'TCCN (The Cross Community Network CIC) is a Wigan-based media producer offering photography, video, filming, editing, podcasting and storytelling for businesses, community groups and heritage projects across Greater Manchester and the North West. Profits are reinvested in community projects.')}
 ${faqBlock(faqs, 'Media: questions & answers')}
 ${ctaBand()}`;
-  return { path: '/media', title: 'Media Production in Wigan', image: 'hero', desc: 'Video production, photography, podcasting and editing for businesses, charities and heritage projects in Wigan and the North West.', body, ld: [faqLd(faqs), crumbs([['/media', 'Media']]), { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Media production', provider: { '@id': 'https://thecrossnetwork.co.uk/#org' }, areaServed: ['Wigan', 'Greater Manchester', 'North West England'] }] };
+  return { path: '/media', title: 'Media Production in Wigan', image: 'hero', desc: 'Video production, photography, podcasting and editing for businesses, charities and heritage projects in Wigan and the North West.', body, ld: [faqLd(faqs), crumbs([['/media', 'Media']]), ...MEDIA_VIDEOS.map(videoLd), { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Media production', provider: { '@id': 'https://thecrossnetwork.co.uk/#org' }, areaServed: ['Wigan', 'Greater Manchester', 'North West England'] }] };
 }
 
 // ---------------- Design & print

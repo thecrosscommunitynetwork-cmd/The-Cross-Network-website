@@ -218,7 +218,7 @@ export function journalPost(p, others) {
 
 const LEGAL_DESC = {
   '/privacy': 'How The Cross Community Network CIC looks after your data, what our website statistics count, and the terms for our services.',
-  '/cookies': 'This website sets no cookies. See the small notes it keeps in your browser and how to turn website statistics off.',
+  '/cookies': 'This website sets no cookies (Facebook may, only if you play one of our videos). See the small notes it keeps in your browser and how to turn website statistics off.',
 };
 export function legalPage(path, title, html) {
   const body = hero({ eyebrow: 'The small print', trail: [[null, title]], h1: title, lead: '' }) + `<section class="sec"><div class="wrap narrow prose">${html}</div></section>`;

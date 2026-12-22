@@ -1626,15 +1626,15 @@
     "semantic_hash": ""
   },
   "tccn/site/app.js": {
-    "mtime": 1796946991.7095182,
-    "seen": 1796947149.9028049,
-    "ast_hash": "8e8672f21fcfc8a50682f41acca5a71f",
+    "mtime": 1797916598.4533713,
+    "seen": 1797916876.9310837,
+    "ast_hash": "3e1ba0c3c07d64957506bdf0552689ef",
     "semantic_hash": ""
   },
   "tccn/site/build.mjs": {
-    "mtime": 1797741436.2574928,
-    "seen": 1797742008.0687335,
-    "ast_hash": "30544afdef97500b2ad584c82e3a22b6",
+    "mtime": 1797916598.4543476,
+    "seen": 1797916876.931087,
+    "ast_hash": "d4ffab81f06528f53d5b5dd6d5861287",
     "semantic_hash": ""
   },
   "tccn/site/check.mjs": {
@@ -1656,15 +1656,15 @@
     "semantic_hash": ""
   },
   "tccn/site/pages-main.mjs": {
-    "mtime": 1797549342.1915514,
-    "seen": 1797549948.9303129,
-    "ast_hash": "88cc46e213d461849e704c5c5f80e33b",
+    "mtime": 1797916662.4814813,
+    "seen": 1797916876.9311821,
+    "ast_hash": "4b07bb947f7367c92be60ac3865abb8c",
     "semantic_hash": ""
   },
   "tccn/site/pages-services.mjs": {
-    "mtime": 1797842790.1836178,
-    "seen": 1797842860.0205653,
-    "ast_hash": "073a89afb9ff237c8dbe6f7a776e17c8",
+    "mtime": 1797916827.915829,
+    "seen": 1797916876.931229,
+    "ast_hash": "5d4b3aa73453f81c056a8c0e3d83436b",
     "semantic_hash": ""
   },
   "tccn/site/serve.mjs": {
@@ -1674,9 +1674,9 @@
     "semantic_hash": ""
   },
   "tccn/site/style.css": {
-    "mtime": 1797842790.1836178,
-    "seen": 1797842860.0206172,
-    "ast_hash": "975c5aa504e4dd51e2e446dab77b7ec1",
+    "mtime": 1797916598.4540508,
+    "seen": 1797916876.9312901,
+    "ast_hash": "60328b5c3a44a24b41c056c9057dad90",
     "semantic_hash": ""
   },
   "tccn/README.md": {
@@ -1716,9 +1716,9 @@
     "semantic_hash": ""
   },
   "tccn/content/legal/cookies.html": {
-    "mtime": 1796946991.7089572,
-    "seen": 1796947149.9077764,
-    "ast_hash": "5832b38b7a406fd5f5bf96321f7f1f6a",
+    "mtime": 1797916662.4807792,
+    "seen": 1797916876.9329913,
+    "ast_hash": "1461eaa941d74a83c0b246246362d235",
     "semantic_hash": ""
   },
   "tccn/content/legal/privacy-lovable-original.html": {
@@ -4635,6 +4635,48 @@
     "mtime": 1797009314.0,
     "seen": 1797887715.9113111,
     "ast_hash": "958532b95c3e7d4997327dc977b80600",
+    "semantic_hash": ""
+  },
+  "tccn/marketing/flyers/websites-a5.html": {
+    "mtime": 1797916425.0558832,
+    "seen": 1797916876.9330366,
+    "ast_hash": "5e7e9fa6c518d933e4a8de10cf15df19",
+    "semantic_hash": ""
+  },
+  "tccn/marketing/flyers/websites-a5.pdf": {
+    "mtime": 1797916436.5163915,
+    "seen": 1797916876.9330385,
+    "ast_hash": "194bf38ad96e942f08ee5638ef9ae2c9",
+    "semantic_hash": ""
+  },
+  "tccn/marketing/flyers/ex-demo-shop.jpg": {
+    "mtime": 1797916435.4655728,
+    "seen": 1797916876.946264,
+    "ast_hash": "a5c7b86a86ee420d99bb432547a4ed7d",
+    "semantic_hash": ""
+  },
+  "tccn/marketing/flyers/ex-gidlow-plaice.jpg": {
+    "mtime": 1797916435.24885,
+    "seen": 1797916876.9462662,
+    "ast_hash": "d414090a64e5b3e15e252f24795dc5be",
+    "semantic_hash": ""
+  },
+  "tccn/marketing/flyers/ex-poets-corner.jpg": {
+    "mtime": 1797916435.3513792,
+    "seen": 1797916876.9462676,
+    "ast_hash": "954b25d7d45218700fa7cffb844d60fe",
+    "semantic_hash": ""
+  },
+  "tccn/marketing/flyers/qr-web-design.png": {
+    "mtime": 1797916339.3919086,
+    "seen": 1797916876.946269,
+    "ast_hash": "4d9d6848ce0d68968399df2e6ed767dc",
+    "semantic_hash": ""
+  },
+  "tccn/marketing/flyers/websites-a5.png": {
+    "mtime": 1797916436.6523917,
+    "seen": 1797916876.9462702,
+    "ast_hash": "2af7562ae0cc991df8cd694854a3ce43",
     "semantic_hash": ""
   },
   "package-lock.json": {
