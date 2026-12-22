@@ -309,7 +309,13 @@ log('arcq-listed',(await p.textContent('#arqN'))==='1'&&(await p.textContent('#a
 await p.click('#arqList summary');await p.fill('[data-arq="tst"] [name=t]','Edited ghost story');await p.click('[data-arq="tst"] [data-arqgo]');await p.waitForTimeout(300);
 log('arcq-needs-tick',!!STORE['arcq/tst']&&!STORE['arcp/tst'],'');
 await p.check('[data-arq="tst"] [name=ok]');await p.click('[data-arq="tst"] [data-arqgo]');await p.waitForTimeout(500);
-log('arcq-approve-publishes',!STORE['arcq/tst']&&!!STORE['arcp/tst']&&STORE['arcp/tst'].t==='Edited ghost story'&&STORE['arcp/tst'].p.length===2&&STORE['arcp/tst'].loc.lat===53.54,JSON.stringify(STORE['arcp/tst']||{}).slice(0,120));await as(false,'visitor3');await go('map');
+log('arcq-approve-publishes',!STORE['arcq/tst']&&!!STORE['arcp/tst']&&STORE['arcp/tst'].t==='Edited ghost story'&&STORE['arcp/tst'].p.length===2&&STORE['arcp/tst'].loc.lat===53.54,JSON.stringify(STORE['arcp/tst']||{}).slice(0,120));
+STORE['arcq/sa1']={slug:'sa1',t:'Bulk one',cat:'Mysteries',p:['One.'],src:[]};STORE['arcq/sa2']={slug:'sa2',t:'Bulk two',cat:'Mysteries',p:['Two.'],src:[]};await as(true,'admin1');await go('review');await p.waitForTimeout(400);
+log('arq-approve-off-until-ticked',await p.$eval('#arqGoAll',b=>b.disabled),'');
+await p.check('#arqAll');await p.waitForTimeout(100);log('arq-select-all-counts',(await p.textContent('#arqGoAll')).includes('(2)'),await p.textContent('#arqGoAll'));
+p.once('dialog',d=>d.accept());await p.click('#arqGoAll');for(let i=0;i<30&&(STORE['arcq/sa1']||STORE['arcq/sa2']);i++)await p.waitForTimeout(100);
+log('arq-approve-all-publishes',!STORE['arcq/sa1']&&!STORE['arcq/sa2']&&STORE['arcp/sa1']?.t==='Bulk one'&&STORE['arcp/sa2']?.t==='Bulk two','');
+await as(false,'visitor3');await go('map');
 await p.keyboard.press('Escape');await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(300);
 await p.click('#sheet [data-cmload]');await p.waitForTimeout(500);log('commons-loads-on-tap',(await p.$$('#sheet .cmimg img, #sheet .cmimg.fail')).length===2,'');
 await p.keyboard.press('Escape');await go('me');await p.waitForTimeout(200);

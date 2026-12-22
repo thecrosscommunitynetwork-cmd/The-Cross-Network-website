@@ -6,7 +6,7 @@ After approval the site posts each one on its own at its time (the `magpye-clock
 
 ## Where posts may go
 Only **Instagram @thecrosscommunitynetwork** (id `29599481219692744`) and the **Facebook Page The Cross Community
-Network** (id `420313497842997`). These ids are fixed in the server code and never read from a post. Never
+Network** (id `420313497842997`). Posts ticked "Also post to The Magpye Map Facebook page" (on by default for Magpye posts) also go to **The Magpye Map** Facebook Page (id `1195424350512418`). These ids are fixed in the server code and never read from a post. Never
 @omg_exploring, never any other Page, never a personal profile. See `publishing.md`.
 
 ## The steps

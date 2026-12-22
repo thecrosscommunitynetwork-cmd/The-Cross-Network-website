@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, leadSweep } from './web-api.js';
+import { cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -1639,6 +1639,7 @@ test('From the archives: full articles only for paying members and staff', async
   assert.equal(pit.loc.name, 'Westhoughton');
   const good = cleanStory({ slug: 'x', t: 'X', p: ['y'], img: { src: 'https://upload.wikimedia.org/a.jpg', alt: 'a', credit: 'Me, CC BY-SA 4.0', link: 'https://commons.wikimedia.org/wiki/File:A.jpg' } });
   assert.equal(good.img.credit, 'Me, CC BY-SA 4.0', 'Commons pictures are kept with their credit');
+  assert.equal(cleanStory({ slug: 'x', t: 'X', p: ['y'], img: { src: '/img/arc/x.jpg', credit: 'AI picture', ai: true } }).img.ai, true, 'AI pictures keep their AI label');
   assert.equal(cleanStory({ slug: 'x', t: 'X', p: ['y'], img: { src: 'https://evil.example/a.jpg' } }).img, undefined, 'pictures from other sites are dropped');
   await env.DB.prepare("INSERT INTO docs (path, coll, data, t) VALUES ('arcloc/a', 'arcloc', ?1, 3)").bind(JSON.stringify({ name: 'Wigan Pier', lat: 53.54, lng: -2.64 })).run();
   const pins = (await call('GET', '/api/articles/pins')).j.pins;
@@ -1738,4 +1739,25 @@ test('TCCN enquiries: thank-you and team emails, opt-in follow-ups on day 2 and 
   // one email can't flood the box
   await send({ ...good, email: 'lots@example.org' }); await send({ ...good, email: 'lots@example.org' }); await send({ ...good, email: 'lots@example.org' });
   assert.equal((await send({ ...good, email: 'lots@example.org' })).status, 429);
+});
+
+test('The Magpye Map Facebook page gets only posts ticked for it, and nothing else', async () => {
+  const { env, call, signIn } = setup();
+  const boss = await signIn('boss@example.org');
+  const calls = [];
+  globalThis.fetch = async (u, o) => {
+    const slug = String(u).split('/').pop(), a = JSON.parse(o.body).arguments;
+    calls.push({ slug, a });
+    return new Response(JSON.stringify({ successful: true, data: { response_data: { id: a.page_id + '_7' } } }), { status: 200 });
+  };
+  env.COMPOSIO_API_KEY = 'ak_test';
+  const F = 'https://themagpyemap.co.uk/api/file/', now = Date.now();
+  const put = (p, d) => call('PUT', '/api/doc', { cookie: boss, body: { p, d } });
+  const base = { week: '2026-W52', when: now - 60e3, kind: 'post', title: 'X', ig: 'i', fb: 'f', images: [F + 'fimg01'], ok: true };
+  await put('spost/a', { ...base, title: 'Unticked', on: { ig: false, fb: false } });
+  await put('spost/b', { ...base, title: 'Ticked', on: { ig: false, fb: false, fbm: true } });
+  await socialSweep(env, now + 61e3);
+  const pages = calls.filter(c => c.slug.startsWith('FACEBOOK')).map(c => c.a.page_id);
+  assert.deepEqual(pages, [SOC_FBM], 'only the ticked post goes to The Magpye Map page');
+  assert.equal(SOC_FBM, '1195424350512418');
 });

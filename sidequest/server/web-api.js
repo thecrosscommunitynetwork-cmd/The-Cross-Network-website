@@ -1379,7 +1379,7 @@ export function cleanStory(a) {
   if (/^fa[0-9a-f]{14}$/.test(a.audio || '')) out.audio = a.audio;
   // a picture: only from Wikimedia Commons or our own /img or /api/file, with its credit and licence link
   if (a.img && typeof a.img === 'object' && /^(https:\/\/upload\.wikimedia\.org\/[^\s<>"]+|\/img\/[\w./-]+|\/api\/file\/[\w-]+)$/.test(String(a.img.src || ''))) {
-    out.img = { src: String(a.img.src).slice(0, 500), alt: t(a.img.alt, 200), cap: t(a.img.cap, 300), credit: t(a.img.credit, 200), link: url(a.img.link) };
+    out.img = { src: String(a.img.src).slice(0, 500), alt: t(a.img.alt, 200), cap: t(a.img.cap, 300), credit: t(a.img.credit, 200), link: url(a.img.link), ...(a.img.ai === true ? { ai: true } : {}) };
   }
   return out;
 }
@@ -1923,11 +1923,13 @@ async function digestNow(env, me) {
 // Composio (env.COMPOSIO_API_KEY) and ONLY ever to The Cross Community Network: the Instagram and Facebook Page ids
 // below are fixed here and never read from a post. A clock worker calls /api/social/tick every few minutes.
 export const SOC_IG = '29599481219692744', SOC_FB = '420313497842997', SOC_USER = 'magpye-site';
+// The Magpye Map's own Facebook Page (added by Steve, 22 Dec 2026): only for posts ticked for it (on.fbm === true)
+export const SOC_FBM = '1195424350512418';
 // YouTube channel that Reels also go to as Shorts. Empty = YouTube is off. Set it only to The Cross Community
 // Network's own channel id, once that channel is connected to Composio for SOC_USER.
 export const SOC_YT = '';
 // LinkedIn: Steve's own profile (his choice, 16 Dec 2026), only for posts he ticks "LinkedIn" on (on.li === true).
-export const SOC_PLATS = s => ['ig', 'fb', ...(SOC_YT && s && s.kind === 'reel' ? ['yt'] : []), 'li'];
+export const SOC_PLATS = s => ['ig', 'fb', ...(SOC_YT && s && s.kind === 'reel' ? ['yt'] : []), 'li', 'fbm'];
 // LinkedIn text: the post's own LinkedIn words, else the Facebook caption, with the usual AI tells taken out (li-human)
 export function liText(s) {
   let t = String((s && (s.li || s.fb || s.ig)) || '');
@@ -2002,14 +2004,15 @@ async function socYt(env, s, r) {
   return { ...r, st: 'done', id, link: 'https://www.youtube.com/shorts/' + id };
 }
 
-// Facebook: always The Cross Community Network Page (SOC_FB), never a profile or another Page
-async function socFb(env, s, r) {
+// Facebook: The Cross Community Network Page (SOC_FB), or The Magpye Map Page (SOC_FBM) for posts ticked for it.
+// Never a profile or any other Page.
+async function socFb(env, s, r, page = SOC_FB) {
   const d = s.kind === 'reel'
-    ? await composio(env, 'FACEBOOK_CREATE_VIDEO_POST', { page_id: SOC_FB, file_url: s.video, description: s.fb || '', published: true })
-    : await composio(env, 'FACEBOOK_CREATE_PHOTO_POST', { page_id: SOC_FB, url: s.images[0], message: s.fb || '', published: true });
+    ? await composio(env, 'FACEBOOK_CREATE_VIDEO_POST', { page_id: page, file_url: s.video, description: s.fb || '', published: true })
+    : await composio(env, 'FACEBOOK_CREATE_PHOTO_POST', { page_id: page, url: s.images[0], message: s.fb || '', published: true });
   const id = socId(d);
   if (!id) throw new Error('Facebook didn’t publish it.');
-  return { ...r, st: 'done', id, link: 'https://www.facebook.com/' + (id.includes('_') ? id : SOC_FB + '/posts/' + id) };
+  return { ...r, st: 'done', id, link: 'https://www.facebook.com/' + (id.includes('_') ? id : page + '/posts/' + id) };
 }
 
 // LinkedIn: Steve's personal profile. Videos upload natively; pictures go with the post, or as a text post if LinkedIn won't take them.
@@ -2070,11 +2073,11 @@ async function socStep(env, path, s, plat, now) {
   const r = (s.res && s.res[plat]) || {};
   if (r.st === 'done' || r.st === 'fail') return false;
   let next;
-  try { next = plat === 'ig' ? await socIg(env, s, r) : plat === 'yt' ? await socYt(env, s, r) : plat === 'li' ? await socLi(env, s, r) : await socFb(env, s, r); }
+  try { next = plat === 'ig' ? await socIg(env, s, r) : plat === 'yt' ? await socYt(env, s, r) : plat === 'li' ? await socLi(env, s, r) : plat === 'fbm' ? await socFb(env, s, r, SOC_FBM) : await socFb(env, s, r); }
   catch (e) { const n = (r.n || 0) + 1; next = { ...r, n, err: String(e && e.message || e).slice(0, 200), ...(n >= SOC_TRIES ? { st: 'fail' } : {}) }; }
   const cur = (await readDoc(env, path)) || s;
   await putDoc(env, path, JSON.stringify({ ...cur, res: { ...(cur.res || {}), [plat]: { ...next, at: now } } }), false, 'social');
-  const name = plat === 'ig' ? 'Instagram' : plat === 'yt' ? 'YouTube' : plat === 'li' ? 'LinkedIn' : 'Facebook';
+  const name = plat === 'ig' ? 'Instagram' : plat === 'yt' ? 'YouTube' : plat === 'li' ? 'LinkedIn' : plat === 'fbm' ? 'The Magpye Map Facebook' : 'Facebook';
   if (next.st === 'done') await socNote(env, path.slice(6), plat, true, s, 'Posted on ' + name, next.link);
   if (next.st === 'fail') await socNote(env, path.slice(6), plat, false, s, name + ' post failed: ' + next.err);
   return true;
@@ -2090,7 +2093,7 @@ export async function socialSweep(env, now = Date.now()) {
     const s = JSON.parse(row.data || '{}');
     if (s.make && !s.video) continue; // a staff video still being made into a Reel (marketing/make-reels.mjs)
     const bad = socCheck(s);
-    const on = { ig: s.on?.ig !== false, fb: s.on?.fb !== false, yt: s.on?.yt !== false, li: s.on?.li === true };
+    const on = { ig: s.on?.ig !== false, fb: s.on?.fb !== false, yt: s.on?.yt !== false, li: s.on?.li === true, fbm: s.on?.fbm === true };
     if (bad) {
       if (!s.res?.check) { await putDoc(env, row.path, JSON.stringify({ ...s, res: { ...(s.res || {}), check: bad } }), false, 'social'); await socNote(env, row.path.slice(6), 'all', false, s, 'Not posted: ' + bad); }
       continue;

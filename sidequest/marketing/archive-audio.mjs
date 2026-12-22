@@ -3,6 +3,8 @@
 // Make the recordings first, one <slug>.mp3 per article, with the free Piper voice "cori" (see WEEKLY.md, AI voices),
 // then run:  NODE_USE_ENV_PROXY=1 CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... node archive-audio.mjs <folder of mp3s> <ids.json>
 // ids.json maps each slug to its file id ("fa" + 14 hex characters of a hash of the text), so a changed article gets a new id.
+// Stories approved in the admin panel (arcp/<slug>, or still waiting in arcq/<slug>) aren't in articles.json: give them a
+// "path" in ids.json and the id is written straight into that database document instead.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,8 +33,10 @@ const sizeOf = async id => (await q("SELECT COALESCE(SUM(length(data)),0) AS n F
 const ids = JSON.parse(fs.readFileSync(idsFile, 'utf8'));
 const articlesPath = path.join(HERE, '..', 'articles.json');
 const articles = JSON.parse(fs.readFileSync(articlesPath, 'utf8'));
-for (const { slug, id } of ids) {
-  const a = articles.find(x => x.slug === slug), file = path.join(dir, slug + '.mp3');
+for (const { slug, id, path: docPath } of ids) {
+  const file = path.join(dir, slug + '.mp3');
+  let a = articles.find(x => x.slug === slug);
+  if (!a && /^arc[pq]\/[a-z0-9-]{1,80}$/.test(docPath || '')) a = JSON.parse(((await q('SELECT data FROM docs WHERE path=?1', [docPath]))[0].results[0] || {}).data || 'null');
   if (!a || !ID_RE.test(id) || !fs.existsSync(file)) { console.error('Skipped', slug); continue; }
   const buf = fs.readFileSync(file);
   if (await sizeOf(id) !== buf.length) {
@@ -47,6 +51,7 @@ for (const { slug, id } of ids) {
   // an older recording of a changed article is no longer needed
   if (a.audio && a.audio !== id) await q("DELETE FROM files WHERE owner='arcaudio' AND (id=?1 OR (id > ?1 || '.' AND id < ?1 || '/'))", [a.audio]);
   a.audio = id;
+  if (!articles.includes(a)) await q("UPDATE docs SET data=json_set(data,'$.audio',?1) WHERE path=?2", [id, docPath]);
   console.log(slug, buf.length);
 }
 fs.writeFileSync(articlesPath, JSON.stringify(articles, null, 1) + '\n');

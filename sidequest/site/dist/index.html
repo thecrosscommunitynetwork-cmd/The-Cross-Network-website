@@ -129,7 +129,7 @@ nav.tabs a[aria-current=page]{color:var(--acc)}
 .arcd{background:var(--card,#fff);border:1px solid var(--line,#e4ded2);border-radius:14px;margin:0 0 12px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}
 .arcd>summary{display:flex;gap:14px;align-items:flex-start;padding:12px;cursor:pointer;list-style:none;min-height:44px}.arcd>summary::-webkit-details-marker{display:none}
 .arcd>summary:focus-visible{outline:3px solid #c9a227;outline-offset:-3px}
-.arcth{flex:0 0 84px;width:84px;height:84px;border-radius:10px;object-fit:cover;background:#efe7d6}
+.arqrow{display:flex;gap:10px;align-items:flex-start}.arqrow>.arq{flex:1;min-width:0}.arqpk{width:22px;height:22px;margin-top:24px;flex:0 0 22px}.arcthw{position:relative;flex:0 0 84px;display:block;height:84px}.aib{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.72);color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:6px}.arcth{flex:0 0 84px;width:84px;height:84px;border-radius:10px;object-fit:cover;background:#efe7d6}
 .arcst{display:flex;flex-direction:column;gap:3px;min-width:0}.arcst b{font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.3}.arcm{font-size:13px;font-weight:600;color:#7a1f2b;text-transform:uppercase;letter-spacing:.04em}.arcsum{font-size:15px;line-height:1.5;opacity:.85}
 .arcd[open]>summary{border-bottom:1px solid var(--line,#e4ded2)}.arcbody{padding:6px 18px 18px;max-width:68ch}.arcbody p{font-size:17px;line-height:1.7;margin:0 0 14px}
 .arcbody figure{margin:12px 0 16px}.arcbody figure img{width:100%;height:auto;border-radius:10px}.arcbody figcaption{font-size:13px;opacity:.8;margin-top:6px}
@@ -612,7 +612,7 @@ body.guest #pts{display:none}
 </div></section>
 <section id="v-archives" class="view hide"><div class="page arcpage"><div class="arcbg" aria-hidden="true"></div>
   <h2 class="vt">From the archives</h2>
-  <p class="lede">Stories of Wigan and Leigh, retold in our own words from Past Forward, the magazine of Wigan Heritage Service. Each one links to the original.</p>
+  <p class="lede">We search the highs and lows of the internet to find you places of interest, from Scottish castles to mythical mysteries in the north, east, south and west. We will credit any story we use from another site.</p>
   <div id="arcBox"><p class="note">Loading…</p></div>
 </div></section>
 <section id="v-xplore" class="view hide"><div class="page">
@@ -702,6 +702,7 @@ body.guest #pts{display:none}
   <div id="pqList"></div>
   <h2 class="acat">📜 Stories waiting for checking <span class="pill pending" id="arqN">0</span></h2>
   <p class="note">Archive stories found and reworded for you. Check the facts, the sources and the location, change anything you need, then Approve. Approved stories go on the Archives page for paying members.</p>
+  <div class="row arqbar" id="arqBar" style="margin:6px 0"><label class="tick"><input type="checkbox" id="arqAll"> Select all</label> <button type="button" class="btn sm" id="arqGoAll" disabled>Approve ticked (0)</button> <span class="msg" id="arqAllMsg" aria-live="polite"></span></div>
   <div id="arqList"></div>
   <h2 class="acat">🤖 From Muse and AI helpers <span class="pill pending" id="aiN">0</span></h2>
   <div class="card" id="aiaCard" style="margin:10px 0"><h3>🔑 AI helper access code</h3>
@@ -736,7 +737,7 @@ body.guest #pts{display:none}
   <div class="g2" style="margin-bottom:16px"><div class="card holdc" id="holdCard"></div><div class="card"><h3><span class="pjl" id="pjLight" role="img" aria-label="No paid jobs waiting"></span> Paid jobs <span class="note">from TheCrossNetwork site</span></h3><p class="note pjk" id="pjKey"></p><div id="pjList" style="margin-top:8px"></div><form class="row" id="rcCheck" style="margin-top:12px"><label for="rcCode" style="width:100%">🔑 Check a payment code</label><input id="rcCode" maxlength="14" autocapitalize="characters" spellcheck="false" placeholder="MAG-XXXX-XXXX" style="width:auto;flex:1"><button class="btn sm">Check</button></form><p class="note" id="rcOut" role="status"></p></div></div>
   <h2 class="acat">📣 Social media</h2>
   <div class="card" id="socCard" style="margin-bottom:16px"><h3>📣 Social posts <span class="socn hide" id="socNew"></span> <span class="note">posted automatically once you approve the week</span></h3>
-    <p class="note socto">Posting only to: <b>Instagram @thecrosscommunitynetwork</b>, the <b>Facebook Page The Cross Community Network</b> and, for Reels, <b>The Cross Community Network’s YouTube channel</b> as Shorts once it’s connected. Posts you tick <b>LinkedIn</b> on also go to <b>Steve’s LinkedIn</b>.</p>
+    <p class="note socto">Posting only to: <b>Instagram @thecrosscommunitynetwork</b>, the <b>Facebook Page The Cross Community Network</b>, <b>The Magpye Map’s Facebook Page</b> for posts ticked for it, and, for Reels, <b>The Cross Community Network’s YouTube channel</b> as Shorts once it’s connected. Posts you tick <b>LinkedIn</b> on also go to <b>Steve’s LinkedIn</b>.</p>
     <p class="note soclinks" id="socLinks" aria-live="polite"></p>
     <section class="golive" id="socLive" aria-label="Going live"></section>
     <div id="socNotes"></div>
@@ -1995,8 +1996,8 @@ async function renderArchives(){const box=$('arcBox');if(!box)return;
   const ICON={'Dark history':'🕯️','Mysteries':'🔮','Folklore and legend':'🧚','Everyday life':'🏘️','Art and houses':'🏛️','Industry and work':'⚒️','People':'👤','Entertainment':'🎭','Sport':'🏅','War and remembrance':'🎖️'};
   const say=x=>(x.audio||'speechSynthesis' in window)?'<p class="arcsay"><button type="button" class="saybtn" data-say'+(x.audio?' data-audio="'+esc(x.audio)+'"':'')+' aria-pressed="false" aria-label="Listen to this article" title="Listen">🔊</button> <button type="button" class="saybtn sm" data-saystop hidden aria-label="Stop reading" title="Stop">⏹</button> <span class="note arcsayst" role="status" aria-live="polite">'+(x.audio?'Read by an AI voice':'')+'</span></p>':'';
   const arcPin=slug=>arcPlaces.find(a=>a.arc===slug);
-  const card=x=>'<details class="arcd" id="arc-'+esc(x.slug)+'"'+(x.slug===arcOpenSlug?' open':'')+'><summary>'+(x.img?'<img class="arcth" src="'+esc(x.img.src)+'" alt="" loading="lazy">':'')+'<span class="arcst"><b>'+esc(x.t)+'</b><span class="arcm">'+esc(x.when)+'</span><span class="arcsum">'+esc(x.sum)+'</span></span></summary><div class="arcbody">'+say(x)+(arcPin(x.slug)?'<p style="margin:4px 0 10px"><button type="button" class="btn sm ghost" data-arcmap="'+esc(x.slug)+'">📍 See it on the map</button> <span class="note">'+esc(arcPin(x.slug).addr)+'</span></p>':'')+(isAdmin?'<details class="ed" style="margin:0 0 10px"><summary class="note">📍 Set map location (staff)</summary><form class="f" data-arcloc="'+esc(x.slug)+'"><div class="g2"><label>Place name<input name="ln" maxlength="120" value="'+esc(arcPin(x.slug)?arcPin(x.slug).addr:'')+'"></label><label>Latitude, longitude<input name="ll" maxlength="40" placeholder="53.5451, -2.6325" value="'+(arcPin(x.slug)?esc(arcPin(x.slug).lat+', '+arcPin(x.slug).lng):'')+'"></label></div><div class="row"><button class="btn sm">Save location</button><span class="msg"></span></div></form></details>':'')+(x.img?'<figure><img src="'+esc(x.img.src)+'" alt="'+esc(x.img.alt)+'" loading="lazy"><figcaption>'+esc(x.img.cap)+' '+(x.img.link?'<a href="'+esc(x.img.link)+'" target="_blank" rel="noopener">'+esc(x.img.credit)+'</a>':'<b>'+esc(x.img.credit)+'</b>')+'</figcaption></figure>':'')+(x.loc&&x.loc.name?'<p class="note">📍 '+esc(x.loc.name)+(Number.isFinite(x.loc.lat)&&Number.isFinite(x.loc.lng)?' · <a href="'+esc(osmAt(x.loc.lat,x.loc.lng))+'" target="_blank" rel="noopener">see where</a>':'')+'</p>':'')+x.p.map(t=>/^## /.test(t)?'<h4 class="arch4">'+esc(t.slice(3))+'</h4>':'<p>'+esc(t)+'</p>').join('')+(x.by?'<p class="note">'+esc(x.byPre||'In his own words: ')+esc(x.by)+'.'+((x.src||[]).length?' Also using ':'')+'':'<p class="note">Written in our own words, based on an article in ')+(x.src||[]).map(r=>'<a href="'+esc(r[1])+'" target="_blank" rel="noopener">'+esc(r[0])+'</a>').join(' · ')+', with thanks.</p></div></details>';
-  const feat=L.find(x=>x.feat);
+  const card=x=>'<details class="arcd" id="arc-'+esc(x.slug)+'"'+(x.slug===arcOpenSlug?' open':'')+'><summary>'+(x.img?(x.img.ai?'<span class="arcthw"><img class="arcth" src="'+esc(x.img.src)+'" alt="" loading="lazy"><span class="aib">AI picture</span></span>':'<img class="arcth" src="'+esc(x.img.src)+'" alt="" loading="lazy">'):'')+'<span class="arcst"><b>'+esc(x.t)+'</b><span class="arcm">'+esc(x.when)+'</span><span class="arcsum">'+esc(x.sum)+'</span></span></summary><div class="arcbody">'+say(x)+(arcPin(x.slug)?'<p style="margin:4px 0 10px"><button type="button" class="btn sm ghost" data-arcmap="'+esc(x.slug)+'">📍 See it on the map</button> <span class="note">'+esc(arcPin(x.slug).addr)+'</span></p>':'')+(isAdmin?'<details class="ed" style="margin:0 0 10px"><summary class="note">📍 Set map location (staff)</summary><form class="f" data-arcloc="'+esc(x.slug)+'"><div class="g2"><label>Place name<input name="ln" maxlength="120" value="'+esc(arcPin(x.slug)?arcPin(x.slug).addr:'')+'"></label><label>Latitude, longitude<input name="ll" maxlength="40" placeholder="53.5451, -2.6325" value="'+(arcPin(x.slug)?esc(arcPin(x.slug).lat+', '+arcPin(x.slug).lng):'')+'"></label></div><div class="row"><button class="btn sm">Save location</button><span class="msg"></span></div></form></details>':'')+(x.img?'<figure><img src="'+esc(x.img.src)+'" alt="'+esc(x.img.alt)+'" loading="lazy"><figcaption>'+esc(x.img.cap)+' '+(x.img.link?'<a href="'+esc(x.img.link)+'" target="_blank" rel="noopener">'+esc(x.img.credit)+'</a>':'<b>'+esc(x.img.credit)+'</b>')+'</figcaption></figure>':'')+(x.loc&&x.loc.name?'<p class="note">📍 '+esc(x.loc.name)+(Number.isFinite(x.loc.lat)&&Number.isFinite(x.loc.lng)?' · <a href="'+esc(osmAt(x.loc.lat,x.loc.lng))+'" target="_blank" rel="noopener">see where</a>':'')+'</p>':'')+x.p.map(t=>/^## /.test(t)?'<h4 class="arch4">'+esc(t.slice(3))+'</h4>':'<p>'+esc(t)+'</p>').join('')+(x.by?'<p class="note">'+esc(x.byPre||'In his own words: ')+esc(x.by)+'.'+((x.src||[]).length?' Also using ':'')+'':'<p class="note">Written in our own words, based on an article in ')+(x.src||[]).map(r=>'<a href="'+esc(r[1])+'" target="_blank" rel="noopener">'+esc(r[0])+'</a>').join(' · ')+', with thanks.</p></div></details>';
+  const feat=L.find(x=>x.feat&&x.img&&x.img.src); // Steve: only stories with a picture can be featured
   box.innerHTML=(feat?'<section class="arcfeat" aria-label="Featured story"><h3 class="arch"><span aria-hidden="true">⭐</span> Featured story</h3>'+card(feat)+'</section>':'')+'<div class="arcchips" role="group" aria-label="Show a category"><button type="button" class="arcchip on" data-arccat="" aria-pressed="true">All <small>'+L.length+'</small></button>'+cats.map(c=>'<button type="button" class="arcchip" data-arccat="'+esc(c)+'" aria-pressed="false">'+(ICON[c]||'📜')+' '+esc(c)+' <small>'+L.filter(x=>x.cat===c).length+'</small></button>').join('')+'</div>'+
     cats.map(c=>'<section class="arcsec" data-arcsec="'+esc(c)+'"><h3 class="arch"><span aria-hidden="true">'+(ICON[c]||'📜')+'</span> '+esc(c)+'</h3>'+L.filter(x=>x.cat===c).map(card).join('')+'</section>').join('');
   if(arcOpenSlug){const d=document.getElementById('arc-'+arcOpenSlug);arcOpenSlug='';if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start',behavior:'smooth'}),80)}}}
@@ -3366,9 +3367,13 @@ document.addEventListener('click',async e=>{const a=e.target.closest('[data-pqok
 let arcq={},arcpN=0;
 const ARC_CATS=['Folklore and legend','Dark history','Mysteries','Everyday life','Industry and work','People','War and remembrance','Art and houses','Entertainment','Sport'];
 const osmAt=(lat,lng)=>'https://www.openstreetmap.org/?mlat='+lat+'&mlon='+lng+'#map=17/'+lat+'/'+lng;
+const arqPicked=new Set();
+function arqCount(){const b=$('arqGoAll');if(!b)return;[...arqPicked].forEach(id=>{if(!arcq[id])arqPicked.delete(id)});b.textContent='Approve ticked ('+arqPicked.size+')';b.disabled=!arqPicked.size;const a=$('arqAll');if(a){const n=Object.keys(arcq).length;a.checked=n>0&&arqPicked.size===n}}
+async function arqPublish(id,a){a.slug=String(a.slug||id).toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,80)||id;a.by=a.by||'The Cross Community Network CIC ('+new Date().toLocaleDateString('en-GB')+')';a.byPre=a.byPre||'Written by ';a.ok={by:staffName(),t:Date.now()};
+  a.at=Date.now();delete a.id;await db.doc('arcp/'+a.slug).set(a);await db.doc('arcq/'+id).delete();arqPicked.delete(id)}
 function renderArq(){const el=$('arqList');if(!el)return;const L=Object.entries(arcq).sort((a,b)=>(a[1].at||0)-(b[1].at||0));$('arqN').textContent=L.length;
   el.innerHTML=L.length?L.map(([id,a])=>{const k=esc(id),loc=a.loc||{},has=Number.isFinite(+loc.lat)&&Number.isFinite(+loc.lng)&&loc.lat!==null;
-   return '<details class="card arq" style="margin:10px 0"><summary style="cursor:pointer"><b>'+esc(a.t||'Untitled')+'</b> <span class="note">· '+esc(a.cat||'')+' · '+esc(a.when||'')+(loc.name?' · 📍 '+esc(loc.name):'')+'</span></summary>'+
+   return '<div class="arqrow"><input type="checkbox" class="arqpk" data-arqpick="'+k+'" aria-label="Select '+esc(a.t||'this story')+'"'+(arqPicked.has(id)?' checked':'')+'><details class="card arq" style="margin:10px 0"><summary style="cursor:pointer"><b>'+esc(a.t||'Untitled')+'</b> <span class="note">· '+esc(a.cat||'')+' · '+esc(a.when||'')+(loc.name?' · 📍 '+esc(loc.name):'')+'</span></summary>'+
     '<form class="f" data-arq="'+k+'" style="margin-top:10px"><label>Title<input name="t" maxlength="140" value="'+esc(a.t||'')+'"></label>'+
     '<div class="g2"><label>Category<select name="cat">'+ARC_CATS.concat(ARC_CATS.includes(a.cat)||!a.cat?[]:[a.cat]).map(c=>'<option'+(c===a.cat?' selected':'')+'>'+esc(c)+'</option>').join('')+'</select></label><label>When<input name="when" maxlength="60" value="'+esc(a.when||'')+'"></label></div>'+
     '<label>One-line summary<input name="sum" maxlength="300" value="'+esc(a.sum||'')+'"></label>'+
@@ -3378,15 +3383,21 @@ function renderArq(){const el=$('arqList');if(!el)return;const L=Object.entries(
     '<p class="note" style="margin:8px 0 2px"><b>Sources</b></p><ul class="note" style="margin:0">'+(a.src||[]).map(r=>'<li><a href="'+esc(safeUrl(r[1]))+'" target="_blank" rel="noopener">'+esc(r[0])+'</a></li>').join('')+'</ul>'+
     (a.img&&a.img.src?'<figure style="margin:8px 0"><img src="'+esc(a.img.src)+'" alt="'+esc(a.img.alt||'')+'" loading="lazy" style="max-width:100%;border-radius:12px"><figcaption class="note">'+esc(a.img.cap||'')+' '+(a.img.link?'<a href="'+esc(a.img.link)+'" target="_blank" rel="noopener">'+esc(a.img.credit||'Photo credit')+'</a>':esc(a.img.credit||''))+'</figcaption></figure>':'<p class="note" style="margin:6px 0 0">📷 No checked photo yet: this goes on as a story only.</p>')+(a.check?'<p class="note" style="margin:6px 0 0">🔎 <b>Please check:</b> '+esc(a.check)+'</p>':'')+
     '<label class="tick" style="margin-top:8px"><input type="checkbox" name="ok"> I\'ve checked the facts, sources and location.</label>'+
-    '<div class="row"><button class="btn sm" data-arqgo="ok">Approve and publish</button><button type="button" class="btn sm ghost" data-arqsave="'+k+'">Save changes</button><button type="button" class="btn sm ghost" data-arqno="'+k+'" style="color:var(--bad)">Reject</button><span class="msg" id="arqm-'+k+'"></span></div></form></details>'}).join(''):'<p class="note">Nothing waiting.</p>'}
+    '<div class="row"><button class="btn sm" data-arqgo="ok">Approve and publish</button><button type="button" class="btn sm ghost" data-arqsave="'+k+'">Save changes</button><button type="button" class="btn sm ghost" data-arqno="'+k+'" style="color:var(--bad)">Reject</button><span class="msg" id="arqm-'+k+'"></span></div></form></details></div>'}).join(''):'<p class="note">Nothing waiting.</p>';arqCount()}
+document.addEventListener('change',e=>{const c=e.target.closest('[data-arqpick]');if(!c)return;c.checked?arqPicked.add(c.dataset.arqpick):arqPicked.delete(c.dataset.arqpick);arqCount()});
+document.addEventListener('change',e=>{if(e.target.id!=='arqAll')return;arqPicked.clear();if(e.target.checked)Object.keys(arcq).forEach(id=>arqPicked.add(id));document.querySelectorAll('[data-arqpick]').forEach(c=>c.checked=arqPicked.has(c.dataset.arqpick));arqCount()});
+document.addEventListener('click',async e=>{if(e.target.id!=='arqGoAll'||!db||!isAdmin)return;const ids=[...arqPicked].filter(id=>arcq[id]),m=$('arqAllMsg');if(!ids.length)return;
+  if(!confirm('Publish '+ids.length+' '+(ids.length===1?'story':'stories')+' on the Archives page now? Only do this if you\'ve checked them.'))return;
+  let n=0;m.textContent='Publishing…';m.className='msg';
+  for(const id of ids){try{await arqPublish(id,Object.assign({},arcq[id]));n++;m.textContent='Published '+n+' of '+ids.length+'…'}catch(err){m.textContent='Stopped: couldn\'t publish one ('+(err.code||'error')+'). '+n+' published.';m.className='msg bad';break}}
+  arcData=null;setTimeout(arcPinsLoad,1500);if(n===ids.length){m.textContent='';toast('Published '+n+' on the Archives page.')}arqCount()});
 function arqRead(f,id){const a=Object.assign({},arcq[id]),ll=f.ll.value.split(',').map(x=>parseFloat(x));delete a.id;
   a.t=f.t.value.trim();a.cat=f.cat.value;a.when=f.when.value.trim();a.sum=f.sum.value.trim();a.p=f.p.value.split(/\n\s*\n/).map(x=>x.replace(/\s*\n\s*/g,' ').trim()).filter(Boolean);
   a.loc={name:f.ln.value.trim(),lat:Number.isFinite(ll[0])?ll[0]:null,lng:Number.isFinite(ll[1])?ll[1]:null};return a}
 document.addEventListener('submit',async e=>{const f=e.target.closest('[data-arq]');if(!f)return;e.preventDefault();const id=f.dataset.arq,m=$('arqm-'+id);if(!db||!isAdmin)return;
   if(!f.ok.checked){m.textContent='Tick the box to confirm you\'ve checked it.';m.className='msg bad';return}
   const a=arqRead(f,id);if(!a.t||!a.p.length){m.textContent='It needs a title and some text.';m.className='msg bad';return}
-  try{a.slug=String(a.slug||id).toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,80)||id;a.by=a.by||'The Cross Community Network CIC ('+new Date().toLocaleDateString('en-GB')+')';a.byPre=a.byPre||'Written by ';a.ok={by:staffName(),t:Date.now()};
-    a.at=Date.now();await db.doc('arcp/'+a.slug).set(a);await db.doc('arcq/'+id).delete();arcData=null;toast('Published on the Archives page.');setTimeout(arcPinsLoad,1500)}catch(err){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}});
+  try{await arqPublish(id,a);arcData=null;toast('Published on the Archives page.');setTimeout(arcPinsLoad,1500)}catch(err){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-arqsave],[data-arqno]');if(!b||!db||!isAdmin)return;const id=b.dataset.arqsave||b.dataset.arqno,m=$('arqm-'+id);
   try{if(b.dataset.arqsave){const f=document.querySelector('[data-arq="'+id+'"]');await db.doc('arcq/'+id).set(arqRead(f,id));toast('Saved. It\'s still waiting for you.')}
    else{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to reject';return}await db.doc('arcq/'+id).delete();toast('Story rejected and removed.')}}catch(err){if(m){m.textContent='Couldn\'t save: '+(err.code||'error');m.className='msg bad'}}});
@@ -4214,7 +4225,7 @@ function renderPerf(){const box=$('socPerf');if(!box)return;const all=Object.val
     +((p.words||[]).length?'<h5>🔑 Key words and topics that worked</h5><p class="sptags">'+p.words.map(w=>'<span>'+esc(w)+'</span>').join('')+'</p>':'')
     +((p.tags||[]).length?'<h5># Hashtags that worked</h5><p class="sptags">'+p.tags.map(w=>'<span>'+esc(w)+'</span>').join('')+'</p>':'')
     +spList('💬 What people said',p.feedback)+spList('💡 What we’ll do differently this week',p.change)}
-function socSt(p,plat){const r=(p.res||{})[plat]||{},n=plat==='ig'?'Instagram':plat==='yt'?'YouTube':'Facebook';
+function socSt(p,plat){const r=(p.res||{})[plat]||{},n=plat==='ig'?'Instagram':plat==='yt'?'YouTube':plat==='fbm'?'Magpye Map Facebook':'Facebook';
   if((p.on||{})[plat]===false)return '<span class="note">'+n+': off</span>';
   if(r.st==='done')return '🟢 <a href="'+esc(r.link||'#')+'" target="_blank" rel="noopener">'+n+'</a>';
   if(r.st==='wait')return '⏳ '+n+' processing';
@@ -4315,16 +4326,17 @@ function renderSoc(force){const box=$('socList');if(!box)return;cmdTry(renderCmd
       +'<div class="socpick" role="radiogroup" aria-label="Decision for '+esc(p.title||'this post')+'"><label><input type="radio" name="pk-'+esc(p.id)+'" value="ok" data-pick'+(pk==='ok'?' checked':'')+'> ✅ OK to post</label>'
       +'<label><input type="radio" name="pk-'+esc(p.id)+'" value="now" data-pick'+(pk==='now'?' checked':'')+'> 🚀 Post today (as soon as possible)</label>'
       +'<label class="fl"><input type="radio" name="pk-'+esc(p.id)+'" value="flag" data-pick'+(pk==='flag'?' checked':'')+'> 🚩 Needs re-doing</label></div>'
+      +'<label class="tick socli"><input type="checkbox" data-fbm'+(fbmOn(p)?' checked':'')+'> Also post to The Magpye Map Facebook page</label>'
       +'<label class="tick socli"><input type="checkbox" data-li'+((p.on||{}).li===true?' checked':'')+'> Also post to my LinkedIn</label>'
       +(pk==='flag'?'<textarea class="socfn" data-fnote maxlength="3000" rows="3" placeholder="What should change? You can paste new wording here (optional)" aria-label="What should change">'+esc(socFN[p.id]||'')+'</textarea>':'')+'</div>'}).join('')||'<p class="note">Nothing waiting for you to check this week. 👍</p>';
   $('socOk').disabled=!todo.length;$('socDoneN').textContent='('+done.length+')';
   $('socDone').innerHTML=done.map(p=>{const busy=socBusy(p),dis=busy?' disabled':'',imgs=p.kind==='reel'?[p.cover].filter(Boolean):(p.images||[]);
     return '<div class="socp'+(isTc(p)?' tc':'')+(busy?' done':'')+'" data-sp="'+esc(p.id)+'"><div class="socph"><b>'+(p.kind==='reel'?'🎬 Reel':'🖼️ Post')+'</b> <input type="datetime-local" data-sf="when" value="'+socLocal(p.when)+'"'+dis+' aria-label="Date and time"> '+(isTc(p)?'<span class="brandb tc">✚ THE CROSS NETWORK</span> ':'<span class="brandb mm">🗺️ MAGPYE MAP</span> ')+'<span>'+esc(p.title||'')+'</span>'+(p.site?' <a class="note" href="'+esc(p.site)+'" target="_blank" rel="noopener">'+esc(p.site.replace(/^https:\/\//,''))+'</a>':'')
-      +' <label class="tick"><input type="checkbox" data-sf="ig"'+((p.on||{}).ig!==false?' checked':'')+dis+'> Instagram</label> <label class="tick"><input type="checkbox" data-sf="fb"'+((p.on||{}).fb!==false?' checked':'')+dis+'> Facebook</label> <label class="tick"><input type="checkbox" data-sf="li"'+((p.on||{}).li===true?' checked':'')+dis+'> LinkedIn</label>'
+      +' <label class="tick"><input type="checkbox" data-sf="ig"'+((p.on||{}).ig!==false?' checked':'')+dis+'> Instagram</label> <label class="tick"><input type="checkbox" data-sf="fb"'+((p.on||{}).fb!==false?' checked':'')+dis+'> Facebook</label> <label class="tick"><input type="checkbox" data-sf="li"'+((p.on||{}).li===true?' checked':'')+dis+'> LinkedIn</label> <label class="tick"><input type="checkbox" data-sf="fbm"'+((p.on||{}).fbm===true?' checked':'')+dis+'> Magpye Map Facebook</label>'
       +(busy?'':' <button class="btn sm ghost" type="button" data-socback>Put back to check</button> <button class="btn sm ghost" type="button" data-socdel>Remove</button>')+'</div>'+(p.flag&&!p.ok?'<p class="socflag">🚩 Flagged for re-doing'+(p.flag.note?': '+esc(p.flag.note):'')+'</p>':'')
       +(imgs.length?'<div class="socth">'+imgs.map(u=>'<img src="'+esc(u)+'" alt="" loading="lazy">').join('')+(p.kind==='reel'&&p.video?' <a class="note" href="'+esc(p.video)+'" target="_blank" rel="noopener">▶ Watch the video</a>':'')+'</div>':'')
       +'<div class="g2"><label>Instagram caption<textarea data-sf="igt"'+dis+'>'+esc(p.ig||'')+'</textarea></label><label>Facebook caption<textarea data-sf="fbt"'+dis+'>'+esc(p.fb||'')+'</textarea></label></div>'
-      +'<div class="socst">'+(socMaking(p)?(p.make.err?'🔴 The Reel couldn’t be made: '+esc(p.make.err):'🎬 Being made into a Reel. Ready within about an hour.'):socSt(p,'ig')+socSt(p,'fb')+(p.kind==='reel'&&(p.res||{}).yt?socSt(p,'yt'):''))+'</div></div>'}).join('')}
+      +'<div class="socst">'+(socMaking(p)?(p.make.err?'🔴 The Reel couldn’t be made: '+esc(p.make.err):'🎬 Being made into a Reel. Ready within about an hour.'):socSt(p,'ig')+socSt(p,'fb')+((p.on||{}).fbm===true||(p.res||{}).fbm?socSt(p,'fbm'):'')+(p.kind==='reel'&&(p.res||{}).yt?socSt(p,'yt'):''))+'</div></div>'}).join('')}
 // LinkedIn: connection status and the Connect button (the sign-in link opens straight in this browser, nowhere else)
 let leads={},lcfg={},press={};
 async function socLinksLoad(){const el=$('socLinks');if(!el||location.protocol==='file:')return;try{const j=await (await fetch('/api/social/links',{headers:{'x-magpye':'1'}})).json();if(!j.ok||j.off){el.textContent='';return}
@@ -4365,17 +4377,21 @@ document.addEventListener('click',async e=>{if(e.target.id!=='pressOk')return;co
   catch(err){$('pressMsg').textContent='Couldn’t save. Please try again.'}});
 async function socSave(id,ch){const p=spost[id];if(!p)return;const d=Object.assign({},p,ch);delete d.id;
   try{await db.doc('spost/'+id).set(d);spost[id]=Object.assign({id},d);$('socMsg').textContent='Saved'}catch(e){$('socMsg').textContent='Couldn’t save. Please try again.'}}
+// The Magpye Map's own Facebook page: ticked by default for Magpye posts, not for The Cross Network's.
+// The choice is fixed when Steve approves, so posts approved before this existed never go there.
+function fbmOn(p){const o=p.on||{};return typeof o.fbm==='boolean'?o.fbm:!isTc(p)}
+function fbmFix(p){return Object.assign({ig:true,fb:true},p.on||{},{fbm:fbmOn(p)})}
 async function socSubmit(){const ids=Object.keys(socPick).filter(id=>spost[id]&&!spost[id].ok&&!spost[id].flag);
   if(!ids.length){$('socMsg').textContent='Tick ✅ OK, 🚀 Post today or 🚩 Needs re-doing under at least one post first.';return}
   $('socMsg').textContent='Sending…';let nOk=0,nFl=0,nNow=0;
-  for(const id of ids){if(socPick[id]==='now'){await socSave(id,{ok:true,okAt:Date.now(),okBy:uid||'',flag:null,when:Date.now()+60e3,asap:true});nNow++}
-    else if(socPick[id]==='ok'){await socSave(id,{ok:true,okAt:Date.now(),okBy:uid||'',flag:null});nOk++}
+  for(const id of ids){if(socPick[id]==='now'){await socSave(id,{ok:true,okAt:Date.now(),okBy:uid||'',flag:null,when:Date.now()+60e3,asap:true,on:fbmFix(spost[id])});nNow++}
+    else if(socPick[id]==='ok'){await socSave(id,{ok:true,okAt:Date.now(),okBy:uid||'',flag:null,on:fbmFix(spost[id])});nOk++}
     else{await socSave(id,{ok:false,flag:{at:Date.now(),by:uid||'',note:(socFN[id]||'').trim()}});nFl++}delete socPick[id];delete socFN[id]}
   renderSoc(true);$('socMsg').textContent='Done: '+[nNow?nNow+' going out today, as soon as possible':'',nOk?nOk+' will be posted at their times':'',nFl?nFl+' sent back to be re-done':''].filter(Boolean).join(', ')+'.'}
 async function socAll(ok){const list=Object.values(spost).filter(p=>p.week===socWk&&!socBusy(p)&&!(ok&&p.flag));if(!list.length)return;
   const nT=list.filter(isTc).length;if(ok&&!confirm('Approve '+list.length+' posts for '+socWk+' ('+(list.length-nT)+' Magpye Map, '+nT+' The Cross Network)? Each one will be posted on its own at its time, to The Cross Community Network on Instagram and Facebook.'))return;
   $('socMsg').textContent='Saving…';
-  for(const p of list)await socSave(p.id,{ok:!!ok,okAt:Date.now(),okBy:uid||''});
+  for(const p of list)await socSave(p.id,ok?{ok:true,okAt:Date.now(),okBy:uid||'',on:fbmFix(p)}:{ok:false,okAt:Date.now(),okBy:uid||''});
   $('socMsg').textContent=ok?'Approved. Each post goes out at its time.':'Paused. Nothing more from this week will be posted.';renderSoc(true)}
 // ---- tagline remix: staff type a message; the hourly job (marketing/remix.mjs, REMIX.md) writes 5 or 10 versions,
 // each with a different feeling and a picture from the map, into sidea/<id>. "Use in a post" fills the caption of
@@ -4509,9 +4525,10 @@ if($('socCard')){
   $('socNotes').addEventListener('click',e=>{if(e.target.id!=='socSeenBtn')return;socSeen=Date.now();try{localStorage.setItem('mm-socseen',String(socSeen))}catch(x){}renderSoc(true)});
   $('socDone').addEventListener('change',e=>{const f=e.target.dataset.sf,row=e.target.closest('[data-sp]');if(!f||!row)return;const id=row.dataset.sp,p=spost[id];if(!p)return;
     if(f==='when'){const t=new Date(e.target.value).getTime();if(t>0)socSave(id,{when:t})}
-    else if(f==='ig'||f==='fb'||f==='li')socSave(id,{on:Object.assign({ig:true,fb:true},p.on||{},{[f]:e.target.checked})});
+    else if(f==='ig'||f==='fb'||f==='li'||f==='fbm')socSave(id,{on:Object.assign({ig:true,fb:true},p.on||{},{[f]:e.target.checked})});
     else socSave(id,{[f==='igt'?'ig':'fb']:e.target.value.slice(0,f==='igt'?2200:5000)})});
   $('socList').addEventListener('change',e=>{const row=e.target.closest('[data-sp]');if(!row)return;const id=row.dataset.sp;
+    if(e.target.hasAttribute('data-fbm')){const p=spost[id];if(p)socSave(id,{on:Object.assign({ig:true,fb:true},p.on||{},{fbm:e.target.checked})});return}
     if(e.target.hasAttribute('data-li')){const p=spost[id];if(p)socSave(id,{on:Object.assign({ig:true,fb:true},p.on||{},{li:e.target.checked})});return}
     if(e.target.hasAttribute('data-pick')){socPick[id]=e.target.value;renderSoc(true);if(e.target.value==='flag'){const n=document.querySelector('[data-sp="'+id+'"] [data-fnote]');if(n)n.focus()}}});
   $('socList').addEventListener('input',e=>{if(!e.target.hasAttribute('data-fnote'))return;socFN[e.target.closest('[data-sp]').dataset.sp]=e.target.value.slice(0,3000)});
