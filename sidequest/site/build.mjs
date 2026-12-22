@@ -650,7 +650,7 @@ put('_headers', `/*
   Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=()
   X-Frame-Options: DENY
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://utt.impactcdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org ${IMPACT_HOSTS}; font-src 'self'; connect-src 'self' ${IMPACT_HOSTS}; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://utt.impactcdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org ${IMPACT_HOSTS}; font-src 'self'; connect-src 'self' ${IMPACT_HOSTS}; frame-src 'self' https://www.youtube-nocookie.com https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
 
 /embed/*
   ! X-Frame-Options

@@ -197,6 +197,8 @@ await go('privacy');log('email-default-back',(await p.textContent('#tPrivacy')).
 // free photos from Wikimedia Commons: admin sees all with Hide/Use, visitors see shown ones, loaded only on tap
 await go('map');await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(300);
 log('commons-admin-sees-all',(await p.$$('#sheet .cm')).length===3&&!!(await p.$('#sheet [data-cmset]')),'');
+await p.click('#sheet details:has([data-pcard]) summary');await p.fill('#sheet [data-pcard] [name=link]','https://example.org/pier-history');await p.click('#sheet [data-pcard] button.btn');for(let i=0;i<20&&!STORE['places/pier']?.link;i++)await p.waitForTimeout(100);
+log('admin-edit-place-link',STORE['places/pier']?.link==='https://example.org/pier-history','');
 log('commons-credit',(await p.textContent('#sheet .cm figcaption')).includes('Bryan Pready')&&!!(await p.$('#sheet .cm a[href*="creativecommons.org"]')),'');
 log('commons-not-loaded-before-tap',!(await p.$('#sheet .cmimg img')),'');
 await p.click('#sheet [data-cmset="g1116167"]');for(let i=0;i<20&&STORE['content/site']?.commons?.g1116167!==false;i++)await p.waitForTimeout(100);
@@ -286,6 +288,12 @@ delete STORE['staff/mod1'];
 
 await as(false,'visitor3');await go('me');await p.waitForTimeout(300);log('askremove-available',!!(await p.$('[data-askremove]')),'');
 await go('map');await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(300);log('commons-visitor-sees-shown',(await p.$$('#sheet .cm')).length===2&&!(await p.$('#sheet [data-cmset]')),'');
+log('place-link-shown',!!(await p.$('#sheet a[href="https://example.org/pier-history"]'))&&!(await p.$('#sheet [data-pcard]')),'');
+await p.click('#sheet [data-vlink]');await p.waitForTimeout(200);await p.fill('#vlU','https://youtu.be/HuDkEFwo0aY');await p.fill('#vlName','Visitor Three');await p.fill('#vlE','v3@example.org');await p.check('#vlOk');await p.$eval('#vlF',f=>f.requestSubmit());
+for(let i=0;i<20&&!(STORE['inbox/visitor3']?.subs||[]).some(x=>x.kind==='vlink');i++)await p.waitForTimeout(100);
+log('member-sends-video',(STORE['inbox/visitor3']?.subs||[]).some(x=>x.kind==='vlink'&&x.yt==='HuDkEFwo0aY'&&x.place==='pier'),'');
+await p.keyboard.press('Escape');await go('castles');await p.waitForTimeout(200);await p.route('https://www.google.com/**',r=>r.fulfill({body:'<p>map</p>',contentType:'text/html'}));await p.click('#castleGo');await p.waitForTimeout(200);log('member-sees-castles',(await p.getAttribute('#castleBox iframe','src')||'').includes('google.com/maps/d/embed?mid=1sM4auVeZxtXn3YJJYO-xSKf9f9Y'),'');await go('map');
+await p.keyboard.press('Escape');await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(300);
 await p.click('#sheet [data-cmload]');await p.waitForTimeout(500);log('commons-loads-on-tap',(await p.$$('#sheet .cmimg img, #sheet .cmimg.fail')).length===2,'');
 await p.keyboard.press('Escape');await go('me');await p.waitForTimeout(200);
 await p.click('[data-askremove]');await p.click('[data-askremove]');await p.waitForTimeout(300);log('removal-request-saved',(STORE['flags/visitor3']?.items||[]).some(x=>x.type==='removal'),'');log('removal-shown',(await p.textContent('#mySubs')).includes('Removal requested'),'');
@@ -490,6 +498,7 @@ await as(false,'guest1');await go('whatson');await p.waitForTimeout(300);
 await p.screenshot({path:D+'/46-whatson.png'});
 await go('business');await p.waitForTimeout(200);log('guest-sees-business',await p.isVisible('#v-business'),'');
 log('guest-tabs-locked',await p.$eval('#v-more .menu a[href="#heritage"]',a=>a.classList.contains('lk'))&&await p.$eval('#pubTabs a[href="#archives"]',a=>a.classList.contains('lk'))&&!(await p.$eval('#pubTabs a[href="#whatson"]',a=>a.classList.contains('lk'))),'');
+await go('castles');await p.waitForTimeout(200);log('guest-castles-locked',!(await p.$('#castleBox iframe'))&&(await p.textContent('#castleBox')).includes('For paying members'),'');
 await go('map');await p.waitForTimeout(300);log('guest-map-no-places',!(await p.$('#mapBox [data-place=faceofwigan]')),'');
 await p.click('#postBtn').catch(()=>{});await p.waitForTimeout(300);log('guest-share-gated',(await p.evaluate(()=>location.hash))==='#gate'&&!!(await p.$('#regForm')),await p.evaluate(()=>location.hash));
 STORE['promo/FLYER1']={where:'Flyers at Wigan Library',offer:'d14',spots:50,note:'Enjoy!',on:true,t:Date.now()};

@@ -4,7 +4,6 @@
   "2": "Magpye Map: start.js",
   "3": "Magpye server: ledger.js + stripe.js",
   "4": "Magpye site build: deploy.mjs",
-  "5": "Magpye marketing: week-2026-12-07/build.js + week-2026-12-07/posts.js",
   "6": "Magpye marketing: week-2026-12-06/build.js",
   "7": "TCCN website: lib.mjs + build.mjs",
   "8": "Magpye marketing: load-week.mjs",

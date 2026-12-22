@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1797938904.4452798,
-    "seen": 1797939124.0929167,
-    "ast_hash": "09bca89a3e1d9a3587ffee58f354b05c",
+    "mtime": 1797945329.80314,
+    "seen": 1797945740.6072192,
+    "ast_hash": "243c036c4fe73bc34458229d9476e812",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
@@ -180,9 +180,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/deploy.mjs": {
-    "mtime": 1797258145.5527623,
-    "seen": 1797259360.5813348,
-    "ast_hash": "fa4fe71f56c3f3dbe233b9204453d968",
+    "mtime": 1797944920.5959873,
+    "seen": 1797945740.6072426,
+    "ast_hash": "1b5a3c4e8781351fe93a5e766991b89a",
     "semantic_hash": ""
   },
   "sidequest/basemap/areas.py": {
@@ -4707,6 +4707,24 @@
     "mtime": 1797938547.6863122,
     "seen": 1797939124.09485,
     "ast_hash": "6f5c5b3112ab79b7b64de759567161d3",
+    "semantic_hash": ""
+  },
+  ".github/workflows/link-check.yml": {
+    "mtime": 1797944658.3298674,
+    "seen": 1797945740.6046243,
+    "ast_hash": "2ae0c8f3dbc282b896ee3360de9e8f5d",
+    "semantic_hash": ""
+  },
+  "sidequest/linkcheck/check.py": {
+    "mtime": 1797944658.3261328,
+    "seen": 1797945740.6052382,
+    "ast_hash": "b0585fdad07ba86249ae27a9e99de907",
+    "semantic_hash": ""
+  },
+  "sidequest/linkcheck/urls.txt": {
+    "mtime": 1797944658.3199165,
+    "seen": 1797945740.6085296,
+    "ast_hash": "5779c91caf4129606db6a5b0457132ff",
     "semantic_hash": ""
   },
   "package-lock.json": {
