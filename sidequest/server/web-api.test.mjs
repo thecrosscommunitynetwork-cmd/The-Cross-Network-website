@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { SOC_TT, SOC_STEPS_PER_TICK, socRetry, socNextFree, ytChannels, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep } from './web-api.js';
+import { SOC_TT, SOC_STEPS_PER_TICK, r2Delete, AI_PEND, socRetry, socNextFree, ytChannels, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -1790,6 +1790,35 @@ test('posting does at most two platform steps per run, so it stays under Cloudfl
   await socialSweep(env, now + 190e3);
   const tt = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs.find(x => x.p === 'spost/tt').d.res.tt;
   assert.match(tt.err, /Couldn’t check TikTok just now/);
+});
+
+test('R2 storage: files whose contents moved to R2 are served from there, with iPhone-style ranges, and private ones stay private', async () => {
+  const { env, call, signIn } = setup();
+  const store = new Map();
+  env.MEDIA = {
+    async head(k) { return store.has(k) ? { size: store.get(k).length } : null; },
+    async get(k, o = {}) { const b = store.get(k); if (!b) return null; const r = o.range ? b.slice(o.range.offset, o.range.offset + o.range.length) : b;
+      return { body: new Response(r).body, async arrayBuffer() { return r.buffer.slice(r.byteOffset, r.byteOffset + r.length); } }; },
+    async delete(ks) { for (const k of [].concat(ks)) store.delete(k); },
+  };
+  const bytes = new Uint8Array([10, 11, 12, 13, 14, 15, 16, 17]);
+  store.set('fr2video00001', bytes); store.set('fr2private001', new Uint8Array([9, 9]));
+  const ins = (id, owner, type) => env.DB.prepare('INSERT INTO files(id,owner,type,data,created_at) VALUES (?1,?2,?3,?4,?5)').bind(id, owner, type, new Uint8Array(0), Date.now()).run();
+  await ins('fr2video00001', 'staff', 'video/mp4');
+  await ins('fr2private001', AI_PEND + 'ai123', 'image/jpeg');
+  const raw = (path, headers = {}) => handleApi(new Request(ORIGIN + path, { headers: { 'x-magpye': '1', origin: ORIGIN, ...headers } }), env);
+  const full = await raw('/api/file/fr2video00001');
+  assert.equal(full.status, 200);
+  assert.deepEqual([...new Uint8Array(await full.arrayBuffer())], [...bytes]);
+  const part = await raw('/api/file/fr2video00001', { range: 'bytes=2-4' });
+  assert.equal(part.status, 206);
+  assert.equal(part.headers.get('content-range'), 'bytes 2-4/8');
+  assert.deepEqual([...new Uint8Array(await part.arrayBuffer())], [12, 13, 14]);
+  assert.equal((await call('GET', '/api/file/fr2private001')).status, 404, 'a private photo stays private');
+  const boss = await signIn('boss@example.org');
+  assert.equal((await call('GET', '/api/file/fr2private001', { cookie: boss })).status, 200, 'staff can see it');
+  await r2Delete(env, ['fr2video00001']);
+  assert.equal(store.has('fr2video00001'), false);
 });
 
 test('the payment log is readable by the main admin only (it vanished from the admin panel once when a comment swallowed its rule)', () => {

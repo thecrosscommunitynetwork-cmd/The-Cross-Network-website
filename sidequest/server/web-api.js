@@ -716,6 +716,11 @@ async function uploadPdf(req, env, me, type) {
   return json({ ok: true, id: fid, url: '/api/file/' + fid });
 }
 
+// R2 storage (Steve switched it on, 23 Dec 2026): a file whose database row has empty contents keeps its bytes in the
+// private R2 bucket (binding MEDIA) under the same id. The row still holds who owns it and its type, so every access
+// rule below works as before. marketing/move-to-r2.mjs moves files across; anything new starts in the database.
+const inR2 = (env, row) => !!(env.MEDIA && row && row.data != null && new Uint8Array(row.data).length === 0);
+export async function r2Delete(env, ids) { if (env.MEDIA && ids.length) await env.MEDIA.delete(ids).catch(e => logErr(env, 'r2-delete', e && e.message)); }
 async function getFile(req, env, id) {
   const row = /^f[A-Za-z0-9]{10,20}$/.test(id) && await env.DB.prepare('SELECT type, data, owner FROM files WHERE id=?1').bind(id).first();
   if (!row) return new Response('Not found', { status: 404 });
@@ -723,7 +728,9 @@ async function getFile(req, env, id) {
   if (String(row.owner).startsWith(AI_PEND)) {
     const me = await whoAmI(req, env);
     if (!me || !me.admin) return new Response('Not found', { status: 404 });
-    return new Response(row.data, { headers: { 'content-type': row.type, 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff' } });
+    const body = inR2(env, row) ? (await env.MEDIA.get(id))?.body : row.data;
+    if (!body) return new Response('Not found', { status: 404 });
+    return new Response(body, { headers: { 'content-type': row.type, 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff' } });
   }
   // PDFs of places to import: staff only
   if (row.owner === PDF_OWNER) { const me = await whoAmI(req, env); if (!me || !me.admin) return new Response('Not found', { status: 404 }); }
@@ -733,6 +740,7 @@ async function getFile(req, env, id) {
   // Larger media (our social Reels, read-aloud audio) is stored in pieces: "<id>.001", "<id>.002"… after the first row.
   // Pieces are read and sent one at a time (23 Dec 2026): reading a whole 15 MB video in one query failed for the
   // largest Reels, so Facebook and Instagram couldn't fetch them.
+  if (inR2(env, row)) return r2File(req, env, id, row, arc);
   const pieced = /^(video|audio)\//.test(row.type) || row.owner === PDF_OWNER;
   const { results: rest = [] } = pieced ? await env.DB.prepare("SELECT id, LENGTH(data) n FROM files WHERE id > ?1 || '.' AND id < ?1 || '/' ORDER BY id").bind(id).all() : {};
   const first = new Uint8Array(row.data), parts = [{ id, n: first.length, data: first }, ...rest.map(r => ({ id: r.id, n: +r.n }))];
@@ -760,6 +768,24 @@ async function getFile(req, env, id) {
     },
   });
   return new Response(body, { status, headers: head });
+}
+
+async function r2File(req, env, id, row, arc) {
+  const meta = await env.MEDIA.head(id);
+  if (!meta) return new Response('Not found', { status: 404 });
+  const total = meta.size;
+  const head = { 'content-type': row.type, 'cache-control': row.owner === PDF_OWNER ? 'private, no-store' : arc ? 'private, max-age=86400' : 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff', 'accept-ranges': 'bytes' };
+  const rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') || '');
+  let a = 0, b = total - 1, status = 200;
+  if (rg && (rg[1] || rg[2])) {
+    a = rg[1] === '' ? Math.max(0, total - +rg[2]) : +rg[1]; b = rg[1] !== '' && rg[2] !== '' ? Math.min(+rg[2], total - 1) : total - 1;
+    if (a > b || a >= total) return new Response(null, { status: 416, headers: { 'content-range': 'bytes */' + total } });
+    status = 206; head['content-range'] = `bytes ${a}-${b}/${total}`;
+  }
+  head['content-length'] = String(b - a + 1);
+  const obj = await env.MEDIA.get(id, status === 206 ? { range: { offset: a, length: b - a + 1 } } : {});
+  if (!obj) return new Response('Not found', { status: 404 });
+  return new Response(obj.body, { status, headers: head });
 }
 
 // ---------- AI submissions: Muse sends finished heritage entries for staff to review ----------
@@ -889,7 +915,9 @@ export async function aiDecide(env, me, body) {
   if (!s || s.status !== 'pending') return fail(409, 'That entry has already been reviewed.');
   const who = str(me.email, 120), now = Date.now();
   if (!body.ok) {
+    const gone = (await env.DB.prepare('SELECT id FROM files WHERE owner=?1').bind(AI_PEND + id).all()).results || [];
     await env.DB.prepare('DELETE FROM files WHERE owner=?1').bind(AI_PEND + id).run();
+    await r2Delete(env, gone.map(r => r.id));
     await putDoc(env, 'aisub/' + id, JSON.stringify({ status: 'rejected', title: s.title, place: s.place, by: s.by, t: s.t, why: str(body.why, 200), decidedBy: who, decidedAt: now }), false, me.id);
     return json({ ok: true, status: 'rejected' });
   }
@@ -931,6 +959,7 @@ export async function newsCleanup(env, now = Date.now()) {
   const old = (await env.DB.prepare('SELECT path, data FROM docs WHERE ' + NEWS_EXPIRED).bind(NEWS_KEEP_MS, now).all()).results || [];
   const files = old.flatMap(r => { try { return (JSON.parse(r.data).imgs || []).map(u => FILE_URL.exec(String(u))?.[1]).filter(Boolean); } catch { return []; } });
   for (const id of files) await env.DB.prepare('DELETE FROM files WHERE id=?1').bind(id).run();
+  await r2Delete(env, files);
   const posts = old.map(r => r.path.split('/')[1]);
   await env.DB.prepare('UPDATE docs SET data=NULL, del=1, t=?2 WHERE ' + NEWS_EXPIRED.replace('?2', '?3')).bind(NEWS_KEEP_MS, now, now).run();
   // comments go with their post
@@ -2216,6 +2245,8 @@ async function socYt(env, s, r) {
 async function ownVideo(env, url) {
   const m = /^https:\/\/themagpyemap\.co\.uk\/api\/file\/(f[A-Za-z0-9]{10,20})$/.exec(String(url || ''));
   if (!m) throw new Error('Only our own stored videos can go to TikTok.');
+  const row = await env.DB.prepare('SELECT type, data FROM files WHERE id=?1').bind(m[1]).first();
+  if (inR2(env, row)) { const o = await env.MEDIA.get(m[1]); if (!o) throw new Error('The video file is missing.'); return new Uint8Array(await o.arrayBuffer()); }
   const { results: ids = [] } = await env.DB.prepare("SELECT id FROM files WHERE id=?1 OR (id > ?1 || '.' AND id < ?1 || '/') ORDER BY id").bind(m[1]).all();
   if (!ids.length) throw new Error('The video file is missing.');
   const parts = [];
