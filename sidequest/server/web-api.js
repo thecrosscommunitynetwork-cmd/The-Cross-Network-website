@@ -2040,14 +2040,16 @@ async function digestNow(env, me) {
 export const SOC_IG = '29599481219692744', SOC_FB = '420313497842997', SOC_USER = 'magpye-site';
 // The Magpye Map's own Facebook Page (added by Steve, 22 Dec 2026): only for posts ticked for it (on.fbm === true)
 export const SOC_FBM = '1195424350512418';
-// YouTube channel that Reels also go to as Shorts. Empty = YouTube is off. Set it only to The Cross Community
-// Network's own channel id, once that channel is connected to Composio for SOC_USER.
-export const SOC_YT = '';
+// YouTube (Steve, 23 Dec 2026): Magpye Map heritage and history videos go to his "OMG Exploring" channel, TCCN
+// adverts to "The CIC Insider". A video goes only to the channel for its brand, and only once that channel is
+// connected; any other channel connected to the account is never posted to.
+export const SOC_YT_CH = { mm: 'OMG Exploring', tc: 'The CIC Insider' };
+const ytKey = t => String(t || '').toLowerCase().replace(/[^a-z0-9]/g, '').replace(/^the/, '');
 // LinkedIn: Steve's own profile (his choice, 16 Dec 2026), only for posts he ticks "LinkedIn" on (on.li === true).
 // TikTok: The Cross Network's own account (Steve's choice, 23 Dec 2026), videos only. TikTok only lets apps it hasn't
 // reviewed send drafts, so each video lands in the account's TikTok drafts and Steve taps Post in the TikTok app.
 export const SOC_TT = 'the.cross.network';
-export const SOC_PLATS = s => ['ig', 'fb', ...(SOC_YT && s && s.kind === 'reel' ? ['yt'] : []), 'li', 'fbm', ...(s && s.kind === 'reel' ? ['tt'] : [])];
+export const SOC_PLATS = s => ['ig', 'fb', ...(s && s.kind === 'reel' ? ['yt'] : []), 'li', 'fbm', ...(s && s.kind === 'reel' ? ['tt'] : [])];
 // LinkedIn text: the post's own LinkedIn words, else the Facebook caption, with the usual AI tells taken out (li-human)
 export function liText(s) {
   let t = String((s && (s.li || s.fb || s.ig)) || '');
@@ -2057,10 +2059,10 @@ export function liText(s) {
 export const SOC_LATE_MS = 12 * 3600e3, SOC_WAIT_MS = 45 * 60e3, SOC_TRIES = 3, SOC_TICK_MS = 60e3;
 const SOC_URL = /^https:\/\/themagpyemap\.co\.uk\/api\/file\/[A-Za-z0-9_-]{4,60}$/;
 
-async function composio(env, slug, args) {
+async function composio(env, slug, args, acct) {
   const r = await fetch('https://backend.composio.dev/api/v3.1/tools/execute/' + slug, {
     method: 'POST', headers: { 'x-api-key': env.COMPOSIO_API_KEY, 'content-type': 'application/json' },
-    body: JSON.stringify({ user_id: SOC_USER, arguments: args }),
+    body: JSON.stringify({ user_id: SOC_USER, ...(acct ? { connected_account_id: acct } : {}), arguments: args }),
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || j.successful === false) throw new Error(String(j.error?.message || j.error || 'Composio ' + r.status).slice(0, 200));
@@ -2109,17 +2111,32 @@ async function socIg(env, s, r) {
   return { ...r, st: 'done', id, link: link || 'https://www.instagram.com/thecrosscommunitynetwork/' };
 }
 
-// YouTube: Reels only, as a Short on The Cross Community Network's channel (SOC_YT). The channel is checked first.
+// The connected YouTube channels, by brand: { mm: { acct, id, title }, tc: {...} }. Several YouTube accounts can be
+// connected; each is asked which channel it is. Kept for 20 minutes so the minute-by-minute sweep doesn't ask every time.
+let ytCache = { at: 0, ch: {} };
+export async function ytChannels(env, now = Date.now(), fresh = false) {
+  if (!fresh && now - ytCache.at < 20 * 60e3 && now >= ytCache.at) return ytCache.ch;
+  const ch = {};
+  const j = await cxApi(env, '/connected_accounts?user_ids=' + SOC_USER + '&toolkit_slugs=youtube').catch(() => ({ items: [] }));
+  for (const a of j.items || []) {
+    if (a.status !== 'ACTIVE' || (a.toolkit?.slug && a.toolkit.slug !== 'youtube')) continue;
+    const d = await composio(env, 'YOUTUBE_GET_CHANNEL_STATISTICS', { mine: true, part: 'snippet,id' }, a.id).catch(() => null);
+    const it = (d && (d.items || d.response_data?.items || [])[0]) || {}, title = it.snippet?.title || d?.title || '', id = it.id || (JSON.stringify(d || {}).match(/UC[A-Za-z0-9_-]{22}/) || [])[0];
+    for (const [brand, name] of Object.entries(SOC_YT_CH)) if (title && ytKey(title) === ytKey(name) && id) ch[brand] = { acct: a.id, id, title };
+  }
+  ytCache = { at: now, ch };
+  return ch;
+}
+// YouTube: videos only, as a Short on the channel for the post's brand (OMG Exploring or The CIC Insider).
 async function socYt(env, s, r) {
-  const me = await composio(env, 'YOUTUBE_GET_CHANNEL_STATISTICS', { mine: true, part: 'id' }).catch(() => ({}));
-  const ids = JSON.stringify(me).match(/UC[A-Za-z0-9_-]{22}/g) || [];
-  if (!ids.includes(SOC_YT)) throw new Error('YouTube is connected to a different channel, so nothing was posted.');
+  const ch = (await ytChannels(env))[s.brand === 'tccn' ? 'tc' : 'mm'];
+  if (!ch) throw new Error('That YouTube channel isn’t connected.');
   const y = s.yt || {}, tags = (y.tags && y.tags.length ? y.tags : String(s.ig || '').match(/#[A-Za-z0-9_]+/g) || []).map(t => String(t).replace('#', '')).slice(0, 15);
   const title = (String(y.title || s.title || 'The Magpye Map').slice(0, 90) + ' #Shorts').slice(0, 100);
-  const d = await composio(env, 'YOUTUBE_UPLOAD_VIDEO', { title, description: String(y.desc || s.fb || s.ig || '').slice(0, 4900), tags, categoryId: '27', privacyStatus: 'public', videoFilePath: s.video });
+  const d = await composio(env, 'YOUTUBE_UPLOAD_VIDEO', { title, description: String(y.desc || s.fb || s.ig || '').slice(0, 4900), tags, categoryId: '27', privacyStatus: 'public', videoFilePath: s.video }, ch.acct);
   const id = socId(d) || String(d?.response_data?.videoId || d?.videoId || '');
   if (!id) throw new Error('YouTube didn’t publish it.');
-  return { ...r, st: 'done', id, link: 'https://www.youtube.com/shorts/' + id };
+  return { ...r, st: 'done', id, link: 'https://www.youtube.com/shorts/' + id, ch: ch.title };
 }
 
 // our own stored video as bytes (it's kept in 2 MB pieces), for apps that need the file itself rather than a link
@@ -2205,7 +2222,8 @@ async function socLinks(env, me) {
   const j = await cxApi(env, '/connected_accounts?user_ids=' + SOC_USER).catch(() => ({ items: [] }));
   const apps = {};
   for (const a of j.items || []) { const k = a.toolkit?.slug; if (SOC_APPS.includes(k) && apps[k] !== 'ACTIVE') apps[k] = a.status; }
-  return json({ ok: true, apps });
+  const ch = apps.youtube === 'ACTIVE' ? await ytChannels(env, Date.now(), true).catch(() => ({})) : {};
+  return json({ ok: true, apps, yt: Object.fromEntries(Object.entries(SOC_YT_CH).map(([b, n]) => [b, { name: n, on: !!ch[b] }])) });
 }
 async function socConnect(env, me, body) {
   if (!me || !me.admin) return fail(403, 'Only staff can do this.');
@@ -2229,7 +2247,7 @@ async function socStep(env, path, s, plat, now) {
   catch (e) { const n = (r.n || 0) + 1; next = { ...r, n, err: String(e && e.message || e).slice(0, 200), ...(n >= SOC_TRIES ? { st: 'fail' } : {}) }; }
   const cur = (await readDoc(env, path)) || s;
   await putDoc(env, path, JSON.stringify({ ...cur, res: { ...(cur.res || {}), [plat]: { ...next, at: now } } }), false, 'social');
-  const name = plat === 'ig' ? 'Instagram' : plat === 'yt' ? 'YouTube' : plat === 'li' ? 'LinkedIn' : plat === 'fbm' ? 'The Magpye Map Facebook' : plat === 'tt' ? 'TikTok' : 'Facebook';
+  const name = plat === 'ig' ? 'Instagram' : plat === 'yt' ? 'YouTube' + (next.ch ? ' (' + next.ch + ')' : '') : plat === 'li' ? 'LinkedIn' : plat === 'fbm' ? 'The Magpye Map Facebook' : plat === 'tt' ? 'TikTok' : 'Facebook';
   if (next.st === 'done') await socNote(env, path.slice(6), plat, true, s, 'Posted on ' + name, next.link);
   if (next.st === 'fail') await socNote(env, path.slice(6), plat, false, s, name + ' post failed: ' + next.err);
   return true;
@@ -2281,6 +2299,7 @@ export async function socialSweep(env, now = Date.now()) {
       if (!s.res?.check) { await putDoc(env, row.path, JSON.stringify({ ...s, res: { ...(s.res || {}), check: bad } }), false, 'social'); await socNote(env, row.path.slice(6), 'all', false, s, 'Not posted: ' + bad); }
       continue;
     }
+    if (on.yt && s.kind === 'reel' && !s.res?.yt) on.yt = !!(await ytChannels(env, now))[s.brand === 'tccn' ? 'tc' : 'mm'];
     for (const plat of SOC_PLATS(s)) if (on[plat] && await socStep(env, row.path, (await readDoc(env, row.path)) || s, plat, now)) did++;
   }
   return { did };

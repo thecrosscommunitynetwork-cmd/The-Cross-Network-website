@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { SOC_TT, socRetry, socNextFree, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep } from './web-api.js';
+import { SOC_TT, socRetry, socNextFree, ytChannels, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -1866,6 +1866,45 @@ test('failed posts: moved to the next free time, only the failed platform retrie
   assert.equal(c.resched, 3, 'stops after 3 tries');
   assert.equal(c.res.fb.st, 'fail', 'the last failure stays for the Failed box');
   assert.ok((await socNextFree(env, now)) > now);
+});
+
+test('YouTube: map videos go only to OMG Exploring, TCCN videos only to The CIC Insider, never another channel', async () => {
+  const { env, call, signIn } = setup();
+  const boss = await signIn('boss@example.org');
+  const calls = []; let accounts = [];
+  const CH = { a1: ['UC' + 'a'.repeat(22), 'OMG Exploring'], a2: ['UC' + 'b'.repeat(22), 'The CIC Insider'], a3: ['UC' + 'c'.repeat(22), 'Someone Else'] };
+  globalThis.fetch = async (u, o = {}) => {
+    u = String(u);
+    if (u.includes('/connected_accounts?')) return new Response(JSON.stringify({ items: accounts }), { status: 200 });
+    const slug = u.split('/').pop(), b = JSON.parse(o.body || '{}');
+    calls.push({ slug, acct: b.connected_account_id, a: b.arguments });
+    if (slug === 'YOUTUBE_GET_CHANNEL_STATISTICS') { const [id, title] = CH[b.connected_account_id]; return new Response(JSON.stringify({ successful: true, data: { items: [{ id, snippet: { title } }] } }), { status: 200 }); }
+    if (slug === 'YOUTUBE_UPLOAD_VIDEO') return new Response(JSON.stringify({ successful: true, data: { response_data: { id: 'yt_' + b.connected_account_id } } }), { status: 200 });
+    return new Response(JSON.stringify({ successful: true, data: { response_data: { id: 'x_1' } } }), { status: 200 });
+  };
+  env.COMPOSIO_API_KEY = 'ak_test';
+  const F = 'https://themagpyemap.co.uk/api/file/', now = Date.now();
+  const put = (p, d) => call('PUT', '/api/doc', { cookie: boss, body: { p, d } });
+  const get = async p => JSON.parse((await env.DB.prepare('SELECT data FROM docs WHERE path=?1').bind(p).first()).data);
+  const base = { week: '2026-W52', when: now - 60e3, kind: 'reel', title: 'X', ig: 'Caption #Wigan', fb: 'f', video: F + 'fvid0000001', cover: F + 'fimg01', ok: true, on: { ig: false, fb: false } };
+  // nothing connected: YouTube isn't tried at all, so nothing lands in the Failed box
+  assert.deepEqual(await ytChannels(env, now, true), {});
+  await put('spost/early', { ...base, title: 'Before connecting' });
+  await socialSweep(env, now + 61e3);
+  assert.equal((await get('spost/early')).res?.yt, undefined);
+  assert.equal(calls.filter(c => c.slug === 'YOUTUBE_UPLOAD_VIDEO').length, 0);
+  // three accounts connected, one of them not Steve's channel
+  accounts = ['a3', 'a1', 'a2'].map(id => ({ id, status: 'ACTIVE', toolkit: { slug: 'youtube' } }));
+  const ch = await ytChannels(env, now, true);
+  assert.deepEqual(Object.fromEntries(Object.entries(ch).map(([k, v]) => [k, v.acct])), { mm: 'a1', tc: 'a2' });
+  await put('spost/mm', { ...base, title: 'Map video', when: now + 1e3 });
+  await put('spost/tc', { ...base, title: 'TCCN advert', brand: 'tccn', when: now + 2e3 });
+  await socialSweep(env, now + 200e3);
+  const up = calls.filter(c => c.slug === 'YOUTUBE_UPLOAD_VIDEO');
+  assert.deepEqual(up.map(c => c.a.title.split(' #')[0] + '>' + c.acct).sort(), ['Before connecting>a1', 'Map video>a1', 'TCCN advert>a2']);
+  assert.ok(!up.some(c => c.acct === 'a3'), 'never the other channel');
+  assert.equal((await get('spost/mm')).res.yt.ch, 'OMG Exploring');
+  assert.equal((await get('spost/tc')).res.yt.ch, 'The CIC Insider');
 });
 
 test('TikTok gets only videos ticked for it, only on The Cross Network account, as a draft labelled AI-made', async () => {
