@@ -4,6 +4,9 @@ Last updated: 14 December 2026
 
 - **20 Dec 2026:** TCCN "What do you need?" enquiry page live at thecrossnetwork.co.uk/get-started ("Start a project" buttons go there). Each enquiry gets a thank-you email and info@ gets a notice; opt-in follow-ups on day 2 and day 7 with a stop link. Enquiries show in the Magpye admin panel (Insights → 🧲 TCCN enquiries). Map places can now hold a YouTube video (place editor → "YouTube video"), played only when a visitor presses play. Social posts review now has "🚀 Post today". Plum referral box on /money until 7 Jan (reminder set to remove the code).
 ## Recently finished
+- **23 Dec: daily discoveries.** 791 Ancient Britain places added (waiting for your check in Admin → Review → 🧭 Discoveries). A new batch arrives every day until 6 Jan, themed by weekday; each has an AI picture for its kind of place (labelled AI) and an OpenStreetMap credit. See sidequest/marketing/find-places/README.md.
+- **23 Dec: Failed posts box** in Social posts: failed posts are retried at the next free time (up to 3 tries), with Try again and Leave it buttons.
+- **23 Dec: YouTube by brand:** map videos to OMG Exploring, TCCN adverts to The CIC Insider; TikTok drafts for videos; posted videos removed from storage automatically.
 - Listen button (speaker icon) on every picture page and archive article.
 - Fuller place pages for search engines: nearby places, "Questions people ask", short titles, IndexNow.
 - Stories and legends pages with picture headers, tags and topic pages.
@@ -12,6 +15,7 @@ Last updated: 14 December 2026
 - Money made simple (thecrossnetwork.co.uk/money, linked in the footer): interactive savings sliders, start-early race, inflation, money pots (bank, ISAs, Lifetime ISA, Junior ISA, SIPP) and shares, bonds and ETFs for young people. Live 19 Dec.
 
 ## Waiting on you
+- **Connect YouTube (23 Dec):** Admin → Social posts → 🔗 Connect a YouTube channel, once for OMG Exploring and once for The CIC Insider. Then I'll match OMG Exploring's videos to map places (Talgarth Asylum, Lancaster Ridge Lea, Crimble Hall, churches, Pagefield) and skip private homes.
 - **59 new archive stories waiting for you (22 Dec):** Admin → Review → 📜 Stories waiting for checking. Each has two sources (Wikipedia plus English Heritage, National Trust, councils, museums or the BBC) and a map pin. None has a photo yet: Wikimedia is blocking our machine for now, so photos come in a later run.
 - **VCFSE:** press **Publish** in Lovable to put the company number in the VCFSE footer (done 17 Dec, not yet published).
 - **Stories waiting for checking (22 Dec):** 6 archive stories are in Admin → Review → 📜 Stories waiting for checking (Pretoria Pit, Little London, Mab's Cross, Samlesbury witches, Pendle witches, Boggart Hole Clough). Check facts, sources and pin, tick the box, then Approve. Little London needs a location.
