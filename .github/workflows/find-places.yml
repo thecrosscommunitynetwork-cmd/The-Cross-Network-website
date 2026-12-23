@@ -20,7 +20,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,7 +35,7 @@ jobs:
           case "$DATE" in [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;; *) echo "Bad date in request.txt"; exit 1;; esac
           case "$THEME" in ''|mix|dark|mystery|ancient|folk|front|forgot) ;; *) echo "Bad theme"; exit 1;; esac
           mkdir -p raw
-          OVERPASS="https://overpass-api.de/api/interpreter,https://overpass.kumi.systems/api/interpreter" node fetch.mjs "$DATE" "raw/$DATE.json.gz" $THEME
+          OVERPASS="https://overpass-api.de/api/interpreter,https://overpass.private.coffee/api/interpreter,https://overpass.kumi.systems/api/interpreter" node fetch.mjs "$DATE" "raw/$DATE.json.gz" $THEME
       - name: Save it to the branch
         run: |
           git config user.name "magpye-finder"
