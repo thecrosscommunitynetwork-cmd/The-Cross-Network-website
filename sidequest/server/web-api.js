@@ -2183,7 +2183,7 @@ export async function ytChannels(env, now = Date.now(), fresh = false) {
   if (!fresh && now - ytCache.at < 20 * 60e3 && now >= ytCache.at) return ytCache.ch;
   const ch = {};
   let acc = 0, miss = false;
-  const j = await cxApi(env, '/connected_accounts?user_ids=' + SOC_USER + '&toolkit_slugs=youtube').catch(() => { miss = true; return { items: [] }; });
+  const j = await cxAccounts(env, '&toolkit_slugs=youtube').catch(() => { miss = true; return { items: [] }; });
   for (const a of j.items || []) {
     if (a.status !== 'ACTIVE' || (a.toolkit?.slug && a.toolkit.slug !== 'youtube')) continue;
     acc++;
@@ -2293,10 +2293,22 @@ async function cxApi(env, path, body) {
   if (!r.ok) throw new Error(String(j.error?.message || j.message || 'Composio ' + r.status).slice(0, 200));
   return j;
 }
+// every connected account, all pages: the list comes in pages, and extra sign-in attempts (YouTube, LinkedIn) can push
+// Instagram and Facebook off the first one, which made them look unconnected while they were posting fine (Steve, 23 Dec 2026)
+async function cxAccounts(env, extra = '') {
+  const items = []; let cursor = '';
+  for (let k = 0; k < 10; k++) {
+    const j = await cxApi(env, '/connected_accounts?user_ids=' + SOC_USER + '&limit=100' + extra + (cursor ? '&cursor=' + encodeURIComponent(cursor) : ''));
+    items.push(...(j.items || []));
+    cursor = j.next_cursor || j.nextCursor || '';
+    if (!cursor || !(j.items || []).length) break;
+  }
+  return { items };
+}
 async function socLinks(env, me) {
   if (!me || !me.admin) return fail(403, 'Only staff can see this.');
   if (!env.COMPOSIO_API_KEY) return json({ ok: true, off: true, apps: {} });
-  const j = await cxApi(env, '/connected_accounts?user_ids=' + SOC_USER).catch(() => ({ items: [] }));
+  const j = await cxAccounts(env).catch(() => ({ items: [] }));
   const apps = {};
   for (const a of j.items || []) { const k = a.toolkit?.slug; if (SOC_APPS.includes(k) && apps[k] !== 'ACTIVE') apps[k] = a.status; }
   const ch = apps.youtube === 'ACTIVE' ? await ytChannels(env, Date.now(), true).catch(() => ({})) : {};
