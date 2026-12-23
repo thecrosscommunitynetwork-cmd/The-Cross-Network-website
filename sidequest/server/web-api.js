@@ -2162,6 +2162,18 @@ async function composio(env, slug, args, acct) {
   if (!r.ok || j.successful === false) throw new Error(String(j.error?.message || j.error || 'Composio ' + r.status).slice(0, 200));
   return j.data || {};
 }
+// Composio's pass-through to an app's own API, for calls it has no ready-made step for (e.g. "which YouTube channel
+// is this connection?", since its channel-statistics step now needs a channel ID first, 23 Dec 2026)
+async function cxProxy(env, acct, endpoint) {
+  const r = await fetch('https://backend.composio.dev/api/v3/tools/execute/proxy', {
+    method: 'POST', headers: { 'x-api-key': env.COMPOSIO_API_KEY, 'content-type': 'application/json' },
+    body: JSON.stringify({ user_id: SOC_USER, connected_account_id: acct, endpoint, method: 'GET' }),
+  });
+  const j = await r.json().catch(() => ({}));
+  const data = j.data || {};
+  if (!r.ok || j.error || (j.status && j.status >= 400)) throw new Error(String(j.error?.message || data.error?.message || j.error || 'Composio ' + (j.status || r.status)).slice(0, 200));
+  return data;
+}
 const socId = d => String(d?.id || d?.response_data?.id || d?.response_data?.post_id || d?.post_id || '');
 
 // what a post may contain before it goes anywhere: our own file links only, captions within the platforms' limits
@@ -2219,7 +2231,7 @@ export async function ytChannels(env, now = Date.now(), fresh = false) {
   const own = live.filter(a => a.auth_config && a.auth_config.is_composio_managed === false);
   for (const a of own.length ? own : live) {
     acc++;
-    const d = await composio(env, 'YOUTUBE_GET_CHANNEL_STATISTICS', { mine: true, part: 'snippet,id' }, a.id).catch(e => { miss = String(e && e.message || e); return null; });
+    const d = await cxProxy(env, a.id, 'https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true').catch(e => { miss = String(e && e.message || e); return null; });
     const it = (d && (d.items || d.response_data?.items || [])[0]) || {}, title = it.snippet?.title || d?.title || '', id = it.id || (JSON.stringify(d || {}).match(/UC[A-Za-z0-9_-]{22}/) || [])[0];
     for (const [brand, name] of Object.entries(SOC_YT_CH)) if (title && ytKey(title) === ytKey(name) && id) ch[brand] = { acct: a.id, id, title };
   }

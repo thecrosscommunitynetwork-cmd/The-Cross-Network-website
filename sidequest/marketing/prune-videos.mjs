@@ -31,7 +31,10 @@ const users = {}; // file id -> posts using it
 const fileAt = u => (/^https:\/\/themagpyemap\.co\.uk\/api\/file\/(f[A-Za-z0-9]{10,20})$/.exec(String(u || '')) || [])[1];
 for (const r of posts) { const s = JSON.parse(r.data); for (const f of new Set([fileOf(s), fileAt(s.ytVideo)].filter(Boolean))) (users[f] ||= []).push({ path: r.path, s }); } // the OMG Exploring copy goes too
 const PLATS = ['ig', 'fb', 'yt', 'li', 'fbm', 'tt'];
-const posted = s => { const res = s.res || {}, st = PLATS.filter(k => res[k]).map(k => res[k].st); return s.ok && +s.when < cut && st.length > 0 && st.every(x => x === 'done'); };
+// every platform the post is ticked for must be done, not just the ones tried so far (23 Dec 2026: a video was removed
+// after Instagram and Facebook, before YouTube had its turn). LinkedIn is on hold (Steve: its own content later).
+const ticked = s => PLATS.filter(k => k !== 'li' && (s.on ? s.on[k] === true : k === 'ig' || k === 'fb'));
+const posted = s => { const res = s.res || {}, want = ticked(s); return s.ok && +s.when < cut && want.length > 0 && want.every(k => res[k] && res[k].st === 'done'); };
 const gone = [];
 for (const [f, list] of Object.entries(users)) {
   if (!list.every(({ s }) => posted(s) && !s.vidGone)) continue; // every post using this file is posted and old enough

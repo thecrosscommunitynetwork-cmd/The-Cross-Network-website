@@ -4,6 +4,7 @@ Last updated: 14 December 2026
 
 - **20 Dec 2026:** TCCN "What do you need?" enquiry page live at thecrossnetwork.co.uk/get-started ("Start a project" buttons go there). Each enquiry gets a thank-you email and info@ gets a notice; opt-in follow-ups on day 2 and day 7 with a stop link. Enquiries show in the Magpye admin panel (Insights → 🧲 TCCN enquiries). Map places can now hold a YouTube video (place editor → "YouTube video"), played only when a visitor presses play. Social posts review now has "🚀 Post today". Plum referral box on /money until 7 Jan (reminder set to remove the code).
 ## Recently finished
+- **YouTube posting works (23 Dec 2026):** Steve made his own free Google key (project "Magpye posting", in Testing: Google asks him to reconnect every 7 days until the app is published) and connected OMG Exploring and The CIC Insider through it in Composio (auth config "Steve own YouTube key"). First videos up: Holy Hand of Ashton and Beeston Castle on OMG Exploring. The clean-up now waits for every ticked platform before removing a video.
 - **Cloudflare R2 storage (23 Dec 2026):** Steve switched it on (free up to 10 GB). Bucket magpye-media is connected to the site; all 378 videos and pictures moved there; database went from 329 MB to 2 MB. The hourly job moves new uploads across (marketing/move-to-r2.mjs). Second Google site verification tag added to the home page and verified.
 - **23 Dec: daily discoveries.** 791 Ancient Britain places added (waiting for your check in Admin → Review → 🧭 Discoveries). A new batch arrives every day until 6 Jan, themed by weekday; each has an AI picture for its kind of place (labelled AI) and an OpenStreetMap credit. See sidequest/marketing/find-places/README.md.
 - **23 Dec: Failed posts box** in Social posts: failed posts are retried at the next free time (up to 3 tries), with Try again and Leave it buttons.
@@ -16,7 +17,6 @@ Last updated: 14 December 2026
 - Money made simple (thecrossnetwork.co.uk/money, linked in the footer): interactive savings sliders, start-early race, inflation, money pots (bank, ISAs, Lifetime ISA, Junior ISA, SIPP) and shares, bonds and ETFs for young people. Live 19 Dec.
 
 ## Waiting on you
-- **YouTube needs Steve's own free Google key (23 Dec 2026):** nothing has reached YouTube because Composio's shared YouTube allowance runs out daily. Steve makes a Google Cloud project (YouTube Data API v3, OAuth client, redirect https://backend.composio.dev/api/v1/auth-apps/add), puts the ID and secret into a Composio YouTube auth config himself, then says "done"; I send the connect link and switch the site over.
 - **Birthday posts (asked 23 Dec 2026):** 16 Jan for Steve (CEO) and 15 Apr for Carina (co-founder, happy to be posted). 3 celebration videos each day using real photos Steve sends (none with children) and lines he gives; TCCN Instagram and Facebook, Magpye Map Facebook page and TikTok (not OMG Exploring). Waiting on Steve: 3 to 6 photos of each and a few lines about each. Remind him early January if not sent.
 - **Extra storage (23 Dec):** not needed yet; staying on the free plan. Database is 259 MB of 500 MB (almost all videos and pictures). The hourly job checks it and warns Steve at 400 MB. Then his choice: switch on Cloudflare R2 himself (free to 10 GB) or Workers Paid ($5 a month).
 - **Connect YouTube (23 Dec):** Admin → Social posts → 🔗 Connect a YouTube channel, once for OMG Exploring and once for The CIC Insider. Then I'll match OMG Exploring's videos to map places (Talgarth Asylum, Lancaster Ridge Lea, Crimble Hall, churches, Pagefield) and skip private homes.
@@ -53,6 +53,10 @@ Last updated: 14 December 2026
   - To let people in: Admin, then promo codes, offer "Unlock Magpye Explorer", set "How many places" (e.g. 100). Or give one member access on the Members page.
   - Early-access code MAGPYE27 is live for the first 50 members (21 Dec). Profile photos must be the member's own face; staff tick a box to confirm before approving.
   - Next: check the weekly challenges suit Steve.
+## In progress
+- **LinkedIn (23 Dec 2026):** connected again; Steve wants its own LinkedIn content, not copies of the other posts. Still on hold until that content is made.
+- **TikTok:** connected, but TikTok's stats don't include the account name, so the site can't yet confirm it's the.cross.network; nothing sent until that check is fixed.
+
 ## Next ideas (not started)
 - **Magpye Map iPhone app, then Android (started planning 20 Dec 2026):**
   1. Done 20 Dec: the map was already installable (app manifest and icons). Added a "📱 iPhone and Android apps coming soon" card at the bottom of More, with home-screen steps and an install button on Android, plus a line in every page footer.

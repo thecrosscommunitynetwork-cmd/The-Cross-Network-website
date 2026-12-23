@@ -9,6 +9,7 @@
 //                  photo:{path, caption, credit, ai:true|false}}]
 // Nothing is ever published: every place waits for staff to approve it.
 // Needs NODE_USE_ENV_PROXY=1 CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=...
+import { r2Get } from './r2.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -53,7 +54,8 @@ if (cmd === 'list') {
     if (!m) { out.push({ id: jid, error: 'no PDF file' }); continue; }
     const parts = await q("SELECT type, hex(data) h FROM files WHERE (id=?1 OR (id > ?1 || '.' AND id < ?1 || '/')) AND owner='pdfimp' ORDER BY id", [m[1]]);
     if (!parts.length) { out.push({ id: jid, error: 'the file is missing' }); continue; }
-    const buf = Buffer.concat(parts.map(p => Buffer.from(p.h, 'hex')));
+    let buf = Buffer.concat(parts.map(p => Buffer.from(p.h, 'hex')));
+    if (!buf.length) buf = await r2Get(m[1]); // moved to R2 storage
     const ext = { 'application/pdf': 'pdf', 'text/csv': 'csv', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx' }[parts[0].type];
     if (!ext) { out.push({ id: jid, error: 'not a PDF, CSV or Excel file' }); continue; }
     const file = path.join(id, jid + '.' + ext);

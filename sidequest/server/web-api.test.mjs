@@ -1940,8 +1940,10 @@ test('YouTube: map videos go only to OMG Exploring, TCCN videos only to The CIC 
     if (u === 'https://s3.example/put') { calls.push({ slug: 'PUT' }); return new Response('', { status: 200 }); }
     const slug = u.split('/').pop(), b = JSON.parse(o.body || '{}');
     calls.push({ slug, acct: b.connected_account_id, a: b.arguments });
-    if (slug === 'YOUTUBE_GET_CHANNEL_STATISTICS' && quota) return new Response(JSON.stringify({ successful: false, error: 'The request cannot be completed because you have exceeded your quota.' }), { status: 200 });
-    if (slug === 'YOUTUBE_GET_CHANNEL_STATISTICS') { const [id, title] = CH[b.connected_account_id]; return new Response(JSON.stringify({ successful: true, data: { items: [{ id, snippet: { title } }] } }), { status: 200 }); }
+    // "which channel is this?" goes straight to YouTube through Composio's pass-through
+    if (slug === 'proxy') assert.match(b.endpoint, /youtube\/v3\/channels\?part=snippet&mine=true/);
+    if (slug === 'proxy' && quota) return new Response(JSON.stringify({ status: 403, data: { error: { message: 'The request cannot be completed because you have exceeded your quota.' } } }), { status: 200 });
+    if (slug === 'proxy') { const [id, title] = CH[b.connected_account_id]; return new Response(JSON.stringify({ status: 200, data: { items: [{ id, snippet: { title } }] } }), { status: 200 }); }
     if (slug === 'YOUTUBE_UPLOAD_VIDEO') return new Response(JSON.stringify({ successful: true, data: { response_data: { id: 'yt_' + b.connected_account_id } } }), { status: 200 });
     return new Response(JSON.stringify({ successful: true, data: { response_data: { id: 'x_1' } } }), { status: 200 });
   };

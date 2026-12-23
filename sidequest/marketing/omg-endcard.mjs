@@ -3,7 +3,8 @@
 // This makes that copy for each upcoming story video (post ids ending -s<n> or -x<n>, or marked story:true)
 // and saves it as the post's `ytVideo`. The site only sends a Magpye video to OMG Exploring if it has one.
 // The other platforms keep the original video. It never posts or approves anything.
-//   NODE_USE_ENV_PROXY=1 CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... node omg-endcard.mjs [--dry]
+//   NODE_USE_ENV_PROXY=1 CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... node omg-endcard.mjs [--dry] [--post spost/<id>]
+import { r2Get } from './r2.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -30,7 +31,8 @@ async function readFile(id) {
   const ids = [id, ...(await q("SELECT id FROM files WHERE id > ?1 || '.' AND id < ?1 || '/' ORDER BY id", [id])).map(r => r.id)];
   const parts = [];
   for (const pid of ids) { const row = (await q('SELECT hex(data) AS h FROM files WHERE id=?1', [pid]))[0]; if (!row) throw new Error('video missing'); parts.push(Buffer.from(row.h, 'hex')); }
-  return Buffer.concat(parts);
+  const buf = Buffer.concat(parts);
+  return buf.length ? buf : r2Get(id); // moved to R2 storage
 }
 async function storeFile(buf) {
   const id = 'f' + crypto.randomBytes(9).toString('base64').replace(/[^A-Za-z0-9]/g, 'x').slice(0, 12);
@@ -62,6 +64,9 @@ const isStory = (p, s) => s.story === true || /-(s|x)\d+$/.test(p);
 const fileOf = u => (/^https:\/\/themagpyemap\.co\.uk\/api\/file\/(f[A-Za-z0-9]{10,20})$/.exec(String(u || '')) || [])[1];
 const rows = await q("SELECT path, data FROM docs WHERE coll='spost' AND del=0 AND json_extract(data,'$.kind')='reel'");
 const todo = rows.map(r => ({ p: r.path, s: JSON.parse(r.data) })).filter(({ p, s }) => s.brand !== 'tccn' && isStory(p, s) && !s.ytVideo && !s.vidGone && fileOf(s.video) && +s.when > Date.now() - 3600e3 && +s.when < Date.now() + 24 * 3600e3 && !(s.res && s.res.yt)); // made only in the day before it posts, to save space
+// --post <spost/...>: remake the OMG copy for that one story post, whatever its time (e.g. after its copy was lost)
+const ONE = process.argv.includes('--post') ? process.argv[process.argv.indexOf('--post') + 1] : '';
+if (ONE) { todo.length = 0; for (const r of rows) { const s = JSON.parse(r.data); if (r.path === ONE && s.brand !== 'tccn' && isStory(r.path, s) && fileOf(s.video)) todo.push({ p: r.path, s }); } }
 console.log(JSON.stringify({ toMake: todo.length, posts: todo.map(t => t.p.slice(6)), dry: DRY }));
 if (DRY) process.exit(0);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'omg-'));

@@ -5,6 +5,7 @@
 // the web address at the bottom, with the clip's own sound or, if it has none, a soft music bed. It stores the Reel
 // and a cover picture, and fills in the post's video and cover so the site posts it at its time.
 // Run (every hour): NODE_USE_ENV_PROXY=1 CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... node make-reels.mjs
+import { r2Get } from './r2.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -44,7 +45,8 @@ async function readFile(id) {
   const ids = [id, ...(await q("SELECT id FROM files WHERE id > ?1 || '.' AND id < ?1 || '/' ORDER BY id", [id])).map(r => r.id)];
   const parts = [];
   for (const pid of ids) parts.push(Buffer.from((await q('SELECT hex(data) AS h FROM files WHERE id=?1', [pid]))[0].h, 'hex'));
-  return Buffer.concat(parts);
+  const buf = Buffer.concat(parts);
+  return buf.length ? buf : r2Get(id); // moved to R2 storage
 }
 async function storeFile(buf, type) {
   const id = 'f' + crypto.randomBytes(9).toString('base64').replace(/[^A-Za-z0-9]/g, 'x').slice(0, 12);
