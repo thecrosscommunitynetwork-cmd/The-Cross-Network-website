@@ -4428,7 +4428,14 @@ function liveBody(p){const busy=socBusy(p),dis=busy?' disabled':'';
     +'<label>Instagram, TikTok and YouTube words<textarea data-sf="igt" rows="5" maxlength="2200"'+dis+'>'+esc(p.ig||'')+'</textarea></label>'
     +'<label>Facebook and LinkedIn words<textarea data-sf="fbt" rows="5" maxlength="5000"'+dis+'>'+esc(p.fb||'')+'</textarea></label>'
     +'<div class="row" style="gap:4px 12px"><label class="tick"><input type="checkbox" data-sf="ig"'+((p.on||{}).ig!==false?' checked':'')+dis+'> Instagram</label><label class="tick"><input type="checkbox" data-sf="fb"'+((p.on||{}).fb!==false?' checked':'')+dis+'> Facebook</label><label class="tick"><input type="checkbox" data-sf="fbm"'+((p.on||{}).fbm===true?' checked':'')+dis+'> Magpye Map Facebook</label>'+(p.kind==='reel'?'<label class="tick"><input type="checkbox" data-sf="tt"'+((p.on||{}).tt===true?' checked':'')+dis+'> TikTok</label><label class="tick"><input type="checkbox" data-sf="yt"'+((p.on||{}).yt!==false?' checked':'')+dis+'> YouTube</label>':'')+'<label class="tick"><input type="checkbox" data-sf="li"'+((p.on||{}).li===true?' checked':'')+dis+'> LinkedIn</label></div>'
+    +(p.ok&&!busy&&platPlan(p).some(k=>((p.res||{})[k]||{}).st!=='done')?'<p class="socbar"><button class="btn sm" type="button" data-postnow="'+esc(p.id)+'">🚀 Post now</button></p>':'')
     +'<p class="note" style="margin:4px 0 0">'+(busy?'This one is going out now, so it can’t be changed.':'Changes save as you go.')+' <span class="msg" data-livemsg aria-live="polite"></span></p></div>'}
+// "Post now" (Steve, 23 Dec 2026): an approved post goes out straight away. Old failed tries are cleared so every platform
+// it hasn't reached yet gets a fresh go; the posting runs every minute and does two platforms each time.
+async function socPostNow(id){const p=spost[id];if(!p||!p.ok)return;const res={};Object.entries(p.res||{}).forEach(([k,v])=>{if(v&&v.st==='done')res[k]=v});
+  await socSave(id,{res,failHold:false,when:Date.now()-60e3});renderSoc(true);
+  try{await fetch('/api/social/tick',{method:'POST'})}catch(e){}
+  $('socMsg').textContent='🚀 “'+(p.title||'Post')+'” is going out now. Each platform takes a minute or two; ticks appear as each one is done.'}
 // The narrow bar under each post: every place it will go out on, and a tick once it has (Steve, 23 Dec 2026)
 const PLAT_IC={ig:'📸',fb:'📘',fbm:'🗺️',yt:'▶️',tt:'🎵',li:'💼'};
 function platPlan(p){const on=p.on||{},reel=p.kind==='reel',tc=isTc(p);
@@ -4457,7 +4464,7 @@ function renderSocFail(){const el=$('socFail');if(!el)return;
       +'<p class="note">❌ Didn’t go to: <b>'+esc(bad.map(k=>SOC_NAMES[k]||k).join(', '))+'</b>'+(why?' · '+esc(why.slice(0,200)):'')+'</p>'
       +(gone.length?'<p class="note">✅ Already out on: '+esc(gone.join(', '))+'</p>':'')
       +'<p class="note">'+(p.failHold?'⏸ On hold: it won’t be tried again until you press Try again.':bad2.length&&bad2.every(k=>/no connected account/i.test((res[k]||{}).err||''))?'⏸ Waiting for you: connect the account, or press Don’t post to it.':bad2.length&&tries>=3?'It has been tried '+tries+' times, so it’s waiting for you.':bad2.length?'🔁 Being moved to the next free time to try again.':'🔁 Next try: <b>'+esc(socWhen(p.when))+'</b> (try '+(tries+1)+' of 4)')+'</p>'
-      +'<p class="socbar"><button class="btn sm" type="button" data-fretry>🔁 Try again in 20 minutes</button> <button class="btn sm ghost" type="button" data-fhold>'+(p.failHold?'▶️ Allow retries again':'⏸ Leave it for now')+'</button>'
+      +'<p class="socbar"><button class="btn sm" type="button" data-postnow="'+esc(p.id)+'">🚀 Post now</button> <button class="btn sm ghost" type="button" data-fretry>🔁 Try again in 20 minutes</button> <button class="btn sm ghost" type="button" data-fhold>'+(p.failHold?'▶️ Allow retries again':'⏸ Leave it for now')+'</button>'
       +bad.map(k=>' <button class="btn sm ghost" type="button" data-fskip="'+esc(k)+'">🚫 Don’t post to '+esc(SOC_NAMES[k]||k)+'</button>').join('')+'</p></div>'}).join('')}
 function renderSoc(force){const box=$('socList');if(!box)return;cmdTry(renderCmd);renderLive();cmdTry(renderSocFail);
   const notes=Object.values(snote).sort((a,b)=>b.t-a.t),fresh=notes.filter(n=>n.t>socSeen).length;
@@ -4766,6 +4773,7 @@ if($('socCard')){
     if(e.target.hasAttribute('data-pick')){socPick[id]=e.target.value;renderSoc(true);if(e.target.value==='flag'){const n=document.querySelector('[data-sp="'+id+'"] [data-fnote]');if(n)n.focus()}}});
   $('socList').addEventListener('input',e=>{if(!e.target.hasAttribute('data-fnote'))return;socFN[e.target.closest('[data-sp]').dataset.sp]=e.target.value.slice(0,3000)});
   $('socOk').addEventListener('click',socSubmit);
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-postnow]');if(!b)return;b.disabled=true;socPostNow(b.dataset.postnow).catch(()=>{$('socMsg').textContent='Couldn’t start it. Try again.'})});
   $('socFail').addEventListener('click',e=>{const row=e.target.closest('[data-sp]');if(!row)return;const p=spost[row.dataset.sp];if(!p)return;
   if(e.target.hasAttribute('data-fretry')){const res=Object.assign({},p.res||{});Object.keys(res).forEach(k=>{if(res[k]&&res[k].st==='fail')delete res[k]});
     socSave(p.id,{res,failHold:false,when:Date.now()+20*60e3}).then(()=>{renderSoc(true);$('socMsg').textContent='It will try again in about 20 minutes.'})}

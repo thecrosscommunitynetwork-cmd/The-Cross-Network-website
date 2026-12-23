@@ -1721,7 +1721,7 @@ test('TCCN enquiries: thank-you and team emails, opt-in follow-ups on day 2 and 
   assert.deepEqual(await leadSweep(env, t0 + 2 * DAY + 60e3), { sent: 1 });
   assert.equal(mail.at(-1).subject, 'A little more about what we can do');
   assert.match(mail.at(-1).text, /Drone and aerial work: Drone roof checks/);
-  assert.equal(await leadSweep(env, t0 + 2 * DAY + 120e3), null); // at most one check an hour
+  assert.equal(await leadSweep(env, t0 + 2 * DAY + 60e3), null); // at most one check an hour (same moment, so the same clock-hour window whatever the time of day)
   assert.deepEqual(await leadSweep(env, t0 + 7 * DAY + 60e3), { sent: 1 });
   assert.match(mail.at(-1).text, /last follow-up/);
   assert.deepEqual(await leadSweep(env, t0 + 9 * DAY), { sent: 0 });

@@ -493,6 +493,16 @@ try {
         await a.click('#socFail [data-sp="xf1"] [data-fretry]'); await a.waitForTimeout(1200);
         const d = await a.evaluate(async () => (await (await fetch('/api/sync?since=0')).json()).docs.find(x => x.p === 'spost/xf1').d);
         log('failed-box', box && extra && /Didn’t go to: Facebook/.test(t) && /Already out on: Instagram/.test(t) && /On hold/.test(t) && !d.res.fb && d.res.ig.st === 'done' && d.failHold === false && d.when > Date.now() + 15 * 60e3, JSON.stringify(d.res)); }
+      { // Post now (Steve, 23 Dec 2026): the post becomes due now, keeps what already went out, and the posting is started
+        await a.evaluate(async () => { const d = (await (await fetch('/api/sync?since=0')).json()).docs.find(x => x.p === 'spost/xf1').d;
+          await fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p: 'spost/xf1', d: { ...d, res: { ...d.res, fb: { st: 'fail', n: 3, err: 'test' } } } }) }); });
+        await a.reload(); await a.waitForTimeout(2500);
+        await a.evaluate(() => document.querySelectorAll('.asec.shut').forEach(x => x.classList.remove('shut')));
+        await a.waitForSelector('#socFail [data-sp="xf1"] [data-postnow]', { timeout: 5000 }).catch(() => {});
+        const has = !!(await a.$('#socFail [data-sp="xf1"] [data-postnow]'));
+        if (has) { await a.click('#socFail [data-sp="xf1"] [data-postnow]'); await a.waitForTimeout(1500); }
+        const d = await a.evaluate(async () => (await (await fetch('/api/sync?since=0')).json()).docs.find(x => x.p === 'spost/xf1').d);
+        log('post-now', has && d.when <= Date.now() && d.res.ig && d.res.ig.st === 'done' && !d.res.fb && /going out now/.test(await a.textContent('#socMsg')), JSON.stringify({ has, when: d.when - Date.now(), res: d.res })); }
       log('social-card-shows-week', (await a.$$('#socList .socp')).length === 2 && /2 to check/.test(await a.textContent('#socState')) && /thecrosscommunitynetwork/.test(await a.textContent('#socCard')));
       {
         const secs = await a.$$eval('#v-admin .asec .asect', b => b.map(x => x.textContent.trim()));

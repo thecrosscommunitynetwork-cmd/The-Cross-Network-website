@@ -2243,7 +2243,11 @@ async function socTt(env, s, r) {
   let ttErr = '';
   const who = JSON.stringify(await composio(env, 'TIKTOK_GET_USER_STATS', {}).catch(e => { ttErr = String(e && e.message || e).slice(0, 120); return {}; })).toLowerCase();
   if (ttErr) throw new Error('Couldn’t check TikTok just now (' + ttErr + '). It will try again.');
-  if (!who.includes('"' + SOC_TT + '"') && !who.includes('@' + SOC_TT)) throw new Error('TikTok isn’t connected to ' + SOC_TT + ', so nothing was sent.');
+  if (!who.includes('"' + SOC_TT + '"') && !who.includes('@' + SOC_TT)) {
+    // say which account TikTok reports (its public name only), so a wrong account or a missing name is easy to see
+    const seen = (who.match(/"(?:username|display_name|unique_id)":"([^"]{1,40})"/) || [])[1];
+    throw new Error('TikTok isn’t connected to ' + SOC_TT + (seen ? ' (it says the account is “' + seen + '”)' : ' (TikTok didn’t send an account name: ' + who.slice(0, 90) + ')') + ', so nothing was sent.');
+  }
   const key = await cxVideoFile(env, s.video, 'tiktok', 'TIKTOK_UPLOAD_VIDEO', 'TikTok');
   const caption = String(s.tt || s.ig || s.fb || '').slice(0, 2200);
   // is_aigc labels it as AI-made in TikTok: our videos use AI pictures and voices, so it's on unless the post says otherwise
