@@ -1341,6 +1341,7 @@ test('LinkedIn: only posts ticked for LinkedIn go there; videos upload natively;
       : slug.startsWith('FACEBOOK') ? { response_data: { id: SOC_FB + '_9' } } : { id: 'c' + calls.length };
     return new Response(JSON.stringify({ successful: true, data }), { status: 200 });
   };
+  env.LI_ON = 1; // LinkedIn is on hold on the live site until Steve's account is connected
   env.COMPOSIO_API_KEY = 'ak_test';
   const F = 'https://themagpyemap.co.uk/api/file/', now = Date.now();
   const put = (p, d) => call('PUT', '/api/doc', { cookie: boss, body: { p, d } });
@@ -1850,7 +1851,8 @@ test('failed posts: moved to the next free time, only the failed platform retrie
   await put('spost/held', { ...base, when: now - H, failHold: true, res: { fb: { st: 'fail', err: 'x' } } });
   await put('spost/fine', { ...base, when: now - H, res: { ig: { st: 'done' }, fb: { st: 'done' } } });
   await put('spost/notok', { ...base, ok: false, when: now - H, res: { fb: { st: 'fail', err: 'x' } } });
-  assert.equal(await socRetry(env, now), 1, 'only the approved, failed, not-held post moves');
+  await put('spost/noacct', { ...base, when: now - H, res: { ig: { st: 'done' }, li: { st: 'fail', err: 'No connected account found for user ID magpye-site for toolkit linkedin' } }, on: { li: true } });
+  assert.equal(await socRetry(env, now), 1, 'only the approved, failed, not-held post moves (an unconnected account isn\'t retried)');
   const b = await get('spost/bad');
   assert.equal(b.res.ig.st, 'done', 'Instagram, which worked, is kept so it is not posted twice');
   assert.equal(b.res.fb, undefined, 'Facebook is cleared so it is tried again');
@@ -1897,11 +1899,17 @@ test('YouTube: map videos go only to OMG Exploring, TCCN videos only to The CIC 
   accounts = ['a3', 'a1', 'a2'].map(id => ({ id, status: 'ACTIVE', toolkit: { slug: 'youtube' } }));
   const ch = await ytChannels(env, now, true);
   assert.deepEqual(Object.fromEntries(Object.entries(ch).map(([k, v]) => [k, v.acct])), { mm: 'a1', tc: 'a2' });
-  await put('spost/mm', { ...base, title: 'Map video', when: now + 1e3 });
+  await put('spost/mm', { ...base, title: 'Map video', when: now + 1e3, ytVideo: F + 'fvidomg00001' });
+  await put('spost/textreel', { ...base, title: 'Old-style text video', when: now + 1500 }); // no OMG copy: never goes to OMG Exploring
   await put('spost/tc', { ...base, title: 'TCCN advert', brand: 'tccn', when: now + 2e3 });
   await socialSweep(env, now + 200e3);
   const up = calls.filter(c => c.slug === 'YOUTUBE_UPLOAD_VIDEO');
-  assert.deepEqual(up.map(c => c.a.title.split(' #')[0] + '>' + c.acct).sort(), ['Before connecting>a1', 'Map video>a1', 'TCCN advert>a2']);
+  assert.deepEqual(up.map(c => c.a.title.split(' #')[0] + '>' + c.acct).sort(), ['Map video>a1', 'TCCN advert>a2'], 'only the story video with its OMG copy, and the TCCN advert');
+  const omg = up.find(c => c.acct === 'a1');
+  assert.equal(omg.a.videoFilePath, F + 'fvidomg00001', 'OMG Exploring gets the copy with the ending card');
+  assert.match(omg.a.description, /OMG Exploring is affiliated with The Magpye Map/);
+  assert.equal(up.find(c => c.acct === 'a2').a.videoFilePath, F + 'fvid0000001');
+  assert.equal((await get('spost/textreel')).res?.yt, undefined);
   assert.ok(!up.some(c => c.acct === 'a3'), 'never the other channel');
   assert.equal((await get('spost/mm')).res.yt.ch, 'OMG Exploring');
   assert.equal((await get('spost/tc')).res.yt.ch, 'The CIC Insider');

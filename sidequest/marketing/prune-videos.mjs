@@ -25,7 +25,8 @@ const now = Date.now(), cut = now - WAIT_MS;
 const posts = await q("SELECT path, data FROM docs WHERE coll='spost' AND del=0");
 const fileOf = s => (/^https:\/\/themagpyemap\.co\.uk\/api\/file\/(f[A-Za-z0-9]{10,20})$/.exec(String(s.video || '')) || [])[1];
 const users = {}; // file id -> posts using it
-for (const r of posts) { const s = JSON.parse(r.data), f = fileOf(s); if (f) (users[f] ||= []).push({ path: r.path, s }); }
+const fileAt = u => (/^https:\/\/themagpyemap\.co\.uk\/api\/file\/(f[A-Za-z0-9]{10,20})$/.exec(String(u || '')) || [])[1];
+for (const r of posts) { const s = JSON.parse(r.data); for (const f of new Set([fileOf(s), fileAt(s.ytVideo)].filter(Boolean))) (users[f] ||= []).push({ path: r.path, s }); } // the OMG Exploring copy goes too
 const PLATS = ['ig', 'fb', 'yt', 'li', 'fbm', 'tt'];
 const posted = s => { const res = s.res || {}, st = PLATS.filter(k => res[k]).map(k => res[k].st); return s.ok && +s.when < cut && st.length > 0 && st.every(x => x === 'done'); };
 const gone = [];

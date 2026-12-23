@@ -443,10 +443,16 @@ try {
       const quokka = await a.evaluateHandle(() => [...document.querySelectorAll('#dupList .dupp')].find(x => x.textContent.includes('Quokka')));
       await (await quokka.$('[data-dupdel]')).click(); await (await quokka.$('[data-dupdel]')).click(); await a.waitForTimeout(1500);
       log('dupes-delete-one', !(await a.textContent('#dupList')).includes('Quokka Test Cross'));
+      await a.waitForSelector('#apprvList a', { timeout: 6000 }).catch(() => {});
+      { const ap = await a.$$eval('#apprvList a', l => l.map(x => x.textContent + '@' + x.getAttribute('href') + ':' + x.dataset.go)), top = await a.evaluate(() => { const b = document.getElementById('apprvBox'), g = document.getElementById('glance'); return !!b && !!g && !!(b.compareDocumentPosition(g) & Node.DOCUMENT_POSITION_FOLLOWING); });
+        log('needs-my-approval', top && await a.evaluate(() => document.getElementById('apprvBox').classList.contains('apprv-red')) && /URGENT/i.test(await a.textContent('#apprvS')) && ap.some(x => /Social posts to check/.test(x) && x.endsWith('#admin:Social posts')) && ap.some(x => /failed to go out/.test(x)), JSON.stringify(ap)); }
+      { const rows = await a.$$eval('#cmdPil li a', l => l.map(x => x.getAttribute('href') + (x.dataset.go ? ':' + x.dataset.go : '')));
+        log('dashboard-rows-tappable', rows.length === 12 && rows.includes('#admin:Social posts') && rows.includes('#abiz:Payments') && rows.includes('#aplaces'), JSON.stringify(rows)); }
       { const box = await a.isVisible('#socFailBox'), t = await a.textContent('#socFail');
+        const extra = !!(await a.$('#socFail [data-sp="xf1"] .socmedia img')) && !!(await a.$('#socFail [data-sp="xf1"] details.socwords')) && !!(await a.$('#socFail [data-sp="xf1"] [data-fskip="fb"]')) && !/Didn’t go to: [^·]*Instagram/.test(t);
         await a.click('#socFail [data-sp="xf1"] [data-fretry]'); await a.waitForTimeout(1200);
         const d = await a.evaluate(async () => (await (await fetch('/api/sync?since=0')).json()).docs.find(x => x.p === 'spost/xf1').d);
-        log('failed-box', box && /Didn’t go to: Facebook/.test(t) && /Already out on: Instagram/.test(t) && /On hold/.test(t) && !d.res.fb && d.res.ig.st === 'done' && d.failHold === false && d.when > Date.now() + 15 * 60e3, JSON.stringify(d.res)); }
+        log('failed-box', box && extra && /Didn’t go to: Facebook/.test(t) && /Already out on: Instagram/.test(t) && /On hold/.test(t) && !d.res.fb && d.res.ig.st === 'done' && d.failHold === false && d.when > Date.now() + 15 * 60e3, JSON.stringify(d.res)); }
       log('social-card-shows-week', (await a.$$('#socList .socp')).length === 2 && /2 to check/.test(await a.textContent('#socState')) && /thecrosscommunitynetwork/.test(await a.textContent('#socCard')));
       {
         const secs = await a.$$eval('#v-admin .asec .asect', b => b.map(x => x.textContent.trim()));

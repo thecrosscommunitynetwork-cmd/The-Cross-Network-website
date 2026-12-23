@@ -2049,6 +2049,9 @@ const ytKey = t => String(t || '').toLowerCase().replace(/[^a-z0-9]/g, '').repla
 // TikTok: The Cross Network's own account (Steve's choice, 23 Dec 2026), videos only. TikTok only lets apps it hasn't
 // reviewed send drafts, so each video lands in the account's TikTok drafts and Steve taps Post in the TikTok app.
 export const SOC_TT = 'the.cross.network';
+// LinkedIn on hold (Steve, 23 Dec 2026): LinkedIn asks him to verify his account before it can be connected.
+// Until it's connected, nothing is sent to LinkedIn and posts don't fail because of it. Ticks are kept for later.
+export const SOC_LI_HOLD = true; // env.LI_ON lifts the hold (tests only, until connected)
 export const SOC_PLATS = s => ['ig', 'fb', ...(s && s.kind === 'reel' ? ['yt'] : []), 'li', 'fbm', ...(s && s.kind === 'reel' ? ['tt'] : [])];
 // LinkedIn text: the post's own LinkedIn words, else the Facebook caption, with the usual AI tells taken out (li-human)
 export function liText(s) {
@@ -2129,11 +2132,14 @@ export async function ytChannels(env, now = Date.now(), fresh = false) {
 }
 // YouTube: videos only, as a Short on the channel for the post's brand (OMG Exploring or The CIC Insider).
 async function socYt(env, s, r) {
-  const ch = (await ytChannels(env))[s.brand === 'tccn' ? 'tc' : 'mm'];
+  const tc = s.brand === 'tccn', ch = (await ytChannels(env))[tc ? 'tc' : 'mm'];
   if (!ch) throw new Error('That YouTube channel isn’t connected.');
+  // OMG Exploring: animated story videos only, using the copy that ends "OMG Exploring is affiliated with The Magpye Map"
+  if (!tc && !/^https:\/\/themagpyemap\.co\.uk\/api\/file\/f[A-Za-z0-9]{10,20}$/.test(String(s.ytVideo || ''))) throw new Error('No OMG Exploring copy of this video.');
   const y = s.yt || {}, tags = (y.tags && y.tags.length ? y.tags : String(s.ig || '').match(/#[A-Za-z0-9_]+/g) || []).map(t => String(t).replace('#', '')).slice(0, 15);
   const title = (String(y.title || s.title || 'The Magpye Map').slice(0, 90) + ' #Shorts').slice(0, 100);
-  const d = await composio(env, 'YOUTUBE_UPLOAD_VIDEO', { title, description: String(y.desc || s.fb || s.ig || '').slice(0, 4900), tags, categoryId: '27', privacyStatus: 'public', videoFilePath: s.video }, ch.acct);
+  const desc = (String(y.desc || s.fb || s.ig || '').slice(0, 4700) + (tc ? '' : '\n\nOMG Exploring is affiliated with The Magpye Map: https://themagpyemap.co.uk')).slice(0, 4900);
+  const d = await composio(env, 'YOUTUBE_UPLOAD_VIDEO', { title, description: desc, tags, categoryId: '27', privacyStatus: 'public', videoFilePath: tc ? s.video : s.ytVideo }, ch.acct);
   const id = socId(d) || String(d?.response_data?.videoId || d?.videoId || '');
   if (!id) throw new Error('YouTube didn’t publish it.');
   return { ...r, st: 'done', id, link: 'https://www.youtube.com/shorts/' + id, ch: ch.title };
@@ -2272,7 +2278,8 @@ export async function socRetry(env, now) {
   for (const row of results) {
     const s = JSON.parse(row.data || '{}'), res = { ...(s.res || {}) }, on = s.on || {};
     if (s.failHold || Object.values(res).some(r => r && r.st === 'wait')) continue; // staff paused it, or a platform is still working
-    const failed = Object.keys(res).filter(k => res[k] && res[k].st === 'fail' && on[k] !== false);
+    // an account that isn't connected can't be fixed by trying again: those wait in the Failed box for staff
+    const failed = Object.keys(res).filter(k => res[k] && res[k].st === 'fail' && on[k] !== false && !/no connected account/i.test(res[k].err || ''));
     if (!failed.length) continue;
     const fails = [...(Array.isArray(s.fails) ? s.fails : []), ...failed.map(k => ({ at: now, plat: k, err: str(res[k].err, 200) }))].slice(-12);
     for (const k of failed) delete res[k];
@@ -2294,12 +2301,12 @@ export async function socialSweep(env, now = Date.now()) {
     const s = JSON.parse(row.data || '{}');
     if (s.make && !s.video) continue; // a staff video still being made into a Reel (marketing/make-reels.mjs)
     const bad = socCheck(s);
-    const on = { ig: s.on?.ig !== false, fb: s.on?.fb !== false, yt: s.on?.yt !== false, li: s.on?.li === true, fbm: s.on?.fbm === true, tt: s.on?.tt === true };
+    const on = { ig: s.on?.ig !== false, fb: s.on?.fb !== false, yt: s.on?.yt !== false, li: s.on?.li === true && !(SOC_LI_HOLD && !env.LI_ON), fbm: s.on?.fbm === true, tt: s.on?.tt === true };
     if (bad) {
       if (!s.res?.check) { await putDoc(env, row.path, JSON.stringify({ ...s, res: { ...(s.res || {}), check: bad } }), false, 'social'); await socNote(env, row.path.slice(6), 'all', false, s, 'Not posted: ' + bad); }
       continue;
     }
-    if (on.yt && s.kind === 'reel' && !s.res?.yt) on.yt = !!(await ytChannels(env, now))[s.brand === 'tccn' ? 'tc' : 'mm'];
+    if (on.yt && s.kind === 'reel' && !s.res?.yt) on.yt = !!(await ytChannels(env, now))[s.brand === 'tccn' ? 'tc' : 'mm'] && (s.brand === 'tccn' || !!s.ytVideo); // OMG Exploring only gets story videos with its ending card
     for (const plat of SOC_PLATS(s)) if (on[plat] && await socStep(env, row.path, (await readDoc(env, row.path)) || s, plat, now)) did++;
   }
   return { did };
