@@ -1188,15 +1188,15 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1798059527.4396937,
-    "seen": 1798061754.988147,
-    "ast_hash": "fe2466377ae42e8b7e4361922bc7bc7f",
+    "mtime": 1798062774.113986,
+    "seen": 1798062898.9736571,
+    "ast_hash": "38b23bc76cfa294b826bc89ecf43ccd3",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1798059544.0480285,
-    "seen": 1798061754.9881513,
-    "ast_hash": "840ecbf58440713a7762456b96aebac9",
+    "mtime": 1798062793.7104983,
+    "seen": 1798062898.9736588,
+    "ast_hash": "0e550e13b7ebaa0bb0bb50e5ae6e964d",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
@@ -5292,9 +5292,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/prune-videos.mjs": {
-    "mtime": 1798016645.2606995,
-    "seen": 1798019654.9937503,
-    "ast_hash": "47c855421e3a5a3c44906699c8ccef27",
+    "mtime": 1798062868.381168,
+    "seen": 1798062898.9726913,
+    "ast_hash": "38f99ea4c806f2292640175dbf0a291e",
     "semantic_hash": ""
   },
   "sidequest/marketing/find-places/README.md": {
@@ -5616,9 +5616,15 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/last-reviewed.txt": {
-    "mtime": 1798061102.4938464,
-    "seen": 1798061754.990202,
-    "ast_hash": "2b2d67a44ffe792034111b669b10c496",
+    "mtime": 1798062890.8938696,
+    "seen": 1798062898.9749541,
+    "ast_hash": "e478dca47116ca73f760d60f8e849061",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/move-to-r2.mjs": {
+    "mtime": 1798062213.6549466,
+    "seen": 1798062898.9724658,
+    "ast_hash": "c1545e06590c2de13940532a20c1b441",
     "semantic_hash": ""
   },
   "package-lock.json": {
