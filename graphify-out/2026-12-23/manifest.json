@@ -5555,6 +5555,30 @@
     "ast_hash": "e4172a3f638e9baf55086c7e43a14611",
     "semantic_hash": ""
   },
+  "sidequest/marketing/omg-daily/2026-12-23/picks.json": {
+    "mtime": 1798040818.0899405,
+    "seen": 1798041552.7936182,
+    "ast_hash": "f31dd1376c75a76e4d1f6b2be2c782ba",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/omg-daily/2026-12-23/stories.json": {
+    "mtime": 1798038644.791981,
+    "seen": 1798041552.793621,
+    "ast_hash": "ab8a299f0fbba8fc50a3d67604a651b4",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/omg-daily/make.mjs": {
+    "mtime": 1798038686.539472,
+    "seen": 1798041552.7936227,
+    "ast_hash": "e313251562fae5edf946ff23c634bedb",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/omg-daily/README.md": {
+    "mtime": 1798038917.927486,
+    "seen": 1798041552.796551,
+    "ast_hash": "defee16ef87b9495e9dbcec59aa4a1df",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
     "mtime": 1796348216.9386766,
     "seen": 1796349035.9302285,
