@@ -1932,7 +1932,7 @@ test('YouTube: map videos go only to OMG Exploring, TCCN videos only to The CIC 
   const { env, call, signIn } = setup();
   const boss = await signIn('boss@example.org');
   const calls = []; let accounts = [], quota = false;
-  const CH = { a1: ['UC' + 'a'.repeat(22), 'OMG Exploring'], a2: ['UC' + 'b'.repeat(22), 'The CIC Insider'], a3: ['UC' + 'c'.repeat(22), 'Someone Else'] };
+  const CH = { own1: ['UC' + 'a'.repeat(22), 'OMG Exploring'], a1: ['UC' + 'a'.repeat(22), 'OMG Exploring'], a2: ['UC' + 'b'.repeat(22), 'The CIC Insider'], a3: ['UC' + 'c'.repeat(22), 'Someone Else'] };
   globalThis.fetch = async (u, o = {}) => {
     u = String(u);
     if (u.includes('/connected_accounts?')) return new Response(JSON.stringify({ items: accounts }), { status: 200 });
@@ -1990,6 +1990,13 @@ test('YouTube: map videos go only to OMG Exploring, TCCN videos only to The CIC 
   await put('spost/quota', { ...base, title: 'Quota day', when: now + 5 * 3600e3, ytVideo: F + 'fvidomg00001' });
   await socialSweep(env, now + 5 * 3600e3 + 60e3);
   assert.equal((await get('spost/quota')).res.yt.err, YT_QUOTA_MSG);
+  // the same channel connected through Steve's own Google key as well: only that one is used (own daily allowance)
+  quota = false;
+  accounts = [{ id: 'a1', status: 'ACTIVE', toolkit: { slug: 'youtube' }, auth_config: { id: 'ac_shared', is_composio_managed: true } },
+    { id: 'own1', status: 'ACTIVE', toolkit: { slug: 'youtube' }, auth_config: { id: 'ac_own', is_composio_managed: false } }];
+  const before = calls.length;
+  assert.equal((await ytChannels(env, now + 6 * 3600e3, true)).mm.acct, 'own1');
+  assert.ok(!calls.slice(before).some(c => c.acct === 'a1'), 'the shared-key account is not even asked');
   assert.equal((await get('spost/mm')).res.yt.ch, 'OMG Exploring');
   assert.equal((await get('spost/tc')).res.yt.ch, 'The CIC Insider');
 });

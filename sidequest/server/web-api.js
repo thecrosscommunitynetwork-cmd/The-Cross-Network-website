@@ -2213,8 +2213,11 @@ export async function ytChannels(env, now = Date.now(), fresh = false) {
   const ch = {};
   let acc = 0, miss = false;
   const j = await cxAccounts(env, '&toolkit_slugs=youtube').catch(e => { miss = String(e && e.message || e); return { items: [] }; });
-  for (const a of j.items || []) {
-    if (a.status !== 'ACTIVE' || (a.toolkit?.slug && a.toolkit.slug !== 'youtube')) continue;
+  // Steve's own Google key (23 Dec 2026): channels connected through it have their own daily allowance, so once any
+  // is connected, only those are used; the older ones on Composio's shared key run out of allowance every day.
+  const live = (j.items || []).filter(a => a.status === 'ACTIVE' && (!a.toolkit?.slug || a.toolkit.slug === 'youtube'));
+  const own = live.filter(a => a.auth_config && a.auth_config.is_composio_managed === false);
+  for (const a of own.length ? own : live) {
     acc++;
     const d = await composio(env, 'YOUTUBE_GET_CHANNEL_STATISTICS', { mine: true, part: 'snippet,id' }, a.id).catch(e => { miss = String(e && e.message || e); return null; });
     const it = (d && (d.items || d.response_data?.items || [])[0]) || {}, title = it.snippet?.title || d?.title || '', id = it.id || (JSON.stringify(d || {}).match(/UC[A-Za-z0-9_-]{22}/) || [])[0];
@@ -2365,7 +2368,8 @@ async function socConnect(env, me, body) {
   if (!env.COMPOSIO_API_KEY) return fail(400, 'Posting isn’t set up yet.');
   const app = body && body.app;
   if (!['linkedin', 'youtube', 'tiktok'].includes(app)) return fail(400, 'Only LinkedIn, YouTube or TikTok can be connected here.');
-  let cfg = ((await cxApi(env, '/auth_configs?toolkit_slug=' + app)).items || [])[0];
+  const cfgs = (await cxApi(env, '/auth_configs?toolkit_slug=' + app)).items || [];
+  let cfg = cfgs.find(c => c.is_composio_managed === false && c.status !== 'DISABLED') || cfgs[0]; // our own key first
   if (!cfg) cfg = (await cxApi(env, '/auth_configs', { toolkit: { slug: app }, auth_config: { type: 'use_composio_managed_auth' } })).auth_config;
   if (!cfg || !cfg.id) return fail(502, 'Couldn’t start the sign-in.');
   const l = await cxApi(env, '/connected_accounts/link', { auth_config_id: cfg.id, user_id: SOC_USER, callback_url: 'https://themagpyemap.co.uk/#admin' });
