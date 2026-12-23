@@ -459,6 +459,24 @@ try {
         if (more) { await more.click(); await a.waitForTimeout(1500); }
         const n2 = (await a.$$('#discSample .dcard')).length, first = await a.textContent('#discSample .dcard b').catch(() => '');
         log('discoveries-list-shows-places', n1 === 20 && n2 === 23 && first === 'Test Barrow 00' && !!(await a.$('#discList [data-dlist="2099-01-01"]')), JSON.stringify({ n1, n2, first }));
+        { // every line in the Needs my approval box lands on its box, opened and on screen
+          await a.evaluate(() => { location.hash = '#admin'; }); await a.reload(); await a.waitForTimeout(2500);
+          await a.waitForSelector('#apprvList a[data-go="Discoveries waiting"]', { timeout: 8000 }).catch(() => {});
+          const vp = a.viewportSize(); await a.setViewportSize({ width: 390, height: 760 });
+          const links = await a.$$eval('#apprvList a', l => l.map(x => x.dataset.go));
+          const res = {};
+          for (const go of links) {
+            await a.evaluate(() => { location.hash = '#admin'; }); await a.waitForTimeout(700);
+            await a.evaluate(() => document.querySelectorAll('.asec').forEach(x => x.classList.add('shut')));
+            await a.click('#apprvList a[data-go="' + go + '"]'); await a.waitForTimeout(1800);
+            res[go] = await a.evaluate(g => { const v = document.querySelector('.view:not(.hide)'); const k = g.toLowerCase();
+              const el = (g === 'Social posts' && document.querySelector('#socList [data-sp]')) || [...v.querySelectorAll('h2,h3,h4,h5,summary,.acat')].find(x => x.textContent.toLowerCase().includes(k)); if (!el) return 'not found'; if (!el.offsetParent) return 'hidden';
+              const r = el.getBoundingClientRect(), d = el.closest('details'); return (r.top >= 0 && r.top < innerHeight - 40 && (!d || d.open)) ? 'ok' : 'top ' + Math.round(r.top) + (d && !d.open ? ' shut' : ''); }, go);
+          }
+          await a.evaluate(() => document.querySelectorAll('.asec.shut').forEach(x => { x.classList.remove('shut'); const b = x.querySelector('.asect'); if (b) b.setAttribute('aria-expanded', 'true'); }));
+          await a.evaluate(() => { location.hash = '#admin'; }); await a.waitForTimeout(500);
+          await a.setViewportSize(vp);
+          log('approval-links-land', links.includes('Discoveries waiting') && Object.values(res).every(x => x === 'ok'), JSON.stringify(res)); }
         await a.evaluate(async () => { for (let i = 0; i < 23; i++) await fetch('/api/doc', { method: 'DELETE', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p: 'disc/osmtest' + i }) }); });
         await a.evaluate(h => { location.hash = h; }, back); await a.waitForTimeout(400); }
       { const box = await a.isVisible('#socFailBox'), t = await a.textContent('#socFail');

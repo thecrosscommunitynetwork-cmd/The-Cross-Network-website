@@ -3761,10 +3761,11 @@ const PILLAR=[['Collect','📥',/security|waiting for review|muse|feedback|messa
 const pillarOf=t=>PILLAR.find(p=>p[2].test(t));
 function tagPillars(){document.querySelectorAll('.view .acat').forEach(h=>{if(h.querySelector('.ptag'))return;const p=pillarOf(h.textContent);if(!p)return;const t=document.createElement('span');t.className='ptag ptag-'+p[0].toLowerCase();t.textContent=p[1]+' '+p[0];h.appendChild(t)})}
 function cmdTry(f,d){try{return f()}catch(e){return d}}
+function revealEl(el){let ch=false;for(let d=el;d;d=d.parentElement){if(d.tagName==='DETAILS')d.open=true;if(d.classList&&d.classList.contains('asec')&&d.classList.contains('shut')){asSet(d,false);ch=true}}if(ch)asSave()}
 function goTo(h,kw){if(location.hash!==h)location.hash=h;setTimeout(()=>{if(kw==='Social posts')return goSoc();const v=$('v-'+h.slice(1));if(!v)return;const k=kw.toLowerCase();
   const el=[...v.querySelectorAll('h3,h4,h5,summary,.acat')].find(x=>x.textContent.toLowerCase().includes(k));if(!el){window.scrollTo({top:0,behavior:'smooth'});return}
-  for(let d=el;d;d=d.parentElement)if(d.tagName==='DETAILS')d.open=true;
-  const box=el.closest('.card,details')||el;box.scrollIntoView({behavior:'smooth',block:'start'});box.classList.add('socflash');setTimeout(()=>box.classList.remove('socflash'),2400)},200)}
+  revealEl(el);
+  const box=el.closest('.card,details')||el;box.scrollIntoView({behavior:'smooth',block:'start'});box.classList.add('socflash');setTimeout(()=>box.classList.remove('socflash'),2400)},350)}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-go]');if(!a)return;e.preventDefault();goTo(a.getAttribute('href'),a.dataset.go)});
 // "Needs my approval" (Steve, 23 Dec 2026): everything waiting for his yes, at the top of the Dashboard, each line tappable
 let discWaitN=0,discWaitAt=0;
@@ -4276,7 +4277,7 @@ const isTc=p=>p.brand==='tccn';
 // weeks with posts not yet approved that can still go out (the server posts up to 12 hours late)
 function socWaiting(){const now=Date.now();return [...new Set(Object.values(spost).filter(p=>p.week&&!p.ok&&!p.flag&&!socBusy(p)&&+p.when>now-12*3600e3).map(p=>p.week))].sort()}
 function goSoc(){const w=socWaiting()[0];if(w&&w!==socWk){socWk=w;renderSoc(true)}const c=$('socCard');if(!c)return;
-  for(let d=c.parentElement;d;d=d.parentElement)if(d.tagName==='DETAILS')d.open=true;
+  revealEl(c);
   // Land on the first post waiting for a tick, not the top of the box (Steve, 16 Dec)
   const first=document.querySelector('#socList [data-sp]'),t=first||c;
   t.scrollIntoView({behavior:'smooth',block:first?'center':'start'});t.classList.add('socflash');setTimeout(()=>t.classList.remove('socflash'),2400)}
