@@ -21,6 +21,9 @@ const api = async (p, body) => {
 const dbId = (await api('')).find(d => d.name === DB_NAME).uuid;
 const q = async (sql, params = []) => (await api('/' + dbId + '/query', { sql, params }))[0].results;
 
+const R2 = `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT}/r2/buckets/magpye-media/objects/`;
+const r2Size = async id => { const r = await fetch(R2 + id, { headers: { Authorization: 'Bearer ' + TOKEN } }); if (!r.ok) return 0; const b = await r.arrayBuffer(); return b.byteLength; };
+const r2Delete = async id => { const r = await fetch(R2 + id, { method: 'DELETE', headers: { Authorization: 'Bearer ' + TOKEN } }); if (!r.ok && r.status !== 404) throw new Error('R2 delete ' + id + ': ' + r.status); };
 const now = Date.now(), cut = now - WAIT_MS;
 const posts = await q("SELECT path, data FROM docs WHERE coll='spost' AND del=0");
 const fileOf = s => (/^https:\/\/themagpyemap\.co\.uk\/api\/file\/(f[A-Za-z0-9]{10,20})$/.exec(String(s.video || '')) || [])[1];
@@ -32,12 +35,17 @@ const posted = s => { const res = s.res || {}, st = PLATS.filter(k => res[k]).ma
 const gone = [];
 for (const [f, list] of Object.entries(users)) {
   if (!list.every(({ s }) => posted(s) && !s.vidGone)) continue; // every post using this file is posted and old enough
-  const [{ n = 0 } = {}] = await q("SELECT SUM(LENGTH(data)) n FROM files WHERE id=?1 OR (id > ?1 || '.' AND id < ?1 || '/')", [f]);
-  if (n) gone.push({ f, mb: +(n / 1e6).toFixed(1), posts: list.map(x => x.path) });
+  const rows = await q("SELECT id, LENGTH(data) n FROM files WHERE id=?1 OR (id > ?1 || '.' AND id < ?1 || '/')", [f]);
+  if (!rows.length) continue;
+  // a file moved to R2 storage keeps an empty row; its bytes live in the "magpye-media" bucket (move-to-r2.mjs)
+  const r2 = rows.some(r => r.id === f && !+r.n);
+  const n = rows.reduce((a, r) => a + +r.n, 0) + (r2 ? await r2Size(f) : 0);
+  gone.push({ f, mb: +(n / 1e6).toFixed(1), r2, posts: list.map(x => x.path) });
 }
 console.log(JSON.stringify({ run: RUN, videos: gone.length, freeMB: +gone.reduce((a, g) => a + g.mb, 0).toFixed(1), list: gone }, null, 1));
 if (RUN) {
   for (const g of gone) {
+    if (g.r2) await r2Delete(g.f);
     await q("DELETE FROM files WHERE id=?1 OR (id > ?1 || '.' AND id < ?1 || '/')", [g.f]);
     for (const p of g.posts) await q("UPDATE docs SET data=json_set(data,'$.vidGone',?2), t=?2 WHERE path=?1", [p, now]);
   }
