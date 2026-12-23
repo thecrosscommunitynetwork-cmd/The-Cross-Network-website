@@ -80,7 +80,11 @@ function dupe(n, la, lo) {
 }
 
 // candidates
-const UK = (la, lo) => la > 49.8 && la < 60.95 && lo > -8.7 && lo < 1.9;
+// UK only: the island of Ireland is kept only inside a rough outline of Northern Ireland (the Republic is left out)
+const NI = [[55.33,-6.0],[55.33,-6.4],[55.2,-6.95],[55.17,-7.05],[55.05,-7.25],[54.95,-7.4],[54.85,-7.45],[54.7,-7.55],[54.62,-7.85],[54.55,-8.05],[54.45,-8.17],[54.35,-7.95],[54.2,-7.75],[54.12,-7.55],[54.2,-7.25],[54.12,-7.1],[54.3,-6.85],[54.1,-6.6],[54.03,-6.35],[54.05,-6.05],[54.2,-5.8],[54.4,-5.45],[54.7,-5.55],[55.05,-5.95]];
+const inPoly = (la, lo, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [ai, oi] = P[i], [aj, oj] = P[j]; if ((oi > lo) !== (oj > lo) && la < (aj - ai) * (lo - oi) / (oj - oi) + ai) c = !c; } return c; };
+const IRELAND = (la, lo) => la > 51.3 && la < 55.45 && lo < -5.35 && !(la > 55.25 && lo > -6.1);
+const UK = (la, lo) => la > 49.8 && la < 60.95 && lo > -8.7 && lo < 1.9 && (!IRELAND(la, lo) || inPoly(la, lo, NI));
 const cands = [];
 for (const e of raw.elements || []) {
   const id = 'osm' + e.t + e.id;

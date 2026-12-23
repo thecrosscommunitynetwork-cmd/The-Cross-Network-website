@@ -84,16 +84,18 @@ export function classify(t) {
 
 const KIND_WORDS = { hillfort: 'an ancient hillfort', 'stone-circle': 'a prehistoric stone circle', 'standing-stone': 'a prehistoric standing stone', barrow: 'an ancient burial mound', 'long-barrow': 'a long barrow (an ancient chambered tomb)', roman: 'a Roman site', 'ancient-site': 'an archaeological site', battlefield: 'the site of a battle', gallows: 'a site linked to old punishments', 'disaster-memorial': 'a memorial to a disaster', plague: 'a place linked to the plague', shipwreck: 'a shipwreck', 'dark-place': 'a place with a dark history', folly: 'a folly', grotto: 'a grotto', obelisk: 'an obelisk', curiosity: 'a local curiosity', 'holy-well': 'a holy or wishing well', 'legend-stone': 'a named stone', 'wayside-cross': 'an old wayside cross', 'folklore-place': 'a place named in local folklore', pillbox: 'a wartime pillbox', bunker: 'a military bunker', fort: 'a fort', battery: 'a gun battery', airfield: 'a former airfield', 'frontline-place': 'a wartime defence', ruins: 'a ruin', 'castle-ruin': 'a castle site', 'abbey-ruin': 'a ruined abbey, priory or church', mill: 'an old mill', windmill: 'a windmill', mine: 'an old mine', kiln: 'an old kiln', 'old-station': 'a former railway station', industrial: 'a piece of industrial heritage', manor: 'a manor house', 'heritage-place': 'a heritage site' };
 const ERA = { prehistoric: 'prehistoric', neolithic: 'Neolithic (New Stone Age)', bronze_age: 'Bronze Age', iron_age: 'Iron Age', roman: 'Roman', 'romano-british': 'Romano-British', anglo_saxon: 'Anglo-Saxon', medieval: 'medieval', viking: 'Viking', norman: 'Norman', mesolithic: 'Mesolithic (Middle Stone Age)', modern: 'modern' };
-const clean = (v, n = 240) => String(v || '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+const clean = (v, n = 240) => { const t = String(v || '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim(); return t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, '') + '…'; };
+// names that are only a type of thing ("Mound 1", "Rath", "Hut circle") get the nearest town added so they mean something
+const GENERIC = /^(the )?(burned |burnt |round |long |bowl |chambered |ring )?(mound|rath|enclosure|earthwork|cairn|barrow|tumulus|tumuli|dun|fort|camp|settlement|hut circles?|field system|ringfort|ring fort|standing stones?|stones?|well|cross|ruins?|homestead|cist|motte|bank|ditch|dyke|pit|site)( \d+[a-z]?| [a-z])?$/i;
 
 // the name shown, and the short facts. near: name of the nearest town or village (from OpenStreetMap too).
 export function words(t, kind, near) {
   const unnamed = !t.name;
-  const name = clean(t.name, 90) || (kind === 'pillbox' ? 'Wartime pillbox' : kind === 'bunker' ? 'Military bunker' : kind === 'frontline-place' ? 'Wartime defence' : 'Historic site') + (near ? ' near ' + near : '');
+  const raw = clean(t.name, 90).replace(/^\p{Ll}/u, c => c.toUpperCase()), name = (raw && (GENERIC.test(raw) || /^(old|probable|possible|site of|remains of|motte (&|and) bailey|disused|former)\b/i.test(raw)) && near ? raw + ' near ' + near : raw) || (kind === 'pillbox' ? 'Wartime pillbox' : kind === 'bunker' ? 'Military bunker' : kind === 'frontline-place' ? 'Wartime defence' : 'Historic site') + (near ? ' near ' + near : '');
   const s = [];
   const era = ERA[String(t['historic:civilization'] || t['historic:period'] || '').toLowerCase()];
   const kw = KIND_WORDS[kind], what = era ? (/^[aeiou]/i.test(era) ? 'an ' : 'a ') + era + ' ' + kw.replace(/^(an?|the) /, '').replace(/^(ancient|old|prehistoric) /, '') : kw;
-  s.push((unnamed ? 'This is ' : name + ' is ') + what + (near && !unnamed ? ' near ' + near : '') + '.');
+  s.push((unnamed ? 'This is ' : name + ' is ') + what + (near && !unnamed && !name.endsWith(' near ' + near) ? ' near ' + near : '') + '.');
   if (kind === 'pillbox') s.push('Pillboxes are small concrete gun posts. Most in Britain were built in 1940 and 1941, when invasion was feared.');
   const sd = clean(t.start_date, 30);
   if (/^(c\. ?)?\d{3,4}(s|-\d{2,4})?$|^\d{1,2}(st|nd|rd|th) century$/i.test(sd)) s.push('The map records its date as ' + sd + '.');
@@ -101,7 +103,8 @@ export function words(t, kind, near) {
   if (/scheduled/i.test(ls)) s.push('It is protected as a Scheduled Monument.');
   else if (/grade (i|ii\*?|iii|a|b|c)/i.test(ls)) s.push('It is a ' + ls.replace(/grade/i, 'Grade') + ' listed site.');
   else if (String(t.heritage || '') === '2' || String(t.heritage || '') === '1') s.push('It is recorded as a protected heritage site.');
-  if (t.inscription) s.push('The inscription reads: “' + clean(t.inscription, 200) + '”.');
+  const ins = String(t.inscription || '').trim();
+  if (ins && !(ins.length > 150 && !/[.!?)"”]$/.test(ins))) s.push('The inscription reads: “' + clean(t.inscription, 200) + '”.');
   const d = clean(t.description, 220);
   if (d && d.length > 20 && !/https?:|www\./i.test(d)) s.push('Map notes: ' + d + (/[.!?]$/.test(d) ? '' : '.'));
   if (t.wikipedia) s.push('There is a Wikipedia article about it.');
