@@ -10,6 +10,20 @@
   // We only count totals: pages viewed, searches, the country and region a visit comes from, phone or computer.
   // Visitors can turn it off on the privacy page; it is also off when the browser asks not to be tracked.
   const API = 'https://themagpyemap.co.uk/api';
+  // Email list sign-up in the footer (Steve, 23 Dec 2026): sent to the Magpye Map server, which emails a confirm link.
+  // Without scripts the form still posts and gets a short page back.
+  document.addEventListener('submit', e => {
+    const f = e.target.closest && e.target.closest('form.nl-f'); if (!f) return; e.preventDefault();
+    const m = f.querySelector('.nl-msg'), b = f.querySelector('button'), say = (t, c) => { m.textContent = t; m.className = 'nl-msg ' + (c || ''); };
+    const email = f.email.value.trim(), lists = [...f.querySelectorAll('[name=lists]:checked')].map(x => x.value);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('Please add a valid email address.', 'bad'); f.email.focus(); return; }
+    if (!lists.length) { say('Please tick at least one box.', 'bad'); return; }
+    b.disabled = true; say('Sending…');
+    fetch(API + '/list/join', { method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, first: f.first.value.trim(), lists, src: 'tccn-footer', web: f.web.value }) })
+      .then(r => r.json().then(j => ({ r, j })).catch(() => ({ r, j: {} })))
+      .then(({ r, j }) => { if (!r.ok || !j.ok) { b.disabled = false; say(j.error || 'That didn’t work. Please try again.', 'bad'); return; } say('✅ ' + j.msg, 'ok'); })
+      .catch(() => { b.disabled = false; say('No connection. Please try again.', 'bad'); });
+  });
   const statsOff = () => { try { if (localStorage.getItem('tccn-nostats') === '1') return true; } catch (_) { /* storage blocked */ } return navigator.globalPrivacyControl === true || navigator.doNotTrack === '1'; };
   const stat = body => {
     if (statsOff()) return;
