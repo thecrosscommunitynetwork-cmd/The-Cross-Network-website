@@ -15,6 +15,9 @@ const RULES = {
   inbox: ['admin', 'admin'], 'inbox/{self}': ['interact', 'interact'],
   reviews: ['view', 'owner'], posts: ['view', 'owner'], jobs: ['view', 'admin'], places: ['view', 'admin'],
   pois: ['view', 'admin'], comps: ['view', 'admin'], content: ['view', 'admin'],
+  // Discoveries (23 Dec 2026): places the daily finder adds from OpenStreetMap, waiting for staff, then shown on the map
+  // through /api/discoveries. Only staff read or change them directly; discpic holds the AI picture for each kind of place.
+  disc: ['admin', 'admin'], discpic: ['view', 'admin'],
   board: ['view', 'owner'], 'board/{self}': ['view', 'interact'],
   pq: ['admin', 'admin'], 'pq/{self}': ['interact', 'interact'], pubp: ['view', 'admin'],
   xplus: ['admin', 'admin'], 'xplus/{self}': ['interact', 'admin'], xp: ['owner', 'owner'], 'xp/{self}': ['interact', 'interact'], xpset: ['view', 'admin'], // Magpye Explorer early access, members' own lists, gem of the week
@@ -723,19 +726,35 @@ async function getFile(req, env, id) {
   const arc = row.owner === 'arcaudio';
   if (arc) { const me = await whoAmI(req, env); if (!me || !(me.admin || await isPaidMember(env, me))) return new Response('Not found', { status: 404 }); }
   // Larger media (our social Reels, read-aloud audio) is stored in pieces: "<id>.001", "<id>.002"… after the first row.
-  const { results: rest = [] } = (/^(video|audio)\//.test(row.type) || row.owner === PDF_OWNER) ? await env.DB.prepare("SELECT data FROM files WHERE id > ?1 || '.' AND id < ?1 || '/' ORDER BY id").bind(id).all() : {};
-  const parts = [row.data, ...rest.map(r => r.data)].map(d => new Uint8Array(d));
-  const all = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
-  parts.reduce((at, p) => (all.set(p, at), at + p.length), 0);
+  // Pieces are read and sent one at a time (23 Dec 2026): reading a whole 15 MB video in one query failed for the
+  // largest Reels, so Facebook and Instagram couldn't fetch them.
+  const pieced = /^(video|audio)\//.test(row.type) || row.owner === PDF_OWNER;
+  const { results: rest = [] } = pieced ? await env.DB.prepare("SELECT id, LENGTH(data) n FROM files WHERE id > ?1 || '.' AND id < ?1 || '/' ORDER BY id").bind(id).all() : {};
+  const first = new Uint8Array(row.data), parts = [{ id, n: first.length, data: first }, ...rest.map(r => ({ id: r.id, n: +r.n }))];
+  const total = parts.reduce((n, p) => n + p.n, 0);
   const head = { 'content-type': row.type, 'cache-control': row.owner === PDF_OWNER ? 'private, no-store' : arc ? 'private, max-age=86400' : 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff', 'accept-ranges': 'bytes' };
   // iPhones only play audio and video when the server answers "Range" requests with just the part asked for
   const rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') || '');
+  let a = 0, b = total - 1, status = 200;
   if (rg && (rg[1] || rg[2])) {
-    let a = rg[1] === '' ? Math.max(0, all.length - +rg[2]) : +rg[1], b = rg[1] !== '' && rg[2] !== '' ? Math.min(+rg[2], all.length - 1) : all.length - 1;
-    if (a > b || a >= all.length) return new Response(null, { status: 416, headers: { 'content-range': 'bytes */' + all.length } });
-    return new Response(all.subarray(a, b + 1), { status: 206, headers: { ...head, 'content-range': `bytes ${a}-${b}/${all.length}` } });
+    a = rg[1] === '' ? Math.max(0, total - +rg[2]) : +rg[1]; b = rg[1] !== '' && rg[2] !== '' ? Math.min(+rg[2], total - 1) : total - 1;
+    if (a > b || a >= total) return new Response(null, { status: 416, headers: { 'content-range': 'bytes */' + total } });
+    status = 206; head['content-range'] = `bytes ${a}-${b}/${total}`;
   }
-  return new Response(all, { headers: head });
+  head['content-length'] = String(b - a + 1);
+  if (parts.length === 1) return new Response(first.subarray(a, b + 1), { status, headers: head });
+  const want = []; let at = 0; // [piece, from, to] for just the bytes asked for
+  for (const p of parts) { const lo = Math.max(a, at), hi = Math.min(b, at + p.n - 1); if (lo <= hi) want.push([p, lo - at, hi - at + 1]); at += p.n; }
+  let i = 0;
+  const body = new ReadableStream({
+    async pull(ctl) {
+      if (i >= want.length) { ctl.close(); return; }
+      const [p, from, to] = want[i++];
+      const data = p.data || new Uint8Array((await env.DB.prepare('SELECT data FROM files WHERE id=?1').bind(p.id).first()).data);
+      ctl.enqueue(data.subarray(from, to));
+    },
+  });
+  return new Response(body, { status, headers: head });
 }
 
 // ---------- AI submissions: Muse sends finished heritage entries for staff to review ----------
@@ -1409,6 +1428,9 @@ export async function placesList(env, url) {
     if (!d || d.hidden === true || !Number.isFinite(+d.lat) || !Number.isFinite(+d.lng)) continue;
     rows.push([str(d.name, 120) || 'Local place', str(d.cat, 30) || 'place', +d.lat, +d.lng, site + '/#place/c-' + r.path.slice(5)]);
   }
+  // discoveries, waiting or live, so an AI helper never suggests one of them again
+  const { results: dsc = [] } = await env.DB.prepare("SELECT path, json_extract(data,'$.n') n, json_extract(data,'$.kind') k, json_extract(data,'$.lat') lat, json_extract(data,'$.lng') lng, json_extract(data,'$.st') st FROM docs WHERE coll='disc' AND del=0 LIMIT 50000").all();
+  for (const r of dsc) if (r.n && Number.isFinite(+r.lat) && Number.isFinite(+r.lng)) rows.push([str(r.n, 120), 'Discovery: ' + (str(r.k, 30) || 'place') + (r.st === 'live' ? '' : ' (waiting)'), +r.lat, +r.lng, site + '/#place/d-' + r.path.slice(5)]);
   const pins = await (await archivePins(env)).json().catch(() => ({ pins: [] }));
   for (const a of pins.pins || []) rows.push([str(a.loc.name || a.t, 120), 'Story: ' + str(a.t, 100), a.loc.lat, a.loc.lng, site + '/#archives']);
   const clean = v => String(v).replace(/[|\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -1418,6 +1440,46 @@ export async function placesList(env, url) {
     '# Name | Type | Latitude, Longitude | Link', ...rows.map(r => [clean(r[0]), clean(r[1]), (+r[2]).toFixed(5) + ', ' + (+r[3]).toFixed(5), r[4]].join(' | '))].join('\n') + '\n';
   return new Response(text, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=600', 'access-control-allow-origin': '*', 'x-content-type-options': 'nosniff' } });
 }
+// ---------- Discoveries: places found each day from OpenStreetMap (marketing/find-places.mjs) ----------
+// Each is disc/<id>: { n, lat, lng, cat, kind, about, src, osm, batch, st: 'pending'|'live', t }. Steve checks a few
+// at random, then approves the day's batch. The map loads the live ones as one small list and the words on opening.
+export const DISC_CATS = ['dark', 'mystery', 'ancient', 'folk', 'front', 'forgot'];
+const DISC_ID = /^[a-z0-9]{3,40}$/;
+async function discList(env) {
+  const { results = [] } = await env.DB.prepare("SELECT path, json_extract(data,'$.n') n, json_extract(data,'$.lat') lat, json_extract(data,'$.lng') lng, json_extract(data,'$.cat') c, json_extract(data,'$.kind') k FROM docs WHERE coll='disc' AND del=0 AND json_extract(data,'$.st')='live' LIMIT 60000").all();
+  const pic = await readDoc(env, 'discpic/map').catch(() => null);
+  const pics = {}; for (const [k, v] of Object.entries((pic && pic.pics) || {})) if (/^[a-z-]{2,30}$/.test(k) && /^f[A-Za-z0-9]{10,20}$/.test(v)) pics[k] = v;
+  const rows = results.filter(r => r.n && DISC_CATS.includes(r.c) && Number.isFinite(+r.lat) && Number.isFinite(+r.lng))
+    .map(r => [r.path.slice(5), str(r.n, 100), Math.round(+r.lat * 1e5) / 1e5, Math.round(+r.lng * 1e5) / 1e5, r.c, str(r.k, 30)]);
+  return json({ ok: true, pics, rows }, 200, { 'cache-control': 'public, max-age=300' });
+}
+async function discOne(env, me, url) {
+  const id = url.searchParams.get('id') || '';
+  if (!DISC_ID.test(id)) return fail(400, 'Bad id.');
+  const d = await readDoc(env, 'disc/' + id);
+  if (!d || (d.st !== 'live' && !(me && me.admin))) return fail(404, 'Not found.');
+  return json({ ok: true, id, n: str(d.n, 100), about: str(d.about, 1200), src: /^https:\/\/www\.openstreetmap\.org\/(node|way|relation)\/\d+$/.test(d.src || '') ? d.src : '', kind: str(d.kind, 30), st: d.st }, 200, d.st === 'live' ? { 'cache-control': 'public, max-age=3600' } : {});
+}
+// staff: how many are waiting in each day's batch, and a random handful from one batch to spot-check
+async function discReview(env, me, url) {
+  if (!me || !me.admin) return fail(403, 'Staff only.');
+  const { results: batches = [] } = await env.DB.prepare("SELECT json_extract(data,'$.batch') b, json_extract(data,'$.st') st, json_extract(data,'$.cat') c, COUNT(*) n FROM docs WHERE coll='disc' AND del=0 GROUP BY b, st, c ORDER BY b DESC LIMIT 400").all();
+  const b = url.searchParams.get('batch') || '', k = Math.min(50, Math.max(1, +url.searchParams.get('n') || 12));
+  let sample = [];
+  if (/^\d{4}-\d{2}-\d{2}$/.test(b)) {
+    const { results = [] } = await env.DB.prepare("SELECT path, data FROM docs WHERE coll='disc' AND del=0 AND json_extract(data,'$.batch')=?1 AND json_extract(data,'$.st')='pending' ORDER BY RANDOM() LIMIT ?2").bind(b, k).all();
+    sample = results.map(r => { const d = JSON.parse(r.data); return { id: r.path.slice(5), n: d.n, cat: d.cat, kind: d.kind, about: d.about, lat: d.lat, lng: d.lng, src: d.src }; });
+  }
+  return json({ ok: true, batches, sample });
+}
+async function discApprove(env, me, body) {
+  if (!me || !me.admin) return fail(403, 'Staff only.');
+  const b = String(body && body.batch || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(b)) return fail(400, 'Which day?');
+  const r = await env.DB.prepare("UPDATE docs SET data=json_set(data,'$.st','live','$.ok',?2,'$.okBy',?3), t=?2 WHERE coll='disc' AND del=0 AND json_extract(data,'$.batch')=?1 AND json_extract(data,'$.st')='pending'").bind(b, Date.now(), me.id).run();
+  return json({ ok: true, approved: (r.meta && r.meta.changes) || 0 });
+}
+
 // Stories staff approved in the admin panel: keep only the fields the archive shows, as plain text and https links.
 export function cleanStory(a) {
   if (!a || typeof a !== 'object') return null;
@@ -2064,9 +2126,11 @@ async function socYt(env, s, r) {
 async function ownVideo(env, url) {
   const m = /^https:\/\/themagpyemap\.co\.uk\/api\/file\/(f[A-Za-z0-9]{10,20})$/.exec(String(url || ''));
   if (!m) throw new Error('Only our own stored videos can go to TikTok.');
-  const { results = [] } = await env.DB.prepare("SELECT data FROM files WHERE id=?1 OR (id > ?1 || '.' AND id < ?1 || '/') ORDER BY id").bind(m[1]).all();
-  if (!results.length) throw new Error('The video file is missing.');
-  const parts = results.map(r => new Uint8Array(r.data)), all = new Uint8Array(parts.reduce((n, x) => n + x.length, 0));
+  const { results: ids = [] } = await env.DB.prepare("SELECT id FROM files WHERE id=?1 OR (id > ?1 || '.' AND id < ?1 || '/') ORDER BY id").bind(m[1]).all();
+  if (!ids.length) throw new Error('The video file is missing.');
+  const parts = [];
+  for (const r of ids) parts.push(new Uint8Array((await env.DB.prepare('SELECT data FROM files WHERE id=?1').bind(r.id).first()).data));
+  const all = new Uint8Array(parts.reduce((n, x) => n + x.length, 0));
   parts.reduce((at, x) => (all.set(x, at), at + x.length), 0);
   return all;
 }
@@ -2171,9 +2235,40 @@ async function socStep(env, path, s, plat, now) {
   return true;
 }
 
+// Failed posts (Steve, 23 Dec 2026): a post that failed on any platform goes to the admin panel's Failed box and is
+// moved to the next free time to try just the failed platforms again, up to SOC_RESCHED times. After that it waits there.
+export const SOC_RESCHED = 3, SOC_GAP_MS = 50 * 60e3;
+export async function socNextFree(env, now) {
+  const { results = [] } = await env.DB.prepare("SELECT CAST(json_extract(data,'$.when') AS INTEGER) w FROM docs WHERE coll='spost' AND del=0 AND json_extract(data,'$.ok')=1 AND CAST(json_extract(data,'$.when') AS INTEGER) BETWEEN ?1 AND ?2").bind(now - SOC_GAP_MS, now + 14 * 864e5).all();
+  const taken = results.map(r => +r.w);
+  // the earliest odd-minute time at least 20 minutes away that isn't within 50 minutes of another post
+  for (let t = now + 20 * 60e3; t < now + 14 * 864e5; t += 15 * 60e3) {
+    const odd = t - (t % 60e3) + ((7 + Math.floor(t / 60e3) % 11) * 60e3);
+    if (!taken.some(w => Math.abs(w - odd) < SOC_GAP_MS)) return odd;
+  }
+  return now + 14 * 864e5;
+}
+export async function socRetry(env, now) {
+  const { results = [] } = await env.DB.prepare(`SELECT path, data FROM docs WHERE coll='spost' AND del=0 AND json_extract(data,'$.ok')=1 AND instr(data, '"st":"fail"') > 0 AND COALESCE(CAST(json_extract(data,'$.resched') AS INTEGER),0) < ?1 AND CAST(json_extract(data,'$.when') AS INTEGER) < ?2 LIMIT 20`).bind(SOC_RESCHED, now).all();
+  let moved = 0;
+  for (const row of results) {
+    const s = JSON.parse(row.data || '{}'), res = { ...(s.res || {}) }, on = s.on || {};
+    if (s.failHold || Object.values(res).some(r => r && r.st === 'wait')) continue; // staff paused it, or a platform is still working
+    const failed = Object.keys(res).filter(k => res[k] && res[k].st === 'fail' && on[k] !== false);
+    if (!failed.length) continue;
+    const fails = [...(Array.isArray(s.fails) ? s.fails : []), ...failed.map(k => ({ at: now, plat: k, err: str(res[k].err, 200) }))].slice(-12);
+    for (const k of failed) delete res[k];
+    const when = await socNextFree(env, now);
+    await putDoc(env, row.path, JSON.stringify({ ...s, res, fails, resched: (+s.resched || 0) + 1, origWhen: s.origWhen || s.when, when }), false, 'social');
+    moved++;
+  }
+  return moved;
+}
+
 export async function socialSweep(env, now = Date.now()) {
   if (!env.COMPOSIO_API_KEY) return { off: true };
   if (!await limit(env.DB, 'soc-tick', 1, SOC_TICK_MS, now)) return null;
+  await socRetry(env, now).catch(e => logErr(env, 'soc-retry', e && e.message));
   const { results } = await env.DB.prepare("SELECT path, data FROM docs WHERE coll='spost' AND del=0 AND json_extract(data,'$.ok')=1 AND CAST(json_extract(data,'$.when') AS INTEGER) BETWEEN ?1 AND ?2 ORDER BY CAST(json_extract(data,'$.when') AS INTEGER) LIMIT 20")
     .bind(now - SOC_LATE_MS, now).all();
   let did = 0;
@@ -2410,6 +2505,10 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'GET' && p === '/api/articles') return archiveArticles(env, me);
     if (method === 'GET' && p === '/api/articles/pins') return archivePins(env);
     if (method === 'GET' && p === '/api/places.txt') return placesList(env, url);
+    if (method === 'GET' && p === '/api/discoveries') return discList(env);
+    if (method === 'GET' && p === '/api/discoveries/one') return discOne(env, me, url);
+    if (method === 'GET' && p === '/api/discoveries/review') return discReview(env, me, url);
+    if (method === 'POST' && p === '/api/discoveries/approve') return discApprove(env, me, body);
     if (method === 'GET' && p === '/api/widget/today') return widgetToday(env);
     if (method === 'POST' && p === '/api/invite/delete') return inviteDelete(env, me, body);
     if (method === 'POST' && p === '/api/member/remove') return memberRemove(env, me, body);

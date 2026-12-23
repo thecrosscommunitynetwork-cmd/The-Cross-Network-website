@@ -875,6 +875,14 @@ await as(false,'visitor1');await go('map');await p.waitForTimeout(300);
  await p.screenshot({path:D+'/lore-sheet.png'});
  await go('heritage');await p.waitForTimeout(300);if(await p.getAttribute('#hSee','aria-expanded')!=='true')await p.click('#hSee');await p.waitForTimeout(400);const n=await p.$$eval('#v-heritage .lore-t',a=>a.length).catch(()=>0);log('lore-heritage-cards',n>20,String(n));
  const btn=await p.$('#v-heritage .lore-t.folk');if(btn){await btn.click();await p.waitForTimeout(300);log('lore-card-opens-story',/Folklore/.test(await p.textContent('#loreBox').catch(()=>'')),'')}else log('lore-card-opens-story',false,'no folklore button')}
+// discoveries: pins only when zoomed in, and only on screen; the card credits OpenStreetMap and labels the AI picture
+{await as(false,'visitor1');await go('map');
+ await p.evaluate(()=>{window.DISC_TEST={pics:{},one:{osmw1:{ok:true,about:'A Bronze Age round barrow on the hill.',src:'https://www.openstreetmap.org/way/1'}},rows:[['osmw1','Test Barrow',53.545,-2.632,'ancient','barrow'],['osmn2','Test Pillbox',53.55,-2.64,'front','pillbox'],['osmn3','Far Away Fort',50.1,-5.5,'front','fort'],['bad','Bad Cat',53.5,-2.6,'nope','x']]};return loadDisc(true)});await p.waitForTimeout(300);
+ await p.evaluate(()=>flyTo(53.546,-2.634,.1));for(let i=0;i<8;i++){await p.click('#zout');await p.waitForTimeout(120)}await p.waitForTimeout(800);log('disc-hidden-zoomed-out',(await p.$$eval('.mk.dsc',a=>a.length))===0,'');
+ await p.evaluate(()=>flyTo(53.546,-2.634,1.2));await p.waitForTimeout(1500);const ids=await p.$$eval('.mk.dsc',a=>a.map(x=>x.dataset.place));log('disc-pins-on-screen-only',ids.includes('d-osmw1')&&!ids.includes('d-osmn3')&&!ids.includes('d-bad'),JSON.stringify(ids));
+ await p.evaluate(()=>showPlace('d-osmw1'));await p.waitForTimeout(400);const t=await p.textContent('#sheet');log('disc-card',t.includes('Test Barrow')&&t.includes('OpenStreetMap contributors')&&t.includes('A Bronze Age round barrow on the hill.')&&!!(await p.$('#sheet a[href="https://www.openstreetmap.org/way/1"]')),'');
+ await p.evaluate(()=>drawChips());log('disc-layers',(await p.textContent('#lyrPanel')).includes('Discoveries'),'');
+ await p.keyboard.press('Escape');await as(true,'admin1');await go('review');log('disc-review-box',!!(await p.$('#discCard')),'');}
 // desktop
 await p.setViewportSize({width:1280,height:800});await as(true,'admin1');for(const v of ['map','explore','heritage','admin','review','members','business','abiz']){await go(v);await p.screenshot({path:D+'/d-'+v+'.png'})}
 log('no-js-errors',errs.length===0,JSON.stringify(errs.slice(0,8)));

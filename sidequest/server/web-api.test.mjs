@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { SOC_TT, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep } from './web-api.js';
+import { SOC_TT, socRetry, socNextFree, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -1838,6 +1838,36 @@ test('the place list for AI helpers shows public places only, as plain text anyo
   delete globalThis.MAGPYE_PLACES;
 });
 
+test('failed posts: moved to the next free time, only the failed platform retried, at most 3 times, never when held', async () => {
+  const { env, call, signIn } = setup();
+  const boss = await signIn('boss@example.org');
+  const now = Date.now(), H = 3600e3;
+  const put = (p, d) => call('PUT', '/api/doc', { cookie: boss, body: { p, d } });
+  const get = async p => JSON.parse((await env.DB.prepare('SELECT data FROM docs WHERE path=?1').bind(p).first()).data);
+  const base = { week: '2026-W52', kind: 'pic', title: 'X', ig: 'c', fb: 'f', ok: true };
+  await put('spost/busy', { ...base, when: now + 30 * 60e3 }); // another post already planned in 30 minutes
+  await put('spost/bad', { ...base, when: now - H, res: { ig: { st: 'done', id: '1' }, fb: { st: 'fail', err: 'Unable to fetch video file from URL' } } });
+  await put('spost/held', { ...base, when: now - H, failHold: true, res: { fb: { st: 'fail', err: 'x' } } });
+  await put('spost/fine', { ...base, when: now - H, res: { ig: { st: 'done' }, fb: { st: 'done' } } });
+  await put('spost/notok', { ...base, ok: false, when: now - H, res: { fb: { st: 'fail', err: 'x' } } });
+  assert.equal(await socRetry(env, now), 1, 'only the approved, failed, not-held post moves');
+  const b = await get('spost/bad');
+  assert.equal(b.res.ig.st, 'done', 'Instagram, which worked, is kept so it is not posted twice');
+  assert.equal(b.res.fb, undefined, 'Facebook is cleared so it is tried again');
+  assert.equal(b.resched, 1);
+  assert.equal(b.fails[0].plat, 'fb');
+  assert.equal(b.origWhen, now - H);
+  assert.ok(b.when >= now + 20 * 60e3, 'no sooner than 20 minutes away');
+  assert.ok(Math.abs(b.when - (now + 30 * 60e3)) >= 50 * 60e3, 'not on top of another planned post');
+  assert.equal((await get('spost/held')).resched, undefined, 'a held post is left alone');
+  // fails again twice more: then it stops moving and waits for Steve
+  for (let i = 2; i <= 4; i++) { const d = await get('spost/bad'); await put('spost/bad', { ...d, when: now - H, res: { ...d.res, fb: { st: 'fail', err: 'again' } } }); await socRetry(env, now); }
+  const c = await get('spost/bad');
+  assert.equal(c.resched, 3, 'stops after 3 tries');
+  assert.equal(c.res.fb.st, 'fail', 'the last failure stays for the Failed box');
+  assert.ok((await socNextFree(env, now)) > now);
+});
+
 test('TikTok gets only videos ticked for it, only on The Cross Network account, as a draft labelled AI-made', async () => {
   const { env, call, signIn } = setup();
   const boss = await signIn('boss@example.org');
@@ -1875,4 +1905,61 @@ test('TikTok gets only videos ticked for it, only on The Cross Network account, 
   assert.ok(calls.some(c => c.slug === 'TIKTOK_GET_USER_STATS'), 'the account was checked');
   assert.equal(calls.filter(c => c.slug === 'TIKTOK_UPLOAD_VIDEO' || c.slug === 'PUT').length, 0, 'never sent to another account');
   assert.equal(SOC_TT, 'the.cross.network');
+});
+
+test('a large video stored in pieces is served whole and by range, one piece at a time (big Reels failed to reach Facebook)', async () => {
+  const { env } = setup();
+  const get = (range) => handleApi(new Request(ORIGIN + '/api/file/fbigvid0001', { headers: range ? { range } : {} }), env);
+  const P = 2 * 1024 * 1024, mk = (n, v) => new Uint8Array(n).fill(v);
+  await env.DB.prepare('INSERT INTO files(id,owner,type,data,created_at) VALUES (?1,?2,?3,?4,?5)').bind('fbigvid0001', 'social', 'video/mp4', mk(P, 1), Date.now()).run();
+  for (const [k, v] of [['001', 2], ['002', 3], ['003', 4]]) await env.DB.prepare('INSERT INTO files(id,owner,type,data,created_at) VALUES (?1,?2,?3,?4,?5)').bind('fbigvid0001.' + k, 'social', '', k === '003' ? mk(1000, v) : mk(P, v), Date.now()).run();
+  const total = 3 * P + 1000;
+  const r = await get();
+  assert.equal(r.status, 200);
+  const all = new Uint8Array(await r.arrayBuffer());
+  assert.equal(all.length, total);
+  assert.equal(r.headers.get('content-length'), String(total));
+  assert.deepEqual([all[0], all[P], all[2 * P], all[3 * P], all[total - 1]], [1, 2, 3, 4, 4]);
+  const g = await get(`bytes=${P - 2}-${P + 1}`);
+  assert.equal(g.status, 206);
+  assert.equal(g.headers.get('content-range'), `bytes ${P - 2}-${P + 1}/${total}`);
+  assert.deepEqual([...new Uint8Array(await g.arrayBuffer())], [1, 1, 2, 2], 'a range across two pieces');
+  const t = await get('bytes=-3');
+  assert.deepEqual([...new Uint8Array(await t.arrayBuffer())], [4, 4, 4]);
+});
+
+test('discoveries wait hidden until staff approve their day, then show on the map list; the AI list always has them', async () => {
+  const { env, call, signIn } = setup();
+  const boss = await signIn('boss@example.org'), member = await signIn('someone@example.org');
+  const add = (id, d) => env.DB.prepare('INSERT INTO docs(path,coll,data,t,del,by_user) VALUES (?1,?2,?3,?4,0,?5)').bind('disc/' + id, 'disc', JSON.stringify(d), Date.now(), 'finder').run();
+  const base = { lat: 53.5, lng: -2.6, cat: 'ancient', kind: 'barrow', about: 'A Bronze Age round barrow.', src: 'https://www.openstreetmap.org/way/123', st: 'pending' };
+  await add('osmw123', { ...base, n: 'Old Barrow', batch: '2026-12-24' });
+  await add('osmn456', { ...base, n: 'Stone | Circle', cat: 'folk', kind: 'legend-stone', batch: '2026-12-24' });
+  await add('osmn789', { ...base, n: 'Other Day', batch: '2026-12-25' });
+  await env.DB.prepare('INSERT INTO docs(path,coll,data,t,del,by_user) VALUES (?1,?2,?3,?4,0,?5)').bind('discpic/map', 'discpic', JSON.stringify({ pics: { barrow: 'fkindbarrow01', 'bad key!': 'x' } }), Date.now(), 'finder').run();
+  let r = await call('GET', '/api/discoveries');
+  assert.equal(r.j.rows.length, 0, 'nothing public while waiting');
+  assert.deepEqual(r.j.pics, { barrow: 'fkindbarrow01' });
+  assert.equal((await call('GET', '/api/discoveries/one?id=osmw123')).status, 404, 'waiting words are hidden from the public');
+  assert.equal((await call('GET', '/api/discoveries/review', { cookie: member })).status, 403);
+  assert.equal((await call('POST', '/api/discoveries/approve', { cookie: member, body: { batch: '2026-12-24' } })).status, 403);
+  assert.equal(allowed('disc/osmw123', 'read', { id: 'm1' }), false, 'members cannot read them directly');
+  assert.equal(allowed('disc/osmw123', 'write', { id: 'm1' }), false);
+  assert.equal(allowed('disc/osmw123', 'read', null), false);
+  assert.equal(allowed('disc/osmw123', 'write', { id: 'a1', admin: true }), true, 'staff can fix or remove one');
+  const rv = await call('GET', '/api/discoveries/review?batch=2026-12-24&n=5', { cookie: boss });
+  assert.equal(rv.j.sample.length, 2);
+  assert.ok(rv.j.batches.some(x => x.b === '2026-12-25' && x.st === 'pending'));
+  const ap = await call('POST', '/api/discoveries/approve', { cookie: boss, body: { batch: '2026-12-24' } });
+  assert.equal(ap.j.approved, 2);
+  r = await call('GET', '/api/discoveries');
+  assert.deepEqual(r.j.rows.map(x => x[0]).sort(), ['osmn456', 'osmw123'], 'only the approved day shows');
+  assert.deepEqual(r.j.rows.find(x => x[0] === 'osmw123'), ['osmw123', 'Old Barrow', 53.5, -2.6, 'ancient', 'barrow']);
+  const one = await call('GET', '/api/discoveries/one?id=osmw123');
+  assert.equal(one.j.about, 'A Bronze Age round barrow.');
+  assert.equal(one.j.src, 'https://www.openstreetmap.org/way/123');
+  const txt = await (await handleApi(new Request(ORIGIN + '/api/places.txt'), env)).text();
+  assert.ok(txt.includes('Old Barrow | Discovery: barrow |'));
+  assert.ok(txt.includes('Other Day | Discovery: barrow (waiting) |'), 'waiting ones too, so they are not found twice');
+  assert.ok(txt.includes('Stone Circle | Discovery: legend-stone'), 'the | in a name is cleaned');
 });

@@ -1,0 +1,46 @@
+# Downloads one day's discovery candidates from OpenStreetMap on GitHub's servers, for days when the Claude session
+# can't reach the Overpass service. The session writes the date (and optional theme) into
+# sidequest/marketing/find-places/request.txt and pushes; this saves raw/<date>.json.gz back to the same branch.
+# It only downloads public map data: it never touches the website or its database.
+name: Find places (OpenStreetMap download)
+
+on:
+  push:
+    paths:
+      - 'sidequest/marketing/find-places/request.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: find-places
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download the day's places
+        working-directory: sidequest/marketing/find-places
+        run: |
+          read -r DATE THEME < request.txt
+          case "$DATE" in [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;; *) echo "Bad date in request.txt"; exit 1;; esac
+          case "$THEME" in ''|mix|dark|mystery|ancient|folk|front|forgot) ;; *) echo "Bad theme"; exit 1;; esac
+          mkdir -p raw
+          OVERPASS="https://overpass-api.de/api/interpreter,https://overpass.kumi.systems/api/interpreter" node fetch.mjs "$DATE" "raw/$DATE.json.gz" $THEME
+      - name: Save it to the branch
+        run: |
+          git config user.name "magpye-finder"
+          git config user.email "actions@users.noreply.github.com"
+          git add sidequest/marketing/find-places/raw/
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: OpenStreetMap download for discoveries"
+          for i in 1 2 3 4; do git pull --rebase --no-edit && git push && break; sleep $((i * 5)); done
