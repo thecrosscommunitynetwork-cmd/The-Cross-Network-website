@@ -2225,8 +2225,16 @@ export async function ytChannels(env, now = Date.now(), fresh = false) {
   return ch;
 }
 // YouTube: videos only, as a Short on the channel for the post's brand (OMG Exploring or The CIC Insider).
+// YouTube's daily allowance (23 Dec 2026): through Composio's own Google app it is shared with every Composio user,
+// so it runs out. Say that plainly instead of a puzzling "couldn't find the channel".
+export const YT_QUOTA_MSG = 'YouTube’s daily upload allowance is used up. It is shared with other Composio users until our own free Google key is set up. It will try again later.';
+const ytQuota = e => /quota/i.test(String(e && e.message || e || ''));
 async function socYt(env, s, r) {
+  try { return await socYtGo(env, s, r); } catch (e) { if (ytQuota(e)) throw new Error(YT_QUOTA_MSG); throw e; }
+}
+async function socYtGo(env, s, r) {
   const tc = s.brand === 'tccn', ch = (await ytChannels(env))[tc ? 'tc' : 'mm'];
+  if (!ch && ytQuota(ytCache.err)) throw new Error(YT_QUOTA_MSG);
   if (!ch && ytCache.err) throw new Error('Couldn’t check the YouTube channels just now (' + ytCache.err + '). It will try again.');
   if (!ch) throw new Error('Couldn’t find the “' + SOC_YT_CH[tc ? 'tc' : 'mm'] + '” YouTube channel. In the admin panel’s Social posts box, check the YouTube line shows ✅ for it; if not, tap Connect a YouTube channel and pick that channel when Google asks.');
   // OMG Exploring: animated story videos only, using the copy that ends "OMG Exploring is affiliated with The Magpye Map"

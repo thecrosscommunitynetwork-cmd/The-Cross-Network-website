@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { SOC_TT, SOC_STEPS_PER_TICK, r2Delete, AI_PEND, socRetry, socNextFree, ytChannels, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep } from './web-api.js';
+import { SOC_TT, SOC_STEPS_PER_TICK, r2Delete, AI_PEND, YT_QUOTA_MSG, socRetry, socNextFree, ytChannels, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -1931,7 +1931,7 @@ test('failed posts: moved to the next free time, only the failed platform retrie
 test('YouTube: map videos go only to OMG Exploring, TCCN videos only to The CIC Insider, never another channel', async () => {
   const { env, call, signIn } = setup();
   const boss = await signIn('boss@example.org');
-  const calls = []; let accounts = [];
+  const calls = []; let accounts = [], quota = false;
   const CH = { a1: ['UC' + 'a'.repeat(22), 'OMG Exploring'], a2: ['UC' + 'b'.repeat(22), 'The CIC Insider'], a3: ['UC' + 'c'.repeat(22), 'Someone Else'] };
   globalThis.fetch = async (u, o = {}) => {
     u = String(u);
@@ -1940,6 +1940,7 @@ test('YouTube: map videos go only to OMG Exploring, TCCN videos only to The CIC 
     if (u === 'https://s3.example/put') { calls.push({ slug: 'PUT' }); return new Response('', { status: 200 }); }
     const slug = u.split('/').pop(), b = JSON.parse(o.body || '{}');
     calls.push({ slug, acct: b.connected_account_id, a: b.arguments });
+    if (slug === 'YOUTUBE_GET_CHANNEL_STATISTICS' && quota) return new Response(JSON.stringify({ successful: false, error: 'The request cannot be completed because you have exceeded your quota.' }), { status: 200 });
     if (slug === 'YOUTUBE_GET_CHANNEL_STATISTICS') { const [id, title] = CH[b.connected_account_id]; return new Response(JSON.stringify({ successful: true, data: { items: [{ id, snippet: { title } }] } }), { status: 200 }); }
     if (slug === 'YOUTUBE_UPLOAD_VIDEO') return new Response(JSON.stringify({ successful: true, data: { response_data: { id: 'yt_' + b.connected_account_id } } }), { status: 200 });
     return new Response(JSON.stringify({ successful: true, data: { response_data: { id: 'x_1' } } }), { status: 200 });
@@ -1983,6 +1984,12 @@ test('YouTube: map videos go only to OMG Exploring, TCCN videos only to The CIC 
   assert.equal(lost.n, 1, 'recorded as a failed try, retried later and shown in the Failed box after 3');
   assert.match(lost.err, /OMG Exploring/);
   assert.ok(!up.some(c => c.acct === 'a3'), 'never the other channel');
+  // YouTube's shared daily allowance used up: the Failed box says so plainly
+  accounts = [{ id: 'a1', status: 'ACTIVE', toolkit: { slug: 'youtube' } }]; quota = true;
+  await ytChannels(env, now + 5 * 3600e3, true);
+  await put('spost/quota', { ...base, title: 'Quota day', when: now + 5 * 3600e3, ytVideo: F + 'fvidomg00001' });
+  await socialSweep(env, now + 5 * 3600e3 + 60e3);
+  assert.equal((await get('spost/quota')).res.yt.err, YT_QUOTA_MSG);
   assert.equal((await get('spost/mm')).res.yt.ch, 'OMG Exploring');
   assert.equal((await get('spost/tc')).res.yt.ch, 'The CIC Insider');
 });
