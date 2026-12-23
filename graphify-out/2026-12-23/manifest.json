@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1797977415.8388348,
-    "seen": 1797981774.4371207,
-    "ast_hash": "f1a4316cfcc01d4bc79efdb6e293f75f",
+    "mtime": 1797987900.4157267,
+    "seen": 1797988919.896294,
+    "ast_hash": "3bcc16e4bf3dc34985659fc74261281c",
     "semantic_hash": ""
   },
   "docs/best-websites-for-programmers/README.md": {
@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1797978550.616426,
-    "seen": 1797981774.4378064,
-    "ast_hash": "4e817fbc3f599398442df5732ba04913",
+    "mtime": 1797987912.457039,
+    "seen": 1797988919.8968313,
+    "ast_hash": "d268f3642232267cd9942561cf786923",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/flow.js": {
-    "mtime": 1797979477.4477575,
-    "seen": 1797981774.4364047,
-    "ast_hash": "5b3769b962cca1465951f9fba98852cc",
+    "mtime": 1797987952.172961,
+    "seen": 1797988919.8956678,
+    "ast_hash": "61b715cc8872f05ba44db1cc6cfce64b",
     "semantic_hash": ""
   },
   "sidequest/tests/mock.js": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1797984603.9629934,
-    "seen": 1797985058.369564,
-    "ast_hash": "a449b37bfe0bfa3b4b39541ec7f9afa2",
+    "mtime": 1797987107.4626424,
+    "seen": 1797988919.895581,
+    "ast_hash": "a950279a095ad3dc9f1955ffcf51c6bd",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
@@ -180,9 +180,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/deploy.mjs": {
-    "mtime": 1797944920.5959873,
-    "seen": 1797945740.6072426,
-    "ast_hash": "1b5a3c4e8781351fe93a5e766991b89a",
+    "mtime": 1797987045.0765495,
+    "seen": 1797988919.895606,
+    "ast_hash": "952f879c2c2e7cb33b10fe4401d3eff5",
     "semantic_hash": ""
   },
   "sidequest/basemap/areas.py": {
@@ -1188,15 +1188,15 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1797984440.9448009,
-    "seen": 1797985058.3695593,
-    "ast_hash": "2e97cc6260896fa4492ff0322c29098f",
+    "mtime": 1797987779.556398,
+    "seen": 1797988919.8955765,
+    "ast_hash": "c9173073e854414cca5412acc4d2beb7",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1797984430.53215,
-    "seen": 1797985058.369562,
-    "ast_hash": "516f7cb9f0f62ce437826d530062c12f",
+    "mtime": 1797987892.4839625,
+    "seen": 1797988919.8955786,
+    "ast_hash": "ad772f15cf12f91d2acde901c593aad3",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
@@ -2046,9 +2046,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/WEEKLY.md": {
-    "mtime": 1797977415.839586,
-    "seen": 1797981774.4378912,
-    "ast_hash": "836703e2b53e2f754ab9e09beee516bb",
+    "mtime": 1797988892.2643044,
+    "seen": 1797988919.8968918,
+    "ast_hash": "d31a8bafeac707fde91abb8a1bdccd69",
     "semantic_hash": ""
   },
   "sidequest/marketing/make-reels.mjs": {
@@ -2622,15 +2622,15 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/story/story.js": {
-    "mtime": 1797370270.082198,
-    "seen": 1797370450.4147196,
-    "ast_hash": "40595b8c9ec3cb8a5c0645692499d9c4",
+    "mtime": 1797988052.806653,
+    "seen": 1797988919.8947074,
+    "ast_hash": "68c2db2aae56172306392b2845153619",
     "semantic_hash": ""
   },
   "sidequest/marketing/story/story.html": {
-    "mtime": 1797372369.112108,
-    "seen": 1797374942.6854746,
-    "ast_hash": "f87bd01922a1f09bccd461e02fe2bfd4",
+    "mtime": 1797988701.7427404,
+    "seen": 1797988919.897142,
+    "ast_hash": "d1bacb157484625b27e2038585f8aa20",
     "semantic_hash": ""
   },
   "sidequest/marketing/story/get-voices.sh": {
@@ -4758,9 +4758,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/graphics/arc/blackpool-tower.jpg": {
-    "mtime": 1797981569.7725868,
-    "seen": 1797981774.4403582,
-    "ast_hash": "e52ed86a725ca2e9b0dbf240643af7d8",
+    "mtime": 1797985299.7404506,
+    "seen": 1797988919.8991852,
+    "ast_hash": "6d819e4d482be5c8e35e89f107c9dcab",
     "semantic_hash": ""
   },
   "sidequest/marketing/graphics/arc/boggart-hole-clough.jpg": {
@@ -5145,6 +5145,108 @@
     "mtime": 1797981570.8645868,
     "seen": 1797981774.4407933,
     "ast_hash": "b41ce6b8391e916fb25f746f840f74b9",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/ai-picture.py": {
+    "mtime": 1797986053.8804955,
+    "seen": 1797988919.8938036,
+    "ast_hash": "cd5fc51c1f52e5a8722acc8cdab1711f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/cinematic/blackpool.json": {
+    "mtime": 1797988887.0717554,
+    "seen": 1797988919.8938348,
+    "ast_hash": "34a355f6090521d5f9f5c2c6ce234558",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/cinematic/gen.py": {
+    "mtime": 1797988887.073059,
+    "seen": 1797988919.8938375,
+    "ast_hash": "6b64eed1242fb68e66f5e80a4672268b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/cinematic/pendle.json": {
+    "mtime": 1797988887.0718033,
+    "seen": 1797988919.8938394,
+    "ast_hash": "1163b93137e6bdecd43275c47ceed9c5",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/cinematic/scenes.json": {
+    "mtime": 1797988887.073096,
+    "seen": 1797988919.8938415,
+    "ast_hash": "3e6ad8d79009080305bb7c6455af6c91",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/pdf-import.mjs": {
+    "mtime": 1797986409.5005417,
+    "seen": 1797988919.894592,
+    "ast_hash": "bf8c52b0d0120fe811ae6de22cf4d8ba",
+    "semantic_hash": ""
+  },
+  "sidequest/docs/PDF-IMPORT.md": {
+    "mtime": 1797986409.501065,
+    "seen": 1797988919.8966446,
+    "ast_hash": "beadf2a083cbd7eaaf4e4bba55678a35",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/cinematic/README.md": {
+    "mtime": 1797988887.0868292,
+    "seen": 1797988919.896894,
+    "ast_hash": "742d04be12204052dd5544ca984e7713",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/fonts/FONTS-LICENCE.txt": {
+    "mtime": 1797988022.4286125,
+    "seen": 1797988919.8968956,
+    "ast_hash": "7bf0b875a17d77250ba24b9d9fd52786",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/cinematic/bp-crop1.jpg": {
+    "mtime": 1797988887.072184,
+    "seen": 1797988919.898968,
+    "ast_hash": "5798f7e9d9194f10a88c11672836a318",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/cinematic/bp-crop2.jpg": {
+    "mtime": 1797988887.0722492,
+    "seen": 1797988919.8989704,
+    "ast_hash": "7b7a280dfa25b1f020648b1781e25d59",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/cinematic/bp1-11.jpg": {
+    "mtime": 1797988887.0719428,
+    "seen": 1797988919.8989716,
+    "ast_hash": "076cbe7d1858b53e3f8807da400e2056",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/cinematic/pw1-11.jpg": {
+    "mtime": 1797988887.0723827,
+    "seen": 1797988919.898973,
+    "ast_hash": "f4232b0af121fe5991e7c9cdf7fca407",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/cinematic/pw2-11.jpg": {
+    "mtime": 1797988887.072514,
+    "seen": 1797988919.898974,
+    "ast_hash": "0c970f53926868fcd54754e94a862484",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/cinematic/pw3-29.jpg": {
+    "mtime": 1797988887.0727518,
+    "seen": 1797988919.8989754,
+    "ast_hash": "f84d288157be4f6ccb42f165923862fa",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/cinematic/reels/blackpool-cover.jpg": {
+    "mtime": 1797988887.0845108,
+    "seen": 1797988919.898977,
+    "ast_hash": "142bcfa0a47279849a24dd7fbce9d2f4",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/cinematic/reels/pendle-cover.jpg": {
+    "mtime": 1797988887.0848718,
+    "seen": 1797988919.8989785,
+    "ast_hash": "128256052297c7ea66a8e6f583e58f11",
     "semantic_hash": ""
   },
   "package-lock.json": {

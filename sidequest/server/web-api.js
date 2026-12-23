@@ -1465,12 +1465,17 @@ async function discReview(env, me, url) {
   if (!me || !me.admin) return fail(403, 'Staff only.');
   const { results: batches = [] } = await env.DB.prepare("SELECT json_extract(data,'$.batch') b, json_extract(data,'$.st') st, json_extract(data,'$.cat') c, COUNT(*) n FROM docs WHERE coll='disc' AND del=0 GROUP BY b, st, c ORDER BY b DESC LIMIT 400").all();
   const b = url.searchParams.get('batch') || '', k = Math.min(50, Math.max(1, +url.searchParams.get('n') || 12));
-  let sample = [];
+  // list=1 pages through a day's waiting places in name order (off = how many to skip); otherwise a random sample.
+  const list = url.searchParams.get('list') === '1', off = Math.max(0, Math.min(100000, +url.searchParams.get('off') || 0));
+  let sample = [], pics = {};
   if (/^\d{4}-\d{2}-\d{2}$/.test(b)) {
-    const { results = [] } = await env.DB.prepare("SELECT path, data FROM docs WHERE coll='disc' AND del=0 AND json_extract(data,'$.batch')=?1 AND json_extract(data,'$.st')='pending' ORDER BY RANDOM() LIMIT ?2").bind(b, k).all();
-    sample = results.map(r => { const d = JSON.parse(r.data); return { id: r.path.slice(5), n: d.n, cat: d.cat, kind: d.kind, about: d.about, lat: d.lat, lng: d.lng, src: d.src }; });
+    const q = "SELECT path, data FROM docs WHERE coll='disc' AND del=0 AND json_extract(data,'$.batch')=?1 AND json_extract(data,'$.st')='pending' ORDER BY " + (list ? "json_extract(data,'$.n') COLLATE NOCASE, path LIMIT ?2 OFFSET ?3" : 'RANDOM() LIMIT ?2');
+    const { results = [] } = await (list ? env.DB.prepare(q).bind(b, k, off) : env.DB.prepare(q).bind(b, k)).all();
+    sample = results.map(r => { const d = JSON.parse(r.data); return { id: r.path.slice(5), n: d.n, cat: d.cat, kind: d.kind, about: d.about, lat: d.lat, lng: d.lng, src: d.src, near: d.near }; });
+    const pm = await env.DB.prepare("SELECT data FROM docs WHERE path='discpic/map' AND del=0").first();
+    try { pics = (pm && JSON.parse(pm.data).pics) || {}; } catch { pics = {}; }
   }
-  return json({ ok: true, batches, sample });
+  return json({ ok: true, batches, sample, pics, off: list ? off : undefined });
 }
 async function discApprove(env, me, body) {
   if (!me || !me.admin) return fail(403, 'Staff only.');

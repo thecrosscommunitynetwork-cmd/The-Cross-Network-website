@@ -448,6 +448,19 @@ try {
         log('needs-my-approval', top && await a.evaluate(() => document.getElementById('apprvBox').classList.contains('apprv-red')) && /URGENT/i.test(await a.textContent('#apprvS')) && ap.some(x => /Social posts to check/.test(x) && x.endsWith('#admin:Social posts')) && ap.some(x => /failed to go out/.test(x)), JSON.stringify(ap)); }
       { const rows = await a.$$eval('#cmdPil li a', l => l.map(x => x.getAttribute('href') + (x.dataset.go ? ':' + x.dataset.go : '')));
         log('dashboard-rows-tappable', rows.length === 12 && rows.includes('#admin:Social posts') && rows.includes('#abiz:Payments') && rows.includes('#aplaces'), JSON.stringify(rows)); }
+      { // the discoveries box lists the waiting places themselves, 20 at a time
+        await a.evaluate(async () => { const put = (p, d) => fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p, d }) });
+          for (let i = 0; i < 23; i++) await put('disc/osmtest' + i, { n: 'Test Barrow ' + String(i).padStart(2, '0'), lat: 53.5, lng: -2.6, cat: 'ancient', kind: 'barrow', about: 'A test barrow.', src: 'https://www.openstreetmap.org/way/' + (900 + i), st: 'pending', batch: '2099-01-01' }); });
+        const back = await a.evaluate(() => location.hash);
+        await a.evaluate(() => { location.hash = '#review'; }); await a.waitForTimeout(600);
+        await a.evaluate(() => { const d = document.getElementById('discCard'); d.open = false; document.getElementById('discSample').innerHTML = ''; d.open = true; });
+        await a.waitForSelector('#discSample .dcard', { timeout: 8000 }).catch(() => {});
+        const n1 = (await a.$$('#discSample .dcard')).length, more = await a.$('#discSample [data-dmore]');
+        if (more) { await more.click(); await a.waitForTimeout(1500); }
+        const n2 = (await a.$$('#discSample .dcard')).length, first = await a.textContent('#discSample .dcard b').catch(() => '');
+        log('discoveries-list-shows-places', n1 === 20 && n2 === 23 && first === 'Test Barrow 00' && !!(await a.$('#discList [data-dlist="2099-01-01"]')), JSON.stringify({ n1, n2, first }));
+        await a.evaluate(async () => { for (let i = 0; i < 23; i++) await fetch('/api/doc', { method: 'DELETE', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p: 'disc/osmtest' + i }) }); });
+        await a.evaluate(h => { location.hash = h; }, back); await a.waitForTimeout(400); }
       { const box = await a.isVisible('#socFailBox'), t = await a.textContent('#socFail');
         const extra = !!(await a.$('#socFail [data-sp="xf1"] .socmedia img')) && !!(await a.$('#socFail [data-sp="xf1"] details.socwords')) && !!(await a.$('#socFail [data-sp="xf1"] [data-fskip="fb"]')) && !/Didn’t go to: [^·]*Instagram/.test(t);
         await a.click('#socFail [data-sp="xf1"] [data-fretry]'); await a.waitForTimeout(1200);

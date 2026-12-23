@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1797987900.4157267,
-    "seen": 1797988919.896294,
-    "ast_hash": "3bcc16e4bf3dc34985659fc74261281c",
+    "mtime": 1798016760.7840433,
+    "seen": 1798019654.9955935,
+    "ast_hash": "daea1fab5f6c10f1e5493283764dcdf7",
     "semantic_hash": ""
   },
   "docs/best-websites-for-programmers/README.md": {
@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1797987912.457039,
-    "seen": 1797988919.8968313,
-    "ast_hash": "d268f3642232267cd9942561cf786923",
+    "mtime": 1798019201.7674801,
+    "seen": 1798019654.99613,
+    "ast_hash": "b3ea50b3671589e5bef8cd2f4746a296",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/flow.js": {
-    "mtime": 1797987952.172961,
-    "seen": 1797988919.8956678,
-    "ast_hash": "61b715cc8872f05ba44db1cc6cfce64b",
+    "mtime": 1798001455.403798,
+    "seen": 1798019654.9949043,
+    "ast_hash": "6704770c993b114015852653deec14e2",
     "semantic_hash": ""
   },
   "sidequest/tests/mock.js": {
@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
-    "mtime": 1797960532.9216301,
-    "seen": 1797961363.7170565,
-    "ast_hash": "124a766a660274194bd280b4595bfedb",
+    "mtime": 1798002223.153383,
+    "seen": 1798019654.994824,
+    "ast_hash": "f35a3bf92451a5bcff160d836ccd64aa",
     "semantic_hash": ""
   },
   "sidequest/site/README.md": {
@@ -1188,15 +1188,15 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1797987779.556398,
-    "seen": 1797988919.8955765,
-    "ast_hash": "c9173073e854414cca5412acc4d2beb7",
+    "mtime": 1798019201.7488751,
+    "seen": 1798019654.9947994,
+    "ast_hash": "bc6e46b28466c8b2d17aa6ed4c990c57",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1797987892.4839625,
-    "seen": 1797988919.8955786,
-    "ast_hash": "ad772f15cf12f91d2acde901c593aad3",
+    "mtime": 1798019210.7564209,
+    "seen": 1798019654.9948015,
+    "ast_hash": "395f4ce4177f4f08567662a06e12e8f2",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
@@ -1206,9 +1206,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1797952193.7438154,
-    "seen": 1797953483.357329,
-    "ast_hash": "1a18d56cbb4a4bdd2fb424e06aa74018",
+    "mtime": 1798019235.1922479,
+    "seen": 1798019654.9949448,
+    "ast_hash": "6a59d09fd7eedb4cbd2694d64a04d74a",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -3564,9 +3564,9 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1797976005.5744517,
-    "seen": 1797981774.4371848,
-    "ast_hash": "146d99fb7b4ec0a369c990ee011ef760",
+    "mtime": 1798018842.8966436,
+    "seen": 1798019654.9956138,
+    "ast_hash": "e5a7c72779c1cdde0804e38b4dd3b89d",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
@@ -5247,6 +5247,294 @@
     "mtime": 1797988887.0848718,
     "seen": 1797988919.8989785,
     "ast_hash": "128256052297c7ea66a8e6f583e58f11",
+    "semantic_hash": ""
+  },
+  ".github/workflows/find-places.yml": {
+    "mtime": 1798008444.6617146,
+    "seen": 1798019654.992117,
+    "ast_hash": "627cee36143b6ea6cd7badec5adcb81b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/db-size.mjs": {
+    "mtime": 1798018815.7437005,
+    "seen": 1798019654.9930067,
+    "ast_hash": "a99c263d9905fe1da54d5ae00d092420",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/fetch.mjs": {
+    "mtime": 1798008450.4605858,
+    "seen": 1798019654.9930866,
+    "ast_hash": "9f3d0a33bb965492b2f18330c8b4aaf1",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/import.mjs": {
+    "mtime": 1798015164.8754835,
+    "seen": 1798019654.9930882,
+    "ast_hash": "e16aef5e2b4f0b41b0632eefb1a58be5",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/kinds.json": {
+    "mtime": 1798004867.7391243,
+    "seen": 1798019654.9930902,
+    "ast_hash": "5864a816c9721000e3c8483d806a1843",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/themes.mjs": {
+    "mtime": 1798015174.8946753,
+    "seen": 1798019654.9930916,
+    "ast_hash": "3d6b3bddd2c2b76ee5dc94c404c790cb",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/omg-endcard.mjs": {
+    "mtime": 1798016657.2443004,
+    "seen": 1798019654.9937096,
+    "ast_hash": "3a14319c3c31b60545591489ce9a4b70",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/prune-videos.mjs": {
+    "mtime": 1798016645.2606995,
+    "seen": 1798019654.9937503,
+    "ast_hash": "47c855421e3a5a3c44906699c8ccef27",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/README.md": {
+    "mtime": 1798015216.6594868,
+    "seen": 1798019654.9962323,
+    "ast_hash": "f3e0accded92b6daa81e70d33e26b4df",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/request.txt": {
+    "mtime": 1798004926.790359,
+    "seen": 1798019654.996234,
+    "ast_hash": "a9e5d15c7a400d6a16c6101e1d5029ec",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/abbey-ruin.jpg": {
+    "mtime": 1798004867.7361777,
+    "seen": 1798019654.9982078,
+    "ast_hash": "949e08f8b8c691807bf4993a54a69f83",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/airfield.jpg": {
+    "mtime": 1798004867.7362468,
+    "seen": 1798019654.9982097,
+    "ast_hash": "4910cb31de5ec66bab47ebb18b938a78",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/ancient-site.jpg": {
+    "mtime": 1798004867.7362962,
+    "seen": 1798019654.9982111,
+    "ast_hash": "a96014e121a984c36c9140066d5693be",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/barrow.jpg": {
+    "mtime": 1798004867.7363362,
+    "seen": 1798019654.9982128,
+    "ast_hash": "bba52a9505fc0d952218a6c007eb280b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/battery.jpg": {
+    "mtime": 1798004867.7363822,
+    "seen": 1798019654.9982142,
+    "ast_hash": "1aa5c8851c3adf6843e6e728ec619119",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/battlefield.jpg": {
+    "mtime": 1798004867.7364237,
+    "seen": 1798019654.9982152,
+    "ast_hash": "88e82e1c8825e8149f97057ef34c57c3",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/bunker.jpg": {
+    "mtime": 1798004867.7364633,
+    "seen": 1798019654.9982169,
+    "ast_hash": "b64381debd2d04c5008fef86c64cf014",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/castle-ruin.jpg": {
+    "mtime": 1798004867.7365072,
+    "seen": 1798019654.998219,
+    "ast_hash": "b8b5503eecd321e103c611fb5c3990e2",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/curiosity.jpg": {
+    "mtime": 1798004867.7365475,
+    "seen": 1798019654.9982204,
+    "ast_hash": "0eb28a416c2a10f53a1834faf5d96d0e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/dark-place.jpg": {
+    "mtime": 1798004867.7365932,
+    "seen": 1798019654.9982216,
+    "ast_hash": "7c38f4d1182b5f16034f41f4acc3712a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/disaster-memorial.jpg": {
+    "mtime": 1798004867.736635,
+    "seen": 1798019654.9982228,
+    "ast_hash": "3f7e05c8a5d74ea837d86829b2534de4",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/folklore-place.jpg": {
+    "mtime": 1798004867.7366793,
+    "seen": 1798019654.998224,
+    "ast_hash": "cc58f872449aa4ad1d0073a0a71675bb",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/folly.jpg": {
+    "mtime": 1798004867.7367272,
+    "seen": 1798019654.9982252,
+    "ast_hash": "81522381c2b9bd9e65f2fff3e83127cd",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/fort.jpg": {
+    "mtime": 1798004867.7367678,
+    "seen": 1798019654.9982262,
+    "ast_hash": "8a78b134b32fd9fa1b378f089796d391",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/frontline-place.jpg": {
+    "mtime": 1798004867.7368097,
+    "seen": 1798019654.9982274,
+    "ast_hash": "a61ce30f80e4fa1a359e2fe5d62c0f38",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/gallows.jpg": {
+    "mtime": 1798004867.7368495,
+    "seen": 1798019654.998229,
+    "ast_hash": "813a1c11ef4c687e33575b566db4856e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/grotto.jpg": {
+    "mtime": 1798004867.736919,
+    "seen": 1798019654.99823,
+    "ast_hash": "5778ae1bc018b7230b267cade7b64bb2",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/heritage-place.jpg": {
+    "mtime": 1798004867.7369738,
+    "seen": 1798019654.998231,
+    "ast_hash": "e37cff70bd34ade1d2a25481d7b2eb46",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/hillfort.jpg": {
+    "mtime": 1798004867.7370276,
+    "seen": 1798019654.9982324,
+    "ast_hash": "2ee5c0f0a4ded220bc8923516f550395",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/holy-well.jpg": {
+    "mtime": 1798004867.7370746,
+    "seen": 1798019654.9982333,
+    "ast_hash": "2dde60fc3675d18c13fc09b019493fb9",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/industrial.jpg": {
+    "mtime": 1798004867.7371132,
+    "seen": 1798019654.9982345,
+    "ast_hash": "5f710b248b610567050f7a659857a485",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/kiln.jpg": {
+    "mtime": 1798004867.7371395,
+    "seen": 1798019654.998236,
+    "ast_hash": "a81eb8ac13f0cb6557af4c1271a613e7",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/legend-stone.jpg": {
+    "mtime": 1798004867.73717,
+    "seen": 1798019654.9982374,
+    "ast_hash": "fa5d4f9c5b2cd1346c9250184b0bf93e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/long-barrow.jpg": {
+    "mtime": 1798004867.7372,
+    "seen": 1798019654.9982388,
+    "ast_hash": "d35e0f8ae622cdbc4f5f89433c624ef7",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/manor.jpg": {
+    "mtime": 1798004867.7372403,
+    "seen": 1798019654.99824,
+    "ast_hash": "447d91e03981ecc05b2965aee2cb1767",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/mill.jpg": {
+    "mtime": 1798004867.737284,
+    "seen": 1798019654.998241,
+    "ast_hash": "d2d279a75a29d6e71e1715a3d5f34640",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/mine.jpg": {
+    "mtime": 1798004867.7373352,
+    "seen": 1798019654.9982426,
+    "ast_hash": "7770931ba1734132b02cbe188054be07",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/obelisk.jpg": {
+    "mtime": 1798004867.7373817,
+    "seen": 1798019654.9982433,
+    "ast_hash": "c4b35e7666058c66b97274bff17467f3",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/old-station.jpg": {
+    "mtime": 1798004867.7374187,
+    "seen": 1798019654.9982443,
+    "ast_hash": "e4ee07c5dc7e997ead28cff730421c33",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/pillbox.jpg": {
+    "mtime": 1798004867.7374723,
+    "seen": 1798019654.998246,
+    "ast_hash": "b39edb13a5791f995113e1f1090df4b8",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/plague.jpg": {
+    "mtime": 1798004867.7375164,
+    "seen": 1798019654.998247,
+    "ast_hash": "ffffe915966c2fd6b51cc6e11e8bd342",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/roman.jpg": {
+    "mtime": 1798004867.7375588,
+    "seen": 1798019654.9982479,
+    "ast_hash": "7a8cd115907a63e9266b81de1388daef",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/ruins.jpg": {
+    "mtime": 1798004867.7376013,
+    "seen": 1798019654.9982493,
+    "ast_hash": "a1b719d018dda3bcdcf8de9ae934d9f9",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/shipwreck.jpg": {
+    "mtime": 1798004867.7376463,
+    "seen": 1798019654.9982507,
+    "ast_hash": "c3f512317e8eaf4ce788683a61c47d20",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/standing-stone.jpg": {
+    "mtime": 1798004867.7376752,
+    "seen": 1798019654.9982526,
+    "ast_hash": "0b9ccbd691649a41190957551f1fef9f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/stone-circle.jpg": {
+    "mtime": 1798004867.7377026,
+    "seen": 1798019654.998254,
+    "ast_hash": "3d5a2a7755f883ba41abb3d576edb88b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/wayside-cross.jpg": {
+    "mtime": 1798004867.737732,
+    "seen": 1798019654.9982553,
+    "ast_hash": "c39ca3f1b86b61f9e3c2f1701298ec7b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/windmill.jpg": {
+    "mtime": 1798004867.7377672,
+    "seen": 1798019654.9982564,
+    "ast_hash": "1426212e0193f3b4106e40dd02042ccf",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -1997,6 +1997,11 @@ test('discoveries wait hidden until staff approve their day, then show on the ma
   const rv = await call('GET', '/api/discoveries/review?batch=2026-12-24&n=5', { cookie: boss });
   assert.equal(rv.j.sample.length, 2);
   assert.ok(rv.j.batches.some(x => x.b === '2026-12-25' && x.st === 'pending'));
+  const l1 = await call('GET', '/api/discoveries/review?list=1&batch=2026-12-24&n=1&off=0', { cookie: boss });
+  assert.deepEqual(l1.j.sample.map(x => x.n), ['Old Barrow'], 'list mode goes A to Z');
+  assert.equal(l1.j.pics.barrow, 'fkindbarrow01', 'with the kind pictures');
+  const l2 = await call('GET', '/api/discoveries/review?list=1&batch=2026-12-24&n=1&off=1', { cookie: boss });
+  assert.deepEqual(l2.j.sample.map(x => x.n), ['Stone | Circle'], 'the next page');
   const ap = await call('POST', '/api/discoveries/approve', { cookie: boss, body: { batch: '2026-12-24' } });
   assert.equal(ap.j.approved, 2);
   r = await call('GET', '/api/discoveries');
