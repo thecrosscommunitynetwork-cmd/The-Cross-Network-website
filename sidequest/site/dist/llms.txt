@@ -12,6 +12,7 @@ The Magpye Map is made by The Cross Community Network CIC, a community interest 
 
 ## Pages
 - [Places to explore in Wigan](https://themagpyemap.co.uk/places/): every place on the map, with address, coordinates and story
+- [Every place as plain text](https://themagpyemap.co.uk/api/places.txt): name, type, coordinates and link for each public place, updated as places are added (also ?format=json)
 - [Wigan Pier Basin](https://themagpyemap.co.uk/places/wigan-pier-basin/): The canal basin where coal was tipped into barges, now the heart of the Wigan Pier Quarter.
 - [Wigan Flashes](https://themagpyemap.co.uk/places/wigan-flashes/): Lakes formed where the ground sank over old coal workings. A Local Nature Reserve rich in birdlife.
 - [Amberswood](https://themagpyemap.co.uk/places/amberswood/): Woodland, wetland and open common on former industrial land. Wildlife and mystery objects.

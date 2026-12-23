@@ -81,6 +81,9 @@ const RULES = {
   // here until staff approve or reject them on the Review page; their photos stay private until then.
   // ailog/<id>: every accepted or refused attempt to send one. Only the server writes either.
   aisub: ['admin', 'owner'], ailog: ['admin', 'owner'],
+  // pdfimp/<id>: a PDF of places staff uploaded; the hourly job reads it, finds each place and a picture, ticks each off
+  // and sends the finished places to aisub for review (marketing/pdf-import.mjs, docs/PDF-IMPORT.md)
+  pdfimp: ['admin', 'admin'],
   // archive stories: arcq waits for staff to check; arcp is approved and sent only to paying members by /api/articles
   arcq: ['admin', 'admin'], arcp: ['admin', 'admin'],
   // arcloc/<slug>: the map location staff give an archive story ({name, lat, lng}); public, like the pins it makes
@@ -646,6 +649,7 @@ async function upload(req, env, me) {
   if (!me) return fail(401, 'Sign in first.');
   const type = (req.headers.get('content-type') || '').split(';')[0];
   if (me.admin && VIDEO_TYPE.test(type)) return uploadVideo(req, env, me, type);
+  if (me.admin && IMPORT_TYPES[type]) return uploadPdf(req, env, me, type);
   if (!/^image\/(jpeg|png|webp|gif)$/.test(type)) return fail(415, 'Only photos can be uploaded.');
   if (!await limit(env.DB, 'up:' + me.id, 30, 3600e3)) return fail(429, 'Too many photos this hour. Please try later.');
   const buf = new Uint8Array(await req.arrayBuffer());
@@ -680,6 +684,30 @@ async function uploadVideo(req, env, me, type) {
   return json({ ok: true, id: fid, url: '/api/file/' + fid });
 }
 
+// Staff can upload a PDF, CSV or Excel file of places to import, in 2 MB pieces like videos. Only staff can open it.
+export const PDF_OWNER = 'pdfimp', PDF_PARTS = 10;
+const XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+// each type, and how its first bytes must look: PDF "%PDF-", Excel a zip file "PK", CSV plain text with no zero bytes
+const IMPORT_TYPES = { 'application/pdf': b => String.fromCharCode(...b.slice(0, 5)) === '%PDF-', [XLSX]: b => b[0] === 0x50 && b[1] === 0x4b && b[2] === 3 && b[3] === 4, 'text/csv': b => !b.slice(0, 65536).includes(0) };
+async function uploadPdf(req, env, me, type) {
+  if (!await limit(env.DB, 'uppdf:' + me.id, 120, 3600e3)) return fail(429, 'Too many uploads this hour. Please try later.');
+  const buf = new Uint8Array(await req.arrayBuffer());
+  if (!buf.length || buf.length > MAX_FILE) return fail(413, 'That piece is too big.');
+  const part = Number(req.headers.get('x-part') || 0), fid = req.headers.get('x-file-id') || '';
+  if (!part) {
+    if (!IMPORT_TYPES[type](buf)) return fail(415, 'That file doesn\'t look like a PDF, CSV or Excel file.');
+    const id = 'f' + rand(12).replace(/[-_]/g, 'x');
+    await env.DB.prepare('INSERT INTO files(id,owner,type,data,created_at) VALUES(?1,?2,?3,?4,?5)').bind(id, PDF_OWNER, type, buf, Date.now()).run();
+    return json({ ok: true, id, url: '/api/file/' + id });
+  }
+  if (!Number.isInteger(part) || part < 1 || part >= PDF_PARTS || !FILE_ID.test(fid)) return fail(400, 'That piece is not valid.');
+  const head = await env.DB.prepare('SELECT owner, type FROM files WHERE id=?1').bind(fid).first();
+  if (!head || head.owner !== PDF_OWNER || head.type !== type) return fail(404, 'That upload was not found.');
+  await env.DB.prepare('INSERT OR REPLACE INTO files(id,owner,type,data,created_at) VALUES(?1,?2,?3,?4,?5)')
+    .bind(fid + '.' + String(part).padStart(3, '0'), PDF_OWNER, type, buf, Date.now()).run();
+  return json({ ok: true, id: fid, url: '/api/file/' + fid });
+}
+
 async function getFile(req, env, id) {
   const row = /^f[A-Za-z0-9]{10,20}$/.test(id) && await env.DB.prepare('SELECT type, data, owner FROM files WHERE id=?1').bind(id).first();
   if (!row) return new Response('Not found', { status: 404 });
@@ -689,15 +717,17 @@ async function getFile(req, env, id) {
     if (!me || !me.admin) return new Response('Not found', { status: 404 });
     return new Response(row.data, { headers: { 'content-type': row.type, 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff' } });
   }
+  // PDFs of places to import: staff only
+  if (row.owner === PDF_OWNER) { const me = await whoAmI(req, env); if (!me || !me.admin) return new Response('Not found', { status: 404 }); }
   // Read-aloud recordings of the archive articles are for paying members, like the articles themselves.
   const arc = row.owner === 'arcaudio';
   if (arc) { const me = await whoAmI(req, env); if (!me || !(me.admin || await isPaidMember(env, me))) return new Response('Not found', { status: 404 }); }
   // Larger media (our social Reels, read-aloud audio) is stored in pieces: "<id>.001", "<id>.002"… after the first row.
-  const { results: rest = [] } = /^(video|audio)\//.test(row.type) ? await env.DB.prepare("SELECT data FROM files WHERE id > ?1 || '.' AND id < ?1 || '/' ORDER BY id").bind(id).all() : {};
+  const { results: rest = [] } = (/^(video|audio)\//.test(row.type) || row.owner === PDF_OWNER) ? await env.DB.prepare("SELECT data FROM files WHERE id > ?1 || '.' AND id < ?1 || '/' ORDER BY id").bind(id).all() : {};
   const parts = [row.data, ...rest.map(r => r.data)].map(d => new Uint8Array(d));
   const all = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
   parts.reduce((at, p) => (all.set(p, at), at + p.length), 0);
-  const head = { 'content-type': row.type, 'cache-control': arc ? 'private, max-age=86400' : 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff', 'accept-ranges': 'bytes' };
+  const head = { 'content-type': row.type, 'cache-control': row.owner === PDF_OWNER ? 'private, no-store' : arc ? 'private, max-age=86400' : 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff', 'accept-ranges': 'bytes' };
   // iPhones only play audio and video when the server answers "Range" requests with just the part asked for
   const rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') || '');
   if (rg && (rg[1] || rg[2])) {
@@ -847,8 +877,9 @@ export async function aiDecide(env, me, body) {
   // the photos become public now
   await env.DB.prepare('UPDATE files SET owner=?2 WHERE owner=?1').bind(AI_PEND + id, 'muse').run();
   const story = aiParas(s.text);
-  await putDoc(env, 'pois/' + id, JSON.stringify({ name, about: str(s.summary || story[0] || '', 600), addr: '', cat, lat, lng, img, more, story, by: 'Muse', hidden: false, t: now }), false, me.id);
-  if (img) await putDoc(env, 'posts/' + id, JSON.stringify({ kind: 'memory', place: 'c-' + id, comp: '', task: null, title: s.title, year: '', story: str(s.summary, 600), tags: [], by: 'Magpye Map', img, more, hash: '', lat, lng, t: now }), false, me.id);
+  await putDoc(env, 'pois/' + id, JSON.stringify({ name, about: str(s.summary || story[0] || '', 600), addr: '', cat, lat, lng, img, more, story, by: s.source === 'pdf' ? 'Magpye Map' : 'Muse', ...(s.aiPic ? { imgAi: true } : {}), hidden: false, t: now }), false, me.id);
+  // an AI picture is never shown as a photo in the feed
+  if (img && !s.aiPic) await putDoc(env, 'posts/' + id, JSON.stringify({ kind: 'memory', place: 'c-' + id, comp: '', task: null, title: s.title, year: '', story: str(s.summary, 600), tags: [], by: 'Magpye Map', img, more, hash: '', lat, lng, t: now }), false, me.id);
   await putDoc(env, 'aisub/' + id, JSON.stringify({ ...s, status: 'approved', placeId: 'c-' + id, decidedBy: who, decidedAt: now }), false, me.id);
   return json({ ok: true, status: 'approved', place: 'c-' + id });
 }
@@ -1365,6 +1396,27 @@ export async function archivePins(env) {
     seen.add(a.slug); pins.push({ slug: a.slug, t: a.t, sum: a.sum, cat: a.cat, loc: a.loc });
   }
   return json({ ok: true, pins }, 200, { 'cache-control': 'public, max-age=120' });
+}
+// Every public place on the map as plain text, for AI helpers finding new places without duplicates.
+// Only what anyone can already see on the map: built-in places, approved places that aren't hidden, and story pins.
+// Never members-only layers, hidden places, member data or anything still waiting for review.
+export async function placesList(env, url) {
+  const site = 'https://themagpyemap.co.uk', rows = [];
+  for (const p of globalThis.MAGPYE_PLACES || []) if (Array.isArray(p) && p[0]) rows.push([String(p[0]), String(p[4] || 'Place'), +p[2], +p[3], site + '/places/' + p[1] + '/']);
+  const { results: pois = [] } = await env.DB.prepare("SELECT path, data FROM docs WHERE coll='pois' AND del=0 LIMIT 2000").all();
+  for (const r of pois) {
+    let d; try { d = JSON.parse(r.data); } catch (e) { continue; }
+    if (!d || d.hidden === true || !Number.isFinite(+d.lat) || !Number.isFinite(+d.lng)) continue;
+    rows.push([str(d.name, 120) || 'Local place', str(d.cat, 30) || 'place', +d.lat, +d.lng, site + '/#place/c-' + r.path.slice(5)]);
+  }
+  const pins = await (await archivePins(env)).json().catch(() => ({ pins: [] }));
+  for (const a of pins.pins || []) rows.push([str(a.loc.name || a.t, 120), 'Story: ' + str(a.t, 100), a.loc.lat, a.loc.lng, site + '/#archives']);
+  const clean = v => String(v).replace(/[|\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (url && url.searchParams.get('format') === 'json') return json({ ok: true, count: rows.length, places: rows.map(r => ({ name: r[0], type: r[1], lat: r[2], lng: r[3], link: r[4] })) }, 200, { 'cache-control': 'public, max-age=600', 'access-control-allow-origin': '*' });
+  const text = ['# The Magpye Map: every place on the map (' + rows.length + ' places, ' + new Date().toISOString().slice(0, 10) + ')',
+    '# Use this list to check a place is new before suggesting it. Matching names or pins within about 100 m are the same place.',
+    '# Name | Type | Latitude, Longitude | Link', ...rows.map(r => [clean(r[0]), clean(r[1]), (+r[2]).toFixed(5) + ', ' + (+r[3]).toFixed(5), r[4]].join(' | '))].join('\n') + '\n';
+  return new Response(text, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=600', 'access-control-allow-origin': '*', 'x-content-type-options': 'nosniff' } });
 }
 // Stories staff approved in the admin panel: keep only the fields the archive shows, as plain text and https links.
 export function cleanStory(a) {
@@ -1930,7 +1982,10 @@ export const SOC_FBM = '1195424350512418';
 // Network's own channel id, once that channel is connected to Composio for SOC_USER.
 export const SOC_YT = '';
 // LinkedIn: Steve's own profile (his choice, 16 Dec 2026), only for posts he ticks "LinkedIn" on (on.li === true).
-export const SOC_PLATS = s => ['ig', 'fb', ...(SOC_YT && s && s.kind === 'reel' ? ['yt'] : []), 'li', 'fbm'];
+// TikTok: The Cross Network's own account (Steve's choice, 23 Dec 2026), videos only. TikTok only lets apps it hasn't
+// reviewed send drafts, so each video lands in the account's TikTok drafts and Steve taps Post in the TikTok app.
+export const SOC_TT = 'the.cross.network';
+export const SOC_PLATS = s => ['ig', 'fb', ...(SOC_YT && s && s.kind === 'reel' ? ['yt'] : []), 'li', 'fbm', ...(s && s.kind === 'reel' ? ['tt'] : [])];
 // LinkedIn text: the post's own LinkedIn words, else the Facebook caption, with the usual AI tells taken out (li-human)
 export function liText(s) {
   let t = String((s && (s.li || s.fb || s.ig)) || '');
@@ -2005,6 +2060,38 @@ async function socYt(env, s, r) {
   return { ...r, st: 'done', id, link: 'https://www.youtube.com/shorts/' + id };
 }
 
+// our own stored video as bytes (it's kept in 2 MB pieces), for apps that need the file itself rather than a link
+async function ownVideo(env, url) {
+  const m = /^https:\/\/themagpyemap\.co\.uk\/api\/file\/(f[A-Za-z0-9]{10,20})$/.exec(String(url || ''));
+  if (!m) throw new Error('Only our own stored videos can go to TikTok.');
+  const { results = [] } = await env.DB.prepare("SELECT data FROM files WHERE id=?1 OR (id > ?1 || '.' AND id < ?1 || '/') ORDER BY id").bind(m[1]).all();
+  if (!results.length) throw new Error('The video file is missing.');
+  const parts = results.map(r => new Uint8Array(r.data)), all = new Uint8Array(parts.reduce((n, x) => n + x.length, 0));
+  parts.reduce((at, x) => (all.set(x, at), at + x.length), 0);
+  return all;
+}
+async function md5Hex(buf) {
+  let d; try { d = await crypto.subtle.digest('MD5', buf); } catch (e) { d = (await import('node:crypto')).createHash('md5').update(buf).digest(); }
+  return Array.from(new Uint8Array(d), b => b.toString(16).padStart(2, '0')).join('');
+}
+async function socTt(env, s, r) {
+  // never post to any TikTok account but The Cross Network's
+  const who = JSON.stringify(await composio(env, 'TIKTOK_GET_USER_STATS', {}).catch(() => ({}))).toLowerCase();
+  if (!who.includes('"' + SOC_TT + '"') && !who.includes('@' + SOC_TT)) throw new Error('TikTok isn’t connected to ' + SOC_TT + ', so nothing was sent.');
+  const buf = await ownVideo(env, s.video);
+  const up = await cxApi(env, '/files/upload/request', { toolkit_slug: 'tiktok', tool_slug: 'TIKTOK_UPLOAD_VIDEO', filename: 'magpye-map.mp4', mimetype: 'video/mp4', md5: await md5Hex(buf) });
+  const put = String(up.new_presigned_url || up.newPresignedUrl || '');
+  if (!up.key || !/^https:\/\//.test(put)) throw new Error('Couldn’t get the video ready for TikTok.');
+  const pr = await fetch(put, { method: 'PUT', headers: { 'content-type': 'video/mp4' }, body: buf });
+  if (!pr.ok) throw new Error('Couldn’t send the video to TikTok (' + pr.status + ').');
+  const caption = String(s.tt || s.ig || s.fb || '').slice(0, 2200);
+  // is_aigc labels it as AI-made in TikTok: our videos use AI pictures and voices, so it's on unless the post says otherwise
+  const d = await composio(env, 'TIKTOK_UPLOAD_VIDEO', { file_to_upload: { name: 'magpye-map.mp4', mimetype: 'video/mp4', s3key: up.key }, caption, is_aigc: s.aiMade !== false, publish: false });
+  const id = String(d.publish_id || d.data?.publish_id || d.response_data?.publish_id || '');
+  if (!id) throw new Error('TikTok didn’t take the video.');
+  return { ...r, st: 'done', id, link: 'https://www.tiktok.com/@' + SOC_TT, note: 'In your TikTok drafts: open TikTok and tap Post.' };
+}
+
 // Facebook: The Cross Community Network Page (SOC_FB), or The Magpye Map Page (SOC_FBM) for posts ticked for it.
 // Never a profile or any other Page.
 async function socFb(env, s, r, page = SOC_FB) {
@@ -2041,7 +2128,7 @@ async function socLi(env, s, r) {
 // Staff: which apps the site's Composio account is connected to, and a sign-in link to connect LinkedIn or YouTube
 // (YouTube must be The Cross Community Network's own channel).
 // The link goes straight to the browser of the staff member who asked; it is never stored or sent anywhere else.
-const SOC_APPS = ['linkedin', 'instagram', 'facebook', 'youtube'];
+const SOC_APPS = ['linkedin', 'instagram', 'facebook', 'youtube', 'tiktok'];
 async function cxApi(env, path, body) {
   const r = await fetch('https://backend.composio.dev/api/v3' + path, { method: body ? 'POST' : 'GET', headers: { 'x-api-key': env.COMPOSIO_API_KEY, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
   const j = await r.json().catch(() => ({}));
@@ -2060,7 +2147,7 @@ async function socConnect(env, me, body) {
   if (!me || !me.admin) return fail(403, 'Only staff can do this.');
   if (!env.COMPOSIO_API_KEY) return fail(400, 'Posting isn’t set up yet.');
   const app = body && body.app;
-  if (!['linkedin', 'youtube'].includes(app)) return fail(400, 'Only LinkedIn or YouTube can be connected here.');
+  if (!['linkedin', 'youtube', 'tiktok'].includes(app)) return fail(400, 'Only LinkedIn, YouTube or TikTok can be connected here.');
   let cfg = ((await cxApi(env, '/auth_configs?toolkit_slug=' + app)).items || [])[0];
   if (!cfg) cfg = (await cxApi(env, '/auth_configs', { toolkit: { slug: app }, auth_config: { type: 'use_composio_managed_auth' } })).auth_config;
   if (!cfg || !cfg.id) return fail(502, 'Couldn’t start the sign-in.');
@@ -2074,11 +2161,11 @@ async function socStep(env, path, s, plat, now) {
   const r = (s.res && s.res[plat]) || {};
   if (r.st === 'done' || r.st === 'fail') return false;
   let next;
-  try { next = plat === 'ig' ? await socIg(env, s, r) : plat === 'yt' ? await socYt(env, s, r) : plat === 'li' ? await socLi(env, s, r) : plat === 'fbm' ? await socFb(env, s, r, SOC_FBM) : await socFb(env, s, r); }
+  try { next = plat === 'ig' ? await socIg(env, s, r) : plat === 'yt' ? await socYt(env, s, r) : plat === 'li' ? await socLi(env, s, r) : plat === 'fbm' ? await socFb(env, s, r, SOC_FBM) : plat === 'tt' ? await socTt(env, s, r) : await socFb(env, s, r); }
   catch (e) { const n = (r.n || 0) + 1; next = { ...r, n, err: String(e && e.message || e).slice(0, 200), ...(n >= SOC_TRIES ? { st: 'fail' } : {}) }; }
   const cur = (await readDoc(env, path)) || s;
   await putDoc(env, path, JSON.stringify({ ...cur, res: { ...(cur.res || {}), [plat]: { ...next, at: now } } }), false, 'social');
-  const name = plat === 'ig' ? 'Instagram' : plat === 'yt' ? 'YouTube' : plat === 'li' ? 'LinkedIn' : plat === 'fbm' ? 'The Magpye Map Facebook' : 'Facebook';
+  const name = plat === 'ig' ? 'Instagram' : plat === 'yt' ? 'YouTube' : plat === 'li' ? 'LinkedIn' : plat === 'fbm' ? 'The Magpye Map Facebook' : plat === 'tt' ? 'TikTok' : 'Facebook';
   if (next.st === 'done') await socNote(env, path.slice(6), plat, true, s, 'Posted on ' + name, next.link);
   if (next.st === 'fail') await socNote(env, path.slice(6), plat, false, s, name + ' post failed: ' + next.err);
   return true;
@@ -2094,7 +2181,7 @@ export async function socialSweep(env, now = Date.now()) {
     const s = JSON.parse(row.data || '{}');
     if (s.make && !s.video) continue; // a staff video still being made into a Reel (marketing/make-reels.mjs)
     const bad = socCheck(s);
-    const on = { ig: s.on?.ig !== false, fb: s.on?.fb !== false, yt: s.on?.yt !== false, li: s.on?.li === true, fbm: s.on?.fbm === true };
+    const on = { ig: s.on?.ig !== false, fb: s.on?.fb !== false, yt: s.on?.yt !== false, li: s.on?.li === true, fbm: s.on?.fbm === true, tt: s.on?.tt === true };
     if (bad) {
       if (!s.res?.check) { await putDoc(env, row.path, JSON.stringify({ ...s, res: { ...(s.res || {}), check: bad } }), false, 'social'); await socNote(env, row.path.slice(6), 'all', false, s, 'Not posted: ' + bad); }
       continue;
@@ -2322,6 +2409,7 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'POST' && p === '/api/signup/stuck') return signupStuckAct(req, env, me, body);
     if (method === 'GET' && p === '/api/articles') return archiveArticles(env, me);
     if (method === 'GET' && p === '/api/articles/pins') return archivePins(env);
+    if (method === 'GET' && p === '/api/places.txt') return placesList(env, url);
     if (method === 'GET' && p === '/api/widget/today') return widgetToday(env);
     if (method === 'POST' && p === '/api/invite/delete') return inviteDelete(env, me, body);
     if (method === 'POST' && p === '/api/member/remove') return memberRemove(env, me, body);

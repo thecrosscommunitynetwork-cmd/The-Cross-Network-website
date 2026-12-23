@@ -29,6 +29,9 @@ Network** (id `420313497842997`). Posts ticked "Also post to The Magpye Map Face
    moved picture posts; 27 Dec–1 Jan the moved Reels and story videos), so **Sun 20 Dec: make nothing new**, only the
    review and report. **Sun 27 Dec: make Sat 2 Jan's 19:45 story video only** (12:15 on 2–8 Jan is already taken by 7 picture posts moved there when the Christmas folklore videos took 19:45 on 20–26 Dec). **Sun 3 Jan: make only 19:45 videos for 3–8 Jan**, then the normal two a day. From Sun 3 Jan:
    7 old-style posts (12:15) + 7 story videos (19:45) a week. Ignore "28 posts, 4 a day" above.
+   **Mix in the 🎞 cinematic history reel style** (`cinematic/README.md`, Steve's request 23 Dec 2026, "we like a mix
+   up"): from Sun 3 Jan make about 3 of the 7 evening videos cinematic reels and the rest narrated story videos. Report
+   which style does better in step 1.
    **AI story videos:** copy `week-2026-12-13/stories/` (stories.json, build.mjs, upload.mjs). 14 places not used in
    the last two weeks, 5–6 scenes each, every line from the place's page (legends said as legends). AI pictures:
    `gen2.py` (SD-Turbo, 2 per scene, ~30 s each on this machine), pick the better of each pair in `picks.json`, then

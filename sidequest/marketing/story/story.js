@@ -1,6 +1,8 @@
 // Renders a story video (9:16, 30 fps, with a soft music bed made here, no licensing needed).
 // Run: NODE_PATH=$(npm root -g) node story.js <story.json> <out.mp4>
-// story.json: { headline, ai: true|false, endH, voice?, endVo?, hook?, endQ?, endF?, scenes: [{ img, line, pan?, say? }] }  (paths relative to story.json)
+// story.json: { headline, ai: true|false, endH, voice?, endVo?, hook?, endQ?, endF?, style?, title?, subtitle?, scenes: [{ img, line, pan?, say? }] }  (paths relative to story.json)
+// style "cinematic": natural colour, very slow movement, a big carved-look title (title, or headline) with an optional
+// subtitle line, one calm subtitle per scene and no word-by-word captions. Leave voice out for music only.
 // hook: a short first line shown big and spoken in the first 2-3 seconds. endQ: a question for the end card (to get comments), endF: the follow line.
 // voice: a Piper voice model (.onnx), or a number from voices.json ("voice": 3) to use that voice, so videos can
 // sound like different people. With a number, the credit line to put in the post caption is printed at the end.

@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep } from './web-api.js';
+import { SOC_TT, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -1771,3 +1771,108 @@ test('the payment log is readable by the main admin only (it vanished from the a
   assert.equal(allowed('payev/evt_1', 'read', staff), false);
 });
 
+
+test('PDF place import: only staff can upload a PDF, it stays private, and pieces join back together', async () => {
+  const { env, call, signIn } = setup();
+  const boss = await signIn('boss@example.org'), member = await signIn('m@example.org');
+  const pdf = new TextEncoder().encode('%PDF-1.4 first piece ');
+  const h = { 'content-type': 'application/pdf' };
+  assert.equal((await call('POST', '/api/file', { body: pdf, cookie: member, headers: h })).status, 415, 'members can\'t upload PDFs');
+  assert.equal((await call('POST', '/api/file', { body: new TextEncoder().encode('<html>not a pdf'), cookie: boss, headers: h })).status, 415, 'only real PDFs');
+  const up = await call('POST', '/api/file', { body: pdf, cookie: boss, headers: h });
+  assert.equal(up.status, 200);
+  const two = await call('POST', '/api/file', { body: new TextEncoder().encode('second piece'), cookie: boss, headers: { ...h, 'x-part': '1', 'x-file-id': up.j.id } });
+  assert.equal(two.status, 200);
+  assert.equal((await call('GET', up.j.url)).status, 404, 'not public');
+  assert.equal((await call('GET', up.j.url, { cookie: member })).status, 404, 'not for members');
+  const got = await call('GET', up.j.url, { cookie: boss });
+  assert.equal(got.status, 200);
+  assert.equal(got.r.headers.get('cache-control'), 'private, no-store');
+  // the job record: staff only
+  // CSV and Excel files are accepted too, but only if they look like one
+  const csv = await call('POST', '/api/file', { body: new TextEncoder().encode('Name,Town\nHaigh Hall,Wigan\n'), cookie: boss, headers: { 'content-type': 'text/csv' } });
+  assert.equal(csv.status, 200);
+  assert.equal((await call('GET', csv.j.url)).status, 404, 'CSV is private too');
+  const XL = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  assert.equal((await call('POST', '/api/file', { body: new Uint8Array([0x50, 0x4b, 3, 4, 20, 0]), cookie: boss, headers: { 'content-type': XL } })).status, 200);
+  assert.equal((await call('POST', '/api/file', { body: new TextEncoder().encode('not a zip'), cookie: boss, headers: { 'content-type': XL } })).status, 415);
+  assert.equal((await call('POST', '/api/file', { body: new Uint8Array([65, 0, 66]), cookie: boss, headers: { 'content-type': 'text/csv' } })).status, 415, 'binary is not a CSV');
+  assert.equal((await call('POST', '/api/file', { body: new TextEncoder().encode('a,b'), cookie: member, headers: { 'content-type': 'text/csv' } })).status, 415, 'members can\'t upload CSVs');
+  assert.equal(allowed('pdfimp/pabc123', 'read', { id: 'm1' }), false);
+  assert.equal(allowed('pdfimp/pabc123', 'write', { id: 'm1' }), false);
+  assert.equal(allowed('pdfimp/pabc123', 'write', { id: 's1', admin: true }), true);
+  void env;
+});
+
+test('an approved place with an AI picture keeps its AI label and never becomes a feed photo', async () => {
+  const { env, call, signIn } = setup();
+  const boss = await signIn('boss@example.org');
+  const id = 'aipdftest1234';
+  await env.DB.prepare("INSERT INTO docs(path,coll,data,t,del,by_user) VALUES(?1,'aisub',?2,1,0,'pdf-import')").bind('aisub/' + id, JSON.stringify({ status: 'pending', source: 'pdf', aiPic: true, title: 'Test hall', place: 'Test hall', text: 'A hall.', summary: 'A hall.', photos: [{ url: '/api/file/fabcdefghij12', name: 'p.jpg', caption: 'This is an AI generated picture - add your own' }], t: 1 })).run();
+  const r = await call('POST', '/api/ai-submissions/decide', { body: { id, ok: true, lat: 53.5, lng: -2.6 }, cookie: boss });
+  assert.equal(r.status, 200);
+  const docs = (await call('GET', '/api/sync', { cookie: boss })).j.docs;
+  const poi = docs.find(d => d.p === 'pois/' + id).d;
+  assert.equal(poi.imgAi, true);
+  assert.equal(poi.by, 'Magpye Map');
+  assert.ok(!docs.some(d => d.p === 'posts/' + id), 'no feed photo from an AI picture');
+});
+
+test('the place list for AI helpers shows public places only, as plain text anyone can read', async () => {
+  const { env } = setup();
+  globalThis.MAGPYE_PLACES = [['Wigan Pier Basin', 'wigan-pier-basin', 53.5426, -2.6418, 'Quest site']];
+  const add = (p, d) => env.DB.prepare("INSERT INTO docs(path,coll,data,t,del,by_user) VALUES(?1,?2,?3,1,0,'x')").bind(p, p.split('/')[0], JSON.stringify(d)).run();
+  await add('pois/ok1', { name: 'New Hall | Ince', cat: 'heritage', lat: 53.53, lng: -2.61 });
+  await add('pois/hid1', { name: 'Secret bunker', cat: 'heritage', lat: 53.5, lng: -2.6, hidden: true });
+  await add('aisub/aiwaiting123', { status: 'pending', title: 'Waiting place', lat: 53.4, lng: -2.5 });
+  const r = await handleApi(new Request(ORIGIN + '/api/places.txt'), env);
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get('content-type'), /text\/plain/);
+  const t = await r.text();
+  assert.match(t, /Wigan Pier Basin \| Quest site \| 53\.54260, -2\.64180 \| https:\/\/themagpyemap\.co\.uk\/places\/wigan-pier-basin\//);
+  assert.match(t, /New Hall Ince \| heritage/, 'a | in a name can\'t break the columns');
+  assert.ok(!/Secret bunker/.test(t), 'hidden places stay hidden');
+  assert.ok(!/Waiting place/.test(t), 'nothing waiting for review');
+  const j = await (await handleApi(new Request(ORIGIN + '/api/places.txt?format=json'), env)).json();
+  assert.equal(j.count, 2);
+  delete globalThis.MAGPYE_PLACES;
+});
+
+test('TikTok gets only videos ticked for it, only on The Cross Network account, as a draft labelled AI-made', async () => {
+  const { env, call, signIn } = setup();
+  const boss = await signIn('boss@example.org');
+  const calls = []; let who = SOC_TT;
+  globalThis.fetch = async (u, o = {}) => {
+    u = String(u);
+    if (u.startsWith('https://s3.example/')) { calls.push({ slug: 'PUT', bytes: o.body.length }); return new Response('', { status: 200 }); }
+    if (u.endsWith('/files/upload/request')) { calls.push({ slug: 'UPREQ', a: JSON.parse(o.body) }); return new Response(JSON.stringify({ key: 'k/1', new_presigned_url: 'https://s3.example/put' }), { status: 200 }); }
+    const slug = u.split('/').pop(), a = JSON.parse(o.body || '{}').arguments;
+    calls.push({ slug, a });
+    if (slug === 'TIKTOK_GET_USER_STATS') return new Response(JSON.stringify({ successful: true, data: { username: who } }), { status: 200 });
+    if (slug === 'TIKTOK_UPLOAD_VIDEO') return new Response(JSON.stringify({ successful: true, data: { publish_id: 'v_inbox_1' } }), { status: 200 });
+    return new Response(JSON.stringify({ successful: true, data: { response_data: { id: 'x_1' } } }), { status: 200 });
+  };
+  env.COMPOSIO_API_KEY = 'ak_test';
+  await env.DB.prepare('INSERT INTO files(id,owner,type,data,created_at) VALUES (?1,?2,?3,?4,?5)').bind('fvid0000001', 'staff', 'video/mp4', new Uint8Array([1, 2, 3, 4]), Date.now()).run();
+  const F = 'https://themagpyemap.co.uk/api/file/', now = Date.now();
+  const put = (p, d) => call('PUT', '/api/doc', { cookie: boss, body: { p, d } });
+  const base = { week: '2026-W52', when: now - 60e3, kind: 'reel', title: 'X', ig: 'Caption #Wigan', fb: 'f', video: F + 'fvid0000001', cover: F + 'fimg01', ok: true };
+  await put('spost/old', { ...base, title: 'Not ticked (approved before TikTok)', on: { ig: false, fb: false } });
+  await put('spost/tt', { ...base, title: 'Ticked', on: { ig: false, fb: false, tt: true } });
+  await socialSweep(env, now + 61e3);
+  const up = calls.filter(c => c.slug === 'TIKTOK_UPLOAD_VIDEO');
+  assert.equal(up.length, 1, 'only the ticked video goes to TikTok');
+  assert.equal(up[0].a.publish, false, 'it lands in drafts, never posted straight out');
+  assert.equal(up[0].a.is_aigc, true, 'labelled as AI-made');
+  assert.equal(up[0].a.caption, 'Caption #Wigan');
+  assert.equal(calls.find(c => c.slug === 'PUT').bytes, 4, 'our own stored video is what gets sent');
+  const done = JSON.parse((await env.DB.prepare("SELECT data FROM docs WHERE path='spost/tt'").first()).data);
+  assert.equal(done.res.tt.st, 'done');
+  // a different TikTok account: nothing is sent
+  calls.length = 0; who = 'someone.else';
+  await put('spost/tt2', { ...base, title: 'Wrong account', when: now + 120e3, on: { ig: false, fb: false, tt: true } });
+  await socialSweep(env, now + 200e3 + 61e3);
+  assert.ok(calls.some(c => c.slug === 'TIKTOK_GET_USER_STATS'), 'the account was checked');
+  assert.equal(calls.filter(c => c.slug === 'TIKTOK_UPLOAD_VIDEO' || c.slug === 'PUT').length, 0, 'never sent to another account');
+  assert.equal(SOC_TT, 'the.cross.network');
+});

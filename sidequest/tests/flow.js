@@ -515,7 +515,7 @@ await as(true,'admin1');await go('whatson');await p.waitForTimeout(200);
  log('event-added',Object.keys(STORE).some(k=>k.startsWith('events/')&&STORE[k].title==='Mesnes Park picnic'&&STORE[k].area==='wigan'),'')}
 await as(false,'guest1');await go('whatson');await p.waitForTimeout(300);
 {const d=new Date(Date.now()+3*864e5),iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
- log('calendar-shows-count',(await p.textContent('[data-cday="'+iso+'"]')).includes('1')&&!(await p.textContent('#evList')).includes('Mesnes Park picnic'),'');
+ log('calendar-shows-count',(await p.textContent('.cd[data-cday="'+iso+'"]')).includes('1')&&!(await p.textContent('#evList')).includes('Mesnes Park picnic'),'');
  await p.click('.calG [data-cday="'+iso+'"]');await p.waitForTimeout(200);
  log('guest-sees-whatson',(await p.textContent('#evList')).includes('Mesnes Park picnic')&&(await p.textContent('#calDayH')).includes(String(d.getDate()))&&!(await p.isVisible('#evForm')),'')}
 await p.screenshot({path:D+'/46-whatson.png'});

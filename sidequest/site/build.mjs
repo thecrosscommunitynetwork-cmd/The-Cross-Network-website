@@ -639,6 +639,7 @@ ${NAME} is made by ${ORG}, a community interest company in Wigan, Greater Manche
 
 ## Pages
 - [Places to explore in Wigan](${SITE}/places/): every place on the map, with address, coordinates and story
+- [Every place as plain text](${SITE}/api/places.txt): name, type, coordinates and link for each public place, updated as places are added (also ?format=json)
 ${PLACES.map(p => `- [${p.name}](${SITE}/places/${slug(p)}/): ${p.about}`).join('\n')}
 - [Discovery collections](${SITE}/collections/): ${Object.keys(COLS).map(k => `[${COLS[k].n}](${SITE}/collections/${COL_SLUG[k]}/)`).join('; ')}
 - [Heritage sources](${SITE}/sources/): the official records and archives behind the map
