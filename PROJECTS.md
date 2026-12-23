@@ -15,6 +15,7 @@ Last updated: 14 December 2026
 - Money made simple (thecrossnetwork.co.uk/money, linked in the footer): interactive savings sliders, start-early race, inflation, money pots (bank, ISAs, Lifetime ISA, Junior ISA, SIPP) and shares, bonds and ETFs for young people. Live 19 Dec.
 
 ## Waiting on you
+- **Extra storage (23 Dec):** Steve will look at Cloudflare R2 himself (first 10 GB a month free). Nothing switched on until he does.
 - **Connect YouTube (23 Dec):** Admin → Social posts → 🔗 Connect a YouTube channel, once for OMG Exploring and once for The CIC Insider. Then I'll match OMG Exploring's videos to map places (Talgarth Asylum, Lancaster Ridge Lea, Crimble Hall, churches, Pagefield) and skip private homes.
 - **59 new archive stories waiting for you (22 Dec):** Admin → Review → 📜 Stories waiting for checking. Each has two sources (Wikipedia plus English Heritage, National Trust, councils, museums or the BBC) and a map pin. None has a photo yet: Wikimedia is blocking our machine for now, so photos come in a later run.
 - **VCFSE:** press **Publish** in Lovable to put the company number in the VCFSE footer (done 17 Dec, not yet published).
