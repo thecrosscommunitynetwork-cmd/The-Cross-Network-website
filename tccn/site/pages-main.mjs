@@ -57,7 +57,7 @@ ${btn('/contact?s=refer', 'Refer someone, or yourself')}</div></div></section>
 <ol class="tl">${[['4 Nov 2025', 'TCCN is founded as a Community Interest Company in Wigan.'], ['2026', 'TechMates digital drop-ins at Hindley Library, drone services, design & print, and our first journal stories.'], ['Jul 2026', 'Our community support dog at Haigh Hall’s Gates & Huts opening.'], ['Nov 2026', 'One year in, and building links with networks across Wigan and Bolton.'], ['Next', 'A home of our own, a mobile media van and a networking group with a soul.']].map(([d, t]) => `<li><b>${d}</b><p>${t}</p></li>`).join('')}</ol>
 <p class="more"><a href="/future">Read about our plans ${icon('arrow')}</a></p></div></section>
 ${ctaBand('Want to work with us?', 'A project, a partnership, or just an idea. We’d love to hear from you.')}`;
-  return { path: '/about', title: 'About Us', image: 'hero', desc: 'The Cross Community Network CIC is a Wigan social enterprise combining creative and technical services with community support, wellbeing and heritage work.', body, ld: [crumbs([['/about', 'About']])] };
+  return { path: '/about', title: 'About Us: a Wigan community CIC', image: 'hero', desc: 'The Cross Community Network CIC is a Wigan social enterprise combining creative and technical services with community support, wellbeing and heritage work.', body, ld: [crumbs([['/about', 'About']])] };
 }
 
 export function eventsPage(posts, faqs) {
@@ -179,7 +179,7 @@ export function contactPage() {
 <div class="ctas"><button class="btn" type="submit">${icon('arrow')} Send suggestion</button></div>
 <p class="form-err" role="alert" hidden></p><p class="form-ok" role="status" hidden>Thank you. Your suggestion has reached our team.</p></fieldset>
 </form></div></section>`;
-  return { path: '/contact', title: 'Contact Us', desc: 'Contact The Cross Community Network CIC in Wigan by WhatsApp or email about drone work, websites, media, print, courses or community projects.', body, ld: [crumbs([['/contact', 'Contact']])] };
+  return { path: '/contact', title: 'Contact Us: websites, drones, print', desc: 'Contact The Cross Community Network CIC in Wigan by WhatsApp or email about drone work, websites, media, print, courses or community projects.', body, ld: [crumbs([['/contact', 'Contact']])] };
 }
 
 export function questionsPage(groups) {
@@ -198,7 +198,7 @@ ${groups.map(g => `<section class="qgroup" data-qgroup="${g.id}"><h2 id="${g.id}
 export function journalIndex(posts) {
   const body = hero({ eyebrow: 'Journal', trail: [[null, 'Journal']], h1: 'Field notes from a Wigan CIC', lead: 'Stories from our drone work, community projects and what we’re learning along the way.' }) + `
 <section class="sec"><div class="wrap"><div class="posts big">${posts.map(postCard).join('')}</div><p class="more"><a href="/rss.xml">Follow by RSS ${icon('arrow')}</a></p></div></section>`;
-  return { path: '/journal', title: 'Journal', desc: 'Stories, guides and updates from The Cross Community Network CIC in Wigan.', body, ld: [crumbs([['/journal', 'Journal']])] };
+  return { path: '/journal', title: 'Journal: Wigan CIC news and guides', desc: 'Stories, guides and updates from The Cross Community Network CIC in Wigan.', body, ld: [crumbs([['/journal', 'Journal']])] };
 }
 
 export function journalPost(p, others) {

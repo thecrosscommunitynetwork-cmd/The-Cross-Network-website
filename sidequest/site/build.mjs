@@ -160,8 +160,15 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;padding
 footer a{display:inline-block;margin-right:14px;padding:8px 0}nav.crumbs a{display:inline-block;padding:8px 0}`;
 const LOGO = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#b3261e"/><path d="M14 6a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6z" fill="#fff"/><circle cx="14" cy="12" r="2.2" fill="#b3261e"/></svg>';
 
-function head({ title, desc: rawDesc, url, type = 'website', extra = '', geo = null, img = null }) {
-  const desc = fitDesc(rawDesc);
+// Google shows about 60-65 characters of a title: shorten the site name on long ones, or drop it
+function fitTitle(t) {
+  t = String(t); const suf = ' | ' + NAME;
+  if (t.length <= 65 || !t.endsWith(suf)) return t;
+  const base = t.slice(0, -suf.length);
+  return (base + ' | Magpye Map').length <= 65 ? base + ' | Magpye Map' : base;
+}
+function head({ title: rawTitle, desc: rawDesc, url, type = 'website', extra = '', geo = null, img = null }) {
+  const desc = fitDesc(rawDesc), title = fitTitle(rawTitle);
   const g = geo || { region: 'GB-WGN', name: 'Wigan', lat: 53.5451, lng: -2.6325 };
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -606,7 +613,7 @@ put('privacy/index.html', page({
   crumbs: [['Privacy', '/privacy/']], body: `<h1>Privacy policy</h1>${md(DEF.privacy)}`,
 }));
 put('about/index.html', page({
-  title: `About | ${NAME}`, url: '/about/', desc: `${NAME} is made by ${ORG} to turn Wigan’s overlooked places into destinations.`,
+  title: `About the free Wigan heritage map | ${NAME}`, url: '/about/', desc: `${NAME} is made by ${ORG} to turn Wigan’s overlooked places into destinations.`,
   crumbs: [['About', '/about/']], body: `<h1>About ${NAME}</h1>${md(DEF.about)}`, ld: [orgLd],
 }));
 put('404.html', page({ title: `Page not found | ${NAME}`, url: '/404', desc: 'This page could not be found.', body: '<h1>Page not found</h1><p>That page isn’t here. <a href="/">Open the map</a> or browse <a href="/places/">places in Wigan</a>.</p>' }).replace('index, follow', 'noindex'));

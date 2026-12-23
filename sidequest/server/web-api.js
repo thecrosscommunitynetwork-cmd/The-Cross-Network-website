@@ -36,7 +36,8 @@ const RULES = {
   rstat: ['view', 'admin'], prof: ['owner', 'owner'], 'prof/{self}': ['interact', 'interact'],
   mem: ['admin', 'admin'], 'mem/{self}': ['interact', 'interact'],
   passes: ['view', 'admin'], pown: ['admin', 'admin'], 'pown/{self}': ['interact', 'admin'],
-  rcpt: ['admin', 'admin'], 'rcpt/{self}': ['interact', 'admin'], // payment codes: written only by the Stripe webhook, members read their own payev: ['owner', 'owner'],
+  rcpt: ['admin', 'admin'], 'rcpt/{self}': ['interact', 'admin'], // payment codes: written only by the Stripe webhook, members read their own
+  payev: ['owner', 'owner'], // Stripe payment log: main admin only
   // news feed: a 16+ zone. People post and comment through /api/news/*, which checks age, author and limits.
   // Posts from members who aren't trusted yet wait in newsq/<member> until an admin approves them.
   news: ['adult', 'admin'], ncom: ['adult', 'admin'], newsq: ['admin', 'admin'], 'newsq/{self}': ['interact', 'admin'],
@@ -2193,6 +2194,7 @@ export function secSelfCheck(env) {
   const checks = [
     { name: 'Private member data is staff-only', ok: adminOnly.every(k => RULES[k] && ['admin', 'owner'].includes(RULES[k][0])) },
     { name: 'Profiles are only visible to the member', ok: RULES.prof && RULES.prof[0] === 'owner' },
+    { name: 'Stripe event log is main-admin only', ok: !!RULES.payev && RULES.payev[0] === 'owner' && RULES.payev[1] === 'owner' },
     { name: 'Main admin is set', ok: owners(env).length > 0 },
     { name: 'Sign-in email service is connected', ok: !!String(env.RESEND_API_KEY || '').trim() },
     { name: 'Payment messages are signature-checked', ok: !!String(env.STRIPE_WEBHOOK_SECRET || '').trim() },

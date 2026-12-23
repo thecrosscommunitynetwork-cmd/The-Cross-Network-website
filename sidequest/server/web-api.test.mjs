@@ -1761,3 +1761,13 @@ test('The Magpye Map Facebook page gets only posts ticked for it, and nothing el
   assert.deepEqual(pages, [SOC_FBM], 'only the ticked post goes to The Magpye Map page');
   assert.equal(SOC_FBM, '1195424350512418');
 });
+
+test('the payment log is readable by the main admin only (it vanished from the admin panel once when a comment swallowed its rule)', () => {
+  const owner = { id: 'o1', admin: true, owner: true }, staff = { id: 's1', admin: true }, member = { id: 'm1' };
+  assert.equal(allowed('payev/evt_1', 'read', owner), true);
+  assert.equal(allowed('payev/evt_1', 'read', member), false);
+  assert.equal(allowed('payev/evt_1', 'write', member), false);
+  assert.equal(allowed('payev/evt_1', 'read', null), false);
+  assert.equal(allowed('payev/evt_1', 'read', staff), false);
+});
+
