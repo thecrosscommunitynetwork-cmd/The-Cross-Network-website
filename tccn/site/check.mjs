@@ -168,7 +168,7 @@ await pg.keyboard.press('Escape'); ok(!(await pg.isVisible('dialog.lb')), 'Escap
 
 await pg.goto(base + '/design-print');
 await pg.click('[data-filter="Totes"]');
-ok((await pg.$$('.g-it:not([hidden])')).length === 6, 'portfolio filter shows the 6 tote photos');
+ok((await pg.$$('.g-it:not([hidden])')).length === 7, 'portfolio filter shows the 7 tote photos');
 
 await pg.goto(base + '/contact?s=print');
 ok(await pg.isChecked('input[value=print]'), 'contact form picks the topic from the link');

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 // Tests for the website API: email sign-in, sessions, access rules, sync and uploads.
 // Run: node --test sidequest/server/web-api.test.mjs
 import test from 'node:test';
@@ -1878,6 +1879,8 @@ test('YouTube: map videos go only to OMG Exploring, TCCN videos only to The CIC 
   globalThis.fetch = async (u, o = {}) => {
     u = String(u);
     if (u.includes('/connected_accounts?')) return new Response(JSON.stringify({ items: accounts }), { status: 200 });
+    if (u.endsWith('/files/upload/request')) { const a = JSON.parse(o.body); calls.push({ slug: 'UPREQ', a }); return new Response(JSON.stringify({ key: 'k/' + a.md5, new_presigned_url: 'https://s3.example/put' }), { status: 200 }); }
+    if (u === 'https://s3.example/put') { calls.push({ slug: 'PUT' }); return new Response('', { status: 200 }); }
     const slug = u.split('/').pop(), b = JSON.parse(o.body || '{}');
     calls.push({ slug, acct: b.connected_account_id, a: b.arguments });
     if (slug === 'YOUTUBE_GET_CHANNEL_STATISTICS') { const [id, title] = CH[b.connected_account_id]; return new Response(JSON.stringify({ successful: true, data: { items: [{ id, snippet: { title } }] } }), { status: 200 }); }
@@ -1888,6 +1891,7 @@ test('YouTube: map videos go only to OMG Exploring, TCCN videos only to The CIC 
   const F = 'https://themagpyemap.co.uk/api/file/', now = Date.now();
   const put = (p, d) => call('PUT', '/api/doc', { cookie: boss, body: { p, d } });
   const get = async p => JSON.parse((await env.DB.prepare('SELECT data FROM docs WHERE path=?1').bind(p).first()).data);
+  for (const [id, b] of [['fvid0000001', [1, 2, 3, 4]], ['fvidomg00001', [5, 6, 7]]]) await env.DB.prepare('INSERT INTO files(id,owner,type,data,created_at) VALUES (?1,?2,?3,?4,?5)').bind(id, 'social', 'video/mp4', new Uint8Array(b), Date.now()).run();
   const base = { week: '2026-W52', when: now - 60e3, kind: 'reel', title: 'X', ig: 'Caption #Wigan', fb: 'f', video: F + 'fvid0000001', cover: F + 'fimg01', ok: true, on: { ig: false, fb: false } };
   // nothing connected: YouTube isn't tried at all, so nothing lands in the Failed box
   assert.deepEqual(await ytChannels(env, now, true), {});
@@ -1906,9 +1910,12 @@ test('YouTube: map videos go only to OMG Exploring, TCCN videos only to The CIC 
   const up = calls.filter(c => c.slug === 'YOUTUBE_UPLOAD_VIDEO');
   assert.deepEqual(up.map(c => c.a.title.split(' #')[0] + '>' + c.acct).sort(), ['Map video>a1', 'TCCN advert>a2'], 'only the story video with its OMG copy, and the TCCN advert');
   const omg = up.find(c => c.acct === 'a1');
-  assert.equal(omg.a.videoFilePath, F + 'fvidomg00001', 'OMG Exploring gets the copy with the ending card');
+  // YouTube needs the file itself, not a link: our stored copy is uploaded first and its key passed on
+  const key = b => 'k/' + createHash('md5').update(Buffer.from(b)).digest('hex');
+  assert.deepEqual(omg.a.videoFilePath, { name: 'magpye-map.mp4', mimetype: 'video/mp4', s3key: key([5, 6, 7]) }, 'OMG Exploring gets the copy with the ending card');
   assert.match(omg.a.description, /OMG Exploring is affiliated with The Magpye Map/);
-  assert.equal(up.find(c => c.acct === 'a2').a.videoFilePath, F + 'fvid0000001');
+  assert.equal(up.find(c => c.acct === 'a2').a.videoFilePath.s3key, key([1, 2, 3, 4]));
+  assert.ok(calls.filter(c => c.slug === 'UPREQ').every(c => c.a.toolkit_slug === 'youtube' && c.a.tool_slug === 'YOUTUBE_UPLOAD_VIDEO'));
   assert.equal((await get('spost/textreel')).res?.yt, undefined);
   assert.ok(!up.some(c => c.acct === 'a3'), 'never the other channel');
   assert.equal((await get('spost/mm')).res.yt.ch, 'OMG Exploring');
@@ -2017,4 +2024,41 @@ test('discoveries wait hidden until staff approve their day, then show on the ma
   assert.ok(txt.includes('Old Barrow | Discovery: barrow |'));
   assert.ok(txt.includes('Other Day | Discovery: barrow (waiting) |'), 'waiting ones too, so they are not found twice');
   assert.ok(txt.includes('Stone Circle | Discovery: legend-stone'), 'the | in a name is cleaned');
+});
+
+// ---------- email list: double opt-in from the map, TheCrossNetwork site and plain forms ----------
+test('email list: confirm by email, unsubscribe link, robots and bad lists refused', async () => {
+  const { env, mail, call } = setup();
+  mail.length = 0;
+  const j = (body, h = {}) => call('POST', '/api/list/join', { body, headers: { 'x-magpye': '', ...h } });
+  assert.equal((await j({ email: 'bad', lists: ['mm'] })).status, 400);
+  assert.equal((await j({ email: 'sam@example.org', lists: ['nonsense'] })).status, 400, 'must choose a real list');
+  const bot = await j({ email: 'bot@example.org', lists: ['mm'], web: 'http://spam' });
+  assert.equal(bot.status, 200); assert.equal(mail.length, 0, 'robots get no email');
+  const r = await j({ email: 'Sam@Example.org', first: 'Sam', lists: ['mm', 'tc'], src: 'map' });
+  assert.equal(r.status, 200); assert.equal(mail.length, 1);
+  assert.deepEqual(mail[0].to, ['sam@example.org']);
+  const yes = /https:\/\/[^\s]+\/api\/list\/confirm\?i=[^\s&]+&k=[^\s]+/.exec(mail[0].text)[0], stop = /https:\/\/[^\s]+\/api\/list\/stop\?i=[^\s&]+&k=[^\s]+/.exec(mail[0].text)[0];
+  const rows = async () => (await env.DB.prepare("SELECT data FROM docs WHERE coll='nl'").all()).results.map(x => JSON.parse(x.data));
+  assert.equal((await rows())[0].st, 'wait', 'not on the list until confirmed');
+  assert.equal((await rows())[0].kh.length > 10 && !(await rows())[0].tok, true, 'only a hash of the link is kept');
+  const bad = await handleApi(new Request(yes.replace(/k=[^&]+$/, 'k=wrong')), env);
+  assert.equal(bad.status, 400);
+  const ok = await handleApi(new Request(yes), env);
+  assert.equal(ok.status, 200); assert.match(await ok.text(), /on the list/);
+  assert.equal((await rows())[0].st, 'on');
+  mail.length = 0;
+  assert.equal((await j({ email: 'sam@example.org', lists: ['tc'] })).status, 200);
+  assert.equal(mail.length, 0, 'already on the list: no second confirm email');
+  const off = await handleApi(new Request(stop), env);
+  assert.equal(off.status, 200); assert.equal((await rows())[0].st, 'off');
+  // a plain HTML form (no scripts) gets a page back
+  const fd = new FormData(); fd.append('email', 'pat@example.org'); fd.append('lists', 'tc'); fd.append('src', 'tccn-footer');
+  const page = await handleApi(new Request(ORIGIN + '/api/list/join', { method: 'POST', body: fd }), env);
+  assert.equal(page.status, 200); assert.match(page.headers.get('content-type'), /text\/html/); assert.match(await page.text(), /thecrossnetwork\.co\.uk/);
+  // TheCrossNetwork site may send it from its own pages
+  const pre = await call('OPTIONS', '/api/list/join', { headers: { origin: 'https://thecrossnetwork.co.uk', 'access-control-request-method': 'POST' } });
+  assert.equal(pre.status, 204);
+  assert.equal(allowed('nl/x', 'read', { id: 'm1' }), false, 'members never see the list');
+  assert.equal(allowed('nl/x', 'read', { id: 'a1', admin: true }), true);
 });

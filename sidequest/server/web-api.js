@@ -21,6 +21,8 @@ const RULES = {
   // Stories for a place (Steve, 23 Dec 2026): any number per place, shown one under another. Staff add them straight
   // away; members send theirs through their inbox for checking, and staff copy approved ones here.
   pstory: ['view', 'admin'],
+  // Email list (23 Dec 2026): sign-ups from the map and TheCrossNetwork site, staff only (written by /api/list/* only)
+  nl: ['admin', 'admin'],
   board: ['view', 'owner'], 'board/{self}': ['view', 'interact'],
   pq: ['admin', 'admin'], 'pq/{self}': ['interact', 'interact'], pubp: ['view', 'admin'],
   xplus: ['admin', 'admin'], 'xplus/{self}': ['interact', 'admin'], xp: ['owner', 'owner'], 'xp/{self}': ['interact', 'interact'], xpset: ['view', 'admin'], // Magpye Explorer early access, members' own lists, gem of the week
@@ -1177,6 +1179,58 @@ async function tccnReviews(req, env) {
 const TJ_INTERESTS = ['heritage', 'business', 'community', 'media', 'roots', 'volunteering'];
 const tccnCors = req => { const o = req.headers.get('origin') || ''; return TCCN_ORIGIN.test(o) ? { 'access-control-allow-origin': o, vary: 'Origin' } : null; };
 const cleanName = v => str(v, 60).replace(/[^\p{L}\p{M}' .-]/gu, '').replace(/\s+/g, ' ').trim();
+// ---------- Email list (Steve, 23 Dec 2026): sign-ups from the Magpye Map and TheCrossNetwork site ----------
+// Double opt-in: the address waits in nl/<hash> until the person taps the link we email them, and every email has a
+// one-tap unsubscribe link. Plain HTML forms post here too (pages without scripts), and get a short page back.
+export const NL_LISTS = { mm: 'The Magpye Map: new places and stories', tc: 'The Cross Network: community news and offers' };
+const NL_SITES = { mm: 'https://themagpyemap.co.uk/', tc: 'https://thecrossnetwork.co.uk/' };
+function nlPage(msg, list, st = 200) {
+  const back = NL_SITES[list] || NL_SITES.mm, name = list === 'tc' ? 'The Cross Network' : 'The Magpye Map';
+  return new Response(`<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${name}</title><body style="font-family:Arial,sans-serif;font-size:18px;line-height:1.5;max-width:560px;margin:40px auto;padding:0 18px;color:#14181a"><h1 style="font-size:26px">📬 ${name}</h1><p>${msg}</p><p><a href="${back}" style="display:inline-block;background:#b3261e;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:bold">Back to ${name}</a></p></body></html>`, { status: st, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+}
+async function nlJoin(req, env) {
+  const ct = req.headers.get('content-type') || '', form = !/application\/json/.test(ct), cors = tccnCors(req) || {};
+  let b = {};
+  if (form) { const f = await req.formData().catch(() => null); if (f) b = { email: f.get('email'), first: f.get('first'), lists: f.getAll('lists'), src: f.get('src'), web: f.get('web') }; }
+  else b = await req.json().catch(() => ({}));
+  const lists = (Array.isArray(b.lists) ? b.lists : [b.lists]).map(String).filter(x => NL_LISTS[x]).filter((x, i, a) => a.indexOf(x) === i);
+  const home = lists[0] === 'tc' && lists.length === 1 ? 'tc' : 'mm';
+  const out = (st, msg, ok = false) => form ? nlPage(msg, home, st) : json(ok ? { ok: true, msg } : { ok: false, error: msg }, st, cors);
+  if (b.web) return out(200, 'Thanks! Please check your email.', true); // a hidden field only robots fill in
+  const email = String(b.email || '').trim().toLowerCase(), first = cleanName(b.first), src = str(b.src, 20).replace(/[^a-z-]/g, '') || 'web';
+  if (!EMAIL_RE.test(email) || email.length > 200) return out(400, 'Please add a valid email address.');
+  if (!lists.length) return out(400, 'Please choose what you’d like to hear about.');
+  if (scanEmail(email)) { await emailGate(env, email, 'email list'); return out(400, 'We can’t accept that email address. Please use your normal personal or work email.'); }
+  const ip = await sha(req.headers.get('cf-connecting-ip') || 'local');
+  if (!await limit(env.DB, 'nl:e:' + email, 3, 3600e3) || !await limit(env.DB, 'nl:ip:' + ip, 20, 3600e3)) return out(429, 'Too many tries. Please wait an hour and try again.');
+  const id = await sha('nl:' + email), old = await readDoc(env, 'nl/' + id);
+  if (old && old.st === 'on') {
+    const merged = [...new Set([...(old.lists || []), ...lists])];
+    await putDoc(env, 'nl/' + id, JSON.stringify({ ...old, lists: merged, first: old.first || first, t: Date.now() }), false, 'list');
+    return out(200, 'You’re already on our email list. We’ve added your choices. Thank you!', true);
+  }
+  const tok = rand(24), now = Date.now();
+  await putDoc(env, 'nl/' + id, JSON.stringify({ email, first, lists, src, st: 'wait', kh: await sha(tok), joined: now, t: now }), false, 'list');
+  const base = (env.SITE_URL || 'https://themagpyemap.co.uk').replace(/\/$/, ''), yes = `${base}/api/list/confirm?i=${id}&k=${tok}`, stop = `${base}/api/list/stop?i=${id}&k=${tok}`;
+  const what = lists.map(l => '• ' + NL_LISTS[l]).join('\n'), hi = first ? 'Hello ' + first + ',' : 'Hello,';
+  const text = [hi, '', 'Please tap this link to confirm you’d like our emails:', yes, '', 'You asked for:', what, '', 'If you didn’t ask for this, ignore this email and you won’t hear from us.', 'To be removed at any time: ' + stop, '', 'The Cross Community Network CIC (company number 16834292)', 'info@thecrossnetwork.co.uk'].join('\n');
+  const html = `<div style="font-family:Arial,sans-serif;font-size:16px;color:#14181a;line-height:1.5"><p>${escHtml(hi)}</p><p>Please confirm you’d like our emails:</p><p><a href="${yes}" style="display:inline-block;background:#b3261e;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:bold">Yes, sign me up</a></p><p>You asked for:</p><ul>${lists.map(l => '<li>' + escHtml(NL_LISTS[l]) + '</li>').join('')}</ul><p style="color:#666">If you didn’t ask for this, ignore this email and you won’t hear from us. <a href="${stop}">Remove me</a>.</p><p style="color:#666">The Cross Community Network CIC (company number 16834292)</p></div>`;
+  const from = home === 'tc' ? tccnFrom(env) : (env.MAIL_FROM || 'The Magpye Map <signin@themagpyemap.co.uk>');
+  const ok = await sendFrom(env, from, email, 'Please confirm: ' + (home === 'tc' ? 'The Cross Network' : 'The Magpye Map') + ' emails', text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk');
+  return ok ? out(200, 'Nearly done! We’ve sent you an email. Tap the link in it to confirm (check your junk folder too).', true) : out(502, 'We couldn’t send the email just now. Please try again in a few minutes.');
+}
+async function nlLink(env, url, on) {
+  const id = str(url.searchParams.get('i'), 60), k = str(url.searchParams.get('k'), 60), d = id ? await readDoc(env, 'nl/' + id) : null;
+  if (!d || !k || await sha(k) !== d.kh) return nlPage('That link didn’t work. If you copied it, please make sure you copied all of it.', 'mm', 400);
+  const home = (d.lists || []).length === 1 && d.lists[0] === 'tc' ? 'tc' : 'mm';
+  if (on) {
+    if (d.st !== 'on') await putDoc(env, 'nl/' + id, JSON.stringify({ ...d, st: 'on', on: Date.now(), t: Date.now() }), false, 'list');
+    return nlPage('You’re on the list. Thank you' + (d.first ? ', ' + escHtml(d.first) : '') + '! Every email we send has a link to stop them at any time.', home);
+  }
+  await putDoc(env, 'nl/' + id, JSON.stringify({ ...d, st: 'off', off: Date.now(), t: Date.now() }), false, 'list');
+  return nlPage('Done. You won’t get any more emails from us. Sorry to see you go.', home);
+}
+
 async function tccnJoin(req, env, cors) {
   const b = await req.json().catch(() => ({})), email = String(b.email || '').trim().toLowerCase(), first = cleanName(b.first), last = cleanName(b.last);
   const out = (st, e) => json({ ok: false, error: e }, st, cors);
@@ -2147,7 +2201,8 @@ async function socYt(env, s, r) {
   const y = s.yt || {}, tags = (y.tags && y.tags.length ? y.tags : String(s.ig || '').match(/#[A-Za-z0-9_]+/g) || []).map(t => String(t).replace('#', '')).slice(0, 15);
   const title = (String(y.title || s.title || 'The Magpye Map').slice(0, 90) + ' #Shorts').slice(0, 100);
   const desc = (String(y.desc || s.fb || s.ig || '').slice(0, 4700) + (tc ? '' : '\n\nOMG Exploring is affiliated with The Magpye Map: https://themagpyemap.co.uk')).slice(0, 4900);
-  const d = await composio(env, 'YOUTUBE_UPLOAD_VIDEO', { title, description: desc, tags, categoryId: '27', privacyStatus: 'public', videoFilePath: tc ? s.video : s.ytVideo }, ch.acct);
+  const key = await cxVideoFile(env, tc ? s.video : s.ytVideo, 'youtube', 'YOUTUBE_UPLOAD_VIDEO', 'YouTube');
+  const d = await composio(env, 'YOUTUBE_UPLOAD_VIDEO', { title, description: desc, tags, categoryId: '27', privacyStatus: 'public', videoFilePath: { name: 'magpye-map.mp4', mimetype: 'video/mp4', s3key: key } }, ch.acct);
   const id = socId(d) || String(d?.response_data?.videoId || d?.videoId || '');
   if (!id) throw new Error('YouTube didn’t publish it.');
   return { ...r, st: 'done', id, link: 'https://www.youtube.com/shorts/' + id, ch: ch.title };
@@ -2169,19 +2224,24 @@ async function md5Hex(buf) {
   let d; try { d = await crypto.subtle.digest('MD5', buf); } catch (e) { d = (await import('node:crypto')).createHash('md5').update(buf).digest(); }
   return Array.from(new Uint8Array(d), b => b.toString(16).padStart(2, '0')).join('');
 }
+// Apps like TikTok and YouTube need the video file itself, not a link: put our stored copy into Composio's file store first.
+async function cxVideoFile(env, url, toolkit, tool, app) {
+  const buf = await ownVideo(env, url);
+  const up = await cxApi(env, '/files/upload/request', { toolkit_slug: toolkit, tool_slug: tool, filename: 'magpye-map.mp4', mimetype: 'video/mp4', md5: await md5Hex(buf) });
+  const put = String(up.new_presigned_url || up.newPresignedUrl || '');
+  if (!up.key || !/^https:\/\//.test(put)) throw new Error('Couldn’t get the video ready for ' + app + '.');
+  const pr = await fetch(put, { method: 'PUT', headers: { 'content-type': 'video/mp4' }, body: buf });
+  if (!pr.ok) throw new Error('Couldn’t send the video to ' + app + ' (' + pr.status + ').');
+  return up.key;
+}
 async function socTt(env, s, r) {
   // never post to any TikTok account but The Cross Network's
   const who = JSON.stringify(await composio(env, 'TIKTOK_GET_USER_STATS', {}).catch(() => ({}))).toLowerCase();
   if (!who.includes('"' + SOC_TT + '"') && !who.includes('@' + SOC_TT)) throw new Error('TikTok isn’t connected to ' + SOC_TT + ', so nothing was sent.');
-  const buf = await ownVideo(env, s.video);
-  const up = await cxApi(env, '/files/upload/request', { toolkit_slug: 'tiktok', tool_slug: 'TIKTOK_UPLOAD_VIDEO', filename: 'magpye-map.mp4', mimetype: 'video/mp4', md5: await md5Hex(buf) });
-  const put = String(up.new_presigned_url || up.newPresignedUrl || '');
-  if (!up.key || !/^https:\/\//.test(put)) throw new Error('Couldn’t get the video ready for TikTok.');
-  const pr = await fetch(put, { method: 'PUT', headers: { 'content-type': 'video/mp4' }, body: buf });
-  if (!pr.ok) throw new Error('Couldn’t send the video to TikTok (' + pr.status + ').');
+  const key = await cxVideoFile(env, s.video, 'tiktok', 'TIKTOK_UPLOAD_VIDEO', 'TikTok');
   const caption = String(s.tt || s.ig || s.fb || '').slice(0, 2200);
   // is_aigc labels it as AI-made in TikTok: our videos use AI pictures and voices, so it's on unless the post says otherwise
-  const d = await composio(env, 'TIKTOK_UPLOAD_VIDEO', { file_to_upload: { name: 'magpye-map.mp4', mimetype: 'video/mp4', s3key: up.key }, caption, is_aigc: s.aiMade !== false, publish: false });
+  const d = await composio(env, 'TIKTOK_UPLOAD_VIDEO', { file_to_upload: { name: 'magpye-map.mp4', mimetype: 'video/mp4', s3key: key }, caption, is_aigc: s.aiMade !== false, publish: false });
   const id = String(d.publish_id || d.data?.publish_id || d.response_data?.publish_id || '');
   if (!id) throw new Error('TikTok didn’t take the video.');
   return { ...r, st: 'done', id, link: 'https://www.tiktok.com/@' + SOC_TT, note: 'In your TikTok drafts: open TikTok and tap Post.' };
@@ -2481,6 +2541,12 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'GET' && p.startsWith('/api/photos/')) { let id = ''; try { id = decodeURIComponent(p.slice(12)); } catch { id = ''; } return placePhotos(env, id); }
     if (method === 'POST' && p === '/api/stripe/webhook') return stripeWebhook(req, env);
     if (method === 'POST' && p === '/api/social/tick') return socialTick(req, env, ctx);
+    if (p === '/api/list/join') {
+      if (method === 'OPTIONS') { const c = tccnCors(req); return c ? new Response(null, { status: 204, headers: { ...c, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' } }) : fail(403, 'Request refused.'); }
+      if (method === 'POST') return nlJoin(req, env);
+    }
+    if (method === 'GET' && p === '/api/list/confirm') return nlLink(env, url, true);
+    if (method === 'GET' && p === '/api/list/stop') return nlLink(env, url, false);
     if (p === '/api/tccn/join' || p === '/api/tccn/verify' || p === '/api/tccn/signin' || p === '/api/tccn/signin/check') {
       const cors = tccnCors(req);
       if (!cors) return fail(403, 'Request refused.');

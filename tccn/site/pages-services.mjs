@@ -179,6 +179,9 @@ const PORTFOLIO = [
   ['c-ste-print-workshop', 'C Ste community handyman workwear printed in Wigan', 'Workwear'],
   ['c-ste-handyman-print', 'C Ste community handyman print', 'Workwear'],
   ['snakes-lions', 'The Snakes and The Lions design', 'Design'],
+  ['tote-made-little', 'White tote bag printed in full colour with an acorn and oak leaves and “Made Little: Create. Connect. Grow.”', 'Totes'],
+  ['polished-to-perfection', '“Polished to Perfection” cleaning company logo printed in white on black workwear', 'Workwear'],
+  ['polo-my-daddy-my-hero', 'Black polo shirt with a personalised “My Daddy My Hero” portrait print on the back', 'Clothing'],
 ];
 export function printPage(faqs) {
   const cats = [...new Set(PORTFOLIO.map(p => p[2]))];

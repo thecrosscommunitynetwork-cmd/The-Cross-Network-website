@@ -393,6 +393,7 @@ try {
         const put = (p, d) => fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p, d }) });
         await put('spost/w1a', { week: '2099-W01', when: t, kind: 'post', title: 'Test picture post', ig: 'IG words', fb: 'FB words', images: [F + 'fimg01'], on: { ig: true, fb: true } });
         await put('spost/w1b', { week: '2099-W01', when: t + 3600e3, kind: 'reel', title: 'Test reel', ig: 'Reel words', fb: 'Reel fb', video: F + 'fvid01', cover: F + 'fimg02', brand: 'tccn', site: 'https://thecrossnetwork.co.uk/', on: { ig: true, fb: true } });
+        await put('spost/gl1', { week: '2099-W09', when: Date.now() + 7200e3, kind: 'reel', title: 'Going live test reel', ig: 'IG words', fb: 'FB words', video: F + 'fvid01', cover: F + 'fimg02', brand: 'tccn', ok: true, on: { ig: true, fb: true, tt: true } });
         await put('spost/xf1', { week: '2099-W09', when: Date.now() - 3600e3, kind: 'post', title: 'Failed test post', ig: 'i', fb: 'f', images: [F + 'fimg01'], ok: true, failHold: true, on: { ig: true, fb: true }, res: { ig: { st: 'done', id: '1' }, fb: { st: 'fail', err: 'Unable to fetch video file from URL' } } });
         await put('snote/w0-ig', { t: Date.now(), plat: 'ig', ok: true, title: 'Earlier post', msg: 'Posted on Instagram', link: 'https://www.instagram.com/p/x/' });
         await put('sperf/2099-W00', { week: '2099-W00', reels: { n: 10, eng: 900, reach: 5000, visits: 40 }, photos: { n: 18, eng: 540, reach: 3000, visits: 12 }, signups: 7, visits: 52, top: [{ title: 'Haigh tunnel', kind: 'reel', eng: 300 }], words: ['canal'], tags: ['#LocalHistory'], feedback: ['People shared memories of the pier'], change: ['More canal Reels'] });
@@ -448,6 +449,14 @@ try {
         log('needs-my-approval', top && await a.evaluate(() => document.getElementById('apprvBox').classList.contains('apprv-red')) && /URGENT/i.test(await a.textContent('#apprvS')) && ap.some(x => /Social posts to check/.test(x) && x.endsWith('#admin:Social posts')) && ap.some(x => /failed to go out/.test(x)), JSON.stringify(ap)); }
       { const rows = await a.$$eval('#cmdPil li a', l => l.map(x => x.getAttribute('href') + (x.dataset.go ? ':' + x.dataset.go : '')));
         log('dashboard-rows-tappable', rows.length === 12 && rows.includes('#admin:Social posts') && rows.includes('#abiz:Payments') && rows.includes('#aplaces'), JSON.stringify(rows)); }
+      { // every upcoming post can be opened: the video plays, details can be changed, and a bar shows where it goes
+        await a.evaluate(() => { location.hash = '#admin'; }); await a.waitForTimeout(800);
+        const row = await a.$('#glList details[data-sp="gl1"]');
+        if (row) { await a.evaluate(() => document.querySelector('#glList details[data-sp="gl1"]').scrollIntoView()); await (await row.$('summary')).click(); await a.waitForTimeout(400); }
+        const vid = !!(await a.$('#glList details[data-sp="gl1"] video[controls]')), bar = row ? await a.evaluate(() => document.querySelector('#glList details[data-sp="gl1"]').parentElement.querySelector('.platbar').textContent) : '';
+        if (row) { await a.fill('#glList details[data-sp="gl1"] [data-sf="title"]', 'Renamed test reel'); await a.press('#glList details[data-sp="gl1"] [data-sf="title"]', 'Tab'); await a.waitForTimeout(1200); }
+        const d = await a.evaluate(async () => (await (await fetch('/api/sync?since=0')).json()).docs.find(x => x.p === 'spost/gl1')?.d);
+        log('going-live-opens-and-edits', vid && /Instagram/.test(bar) && /TikTok/.test(bar) && /The CIC Insider/.test(bar) && d && d.title === 'Renamed test reel', JSON.stringify({ vid, bar, t: d && d.title })); }
       { // the discoveries box lists the waiting places themselves, 20 at a time
         await a.evaluate(async () => { const put = (p, d) => fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p, d }) });
           for (let i = 0; i < 23; i++) await put('disc/osmtest' + i, { n: 'Test Barrow ' + String(i).padStart(2, '0'), lat: 53.5, lng: -2.6, cat: 'ancient', kind: 'barrow', about: 'A test barrow.', src: 'https://www.openstreetmap.org/way/' + (900 + i), st: 'pending', batch: '2099-01-01' }); });
@@ -567,7 +576,7 @@ try {
       { // every post says which brand it is for, and the filter shows one brand at a time
         const lab = await a.evaluate(() => ['w1a', 'w1b'].map(id => { const c = document.querySelector('[data-sp="' + id + '"]'); return c ? c.querySelector('.brandb').textContent + '|' + c.classList.contains('tc') : ''; }));
         await a.click('[data-socb="tc"]'); await a.waitForTimeout(300);
-        const onlyTc = await a.evaluate(() => [...document.querySelectorAll('#socList [data-sp], [data-sp]')].filter(e => e.closest('#socCard')).map(e => e.dataset.sp));
+        const onlyTc = await a.evaluate(() => [...document.querySelectorAll('#socList [data-sp], [data-sp]')].filter(e => e.closest('#socCard') && !e.closest('#socLive')).map(e => e.dataset.sp));
         await a.click('[data-socb="all"]'); await a.waitForTimeout(300);
         log('social-brand-labels', /MAGPYE MAP\|false/.test(lab[0]) && /THE CROSS NETWORK\|true/.test(lab[1]) && onlyTc.length === 1 && onlyTc[0] === 'w1b' && /Magpye Map \(1\)/.test(await a.textContent('#socFlt')), JSON.stringify([lab, onlyTc]));
       }
