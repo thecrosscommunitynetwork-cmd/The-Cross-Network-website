@@ -18,6 +18,9 @@ const RULES = {
   // Discoveries (23 Dec 2026): places the daily finder adds from OpenStreetMap, waiting for staff, then shown on the map
   // through /api/discoveries. Only staff read or change them directly; discpic holds the AI picture for each kind of place.
   disc: ['admin', 'admin'], discpic: ['view', 'admin'],
+  // Stories for a place (Steve, 23 Dec 2026): any number per place, shown one under another. Staff add them straight
+  // away; members send theirs through their inbox for checking, and staff copy approved ones here.
+  pstory: ['view', 'admin'],
   board: ['view', 'owner'], 'board/{self}': ['view', 'interact'],
   pq: ['admin', 'admin'], 'pq/{self}': ['interact', 'interact'], pubp: ['view', 'admin'],
   xplus: ['admin', 'admin'], 'xplus/{self}': ['interact', 'admin'], xp: ['owner', 'owner'], 'xp/{self}': ['interact', 'interact'], xpset: ['view', 'admin'], // Magpye Explorer early access, members' own lists, gem of the week

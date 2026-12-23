@@ -1993,6 +1993,9 @@ test('discoveries wait hidden until staff approve their day, then show on the ma
   assert.equal(allowed('disc/osmw123', 'read', { id: 'm1' }), false, 'members cannot read them directly');
   assert.equal(allowed('disc/osmw123', 'write', { id: 'm1' }), false);
   assert.equal(allowed('disc/osmw123', 'read', null), false);
+  assert.equal(allowed('pstory/s1', 'read', null), true, 'place stories are public');
+  assert.equal(allowed('pstory/s1', 'write', { id: 'm1' }), false, 'members send theirs for checking instead');
+  assert.equal(allowed('pstory/s1', 'write', { id: 'a1', admin: true }), true);
   assert.equal(allowed('disc/osmw123', 'write', { id: 'a1', admin: true }), true, 'staff can fix or remove one');
   const rv = await call('GET', '/api/discoveries/review?batch=2026-12-24&n=5', { cookie: boss });
   assert.equal(rv.j.sample.length, 2);

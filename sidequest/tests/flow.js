@@ -297,6 +297,20 @@ await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(300);
 await p.click('#sheet [data-vlink]');await p.waitForTimeout(200);await p.fill('#vlU','https://youtu.be/HuDkEFwo0aY');await p.fill('#vlName','Visitor Three');await p.fill('#vlE','v3@example.org');await p.check('#vlOk');await p.$eval('#vlF',f=>f.requestSubmit());
 for(let i=0;i<20&&!(STORE['inbox/visitor3']?.subs||[]).some(x=>x.kind==='vlink');i++)await p.waitForTimeout(100);
 log('member-sends-video',(STORE['inbox/visitor3']?.subs||[]).some(x=>x.kind==='vlink'&&x.yt==='HuDkEFwo0aY'&&x.place==='pier'),'');
+// place stories (Steve, 23 Dec 2026): several per place; a member's goes for checking, staff add straight away, nothing is replaced
+await p.keyboard.press('Escape');await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(300);
+await p.click('#sheet [data-pstadd]');await p.waitForTimeout(200);await p.fill('#pstT','The ghost on the pier');await p.selectOption('#pstK','folk');await p.fill('#pstX','People say a woman in grey walks the end of the pier on foggy nights.\n\nFishermen in the 1920s told the story to their children.');await p.fill('#pstN','Visitor Three');await p.fill('#pstE','v3@example.org');await p.check('#pstOk');await p.$eval('#pstF',f=>f.requestSubmit());
+for(let i=0;i<20&&!(STORE['inbox/visitor3']?.subs||[]).some(x=>x.kind==='pstory');i++)await p.waitForTimeout(100);
+const pstSub=(STORE['inbox/visitor3']?.subs||[]).find(x=>x.kind==='pstory');
+log('member-sends-story',!!pstSub&&pstSub.place==='pier'&&pstSub.stype==='folk'&&!Object.keys(STORE).some(k=>k.startsWith('pstory/')),'');
+await as(true,'admin1');await go('review');await p.waitForTimeout(400);await p.check('#ok-'+pstSub.k);await p.click('[data-approve="'+pstSub.k+'"]');for(let i=0;i<20&&!STORE['pstory/'+pstSub.k];i++)await p.waitForTimeout(100);
+log('admin-approves-story',STORE['pstory/'+pstSub.k]?.by==='Visitor'&&STORE['pstory/'+pstSub.k]?.byU==='visitor3'&&STORE['pstory/'+pstSub.k]?.text.includes('woman in grey'),JSON.stringify(STORE['pstory/'+pstSub.k]||{}).slice(0,120));
+await go('map');await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(300);
+await p.click('#sheet [data-pstadd]');await p.waitForTimeout(200);await p.fill('#pstT','The pier in the war');await p.selectOption('#pstK','war');await p.fill('#pstX','During the Second World War the pier was closed and used as a lookout post for the coast guard.');await p.check('#pstOk');await p.$eval('#pstF',f=>f.requestSubmit());
+for(let i=0;i<20&&!Object.keys(STORE).some(k=>k.startsWith('pstory/')&&k!=='pstory/'+pstSub.k);i++)await p.waitForTimeout(100);
+await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(400);
+{const t=await p.$$eval('#sheet .pstc h4',l=>l.map(x=>x.textContent));log('place-keeps-every-story',t.length===2&&t.includes('The ghost on the pier')&&t.includes('The pier in the war')&&(await p.textContent('#sheet .pst')).includes('Shared by Visitor'),JSON.stringify(t))}
+await p.keyboard.press('Escape');await as(false,'visitor3');
 await p.keyboard.press('Escape');await go('castles');await p.waitForTimeout(200);await p.route('https://www.google.com/**',r=>r.fulfill({body:'<p>map</p>',contentType:'text/html'}));await p.click('#castleGo');await p.waitForTimeout(200);log('member-sees-castles',(await p.getAttribute('#castleBox iframe','src')||'').includes('google.com/maps/d/embed?mid=1sM4auVeZxtXn3YJJYO-xSKf9f9Y'),'');await go('map');
 await p.keyboard.press('Escape');await go('map');await p.evaluate(()=>{const pr={lat:53.5426,lng:-2.6418};arcPinsSet([{slug:'tpin',t:'Test pier story',sum:'A story told at the pier.',cat:'Folklore and legend',loc:{name:'By the pier',lat:pr.lat+0.0005,lng:pr.lng}}])});await p.waitForTimeout(300);
 log('arc-pin-drawn',await p.evaluate(()=>document.body.innerHTML.includes('arc-tpin')),'');
