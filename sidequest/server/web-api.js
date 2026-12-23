@@ -2182,20 +2182,23 @@ let ytCache = { at: 0, ch: {} };
 export async function ytChannels(env, now = Date.now(), fresh = false) {
   if (!fresh && now - ytCache.at < 20 * 60e3 && now >= ytCache.at) return ytCache.ch;
   const ch = {};
-  const j = await cxApi(env, '/connected_accounts?user_ids=' + SOC_USER + '&toolkit_slugs=youtube').catch(() => ({ items: [] }));
+  let acc = 0, miss = false;
+  const j = await cxApi(env, '/connected_accounts?user_ids=' + SOC_USER + '&toolkit_slugs=youtube').catch(() => { miss = true; return { items: [] }; });
   for (const a of j.items || []) {
     if (a.status !== 'ACTIVE' || (a.toolkit?.slug && a.toolkit.slug !== 'youtube')) continue;
-    const d = await composio(env, 'YOUTUBE_GET_CHANNEL_STATISTICS', { mine: true, part: 'snippet,id' }, a.id).catch(() => null);
+    acc++;
+    const d = await composio(env, 'YOUTUBE_GET_CHANNEL_STATISTICS', { mine: true, part: 'snippet,id' }, a.id).catch(() => { miss = true; return null; });
     const it = (d && (d.items || d.response_data?.items || [])[0]) || {}, title = it.snippet?.title || d?.title || '', id = it.id || (JSON.stringify(d || {}).match(/UC[A-Za-z0-9_-]{22}/) || [])[0];
     for (const [brand, name] of Object.entries(SOC_YT_CH)) if (title && ytKey(title) === ytKey(name) && id) ch[brand] = { acct: a.id, id, title };
   }
-  ytCache = { at: now, ch };
+  // a check that couldn't reach YouTube, or found no channel, is only trusted for 2 minutes, not 20
+  ytCache = { at: miss || Object.keys(ch).length < Object.keys(SOC_YT_CH).length ? now - 18 * 60e3 : now, ch, acc };
   return ch;
 }
 // YouTube: videos only, as a Short on the channel for the post's brand (OMG Exploring or The CIC Insider).
 async function socYt(env, s, r) {
   const tc = s.brand === 'tccn', ch = (await ytChannels(env))[tc ? 'tc' : 'mm'];
-  if (!ch) throw new Error('That YouTube channel isn’t connected.');
+  if (!ch) throw new Error('Couldn’t find the “' + SOC_YT_CH[tc ? 'tc' : 'mm'] + '” YouTube channel. In the admin panel’s Social posts box, check the YouTube line shows ✅ for it; if not, tap Connect a YouTube channel and pick that channel when Google asks.');
   // OMG Exploring: animated story videos only, using the copy that ends "OMG Exploring is affiliated with The Magpye Map"
   if (!tc && !/^https:\/\/themagpyemap\.co\.uk\/api\/file\/f[A-Za-z0-9]{10,20}$/.test(String(s.ytVideo || ''))) throw new Error('No OMG Exploring copy of this video.');
   const y = s.yt || {}, tags = (y.tags && y.tags.length ? y.tags : String(s.ig || '').match(/#[A-Za-z0-9_]+/g) || []).map(t => String(t).replace('#', '')).slice(0, 15);
@@ -2374,7 +2377,9 @@ export async function socialSweep(env, now = Date.now()) {
       if (!s.res?.check) { await putDoc(env, row.path, JSON.stringify({ ...s, res: { ...(s.res || {}), check: bad } }), false, 'social'); await socNote(env, row.path.slice(6), 'all', false, s, 'Not posted: ' + bad); }
       continue;
     }
-    if (on.yt && s.kind === 'reel' && !s.res?.yt) on.yt = !!(await ytChannels(env, now))[s.brand === 'tccn' ? 'tc' : 'mm'] && (s.brand === 'tccn' || !!s.ytVideo); // OMG Exploring only gets story videos with its ending card
+    // OMG Exploring only gets story videos with its ending card. With no YouTube account connected at all, YouTube is left out
+    // quietly; with one connected but this channel not found, it's tried, so it lands in the Failed box with the reason and is retried.
+    if (on.yt && s.kind === 'reel' && !s.res?.yt) { const yc = await ytChannels(env, now); on.yt = (s.brand === 'tccn' || !!s.ytVideo) && (!!yc[s.brand === 'tccn' ? 'tc' : 'mm'] || ytCache.acc > 0); }
     for (const plat of SOC_PLATS(s)) if (on[plat] && await socStep(env, row.path, (await readDoc(env, row.path)) || s, plat, now)) did++;
   }
   return { did };

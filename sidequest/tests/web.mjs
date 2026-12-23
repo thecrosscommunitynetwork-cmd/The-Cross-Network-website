@@ -514,6 +514,8 @@ try {
             { emo: 'pride', angle: 'a local hero', line: 'Wigan built the world, one street at a time.', pic: 'The pier at dusk', img: '', ig: 'Wigan built the world.', tags: ['#MagpyeMap'] },
             { emo: 'nostalgia', angle: 'do you remember', line: 'Do you remember your street before it changed?', pic: 'Old photo', img: '', ig: 'Do you remember?', tags: ['#Nostalgia'] },
             { emo: 'curiosity', angle: 'a question', line: 'What happened on your street 100 years ago?', pic: 'Close-up of a plaque', img: '', ig: 'What happened here?', tags: ['#LocalHistory'] }] } }) }); }, id);
+        // a staff-added map place with its own photo: the picker offers it (Steve, 23 Dec 2026)
+        await a.evaluate(() => fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p: 'pois/rxpic', d: { name: 'Picker Test Mill', lat: 53.55, lng: -2.63, img: '/api/file/fimg02', hidden: false, t: Date.now() } }) }));
         await a.reload(); await a.waitForTimeout(1800);
         const rx = await a.textContent('#rxList');
         await a.click('[data-rxnext="0"]'); await a.waitForTimeout(800);
@@ -521,6 +523,7 @@ try {
         log('tagline-remix-next-week', Array.isArray(nextSaved) && nextSaved.join() === '0' && /In next week’s posts/.test(await a.textContent('#rxList')), JSON.stringify(nextSaved));
         await a.click('[data-rxuse="1"]'); await a.waitForTimeout(400);
         const pick = await a.evaluate(() => { const b = document.getElementById('rxPick'); return b ? { steps: b.querySelectorAll('.rxsteps li').length, go: document.getElementById('rxpGo').disabled } : null; });
+        log('tagline-remix-offers-site-pictures', /Picker Test Mill/.test(await a.textContent('#rxPick')), (await a.textContent('#rxPick')).slice(0, 160));
         log('tagline-remix', saved.length === 1 && saved[0].d.st === 'wait' && saved[0].d.n === 10 && waitShown && /Wigan built the world/.test(rx) && /nostalgia/.test(rx) && pick && pick.steps === 3 && pick.go === true, rx.slice(0, 100) + ' ' + JSON.stringify(pick));
         await a.setInputFiles('#rxpFile', new URL('./photo.jpg', import.meta.url).pathname); await a.waitForTimeout(500);
         const picked = await a.evaluate(() => document.querySelectorAll('#rxPick .rxpic.on').length);

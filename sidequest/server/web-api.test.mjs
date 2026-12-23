@@ -1917,6 +1917,14 @@ test('YouTube: map videos go only to OMG Exploring, TCCN videos only to The CIC 
   assert.equal(up.find(c => c.acct === 'a2').a.videoFilePath.s3key, key([1, 2, 3, 4]));
   assert.ok(calls.filter(c => c.slug === 'UPREQ').every(c => c.a.toolkit_slug === 'youtube' && c.a.tool_slug === 'YOUTUBE_UPLOAD_VIDEO'));
   assert.equal((await get('spost/textreel')).res?.yt, undefined);
+  // a YouTube account connected, but not the right channel: the video goes to the Failed box with the reason, not skipped quietly
+  accounts = [{ id: 'a3', status: 'ACTIVE', toolkit: { slug: 'youtube' } }];
+  assert.deepEqual(await ytChannels(env, now + 300e3, true), {});
+  await put('spost/lost', { ...base, title: 'Lost channel', when: now + 3 * 3600e3, ytVideo: F + 'fvidomg00001' });
+  await socialSweep(env, now + 3 * 3600e3 + 60e3);
+  const lost = (await get('spost/lost')).res.yt;
+  assert.equal(lost.n, 1, 'recorded as a failed try, retried later and shown in the Failed box after 3');
+  assert.match(lost.err, /OMG Exploring/);
   assert.ok(!up.some(c => c.acct === 'a3'), 'never the other channel');
   assert.equal((await get('spost/mm')).res.yt.ch, 'OMG Exploring');
   assert.equal((await get('spost/tc')).res.yt.ch, 'The CIC Insider');
