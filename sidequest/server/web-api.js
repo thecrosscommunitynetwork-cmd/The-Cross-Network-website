@@ -2183,21 +2183,22 @@ export async function ytChannels(env, now = Date.now(), fresh = false) {
   if (!fresh && now - ytCache.at < 20 * 60e3 && now >= ytCache.at) return ytCache.ch;
   const ch = {};
   let acc = 0, miss = false;
-  const j = await cxAccounts(env, '&toolkit_slugs=youtube').catch(() => { miss = true; return { items: [] }; });
+  const j = await cxAccounts(env, '&toolkit_slugs=youtube').catch(e => { miss = String(e && e.message || e); return { items: [] }; });
   for (const a of j.items || []) {
     if (a.status !== 'ACTIVE' || (a.toolkit?.slug && a.toolkit.slug !== 'youtube')) continue;
     acc++;
-    const d = await composio(env, 'YOUTUBE_GET_CHANNEL_STATISTICS', { mine: true, part: 'snippet,id' }, a.id).catch(() => { miss = true; return null; });
+    const d = await composio(env, 'YOUTUBE_GET_CHANNEL_STATISTICS', { mine: true, part: 'snippet,id' }, a.id).catch(e => { miss = String(e && e.message || e); return null; });
     const it = (d && (d.items || d.response_data?.items || [])[0]) || {}, title = it.snippet?.title || d?.title || '', id = it.id || (JSON.stringify(d || {}).match(/UC[A-Za-z0-9_-]{22}/) || [])[0];
     for (const [brand, name] of Object.entries(SOC_YT_CH)) if (title && ytKey(title) === ytKey(name) && id) ch[brand] = { acct: a.id, id, title };
   }
   // a check that couldn't reach YouTube, or found no channel, is only trusted for 2 minutes, not 20
-  ytCache = { at: miss || Object.keys(ch).length < Object.keys(SOC_YT_CH).length ? now - 18 * 60e3 : now, ch, acc };
+  ytCache = { at: miss || Object.keys(ch).length < Object.keys(SOC_YT_CH).length ? now - 18 * 60e3 : now, ch, acc, err: typeof miss === 'string' ? miss.slice(0, 120) : '' };
   return ch;
 }
 // YouTube: videos only, as a Short on the channel for the post's brand (OMG Exploring or The CIC Insider).
 async function socYt(env, s, r) {
   const tc = s.brand === 'tccn', ch = (await ytChannels(env))[tc ? 'tc' : 'mm'];
+  if (!ch && ytCache.err) throw new Error('Couldn’t check the YouTube channels just now (' + ytCache.err + '). It will try again.');
   if (!ch) throw new Error('Couldn’t find the “' + SOC_YT_CH[tc ? 'tc' : 'mm'] + '” YouTube channel. In the admin panel’s Social posts box, check the YouTube line shows ✅ for it; if not, tap Connect a YouTube channel and pick that channel when Google asks.');
   // OMG Exploring: animated story videos only, using the copy that ends "OMG Exploring is affiliated with The Magpye Map"
   if (!tc && !/^https:\/\/themagpyemap\.co\.uk\/api\/file\/f[A-Za-z0-9]{10,20}$/.test(String(s.ytVideo || ''))) throw new Error('No OMG Exploring copy of this video.');
@@ -2239,7 +2240,9 @@ async function cxVideoFile(env, url, toolkit, tool, app) {
 }
 async function socTt(env, s, r) {
   // never post to any TikTok account but The Cross Network's
-  const who = JSON.stringify(await composio(env, 'TIKTOK_GET_USER_STATS', {}).catch(() => ({}))).toLowerCase();
+  let ttErr = '';
+  const who = JSON.stringify(await composio(env, 'TIKTOK_GET_USER_STATS', {}).catch(e => { ttErr = String(e && e.message || e).slice(0, 120); return {}; })).toLowerCase();
+  if (ttErr) throw new Error('Couldn’t check TikTok just now (' + ttErr + '). It will try again.');
   if (!who.includes('"' + SOC_TT + '"') && !who.includes('@' + SOC_TT)) throw new Error('TikTok isn’t connected to ' + SOC_TT + ', so nothing was sent.');
   const key = await cxVideoFile(env, s.video, 'tiktok', 'TIKTOK_UPLOAD_VIDEO', 'TikTok');
   const caption = String(s.tt || s.ig || s.fb || '').slice(0, 2200);
@@ -2373,6 +2376,10 @@ export async function socRetry(env, now) {
   return moved;
 }
 
+// Cloudflare's free plan allows 50 outside calls per run, and one platform step can take 4-8 (check the account, prepare
+// the upload, send the file, post). Going over made later platforms fail as "not connected" (Steve, 23 Dec 2026), so each
+// run does at most this many platform steps and the next run carries on.
+export const SOC_STEPS_PER_TICK = 2;
 export async function socialSweep(env, now = Date.now()) {
   if (!env.COMPOSIO_API_KEY) return { off: true };
   if (!await limit(env.DB, 'soc-tick', 1, SOC_TICK_MS, now)) return null;
@@ -2392,7 +2399,10 @@ export async function socialSweep(env, now = Date.now()) {
     // OMG Exploring only gets story videos with its ending card. With no YouTube account connected at all, YouTube is left out
     // quietly; with one connected but this channel not found, it's tried, so it lands in the Failed box with the reason and is retried.
     if (on.yt && s.kind === 'reel' && !s.res?.yt) { const yc = await ytChannels(env, now); on.yt = (s.brand === 'tccn' || !!s.ytVideo) && (!!yc[s.brand === 'tccn' ? 'tc' : 'mm'] || ytCache.acc > 0); }
-    for (const plat of SOC_PLATS(s)) if (on[plat] && await socStep(env, row.path, (await readDoc(env, row.path)) || s, plat, now)) did++;
+    for (const plat of SOC_PLATS(s)) {
+      if (did >= SOC_STEPS_PER_TICK) return { did, more: true };
+      if (on[plat] && await socStep(env, row.path, (await readDoc(env, row.path)) || s, plat, now)) did++;
+    }
   }
   return { did };
 }

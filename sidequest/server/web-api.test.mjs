@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { SOC_TT, socRetry, socNextFree, ytChannels, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep } from './web-api.js';
+import { SOC_TT, SOC_STEPS_PER_TICK, socRetry, socNextFree, ytChannels, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -1762,6 +1762,34 @@ test('The Magpye Map Facebook page gets only posts ticked for it, and nothing el
   const pages = calls.filter(c => c.slug.startsWith('FACEBOOK')).map(c => c.a.page_id);
   assert.deepEqual(pages, [SOC_FBM], 'only the ticked post goes to The Magpye Map page');
   assert.equal(SOC_FBM, '1195424350512418');
+});
+
+test('posting does at most two platform steps per run, so it stays under Cloudflare\'s 50-call limit; the next run carries on', async () => {
+  const { env, call, signIn } = setup();
+  const boss = await signIn('boss@example.org');
+  const calls = [];
+  globalThis.fetch = async (u, o) => {
+    const slug = String(u).split('/').pop(), a = JSON.parse(o.body).arguments;
+    calls.push({ slug, a });
+    if (slug === 'TIKTOK_GET_USER_STATS') return new Response(JSON.stringify({ error: { message: 'Too many subrequests.' } }), { status: 500 });
+    return new Response(JSON.stringify({ successful: true, data: { response_data: { id: a.page_id + '_7' } } }), { status: 200 });
+  };
+  env.COMPOSIO_API_KEY = 'ak_test';
+  const F = 'https://themagpyemap.co.uk/api/file/', now = Date.now();
+  const put = (p, d) => call('PUT', '/api/doc', { cookie: boss, body: { p, d } });
+  await put('spost/three', { week: '2026-W52', when: now - 60e3, kind: 'post', title: 'Three', ig: 'i', fb: 'f', images: [F + 'fimg01'], ok: true, on: { ig: false, fb: true, fbm: true, yt: false } });
+  await put('spost/four', { week: '2026-W52', when: now - 30e3, kind: 'post', title: 'Four', ig: 'i', fb: 'f', images: [F + 'fimg01'], ok: true, on: { ig: false, fb: true, yt: false } });
+  const r1 = await socialSweep(env, now + 61e3);
+  assert.equal(r1.did, SOC_STEPS_PER_TICK);
+  assert.equal(r1.more, true);
+  assert.equal(calls.filter(c => c.slug.startsWith('FACEBOOK')).length, 2, 'two steps in the first run');
+  await socialSweep(env, now + 125e3);
+  assert.equal(calls.filter(c => c.slug.startsWith('FACEBOOK')).length, 3, 'the next run carries on');
+  // a failed TikTok check shows the real reason, not "isn't connected"
+  await put('spost/tt', { week: '2026-W52', when: now + 126e3, kind: 'reel', title: 'TT', ig: 'i', fb: 'f', video: F + 'fvid0000001', cover: F + 'fimg01', ok: true, on: { ig: false, fb: false, tt: true, yt: false } });
+  await socialSweep(env, now + 190e3);
+  const tt = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs.find(x => x.p === 'spost/tt').d.res.tt;
+  assert.match(tt.err, /Couldn’t check TikTok just now/);
 });
 
 test('the payment log is readable by the main admin only (it vanished from the admin panel once when a comment swallowed its rule)', () => {
