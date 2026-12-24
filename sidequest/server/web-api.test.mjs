@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { SOC_TT, SOC_STEPS_PER_TICK, r2Delete, AI_PEND, YT_QUOTA_MSG, socRetry, socNextFree, ytChannels, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep } from './web-api.js';
+import { SOC_TT, SOC_STEPS_PER_TICK, r2Delete, AI_PEND, YT_QUOTA_MSG, socRetry, socNextFree, ytChannels, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep, LI_UPLOAD_URL } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -1374,6 +1374,9 @@ test('LinkedIn: only posts ticked for LinkedIn go there; videos upload natively;
   assert.equal(d.find(x => x.p === 'spost/b').d.res.li.st, 'done');
   assert.ok(d.some(x => x.p === 'snote/b-li' && /Posted on LinkedIn/.test(x.d.msg) && /linkedin\.com/.test(x.d.link)));
   assert.equal(liText({ fb: 'a\u200Bb \u2013 c\u2026' }), 'ab - c...');
+  // the video only goes to LinkedIn's own upload addresses, never a look-alike
+  for (const u of ['https://www.linkedin.com/dms-uploads/x', 'https://api.linkedin.com/x']) assert.ok(LI_UPLOAD_URL.test(u), u);
+  for (const u of ['https://evillinkedin.com/x', 'https://linkedin.com.evil.io/x', 'http://www.linkedin.com/x', 'https://x.linkedin.com@evil.io/']) assert.ok(!LI_UPLOAD_URL.test(u), u);
   // connect and status are staff only, and the sign-in link only goes back to the staff member who asked
   assert.equal((await call('GET', '/api/social/links', { cookie: mem })).status, 403);
   assert.equal((await call('POST', '/api/social/connect', { cookie: mem, body: { app: 'linkedin' } })).status, 403);

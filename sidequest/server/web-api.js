@@ -2343,6 +2343,7 @@ export function liLittle(t) {
 // Videos to LinkedIn (24 Dec 2026): Composio removed its LinkedIn video steps, so the video goes through LinkedIn's own
 // upload (start, send the parts, finish) and the post through its Posts API, all on the connected account (Steve's own
 // profile, his chosen exception, only for posts ticked LinkedIn).
+export const LI_UPLOAD_URL = /^https:\/\/(?:[a-z0-9-]+\.)*linkedin\.com\/[^\s]*$/; // only LinkedIn's own hosts (a part may go through the signed-in connection)
 const LI_VER = '202611', LI_H = { 'LinkedIn-Version': LI_VER, 'X-Restli-Protocol-Version': '2.0.0' };
 async function liVideoPost(env, s, commentary) {
   const j = await cxAccounts(env, '&toolkit_slugs=linkedin');
@@ -2357,7 +2358,7 @@ async function liVideoPost(env, s, commentary) {
   if (!/^urn:li:video:/.test(video) || !(v.uploadInstructions || []).length) throw new Error('LinkedIn didn’t start the upload.');
   const parts = [];
   for (const u of v.uploadInstructions) {
-    if (!/^https:\/\/[a-z0-9.-]*linkedin\.com\//.test(String(u.uploadUrl))) throw new Error('LinkedIn gave an unexpected upload address.');
+    if (!LI_UPLOAD_URL.test(String(u.uploadUrl))) throw new Error('LinkedIn gave an unexpected upload address.');
     const part = buf.subarray(+u.firstByte, +u.lastByte + 1);
     const put = await fetch(u.uploadUrl, { method: 'PUT', headers: { 'content-type': 'application/octet-stream' }, body: part });
     let etag = put.headers.get('etag') || '';
