@@ -5268,9 +5268,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/find-places/import.mjs": {
-    "mtime": 1798015164.8754835,
-    "seen": 1798019654.9930882,
-    "ast_hash": "e16aef5e2b4f0b41b0632eefb1a58be5",
+    "mtime": 1798077971.625425,
+    "seen": 1798080473.4420946,
+    "ast_hash": "44d0812bd07b643dc942de95c43bcdb2",
     "semantic_hash": ""
   },
   "sidequest/marketing/find-places/kinds.json": {
@@ -5616,9 +5616,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/last-reviewed.txt": {
-    "mtime": 1798077892.5761445,
-    "seen": 1798077894.4864798,
-    "ast_hash": "ca26527d8f50471981089cb7805a1129",
+    "mtime": 1798080464.7405782,
+    "seen": 1798080473.4455144,
+    "ast_hash": "1ac628fc17bdb978b66997c8a69063bd",
     "semantic_hash": ""
   },
   "sidequest/marketing/move-to-r2.mjs": {
@@ -5664,9 +5664,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/2026-12-24-diff.md": {
-    "mtime": 1798077892.5695603,
-    "seen": 1798077894.4864767,
-    "ast_hash": "67944eac7671108236601c01555c5aaf",
+    "mtime": 1798080464.7313833,
+    "seen": 1798080473.445511,
+    "ast_hash": "09d77194cb7746c7847fd0e4dc8c67e7",
     "semantic_hash": ""
   },
   "package-lock.json": {
