@@ -1,0 +1,37 @@
+<template>
+  <style>
+    @font-face { font-family: "Jakarta"; src: url("assets/fonts/PlusJakartaSans.ttf") format("truetype"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; background: #faf7f2; overflow: hidden; font-family: "Jakarta"; color: #0b1220; }
+    #root .kick { position: absolute; left: 120px; top: 300px; font-weight: 800; font-size: 32px; letter-spacing: .18em; color: #c9582b; }
+    #root .head { position: absolute; left: 120px; width: 760px; top: 345px; font-weight: 800; font-size: 76px; line-height: 1; letter-spacing: -0.03em; }
+    #root .grid { position: absolute; left: 120px; width: 660px; top: 470px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    #root .tile { position: relative; height: 240px; border-radius: 28px; overflow: hidden; background: #0b1220; box-shadow: 0 20px 40px -22px rgba(11,18,32,.55); }
+    #root .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    #root .tile .lab { position: absolute; left: 0; right: 0; bottom: 0; padding: 50px 20px 18px; background: linear-gradient(transparent, rgba(11,18,32,.94)); color: #fff; font-weight: 800; font-size: 34px; line-height: 1.05; }
+    #root .tile .lab i { display: block; width: 44px; height: 7px; border-radius: 4px; background: #f2b84b; margin-bottom: 10px; }
+  </style>
+  <div id="root" data-composition-id="services" data-width="1080" data-height="1920">
+    <div id="sv" class="clip" data-start="0" data-duration="8.2">
+      <div class="kick">WHAT WE DO</div>
+      <div class="head">Made in Wigan.</div>
+      <div class="grid">
+        <div class="tile s1"><img src="assets/img/web-home.png" alt="" /><div class="lab"><i></i>Websites</div></div>
+        <div class="tile s2"><img src="assets/img/drone-rooftop.jpg" alt="" /><div class="lab"><i></i>Drone &amp; aerial</div></div>
+        <div class="tile s3"><img src="assets/img/video-page.png" alt="" /><div class="lab"><i></i>Media &amp; video</div></div>
+        <div class="tile s4"><img src="assets/img/design-print.png" alt="" /><div class="lab"><i></i>Design &amp; print</div></div>
+        <div class="tile s5"><img src="assets/img/tote-made-little.jpg" alt="" /><div class="lab"><i></i>Custom clothing</div></div>
+        <div class="tile s6"><img src="assets/img/roots.png" alt="" /><div class="lab"><i></i>Heritage</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.from("#services .kick, #services .head", { y: 40, opacity: 0, duration: 0.45, ease: "power3.out", stagger: 0.1 }, 0);
+    [0.25, 1.35, 2.45, 4.15, 5.35, 6.75].forEach((t, i) => {
+      tl.from("#services .s" + (i + 1), { scale: 0.6, opacity: 0, y: 60, duration: 0.5, ease: "back.out(1.8)" }, t);
+      tl.from("#services .s" + (i + 1) + " img", { scale: 1.25, duration: 1.6, ease: "power2.out" }, t);
+    });
+    tl.to("#sv", { opacity: 0, scale: 0.96, duration: 0.3, ease: "power2.in" }, 7.88);
+    window.__timelines["services"] = tl;
+  </script>
+</template>

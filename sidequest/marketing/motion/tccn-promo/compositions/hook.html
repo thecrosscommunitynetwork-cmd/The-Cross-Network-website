@@ -1,0 +1,30 @@
+<template>
+  <style>
+    @font-face { font-family: "Jakarta"; src: url("assets/fonts/PlusJakartaSans.ttf") format("truetype"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; background: radial-gradient(1000px 900px at 40% 38%, #fff6ee 0%, #faf7f2 55%, #f1e6d8 100%); overflow: hidden; font-family: "Jakarta"; color: #0b1220; }
+    #root .t1 { position: absolute; left: 120px; width: 760px; top: 318px; font-weight: 800; font-size: 150px; line-height: .92; letter-spacing: -0.045em; }
+    #root .t1 b { color: #c9582b; display: block; }
+    #root .t2 { position: absolute; left: 120px; width: 640px; top: 620px; font-weight: 700; font-size: 58px; line-height: 1.12; }
+    #root .bar { position: absolute; left: 120px; width: 300px; top: 790px; height: 14px; border-radius: 7px; background: #f2b84b; transform-origin: left center; }
+    #root .logo { position: absolute; left: 120px; top: 900px; width: 250px; height: 250px; border-radius: 50%; background: #fff; box-shadow: 0 30px 60px -20px rgba(201,88,43,.45); display: grid; place-items: center; }
+    #root .logo img { width: 190px; height: 190px; object-fit: contain; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk" class="clip" data-start="0" data-duration="3.4">
+      <div class="t1">One <b>network.</b></div>
+      <div class="logo"><img src="assets/img/ccn-logo.webp" alt="The Cross Community Network logo" /></div>
+      <div class="t2">Everything your business needs.</div>
+      <div class="bar"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hook .t1 b", { scale: 1 }, { scale: 1.06, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", transformOrigin: "left center" }, 0.5);
+    tl.from("#hook .logo", { scale: 0.3, opacity: 0, duration: 0.6, ease: "back.out(2)" }, 1.9);
+    tl.from("#hook .t2", { y: 50, opacity: 0, duration: 0.5, ease: "power3.out" }, 1.25);
+    tl.from("#hook .bar", { scaleX: 0, duration: 0.6, ease: "power2.out" }, 1.6);
+    tl.to("#hook .logo", { rotation: 8, duration: 0.8, ease: "sine.inOut" }, 2.2);
+    tl.to("#hk > *", { y: -60, opacity: 0, duration: 0.3, ease: "power2.in", stagger: 0.03 }, 3.02);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

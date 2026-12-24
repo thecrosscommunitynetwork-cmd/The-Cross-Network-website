@@ -1,0 +1,33 @@
+<template>
+  <style>
+    @font-face { font-family: "Jakarta"; src: url("assets/fonts/PlusJakartaSans.ttf") format("truetype"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; background: radial-gradient(900px 900px at 50% 60%, #ffe1dc 0%, #faf7f2 70%); overflow: hidden; font-family: "Jakarta"; color: #0b1220; }
+    #root .head { position: absolute; left: 120px; width: 760px; top: 300px; font-weight: 800; font-size: 74px; line-height: 1.02; letter-spacing: -0.03em; }
+    #root .head b { color: #d8152b; }
+    #root .phone { position: absolute; left: 300px; top: 470px; width: 300px; height: 533px; border-radius: 40px; border: 10px solid #0b1220; overflow: hidden; background: #fff; box-shadow: 0 40px 70px -30px rgba(11,18,32,.55); }
+    #root .phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #root .ring { position: absolute; left: 408px; top: 897px; width: 84px; height: 84px; border-radius: 50%; border: 8px solid #d8152b; }
+    #root .sub { position: absolute; left: 120px; width: 660px; top: 1040px; font-weight: 800; font-size: 66px; line-height: 1.05; }
+    #root .sub b { color: #c9582b; }
+  </style>
+  <div id="root" data-composition-id="switch" data-width="1080" data-height="1920">
+    <div id="sw" class="clip" data-start="0" data-duration="6">
+      <div class="head">It's all behind the <b>red button</b></div>
+      <div class="phone"><img class="p1" src="assets/img/tccn-home.png" alt="thecrossnetwork.co.uk with the red Switch button" /><img class="p2" src="assets/img/tccn-switch.png" alt="Join The Cross Network email sign-up" /></div>
+      <div class="ring"></div>
+      <div class="sub">Drop your email. <b>You're in.</b></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.from("#switch .head", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out" }, 0);
+    tl.from("#switch .phone", { y: 700, duration: 0.7, ease: "power3.out" }, 0.15);
+    tl.fromTo("#switch .ring", { scale: 0.6, opacity: 0 }, { scale: 1.25, opacity: 1, duration: 0.5, ease: "power2.out" }, 1.3);
+    tl.to("#switch .ring", { scale: 1, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, 1.8);
+    tl.to("#switch .ring", { opacity: 0, scale: 1.8, duration: 0.3 }, 3.2);
+    tl.from("#switch .p2", { opacity: 0, scale: 1.1, duration: 0.45, ease: "power2.out" }, 3.3);
+    tl.from("#switch .sub", { y: 50, opacity: 0, duration: 0.45, ease: "back.out(1.8)" }, 3.45);
+    tl.to("#sw > *", { opacity: 0, duration: 0.3 }, 5.68);
+    window.__timelines["switch"] = tl;
+  </script>
+</template>
