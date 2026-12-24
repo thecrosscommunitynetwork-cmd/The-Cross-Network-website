@@ -5616,9 +5616,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/last-reviewed.txt": {
-    "mtime": 1798074601.6288824,
-    "seen": 1798074604.76405,
-    "ast_hash": "b2a261d31e66000b28124f187065421f",
+    "mtime": 1798077892.5761445,
+    "seen": 1798077894.4864798,
+    "ast_hash": "ca26527d8f50471981089cb7805a1129",
     "semantic_hash": ""
   },
   "sidequest/marketing/move-to-r2.mjs": {
@@ -5664,9 +5664,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/2026-12-24-diff.md": {
-    "mtime": 1798074162.2528565,
-    "seen": 1798074604.7640471,
-    "ast_hash": "d7ad4c095bffe03f741ba53f8614ac1c",
+    "mtime": 1798077892.5695603,
+    "seen": 1798077894.4864767,
+    "ast_hash": "67944eac7671108236601c01555c5aaf",
     "semantic_hash": ""
   },
   "package-lock.json": {
