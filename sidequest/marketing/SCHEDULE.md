@@ -1,6 +1,6 @@
 # What goes live, where and when
 
-UK times. Updated Thursday, 24 December 2026 at 16:47.
+UK times. Updated Thursday, 24 December 2026 at 17:47.
 
 **56 posts to come.** ✅ = approved, will go out by itself. ⏳ = waiting for you to press Approve in the admin panel (Social posts box); it won't go out until you do.
 Each post goes to all its platforms at the same time.
