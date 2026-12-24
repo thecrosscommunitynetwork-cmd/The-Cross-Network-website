@@ -447,6 +447,10 @@ try {
       await a.waitForSelector('#apprvList a', { timeout: 6000 }).catch(() => {});
       { const ap = await a.$$eval('#apprvList a', l => l.map(x => x.textContent + '@' + x.getAttribute('href') + ':' + x.dataset.go)), top = await a.evaluate(() => { const b = document.getElementById('apprvBox'), g = document.getElementById('glance'); return !!b && !!g && !!(b.compareDocumentPosition(g) & Node.DOCUMENT_POSITION_FOLLOWING); });
         log('needs-my-approval', top && await a.evaluate(() => document.getElementById('apprvBox').classList.contains('apprv-red')) && /URGENT/i.test(await a.textContent('#apprvS')) && ap.some(x => /Social posts to check/.test(x) && x.endsWith('#admin:Social posts')) && ap.some(x => /failed to go out/.test(x)), JSON.stringify(ap)); }
+      { // tapping "Posts that failed to go out" lands on the Failed box (Steve, 24 Dec 2026: it didn't respond)
+        await a.evaluate(() => window.scrollTo(0, 0)); await a.click('#apprvList a[data-go="#socFailBox"]').catch(() => {}); await a.waitForTimeout(1600);
+        const fb = await a.evaluate(() => { const b = document.getElementById('socFailBox'), r = b.getBoundingClientRect(); return { open: b.open, hidden: b.classList.contains('hide'), top: Math.round(r.top), vh: innerHeight }; });
+        log('failed-row-jumps', fb.open && !fb.hidden && fb.top >= -5 && fb.top < fb.vh - 40, JSON.stringify(fb)); await a.evaluate(() => window.scrollTo(0, 0)); }
       { const rows = await a.$$eval('#cmdPil li a', l => l.map(x => x.getAttribute('href') + (x.dataset.go ? ':' + x.dataset.go : '')));
         log('dashboard-rows-tappable', rows.length === 12 && rows.includes('#admin:Social posts') && rows.includes('#abiz:Payments') && rows.includes('#aplaces'), JSON.stringify(rows)); }
       { // every upcoming post can be opened: the video plays, details can be changed, and a bar shows where it goes
@@ -479,7 +483,7 @@ try {
             await a.evaluate(() => document.querySelectorAll('.asec').forEach(x => x.classList.add('shut')));
             await a.click('#apprvList a[data-go="' + go + '"]'); await a.waitForTimeout(1800);
             res[go] = await a.evaluate(g => { const v = document.querySelector('.view:not(.hide)'); const k = g.toLowerCase();
-              const el = (g === 'Social posts' && document.querySelector('#socList [data-sp]')) || [...v.querySelectorAll('h2,h3,h4,h5,summary,.acat')].find(x => x.textContent.toLowerCase().includes(k)); if (!el) return 'not found'; if (!el.offsetParent) return 'hidden';
+              const el = (g === 'Social posts' && document.querySelector('#socList [data-sp]')) || (g.charAt(0) === '#' && document.querySelector(g + ' > summary')) || [...v.querySelectorAll('h2,h3,h4,h5,summary,.acat')].find(x => x.textContent.toLowerCase().includes(k)); if (!el) return 'not found'; if (!el.offsetParent) return 'hidden';
               const r = el.getBoundingClientRect(), d = el.closest('details'); return (r.top >= 0 && r.top < innerHeight - 40 && (!d || d.open)) ? 'ok' : 'top ' + Math.round(r.top) + (d && !d.open ? ' shut' : ''); }, go);
           }
           await a.evaluate(() => document.querySelectorAll('.asec.shut').forEach(x => { x.classList.remove('shut'); const b = x.querySelector('.asect'); if (b) b.setAttribute('aria-expanded', 'true'); }));

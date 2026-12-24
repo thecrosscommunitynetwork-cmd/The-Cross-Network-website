@@ -189,7 +189,18 @@ body.guest #probBtn{display:none!important}
 #pins{position:absolute;inset:0;pointer-events:none}
 .mk{position:absolute;pointer-events:auto;border:0;background:none;padding:0;cursor:pointer;transform:translate(-50%,-100%)}
 .mk svg{display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
-.mk .lb{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;white-space:nowrap;font-size:12px;font-weight:700;color:#14181a;background:rgba(255,255,255,.94);border-radius:6px;padding:1px 7px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.mk .lb{position:absolute;inset:auto;left:50%;top:100%;transform:translateX(-50%);margin-top:4px;display:block;width:max-content;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;line-height:1.35;font-weight:700;letter-spacing:.005em;color:#14181a;background:#fff;border:1px solid rgba(20,24,26,.14);border-radius:8px;padding:2px 8px;box-shadow:0 1px 4px rgba(0,0,0,.22);touch-action:auto}
+/* desktop: hover (or keyboard focus) on a marker shows a name card; map names stay in a solid box so they read on any background (Steve, 24 Dec 2026) */
+#mtip{position:absolute;z-index:7;left:0;top:0;pointer-events:none;max-width:270px;background:#14181a;color:#fff;border-radius:12px;padding:8px 12px 9px;font-size:13px;line-height:1.35;box-shadow:0 8px 22px rgba(0,0,0,.32);opacity:0;transform:translate(-50%,calc(-100% - 10px)) scale(.96);transform-origin:50% 100%;transition:opacity .12s ease,transform .12s ease}
+#mtip.on{opacity:1;transform:translate(-50%,calc(-100% - 10px)) scale(1)}
+#mtip::after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#14181a}
+#mtip b{display:block;font-size:14px;font-weight:800}
+#mtip small{display:flex;align-items:center;gap:6px;margin-top:2px;color:#d3d9db;font-size:12px}
+#mtip small i{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 0 1.5px #fff}
+#mtip em{display:block;margin-top:4px;font-style:normal;font-size:11.5px;color:#9fb0b4}
+@media (hover:hover) and (pointer:fine){.mk:hover svg,.mk:focus-visible svg{transform:scale(1.16);transform-origin:50% 100%}.mk:hover{z-index:5}.mk:hover .lb{max-width:none}}
+.mk:focus-visible{outline:3px solid #2a6fdb;outline-offset:3px;border-radius:50%}
+@media (prefers-reduced-motion:reduce){#mtip,#mtip.on{transition:none}}
 .mk.sel svg{transform:scale(1.18);transform-origin:50% 100%}
 .mk.near svg{animation:bob 1.6s ease-in-out infinite}
 .poi{transform:translate(-50%,-50%)}
@@ -2308,7 +2319,19 @@ function drawPins(){let h='';lblBoxes.length=0;const lab=sc>.45;
   if(layers.quest)quests().forEach((p,i)=>{const [x,y]=toScreen(wx(p.lng),wy(p.lat)),near=S.me&&dist(S.me.lat,S.me.lng,p.lat,p.lng)<=REACH;h+='<button class="mk'+(near?' near':'')+(sel===p.id?' sel':'')+'" data-place="'+p.id+'" style="left:'+x+'px;top:'+y+'px" aria-label="'+esc(p.name)+(near?', in reach':'')+'">'+qMark(p,i)+'<span class="lb">'+esc(p.name)+'</span></button>'});
   if(spot){const [x,y]=toScreen(wx(spot.lng),wy(spot.lat));h+='<svg class="spotpin" style="left:'+x+'px;top:'+y+'px" width="30" height="38" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 37C12 31 2 26 2 15a13 13 0 1 1 26 0c0 11-10 16-13 22z" fill="#14181a" stroke="#fff" stroke-width="2.5"/><circle cx="15" cy="15" r="4.5" fill="#fff"/></svg>'}
   if(S.me){const [x,y]=toScreen(wx(S.me.lng),wy(S.me.lat));h+='<svg class="me" style="left:'+x+'px;top:'+y+'px" width="64" height="64" viewBox="-32 -32 64 64" aria-hidden="true"><circle class="pulse" r="12" fill="#2a6fdb"/><circle r="10" fill="#2a6fdb" stroke="#fff" stroke-width="3.5"/></svg>'}
-  pins.classList.toggle('far',sc<FAR_SC);pins.classList.toggle('lbl',region);pins.innerHTML=h}
+  pins.classList.toggle('far',sc<FAR_SC);pins.classList.toggle('lbl',region);pins.innerHTML=h;if(typeof hideTip==='function')hideTip()}
+// Desktop name card: hover over (or tab to) a marker to see its name and what it is, without opening it.
+const mtip=document.createElement('div');mtip.id='mtip';mtip.setAttribute('aria-hidden','true');box.appendChild(mtip);let mtipFor=null;
+function showTip(m){const p=m.dataset.place?P(m.dataset.place):null,c=p&&CATS[p.cat],name=p?p.name:(m.getAttribute('aria-label')||'');if(!name){hideTip();return}
+  const where=p&&(p.addr||p.town)?String(p.addr||p.town):'';
+  mtip.innerHTML='<b>'+esc(name)+'</b>'+(c||where?'<small>'+(c?'<i style="background:'+esc(c.c)+'"></i>'+esc(c.n):'')+(c&&where?' · ':'')+esc(where)+'</small>':'')+(m.dataset.place||m.dataset.osm||m.dataset.job||m.dataset.post?'<em>Click for details</em>':'');
+  const r=m.getBoundingClientRect(),b=box.getBoundingClientRect(),sv=m.querySelector('svg'),t=(sv||m).getBoundingClientRect();
+  mtip.style.left=Math.max(140,Math.min(b.width-140,r.left+r.width/2-b.left))+'px';mtip.style.top=(t.top-b.top)+'px';mtip.classList.add('on');mtipFor=m}
+function hideTip(){mtip.classList.remove('on');mtipFor=null}
+pins.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const m=e.target.closest('.mk');if(m&&m!==mtipFor)showTip(m)});
+pins.addEventListener('pointerout',e=>{const m=e.target.closest('.mk');if(m&&!m.contains(e.relatedTarget))hideTip()});
+pins.addEventListener('focusin',e=>{const m=e.target.closest('.mk');if(m&&m.matches(':focus-visible'))showTip(m)});
+pins.addEventListener('focusout',hideTip);
 function zoomAt(f,sx=W()/2,sy=H()/2){const [x,y]=toWorld(sx,sy);sc=Math.max(minSc(),Math.min(8,sc*f));cx=x-(sx-W()/2)/sc;cy=y-(sy-H()/2)/sc;drawMap()}
 function flyTo(lat,lng,z){if(z)sc=Math.max(sc,z);cx=wx(lng);cy=wy(lat)+(W()<900?70/sc:0);drawMap()}
 const ptrs=new Map();let moved=0,pinch=0;
@@ -2316,7 +2339,7 @@ box.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;box.
 box.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const [px,py]=ptrs.get(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);
   if(ptrs.size===1){cx-=(e.clientX-px)/sc;cy-=(e.clientY-py)/sc;moved+=Math.abs(e.clientX-px)+Math.abs(e.clientY-py);drawMap()}
   else if(ptrs.size===2){const [a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=box.getBoundingClientRect();if(pinch)zoomAt(d/pinch,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);pinch=d;moved=99}});
-const up=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);pinch=0;if(moved<6){if(pickNew){const r=box.getBoundingClientRect(),[x,y]=toWorld(e.clientX-r.left,e.clientY-r.top);pickedNew(ilat(y),ilng(x))}else if(placing){const r=box.getBoundingClientRect(),[x,y]=toWorld(e.clientX-r.left,e.clientY-r.top);setMe(ilat(y),ilng(x),'tap')}else if(sel||spot)closePeek();else{const r=box.getBoundingClientRect(),[x,y]=toWorld(e.clientX-r.left,e.clientY-r.top);peekSpot(ilat(y),ilng(x))}}};
+const up=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);pinch=0;if(moved<6){if(pickNew){const r=box.getBoundingClientRect(),[x,y]=toWorld(e.clientX-r.left,e.clientY-r.top);pickedNew(ilat(y),ilng(x))}else if(placing){const r=box.getBoundingClientRect(),[x,y]=toWorld(e.clientX-r.left,e.clientY-r.top);setMe(ilat(y),ilng(x),'tap')}else if(!$('sheet').classList.contains('hide')){$('sheet').classList.add('hide');closePeek()}else if(sel||spot)closePeek();else{const r=box.getBoundingClientRect(),[x,y]=toWorld(e.clientX-r.left,e.clientY-r.top);peekSpot(ilat(y),ilng(x))}}};
 box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
 box.addEventListener('wheel',e=>{e.preventDefault();const r=box.getBoundingClientRect();zoomAt(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top)},{passive:false});
 $('zin').onclick=()=>zoomAt(1.4);
@@ -2338,6 +2361,8 @@ $('viewBtn').onclick=e=>{e.stopPropagation();viewMenu($('viewMenu').classList.co
 $('viewMenu').onclick=e=>{const b=e.target.closest('[data-view]');if(b)setView(b.dataset.view)};
 document.addEventListener('click',e=>{if(!$('viewMenu').classList.contains('hide')&&!e.target.closest('#viewMenu,#viewBtn'))viewMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('viewMenu').classList.contains('hide')){viewMenu(false);$('viewBtn').focus()}});
+// Escape closes an open card (Steve, 24 Dec 2026: an open box should be easy to close)
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented)return;if(!$('viewMenu').classList.contains('hide')||!$('lyrPanel').classList.contains('hide'))return;if(!$('sheet').classList.contains('hide')){$('sheet').classList.add('hide');closePeek()}else if(sel||spot)closePeek()});
 drawColChip();
 drawViewBtn();$('zout').onclick=()=>zoomAt(1/1.4);
 pins.addEventListener('click',e=>{const b=e.target.closest('[data-osm]');if(!b)return;e.stopPropagation();const q=BASE.p[+b.dataset.osm];if(!q)return;const K=OSMK[q[0]];let t=(q[1]||K[0])+(q[1]&&!q[1].toLowerCase().includes(K[0].split(' ')[0].toLowerCase())?' · '+K[0]:'');if(S.me)t+=' · '+fmtM(dist(S.me.lat,S.me.lng,ilat(q[3]),ilng(q[2])))+' away';toast(t)});
@@ -2527,7 +2552,7 @@ function pstHtml(p){const L=pstOf(p.id),id=esc(p.id);
     (canAddPic(p)?'<button type="button" class="btn sm" data-pstadd="'+id+'">📖 Add a story</button>':'')+'</section>'}
 function pstSheet(id){const p=P(id);if(!p)return;if(tier()==='guest'){go('gate');return}const w=knownWho();
   sheet('<div class="in"><h2>📖 Add a story</h2><p class="note">For '+esc(p.name)+'. It goes underneath the stories already there; nothing is replaced. '+(isAdmin?'As staff, yours goes live straight away.':'We check every story before it goes live, and you get points when it does.')+'</p>'+
-   '<form class="f" id="pstF" data-place="'+esc(id)+'"><label>Title<input id="pstT" maxlength="90" required placeholder="For example: The grey lady of the old hall"></label>'+
+   '<form class="f" id="pstF" data-for="'+esc(id)+'"><label>Title<input id="pstT" maxlength="90" required placeholder="For example: The grey lady of the old hall"></label>'+
    '<label>What kind of story?<select id="pstK">'+Object.entries(STY).map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join('')+'</select></label>'+
    '<label>The story<textarea id="pstX" rows="9" maxlength="4000" required placeholder="Tell it in your own words. Leave a blank line between paragraphs."></textarea></label>'+
    '<label>Where it came from (optional link, starts https://)<input id="pstS" type="url" maxlength="300" placeholder="https://…"></label>'+
@@ -2538,7 +2563,7 @@ document.addEventListener('click',async e=>{const a=e.target.closest('[data-psta
   const d=e.target.closest('[data-pstdel]');if(!d||!isAdmin||!db)return;if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Tap again to remove';return}
   try{await db.doc('pstory/'+d.dataset.pstdel).delete();const c=d.closest('.pstc');if(c)c.remove()}catch(err){d.textContent='Couldn’t remove. Try again'}});
 document.addEventListener('submit',async e=>{const f=e.target.closest('#pstF');if(!f)return;e.preventDefault();const m=$('pstM'),bad=t=>{m.textContent=t;m.className='msg bad'};
-  const place=f.dataset.place,p=P(place),title=$('pstT').value.trim(),text=$('pstX').value.trim(),src=$('pstS').value.trim(),stype=STY[$('pstK').value]?$('pstK').value:'other';
+  const place=f.dataset.for,p=P(place),title=$('pstT').value.trim(),text=$('pstX').value.trim(),src=$('pstS').value.trim(),stype=STY[$('pstK').value]?$('pstK').value:'other';
   if(frozen())return bad(FROZEN);
   if(title.length<3)return bad('Add a short title.');if(text.length<40)return bad('Please write a little more: at least a couple of sentences.');
   if(src&&!/^https:\/\/[^\s]+\.[^\s]+$/.test(src))return bad('The source link must start with https://');
@@ -2553,14 +2578,14 @@ document.addEventListener('submit',async e=>{const f=e.target.closest('#pstF');i
   catch(err){bad('Couldn\'t send: '+(err&&(err.code||err.message)||'error')+'. Try again.')}});
 function vlinkSheet(id){const p=P(id);if(!p)return;if(tier()==='guest'){go('gate');return}const w=knownWho();
   sheet('<div class="in"><h2>🎬 Share a video or link</h2><p class="note">For '+esc(p.name)+'. A YouTube video works best: it plays right on the map. Other links show as a button. We check everything before it goes live.</p>'+
-   '<form class="f" id="vlF" data-place="'+esc(id)+'"><label>Video or web link<input id="vlU" type="url" maxlength="300" required placeholder="https://youtu.be/…"></label>'+
+   '<form class="f" id="vlF" data-for="'+esc(id)+'"><label>Video or web link<input id="vlU" type="url" maxlength="300" required placeholder="https://youtu.be/…"></label>'+
    '<label>What is it? (optional)<textarea id="vlN" rows="3" maxlength="400" placeholder="For example: my drone flight over the old pit"></textarea></label>'+
    '<label>Your name<input id="vlName" maxlength="60" required value="'+esc(w.name||'')+'"></label><label>Email<input id="vlE" type="email" maxlength="120" required value="'+esc(w.email||'')+'"></label>'+
    '<label class="tick"><input type="checkbox" id="vlOk"> This is my video or link, or I have the right to share it.</label>'+
    '<div class="row"><button class="btn">Send for checking</button></div><p class="msg" id="vlM" aria-live="polite"></p></form></div>')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vlink]');if(b)vlinkSheet(b.dataset.vlink)});
 document.addEventListener('submit',async e=>{const f=e.target.closest('#vlF');if(!f)return;e.preventDefault();const m=$('vlM'),bad=t=>{m.textContent=t;m.className='msg bad'};
-  const u=$('vlU').value.trim(),yt=ytId(u),name=$('vlName').value.trim(),email=$('vlE').value.trim(),place=f.dataset.place,p=P(place);
+  const u=$('vlU').value.trim(),yt=ytId(u),name=$('vlName').value.trim(),email=$('vlE').value.trim(),place=f.dataset.for,p=P(place);
   if(frozen())return bad(FROZEN);
   if(!yt&&!/^https:\/\/[^\s]+\.[^\s]+$/.test(u))return bad('Paste a link that starts with https://');
   if(!name||!okEmail(email))return bad('Add your name and a valid email.');if(!$('vlOk').checked)return bad('Please tick the box.');
@@ -3806,7 +3831,8 @@ function tagPillars(){document.querySelectorAll('.view .acat').forEach(h=>{if(h.
 function cmdTry(f,d){try{return f()}catch(e){return d}}
 function revealEl(el){let ch=false;for(let d=el;d;d=d.parentElement){if(d.tagName==='DETAILS')d.open=true;if(d.classList&&d.classList.contains('asec')&&d.classList.contains('shut')){asSet(d,false);ch=true}}if(ch)asSave()}
 function goTo(h,kw){if(location.hash!==h)location.hash=h;setTimeout(()=>{if(kw==='Social posts')return goSoc();const v=$('v-'+h.slice(1));if(!v)return;const k=kw.toLowerCase();
-  const el=[...v.querySelectorAll('h3,h4,h5,summary,.acat')].find(x=>x.textContent.toLowerCase().includes(k));if(!el){window.scrollTo({top:0,behavior:'smooth'});return}
+  // "#id" jumps straight to that box (the heading text can also appear elsewhere on the page)
+  const el=kw.charAt(0)==='#'?$(kw.slice(1)):[...v.querySelectorAll('h3,h4,h5,summary,.acat')].find(x=>x.textContent.toLowerCase().includes(k));if(!el){window.scrollTo({top:0,behavior:'smooth'});return}
   revealEl(el);
   const box=el.closest('.card,details')||el;box.scrollIntoView({behavior:'smooth',block:'start'});box.classList.add('socflash');setTimeout(()=>box.classList.remove('socflash'),2400)},350)}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-go]');if(!a)return;e.preventDefault();goTo(a.getAttribute('href'),a.dataset.go)});
@@ -3816,7 +3842,7 @@ async function discWaitLoad(){if(location.protocol==='file:'||Date.now()-discWai
   try{const j=await (await fetch('/api/discoveries/review',{headers:{'x-magpye':'1'}})).json();if(j.ok){discWaitN=(j.batches||[]).filter(b=>b.st==='pending').reduce((a,b)=>a+(+b.n||0),0);cmdTry(renderApprv)}}catch(e){}}
 function renderApprv(){const L=$('apprvList');if(!L)return;discWaitLoad();
   const A=[['📣','Social posts to check','r',cmdTry(()=>{const now=Date.now();return Object.values(spost).filter(p=>p.week&&!p.ok&&!p.flag&&!socBusy(p)&&+p.when>now-12*3600e3).length},0),'#admin','Social posts'],
-    ['⚠️','Posts that failed to go out','r',cmdTry(()=>Object.values(spost).filter(socFailed).length,0),'#admin','Failed to go out'],
+    ['⚠️','Posts that failed to go out','r',cmdTry(()=>Object.values(spost).filter(socFailed).length,0),'#admin','#socFailBox'],
     ['🧭','New places to check (discoveries)','a',discWaitN,'#review','Discoveries waiting'],
     ['📜','Archive stories to check','a',cmdTry(()=>Object.keys(arcq).length,0),'#review','Stories waiting for checking'],
     ['🗳️','Posts and photos sent in by members','a',cmdTry(()=>allSubs.filter(x=>!reviews[x.k]).length,0),'#review','Waiting for review'],

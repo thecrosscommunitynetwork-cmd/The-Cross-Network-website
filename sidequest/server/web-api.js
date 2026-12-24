@@ -2306,8 +2306,16 @@ async function cxVideoFile(env, url, toolkit, tool, app) {
 }
 async function socTt(env, s, r) {
   // never post to any TikTok account but The Cross Network's
-  let ttErr = '';
-  const who = JSON.stringify(await composio(env, 'TIKTOK_GET_USER_STATS', {}).catch(e => { ttErr = String(e && e.message || e).slice(0, 120); return {}; })).toLowerCase();
+  // (24 Dec 2026) TikTok's stats step no longer sends the account name, so ask TikTok's own user info through our connection
+  let ttErr = '', who = '';
+  try {
+    const j = await cxAccounts(env, '&toolkit_slugs=tiktok');
+    const acct = ((j.items || []).find(a => a.status === 'ACTIVE' && (!a.toolkit?.slug || a.toolkit.slug === 'tiktok')) || {}).id;
+    if (!acct) throw new Error('TikTok isn’t connected');
+    const d = await cxProxy(env, acct, 'https://open.tiktokapis.com/v2/user/info/?fields=open_id,display_name,username');
+    const u = (d && d.data && d.data.user) || {};
+    who = JSON.stringify({ username: String(u.username || ''), display_name: String(u.display_name || '') }).toLowerCase();
+  } catch (e) { ttErr = String(e && e.message || e).slice(0, 120); }
   if (ttErr) throw new Error('Couldn’t check TikTok just now (' + ttErr + '). It will try again.');
   if (!who.includes('"' + SOC_TT + '"') && !who.includes('@' + SOC_TT)) {
     // say which account TikTok reports (its public name only), so a wrong account or a missing name is easy to see
@@ -2316,11 +2324,11 @@ async function socTt(env, s, r) {
   }
   const key = await cxVideoFile(env, s.video, 'tiktok', 'TIKTOK_UPLOAD_VIDEO', 'TikTok');
   const caption = String(s.tt || s.ig || s.fb || '').slice(0, 2200);
-  // is_aigc labels it as AI-made in TikTok: our videos use AI pictures and voices, so it's on unless the post says otherwise
-  const d = await composio(env, 'TIKTOK_UPLOAD_VIDEO', { file_to_upload: { name: 'magpye-map.mp4', mimetype: 'video/mp4', s3key: key }, caption, is_aigc: s.aiMade !== false, publish: false });
+  // TikTok's upload step no longer takes the AI label, so the draft note reminds Steve to switch on "AI-generated content"
+  const d = await composio(env, 'TIKTOK_UPLOAD_VIDEO', { file_to_upload: { name: 'magpye-map.mp4', mimetype: 'video/mp4', s3key: key }, caption, publish: false });
   const id = String(d.publish_id || d.data?.publish_id || d.response_data?.publish_id || '');
   if (!id) throw new Error('TikTok didn’t take the video.');
-  return { ...r, st: 'done', id, link: 'https://www.tiktok.com/@' + SOC_TT, note: 'In your TikTok drafts: open TikTok and tap Post.' };
+  return { ...r, st: 'done', id, link: 'https://www.tiktok.com/@' + SOC_TT, note: 'In your TikTok drafts: open TikTok, switch on “AI-generated content” (it uses an AI voice or pictures), then tap Post.' };
 }
 
 // Facebook: The Cross Community Network Page (SOC_FB), or The Magpye Map Page (SOC_FBM) for posts ticked for it.

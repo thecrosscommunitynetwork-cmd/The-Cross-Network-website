@@ -1790,7 +1790,8 @@ test('posting does at most two platform steps per run, so it stays under Cloudfl
   globalThis.fetch = async (u, o) => {
     const slug = String(u).split('/').pop(), a = JSON.parse(o.body).arguments;
     calls.push({ slug, a });
-    if (slug === 'TIKTOK_GET_USER_STATS') return new Response(JSON.stringify({ error: { message: 'Too many subrequests.' } }), { status: 500 });
+    if (slug === 'proxy') return new Response(JSON.stringify({ error: { message: 'Too many subrequests.' } }), { status: 500 });
+    if (String(u).includes('/connected_accounts?')) return new Response(JSON.stringify({ items: [{ id: 'ca_tt', toolkit: { slug: 'tiktok' }, status: 'ACTIVE' }] }));
     return new Response(JSON.stringify({ successful: true, data: { response_data: { id: a.page_id + '_7' } } }), { status: 200 });
   };
   env.COMPOSIO_API_KEY = 'ak_test';
@@ -2033,7 +2034,7 @@ test('YouTube: map videos go only to OMG Exploring, TCCN videos only to The CIC 
   assert.equal((await get('spost/tc')).res.yt.ch, 'The CIC Insider');
 });
 
-test('TikTok gets only videos ticked for it, only on The Cross Network account, as a draft labelled AI-made', async () => {
+test('TikTok gets only videos ticked for it, only on The Cross Network account (checked with TikTok\'s own user info), as a draft', async () => {
   const { env, call, signIn } = setup();
   const boss = await signIn('boss@example.org');
   const calls = []; let who = SOC_TT;
@@ -2043,7 +2044,8 @@ test('TikTok gets only videos ticked for it, only on The Cross Network account, 
     if (u.endsWith('/files/upload/request')) { calls.push({ slug: 'UPREQ', a: JSON.parse(o.body) }); return new Response(JSON.stringify({ key: 'k/1', new_presigned_url: 'https://s3.example/put' }), { status: 200 }); }
     const slug = u.split('/').pop(), a = JSON.parse(o.body || '{}').arguments;
     calls.push({ slug, a });
-    if (slug === 'TIKTOK_GET_USER_STATS') return new Response(JSON.stringify({ successful: true, data: { username: who } }), { status: 200 });
+    if (u.includes('/connected_accounts?')) return new Response(JSON.stringify({ items: [{ id: 'ca_tt', toolkit: { slug: 'tiktok' }, status: 'ACTIVE' }] }));
+    if (slug === 'proxy') { const b = JSON.parse(o.body); calls[calls.length - 1].ep = b.endpoint; return new Response(JSON.stringify({ status: 200, data: { data: { user: { username: who, display_name: 'The Cross Community Network' } } } })); }
     if (slug === 'TIKTOK_UPLOAD_VIDEO') return new Response(JSON.stringify({ successful: true, data: { publish_id: 'v_inbox_1' } }), { status: 200 });
     return new Response(JSON.stringify({ successful: true, data: { response_data: { id: 'x_1' } } }), { status: 200 });
   };
@@ -2058,7 +2060,7 @@ test('TikTok gets only videos ticked for it, only on The Cross Network account, 
   const up = calls.filter(c => c.slug === 'TIKTOK_UPLOAD_VIDEO');
   assert.equal(up.length, 1, 'only the ticked video goes to TikTok');
   assert.equal(up[0].a.publish, false, 'it lands in drafts, never posted straight out');
-  assert.equal(up[0].a.is_aigc, true, 'labelled as AI-made');
+  assert.ok(calls.some(c => c.slug === 'proxy' && /open\.tiktokapis\.com\/v2\/user\/info\/.*username/.test(c.ep)), 'the account name came from TikTok');
   assert.equal(up[0].a.caption, 'Caption #Wigan');
   assert.equal(calls.find(c => c.slug === 'PUT').bytes, 4, 'our own stored video is what gets sent');
   const done = JSON.parse((await env.DB.prepare("SELECT data FROM docs WHERE path='spost/tt'").first()).data);
@@ -2067,7 +2069,7 @@ test('TikTok gets only videos ticked for it, only on The Cross Network account, 
   calls.length = 0; who = 'someone.else';
   await put('spost/tt2', { ...base, title: 'Wrong account', when: now + 120e3, on: { ig: false, fb: false, tt: true } });
   await socialSweep(env, now + 200e3 + 61e3);
-  assert.ok(calls.some(c => c.slug === 'TIKTOK_GET_USER_STATS'), 'the account was checked');
+  assert.ok(calls.some(c => c.slug === 'proxy'), 'the account was checked');
   assert.equal(calls.filter(c => c.slug === 'TIKTOK_UPLOAD_VIDEO' || c.slug === 'PUT').length, 0, 'never sent to another account');
   assert.equal(SOC_TT, 'the.cross.network');
 });

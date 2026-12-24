@@ -1,4 +1,5 @@
 {
+  "0": "ref_node_fs",
   "5": "import.mjs",
   "9": "vr.bundle.js",
   "10": "readDoc",
@@ -19,7 +20,7 @@
   "27": "HyperFrames Composition Project",
   "28": "HyperFrames Composition Project",
   "29": "app-shell/package.json",
-  "30": "logErr",
+  "30": "socialSweep",
   "31": "constructor",
   "32": "PackageDescription",
   "33": "CapApp-SPM/README.md",
@@ -88,13 +89,16 @@
   "105": "prune-videos.mjs",
   "106": "steps",
   "107": "Diff review, 24 Dec 2026 (hourly)",
+  "108": "wt",
   "109": "Daily discoveries (Steve, 23 Dec 2026)",
+  "110": "week-2026-12-20/stories/upload.mjs",
   "111": "OMG Exploring: daily place videos, kept in stock",
+  "112": "flagged.mjs",
   "113": "ref_fs",
   "114": "l_",
   "115": "Ym",
   "203": "limit",
   "376": "route",
   "411": "numpy",
-  "426": "ref_node_path"
+  "426": "tccn/site/deploy.mjs"
 }

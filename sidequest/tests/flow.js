@@ -294,9 +294,16 @@ await p.keyboard.press('Escape');await go('map');await p.click('#findChip');awai
 log('map-find-town',ft.includes('Leigh')&&(await p.isHidden('#findPanel')),ft.slice(0,80));
 await p.click('#findChip');await p.fill('#mfQ','pier');await p.waitForTimeout(150);await p.click('#mfRes [data-findplace]');await p.waitForTimeout(300);log('map-find-place',(await p.isVisible('#sheet'))&&(await p.textContent('#sheet')).toLowerCase().includes('pier'),'');
 await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(300);
-await p.click('#sheet [data-vlink]');await p.waitForTimeout(200);await p.fill('#vlU','https://youtu.be/HuDkEFwo0aY');await p.fill('#vlName','Visitor Three');await p.fill('#vlE','v3@example.org');await p.check('#vlOk');await p.$eval('#vlF',f=>f.requestSubmit());
+await p.click('#sheet [data-vlink]');await p.waitForTimeout(200);await p.click('#vlU');await p.waitForTimeout(250);await p.click('#vlN');await p.waitForTimeout(250);log('form-stays-open-on-click',await p.isVisible('#vlU')&&!(await p.$eval('#sheet',s=>s.classList.contains('hide'))),'');await p.fill('#vlU','https://youtu.be/HuDkEFwo0aY');await p.fill('#vlName','Visitor Three');await p.fill('#vlE','v3@example.org');await p.check('#vlOk');await p.$eval('#vlF',f=>f.requestSubmit());
 for(let i=0;i<20&&!(STORE['inbox/visitor3']?.subs||[]).some(x=>x.kind==='vlink');i++)await p.waitForTimeout(100);
 log('member-sends-video',(STORE['inbox/visitor3']?.subs||[]).some(x=>x.kind==='vlink'&&x.yt==='HuDkEFwo0aY'&&x.place==='pier'),'');
+{ // tapping the map closes an open card (Steve, 24 Dec 2026)
+  const open=!(await p.$eval('#sheet',s=>s.classList.contains('hide')));
+  const pt=await p.evaluate(()=>{const b=document.getElementById('mapBox').getBoundingClientRect();for(let y=b.top+120;y<b.bottom-140;y+=23)for(let x=b.left+30;x<b.right-30;x+=29){const el=document.elementFromPoint(x,y);if(el&&(el.id==='mapSvg'||el.closest('#mapSvg')||el.id==='mapBox'||el.id==='pins'))return [x,y]}return null});
+  if(pt){await p.mouse.click(pt[0],pt[1]);await p.waitForTimeout(400)}
+  log('tap-map-closes-card',open&&!!pt&&await p.$eval('#sheet',s=>s.classList.contains('hide')),JSON.stringify({open,pt}));
+  await p.click('[data-place="pier"]').catch(()=>{});await p.waitForTimeout(300);await p.keyboard.press('Escape');await p.waitForTimeout(250);
+  log('escape-closes-card',await p.$eval('#peek',s=>s.classList.contains('hide')),''); }
 // place stories (Steve, 23 Dec 2026): several per place; a member's goes for checking, staff add straight away, nothing is replaced
 await p.keyboard.press('Escape');await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(300);
 await p.click('#sheet [data-pstadd]');await p.waitForTimeout(200);await p.fill('#pstT','The ghost on the pier');await p.selectOption('#pstK','folk');await p.fill('#pstX','People say a woman in grey walks the end of the pier on foggy nights.\n\nFishermen in the 1920s told the story to their children.');await p.fill('#pstN','Visitor Three');await p.fill('#pstE','v3@example.org');await p.check('#pstOk');await p.$eval('#pstF',f=>f.requestSubmit());
