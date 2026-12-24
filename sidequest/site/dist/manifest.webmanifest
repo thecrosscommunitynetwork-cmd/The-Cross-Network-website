@@ -1,7 +1,7 @@
 {
  "name": "The Magpye Map",
  "short_name": "Magpye Map",
- "description": "A free interactive heritage map of Wigan. Explore quest sites on the canal, read the stories of Wigan Pier and Trencherfield Mill, and share old photos.",
+ "description": "A free interactive heritage map. Started in Wigan, now growing across the UK: hidden places, history, folklore, old photos and quests.",
  "lang": "en-GB",
  "start_url": "/",
  "scope": "/",

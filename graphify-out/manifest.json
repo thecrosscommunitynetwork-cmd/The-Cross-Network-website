@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1798116362.210759,
-    "seen": 1798117124.4068747,
-    "ast_hash": "26a85b22f7f2f6de77cfdd5e733d81ed",
+    "mtime": 1798125190.8713017,
+    "seen": 1798125798.6689432,
+    "ast_hash": "e489c4a63fbb2f3a772de5a8aeee0cdc",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1798094836.463806,
-    "seen": 1798094850.6054616,
-    "ast_hash": "fefcca85b0883bac2edd50f458983501",
+    "mtime": 1798125337.456778,
+    "seen": 1798125798.667382,
+    "ast_hash": "15e5bcc4f3cbfa3bcb47ff30fda10938",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
@@ -5616,9 +5616,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/last-reviewed.txt": {
-    "mtime": 1798117187.9196098,
-    "seen": 1798117190.4772723,
-    "ast_hash": "3ecda8d1d64859122344e00af811e0d4",
+    "mtime": 1798120009.8559482,
+    "seen": 1798125798.6688993,
+    "ast_hash": "3bbdbbbca4f5458d64259ab748a3da27",
     "semantic_hash": ""
   },
   "sidequest/marketing/move-to-r2.mjs": {
@@ -5706,9 +5706,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/SCHEDULE.md": {
-    "mtime": 1798117172.006807,
-    "seen": 1798117190.4773965,
-    "ast_hash": "729495a601bd3234c98707638e12de9f",
+    "mtime": 1798123611.0019164,
+    "seen": 1798125798.6690242,
+    "ast_hash": "d097e35102d1a342a97fb997e4c9a3eb",
     "semantic_hash": ""
   },
   "sidequest/marketing/tccn-ads/img/aerial-page.png": {
@@ -6027,6 +6027,18 @@
     "mtime": 1798111233.0395138,
     "seen": 1798112822.5931273,
     "ast_hash": "21757ab370ab063d3d42dc11eb2abbda",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/og-src/og.html": {
+    "mtime": 1798125182.1126208,
+    "seen": 1798125798.669132,
+    "ast_hash": "24a9c69f4d07776296bfc4b017c39ffb",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/graphics/og-maggie.png": {
+    "mtime": 1798125182.1076012,
+    "seen": 1798125798.6743174,
+    "ast_hash": "9c0eb407d79257c6ea0aad6c4384382c",
     "semantic_hash": ""
   },
   "package-lock.json": {

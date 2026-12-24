@@ -1,11 +1,11 @@
 # The Magpye Map
 
-> A free interactive heritage map of Wigan. Explore quest sites on the canal, read the stories of Wigan Pier and Trencherfield Mill, and share old photos.
+> A free interactive heritage map. Started in Wigan, now growing across the UK: hidden places, history, folklore, old photos and quests.
 
 The Magpye Map is made by The Cross Community Network CIC, a community interest company in Wigan, Greater Manchester, UK. It is free to use in any web browser. Contact: the Message us form at https://themagpyemap.co.uk/#contact
 
 ## Key facts
-- What: an interactive heritage map of Wigan with quest sites, heritage stories, a community photo archive, monthly photo competitions and a local business directory.
+- What: a free interactive heritage map, started in Wigan and growing across the UK, with quest sites, heritage stories, a community photo archive, monthly photo competitions and a local business directory.
 - Where: Wigan, Greater Manchester, England, including Wigan Pier, the Leeds and Liverpool Canal, Trencherfield Mill, the Wigan Flashes and Haigh Woodland Park.
 - Cost: free for visitors. Businesses can be listed for £10 a month or £100 a year.
 - How points work: get within 80 metres of a quest site and tap Collect.

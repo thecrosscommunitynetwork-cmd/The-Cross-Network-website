@@ -21,8 +21,8 @@ const OUT = path.join(HERE, 'dist');
 const SITE = (process.env.SITE_URL || 'https://themagpyemap.co.uk').replace(/\/$/, '');
 const ORG = 'The Cross Community Network CIC';
 const NAME = 'The Magpye Map';
-const TAGLINE = 'An interactive heritage map of Wigan';
-const DESC = 'A free interactive heritage map of Wigan. Explore quest sites on the canal, read the stories of Wigan Pier and Trencherfield Mill, and share old photos.';
+const TAGLINE = 'A free map of hidden places, history and folklore';
+const DESC = 'A free interactive heritage map. Started in Wigan, now growing across the UK: hidden places, history, folklore, old photos and quests.';
 // Search engines show about 70 to 160 characters of a description: trim long ones at a word, pad very short ones.
 const DESC_MIN = 70, DESC_MAX = 160;
 function fitDesc(d) {
@@ -186,7 +186,7 @@ function head({ title: rawTitle, desc: rawDesc, url, type = 'website', extra = '
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(SITE + url)}">
-${img ? `<meta property="og:image" content="${esc(SITE + img.src)}">\n<meta property="og:image:alt" content="${esc(img.alt || title)}">` : `<meta property="og:image" content="${SITE}/og.png">\n<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="The Magpye Map: This is your heritage &amp; more">`}
+${img ? `<meta property="og:image" content="${esc(SITE + img.src)}">\n<meta property="og:image:alt" content="${esc(img.alt || title)}">` : `<meta property="og:image" content="${SITE}/og-maggie.png">\n<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Maggie the magpie, mascot of The Magpye Map: This is your heritage &amp; more">`}
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="${esc(g.region)}"><meta name="geo.placename" content="${esc(g.name)}">
@@ -283,7 +283,7 @@ const put = (f, s) => { files[f] = s; };
 // 2. places
 put('places/index.html', page({
   title: `Places to explore in Wigan | ${NAME}`, url: '/places/',
-  desc: `Every quest site, heritage spot, museum, park and nature reserve on ${NAME}, the interactive heritage map of Wigan.`,
+  desc: `Every quest site, heritage spot, museum, park and nature reserve on ${NAME}, the free heritage map that started in Wigan and is growing across the UK.`,
   crumbs: [['Places', '/places/']],
   body: `<h1>Places to explore in Wigan</h1><p class="lede">${esc(DEF.explore)}</p>
 <ul class="cards">${PLACES.map(p => `<li><a href="/places/${slug(p)}/">${esc(p.name)}</a><div class="meta">${esc(CAT[p.cat] || '')} · ${esc(p.addr)}</div><p>${esc(p.about)}</p></li>`).join('')}</ul>`,
@@ -643,7 +643,7 @@ put('llms.txt', `# ${NAME}
 ${NAME} is made by ${ORG}, a community interest company in Wigan, Greater Manchester, UK. It is free to use in any web browser. Contact: the Message us form at ${SITE}/#contact
 
 ## Key facts
-- What: an interactive heritage map of Wigan with quest sites, heritage stories, a community photo archive, monthly photo competitions and a local business directory.
+- What: a free interactive heritage map, started in Wigan and growing across the UK, with quest sites, heritage stories, a community photo archive, monthly photo competitions and a local business directory.
 - Where: Wigan, Greater Manchester, England, including Wigan Pier, the Leeds and Liverpool Canal, Trencherfield Mill, the Wigan Flashes and Haigh Woodland Park.
 - Cost: free for visitors. Businesses can be listed for £10 a month or £100 a year.
 - How points work: get within 80 metres of a quest site and tap Collect.
@@ -699,7 +699,9 @@ for (const [f, s] of Object.entries(files)) { const p = path.join(OUT, f); fs.mk
 fs.mkdirSync(path.join(OUT, 'fonts'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'marketing/fonts/PlusJakartaSans.ttf'), path.join(OUT, 'fonts/PlusJakartaSans.ttf'));
 fs.copyFileSync(path.join(ROOT, 'marketing/fonts/PlusJakartaSans.woff2'), path.join(OUT, 'fonts/PlusJakartaSans.woff2'));
-fs.copyFileSync(path.join(ROOT, 'marketing/graphics/fb-landscape.png'), path.join(OUT, 'og.png'));
+// Link preview picture with Maggie, the mascot (Steve, 24 Dec 2026). Source: marketing/graphics/og-src/og.html. The old
+// buildings picture (fb-landscape.png) stays in marketing/graphics for other uses.
+for (const f of ['og.png', 'og-maggie.png']) fs.copyFileSync(path.join(ROOT, 'marketing/graphics/og-maggie.png'), path.join(OUT, f));
 // pictures for the archive articles and the stories (AI ones are labelled wherever they are shown)
 for (const d of ['st']) { fs.mkdirSync(path.join(OUT, 'img', d), { recursive: true }); for (const f of fs.readdirSync(path.join(ROOT, 'marketing/graphics', d))) fs.copyFileSync(path.join(ROOT, 'marketing/graphics', d, f), path.join(OUT, 'img', d, f)); }
 fs.mkdirSync(path.join(OUT, 'img/arc'), { recursive: true });
