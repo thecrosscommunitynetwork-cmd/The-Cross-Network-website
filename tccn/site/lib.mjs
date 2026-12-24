@@ -101,6 +101,7 @@ function footer() {
 <div class="ft-brand">${img('ccn-logo', `${ORG} logo`)}<p><b>${ORG}</b><br>Professional services. Community impact. Lasting stories.</p>
 <p class="ft-c">${icon('pin')} Wigan, Greater Manchester<br>${icon('mail')} <a href="mailto:${EMAIL}">${EMAIL}</a><br>${icon('chat')} <a href="${wa('Hi TCCN, ')}" rel="noopener">WhatsApp us</a></p></div>
 ${col('Services', SERVICES.map(s => [s[0], s[1]]))}
+${col('Popular in Wigan', [['/web-design', 'Web design Wigan'], ['/logo-design-wigan', 'Logo design & branding'], ['/t-shirt-printing-wigan', 'T-shirt & hoodie printing'], ['/flyers-and-business-cards-wigan', 'Flyers & business cards'], ['/aerial-photography-wigan', 'Aerial photography'], ['/video-production-wigan', 'Video production'], ['/drone-services', 'Drone roof checks']])}
 ${col('Community', [['/events', 'Events & TechMates'], ['/growth-hub', 'Funding, jobs & volunteering'], ['/vcfse', 'VCFSE support'], ['/partners', 'Partners'], ['/future', 'Where we’re heading'], ['/contact#ideas', 'Suggest an idea'], ['/money', 'Money made simple']])}
 ${col('Network', NETWORK.map(([n, u]) => [u === SITE ? '/' : u, n]).concat([['/journal', 'Journal'], ['/questions', 'Questions & answers']]))}
 </div>

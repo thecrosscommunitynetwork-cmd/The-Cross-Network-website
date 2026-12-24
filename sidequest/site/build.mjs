@@ -378,11 +378,11 @@ const WIGAN = [53.5450, -2.6318];
 const miles = p => { const R = 3958.8, r = x => x * Math.PI / 180, dLa = r(p.lat - WIGAN[0]), dLo = r(p.lng - WIGAN[1]);
   return 2 * R * Math.asin(Math.sqrt(Math.sin(dLa / 2) ** 2 + Math.cos(r(WIGAN[0])) * Math.cos(r(p.lat)) * Math.sin(dLo / 2) ** 2)); };
 const GUIDES = [
-  { slug: 'historic-places-in-wigan', cat: 'heritage', max: 25, h: 'Historic places in and around Wigan',
-    t: 'Historic places in Wigan to visit', d: 'Halls, churches, crosses, canals and monuments in and around Wigan, nearest first, with what to look for and links to the official records.',
+  { slug: 'historic-places-in-wigan', cat: 'heritage', max: 25, h: 'Wigan history: historic places in and around Wigan',
+    t: 'Wigan history: historic places to visit', d: 'Halls, churches, crosses, canals and monuments in and around Wigan, nearest first, with what to look for and links to the official records.',
     i: 'Wigan has centuries of history hidden in plain sight: medieval crosses, old halls, churches, canal works and the traces of coal and cotton. These are the heritage places on the Magpye Map closest to Wigan town centre.' },
-  { slug: 'mining-heritage-wigan', cat: 'mining', max: 20, h: 'Coal mining heritage around Wigan',
-    t: 'Coal mining heritage in Wigan and the North West', d: 'Old pits, soughs, pit wheels and mining memorials around Wigan and the North West, nearest first, from the Magpye Map.',
+  { slug: 'mining-heritage-wigan', cat: 'mining', max: 20, h: 'Wigan mining heritage: coal mining places around Wigan',
+    t: 'Wigan mining heritage: pits, memorials and tunnels', d: 'Old pits, soughs, pit wheels and mining memorials around Wigan and the North West, nearest first, from the Magpye Map.',
     i: 'Coal shaped Wigan for hundreds of years. Most pits have gone, but tunnels, memorials, pit wheels and landscapes still tell the story. These are the mining heritage places on the Magpye Map, nearest to Wigan first.' },
   { slug: 'museums-near-wigan', cat: 'museum', max: 20, h: 'Museums near Wigan',
     t: 'Museums near Wigan: days out with history', d: 'The museums nearest to Wigan on the Magpye Map, with distances, so you can plan a day out with history.',
@@ -393,19 +393,25 @@ const GUIDES = [
   { slug: 'hills-and-viewpoints-near-wigan', cat: 'views', max: 20, h: 'Hills and viewpoints near Wigan',
     t: 'Hills and viewpoints near Wigan', d: 'Hills, summits and viewpoints near Wigan for big views across Lancashire and Greater Manchester, nearest first.',
     i: 'On a clear day the hills around Wigan look out over Lancashire, Greater Manchester and beyond. These are the hills and viewpoints on the Magpye Map nearest to Wigan. Check the weather, wear good footwear and stick to paths.' },
-  { slug: 'war-memorials-near-wigan', cat: 'memorial', max: 20, h: 'War memorials and remembrance near Wigan',
-    t: 'War memorials near Wigan', d: 'War memorials and places of remembrance in and around Wigan, nearest first, from the Magpye Map.',
+  { slug: 'war-memorials-near-wigan', cat: 'memorial', max: 20, h: 'War memorials in Wigan and nearby',
+    t: 'War memorials in Wigan and nearby', d: 'War memorials and places of remembrance in and around Wigan, nearest first, from the Magpye Map.',
     i: 'Every town and village around Wigan remembers its people who served. These are the memorials on the Magpye Map nearest to Wigan, with links to their records where we have them.' },
 ];
+// ghost stories and other folklore are separate guides, so each page is about one thing
+const GHOSTLY = /ghost|haunt|spectre|apparition|phantom/i;
+const loreLine = re => p => { const l = loreOf(p); return l ? (l.f.find(t => !re || re.test(t)) || '') : ''; };
 GUIDES.push(
-  { slug: 'halloween-ghost-stories-and-folklore-near-wigan', pick: p => { const l = loreOf(p); return !!(l && l.f.length); }, max: 25, h: 'Ghost stories, boggarts and folklore near Wigan',
-    t: 'Halloween: ghost stories and folklore near Wigan', d: 'Haunted halls, boggarts, witches and old legends at real places near Wigan, nearest first, from the Magpye Map.',
-    i: 'Looking for something spooky this Halloween? These real places near Wigan all have a ghost story, boggart tale or old legend attached. Legends are stories handed down over the years: they are part of a place’s character, not proven history. Always respect private land and visit safely.' },
+  { slug: 'wigan-ghost-stories', pick: p => { const l = loreOf(p); return !!(l && l.f.some(t => GHOSTLY.test(t))); }, snip: loreLine(GHOSTLY), max: 25, h: 'Wigan ghost stories: haunted places near Wigan',
+    t: 'Wigan ghost stories: haunted places to visit', d: 'Haunted halls, grey ladies and ghostly legends told about real places in and around Wigan, nearest first, from the Magpye Map.',
+    i: 'Every old town has its ghost stories, and Wigan has plenty. These are the real places near Wigan with a ghost story attached, nearest first, with the tale as it is told. Ghost stories are legends handed down over the years: they are part of a place’s character, not proven history. Always respect private land and visit safely.' },
+  { slug: 'halloween-ghost-stories-and-folklore-near-wigan', pick: p => { const l = loreOf(p); return !!(l && l.f.length && !l.f.some(t => GHOSTLY.test(t))); }, snip: loreLine(null), max: 25, h: 'Wigan folklore and legends: boggarts, witches and old tales',
+    t: 'Wigan folklore and legends near you', d: 'Boggarts, witches, holy wells and old legends told about real places near Wigan, nearest first, from the Magpye Map.',
+    i: 'Long before television, people around Wigan told stories about boggarts, witches, holy wells and strange happenings. These real places near Wigan each have a legend attached, nearest first. Legends are stories handed down over the years: they are part of a place’s character, not proven history.' },
   { slug: 'remembrance-near-wigan', pick: p => p.cat === 'memorial' || colsOf(p).includes('ff'), max: 25, h: 'Remembrance: memorials and battle sites near Wigan',
     t: 'Remembrance: memorials and battle sites near Wigan', d: 'War memorials, battlefields and military history near Wigan for Remembrance, nearest first, from the Magpye Map.',
     i: 'For Remembrance, or any time of year, these are the memorials, battle sites and military history places on the Magpye Map nearest to Wigan, from the Civil War to the World Wars.' },
-  { slug: 'days-out-near-wigan', pick: p => ['museum', 'nature', 'views', 'quest'].includes(p.cat), max: 30, h: 'Days out near Wigan',
-    t: 'Days out near Wigan: museums, parks and views', d: 'Spring, summer and holiday days out near Wigan: museums, parks, nature reserves and viewpoints, nearest first.',
+  { slug: 'days-out-near-wigan', pick: p => ['museum', 'nature', 'views', 'quest'].includes(p.cat), max: 30, h: 'Things to do in and around Wigan',
+    t: 'Things to do in Wigan: days out, museums and parks', d: 'Spring, summer and holiday days out near Wigan: museums, parks, nature reserves and viewpoints, nearest first.',
     i: 'Planning a day out for the Easter or summer holidays? These museums, parks, nature reserves and viewpoints are the nearest to Wigan on the Magpye Map. Check opening times and prices with each place before you travel.' },
 );
 const GUIDE_URLS = ['/guides/', ...GUIDES.map(g => `/guides/${g.slug}/`)];
@@ -421,7 +427,7 @@ for (const g of GUIDES) {
     title: `${g.t} | Magpye Map`.length <= 60 ? `${g.t} | Magpye Map` : g.t, url: `/guides/${g.slug}/`, desc: g.d,
     crumbs: [['Guides', '/guides/'], [g.h, `/guides/${g.slug}/`]],
     body: `<h1>${esc(g.h)}</h1><p>${esc(g.i)}</p><p class="meta">${ps.length} places, nearest to Wigan town centre first. Distances are straight-line miles.</p>
-<ol class="cards">${ps.map(({ p, m }) => `<li><a href="/places/${slug(p)}/">${esc(p.name)}</a><div class="meta">${esc([p.addr, m.toFixed(1) + ' miles from Wigan', p.grade || p.desig].filter(Boolean).join(' · '))}</div>${p.about ? `<p>${esc(p.about)}</p>` : ''}</li>`).join('')}</ol>
+<ol class="cards">${ps.map(({ p, m }) => `<li><a href="/places/${slug(p)}/">${esc(p.name)}</a><div class="meta">${esc([p.addr, m.toFixed(1) + ' miles from Wigan', p.grade || p.desig].filter(Boolean).join(' · '))}</div>${(g.snip && g.snip(p)) || p.about ? `<p>${esc((g.snip && g.snip(p)) || p.about)}</p>` : ''}</li>`).join('')}</ol>
 <h2>Questions people ask</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
 <h2>More guides</h2><ul>${GUIDES.filter(o => o !== g).map(o => `<li><a href="/guides/${o.slug}/">${esc(o.h)}</a></li>`).join('')}</ul>
 <p><a class="btn" href="/">Open the map</a> <a class="btn" href="/collections/">Discovery collections</a></p>`,

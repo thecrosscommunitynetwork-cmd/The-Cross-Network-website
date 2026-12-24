@@ -9,6 +9,7 @@ import { dronePage, webPage, mediaPage, printPage, coursesPage } from './pages-s
 import { rootsPage, ROOTS_FAQ } from './pages-roots.mjs';
 import { moneyPage } from './pages-money.mjs';
 import { startPage } from './pages-start.mjs';
+import { localPages } from './pages-local.mjs';
 import { homePage, aboutPage, eventsPage, growthPage, vcfsePage, partnersPage, futurePage, contactPage, questionsPage, journalIndex, journalPost, legalPage, notFoundPage } from './pages-main.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -89,7 +90,7 @@ const posts = fs.readdirSync(JDIR).filter(f => f.endsWith('.md')).map(f => {
 const LEGAL = n => fs.readFileSync(path.join(ROOT, 'content', 'legal', n + '.html'), 'utf8');
 const pages = [
   homePage(posts), aboutPage(), dronePage(FAQ['drone-services']), webPage(FAQ['web-design']), mediaPage(FAQ.media), printPage(FAQ['design-print']), coursesPage(FAQ.courses), rootsPage(),
-  eventsPage(posts, FAQ.events), growthPage(), vcfsePage(FAQ.vcfse), partnersPage(), futurePage(), contactPage(), startPage(), moneyPage(), questionsPage(GROUPS), journalIndex(posts),
+  eventsPage(posts, FAQ.events), growthPage(), vcfsePage(FAQ.vcfse), partnersPage(), futurePage(), contactPage(), startPage(), moneyPage(), ...localPages(), questionsPage(GROUPS), journalIndex(posts),
   ...posts.map(p => journalPost(p, posts.filter(o => o !== p).slice(0, 3))),
   legalPage('/privacy', 'Privacy & Terms', LEGAL('privacy')), legalPage('/cookies', 'Cookie Policy', LEGAL('cookies')), notFoundPage(),
 ];
