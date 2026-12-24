@@ -1,6 +1,6 @@
 # What goes live, where and when
 
-UK times. Updated Thursday, 24 December 2026 at 13:46.
+UK times. Updated Thursday, 24 December 2026 at 14:46.
 
 **58 posts to come.** ✅ = approved, will go out by itself. ⏳ = waiting for you to press Approve in the admin panel (Social posts box); it won't go out until you do.
 Each post goes to all its platforms at the same time.
@@ -11,18 +11,18 @@ Each post goes to all its platforms at the same time.
 
 ## Thursday 24 December
 
-### 14:03 ✅ Featured app: Plum
-- **What:** Video from The Cross Network (batch 2026-12-20)
-- **Where:** Instagram: The Cross Network; Facebook: The Cross Network page; LinkedIn: your profile
-- **Caption starts:** “Featured app: Plum | The Cross Network Want saving to happen without thinking about it? This month our free money guide features Plum. An app that helps you save, gives you pots to invest in, and helps you track your…”
-- **Link:** https://thecrossnetwork.co.uk/money
-
 ### 15:47 ✅ Media production in Wigan
 - **What:** Video from The Cross Network (batch 2026-12-13)
 - **Where:** Instagram: The Cross Network; Facebook: The Cross Network page; YouTube: The CIC Insider
 - **YouTube title:** Media production in Wigan | The Cross Network, Wigan #Shorts
 - **Caption starts:** “Media production in Wigan | The Cross Network Your story, filmed properly. Filming, editing, photography and podcasting in Wigan. Promos, event coverage and documentary work, filmed and edited end to end. Social…”
 - **Link:** https://thecrossnetwork.co.uk/media/
+
+### 16:39 ✅ Featured app: Plum
+- **What:** Video from The Cross Network (batch 2026-12-20)
+- **Where:** Instagram: The Cross Network; Facebook: The Cross Network page; LinkedIn: your profile
+- **Caption starts:** “Featured app: Plum | The Cross Network Want saving to happen without thinking about it? This month our free money guide features Plum. An app that helps you save, gives you pots to invest in, and helps you track your…”
+- **Link:** https://thecrossnetwork.co.uk/money
 
 ### 18:07 ✅ The White Lady of Lyme Park
 - **What:** Video from The Magpye Map (batch OMG-2026-12-24)
@@ -426,8 +426,8 @@ Each post goes to all its platforms at the same time.
 
 ## Facebook: The Cross Network page (38)
 
-- Thursday 24 December 14:03 ✅ Featured app: Plum
 - Thursday 24 December 15:47 ✅ Media production in Wigan
+- Thursday 24 December 16:39 ✅ Featured app: Plum
 - Thursday 24 December 20:02 ✅ The Crier of Claife
 - Friday 25 December 09:28 ✅ A 17th-century house, saved by its community.
 - Friday 25 December 10:07 ✅ Merry Christmas from The Magpye Map
@@ -485,8 +485,8 @@ Each post goes to all its platforms at the same time.
 
 ## Instagram: The Cross Network (38)
 
-- Thursday 24 December 14:03 ✅ Featured app: Plum
 - Thursday 24 December 15:47 ✅ Media production in Wigan
+- Thursday 24 December 16:39 ✅ Featured app: Plum
 - Thursday 24 December 20:02 ✅ The Crier of Claife
 - Friday 25 December 09:28 ✅ A 17th-century house, saved by its community.
 - Friday 25 December 10:07 ✅ Merry Christmas from The Magpye Map
@@ -592,7 +592,7 @@ Each post goes to all its platforms at the same time.
 
 ## LinkedIn: your profile (10)
 
-- Thursday 24 December 14:03 ✅ Featured app: Plum
+- Thursday 24 December 16:39 ✅ Featured app: Plum
 - Friday 25 December 08:47 ✅ LinkedIn: The Magpye Map
 - Friday 25 December 12:19 ✅ LinkedIn: Logos and branding
 - Friday 25 December 17:23 ✅ LinkedIn: Get found in Wigan
