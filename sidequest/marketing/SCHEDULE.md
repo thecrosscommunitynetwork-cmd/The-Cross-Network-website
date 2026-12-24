@@ -1,8 +1,8 @@
 # What goes live, where and when
 
-UK times. Updated Thursday, 24 December 2026 at 12:59.
+UK times. Updated Thursday, 24 December 2026 at 13:46.
 
-**59 posts to come.** ✅ = approved, will go out by itself. ⏳ = waiting for you to press Approve in the admin panel (Social posts box); it won't go out until you do.
+**58 posts to come.** ✅ = approved, will go out by itself. ⏳ = waiting for you to press Approve in the admin panel (Social posts box); it won't go out until you do.
 Each post goes to all its platforms at the same time.
 
 ---
@@ -11,13 +11,7 @@ Each post goes to all its platforms at the same time.
 
 ## Thursday 24 December
 
-### 13:12 ✅ ✨ Yesterday is history, so come and see it today, and help pro
-- **What:** Post (2 pictures) from The Magpye Map (batch 2026-12-20)
-- **Where:** Instagram: The Cross Network; Facebook: The Cross Network page
-- **Caption starts:** “Yesterday is history, so come and see it today, and help protect it for future generations. Come and see Wigan's history today, and help protect it for tomorrow. Join the Magpye Map, it’s FREE, and add your own story…”
-- **Link:** https://themagpyemap.co.uk/#join
-
-### 13:12 ✅ Featured app: Plum
+### 14:03 ✅ Featured app: Plum
 - **What:** Video from The Cross Network (batch 2026-12-20)
 - **Where:** Instagram: The Cross Network; Facebook: The Cross Network page; LinkedIn: your profile
 - **Caption starts:** “Featured app: Plum | The Cross Network Want saving to happen without thinking about it? This month our free money guide features Plum. An app that helps you save, gives you pots to invest in, and helps you track your…”
@@ -430,10 +424,9 @@ Each post goes to all its platforms at the same time.
 
 # Platform by platform
 
-## Facebook: The Cross Network page (39)
+## Facebook: The Cross Network page (38)
 
-- Thursday 24 December 13:12 ✅ ✨ Yesterday is history, so come and see it today, and help pro
-- Thursday 24 December 13:12 ✅ Featured app: Plum
+- Thursday 24 December 14:03 ✅ Featured app: Plum
 - Thursday 24 December 15:47 ✅ Media production in Wigan
 - Thursday 24 December 20:02 ✅ The Crier of Claife
 - Friday 25 December 09:28 ✅ A 17th-century house, saved by its community.
@@ -490,10 +483,9 @@ Each post goes to all its platforms at the same time.
 - Friday 1 January 10:31 ✅ Happy New Year from The Magpye Map
 - Friday 1 January 17:23 ✅ Holly Holy Day in Nantwich
 
-## Instagram: The Cross Network (39)
+## Instagram: The Cross Network (38)
 
-- Thursday 24 December 13:12 ✅ ✨ Yesterday is history, so come and see it today, and help pro
-- Thursday 24 December 13:12 ✅ Featured app: Plum
+- Thursday 24 December 14:03 ✅ Featured app: Plum
 - Thursday 24 December 15:47 ✅ Media production in Wigan
 - Thursday 24 December 20:02 ✅ The Crier of Claife
 - Friday 25 December 09:28 ✅ A 17th-century house, saved by its community.
@@ -600,7 +592,7 @@ Each post goes to all its platforms at the same time.
 
 ## LinkedIn: your profile (10)
 
-- Thursday 24 December 13:12 ✅ Featured app: Plum
+- Thursday 24 December 14:03 ✅ Featured app: Plum
 - Friday 25 December 08:47 ✅ LinkedIn: The Magpye Map
 - Friday 25 December 12:19 ✅ LinkedIn: Logos and branding
 - Friday 25 December 17:23 ✅ LinkedIn: Get found in Wigan
