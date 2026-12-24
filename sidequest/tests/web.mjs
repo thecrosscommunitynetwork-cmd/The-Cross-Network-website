@@ -624,17 +624,19 @@ try {
         log('press-send-and-skip', got[0] === 'approved' && got[1] === 'Edited pitch' && got[2] === 'skipped' && !/Drone tips/.test(shown) && flagged, JSON.stringify([got, flagged]));
       }
       { // review layout: the picture or video shows, the words are hidden, OKAY needs a tick first
-        const look = await a.evaluate(() => ({ vid: !!document.querySelector('#socList [data-sp="w1b"] video[src]'), img: !!document.querySelector('#socList [data-sp="w1a"] img'), words: !!document.querySelector('#socList textarea') }));
+        const look = await a.evaluate(() => ({ vid: !!document.querySelector('#socList [data-sp="w1b"] video[src]'), img: !!document.querySelector('#socList [data-sp="w1a"] img'), words: [...document.querySelectorAll('#socList textarea')].some(x => x.checkVisibility()) }));
         await a.click('#socOk'); await a.waitForTimeout(300);
         const nudge = await a.textContent('#socMsg');
         await a.check('#socList [data-sp="w1a"] input[value="ok"]'); await a.check('#socList [data-sp="w1b"] input[value="flag"]'); await a.waitForTimeout(200);
         await a.fill('#socList [data-sp="w1b"] [data-fnote]', 'Brighter music');
+        await a.click('#socList [data-sp="w1a"] details[data-xb="cap"] summary'); await a.waitForTimeout(200);
+        await a.fill('#socList [data-sp="w1a"] [data-cap]', 'Corrected caption');
         log('social-review-layout', look.vid && look.img && !look.words && /Tick/.test(nudge), JSON.stringify(look) + ' ' + nudge);
       }
       await a.click('#socOk'); await a.waitForTimeout(1500);
       { const d = await a.evaluate(async () => Object.fromEntries((await (await fetch('/api/sync?since=0')).json()).docs.filter(x => x.p.startsWith('spost/w1')).map(x => [x.p.slice(6), x.d])));
         const left = await a.evaluate(() => document.querySelectorAll('#socList [data-sp]').length);
-        log('social-ok-and-flag', d.w1a.ok === true && d.w1b.ok === false && d.w1b.flag && d.w1b.flag.note === 'Brighter music' && left === 0 && /1 will be posted.*1 sent back/.test(await a.textContent('#socMsg')), JSON.stringify([d.w1a.ok, d.w1b.flag, left])); }
+        log('social-ok-and-flag', d.w1a.ok === true && d.w1a.ig === 'Corrected caption' && d.w1b.ok === false && d.w1b.flag && d.w1b.flag.note === 'Brighter music' && left === 0 && /1 will be posted.*1 sent back/.test(await a.textContent('#socMsg')), JSON.stringify([d.w1a.ok, d.w1b.flag, left])); }
       { // a post from another week that still needs an OK shows in the review list too (Steve, 16 Dec)
         await a.evaluate(() => fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p: 'spost/w2a', d: { week: '2099-W02', when: Date.now() + 8 * 864e5, kind: 'post', title: 'Next week post', images: ['https://themagpyemap.co.uk/api/file/fimg01'], on: { ig: true } } }) }));
         await a.waitForSelector('#socList [data-sp="w2a"]', { timeout: 20000 }).catch(() => {});

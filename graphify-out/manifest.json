@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1798076384.6466048,
-    "seen": 1798077825.8630955,
-    "ast_hash": "009efc20e87ea6aa76d32f0a1d77d606",
+    "mtime": 1798116362.210759,
+    "seen": 1798117124.4068747,
+    "ast_hash": "26a85b22f7f2f6de77cfdd5e733d81ed",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -1206,9 +1206,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1798076048.8839142,
-    "seen": 1798077825.8618567,
-    "ast_hash": "fa29c4e92dba3cd070da408dce16cf3b",
+    "mtime": 1798116807.4635382,
+    "seen": 1798117124.4056888,
+    "ast_hash": "11c06fc036f7913aa2ad609109496916",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -5706,9 +5706,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/SCHEDULE.md": {
-    "mtime": 1798112805.6878672,
-    "seen": 1798112822.577467,
-    "ast_hash": "0edb055e6b2e073cc1751f00a3c05003",
+    "mtime": 1798116236.7027516,
+    "seen": 1798117124.4069507,
+    "ast_hash": "11b81fb9c853fe50d0f7c01b07178bf9",
     "semantic_hash": ""
   },
   "sidequest/marketing/tccn-ads/img/aerial-page.png": {
