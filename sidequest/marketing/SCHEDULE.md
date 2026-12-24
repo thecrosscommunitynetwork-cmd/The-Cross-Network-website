@@ -1,6 +1,6 @@
 # What goes live, where and when
 
-UK times. Updated Thursday, 24 December 2026 at 21:47.
+UK times. Updated Thursday, 24 December 2026 at 22:47.
 
 **54 posts to come.** ✅ = approved, will go out by itself. ⏳ = waiting for you to press Approve in the admin panel (Social posts box); it won't go out until you do.
 Each post goes to all its platforms at the same time.
@@ -11,7 +11,7 @@ Each post goes to all its platforms at the same time.
 
 ## Thursday 24 December
 
-### 22:27 ✅ The abbey that inspired Dracula
+### 23:31 ✅ The abbey that inspired Dracula
 - **What:** Video from The Magpye Map (batch OMG-2026-12-24)
 - **Where:** Facebook: The Magpye Map page; TikTok: the.cross.network (goes to drafts; you tap Post); YouTube: OMG Exploring
 - **YouTube title:** Did you know? The abbey that inspired Dracula
@@ -437,7 +437,7 @@ Each post goes to all its platforms at the same time.
 
 ## Facebook: The Magpye Map page (14)
 
-- Thursday 24 December 22:27 ✅ The abbey that inspired Dracula
+- Thursday 24 December 23:31 ✅ The abbey that inspired Dracula
 - Friday 25 December 10:07 ✅ Merry Christmas from The Magpye Map
 - Friday 25 December 12:45 ✅ The Battle of Wigan Lane
 - Friday 25 December 16:13 ✅ The king crowned on Christmas Day
@@ -492,7 +492,7 @@ Each post goes to all its platforms at the same time.
 
 ## TikTok: the.cross.network (goes to drafts; you tap Post) (19)
 
-- Thursday 24 December 22:27 ✅ The abbey that inspired Dracula
+- Thursday 24 December 23:31 ✅ The abbey that inspired Dracula
 - Friday 25 December 10:07 ✅ Merry Christmas from The Magpye Map
 - Friday 25 December 12:45 ✅ The Battle of Wigan Lane
 - Friday 25 December 16:13 ✅ The king crowned on Christmas Day
@@ -525,7 +525,7 @@ Each post goes to all its platforms at the same time.
 
 ## YouTube: OMG Exploring (26)
 
-- Thursday 24 December 22:27 ✅ The abbey that inspired Dracula
+- Thursday 24 December 23:31 ✅ The abbey that inspired Dracula
 - Friday 25 December 12:45 ✅ The Battle of Wigan Lane
 - Friday 25 December 16:13 ✅ The king crowned on Christmas Day
 - Friday 25 December 18:09 ✅ The village under the water
