@@ -3804,9 +3804,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/tccn-ads/ads.json": {
-    "mtime": 1797740215.653319,
-    "seen": 1797741369.8367085,
-    "ast_hash": "71915efe1ccf1b33683a6836827a7980",
+    "mtime": 1798100331.592645,
+    "seen": 1798102145.3952568,
+    "ast_hash": "c05cb41ac03ca11789a755410f399c60",
     "semantic_hash": ""
   },
   "sidequest/marketing/tccn-ads/build.mjs": {
@@ -3822,14 +3822,14 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-13/tccn/queue.json": {
-    "mtime": 1797740215.8042433,
-    "seen": 1797741369.8372264,
+    "mtime": 1798101357.5657246,
+    "seen": 1798102145.3958514,
     "ast_hash": "127d1f3b044e7a84e69f9f15474a05b5",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/tccn/queue.json": {
-    "mtime": 1797740215.8082433,
-    "seen": 1797741369.8374343,
+    "mtime": 1798101357.5697246,
+    "seen": 1798102145.396054,
     "ast_hash": "28e734c207a9878037396f4d3e9ec5ee",
     "semantic_hash": ""
   },
@@ -5568,9 +5568,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/omg-daily/make.mjs": {
-    "mtime": 1798051436.3016906,
-    "seen": 1798061754.986417,
-    "ast_hash": "04d8f78a9f4e1f838da3760e5c9c3ac9",
+    "mtime": 1798098438.9582462,
+    "seen": 1798102145.3949432,
+    "ast_hash": "ec8ba5945a0764fb3544bc852af834f8",
     "semantic_hash": ""
   },
   "sidequest/marketing/omg-daily/README.md": {
@@ -5604,9 +5604,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/omg-daily/stock.mjs": {
-    "mtime": 1798051135.539195,
-    "seen": 1798061754.9864218,
-    "ast_hash": "43914a154712f4573775fa14b5555beb",
+    "mtime": 1798098438.9575129,
+    "seen": 1798102145.3949466,
+    "ast_hash": "519dc8efaa50979db27b618111007e07",
     "semantic_hash": ""
   },
   "sidequest/marketing/story/parallax.py": {
@@ -5616,9 +5616,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/last-reviewed.txt": {
-    "mtime": 1798080464.7405782,
-    "seen": 1798080473.4455144,
-    "ast_hash": "1ac628fc17bdb978b66997c8a69063bd",
+    "mtime": 1798094851.033428,
+    "seen": 1798102145.397626,
+    "ast_hash": "f5b244e5e67b7f90e6afe2040b892e94",
     "semantic_hash": ""
   },
   "sidequest/marketing/move-to-r2.mjs": {
@@ -5673,6 +5673,120 @@
     "mtime": 1798092979.2017357,
     "seen": 1798094850.6060631,
     "ast_hash": "9ed1f85d7bf3dd7a1da622e33afcb14e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/omg-daily/2026-12-25/picks.json": {
+    "mtime": 1798098483.4878097,
+    "seen": 1798102145.3948743,
+    "ast_hash": "bbb0814413b86cc6e5e0da605204f0c0",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/omg-daily/2026-12-26/stories.json": {
+    "mtime": 1798098511.8238115,
+    "seen": 1798102145.3949094,
+    "ast_hash": "1e6087e68ec18c580ea270e8059c0a7d",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/schedule.mjs": {
+    "mtime": 1798100641.401682,
+    "seen": 1798102145.3951259,
+    "ast_hash": "68a23d88f335952093fe30c9b5b4c4a1",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-27/tccn/queue.json": {
+    "mtime": 1798101357.5697246,
+    "seen": 1798102145.3960574,
+    "ast_hash": "75f943c0587c08aa8f13658d97da9cb4",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/BACKLINKS.md": {
+    "mtime": 1798100475.7856722,
+    "seen": 1798102145.3977268,
+    "ast_hash": "4845d7189faf42415f40bf01828cc5f0",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/SCHEDULE.md": {
+    "mtime": 1798102137.2309449,
+    "seen": 1798102145.397807,
+    "ast_hash": "992d8c0dcc9e096169ae2b4dec879a6b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/aerial-page.png": {
+    "mtime": 1798100307.021662,
+    "seen": 1798102145.4043202,
+    "ast_hash": "a73b689e25ff439f28db36059cfd47db",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/flyers-page.png": {
+    "mtime": 1798100305.6616619,
+    "seen": 1798102145.4045603,
+    "ast_hash": "59c79fd3769b50aac532dba24c165967",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/hero.jpg": {
+    "mtime": 1798101160.1126573,
+    "seen": 1798102145.404563,
+    "ast_hash": "ceabc1416e51c8b59acb4f5d0c3c8f40",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/logo-page.png": {
+    "mtime": 1798100302.937662,
+    "seen": 1798102145.4045644,
+    "ast_hash": "7ab5af110bb6fd4b180a84d5335d36c2",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/polished-to-perfection.jpg": {
+    "mtime": 1798100342.9056983,
+    "seen": 1798102145.4046755,
+    "ast_hash": "0ef1fe4e60c387f9dd920ac6581fa159",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/polo-my-daddy-my-hero.jpg": {
+    "mtime": 1798100564.3245325,
+    "seen": 1798102145.4046774,
+    "ast_hash": "88562cd044738181407deac2e59b7736",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/pretoria-pit-thumb.jpg": {
+    "mtime": 1798101159.9232209,
+    "seen": 1798102145.4046795,
+    "ast_hash": "efb15d12da285fc33c39b597c71ffe01",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/project-independence.jpg": {
+    "mtime": 1798100564.1936774,
+    "seen": 1798102145.404681,
+    "ast_hash": "5369daa724c11cc9f60b5933dcce484e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/snakes-lions.jpg": {
+    "mtime": 1798100343.0232196,
+    "seen": 1798102145.404726,
+    "ast_hash": "b989d061e383e90d50eabe7f445568b3",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/tccn-print-work-2533.jpg": {
+    "mtime": 1798100564.0202827,
+    "seen": 1798102145.404729,
+    "ast_hash": "1f1b3695d5769b78be13d1ffcdbe5b2d",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/tote-made-little.jpg": {
+    "mtime": 1798100343.1888695,
+    "seen": 1798102145.4047775,
+    "ast_hash": "ca02ba7b7f0b368bd972e6f7bbd47ed3",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/tshirt-page.png": {
+    "mtime": 1798100304.289662,
+    "seen": 1798102145.4048169,
+    "ast_hash": "cbb2f057b3775d7efb257c1cc23d48cd",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/tccn-ads/img/video-page.png": {
+    "mtime": 1798100308.4296622,
+    "seen": 1798102145.404819,
+    "ast_hash": "08a6f3bab6413b490c9b6f73e25a4ec2",
     "semantic_hash": ""
   },
   "package-lock.json": {
