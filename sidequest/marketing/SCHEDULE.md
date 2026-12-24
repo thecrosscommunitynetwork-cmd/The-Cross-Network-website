@@ -1,9 +1,11 @@
 # What goes live, where and when
 
-UK times. Updated Thursday, 24 December 2026 at 11:46.
+UK times. Updated Thursday, 24 December 2026 at 12:43.
 
-**60 posts to come.** ✅ = approved, will go out by itself. ⏳ = waiting for you to press Approve in the admin panel (Social posts box); it won't go out until you do.
+**61 posts to come.** ✅ = approved, will go out by itself. ⏳ = waiting for you to press Approve in the admin panel (Social posts box); it won't go out until you do.
 Each post goes to all its platforms at the same time.
+
+**Waiting for your Approve (1):** 26 December 10:19 One network, everything your business needs.
 
 ---
 
@@ -139,6 +141,13 @@ Each post goes to all its platforms at the same time.
 - **Where:** LinkedIn: your profile
 - **Caption starts:** “Business cards and brand packs | The Cross Network, Wigan First impressions start with your card. Our full branding pack has your logo, colours and fonts. Plus business cards and a one-page brand sheet. Every job is…”
 - **Link:** https://thecrossnetwork.co.uk/design-print/
+
+### 10:19 ⏳ One network, everything your business needs
+- **What:** Video from The Cross Network (batch Promo-2026-12-26)
+- **Where:** Instagram: The Cross Network; Facebook: The Cross Network page; YouTube: The CIC Insider; TikTok: the.cross.network (goes to drafts; you tap Post)
+- **YouTube title:** One network. Everything your business needs | The Cross Network, Wigan #Shorts
+- **Caption starts:** “One network. Everything your business needs. ✚ The Cross Community Network CIC, Wigan: 🌐 Websites that take enquiries and bookings 🚁 Drone & aerial photography 🎬 Media & video 🎨 Design & print 👕 Custom clothing…”
+- **Link:** https://thecrossnetwork.co.uk
 
 ### 11:58 ✅ Custom clothing & totes
 - **What:** Video from The Cross Network (batch 2026-12-13)
@@ -437,7 +446,7 @@ Each post goes to all its platforms at the same time.
 
 # Platform by platform
 
-## Facebook: The Cross Network page (39)
+## Facebook: The Cross Network page (40)
 
 - Thursday 24 December 13:12 ✅ ✨ Yesterday is history, so come and see it today, and help pro
 - Thursday 24 December 14:03 ✅ Featured app: Plum
@@ -448,6 +457,7 @@ Each post goes to all its platforms at the same time.
 - Friday 25 December 13:29 ✅ Roots: heritage & lineage
 - Friday 25 December 16:13 ✅ The king crowned on Christmas Day
 - Friday 25 December 20:37 ✅ Tom Fool and the word tomfoolery
+- Saturday 26 December 10:19 ⏳ One network, everything your business needs
 - Saturday 26 December 11:58 ✅ Custom clothing & totes
 - Saturday 26 December 13:43 ✅ Two Tudor halls hiding in plain sight.
 - Saturday 26 December 16:41 ✅ Logos & branding
@@ -498,7 +508,7 @@ Each post goes to all its platforms at the same time.
 - Friday 1 January 10:31 ✅ Happy New Year from The Magpye Map
 - Friday 1 January 17:23 ✅ Holly Holy Day in Nantwich
 
-## Instagram: The Cross Network (39)
+## Instagram: The Cross Network (40)
 
 - Thursday 24 December 13:12 ✅ ✨ Yesterday is history, so come and see it today, and help pro
 - Thursday 24 December 14:03 ✅ Featured app: Plum
@@ -509,6 +519,7 @@ Each post goes to all its platforms at the same time.
 - Friday 25 December 13:29 ✅ Roots: heritage & lineage
 - Friday 25 December 16:13 ✅ The king crowned on Christmas Day
 - Friday 25 December 20:37 ✅ Tom Fool and the word tomfoolery
+- Saturday 26 December 10:19 ⏳ One network, everything your business needs
 - Saturday 26 December 11:58 ✅ Custom clothing & totes
 - Saturday 26 December 13:43 ✅ Two Tudor halls hiding in plain sight.
 - Saturday 26 December 16:41 ✅ Logos & branding
@@ -540,7 +551,7 @@ Each post goes to all its platforms at the same time.
 - Thursday 7 January 12:53 ✅ An ancient wood the mines missed.
 - Friday 8 January 12:28 ✅ Once among the deepest mines in the world.
 
-## TikTok: the.cross.network (goes to drafts; you tap Post) (21)
+## TikTok: the.cross.network (goes to drafts; you tap Post) (22)
 
 - Thursday 24 December 12:45 ✅ The grey lady of Haigh Hall
 - Thursday 24 December 18:07 ✅ The White Lady of Lyme Park
@@ -550,6 +561,7 @@ Each post goes to all its platforms at the same time.
 - Friday 25 December 16:13 ✅ The king crowned on Christmas Day
 - Friday 25 December 18:09 ✅ The village under the water
 - Friday 25 December 20:27 ✅ The beacon that warned of the Armada
+- Saturday 26 December 10:19 ⏳ One network, everything your business needs
 - Saturday 26 December 12:45 ✅ The ravens of the Tower
 - Saturday 26 December 18:09 ✅ The king who knighted a joint of beef
 - Saturday 26 December 20:27 ✅ The hill of the Pendle witches
@@ -564,10 +576,11 @@ Each post goes to all its platforms at the same time.
 - Friday 1 January 10:31 ✅ Happy New Year from The Magpye Map
 - Friday 1 January 17:23 ✅ Holly Holy Day in Nantwich
 
-## YouTube: The CIC Insider (9)
+## YouTube: The CIC Insider (10)
 
 - Thursday 24 December 15:47 ✅ Media production in Wigan
 - Friday 25 December 13:29 ✅ Roots: heritage & lineage
+- Saturday 26 December 10:19 ⏳ One network, everything your business needs
 - Saturday 26 December 11:58 ✅ Custom clothing & totes
 - Saturday 26 December 16:41 ✅ Logos & branding
 - Sunday 27 December 17:23 ✅ Logo design & branding in Wigan
