@@ -1,29 +1,13 @@
 # What goes live, where and when
 
-UK times. Updated Thursday, 24 December 2026 at 19:47.
+UK times. Updated Thursday, 24 December 2026 at 20:47.
 
-**55 posts to come.** ✅ = approved, will go out by itself. ⏳ = waiting for you to press Approve in the admin panel (Social posts box); it won't go out until you do.
+**53 posts to come.** ✅ = approved, will go out by itself. ⏳ = waiting for you to press Approve in the admin panel (Social posts box); it won't go out until you do.
 Each post goes to all its platforms at the same time.
 
 ---
 
 # Day by day
-
-## Thursday 24 December
-
-### 20:02 ✅ The Crier of Claife
-- **What:** Video from The Magpye Map (batch 2026-12-20)
-- **Where:** Instagram: The Cross Network; Facebook: The Cross Network page; YouTube: OMG Exploring
-- **YouTube title:** The Crier of Claife #Shorts
-- **Caption starts:** “The Crier of Claife 🎧 Windermere is the largest natural lake in England, about 11 miles long. Legend tells of the Crier of Claife, a ghost heard calling for the ferry across the lake on stormy nights. A ferryman went…”
-- **Link:** https://themagpyemap.co.uk/places/windermere/?s=x05
-
-### 20:27 ✅ The abbey that inspired Dracula
-- **What:** Video from The Magpye Map (batch OMG-2026-12-24)
-- **Where:** Facebook: The Magpye Map page; TikTok: the.cross.network (goes to drafts; you tap Post); YouTube: OMG Exploring
-- **YouTube title:** Did you know? The abbey that inspired Dracula
-- **Caption starts:** “Did you know? The abbey that inspired Dracula 👀 In Whitby, North Yorkshire, stand the ruins of Whitby Abbey. It was founded in 657 by Abbess Hild. In 664 it hosted the Synod of Whitby, which settled how the date of…”
-- **Link:** https://themagpyemap.co.uk/places/whitby-abbey/
 
 ## Friday 25 December
 
@@ -404,9 +388,8 @@ Each post goes to all its platforms at the same time.
 
 # Platform by platform
 
-## Facebook: The Cross Network page (36)
+## Facebook: The Cross Network page (35)
 
-- Thursday 24 December 20:02 ✅ The Crier of Claife
 - Friday 25 December 09:28 ✅ A 17th-century house, saved by its community.
 - Friday 25 December 10:07 ✅ Merry Christmas from The Magpye Map
 - Friday 25 December 13:29 ✅ Roots: heritage & lineage
@@ -443,9 +426,8 @@ Each post goes to all its platforms at the same time.
 - Thursday 7 January 12:53 ✅ An ancient wood the mines missed.
 - Friday 8 January 12:28 ✅ Once among the deepest mines in the world.
 
-## Facebook: The Magpye Map page (14)
+## Facebook: The Magpye Map page (13)
 
-- Thursday 24 December 20:27 ✅ The abbey that inspired Dracula
 - Friday 25 December 10:07 ✅ Merry Christmas from The Magpye Map
 - Friday 25 December 12:45 ✅ The Battle of Wigan Lane
 - Friday 25 December 16:13 ✅ The king crowned on Christmas Day
@@ -460,9 +442,8 @@ Each post goes to all its platforms at the same time.
 - Friday 1 January 10:31 ✅ Happy New Year from The Magpye Map
 - Friday 1 January 17:23 ✅ Holly Holy Day in Nantwich
 
-## Instagram: The Cross Network (36)
+## Instagram: The Cross Network (35)
 
-- Thursday 24 December 20:02 ✅ The Crier of Claife
 - Friday 25 December 09:28 ✅ A 17th-century house, saved by its community.
 - Friday 25 December 10:07 ✅ Merry Christmas from The Magpye Map
 - Friday 25 December 13:29 ✅ Roots: heritage & lineage
@@ -499,9 +480,8 @@ Each post goes to all its platforms at the same time.
 - Thursday 7 January 12:53 ✅ An ancient wood the mines missed.
 - Friday 8 January 12:28 ✅ Once among the deepest mines in the world.
 
-## TikTok: the.cross.network (goes to drafts; you tap Post) (19)
+## TikTok: the.cross.network (goes to drafts; you tap Post) (18)
 
-- Thursday 24 December 20:27 ✅ The abbey that inspired Dracula
 - Friday 25 December 10:07 ✅ Merry Christmas from The Magpye Map
 - Friday 25 December 12:45 ✅ The Battle of Wigan Lane
 - Friday 25 December 16:13 ✅ The king crowned on Christmas Day
@@ -532,10 +512,8 @@ Each post goes to all its platforms at the same time.
 - Wednesday 30 December 18:13 ✅ Aerial photography in Wigan
 - Thursday 31 December 17:29 ✅ Video production in Wigan
 
-## YouTube: OMG Exploring (27)
+## YouTube: OMG Exploring (25)
 
-- Thursday 24 December 20:02 ✅ The Crier of Claife
-- Thursday 24 December 20:27 ✅ The abbey that inspired Dracula
 - Friday 25 December 12:45 ✅ The Battle of Wigan Lane
 - Friday 25 December 16:13 ✅ The king crowned on Christmas Day
 - Friday 25 December 18:09 ✅ The village under the water
