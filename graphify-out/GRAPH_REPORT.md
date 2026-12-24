@@ -1,7 +1,7 @@
 # Graph Report - The-Cross-Network-website  (2026-12-24)
 
 ## Corpus Check
-- 238 files · ~411,328 words
+- 239 files · ~411,362 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 39 file(s) not represented in the graph (top: (none) 17, .woff2 4, .overpass 3)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6cab2f7f`
+- Built from commit: `de2a00de`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -884,7 +884,7 @@ Nodes (5): fitDesc(), fitTitle(), head(), ld(), page()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `w()` connect `_onChangeCallback` to `vr.bundle.js`, `Magpye site build: build.mjs + node:crypto`, `s_`, `TCCN website: check.mjs + node:http`?**
-  _High betweenness centrality (0.193) - this node is a cross-community bridge._
+  _High betweenness centrality (0.201) - this node is a cross-community bridge._
 - **Are the 14 inferred relationships involving `constructor()` (e.g. with `a()` and `bt()`) actually correct?**
   _`constructor()` has 14 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `PackageDescription` to the rest of the system?**
@@ -892,8 +892,8 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `ref_node_fs` be split into smaller, more focused modules?**
   _Cohesion score 0.14166666666666666 - nodes in this community are weakly interconnected._
 - **Why does `constructor()` connect `constructor` to `TCCN website: lib.mjs + build.mjs`, `vr.bundle.js`, `update`, `s_`, `applyMatrix4`, `copy`, `_e`, `It`, `_normalize`, `b_`, `toJSON`, `Zi`, `_onChangeCallback`, `updateProjectionMatrix`, `$m`, `gs`, `_g`, `uc`, `bt`?**
-  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+  _High betweenness centrality (0.055) - this node is a cross-community bridge._
 - **Should `Magpye marketing: week-2026-12-06/schedule.md` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
 - **Why does `wa()` connect `TCCN website: lib.mjs + build.mjs` to `constructor`?**
-  _High betweenness centrality (0.036) - this node is a cross-community bridge._
+  _High betweenness centrality (0.038) - this node is a cross-community bridge._

@@ -5616,9 +5616,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/last-reviewed.txt": {
-    "mtime": 1798102393.6673892,
-    "seen": 1798102395.9018455,
-    "ast_hash": "26854fadcf6b11b7877dcf712a329340",
+    "mtime": 1798106138.031063,
+    "seen": 1798106140.7126443,
+    "ast_hash": "8e3064eebab281afebd250027a9f0c05",
     "semantic_hash": ""
   },
   "sidequest/marketing/move-to-r2.mjs": {
@@ -5706,9 +5706,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/SCHEDULE.md": {
-    "mtime": 1798102387.7629597,
-    "seen": 1798102395.9019797,
-    "ast_hash": "7be6ecaf23e46cc161fb86281bb5b146",
+    "mtime": 1798106132.8308225,
+    "seen": 1798106140.7128148,
+    "ast_hash": "7aa21aa9861d004dd5fe728ee8c1ff4f",
     "semantic_hash": ""
   },
   "sidequest/marketing/tccn-ads/img/aerial-page.png": {
@@ -5787,6 +5787,12 @@
     "mtime": 1798100308.4296622,
     "seen": 1798102145.404819,
     "ast_hash": "08a6f3bab6413b490c9b6f73e25a4ec2",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/omg-daily/2026-12-26/picks.json": {
+    "mtime": 1798105638.5707932,
+    "seen": 1798106140.7089064,
+    "ast_hash": "067e7604c5710fdbbc0ea41aa7f04ec5",
     "semantic_hash": ""
   },
   "package-lock.json": {
