@@ -1,3 +1,13 @@
 node_modules/
 *.mp4
 .DS_Store
+sidequest/site/check-app.png
+sidequest/site/_worker.js
+graphify-out/cache/hook_sessions/
+sidequest/marketing/member-photos.json
+
+# Private lead lists (business contact details) - never commit
+prospects/private/
+
+# stray code-map build made from inside sidequest/ (the real one is graphify-out/ at the top)
+sidequest/graphify-out/

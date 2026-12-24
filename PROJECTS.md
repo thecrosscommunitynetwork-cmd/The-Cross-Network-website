@@ -1,0 +1,78 @@
+# Projects: what's built, what's waiting on you, what's next
+
+Last updated: 14 December 2026
+
+- **20 Dec 2026:** TCCN "What do you need?" enquiry page live at thecrossnetwork.co.uk/get-started ("Start a project" buttons go there). Each enquiry gets a thank-you email and info@ gets a notice; opt-in follow-ups on day 2 and day 7 with a stop link. Enquiries show in the Magpye admin panel (Insights → 🧲 TCCN enquiries). Map places can now hold a YouTube video (place editor → "YouTube video"), played only when a visitor presses play. Social posts review now has "🚀 Post today". Plum referral box on /money until 7 Jan (reminder set to remove the code).
+## Recently finished
+- **LinkedIn adverts (24 Dec 2026):** LinkedIn posting works again (videos go up through LinkedIn's own upload, as Composio dropped its video steps). Adverts only, 3 a day (08:47, 12:19, 17:23), to Steve's own profile, each ending "Message us for a quote". Maker: `sidequest/marketing/linkedin-ads/build.mjs` (scripts in `ads.json`, facts only from thecrossnetwork.co.uk). First 12 made (24–27 Dec); the first two posted on 24 Dec. Next batch before 27 Dec.
+- **YouTube posting works (23 Dec 2026):** Steve made his own free Google key (project "Magpye posting", in Testing: Google asks him to reconnect every 7 days until the app is published) and connected OMG Exploring and The CIC Insider through it in Composio (auth config "Steve own YouTube key"). First videos up: Holy Hand of Ashton and Beeston Castle on OMG Exploring. The clean-up now waits for every ticked platform before removing a video.
+- **Cloudflare R2 storage (23 Dec 2026):** Steve switched it on (free up to 10 GB). Bucket magpye-media is connected to the site; all 378 videos and pictures moved there; database went from 329 MB to 2 MB. The hourly job moves new uploads across (marketing/move-to-r2.mjs). Second Google site verification tag added to the home page and verified.
+- **23 Dec: daily discoveries.** 791 Ancient Britain places added (waiting for your check in Admin → Review → 🧭 Discoveries). A new batch arrives every day until 6 Jan, themed by weekday; each has an AI picture for its kind of place (labelled AI) and an OpenStreetMap credit. See sidequest/marketing/find-places/README.md.
+- **23 Dec: Failed posts box** in Social posts: failed posts are retried at the next free time (up to 3 tries), with Try again and Leave it buttons.
+- **23 Dec: YouTube by brand:** map videos to OMG Exploring, TCCN adverts to The CIC Insider; TikTok drafts for videos; posted videos removed from storage automatically.
+- Listen button (speaker icon) on every picture page and archive article.
+- Fuller place pages for search engines: nearby places, "Questions people ask", short titles, IndexNow.
+- Stories and legends pages with picture headers, tags and topic pages.
+- From the archives: 12 Past Forward articles, full text for paying members.
+- New TCCN website live at thecrossnetwork.co.uk.
+- Money made simple (thecrossnetwork.co.uk/money, linked in the footer): interactive savings sliders, start-early race, inflation, money pots (bank, ISAs, Lifetime ISA, Junior ISA, SIPP) and shares, bonds and ETFs for young people. Live 19 Dec.
+
+## Waiting on you
+- **Birthday posts (asked 23 Dec 2026):** 16 Jan for Steve (CEO) and 15 Apr for Carina (co-founder, happy to be posted). 3 celebration videos each day using real photos Steve sends (none with children) and lines he gives; TCCN Instagram and Facebook, Magpye Map Facebook page and TikTok (not OMG Exploring). Waiting on Steve: 3 to 6 photos of each and a few lines about each. Remind him early January if not sent.
+- **Extra storage (23 Dec):** not needed yet; staying on the free plan. Database is 259 MB of 500 MB (almost all videos and pictures). The hourly job checks it and warns Steve at 400 MB. Then his choice: switch on Cloudflare R2 himself (free to 10 GB) or Workers Paid ($5 a month).
+- **Connect YouTube (23 Dec):** Admin → Social posts → 🔗 Connect a YouTube channel, once for OMG Exploring and once for The CIC Insider. Then I'll match OMG Exploring's videos to map places (Talgarth Asylum, Lancaster Ridge Lea, Crimble Hall, churches, Pagefield) and skip private homes.
+- **59 new archive stories waiting for you (22 Dec):** Admin → Review → 📜 Stories waiting for checking. Each has two sources (Wikipedia plus English Heritage, National Trust, councils, museums or the BBC) and a map pin. None has a photo yet: Wikimedia is blocking our machine for now, so photos come in a later run.
+- **VCFSE:** press **Publish** in Lovable to put the company number in the VCFSE footer (done 17 Dec, not yet published).
+- **Stories waiting for checking (22 Dec):** 6 archive stories are in Admin → Review → 📜 Stories waiting for checking (Pretoria Pit, Little London, Mab's Cross, Samlesbury witches, Pendle witches, Boggart Hole Clough). Check facts, sources and pin, tick the box, then Approve. Little London needs a location.
+- **Qwoted (journalist requests):** make a free Qwoted account ("source / brand"), then connect your PC so I can sign in and start the morning check. Steps in `sidequest/marketing/PRESS.md`.
+- **Free local listings (biggest local SEO win, only you can do these):** check or claim the free Google Business Profile, Bing Places and Apple Business Connect listings for TCCN, using exactly: The Cross Community Network CIC, Wigan, info@thecrossnetwork.co.uk, thecrossnetwork.co.uk. Then ask happy customers for Google reviews.
+1. **Google Search Console:** Magpye Map verified 14 Dec (HTML file, keep googlea8e6dc6e7fd171a4.html in build.mjs). Submit sitemap.xml if not done.
+2. **Christmas folklore videos:** press **Approve this week** in the admin Social posts box (7 videos, 19:45 on 20–26 Dec).
+3. **Local groups idea:** your message was cut off at "find an event that's happening at XYZ by …".
+4. **Satellite map view:** free Mapbox account and token.
+5. **DNSSEC for thecrossnetwork.co.uk:** asked IONOS (14 Dec) to add Cloudflare's DS record (key tag 2371). When they reply, Claude checks Cloudflare shows it Active. Domain Guard is back on; DNS Pro cancelled. IONOS confirmation sent from the registered email (14 Dec): cancel Virusscan + DNS Pro at period end, .uk auto-renew off, .info cancelled for account credit. Duplicate emails fixed: info@.com now forwards only to info@.co.uk.
+
+## Recently finished (VCFSE)
+- 14 Dec: VCFSE SEO upgrade published (new homepage title and text, 4 new guides + Guides page, funding news sign-up, breadcrumbs, sitemap dates) and new Start a CIC prices (Essentials £249, Complete £499). Cost 21 Lovable credits in total.
+- After VCFSE moves off Lovable: write 6 more VCFSE guides and add llms.txt (free once moved).
+- Next: submit vcfse.co.uk sitemap in Google Search Console; decide whether to keep the older "Stay updated" email box; plan moving VCFSE off Lovable.
+
+### Linda, AI presenter for TCCN (ON HOLD, Steve will come back to it)
+- **New idea (Steve, 16 Dec):** replace Linda with **Maggie the Magpie**, a cartoon magpie bird who promotes The Magpye Map. Start when Steve's PC is connected (free Colab graphics card for the animated, talking videos). Always labelled as AI.
+- Files: `tccn/marketing/linda/` (portrait sheets rounds 1-3, test clip, week 1's 21 scripts, portrait script).
+- Done: portraits (free SDXL-Turbo), lip-sync test clip (free SadTalker, about 35 min a clip on this machine), labelled "AI presenter".
+- Waiting on Steve: pick a picture (I suggested round 3 no. 2, 3 or 4; avoid no. 6), voice "cori" or "southern" (no free North East female voice found).
+- Plan when restarted: make clips a week at a time (21 clips), load into admin for approval, 3 posts a day on TCCN only, review after a month.
+
+## Waiting on others
+- **JAFCO Tools (web design lead):** email and mock-up sent 14 Dec to sales@jafcotools.com (supplies enquiry for CIC projects + website offer). Mock-up in prospects/jafco/. If they agree: quote, written scope, backup, separate WordPress 'Shop manager' user with an Application Password.
+
+- **Magpye Explorer and member profiles (20 Dec 2026, live):**
+  - Compared with Atlas Obscura: they use Apple's web map (MapKit JS), member "Added by" credits, member profiles and area leaderboards. Their place text is copyright, so only use it as leads and write our own.
+  - Live: member profiles (name, 200-letter bio, photo for 16+) checked in Review before showing; tap a leaderboard name to see it; "Added by" on member places; YouTube link on member pins.
+  - Live but locked 🔐 "Coming soon": More, then Magpye Explorer. Around me (5/10/25/50 miles + Surprise me), bucket list, visited, collections with sharing, day-out planner with Google directions and places along the way, weekly challenge (badge + 100 points), hidden gem of the week (staff can pick it and write the story), explorer passport.
+  - To let people in: Admin, then promo codes, offer "Unlock Magpye Explorer", set "How many places" (e.g. 100). Or give one member access on the Members page.
+  - Early-access code MAGPYE27 is live for the first 50 members (21 Dec). Profile photos must be the member's own face; staff tick a box to confirm before approving.
+  - Next: check the weekly challenges suit Steve.
+## In progress
+- **LinkedIn (23 Dec 2026):** connected again; Steve wants its own LinkedIn content, not copies of the other posts. Still on hold until that content is made.
+- **TikTok:** connected, but TikTok's stats don't include the account name, so the site can't yet confirm it's the.cross.network; nothing sent until that check is fixed.
+
+## Next ideas (not started)
+- **Magpye Map iPhone app, then Android (started planning 20 Dec 2026):**
+  1. Done 20 Dec: the map was already installable (app manifest and icons). Added a "📱 iPhone and Android apps coming soon" card at the bottom of More, with home-screen steps and an install button on Android, plus a line in every page footer.
+  2. Then: wrap it as an App Store app. Swift Testing only matters if we write native Swift code.
+  - Apple fee waiver (checked on Apple's page 20 Dec): needs a nonprofit, school or government body, not one person, and the app must not sell digital goods or services. Not checked: whether Apple counts a CIC as a nonprofit. Steve to ask Apple when enrolling as an organisation.
+  - Paid memberships must stay on the website, not inside the app, or the waiver is lost.
+  - App shell built (21 Dec): `sidequest/app-shell` (Capacitor, opens themagpyemap.co.uk, payment buttons hidden in the app). Free GitHub Mac build: `.github/workflows/ios-app.yml` (unsigned). After Apple approves: signing + TestFlight, then **Apple Maps (MapKit JS)**, which Steve wants first; it needs the membership (free up to 250,000 map views a day).
+  - 21 Dec: Steve now has a DUNS number for TCCN. Steve enrolled TCCN in the Apple Developer Program as an organisation (21 Dec). Fee waiver also requested. Waiting on Apple's reply to both; don't pay until they answer the waiver.
+- News feed: events, shout-outs and private feedback.
+- Site reviews: members rate 1 to 5 stars.
+- Optional mobile number (WhatsApp) at sign-up.
+- Sign-up spin wheel for the first 100 new members (January).
+
+## Magpye Map in VR (in progress, NOT live: Steve wants it fully built first)
+- Started 22 Dec 2026 for Meta Quest 2/3 (works in the Quest browser, no app). Code in `sidequest/vr/` (see its README).
+- Built so far: Map room (round table map of the Wigan area, 155 public places within 30 km, point at a pin to read about it, zoom/slide) and Cinema room (big screen playing our 21 hosted story films, labelled AI pictures and narrators).
+- Only built with `VR_PREVIEW=1`; a normal build and deploy leave it out. No link on the site yet.
+- Next: Steve tries it on his Quest when ready; then decide what else it needs before going live.

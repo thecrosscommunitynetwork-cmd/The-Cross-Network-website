@@ -1,0 +1,6 @@
+[out:json][timeout:120];
+(
+ nwr["railway"="station"]["station"!="subway"](53.47,-2.74,53.60,-2.41);
+ nwr["amenity"~"^(bus_station|police|hospital|fire_station|library|townhall|toilets)$"](53.47,-2.74,53.60,-2.41);
+);
+out center tags qt;

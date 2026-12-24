@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magpye Map in VR: Wigan map and cinema | The Magpye Map</title>
+<meta name="description" content="Explore Wigan's heritage on a 3D map table and watch our story films in a virtual cinema. Works in the Meta Quest browser, and in any browser without a headset.">
+<link rel="canonical" href="https://themagpyemap.co.uk/vr/">
+<meta name="theme-color" content="#b3261e">
+<style>
+html,body{margin:0;height:100%;background:#10151f;color:#fff;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+@font-face{font-family:"Plus Jakarta Sans";src:url(/fonts/PlusJakartaSans.woff2) format("woff2");font-display:swap}
+.bar{position:fixed;inset:0 0 auto 0;z-index:2;display:flex;align-items:center;gap:14px;padding:12px 16px;background:linear-gradient(#10151fee,#10151f00)}
+.bar a{color:#fff;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:999px;background:#ffffff1f}
+.bar a:focus-visible{outline:3px solid #ffcf6b}
+.bar h1{font-size:17px;margin:0;font-weight:700;flex:1}
+.help{position:fixed;left:16px;right:16px;bottom:16px;z-index:2;max-width:560px;margin:auto;padding:12px 16px;border-radius:16px;background:#10151fd9;font-size:14px;line-height:1.5;text-align:center}
+#vr{position:fixed;inset:0}
+#vrbtn button{position:static!important;transform:none!important;left:auto!important;bottom:auto!important;width:auto!important;padding:10px 16px!important;border-radius:999px!important;border:2px solid #fff!important;background:#b3261e!important;opacity:1!important;font:700 14px "Plus Jakarta Sans",sans-serif!important}
+#vrbtn [hidden]{display:none!important}
+#vrbtn a{background:none;padding:0;font-weight:400;font-size:13px;opacity:.85}
+</style>
+</head>
+<body>
+<div class="bar"><a href="/">← Map</a><h1>Magpye Map in VR</h1><div id="vrbtn"></div></div>
+<div id="vr" aria-label="3D view: the Wigan map table and the cinema"></div>
+<p class="help">On a Meta Quest, press <b>Enter VR</b>. Point at a pin and pull the trigger to read about it. Use the buttons on the left to switch between the <b>Map</b> and the <b>Cinema</b>.<br>No headset? Drag to look around, and tap or click to choose. The films use AI pictures and AI narrators.</p>
+<script type="module" src="/vr/vr.bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,574 @@
+# The Magpye Map
+
+> A free interactive heritage map of Wigan. Explore quest sites on the canal, read the stories of Wigan Pier and Trencherfield Mill, and share old photos.
+
+The Magpye Map is made by The Cross Community Network CIC, a community interest company in Wigan, Greater Manchester, UK. It is free to use in any web browser. Contact: the Message us form at https://themagpyemap.co.uk/#contact
+
+## Key facts
+- What: an interactive heritage map of Wigan with quest sites, heritage stories, a community photo archive, monthly photo competitions and a local business directory.
+- Where: Wigan, Greater Manchester, England, including Wigan Pier, the Leeds and Liverpool Canal, Trencherfield Mill, the Wigan Flashes and Haigh Woodland Park.
+- Cost: free for visitors. Businesses can be listed for £10 a month or £100 a year.
+- How points work: get within 80 metres of a quest site and tap Collect.
+
+## Pages
+- [Places to explore in Wigan](https://themagpyemap.co.uk/places/): every place on the map, with address, coordinates and story
+- [Every place as plain text](https://themagpyemap.co.uk/api/places.txt): name, type, coordinates and link for each public place, updated as places are added (also ?format=json)
+- [Wigan Pier Basin](https://themagpyemap.co.uk/places/wigan-pier-basin/): The canal basin where coal was tipped into barges, now the heart of the Wigan Pier Quarter.
+- [Wigan Flashes](https://themagpyemap.co.uk/places/wigan-flashes/): Lakes formed where the ground sank over old coal workings. A Local Nature Reserve rich in birdlife.
+- [Amberswood](https://themagpyemap.co.uk/places/amberswood/): Woodland, wetland and open common on former industrial land. Wildlife and mystery objects.
+- [Low Hall Nature Reserve](https://themagpyemap.co.uk/places/low-hall-nature-reserve/): Ponds, reedbeds and meadows. Nature spotting, hidden clues and photography challenges.
+- [Trencherfield Mill](https://themagpyemap.co.uk/places/trencherfield-mill/): A cotton spinning mill built in 1907. Its giant steam engine, which once drove the whole mill, has been restored.
+- [Wigan Lock Flight](https://themagpyemap.co.uk/places/wigan-lock-flight/): Twenty-one locks lift the Leeds and Liverpool Canal about 200 feet out of Wigan. A good towpath walk.
+- [Wigan Parish Church](https://themagpyemap.co.uk/places/wigan-parish-church/): All Saints, the town's ancient parish church, on a site used for worship since medieval times.
+- [Museum of Wigan Life](https://themagpyemap.co.uk/places/museum-of-wigan-life/): The borough's local history museum, in a Victorian former library building.
+- [Lancashire Mining Museum](https://themagpyemap.co.uk/places/lancashire-mining-museum/): Astley Green's preserved colliery headgear and steam winding engine, a survivor of the Lancashire coalfield.
+- [Mesnes Park](https://themagpyemap.co.uk/places/mesnes-park/): Victorian park opened in 1878. Rub the shoe of the Sir Francis Sharp Powell statue for luck.
+- [Haigh Woodland Park](https://themagpyemap.co.uk/places/haigh-woodland-park/): Woods, walks and play around Haigh Hall, once home of the Earls of Crawford and Balcarres.
+- [Pennington Flash](https://themagpyemap.co.uk/places/pennington-flash/): A large lake formed by mining subsidence, with bird hides and a country park.
+- [Three Sisters](https://themagpyemap.co.uk/places/three-sisters/): Recreation area in Ashton-in-Makerfield, landscaped from former colliery spoil heaps.
+- [Haigh Hall](https://themagpyemap.co.uk/places/haigh-hall/): The Georgian hall of the Earls of Crawford and Balcarres, at the heart of Haigh Woodland Park.
+- [Haigh Windmill](https://themagpyemap.co.uk/places/haigh-windmill/): A 19th-century windmill tower on the old Haigh estate.
+- [Wigan Town Hall](https://themagpyemap.co.uk/places/wigan-town-hall/): Wigan's Town Hall, in the heart of the town centre.
+- [St John's Church](https://themagpyemap.co.uk/places/st-johns-church/): A historic Catholic church on Standishgate.
+- [Bridge Warehouse](https://themagpyemap.co.uk/places/bridge-warehouse/): An old canal warehouse beside the basin at Wigan Pier.
+- [Old Bluecoat School](https://themagpyemap.co.uk/places/old-bluecoat-school/): A former charity school building near the parish church.
+- [Damhouse](https://themagpyemap.co.uk/places/damhouse/): A 17th-century house in Astley, now looked after as a community heritage venue.
+- [St Wilfrid's, Standish](https://themagpyemap.co.uk/places/st-wilfrids-standish/): Standish's parish church, rebuilt in the late 1500s on a much older site.
+- [Standish Market Cross and Stocks](https://themagpyemap.co.uk/places/standish-market-cross-and-stocks/): The old market cross and stocks beside St Wilfrid's.
+- [St John the Divine, Pemberton](https://themagpyemap.co.uk/places/st-john-the-divine-pemberton/): Pemberton's historic parish church.
+- [Leigh Spinners Mill](https://themagpyemap.co.uk/places/leigh-spinners-mill/): A huge Edwardian cotton mill in Leigh with a heritage centre run by volunteers.
+- [Tyldesley Monument](https://themagpyemap.co.uk/places/tyldesley-monument/): Marks where the Royalist Sir Thomas Tyldesley fell at the Battle of Wigan Lane in 1651.
+- [Thomas Woodcock VC Memorial](https://themagpyemap.co.uk/places/thomas-woodcock-vc-memorial/): A memorial to Wigan's Thomas Woodcock, awarded the Victoria Cross in the First World War.
+- [Pretoria Pit site](https://themagpyemap.co.uk/places/pretoria-pit-site/): Site of the Hulton Colliery pit where the 1910 Pretoria Pit explosion killed 344 men and boys. About 900 men and boys had started the day shift that morning. A centenary memorial was put up nearby in 2010, close to the No. 4 shaft where survivors and the dead were brought up. The main memorial is in Westhoughton Cemetery.
+- [Pretoria Pit Disaster Memorial](https://themagpyemap.co.uk/places/pretoria-pit-disaster-memorial/): On 21 December 1910 an underground explosion at the Hulton Colliery's No. 3 Bank Pit, known as the Pretoria Pit, killed 344 men and boys. It was the worst mining disaster in Lancashire's history. This 1910 granite and black marble memorial also marks the grave of 24 miners who could never be identified. A service is held here every year.
+- [Private Alfred Wilkinson VC](https://themagpyemap.co.uk/places/private-alfred-wilkinson-vc/): A statue of Leigh's Alfred Wilkinson, awarded the Victoria Cross in 1918.
+- [Billy Boston Statue](https://themagpyemap.co.uk/places/billy-boston-statue/): A statue of the Wigan rugby league legend Billy Boston.
+- [George Formby Plaque](https://themagpyemap.co.uk/places/george-formby-plaque/): A plaque to the Wigan-born entertainer George Formby.
+- [Leigh Cenotaph](https://themagpyemap.co.uk/places/leigh-cenotaph/): Leigh's war memorial.
+- [Standish Cenotaph](https://themagpyemap.co.uk/places/standish-cenotaph/): Standish's war memorial.
+- [Upholland War Memorial](https://themagpyemap.co.uk/places/upholland-war-memorial/): Up Holland's war memorial.
+- [Aspull War Memorial](https://themagpyemap.co.uk/places/aspull-war-memorial/): Aspull's war memorial.
+- [Golborne Colliery Memorial](https://themagpyemap.co.uk/places/golborne-colliery-memorial/): A memorial to Golborne Colliery and the men who worked there.
+- [Garswood Hall Collieries Memorial](https://themagpyemap.co.uk/places/garswood-hall-collieries-memorial/): A memorial to the miners of the Garswood Hall collieries.
+- [Pete Shelley Mural](https://themagpyemap.co.uk/places/pete-shelley-mural/): A mural of Buzzcocks singer Pete Shelley, who grew up in Leigh.
+- [Mab's Cross](https://themagpyemap.co.uk/places/mabs-cross/): A medieval wayside cross on Standishgate, linked to the legend of Lady Mabel Bradshaigh of Haigh Hall.
+- [Plantation Gates (Haigh Hall Park)](https://themagpyemap.co.uk/places/plantation-gates-haigh-hall-park/): The grand gateway and lodges on Wigan Lane at the old entrance to the Haigh estate. Walk up through the Plantations to Haigh Hall.
+- [Wigan War Memorial](https://themagpyemap.co.uk/places/wigan-war-memorial/): The town's war memorial beside the parish church, designed by Sir Giles Gilbert Scott.
+- [St Mary's Church, Standishgate](https://themagpyemap.co.uk/places/st-marys-church-standishgate/): A Catholic church of the early 1800s, a few doors from St John's on Standishgate.
+- [St Michael and All Angels, Swinley](https://themagpyemap.co.uk/places/st-michael-and-all-angels-swinley/): A Victorian church in Swinley, listed for its fine architecture.
+- [St James with St Thomas, Poolstock](https://themagpyemap.co.uk/places/st-james-with-st-thomas-poolstock/): A Victorian church in Poolstock, listed for its fine architecture.
+- [St Matthew, Highfield](https://themagpyemap.co.uk/places/st-matthew-highfield/): A late Victorian church in Highfield, Pemberton, listed for its fine architecture.
+- [Kirkless Hall](https://themagpyemap.co.uk/places/kirkless-hall/): A timber-framed hall near the canal at Kirkless, one of the oldest buildings in the area.
+- [Winstanley Hall](https://themagpyemap.co.uk/places/winstanley-hall/): An Elizabethan hall, with a medieval moated site and five fishponds nearby (scheduled monument 1007600). Private estate: view from public paths.
+- [Bispham Hall](https://themagpyemap.co.uk/places/bispham-hall/): A stone hall in Billinge from around 1600. Private: view from the road.
+- [Worthington Hall](https://themagpyemap.co.uk/places/worthington-hall/): A timber-framed hall north of Standish. Private: view from the road.
+- [Arley Hall moated site](https://themagpyemap.co.uk/places/arley-hall-moated-site/): A medieval moat that still surrounds Arley Hall, now home to Wigan Golf Club.
+- [Gidlow Hall moated site](https://themagpyemap.co.uk/places/gidlow-hall-moated-site/): The moat of a medieval hall in Aspull. Private land.
+- [The Moat House moated site](https://themagpyemap.co.uk/places/the-moat-house-moated-site/): A medieval moated site near St David's Church, Haigh.
+- [New Hall Moat, Astley](https://themagpyemap.co.uk/places/new-hall-moat-astley/): A medieval moated site just north of Damhouse in Astley.
+- [Standish Wayside Cross Bases](https://themagpyemap.co.uk/places/standish-wayside-cross-bases/): Three medieval cross bases on the old lanes south of Standish (see also 1014119 and 1015156). Crosses like these marked the way to the parish church.
+- [Morley's Hall](https://themagpyemap.co.uk/places/morleys-hall/): A moated hall in Astley where St Ambrose Barlow, a Catholic priest, was arrested in 1641. Private: view from public paths.
+- [Chowbent Unitarian Chapel](https://themagpyemap.co.uk/places/chowbent-unitarian-chapel/): A chapel built in the early 1720s by Atherton's dissenting congregation, still in use.
+- [St Michael and All Angels, Howe Bridge](https://themagpyemap.co.uk/places/st-michael-and-all-angels-howe-bridge/): A Victorian church in the colliery village of Howe Bridge.
+- [St Mary the Virgin, Leigh](https://themagpyemap.co.uk/places/st-mary-the-virgin-leigh/): Leigh's parish church, on a site used for worship since medieval times.
+- [St Peter's, Westleigh](https://themagpyemap.co.uk/places/st-peters-westleigh/): A Victorian church in Westleigh, listed for its fine architecture.
+- [St Oswald and St Edmund Arrowsmith](https://themagpyemap.co.uk/places/st-oswald-and-st-edmund-arrowsmith/): A Catholic church that keeps the Holy Hand of St Edmund Arrowsmith, a priest executed in 1628.
+- [Great Haigh Sough](https://themagpyemap.co.uk/places/great-haigh-sough/): A 17th-century tunnel dug to drain the coal mines of the Haigh estate. Look for its markers.
+- [Wall Hey Pit Chimney](https://themagpyemap.co.uk/places/wall-hey-pit-chimney/): A rare surviving furnace ventilation chimney from an old coal pit.
+- [Aspull Pumping Station](https://themagpyemap.co.uk/places/aspull-pumping-station/): The ruins of a pit pumping station.
+- [Bedford Colliery](https://themagpyemap.co.uk/places/bedford-colliery/): The site of Bedford Colliery, one of Leigh's pits.
+- [Gin Pit Colliery Wheel](https://themagpyemap.co.uk/places/gin-pit-colliery-wheel/): A pit wheel marking the old Gin Pit colliery.
+- [Mosley Common Colliery Wheel](https://themagpyemap.co.uk/places/mosley-common-colliery-wheel/): A commemorative wheel for Mosley Common Colliery.
+- [Standish Mining Sculpture](https://themagpyemap.co.uk/places/standish-mining-sculpture/): A sculpture and pit tub remembering Standish's mining past.
+- [The Face of Wigan](https://themagpyemap.co.uk/places/the-face-of-wigan/): A giant steel head sculpture in the town centre.
+- [The Spirit of Wigan](https://themagpyemap.co.uk/places/the-spirit-of-wigan/): A public sculpture celebrating the town.
+- [The Iron Masters](https://themagpyemap.co.uk/places/the-iron-masters/): A sculpture remembering Wigan's ironworks.
+- [Rose Bridge Arch Sculpture](https://themagpyemap.co.uk/places/rose-bridge-arch-sculpture/): An arch sculpture at Rose Bridge.
+- [Climbing New Heights](https://themagpyemap.co.uk/places/climbing-new-heights/): A public artwork in Hindley.
+- [Cow, Greyhound and Wicket Sculptures](https://themagpyemap.co.uk/places/cow-greyhound-and-wicket-sculptures/): A trio of sculptures: a cow, a greyhound and a cricket wicket.
+- [Billinge Hill](https://themagpyemap.co.uk/places/billinge-hill/): One of the highest points around Wigan, with a beacon and views across the plain.
+- [The Point, Pennington Flash](https://themagpyemap.co.uk/places/the-point-pennington-flash/): A viewpoint out over the water at Pennington Flash.
+- [Crank Hill](https://themagpyemap.co.uk/places/crank-hill/): A hilltop on the western edge of the borough.
+- [Borsdane Wood](https://themagpyemap.co.uk/places/borsdane-wood/): A Local Nature Reserve of woodland along a brook.
+- [Hope Carr Nature Reserve](https://themagpyemap.co.uk/places/hope-carr-nature-reserve/): Wetland nature reserve near Leigh, good for birds.
+- [Adlington Hall](https://themagpyemap.co.uk/places/adlington-hall/): A country house that mixes a Tudor timber-framed hall with a later Georgian front.
+- [Anderton Boat Lift](https://themagpyemap.co.uk/places/anderton-boat-lift/): A Victorian boat lift from 1875, built to lift boats 50 feet between the River Weaver and the Trent and Mersey Canal.
+- [Beeston Castle](https://themagpyemap.co.uk/places/beeston-castle/): A ruined 13th-century castle high on a sandstone crag, with views across the Cheshire Plain.
+- [Bridgegate](https://themagpyemap.co.uk/places/bridgegate/): An 18th-century gateway in Chester's walls, next to the Old Dee Bridge.
+- [Chester Cathedral](https://themagpyemap.co.uk/places/chester-cathedral/): Chester's cathedral, a former Benedictine abbey church, with medieval cloisters you can walk round.
+- [Chester city walls](https://themagpyemap.co.uk/places/chester-city-walls/): The most complete Roman and medieval city walls in Britain. You can walk the full circuit, about two miles.
+- [Chester Roman Amphitheatre](https://themagpyemap.co.uk/places/chester-roman-amphitheatre/): The excavated remains of the largest Roman amphitheatre found in Britain.
+- [Churche's Mansion](https://themagpyemap.co.uk/places/churches-mansion/): A timber-framed merchant's house from 1577, one of the few to survive Nantwich's great fire.
+- [Crewe Hall](https://themagpyemap.co.uk/places/crewe-hall/): A Jacobean mansion from the early 1600s, now a hotel.
+- [Eastgate and Eastgate Clock](https://themagpyemap.co.uk/places/eastgate-and-eastgate-clock/): Chester's famous city gate, topped by a clock built for Queen Victoria's Diamond Jubilee.
+- [Eddisbury hill fort](https://themagpyemap.co.uk/places/eddisbury-hill-fort/): An Iron Age hillfort above Delamere Forest.
+- [Farndon Bridge](https://themagpyemap.co.uk/places/farndon-bridge/): A medieval sandstone bridge over the River Dee, linking England and Wales.
+- [Gawsworth Old Hall](https://themagpyemap.co.uk/places/gawsworth-old-hall/): A black-and-white Tudor manor house, home of the Fitton family.
+- [Grosvenor Bridge](https://themagpyemap.co.uk/places/grosvenor-bridge/): A single-arch stone bridge over the Dee, opened in 1832. It was the longest single-span stone arch in the world when built.
+- [Hale Duck Decoy](https://themagpyemap.co.uk/places/hale-duck-decoy/): A rare surviving duck decoy pond, now a nature reserve.
+- [Halton Castle](https://themagpyemap.co.uk/places/halton-castle/): Ruins of a medieval castle on Halton Hill, with views over the Mersey.
+- [Helsby hill fort](https://themagpyemap.co.uk/places/helsby-hill-fort/): An Iron Age promontory fort on Helsby Hill, with wide views over the Mersey estuary.
+- [Kelsborrow Castle](https://themagpyemap.co.uk/places/kelsborrow-castle/): An Iron Age hillfort on the edge of the Mid Cheshire Ridge.
+- [Little Moreton Hall](https://themagpyemap.co.uk/places/little-moreton-hall/): A wonky, moated, half-timbered Tudor manor house, one of the best-known in England.
+- [Lovell Telescope](https://themagpyemap.co.uk/places/lovell-telescope/): A giant radio telescope at Jodrell Bank. When finished in 1957 it was the largest steerable dish in the world.
+- [Lymm Cross](https://themagpyemap.co.uk/places/lymm-cross/): A 17th-century market cross on a sandstone outcrop in the middle of Lymm.
+- [Maiden Castle](https://themagpyemap.co.uk/places/maiden-castle/): An Iron Age hillfort on Bickerton Hill, on the Sandstone Trail.
+- [Minerva's Shrine, Chester](https://themagpyemap.co.uk/places/minervas-shrine-chester/): A Roman carving of the goddess Minerva, cut into rock in a Chester park. A rare survivor in its original place.
+- [Norton Priory Museum and Gardens](https://themagpyemap.co.uk/places/norton-priory-museum-and-gardens/): The excavated remains of a medieval priory, with a museum and a walled garden.
+- [Old Dee Bridge](https://themagpyemap.co.uk/places/old-dee-bridge/): Chester's medieval stone bridge over the Dee, for centuries the main way into Wales.
+- [Peckforton Castle](https://themagpyemap.co.uk/places/peckforton-castle/): A Victorian castle built in medieval style in the 1840s, now a hotel.
+- [Phoenix Tower, Chester](https://themagpyemap.co.uk/places/phoenix-tower-chester/): A tower on Chester's walls, also called King Charles's Tower. Tradition says Charles I watched a Civil War battle from it.
+- [Sandbach Crosses](https://themagpyemap.co.uk/places/sandbach-crosses/): Two carved Anglo-Saxon stone crosses in the market square.
+- [Sankey Viaduct](https://themagpyemap.co.uk/places/sankey-viaduct/): A brick railway viaduct from 1830 on the Liverpool and Manchester Railway, one of the earliest major railway viaducts.
+- [Lion Salt Works](https://themagpyemap.co.uk/places/lion-salt-works/): A preserved salt works, now a museum about Cheshire's salt industry.
+- [St Boniface's Church, Bunbury](https://themagpyemap.co.uk/places/st-bonifaces-church-bunbury/): A large medieval sandstone church in a Cheshire village.
+- [St Mary's Church, Nantwich](https://themagpyemap.co.uk/places/st-marys-church-nantwich/): A medieval church in the centre of Nantwich, known for its octagonal tower and carved choir stalls.
+- [St Mary's Church, Astbury](https://themagpyemap.co.uk/places/st-marys-church-astbury/): A medieval church on a village green, with fine carved woodwork inside.
+- [St Oswald's Church](https://themagpyemap.co.uk/places/st-oswalds-church/): A medieval timber-framed church, one of the oldest of its kind in England.
+- [St Oswald's Church, Malpas](https://themagpyemap.co.uk/places/st-oswalds-church-malpas/): A 14th and 15th-century sandstone church on a hill above the village.
+- [Great Budworth Church](https://themagpyemap.co.uk/places/great-budworth-church/): A medieval church in one of Cheshire's prettiest villages.
+- [St James' and St Paul's Church, Marton](https://themagpyemap.co.uk/places/st-james-and-st-pauls-church-marton/): A 14th-century timber-framed church, thought to be among the oldest of its kind still in use in Europe.
+- [St Peter's Church, Prestbury](https://themagpyemap.co.uk/places/st-peters-church-prestbury/): A medieval village church with a Norman chapel in its churchyard.
+- [Tabley House](https://themagpyemap.co.uk/places/tabley-house/): A Palladian country house from the 1760s, with a collection of English paintings.
+- [Tatton Hall](https://themagpyemap.co.uk/places/tatton-hall/): A neoclassical mansion in a huge deer park, with formal gardens and a Japanese garden.
+- [The Bow Stones Anglian cross shafts](https://themagpyemap.co.uk/places/the-bow-stones-anglian-cross-shafts/): The shafts of two Anglo-Saxon crosses on a ridge above Lyme Park.
+- [The Bridestones](https://themagpyemap.co.uk/places/the-bridestones/): The remains of a Neolithic chambered tomb, over 5,000 years old.
+- [Vale Royal Abbey](https://themagpyemap.co.uk/places/vale-royal-abbey/): The site of a Cistercian abbey founded by Edward I. A later country house stands on it.
+- [Golden Gates](https://themagpyemap.co.uk/places/golden-gates/): Ornate cast-iron gates in front of Warrington Town Hall.
+- [Warrington Town Hall](https://themagpyemap.co.uk/places/warrington-town-hall/): A Georgian mansion from 1750, now Warrington's town hall.
+- [Warrington Transporter Bridge](https://themagpyemap.co.uk/places/warrington-transporter-bridge/): A rare transporter bridge over the Mersey, built in 1915 and no longer in use.
+- [Water Tower, Chester](https://themagpyemap.co.uk/places/water-tower-chester/): A 14th-century tower that once stood in the River Dee to guard Chester's port.
+- [Wybunbury Tower](https://themagpyemap.co.uk/places/wybunbury-tower/): The leaning tower of a demolished church, sometimes called Cheshire's leaning tower.
+- [Arley Hall and Gardens (Cheshire)](https://themagpyemap.co.uk/places/arley-hall-and-gardens-cheshire/): A Victorian country house with award-winning gardens.
+- [Capesthorne Hall](https://themagpyemap.co.uk/places/capesthorne-hall/): A Jacobean-style country house with lakes and gardens.
+- [Lyme Park](https://themagpyemap.co.uk/places/lyme-park/): A grand house in a deer park on the edge of the Peak District.
+- [Chester Castle](https://themagpyemap.co.uk/places/chester-castle/): The remains of Chester's medieval castle, next to later Georgian buildings by Thomas Harrison.
+- [Chester Zoo](https://themagpyemap.co.uk/places/chester-zoo/): One of the UK's largest zoos.
+- [Grosvenor Museum](https://themagpyemap.co.uk/places/grosvenor-museum/): Chester's museum, with Roman tombstones, local history and art.
+- [Mow Cop Castle](https://themagpyemap.co.uk/places/mow-cop-castle/): A folly built as a fake ruined castle on a hilltop, with wide views.
+- [Tegg's Nose](https://themagpyemap.co.uk/places/teggs-nose/): A country park on a hill above Macclesfield, with old quarry workings and views.
+- [Shutlingsloe](https://themagpyemap.co.uk/places/shutlingsloe/): A distinctive peak, sometimes called the Matterhorn of Cheshire.
+- [Burton Mere Wetlands](https://themagpyemap.co.uk/places/burton-mere-wetlands/): RSPB wetlands on the Dee estuary, good for birdwatching.
+- [Lindow Common](https://themagpyemap.co.uk/places/lindow-common/): A heath and nature reserve near the moss where the Lindow Man bog body was found.
+- [Catalyst Science Discovery Centre](https://themagpyemap.co.uk/places/catalyst-science-discovery-centre/): A science museum about the chemical industry, with views from a glass rooftop gallery.
+- [Nantwich Museum](https://themagpyemap.co.uk/places/nantwich-museum/): A local museum about Nantwich's history, salt and the Civil War.
+- [Grosvenor Park](https://themagpyemap.co.uk/places/grosvenor-park/): A Victorian park beside the River Dee.
+- [Anson Engine Museum](https://themagpyemap.co.uk/places/anson-engine-museum/): A museum of working engines from many periods.
+- [Ashton Memorial](https://themagpyemap.co.uk/places/ashton-memorial/): A domed folly in Williamson Park, with views over Morecambe Bay.
+- [Astley Hall](https://themagpyemap.co.uk/places/astley-hall/): A Tudor and Jacobean house with fine plaster ceilings, in a public park.
+- [Blackpool Tower](https://themagpyemap.co.uk/places/blackpool-tower/): Blackpool's famous tower, opened in 1894 and inspired by the Eiffel Tower. Home of the Tower Ballroom.
+- [Bremetennacum](https://themagpyemap.co.uk/places/bremetennacum/): The site of Bremetennacum, a Roman fort by the River Ribble, with a small Roman museum.
+- [Browsholme Hall](https://themagpyemap.co.uk/places/browsholme-hall/): A Tudor house in the Forest of Bowland, home of the same family for centuries.
+- [Burscough Priory](https://themagpyemap.co.uk/places/burscough-priory/): The ruins of an Augustinian priory founded around 1190.
+- [Castercliff](https://themagpyemap.co.uk/places/castercliff/): An Iron Age hillfort above Colne.
+- [Church of St Mary and All Saints, Whalley](https://themagpyemap.co.uk/places/church-of-st-mary-and-all-saints-whalley/): A medieval parish church with Anglo-Saxon crosses in the churchyard.
+- [Church of St. Walburge, Preston](https://themagpyemap.co.uk/places/church-of-st-walburge-preston/): A Victorian church with the tallest spire on a parish church in England.
+- [Clitheroe Castle](https://themagpyemap.co.uk/places/clitheroe-castle/): One of England's smallest Norman keeps, on a limestone hill, with a museum.
+- [Cockersand Abbey](https://themagpyemap.co.uk/places/cockersand-abbey/): The ruins of a medieval abbey on the coast at the mouth of the Lune.
+- [Gawthorpe Hall](https://themagpyemap.co.uk/places/gawthorpe-hall/): An Elizabethan house with a textile collection.
+- [Harris Museum](https://themagpyemap.co.uk/places/harris-museum/): Preston's museum and art gallery, in a grand neoclassical building.
+- [Hoghton Tower](https://themagpyemap.co.uk/places/hoghton-tower/): A fortified house on a hilltop. Tradition says James I knighted a loin of beef here, giving us "sirloin".
+- [Hornby Castle](https://themagpyemap.co.uk/places/hornby-castle/): A castle-style country house above the River Wenning.
+- [Judges' Lodgings](https://themagpyemap.co.uk/places/judges-lodgings/): A 17th-century town house that housed judges at the Lancaster Assizes, now a museum.
+- [Lancaster Castle](https://themagpyemap.co.uk/places/lancaster-castle/): A medieval castle that was a court and prison for centuries. The Pendle witches were tried here in 1612.
+- [Lancaster Priory](https://themagpyemap.co.uk/places/lancaster-priory/): A medieval priory church on Castle Hill, next to the castle.
+- [Loyn Bridge](https://themagpyemap.co.uk/places/loyn-bridge/): A 17th-century stone bridge over the Lune.
+- [Lune Aqueduct](https://themagpyemap.co.uk/places/lune-aqueduct/): A Georgian stone aqueduct carrying the Lancaster Canal over the River Lune.
+- [Lytham Hall](https://themagpyemap.co.uk/places/lytham-hall/): A Georgian country house in parkland, open to visitors.
+- [Pikestones](https://themagpyemap.co.uk/places/pikestones/): The remains of a Neolithic chambered cairn on Anglezarke Moor.
+- [Pleasington Priory](https://themagpyemap.co.uk/places/pleasington-priory/): An ornate Catholic church from the early 1800s.
+- [Preston Cenotaph](https://themagpyemap.co.uk/places/preston-cenotaph/): Preston's First World War memorial, designed by Giles Gilbert Scott.
+- [Queen Street Mill](https://themagpyemap.co.uk/places/queen-street-mill/): A preserved weaving mill with a working steam engine and hundreds of looms.
+- [Round Loaf](https://themagpyemap.co.uk/places/round-loaf/): A large prehistoric round barrow on Anglezarke Moor.
+- [Rufford Old Hall](https://themagpyemap.co.uk/places/rufford-old-hall/): A Tudor hall with an elaborate carved great hall.
+- [Samlesbury Hall](https://themagpyemap.co.uk/places/samlesbury-hall/): A black-and-white medieval manor house, famed for its ghost stories.
+- [Sawley Abbey](https://themagpyemap.co.uk/places/sawley-abbey/): The ruins of a Cistercian abbey by the River Ribble.
+- [St Patrick's Chapel, Heysham](https://themagpyemap.co.uk/places/st-patricks-chapel-heysham/): The ruins of an early medieval chapel on the headland, with rock-cut graves.
+- [St Saviour's Church, Stydd](https://themagpyemap.co.uk/places/st-saviours-church-stydd/): A small Norman chapel in the fields near Ribchester.
+- [Stonyhurst College](https://themagpyemap.co.uk/places/stonyhurst-college/): A Catholic school in a grand Elizabethan building. Its grounds inspired parts of Tolkien's Middle-earth.
+- [Towneley Hall Art Gallery and Museum](https://themagpyemap.co.uk/places/towneley-hall-art-gallery-and-museum/): A historic house in a large park, home to Burnley's art gallery and museum.
+- [Turton Tower](https://themagpyemap.co.uk/places/turton-tower/): A medieval pele tower with Tudor additions, now a museum.
+- [Upholland Priory](https://themagpyemap.co.uk/places/upholland-priory/): The remains of a Benedictine priory. Part of it is now the parish church.
+- [Warton Old Rectory](https://themagpyemap.co.uk/places/warton-old-rectory/): The ruins of a 14th-century stone rectory.
+- [Whalley Abbey](https://themagpyemap.co.uk/places/whalley-abbey/): The ruins of a Cistercian abbey, with grounds open to visitors.
+- [Wycoller Hall](https://themagpyemap.co.uk/places/wycoller-hall/): The ruins of a 16th-century hall in a quiet village, linked with the Brontës.
+- [Pendle Hill](https://themagpyemap.co.uk/places/pendle-hill/): A big, lonely hill tied to the Pendle witches. George Fox had a vision here that led to the Quakers.
+- [Forest of Bowland](https://themagpyemap.co.uk/places/forest-of-bowland/): A large area of open moorland and valleys, a National Landscape.
+- [Parlick](https://themagpyemap.co.uk/places/parlick/): A steep fell at the edge of the Bowland hills, popular with walkers and paragliders.
+- [Greenhalgh Castle](https://themagpyemap.co.uk/places/greenhalgh-castle/): A small fragment of a castle built in 1490, damaged after the Civil War.
+- [Leighton Moss RSPB reserve](https://themagpyemap.co.uk/places/leighton-moss-rspb-reserve/): An RSPB reserve with reedbeds, known for bitterns and otters.
+- [Ward's Stone](https://themagpyemap.co.uk/places/wards-stone/): The highest point in the Forest of Bowland.
+- [Rivington Pike](https://themagpyemap.co.uk/places/rivington-pike/): A hilltop tower above Rivington, with views across Lancashire and to the coast.
+- [Mere Sands Wood](https://themagpyemap.co.uk/places/mere-sands-wood/): A nature reserve with woodland and lakes made from old sand quarries.
+- [WWT Martin Mere](https://themagpyemap.co.uk/places/wwt-martin-mere/): A WWT wetland centre, with huge flocks of geese and swans in winter.
+- [Leighton Hall, Lancashire](https://themagpyemap.co.uk/places/leighton-hall-lancashire/): A Gothic-style country house with birds of prey displays.
+- [Haworth Art Gallery](https://themagpyemap.co.uk/places/haworth-art-gallery/): An Edwardian house holding a large collection of Tiffany glass.
+- [Grundy Art Gallery](https://themagpyemap.co.uk/places/grundy-art-gallery/): Blackpool's public art gallery.
+- [Blackburn Museum and Art Gallery](https://themagpyemap.co.uk/places/blackburn-museum-and-art-gallery/): Blackburn's museum and art gallery, with coins, icons and Japanese prints.
+- [Blackpool Zoo](https://themagpyemap.co.uk/places/blackpool-zoo/): A zoo with over 1,000 animals.
+- [Stanley Park (Blackpool)](https://themagpyemap.co.uk/places/stanley-park-blackpool/): A large 1920s park with a lake, an Italian garden and an art deco café.
+- [Heysham hogback](https://themagpyemap.co.uk/places/heysham-hogback/): A Viking-age hogback grave stone, carved with figures and animals.
+- [Birkenhead Priory](https://themagpyemap.co.uk/places/birkenhead-priory/): The oldest standing building in Merseyside, a Benedictine priory founded around 1150.
+- [Brimstage Hall and Tower](https://themagpyemap.co.uk/places/brimstage-hall-and-tower/): A medieval tower house in a Wirral village.
+- [Liverpool Cathedral](https://themagpyemap.co.uk/places/liverpool-cathedral/): Britain's largest cathedral, designed by Giles Gilbert Scott. You can climb the tower.
+- [Liverpool Cenotaph](https://themagpyemap.co.uk/places/liverpool-cenotaph/): Liverpool's war memorial, with bronze relief panels of marching soldiers and mourners.
+- [Liverpool Metropolitan Cathedral](https://themagpyemap.co.uk/places/liverpool-metropolitan-cathedral/): Liverpool's Catholic cathedral, a striking 1960s circular design.
+- [Liverpool Town Hall](https://themagpyemap.co.uk/places/liverpool-town-hall/): Liverpool's Georgian town hall, from the 1750s.
+- [Oriel Chambers](https://themagpyemap.co.uk/places/oriel-chambers/): An office building from 1864 with an early glass and iron facade, ahead of its time.
+- [Philharmonic Dining Rooms](https://themagpyemap.co.uk/places/philharmonic-dining-rooms/): A grand Victorian pub with ornate interiors.
+- [Port Sunlight War Memorial](https://themagpyemap.co.uk/places/port-sunlight-war-memorial/): The village's war memorial, ringed with bronze figures.
+- [Princes Road Synagogue, Liverpool](https://themagpyemap.co.uk/places/princes-road-synagogue-liverpool/): A Victorian synagogue with a rich Moorish-style interior.
+- [Robin Hood's Stone](https://themagpyemap.co.uk/places/robin-hoods-stone/): A standing stone that may date from prehistoric times.
+- [Royal Liver Building](https://themagpyemap.co.uk/places/royal-liver-building/): Liverpool's waterfront landmark, topped by the two Liver Birds.
+- [Sefton Park](https://themagpyemap.co.uk/places/sefton-park/): A big Victorian park with a lake and a glass Palm House.
+- [Speke Hall](https://themagpyemap.co.uk/places/speke-hall/): A Tudor timber-framed manor house near the airport.
+- [St Catherine's Chapel, Lydiate](https://themagpyemap.co.uk/places/st-catherines-chapel-lydiate/): The ruins of a 15th-century chapel.
+- [St George's Hall](https://themagpyemap.co.uk/places/st-georges-hall/): A huge neoclassical concert hall and law court, opened in 1854.
+- [St Helen's Church, Sefton Village](https://themagpyemap.co.uk/places/st-helens-church-sefton-village/): A medieval church with fine carved woodwork.
+- [The Bluecoat](https://themagpyemap.co.uk/places/the-bluecoat/): An arts centre in an early 18th-century former school, the oldest building in Liverpool city centre.
+- [Walker Art Gallery](https://themagpyemap.co.uk/places/walker-art-gallery/): Liverpool's national art gallery, with paintings from medieval to modern.
+- [Lady Lever Art Gallery](https://themagpyemap.co.uk/places/lady-lever-art-gallery/): An art gallery founded by William Lever, the soap maker.
+- [Tate Liverpool](https://themagpyemap.co.uk/places/tate-liverpool/): Tate's gallery in the north, in a converted dock warehouse.
+- [Mendips, Menlove Avenue](https://themagpyemap.co.uk/places/mendips-menlove-avenue/): John Lennon's childhood home, now a National Trust house.
+- [World Museum](https://themagpyemap.co.uk/places/world-museum/): A museum of natural history, world cultures and space, with an aquarium and planetarium.
+- [International Slavery Museum](https://themagpyemap.co.uk/places/international-slavery-museum/): A museum about transatlantic slavery and its legacy.
+- [Merseyside Maritime Museum](https://themagpyemap.co.uk/places/merseyside-maritime-museum/): A museum about Liverpool's ships, docks and people, including the Titanic and emigration.
+- [Titanic Engine Room Memorial](https://themagpyemap.co.uk/places/titanic-engine-room-memorial/): A memorial to engine room staff lost at sea, first planned for the Titanic's engineers.
+- [Museum of Liverpool](https://themagpyemap.co.uk/places/museum-of-liverpool/): A modern museum about the city's history.
+- [20 Forthlin Road](https://themagpyemap.co.uk/places/20-forthlin-road/): Paul McCartney's childhood home, where early Beatles songs were written.
+- [Stanley Park (Liverpool)](https://themagpyemap.co.uk/places/stanley-park-liverpool/): A Victorian park between Anfield and Goodison Park.
+- [Wellington's Column](https://themagpyemap.co.uk/places/wellingtons-column/): A tall column topped by a statue of the Duke of Wellington.
+- [Crosby Beach](https://themagpyemap.co.uk/places/crosby-beach/): A long beach where Antony Gormley's 100 iron figures, Another Place, look out to sea.
+- [Birkenhead Park](https://themagpyemap.co.uk/places/birkenhead-park/): The first publicly funded park in the world, opened in 1847. It inspired New York's Central Park.
+- [Nelson Monument](https://themagpyemap.co.uk/places/nelson-monument/): Liverpool's first public sculpture, a memorial to Lord Nelson.
+- [Eleanor Rigby statue](https://themagpyemap.co.uk/places/eleanor-rigby-statue/): A bronze statue of Eleanor Rigby on a bench, by Tommy Steele.
+- [Croxteth Hall](https://themagpyemap.co.uk/places/croxteth-hall/): A country house and working farm in a big country park.
+- [British Lawnmower Museum](https://themagpyemap.co.uk/places/british-lawnmower-museum/): A quirky museum of lawnmowers, including some owned by famous people.
+- [Knowsley Safari Park](https://themagpyemap.co.uk/places/knowsley-safari-park/): A drive-through safari park.
+- [John Lennon Peace Monument](https://themagpyemap.co.uk/places/john-lennon-peace-monument/): A colourful sculpture dedicated to John Lennon and peace.
+- [Sudley House](https://themagpyemap.co.uk/places/sudley-house/): A Victorian merchant's house with its art collection, free to visit.
+- [Calderstones Park](https://themagpyemap.co.uk/places/calderstones-park/): A park with a set of Neolithic carved stones and an old oak tree.
+- [Williamson Art Gallery and Museum](https://themagpyemap.co.uk/places/williamson-art-gallery-and-museum/): Birkenhead's art gallery and museum.
+- [Victoria Gallery & Museum](https://themagpyemap.co.uk/places/victoria-gallery-and-museum/): The university's museum, in the red-brick building that inspired the phrase "red-brick university".
+- [British Music Experience](https://themagpyemap.co.uk/places/british-music-experience/): A museum of British popular music.
+- [Liverpool Beatles Museum](https://themagpyemap.co.uk/places/liverpool-beatles-museum/): A museum of Beatles memorabilia.
+- [Anfield](https://themagpyemap.co.uk/places/anfield/): Liverpool FC's home ground since 1892. Everton played here before that.
+- [The Cavern Club](https://themagpyemap.co.uk/places/the-cavern-club/): The club where the Beatles played many early gigs. Rebuilt and still putting on live music.
+- [Port Sunlight](https://themagpyemap.co.uk/places/port-sunlight/): A model village built by Lever Brothers for its soap workers, with houses in many styles.
+- [Ness Botanic Gardens](https://themagpyemap.co.uk/places/ness-botanic-gardens/): University of Liverpool botanic gardens, looking out over the Dee estuary.
+- [Lytham Windmill](https://themagpyemap.co.uk/places/lytham-windmill/): A white windmill on the seafront green at Lytham.
+- [Royal Albert Dock](https://themagpyemap.co.uk/places/royal-albert-dock/): Victorian dock warehouses from 1846, the first in Britain built without structural wood. Now museums, shops and cafés.
+- [Formby red squirrels and dunes](https://themagpyemap.co.uk/places/formby-red-squirrels-and-dunes/): National Trust pinewoods and sand dunes, one of the last places in England to see red squirrels.
+- [British Museum](https://themagpyemap.co.uk/places/british-museum/): One of the world's great museums, with free entry and two million years of human history, from the Rosetta Stone to the Lewis Chessmen.
+- [Natural History Museum](https://themagpyemap.co.uk/places/natural-history-museum/): A cathedral-like Victorian building full of dinosaurs, whales, gems and meteorites. Free to visit.
+- [Science Museum](https://themagpyemap.co.uk/places/science-museum/): Free museum of invention, from Stephenson's Rocket to the Apollo 10 command module.
+- [Victoria and Albert Museum](https://themagpyemap.co.uk/places/victoria-and-albert-museum/): The world's leading museum of art and design, with fashion, furniture, ceramics and sculpture. Free entry.
+- [National Gallery](https://themagpyemap.co.uk/places/national-gallery/): Free national collection of European paintings, with works by Van Gogh, Turner, Constable and Leonardo.
+- [Tate Modern](https://themagpyemap.co.uk/places/tate-modern/): Modern and contemporary art inside the old Bankside Power Station on the Thames. Free entry to the main collection.
+- [Imperial War Museum London](https://themagpyemap.co.uk/places/imperial-war-museum-london/): Free museum telling the story of modern conflict, from the First World War to today.
+- [Horniman Museum](https://themagpyemap.co.uk/places/horniman-museum/): A family museum with natural history, musical instruments, an aquarium and gardens with views over London.
+- [Sir John Soane's Museum](https://themagpyemap.co.uk/places/sir-john-soanes-museum/): The architect Sir John Soane's house, packed with his collection exactly as he left it. Free to visit.
+- [National Maritime Museum](https://themagpyemap.co.uk/places/national-maritime-museum/): Free museum of Britain's seafaring past, from explorers to the Royal Navy.
+- [Royal Observatory, Greenwich](https://themagpyemap.co.uk/places/royal-observatory-greenwich/): Home of Greenwich Mean Time and the Prime Meridian, with a famous view across the river to Canary Wharf.
+- [Cutty Sark](https://themagpyemap.co.uk/places/cutty-sark/): The last surviving tea clipper, a fast Victorian sailing ship you can walk underneath.
+- [HMS Belfast](https://themagpyemap.co.uk/places/hms-belfast/): A Second World War cruiser moored on the Thames, now a museum ship you can explore deck by deck.
+- [Tower of London](https://themagpyemap.co.uk/places/tower-of-london/): A royal fortress begun by William the Conqueror, home to the Crown Jewels and the Yeoman Warders.
+- [Westminster Abbey](https://themagpyemap.co.uk/places/westminster-abbey/): The coronation church of English and British monarchs for nearly a thousand years.
+- [St Paul's Cathedral](https://themagpyemap.co.uk/places/st-pauls-cathedral/): Sir Christopher Wren's great domed cathedral, rebuilt after the Great Fire of 1666.
+- [Hampton Court Palace](https://themagpyemap.co.uk/places/hampton-court-palace/): Henry VIII's Tudor palace on the Thames, with Wren's baroque wings and a famous hedge maze.
+- [Tower Bridge](https://themagpyemap.co.uk/places/tower-bridge/): The Victorian bascule bridge that opens to let ships through, with a glass-floored walkway on top.
+- [Palace of Westminster](https://themagpyemap.co.uk/places/palace-of-westminster/): Home of Parliament and the Elizabeth Tower, which holds Big Ben.
+- [Eltham Palace](https://themagpyemap.co.uk/places/eltham-palace/): A medieval royal palace with an Art Deco house built onto it in the 1930s.
+- [Kenwood House](https://themagpyemap.co.uk/places/kenwood-house/): An elegant house on the edge of Hampstead Heath with free-to-see paintings by Rembrandt and Vermeer.
+- [Southwark Cathedral](https://themagpyemap.co.uk/places/southwark-cathedral/): London's oldest Gothic church, beside Borough Market, with a memorial to Shakespeare.
+- [Kensington Palace](https://themagpyemap.co.uk/places/kensington-palace/): A royal palace where Queen Victoria grew up, set in Kensington Gardens.
+- [Hyde Park](https://themagpyemap.co.uk/places/hyde-park/): A huge Royal Park with the Serpentine lake, Speakers' Corner and room to roam.
+- [Regent's Park](https://themagpyemap.co.uk/places/regents-park/): A Royal Park with rose gardens, a boating lake and an open-air theatre.
+- [Richmond Park](https://themagpyemap.co.uk/places/richmond-park/): London's largest Royal Park, where hundreds of wild red and fallow deer roam freely.
+- [Hampstead Heath](https://themagpyemap.co.uk/places/hampstead-heath/): Wild heathland and woods in north London, with swimming ponds and wide views.
+- [Kew Gardens](https://themagpyemap.co.uk/places/kew-gardens/): World-famous botanic gardens with Victorian glasshouses and a treetop walkway.
+- [Greenwich Park](https://themagpyemap.co.uk/places/greenwich-park/): London's oldest enclosed Royal Park, climbing up to the Royal Observatory.
+- [St James's Park](https://themagpyemap.co.uk/places/st-jamess-park/): A lakeside Royal Park between Buckingham Palace and Whitehall, known for its pelicans.
+- [Crystal Palace Park](https://themagpyemap.co.uk/places/crystal-palace-park/): Victorian park with life-size dinosaur sculptures from the 1850s.
+- [Battersea Park](https://themagpyemap.co.uk/places/battersea-park/): Riverside park with a lake, gardens and a peace pagoda by the Thames.
+- [Primrose Hill](https://themagpyemap.co.uk/places/primrose-hill/): A grassy hill with one of the best free views of the London skyline.
+- [Parliament Hill](https://themagpyemap.co.uk/places/parliament-hill/): A protected viewpoint on Hampstead Heath looking across the whole city.
+- [Alexandra Palace](https://themagpyemap.co.uk/places/alexandra-palace/): The "People's Palace" on a hill, with sweeping views and where BBC television began in 1936.
+- [The Cenotaph](https://themagpyemap.co.uk/places/the-cenotaph/): The national war memorial, the focus of Remembrance Sunday each November.
+- [Albert Memorial](https://themagpyemap.co.uk/places/albert-memorial/): A grand Gothic memorial to Prince Albert, with a gilded statue facing the Royal Albert Hall.
+- [Victoria Memorial](https://themagpyemap.co.uk/places/victoria-memorial/): The marble and gilded memorial to Queen Victoria at the end of The Mall.
+- [The Monument](https://themagpyemap.co.uk/places/the-monument/): A 61-metre column marking the Great Fire of 1666. Climb its 311 steps for the view.
+- [Animals in War Memorial](https://themagpyemap.co.uk/places/animals-in-war-memorial/): Remembers the animals that served and died alongside British forces in wars.
+- [RAF Bomber Command Memorial](https://themagpyemap.co.uk/places/raf-bomber-command-memorial/): Remembers the 55,573 aircrew of Bomber Command who died in the Second World War.
+- [7 July Memorial](https://themagpyemap.co.uk/places/7-july-memorial/): 52 steel pillars remembering the people killed in the London bombings of 7 July 2005.
+- [Diana Memorial Fountain](https://themagpyemap.co.uk/places/diana-memorial-fountain/): A flowing oval stream of granite in Hyde Park, where you can paddle on warm days.
+- [Nelson's Column](https://themagpyemap.co.uk/places/nelsons-column/): Admiral Nelson stands on a column above Trafalgar Square, guarded by four bronze lions.
+- [Fourth plinth](https://themagpyemap.co.uk/places/fourth-plinth/): The empty plinth in Trafalgar Square that shows a changing new artwork every couple of years.
+- [ArcelorMittal Orbit](https://themagpyemap.co.uk/places/arcelormittal-orbit/): Britain's tallest sculpture, a twisting red tower with a slide wound around it.
+- [Eros, Piccadilly Circus](https://themagpyemap.co.uk/places/eros-piccadilly-circus/): The winged statue at Piccadilly Circus that most people call Eros.
+- [Peter Pan statue](https://themagpyemap.co.uk/places/peter-pan-statue/): The bronze Peter Pan in Kensington Gardens, put up overnight in 1912 as a surprise for children.
+- [Churchill statue, Parliament Square](https://themagpyemap.co.uk/places/churchill-statue-parliament-square/): Ivor Roberts-Jones's bronze of Churchill, facing the Houses of Parliament.
+- [Wellington Arch](https://themagpyemap.co.uk/places/wellington-arch/): A triumphal arch with a bronze chariot on top. You can go up for the view.
+- [Caernarfon Castle](https://themagpyemap.co.uk/places/caernarfon-castle/): Edward I's great castle with banded walls and polygonal towers, where the Prince of Wales was invested in 1969.
+- [Conwy Castle](https://themagpyemap.co.uk/places/conwy-castle/): A mighty medieval castle with eight towers, joined to the town's complete circuit of walls.
+- [Harlech Castle](https://themagpyemap.co.uk/places/harlech-castle/): A castle on a rocky crag above the sea, with Snowdonia behind it.
+- [Beaumaris Castle](https://themagpyemap.co.uk/places/beaumaris-castle/): The near-perfect concentric castle that was never finished, with a moat and walls within walls.
+- [Cardiff Castle](https://themagpyemap.co.uk/places/cardiff-castle/): A Norman keep and Roman walls inside a Victorian Gothic fantasy of a house.
+- [Caerphilly Castle](https://themagpyemap.co.uk/places/caerphilly-castle/): One of Britain's biggest castles, ringed by lakes, with a tower that leans more than Pisa's.
+- [Pembroke Castle](https://themagpyemap.co.uk/places/pembroke-castle/): Birthplace of Henry VII, with a huge round keep and a cave underneath.
+- [Tintern Abbey](https://themagpyemap.co.uk/places/tintern-abbey/): Romantic ruins of a Cistercian abbey beside the River Wye that inspired Wordsworth and Turner.
+- [St Davids Cathedral](https://themagpyemap.co.uk/places/st-davids-cathedral/): The cathedral in Britain's smallest city, a place of pilgrimage for Wales's patron saint.
+- [Castell Coch](https://themagpyemap.co.uk/places/castell-coch/): A fairytale Victorian castle with red turrets, rising out of beech woods.
+- [Powis Castle](https://themagpyemap.co.uk/places/powis-castle/): A red castle above famous terraced gardens, full of treasures.
+- [Chepstow Castle](https://themagpyemap.co.uk/places/chepstow-castle/): Britain's oldest surviving stone castle, begun in 1067, on cliffs above the River Wye.
+- [Kidwelly Castle](https://themagpyemap.co.uk/places/kidwelly-castle/): A well-preserved Norman castle above the River Gwendraeth.
+- [Raglan Castle](https://themagpyemap.co.uk/places/raglan-castle/): A grand late-medieval castle with a hexagonal Great Tower.
+- [Pontcysyllte Aqueduct](https://themagpyemap.co.uk/places/pontcysyllte-aqueduct/): Thomas Telford's 'stream in the sky', carrying the canal 38 metres above the River Dee. A World Heritage Site.
+- [Penrhyn Castle](https://themagpyemap.co.uk/places/penrhyn-castle/): A Victorian neo-Norman castle built with slate-quarry wealth, now run by the National Trust.
+- [Dolbadarn Castle](https://themagpyemap.co.uk/places/dolbadarn-castle/): A round tower built by the Welsh princes, overlooking Llyn Padarn.
+- [Carreg Cennen Castle](https://themagpyemap.co.uk/places/carreg-cennen-castle/): A ruined castle perched on a limestone cliff, with a cave passage to explore.
+- [Llandaff Cathedral](https://themagpyemap.co.uk/places/llandaff-cathedral/): An ancient cathedral with Epstein's striking Majestas sculpture.
+- [Valle Crucis Abbey](https://themagpyemap.co.uk/places/valle-crucis-abbey/): Ruins of a 13th-century Cistercian abbey in a quiet valley.
+- [Menai Suspension Bridge](https://themagpyemap.co.uk/places/menai-suspension-bridge/): Telford's 1826 suspension bridge linking Anglesey to the mainland.
+- [National Museum Cardiff](https://themagpyemap.co.uk/places/national-museum-cardiff/): Free museum of art and natural history, with one of Europe's best Impressionist collections.
+- [St Fagans National Museum of History](https://themagpyemap.co.uk/places/st-fagans-national-museum-of-history/): Free open-air museum with more than 40 rebuilt historic buildings from all over Wales.
+- [National Waterfront Museum](https://themagpyemap.co.uk/places/national-waterfront-museum/): Free museum of Welsh industry and innovation over 300 years.
+- [National Slate Museum](https://themagpyemap.co.uk/places/national-slate-museum/): Free museum in the old Dinorwig quarry workshops, telling the story of Welsh slate.
+- [National Wool Museum](https://themagpyemap.co.uk/places/national-wool-museum/): Free museum in a working woollen mill.
+- [Big Pit National Coal Museum](https://themagpyemap.co.uk/places/big-pit-national-coal-museum/): A real coal mine where former miners take you 90 metres underground. Free entry.
+- [Rhondda Heritage Park](https://themagpyemap.co.uk/places/rhondda-heritage-park/): The old Lewis Merthyr Colliery, telling the story of the Rhondda's mining communities.
+- [Cyfarthfa Castle](https://themagpyemap.co.uk/places/cyfarthfa-castle/): An ironmaster's castle-style mansion, now a museum and gallery in a large park.
+- [Bute Park](https://themagpyemap.co.uk/places/bute-park/): A big riverside park behind Cardiff Castle, with an arboretum.
+- [Roath Park](https://themagpyemap.co.uk/places/roath-park/): A Victorian park with a boating lake and a lighthouse memorial to Captain Scott.
+- [National Botanic Garden of Wales](https://themagpyemap.co.uk/places/national-botanic-garden-of-wales/): Gardens with the world's largest single-span glasshouse.
+- [Bodnant Garden](https://themagpyemap.co.uk/places/bodnant-garden/): Famous terraced gardens with a laburnum arch that flowers in late spring.
+- [Rhossili Bay](https://themagpyemap.co.uk/places/rhossili-bay/): A three-mile sweep of golden beach, often voted one of the best in Britain.
+- [Barafundle Bay](https://themagpyemap.co.uk/places/barafundle-bay/): A beautiful sandy cove reached only on foot through the dunes.
+- [Swallow Falls](https://themagpyemap.co.uk/places/swallow-falls/): A series of waterfalls on the River Llugwy in the woods outside Betws-y-Coed.
+- [Pistyll Rhaeadr](https://themagpyemap.co.uk/places/pistyll-rhaeadr/): One of Wales's tallest waterfalls, dropping 80 metres.
+- [Henrhyd Falls](https://themagpyemap.co.uk/places/henrhyd-falls/): The highest waterfall in south Wales, with a path that goes behind it.
+- [Gower Peninsula](https://themagpyemap.co.uk/places/gower-peninsula/): Britain's first Area of Outstanding Natural Beauty, with beaches, cliffs and salt marsh.
+- [Bannau Brycheiniog](https://themagpyemap.co.uk/places/bannau-brycheiniog/): Bannau Brycheiniog: wide mountains, waterfalls and dark skies.
+- [Portmeirion](https://themagpyemap.co.uk/places/portmeirion/): Clough Williams-Ellis's colourful Italian-style village on the coast.
+- [Snowdon (Yr Wyddfa)](https://themagpyemap.co.uk/places/snowdon-yr-wyddfa/): Yr Wyddfa, the highest mountain in Wales at 1,085 metres. Walk up or take the mountain railway.
+- [Pen y Fan](https://themagpyemap.co.uk/places/pen-y-fan/): The highest peak in southern Britain, with views over the national park.
+- [Cadair Idris](https://themagpyemap.co.uk/places/cadair-idris/): A dramatic mountain with a glacial lake below the summit.
+- [Tryfan](https://themagpyemap.co.uk/places/tryfan/): A rocky peak with the two standing stones Adam and Eve on top.
+- [Great Orme](https://themagpyemap.co.uk/places/great-orme/): A limestone headland with a tramway, a cable car and a Bronze Age copper mine.
+- [Sugar Loaf](https://themagpyemap.co.uk/places/sugar-loaf/): A distinctive cone-shaped hill with wide views of the Black Mountains.
+- [Worm's Head](https://themagpyemap.co.uk/places/worms-head/): A tidal island shaped like a sea serpent, reachable only at low tide.
+- [South Stack](https://themagpyemap.co.uk/places/south-stack/): A lighthouse on an islet below sea cliffs full of puffins and razorbills.
+- [Welsh National War Memorial](https://themagpyemap.co.uk/places/welsh-national-war-memorial/): A circular memorial to the Welsh people who died in the First World War.
+- [Marquess of Anglesey's Column](https://themagpyemap.co.uk/places/marquess-of-angleseys-column/): A column with a statue of the Marquess of Anglesey, who led the cavalry at Waterloo.
+- [Statue of Betty Campbell](https://themagpyemap.co.uk/places/statue-of-betty-campbell/): Statue of Wales's first black head teacher, a campaigner for black history.
+- [Edinburgh Castle](https://themagpyemap.co.uk/places/edinburgh-castle/): A royal fortress on an ancient volcano, home to the Honours of Scotland and the one o'clock gun.
+- [Stirling Castle](https://themagpyemap.co.uk/places/stirling-castle/): One of Scotland's grandest castles, where Mary, Queen of Scots was crowned.
+- [Holyrood Palace](https://themagpyemap.co.uk/places/holyrood-palace/): The monarch's official residence in Scotland, at the foot of the Royal Mile.
+- [Eilean Donan Castle](https://themagpyemap.co.uk/places/eilean-donan-castle/): A much-photographed castle on a small island where three sea lochs meet.
+- [Urquhart Castle](https://themagpyemap.co.uk/places/urquhart-castle/): Ruined castle on the banks of Loch Ness, a good place to watch for Nessie.
+- [Glasgow Cathedral](https://themagpyemap.co.uk/places/glasgow-cathedral/): A rare medieval cathedral that survived the Reformation almost whole.
+- [St Giles' Cathedral](https://themagpyemap.co.uk/places/st-giles-cathedral/): Edinburgh's crown-spired High Kirk, with the Thistle Chapel.
+- [Dunnottar Castle](https://themagpyemap.co.uk/places/dunnottar-castle/): A dramatic ruined castle on a clifftop headland above the North Sea.
+- [Melrose Abbey](https://themagpyemap.co.uk/places/melrose-abbey/): A ruined abbey where the heart of Robert the Bruce is thought to be buried.
+- [Skara Brae](https://themagpyemap.co.uk/places/skara-brae/): A 5,000-year-old Stone Age village, older than Stonehenge, with stone furniture still in place.
+- [Callanish Stones](https://themagpyemap.co.uk/places/callanish-stones/): A cross-shaped circle of standing stones raised about 5,000 years ago.
+- [Forth Bridge](https://themagpyemap.co.uk/places/forth-bridge/): The great red cantilever railway bridge of 1890, a World Heritage Site.
+- [Linlithgow Palace](https://themagpyemap.co.uk/places/linlithgow-palace/): Ruined royal palace by a loch, birthplace of Mary, Queen of Scots.
+- [Rosslyn Chapel](https://themagpyemap.co.uk/places/rosslyn-chapel/): A 15th-century chapel famous for its extraordinary stone carvings.
+- [Doune Castle](https://themagpyemap.co.uk/places/doune-castle/): A well-preserved medieval castle used in films and television.
+- [Glamis Castle](https://themagpyemap.co.uk/places/glamis-castle/): Childhood home of the Queen Mother, with turrets and fine gardens.
+- [Caerlaverock Castle](https://themagpyemap.co.uk/places/caerlaverock-castle/): A unique triangular, moated castle of red stone.
+- [Glenfinnan Viaduct](https://themagpyemap.co.uk/places/glenfinnan-viaduct/): The curving railway viaduct made famous by the Harry Potter films. Steam trains cross in summer.
+- [Ring of Brodgar](https://themagpyemap.co.uk/places/ring-of-brodgar/): A huge Neolithic stone circle between two lochs.
+- [Falkirk Wheel](https://themagpyemap.co.uk/places/falkirk-wheel/): The world's only rotating boat lift, joining two canals.
+- [National Museum of Scotland](https://themagpyemap.co.uk/places/national-museum-of-scotland/): Free national museum of Scotland's history, nature, science and world cultures, with a rooftop view.
+- [Kelvingrove Art Gallery and Museum](https://themagpyemap.co.uk/places/kelvingrove-art-gallery-and-museum/): Free museum and gallery in a red sandstone palace, with Dalí's Christ of St John of the Cross.
+- [Riverside Museum](https://themagpyemap.co.uk/places/riverside-museum/): Free transport museum by the Clyde, with a tall ship moored outside.
+- [Scottish National Gallery](https://themagpyemap.co.uk/places/scottish-national-gallery/): Free national gallery of fine art from the Renaissance to the 1900s.
+- [V&A Dundee](https://themagpyemap.co.uk/places/v-and-a-dundee/): Scotland's design museum in a striking building like a ship's hull.
+- [Burrell Collection](https://themagpyemap.co.uk/places/burrell-collection/): Free museum of Sir William Burrell's art collection, from ancient China to medieval tapestries.
+- [RRS Discovery](https://themagpyemap.co.uk/places/rrs-discovery/): Captain Scott's Antarctic expedition ship, built in Dundee.
+- [Robert Burns Birthplace Museum](https://themagpyemap.co.uk/places/robert-burns-birthplace-museum/): The cottage where Robert Burns was born, with a museum of his life and poems.
+- [National Mining Museum Scotland](https://themagpyemap.co.uk/places/national-mining-museum-scotland/): The Lady Victoria Colliery, with its winding tower and the stories of Scotland's miners.
+- [Highland Folk Museum](https://themagpyemap.co.uk/places/highland-folk-museum/): Open-air museum showing how Highland people lived and worked.
+- [Loch Lomond](https://themagpyemap.co.uk/places/loch-lomond/): Britain's largest lake by area, with islands and wooded shores.
+- [Cairngorms National Park](https://themagpyemap.co.uk/places/cairngorms-national-park/): Britain's largest national park, with mountains, forests and reindeer.
+- [Glen Coe](https://themagpyemap.co.uk/places/glen-coe/): A dramatic mountain glen with a powerful history.
+- [Royal Botanic Garden Edinburgh](https://themagpyemap.co.uk/places/royal-botanic-garden-edinburgh/): Free botanic garden with glasshouses and city views.
+- [Holyrood Park](https://themagpyemap.co.uk/places/holyrood-park/): A wild park in the middle of Edinburgh, with crags, lochs and Arthur's Seat.
+- [Loch Ness](https://themagpyemap.co.uk/places/loch-ness/): A long, deep loch in the Great Glen, home of the legendary monster.
+- [Fairy Pools](https://themagpyemap.co.uk/places/fairy-pools/): Clear blue pools and waterfalls below the Cuillin mountains.
+- [Pollok Country Park](https://themagpyemap.co.uk/places/pollok-country-park/): Glasgow's biggest park, with Highland cattle and the Burrell Collection.
+- [Glasgow Botanic Gardens](https://themagpyemap.co.uk/places/glasgow-botanic-gardens/): Free gardens with the Victorian Kibble Palace glasshouse.
+- [Loch Katrine](https://themagpyemap.co.uk/places/loch-katrine/): A loch with a Victorian steamship that has sailed it since 1900.
+- [Ben Nevis](https://themagpyemap.co.uk/places/ben-nevis/): The highest mountain in Britain at 1,345 metres.
+- [Arthur's Seat](https://themagpyemap.co.uk/places/arthurs-seat/): An ancient volcano in the middle of Edinburgh with views over the city and the Forth.
+- [Calton Hill](https://themagpyemap.co.uk/places/calton-hill/): A hill of monuments with one of the classic views of Edinburgh.
+- [Ben Lomond](https://themagpyemap.co.uk/places/ben-lomond/): Scotland's most southerly Munro, with a popular path up from Loch Lomond.
+- [Old Man of Storr](https://themagpyemap.co.uk/places/old-man-of-storr/): A tall pinnacle of rock on a hillside above the sea.
+- [Buachaille Etive Mòr](https://themagpyemap.co.uk/places/buachaille-etive-m-r/): The pyramid-shaped mountain that guards the entrance to Glen Coe.
+- [Schiehallion](https://themagpyemap.co.uk/places/schiehallion/): A neatly shaped mountain used in 1774 to help measure the weight of the Earth.
+- [Quiraing](https://themagpyemap.co.uk/places/quiraing/): A landslip of pinnacles and cliffs with a famous walking loop.
+- [Scott Monument](https://themagpyemap.co.uk/places/scott-monument/): A huge Gothic spire honouring Sir Walter Scott. Climb 287 steps to the top.
+- [Commando Memorial](https://themagpyemap.co.uk/places/commando-memorial/): Bronze commandos looking towards Ben Nevis, near where they trained in the war.
+- [Glenfinnan Monument](https://themagpyemap.co.uk/places/glenfinnan-monument/): A tower at the head of Loch Shiel, where Bonnie Prince Charlie raised his standard in 1745.
+- [Scottish National War Memorial](https://themagpyemap.co.uk/places/scottish-national-war-memorial/): Remembers Scots who died in the World Wars and later conflicts.
+- [The Kelpies](https://themagpyemap.co.uk/places/the-kelpies/): Two 30-metre steel horse heads by the canal, the largest equine sculptures in the world.
+- [York Minster](https://themagpyemap.co.uk/places/york-minster/): One of Europe's greatest Gothic cathedrals, with the huge medieval Great East Window.
+- [Durham Cathedral](https://themagpyemap.co.uk/places/durham-cathedral/): A Norman cathedral above a loop of the River Wear, a World Heritage Site.
+- [Hadrian's Wall](https://themagpyemap.co.uk/places/hadrians-wall/): The Roman wall that ran 73 miles across northern England. Walk sections of it.
+- [Fountains Abbey](https://themagpyemap.co.uk/places/fountains-abbey/): The largest monastic ruins in England, set in the Studley Royal water garden.
+- [Castle Howard](https://themagpyemap.co.uk/places/castle-howard/): A baroque stately home with grand gardens and a temple-filled landscape.
+- [Alnwick Castle](https://themagpyemap.co.uk/places/alnwick-castle/): Home of the Dukes of Northumberland, used as Hogwarts in the Harry Potter films.
+- [Bamburgh Castle](https://themagpyemap.co.uk/places/bamburgh-castle/): A huge castle on a rock above a long sandy beach.
+- [Whitby Abbey](https://themagpyemap.co.uk/places/whitby-abbey/): Gothic abbey ruins on the clifftop that inspired Bram Stoker's Dracula. 199 steps lead up from the town.
+- [Housesteads Roman Fort](https://themagpyemap.co.uk/places/housesteads-roman-fort/): The best-preserved Roman fort on the Wall, with the famous Roman toilets.
+- [Richmond Castle](https://themagpyemap.co.uk/places/richmond-castle/): A Norman castle above the River Swale, with First World War graffiti in its cells.
+- [Skipton Castle](https://themagpyemap.co.uk/places/skipton-castle/): One of England's best-preserved medieval castles, still roofed.
+- [Saltaire](https://themagpyemap.co.uk/places/saltaire/): A model Victorian village built by Titus Salt for his mill workers. A World Heritage Site.
+- [Rievaulx Abbey](https://themagpyemap.co.uk/places/rievaulx-abbey/): Ruins of one of England's first Cistercian abbeys in a wooded valley.
+- [Beverley Minster](https://themagpyemap.co.uk/places/beverley-minster/): A Gothic church as large as many cathedrals.
+- [Harewood House](https://themagpyemap.co.uk/places/harewood-house/): A Georgian country house with Chippendale furniture and Capability Brown grounds.
+- [Muncaster Castle](https://themagpyemap.co.uk/places/muncaster-castle/): A castle known for its owls, gardens and ghost stories.
+- [Carlisle Castle](https://themagpyemap.co.uk/places/carlisle-castle/): A medieval fortress where Mary, Queen of Scots was held.
+- [Vindolanda](https://themagpyemap.co.uk/places/vindolanda/): A Roman fort where the Vindolanda writing tablets were found. Excavations still go on.
+- [Raby Castle](https://themagpyemap.co.uk/places/raby-castle/): A medieval castle with a deer park.
+- [Warkworth Castle](https://themagpyemap.co.uk/places/warkworth-castle/): A cross-shaped keep above the River Coquet, home of the Percy family.
+- [Dunstanburgh Castle](https://themagpyemap.co.uk/places/dunstanburgh-castle/): Dramatic coastal ruins reached by a clifftop walk from Craster.
+- [Scarborough Castle](https://themagpyemap.co.uk/places/scarborough-castle/): Castle ruins on a headland between two bays.
+- [Ribblehead Viaduct](https://themagpyemap.co.uk/places/ribblehead-viaduct/): The 24-arch viaduct on the Settle–Carlisle railway, against the Yorkshire Three Peaks.
+- [National Railway Museum](https://themagpyemap.co.uk/places/national-railway-museum/): Free museum with Mallard, the Flying Scotsman and royal trains.
+- [Royal Armouries Museum](https://themagpyemap.co.uk/places/royal-armouries-museum/): Free national museum of arms and armour.
+- [Jorvik Viking Centre](https://themagpyemap.co.uk/places/jorvik-viking-centre/): A ride through a rebuilt Viking street on the spot where it was dug up.
+- [Beamish Museum](https://themagpyemap.co.uk/places/beamish-museum/): A huge open-air museum of life in the North East, with trams, a colliery village and a 1900s town.
+- [Baltic, Gateshead](https://themagpyemap.co.uk/places/baltic-gateshead/): Free contemporary art gallery in a former flour mill on the Tyne.
+- [The Hepworth Wakefield](https://themagpyemap.co.uk/places/the-hepworth-wakefield/): Free gallery by the river, with works by Barbara Hepworth.
+- [National Science and Media Museum](https://themagpyemap.co.uk/places/national-science-and-media-museum/): Free museum of photography, film and television.
+- [Laing Art Gallery](https://themagpyemap.co.uk/places/laing-art-gallery/): Free art gallery in the city centre.
+- [Captain Cook Memorial Museum](https://themagpyemap.co.uk/places/captain-cook-memorial-museum/): The house where young James Cook lodged as an apprentice seaman.
+- [Brontë Parsonage Museum](https://themagpyemap.co.uk/places/bront-parsonage-museum/): The home of the Brontë sisters, where they wrote their famous novels.
+- [National Coal Mining Museum for England](https://themagpyemap.co.uk/places/national-coal-mining-museum-for-england/): Go 140 metres underground with a former miner. Free entry.
+- [Great North Museum: Hancock](https://themagpyemap.co.uk/places/great-north-museum-hancock/): Free museum of natural history and ancient worlds.
+- [Lake District](https://themagpyemap.co.uk/places/lake-district/): England's largest national park, with lakes, fells and a World Heritage landscape.
+- [Yorkshire Dales](https://themagpyemap.co.uk/places/yorkshire-dales/): A national park of limestone valleys, drystone walls and waterfalls.
+- [Northumberland National Park](https://themagpyemap.co.uk/places/northumberland-national-park/): Remote hills with some of the darkest skies in England.
+- [Kielder Water](https://themagpyemap.co.uk/places/kielder-water/): Northern Europe's largest man-made lake, in Kielder Forest, with an observatory.
+- [Malham Cove](https://themagpyemap.co.uk/places/malham-cove/): A huge curved limestone cliff with a pavement of stone on top.
+- [Windermere](https://themagpyemap.co.uk/places/windermere/): England's largest natural lake, with lake steamers.
+- [Derwentwater](https://themagpyemap.co.uk/places/derwentwater/): An island-dotted lake beside Keswick, surrounded by fells.
+- [Aysgarth Falls](https://themagpyemap.co.uk/places/aysgarth-falls/): A set of broad waterfalls on the River Ure.
+- [High Force](https://themagpyemap.co.uk/places/high-force/): A powerful waterfall where the Tees drops 21 metres.
+- [Roundhay Park](https://themagpyemap.co.uk/places/roundhay-park/): One of Europe's largest city parks, with lakes and woods.
+- [Brimham Rocks](https://themagpyemap.co.uk/places/brimham-rocks/): Huge weird-shaped rocks on the moor, great for scrambling.
+- [Robin Hood's Bay](https://themagpyemap.co.uk/places/robin-hoods-bay/): A fishing village of steep streets with rock pools and fossils on the shore.
+- [Ullswater](https://themagpyemap.co.uk/places/ullswater/): A long, winding lake below Helvellyn, with steamers and Aira Force nearby.
+- [Scafell Pike](https://themagpyemap.co.uk/places/scafell-pike/): The highest mountain in England at 978 metres.
+- [Helvellyn](https://themagpyemap.co.uk/places/helvellyn/): A famous fell reached along Striding Edge.
+- [Skiddaw](https://themagpyemap.co.uk/places/skiddaw/): A big friendly fell above Keswick.
+- [Pen-y-ghent](https://themagpyemap.co.uk/places/pen-y-ghent/): The smallest of the Yorkshire Three Peaks, shaped like a crouching lion.
+- [Ingleborough](https://themagpyemap.co.uk/places/ingleborough/): A flat-topped peak with an Iron Age hill fort on the summit.
+- [Whernside](https://themagpyemap.co.uk/places/whernside/): The highest of the Yorkshire Three Peaks.
+- [Roseberry Topping](https://themagpyemap.co.uk/places/roseberry-topping/): A half-cone hill with a dramatic view over Teesside.
+- [Sutton Bank](https://themagpyemap.co.uk/places/sutton-bank/): Called "the finest view in England" by James Herriot.
+- [Blencathra](https://themagpyemap.co.uk/places/blencathra/): A saddle-backed fell with sharp ridges.
+- [Grey's Monument](https://themagpyemap.co.uk/places/greys-monument/): A column to Earl Grey, the prime minister who passed the Great Reform Act of 1832.
+- [Penshaw Monument](https://themagpyemap.co.uk/places/penshaw-monument/): A Greek-style temple on a hill, visible for miles.
+- [Wainhouse Tower](https://themagpyemap.co.uk/places/wainhouse-tower/): The tallest folly in the world, a mill chimney that never was.
+- [Stoodley Pike](https://themagpyemap.co.uk/places/stoodley-pike/): A monument on the moor built to mark peace after the Napoleonic Wars.
+- [Hoad Monument](https://themagpyemap.co.uk/places/hoad-monument/): A lighthouse-shaped monument to Sir John Barrow on Hoad Hill.
+- [Angel of the North](https://themagpyemap.co.uk/places/angel-of-the-north/): Antony Gormley's 20-metre steel angel with wings as wide as a jumbo jet's.
+- [Northumberlandia](https://themagpyemap.co.uk/places/northumberlandia/): A huge figure of a reclining woman shaped out of the land, with paths to walk.
+- [Yorkshire Sculpture Park](https://themagpyemap.co.uk/places/yorkshire-sculpture-park/): Open-air gallery with works by Henry Moore and Barbara Hepworth in 500 acres of parkland.
+- [Warwick Castle](https://themagpyemap.co.uk/places/warwick-castle/): A medieval castle on the River Avon, with towers, ramparts and the great trebuchet.
+- [Kenilworth Castle](https://themagpyemap.co.uk/places/kenilworth-castle/): Red sandstone ruins where Robert Dudley entertained Elizabeth I.
+- [Coventry Cathedral](https://themagpyemap.co.uk/places/coventry-cathedral/): The bombed ruins of the old cathedral stand beside the new one of 1962, a symbol of peace and reconciliation.
+- [The Iron Bridge](https://themagpyemap.co.uk/places/the-iron-bridge/): The world's first major iron bridge, built in 1779 over the Severn. A World Heritage Site.
+- [Hereford Cathedral](https://themagpyemap.co.uk/places/hereford-cathedral/): Home of the Mappa Mundi, a medieval map of the world, and a chained library.
+- [Worcester Cathedral](https://themagpyemap.co.uk/places/worcester-cathedral/): A cathedral beside the Severn where King John is buried.
+- [Lichfield Cathedral](https://themagpyemap.co.uk/places/lichfield-cathedral/): The only medieval English cathedral with three spires.
+- [Shakespeare's Birthplace](https://themagpyemap.co.uk/places/shakespeares-birthplace/): The house on Henley Street where William Shakespeare was born.
+- [Stokesay Castle](https://themagpyemap.co.uk/places/stokesay-castle/): One of the finest fortified medieval manor houses in England.
+- [Ludlow Castle](https://themagpyemap.co.uk/places/ludlow-castle/): A ruined castle above a pretty market town.
+- [Tamworth Castle](https://themagpyemap.co.uk/places/tamworth-castle/): A Norman castle with rooms from many centuries.
+- [Aston Hall](https://themagpyemap.co.uk/places/aston-hall/): A Jacobean mansion in a park.
+- [Witley Court](https://themagpyemap.co.uk/places/witley-court/): A spectacular ruined mansion with a huge fountain that still plays.
+- [Shugborough Hall](https://themagpyemap.co.uk/places/shugborough-hall/): A country estate with a mansion, farm and monuments.
+- [Moseley Old Hall](https://themagpyemap.co.uk/places/moseley-old-hall/): The house where Charles II hid after the Battle of Worcester.
+- [Gas Street Basin](https://themagpyemap.co.uk/places/gas-street-basin/): The heart of Birmingham's canals, with narrowboats and old warehouses.
+- [Birmingham Museum and Art Gallery](https://themagpyemap.co.uk/places/birmingham-museum-and-art-gallery/): Home of the Staffordshire Hoard and a great Pre-Raphaelite collection.
+- [Thinktank](https://themagpyemap.co.uk/places/thinktank/): A hands-on science museum with a planetarium.
+- [Black Country Living Museum](https://themagpyemap.co.uk/places/black-country-living-museum/): An open-air museum with rebuilt streets, a mine and canal boats from the Black Country's industrial past.
+- [Blists Hill Victorian Town](https://themagpyemap.co.uk/places/blists-hill-victorian-town/): An open-air Victorian town where costumed staff work in shops and workshops.
+- [Coventry Transport Museum](https://themagpyemap.co.uk/places/coventry-transport-museum/): Free museum of the city's car, cycle and motorbike industry.
+- [Barber Institute of Fine Arts](https://themagpyemap.co.uk/places/barber-institute-of-fine-arts/): A free art gallery with paintings by Rubens, Turner and Monet.
+- [Gladstone Pottery Museum](https://themagpyemap.co.uk/places/gladstone-pottery-museum/): A Victorian pottery works with bottle kilns.
+- [Potteries Museum & Art Gallery](https://themagpyemap.co.uk/places/potteries-museum-and-art-gallery/): Free museum of pottery and the Staffordshire Hoard, with a Spitfire.
+- [Museum of the Jewellery Quarter](https://themagpyemap.co.uk/places/museum-of-the-jewellery-quarter/): A jewellery works left as it was when the owners locked up in 1981.
+- [Cannock Chase](https://themagpyemap.co.uk/places/cannock-chase/): Forest and heath with walking and mountain-bike trails, and deer.
+- [Clent Hills](https://themagpyemap.co.uk/places/clent-hills/): Open hills with views across the Midlands.
+- [Lickey Hills Country Park](https://themagpyemap.co.uk/places/lickey-hills-country-park/): Woods and hills on the edge of Birmingham.
+- [Cannon Hill Park](https://themagpyemap.co.uk/places/cannon-hill-park/): A popular park with boating lakes and gardens.
+- [Wyre Forest](https://themagpyemap.co.uk/places/wyre-forest/): One of England's largest ancient woodlands.
+- [Long Mynd](https://themagpyemap.co.uk/places/long-mynd/): A long heather moorland ridge with wide views.
+- [Worcestershire Beacon](https://themagpyemap.co.uk/places/worcestershire-beacon/): The highest point of the Malvern Hills.
+- [The Wrekin](https://themagpyemap.co.uk/places/the-wrekin/): A well-loved Shropshire landmark hill.
+- [Brown Clee Hill](https://themagpyemap.co.uk/places/brown-clee-hill/): The highest hill in Shropshire.
+- [Stiperstones](https://themagpyemap.co.uk/places/stiperstones/): A ridge of jagged quartzite tors, wrapped in legends.
+- [Kinver Edge](https://themagpyemap.co.uk/places/kinver-edge/): A sandstone ridge with rock houses carved into the cliffs.
+- [Bredon Hill](https://themagpyemap.co.uk/places/bredon-hill/): A hill with an Iron Age fort and a folly tower on top.
+- [Wenlock Edge](https://themagpyemap.co.uk/places/wenlock-edge/): A long wooded limestone escarpment.
+- [National Memorial Arboretum](https://themagpyemap.co.uk/places/national-memorial-arboretum/): The UK's year-round centre of remembrance, with over 400 memorials among the trees.
+- [Hall of Memory](https://themagpyemap.co.uk/places/hall-of-memory/): Birmingham's Art Deco war memorial.
+- [Morecambe Winter Gardens](https://themagpyemap.co.uk/places/morecambe-winter-gardens/): A grand seaside theatre on the promenade, opened in 1897 and closed in 1977. Volunteers are slowly bringing it back to life, with tours and shows.
+- [Midland Hotel, Morecambe](https://themagpyemap.co.uk/places/midland-hotel-morecambe/): A curved white Art Deco hotel on the seafront, built by the railway in 1933. It stood empty for years before being saved and reopened.
+- [Chingle Hall](https://themagpyemap.co.uk/places/chingle-hall/): A small moated manor near Goosnargh, said to be one of the most haunted houses in England. It is a private home, so please view it from the lane.
+- [Hodbarrow lagoon and old lighthouse](https://themagpyemap.co.uk/places/hodbarrow-lagoon-and-old-lighthouse/): Once one of the richest iron ore mines in Britain, now a lagoon behind a huge sea wall. The old lighthouse still stands on the shore.
+- [Battle of Nantwich battlefield](https://themagpyemap.co.uk/places/battle-of-nantwich-battlefield/): In January 1644 Parliament's army broke the Royalist siege of Nantwich here. The town still remembers it every year on Holly Holy Day.
+- [Battle of Rowton Heath](https://themagpyemap.co.uk/places/battle-of-rowton-heath/): In September 1645 a Royalist army was beaten here, just outside Chester. King Charles I watched the end of the fighting from the city walls.
+- [Battle of Winwick](https://themagpyemap.co.uk/places/battle-of-winwick/): In August 1648 Cromwell's army fought a retreating Scottish army in a narrow lane near Winwick, days after the Battle of Preston.
+- [Hack Green Secret Nuclear Bunker](https://themagpyemap.co.uk/places/hack-green-secret-nuclear-bunker/): A wartime radar station that became a secret government bunker for nuclear war. Now a museum you can walk through.
+- [Poulton archaeology project](https://themagpyemap.co.uk/places/poulton-archaeology-project/): Fields near Pulford where volunteers dig up thousands of years of history, including a lost medieval chapel and its graveyard. The pin marks the village.
+- [Hardknott Roman Fort](https://themagpyemap.co.uk/places/hardknott-roman-fort/): A Roman fort high on the Hardknott Pass, with walls, a bath house and a parade ground. The views down Eskdale are huge.
+- [Furness Abbey](https://themagpyemap.co.uk/places/furness-abbey/): The red sandstone ruins of one of the richest abbeys in England, in a quiet valley called the Vale of Deadly Nightshade.
+- [Piel Castle](https://themagpyemap.co.uk/places/piel-castle/): A ruined castle on a tiny island off Barrow. The landlord of the island pub is crowned King of Piel in an old tradition.
+- [Alauna Roman fort and Senhouse Roman Museum](https://themagpyemap.co.uk/places/alauna-roman-fort-and-senhouse-roman-museum/): The grassy remains of a Roman fort above Maryport, with a museum beside it holding the largest group of Roman altars found in Britain.
+- [Drumburgh Castle](https://themagpyemap.co.uk/places/drumburgh-castle/): A fortified house on the Solway built against border raiders, partly from stones taken from Hadrian's Wall.
+- [RAF Silloth](https://themagpyemap.co.uk/places/raf-silloth/): A wartime airfield on the Solway coast where aircrews trained and aircraft were stored. Many hangars and buildings survive.
+- [Castlerigg Stone Circle](https://themagpyemap.co.uk/places/castlerigg-stone-circle/): One of the oldest stone circles in Britain, ringed by the fells above Keswick.
+- [Long Meg and Her Daughters](https://themagpyemap.co.uk/places/long-meg-and-her-daughters/): A huge stone circle with a tall outlier stone. Legend says they are a coven of witches turned to stone, and no one can count the stones the same twice.
+- [Mardale Green (drowned village)](https://themagpyemap.co.uk/places/mardale-green-drowned-village/): A farming village drowned in the 1930s to make Haweswater Reservoir. In dry summers its walls and lanes come back out of the water. The pin marks the reservoir.
+- [RAF Holmpton](https://themagpyemap.co.uk/places/raf-holmpton/): An underground radar bunker on the Holderness coast, built for the Cold War and now open as a museum.
+- [Bryn Celli Ddu](https://themagpyemap.co.uk/places/bryn-celli-ddu/): A Stone Age burial mound you can walk into. At sunrise on midsummer's day, light shines down its passage.
+- [Pentre Ifan](https://themagpyemap.co.uk/places/pentre-ifan/): A huge capstone balanced on three stones, the best-known burial chamber in Wales. Local stories tell of fairies seen here.
+- [Dinas Emrys](https://themagpyemap.co.uk/places/dinas-emrys/): A wooded hill where legend says Merlin found two dragons fighting under the ground. The red dragon won, and it became the dragon on the Welsh flag.
+- [Capel Celyn (drowned village)](https://themagpyemap.co.uk/places/capel-celyn-drowned-village/): A Welsh-speaking village drowned in 1965 to supply water to Liverpool. The protest slogan "Cofiwch Dryweryn" (Remember Tryweryn) is still painted across Wales.
+- [Highgate Cemetery](https://themagpyemap.co.uk/places/highgate-cemetery/): A Victorian cemetery of ivy, tombs and catacombs, resting place of Karl Marx and George Eliot. In the 1970s it was the scene of the "Highgate Vampire" scare.
+- [Orford Ness](https://themagpyemap.co.uk/places/orford-ness/): A shingle spit where secret weapons, radar and atomic bomb parts were tested. The strange concrete "pagodas" are left to crumble.
+- [Bawdsey radar station](https://themagpyemap.co.uk/places/bawdsey-radar-station/): Where radar was developed and the first working radar station was built in the 1930s. The Transmitter Block is now a small museum.
+- [Imperial War Museum Duxford](https://themagpyemap.co.uk/places/imperial-war-museum-duxford/): A wartime fighter airfield, now a huge museum of aircraft and tanks with regular air shows.
+- [RAF Stenigot](https://themagpyemap.co.uk/places/raf-stenigot/): A wartime radar station in the Lincolnshire Wolds. One tall transmitter mast still stands, and the dishes of a later Cold War station lie in the fields.
+- [RAF Binbrook](https://themagpyemap.co.uk/places/raf-binbrook/): A bomber base in the war and later home to Lightning jets. The runways and hangars are now quiet farmland and housing.
+- [RAF Metheringham](https://themagpyemap.co.uk/places/raf-metheringham/): A wartime Lancaster bomber base. A visitor centre in the old buildings tells the story of the crews who flew from here.
+- [Kelvedon Hatch Secret Nuclear Bunker](https://themagpyemap.co.uk/places/kelvedon-hatch-secret-nuclear-bunker/): A bunker hidden under an ordinary-looking bungalow, built to shelter government staff in a nuclear war. Now a museum.
+- [RAF Wartling](https://themagpyemap.co.uk/places/raf-wartling/): A wartime and Cold War radar station on the Pevensey Levels, part of the chain that watched the Channel.
+- [Dunwich](https://themagpyemap.co.uk/places/dunwich/): Once one of the biggest ports in England, now mostly swallowed by the sea. Legend says you can hear its church bells ringing under the waves.
+- [Former Gidlow Mill](https://themagpyemap.co.uk/places/former-gidlow-mill/): The site of a Victorian cotton mill on the edge of Wigan, part of the town's spinning past.
+- [Eckersley Mills](https://themagpyemap.co.uk/places/eckersley-mills/): A group of cotton mills by the canal in Wigan, among the last reminders of the town's spinning industry.
+- [Deep Pit Railway Footbridge, Hindley](https://themagpyemap.co.uk/places/deep-pit-railway-footbridge-hindley/): An old footbridge over the railway at Hindley, named after the Deep Pit colliery that once worked nearby.
+- [Bofors gun emplacement, Lucas Green](https://themagpyemap.co.uk/places/bofors-gun-emplacement-lucas-green/): A wartime anti-aircraft gun position, one of the small defences built across Lancashire to protect factories and towns from air raids.
+- [Blacker Bombard positions, Hapton](https://themagpyemap.co.uk/places/blacker-bombard-positions-hapton/): Concrete mounts for the Blacker Bombard, a Home Guard weapon set up in 1940 and 1941 to stop an invading army.
+- [Anti-glider trenches, Peel Park](https://themagpyemap.co.uk/places/anti-glider-trenches-peel-park/): Trenches dug across open ground in 1940 to stop enemy gliders landing troops. Faint lines may still show in the grass.
+- [Fleetwood Radar Training Station](https://themagpyemap.co.uk/places/fleetwood-radar-training-station/): A wartime site on the Fylde coast where radar operators were trained.
+- [Holmes Mill, Clitheroe](https://themagpyemap.co.uk/places/holmes-mill-clitheroe/): A Victorian weaving mill in Clitheroe that has been given a new life as a food hall, bar and hotel.
+- [Westpier Lighthouse, Whitehaven](https://themagpyemap.co.uk/places/westpier-lighthouse-whitehaven/): A lighthouse at the end of Whitehaven's West Pier, guarding a harbour that once shipped coal across the Irish Sea.
+- [Parton Roman Fort area](https://themagpyemap.co.uk/places/parton-roman-fort-area/): The area of a Roman fort on the Cumbrian coast, part of the defences that ran south from Hadrian's Wall. Little or nothing is visible.
+- [Mersey H21 Anti-Aircraft Battery, Puddington](https://themagpyemap.co.uk/places/mersey-h21-anti-aircraft-battery-puddington/): A wartime gun battery on the Wirral side of the Dee, one of the ring of guns that defended Merseyside during the Blitz.
+- [Western Heights, Dover](https://themagpyemap.co.uk/places/western-heights-dover/): Huge earthworks, moats and forts on the hill above Dover, built against a French invasion and used again in both world wars.
+- [Maunsell Sea Forts](https://themagpyemap.co.uk/places/maunsell-sea-forts/): Rusting forts on stilts out in the Thames Estuary, built in the war to shoot down aircraft and stop mines being dropped. They can only be seen from a boat.
+- [Discovery collections](https://themagpyemap.co.uk/collections/): [Forgotten Heritage](https://themagpyemap.co.uk/collections/forgotten-heritage/); [Forgotten Frontlines](https://themagpyemap.co.uk/collections/forgotten-frontlines/); [Ancient Britain](https://themagpyemap.co.uk/collections/ancient-britain/); [Folklore & Legends](https://themagpyemap.co.uk/collections/folklore-and-legends/); [Lost & Disappearing Places](https://themagpyemap.co.uk/collections/lost-and-disappearing-places/)
+- [Heritage sources](https://themagpyemap.co.uk/sources/): the official records and archives behind the map
+- [Heritage stories](https://themagpyemap.co.uk/stories/): The pier that became a joke; Trencherfield Mill and the age of cotton; Coast to coast by canal; Coal, subsidence and the Flashes; A Victorian park and a lucky shoe; Mab's Cross and Lady Mabel; The Battle of Wigan Lane; Haigh Sough: draining the mines; The Holy Hand of St Edmund Arrowsmith; Moats, halls and old families; The Standish Plot and the papers in the wall; John Wesley and "Wicked Wigan"; Pasty eyting: a lucky doll and a black pudding prize; The last witch hanged at Lancaster was from Hindley; The Dead Hand and the forged will of Ince Hall; The Burning Well of Hindley; The Gantley Farm boggart
+- [From the archives](https://themagpyemap.co.uk/articles/): Jenny Greenteeth, the witch in the weed; The Chowbent girl who raffled herself for a husband; Haigh Hall in a painting that went to London; Life before the NHS: pills, potions and blood wine; When Wigan was a brewery town; John Atherton: from Wigan to the Queensland outback; The Wigan Hippodrome: elephants and pantomimes; Wigan's wrestlers take on the world in 1910; Philip Larkin's Leigh family; Giants Hall Colliery and the village in Oxfordshire; Gouldings of Pottery Road, road haulage pioneers; Coming home to Wigan, 84 years later; Bill Owen: The Sixteen-Year-Old Sailor Who Survived the Sinking of the SS Browning
+- [Questions and answers](https://themagpyemap.co.uk/faq/)
+- [About](https://themagpyemap.co.uk/about/)
+- [Privacy policy](https://themagpyemap.co.uk/privacy/)

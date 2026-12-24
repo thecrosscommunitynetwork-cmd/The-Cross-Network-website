@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: radial-gradient(900px 900px at 50% 40%, #1c2426 0%, #0e1112 70%); overflow: hidden; }
+    #root .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(238,241,239,.05) 2px, transparent 2px), linear-gradient(90deg, rgba(238,241,239,.05) 2px, transparent 2px); background-size: 90px 90px; }
+    #root .stack { position: absolute; left: 140px; right: 140px; top: 520px; text-align: center; color: #eef1ef; }
+    #root .l1 { font: 400 92px/1 "Archivo Black"; }
+    #root .num { font: 400 300px/1 "Archivo Black"; color: #e5533f; margin: 20px 0 0; letter-spacing: -0.04em; }
+    #root .l3 { font: 400 92px/1.05 "Archivo Black"; }
+    #root .l3 b { color: #e2b34a; font-weight: 400; }
+    #root .sub { font: 700 40px/1.3 "Inter"; color: #a3adab; margin-top: 34px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div class="grid"></div>
+    <div class="stack">
+      <div id="h1" class="clip" data-start="0" data-duration="7"><div class="l1 in1">Wigan has</div></div>
+      <div id="h2" class="clip" data-start="0" data-duration="7"><div class="num in2"><span id="count">550</span>+</div></div>
+      <div id="h3" class="clip" data-start="0" data-duration="7"><div class="l3 in3">places with a <b>story</b></div></div>
+      <div id="h4" class="clip" data-start="0" data-duration="7"><div class="sub in4">Most people drive straight past them.</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".in2", { scale: 1 }, { scale: 1.12, duration: 0.35, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0.8);
+    tl.from(".in3", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out" }, 2.2);
+    tl.from(".in4", { opacity: 0, duration: 0.6 }, 3.6);
+    tl.to(".stack", { y: -40, opacity: 0, duration: 0.4, ease: "power2.in" }, 6.45);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

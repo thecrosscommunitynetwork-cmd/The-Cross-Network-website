@@ -1,0 +1,9 @@
+# The Magpye Map
+# Search engines and AI assistants are welcome to read and cite these pages.
+User-agent: *
+Allow: /
+# the site's behind-the-scenes connections are not pages (photos and films under /api/file/ are fine)
+Disallow: /api/
+Allow: /api/file/
+
+Sitemap: https://themagpyemap.co.uk/sitemap.xml
