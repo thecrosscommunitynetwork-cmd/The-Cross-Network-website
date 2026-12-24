@@ -1,8 +1,8 @@
 # What goes live, where and when
 
-UK times. Updated Thursday, 24 December 2026 at 18:47.
+UK times. Updated Thursday, 24 December 2026 at 19:47.
 
-**56 posts to come.** ✅ = approved, will go out by itself. ⏳ = waiting for you to press Approve in the admin panel (Social posts box); it won't go out until you do.
+**55 posts to come.** ✅ = approved, will go out by itself. ⏳ = waiting for you to press Approve in the admin panel (Social posts box); it won't go out until you do.
 Each post goes to all its platforms at the same time.
 
 ---
@@ -10,13 +10,6 @@ Each post goes to all its platforms at the same time.
 # Day by day
 
 ## Thursday 24 December
-
-### 19:06 ✅ The White Lady of Lyme Park
-- **What:** Video from The Magpye Map (batch OMG-2026-12-24)
-- **Where:** Facebook: The Magpye Map page; TikTok: the.cross.network (goes to drafts; you tap Post); YouTube: OMG Exploring
-- **YouTube title:** Did you know? The White Lady of Lyme Park
-- **Caption starts:** “Did you know? The White Lady of Lyme Park 👀 Near Disley in Cheshire, Lyme Park was home to the Legh family for 600 years. In the 1720s, the architect Giacomo Leoni rebuilt the Tudor house in Italian style. Its lake is…”
-- **Link:** https://themagpyemap.co.uk/places/lyme-park/
 
 ### 20:02 ✅ The Crier of Claife
 - **What:** Video from The Magpye Map (batch 2026-12-20)
@@ -450,9 +443,8 @@ Each post goes to all its platforms at the same time.
 - Thursday 7 January 12:53 ✅ An ancient wood the mines missed.
 - Friday 8 January 12:28 ✅ Once among the deepest mines in the world.
 
-## Facebook: The Magpye Map page (15)
+## Facebook: The Magpye Map page (14)
 
-- Thursday 24 December 19:06 ✅ The White Lady of Lyme Park
 - Thursday 24 December 20:27 ✅ The abbey that inspired Dracula
 - Friday 25 December 10:07 ✅ Merry Christmas from The Magpye Map
 - Friday 25 December 12:45 ✅ The Battle of Wigan Lane
@@ -507,9 +499,8 @@ Each post goes to all its platforms at the same time.
 - Thursday 7 January 12:53 ✅ An ancient wood the mines missed.
 - Friday 8 January 12:28 ✅ Once among the deepest mines in the world.
 
-## TikTok: the.cross.network (goes to drafts; you tap Post) (20)
+## TikTok: the.cross.network (goes to drafts; you tap Post) (19)
 
-- Thursday 24 December 19:06 ✅ The White Lady of Lyme Park
 - Thursday 24 December 20:27 ✅ The abbey that inspired Dracula
 - Friday 25 December 10:07 ✅ Merry Christmas from The Magpye Map
 - Friday 25 December 12:45 ✅ The Battle of Wigan Lane
@@ -541,9 +532,8 @@ Each post goes to all its platforms at the same time.
 - Wednesday 30 December 18:13 ✅ Aerial photography in Wigan
 - Thursday 31 December 17:29 ✅ Video production in Wigan
 
-## YouTube: OMG Exploring (28)
+## YouTube: OMG Exploring (27)
 
-- Thursday 24 December 19:06 ✅ The White Lady of Lyme Park
 - Thursday 24 December 20:02 ✅ The Crier of Claife
 - Thursday 24 December 20:27 ✅ The abbey that inspired Dracula
 - Friday 25 December 12:45 ✅ The Battle of Wigan Lane
