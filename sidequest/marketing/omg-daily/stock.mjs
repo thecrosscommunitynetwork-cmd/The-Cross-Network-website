@@ -22,8 +22,9 @@ const db = (await api('')).find(d => d.name === 'magpye-map');
 const q = async (sql, params = []) => (await api('/' + db.uuid + '/query', { sql, params }))[0].results;
 
 // OMG videos still to come: made by omg-daily, not posted anywhere yet and not paused or flagged away
-const rows = await q("SELECT path, data FROM docs WHERE coll='spost' AND del=0 AND by_user='omg-daily'");
-const posts = rows.map(r => ({ p: r.path, s: JSON.parse(r.data) }));
+// Approving a post in the admin panel re-stamps by_user with Steve's account, so also count posts by their OMG batch label.
+const rows = await q(`SELECT path, data FROM docs WHERE coll='spost' AND del=0 AND (by_user='omg-daily' OR data LIKE '%"week":"OMG-%')`);
+const posts = rows.map(r => ({ p: r.path, s: JSON.parse(r.data) })).filter(({ s }) => String(s.week || '').startsWith('OMG-') || !s.week);
 const posted = s => Object.values(s.res || {}).some(r => r && (r.st === 'done' || r.st === 'wait'));
 const ahead = posts.filter(({ s }) => !posted(s) && !s.vidGone);
 const approved = ahead.filter(({ s }) => s.ok).length;

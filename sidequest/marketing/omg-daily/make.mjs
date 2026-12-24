@@ -94,7 +94,8 @@ const q = async (sql, params = []) => (await api('/' + db.uuid + '/query', { sql
 
 // times: fixed ones on the batch date, or the next free days after the last OMG video already planned
 const DAY = 864e5, iso = t => new Date(t).toISOString().slice(0, 10);
-const planned = (await q("SELECT path, data FROM docs WHERE coll='spost' AND del=0 AND by_user='omg-daily'")).filter(r => !r.path.startsWith(`spost/${day}-`)).map(r => +JSON.parse(r.data).when || 0);
+// approved posts carry Steve's account in by_user, so find OMG posts by their batch label as well
+const planned = (await q(`SELECT path, data FROM docs WHERE coll='spost' AND del=0 AND (by_user='omg-daily' OR data LIKE '%"week":"OMG-%')`)).filter(r => !r.path.startsWith(`spost/${day}-`)).map(r => +JSON.parse(r.data).when || 0);
 let next = Math.max(Date.now(), ...planned);
 let d0 = iso(next + DAY); // start the day after the last planned one (or tomorrow)
 if (planned.length && iso(Math.max(...planned)) >= iso(Date.now())) {

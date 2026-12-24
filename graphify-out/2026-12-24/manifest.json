@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1798037197.32816,
-    "seen": 1798038563.1661556,
-    "ast_hash": "894c9625b933544f2bd4db2cb47d78b3",
+    "mtime": 1798094836.463806,
+    "seen": 1798094850.6054616,
+    "ast_hash": "fefcca85b0883bac2edd50f458983501",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
@@ -1632,9 +1632,9 @@
     "semantic_hash": ""
   },
   "tccn/site/build.mjs": {
-    "mtime": 1798037228.372369,
-    "seen": 1798038563.1667948,
-    "ast_hash": "242f63a0c522b982a06dbc94bbfa0c59",
+    "mtime": 1798094836.466292,
+    "seen": 1798094850.6059823,
+    "ast_hash": "764f0be98ab71b11368c6c29b11967a6",
     "semantic_hash": ""
   },
   "tccn/site/check.mjs": {
@@ -1650,9 +1650,9 @@
     "semantic_hash": ""
   },
   "tccn/site/lib.mjs": {
-    "mtime": 1798037228.3734078,
-    "seen": 1798038563.1668248,
-    "ast_hash": "dbc0669bcbc1c31137fc6fc6ea0d1820",
+    "mtime": 1798094836.4785867,
+    "seen": 1798094850.6060216,
+    "ast_hash": "48102b3c61470cb614d1088681a144c1",
     "semantic_hash": ""
   },
   "tccn/site/pages-main.mjs": {
@@ -1662,9 +1662,9 @@
     "semantic_hash": ""
   },
   "tccn/site/pages-services.mjs": {
-    "mtime": 1798038319.8118868,
-    "seen": 1798038563.1669478,
-    "ast_hash": "c08f86e10d0841732ebff86599b91433",
+    "mtime": 1798094836.4788835,
+    "seen": 1798094850.6061246,
+    "ast_hash": "a600256956f090d8e789f3095081352f",
     "semantic_hash": ""
   },
   "tccn/site/serve.mjs": {
@@ -5664,9 +5664,15 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/2026-12-24-diff.md": {
-    "mtime": 1798080464.7313833,
-    "seen": 1798080473.445511,
-    "ast_hash": "09d77194cb7746c7847fd0e4dc8c67e7",
+    "mtime": 1798094848.2496474,
+    "seen": 1798094850.6066992,
+    "ast_hash": "a45d29a7dad3a2035230c17707778558",
+    "semantic_hash": ""
+  },
+  "tccn/site/pages-local.mjs": {
+    "mtime": 1798092979.2017357,
+    "seen": 1798094850.6060631,
+    "ast_hash": "9ed1f85d7bf3dd7a1da622e33afcb14e",
     "semantic_hash": ""
   },
   "package-lock.json": {

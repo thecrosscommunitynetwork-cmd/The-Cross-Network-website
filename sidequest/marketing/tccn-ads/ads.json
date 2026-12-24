@@ -240,6 +240,160 @@
     }
    ],
    "site": "https://thecrossnetwork.co.uk/money"
+  },
+  {
+   "id": "t08",
+   "date": "2026-12-27",
+   "time": "17:23",
+   "service": "Design & branding",
+   "page": "logo-design-wigan",
+   "headline": "Logo design & branding in Wigan",
+   "hook": "Is your logo doing you justice?",
+   "endQ": "Need a logo? Ask us for a quote 👇",
+   "scenes": [
+    {
+     "img": "img/polished-to-perfection.jpg",
+     "fit": true,
+     "line": "The Cross Network designs logos from scratch in Wigan, never from a template."
+    },
+    {
+     "img": "img/logo-page.png",
+     "line": "A custom logo with two rounds of changes, and final files for web and print."
+    },
+    {
+     "img": "img/snakes-lions.jpg",
+     "fit": true,
+     "line": "Or a full branding pack: logo, colours, fonts, business cards and a one-page brand sheet."
+    },
+    {
+     "img": "img/tote-made-little.jpg",
+     "fit": true,
+     "line": "And we print it too, on clothing, tote bags, signs and flyers."
+    }
+   ]
+  },
+  {
+   "id": "t09",
+   "date": "2026-12-28",
+   "time": "18:41",
+   "service": "Custom apparel",
+   "page": "t-shirt-printing-wigan",
+   "headline": "Custom t-shirt printing in Wigan",
+   "hook": "One t-shirt or a whole team's worth?",
+   "endQ": "Need printed tops? Ask us 👇",
+   "scenes": [
+    {
+     "img": "img/tccn-print-work-2533.jpg",
+     "fit": true,
+     "line": "We printed these race-day tops for Ataraxia CIC's fundraisers at the Wigan 10K."
+    },
+    {
+     "img": "img/tshirt-page.png",
+     "line": "T-shirts, hoodies, polo shirts, workwear and tote bags, printed in-house in Wigan."
+    },
+    {
+     "img": "img/project-independence.jpg",
+     "fit": true,
+     "line": "From a single item to full batches, for events, clubs, staff and community groups."
+    },
+    {
+     "img": "img/polo-my-daddy-my-hero.jpg",
+     "fit": true,
+     "line": "We can design the artwork for you, and single items are usually ready in three to five working days."
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "date": "2026-12-29",
+   "time": "17:47",
+   "service": "Design & branding",
+   "page": "flyers-and-business-cards-wigan",
+   "headline": "Flyers & business cards in Wigan",
+   "hook": "Got an event or a business to shout about?",
+   "endQ": "Need flyers or cards? Ask us 👇",
+   "scenes": [
+    {
+     "img": "img/flyers-page.png",
+     "line": "The Cross Network designs and prints flyers, posters, business cards, banners and signs in Wigan."
+    },
+    {
+     "img": "img/the-wigan.jpg",
+     "fit": true,
+     "line": "Posters and flyers from A6 to A2, in full colour, with a fast turnaround."
+    },
+    {
+     "img": "img/design-print.png",
+     "line": "Send us your artwork, or we design it for you, and you see a proof before anything is printed."
+    },
+    {
+     "img": "img/tote-coffee-in-hand.jpg",
+     "fit": true,
+     "line": "Every job gets a fixed quote, usually within one working day."
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "date": "2026-12-30",
+   "time": "18:13",
+   "service": "Drone",
+   "page": "aerial-photography-wigan",
+   "headline": "Aerial photography in Wigan",
+   "hook": "See your place from the sky.",
+   "endQ": "Need photos from above? Ask us 👇",
+   "scenes": [
+    {
+     "img": "img/drone-aerial.jpg",
+     "fit": true,
+     "line": "Aerial photography and drone video of homes, businesses, land, events and heritage sites."
+    },
+    {
+     "img": "img/aerial-page.png",
+     "line": "Our own imagery, never stock, flown responsibly from our base in Wigan."
+    },
+    {
+     "img": "img/drone-pilot.jpg",
+     "fit": true,
+     "line": "We fly within CAA rules and are insured for commercial work."
+    },
+    {
+     "img": "img/drone-rooftop.jpg",
+     "fit": true,
+     "line": "Travel up to ten miles from Wigan is included in the price."
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "date": "2026-12-31",
+   "time": "17:29",
+   "service": "Media",
+   "page": "video-production-wigan",
+   "headline": "Video production in Wigan",
+   "hook": "Got a story worth filming?",
+   "endQ": "Need a video made? Ask us 👇",
+   "scenes": [
+    {
+     "img": "img/pretoria-pit-thumb.jpg",
+     "fit": true,
+     "line": "We made this tribute film to the three hundred and forty-four lives lost in the Pretoria Pit disaster of 1910.",
+     "say": "We made this tribute film to the three hundred and forty-four lives lost in the Pretoria Pit disaster of nineteen ten."
+    },
+    {
+     "img": "img/video-page.png",
+     "line": "Promos, event films and documentaries, scripted, filmed and edited end to end in Wigan."
+    },
+    {
+     "img": "img/media.png",
+     "line": "Editing, colour, sound and subtitles, delivered in every format you need for web and social."
+    },
+    {
+     "img": "img/hero.jpg",
+     "fit": true,
+     "line": "We work with businesses, charities and community groups, with fair community pricing where budgets are tight."
+    }
+   ]
   }
  ]
 }
