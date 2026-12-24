@@ -1,6 +1,6 @@
 # What goes live, where and when
 
-UK times. Updated Thursday, 24 December 2026 at 17:47.
+UK times. Updated Thursday, 24 December 2026 at 18:47.
 
 **56 posts to come.** ✅ = approved, will go out by itself. ⏳ = waiting for you to press Approve in the admin panel (Social posts box); it won't go out until you do.
 Each post goes to all its platforms at the same time.
@@ -11,7 +11,7 @@ Each post goes to all its platforms at the same time.
 
 ## Thursday 24 December
 
-### 18:07 ✅ The White Lady of Lyme Park
+### 19:06 ✅ The White Lady of Lyme Park
 - **What:** Video from The Magpye Map (batch OMG-2026-12-24)
 - **Where:** Facebook: The Magpye Map page; TikTok: the.cross.network (goes to drafts; you tap Post); YouTube: OMG Exploring
 - **YouTube title:** Did you know? The White Lady of Lyme Park
@@ -452,7 +452,7 @@ Each post goes to all its platforms at the same time.
 
 ## Facebook: The Magpye Map page (15)
 
-- Thursday 24 December 18:07 ✅ The White Lady of Lyme Park
+- Thursday 24 December 19:06 ✅ The White Lady of Lyme Park
 - Thursday 24 December 20:27 ✅ The abbey that inspired Dracula
 - Friday 25 December 10:07 ✅ Merry Christmas from The Magpye Map
 - Friday 25 December 12:45 ✅ The Battle of Wigan Lane
@@ -509,7 +509,7 @@ Each post goes to all its platforms at the same time.
 
 ## TikTok: the.cross.network (goes to drafts; you tap Post) (20)
 
-- Thursday 24 December 18:07 ✅ The White Lady of Lyme Park
+- Thursday 24 December 19:06 ✅ The White Lady of Lyme Park
 - Thursday 24 December 20:27 ✅ The abbey that inspired Dracula
 - Friday 25 December 10:07 ✅ Merry Christmas from The Magpye Map
 - Friday 25 December 12:45 ✅ The Battle of Wigan Lane
@@ -543,7 +543,7 @@ Each post goes to all its platforms at the same time.
 
 ## YouTube: OMG Exploring (28)
 
-- Thursday 24 December 18:07 ✅ The White Lady of Lyme Park
+- Thursday 24 December 19:06 ✅ The White Lady of Lyme Park
 - Thursday 24 December 20:02 ✅ The Crier of Claife
 - Thursday 24 December 20:27 ✅ The abbey that inspired Dracula
 - Friday 25 December 12:45 ✅ The Battle of Wigan Lane
