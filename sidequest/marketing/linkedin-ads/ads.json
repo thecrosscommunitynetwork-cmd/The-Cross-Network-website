@@ -1,0 +1,77 @@
+{
+ "about": "LinkedIn advert videos (Steve, 24 Dec 2026): adverts only, 3 a day, to Steve's own LinkedIn profile (his chosen exception), each ending 'Message us for a quote'. Topics: drone services, web development, heritage (incl. The Magpye Map), branding, flyers and business cards. Every line is taken from thecrossnetwork.co.uk (checked 24 Dec 2026); no sale prices, as they end. Pictures and screenshots are our own; the voice is an AI narrator and is labelled.",
+ "ads": [
+  { "id": "d1", "service": "Drone", "page": "drone-services", "headline": "Roof checks by drone", "hook": "See your roof without a ladder.",
+    "scenes": [
+     { "img": "../tccn-ads/img/drone-rooftop.jpg", "line": "Clear aerial photos of your roof, chimney, gutters and slates." },
+     { "img": "../tccn-ads/img/drone-aerial.jpg", "line": "Show them to your roofer, landlord or insurer. No scaffolding needed." },
+     { "img": "../tccn-ads/img/drone-pilot.jpg", "line": "Flown responsibly, within CAA rules, and insured for commercial work." },
+     { "img": "../tccn-ads/img/drone-page.png", "fit": true, "line": "Travel up to ten miles from Wigan is included." } ] },
+  { "id": "w1", "service": "Websites", "page": "web-design", "headline": "Hand-built websites", "hook": "A website built for you, not from a template.",
+    "scenes": [
+     { "img": "../tccn-ads/img/web-design.png", "fit": true, "line": "Hand-built websites for businesses, charities and community groups." },
+     { "img": "../tccn-ads/img/web-design-2.png", "fit": true, "line": "Starter websites from two hundred and ninety nine pounds." },
+     { "img": "../tccn-ads/img/web-home.png", "fit": true, "line": "You get a written quote before any work starts." },
+     { "img": "../tccn-ads/img/og-default.jpg", "line": "Built by a Community Interest Company in Wigan." } ] },
+  { "id": "f1", "service": "Print", "page": "design-print", "headline": "Posters and flyers", "hook": "Flyers that get noticed.",
+    "scenes": [
+     { "img": "../tccn-ads/img/c-ste-print-workshop.jpg", "line": "Posters and flyers, designed and printed in Wigan." },
+     { "img": "../tccn-ads/img/c-ste-handyman-print.jpg", "line": "From A6 to A2, in full colour." },
+     { "img": "../tccn-ads/img/design-print.png", "fit": true, "line": "Simple jobs are usually ready in three to five working days once you sign off the artwork." },
+     { "img": "../tccn-ads/img/tote-coffee-in-hand.jpg", "line": "Profits go back into our Art, Media and Heritage projects." } ] },
+  { "id": "h1", "service": "Heritage", "page": "", "site": "https://themagpyemap.co.uk/", "headline": "The Magpye Map", "hook": "Wigan's hidden history, on one map.",
+    "scenes": [
+     { "img": "img/map-home.png", "fit": true, "line": "The Magpye Map is a free guide to hidden gems, heritage and local stories across Wigan." },
+     { "img": "img/map-pins.png", "fit": true, "line": "Find places to explore near you, from canals to old halls." },
+     { "img": "img/map-place.png", "fit": true, "line": "Every place has its history, with official heritage records where they exist." },
+     { "img": "../tccn-ads/img/og-default.jpg", "line": "Built in Wigan by The Cross Community Network, who build websites for businesses and groups too." } ] },
+  { "id": "b1", "service": "Design & branding", "page": "design-print", "headline": "Logos and branding", "hook": "A logo made for you, not a template.",
+    "scenes": [
+     { "img": "../tccn-ads/img/c-ste-handyman-print.jpg", "line": "We design logos, brand kits, signage, posters and flyers." },
+     { "img": "../tccn-ads/img/c-ste-print-workshop.jpg", "line": "A custom logo comes with two rounds of changes." },
+     { "img": "../tccn-ads/img/design-print.png", "fit": true, "line": "And final files ready for web and print." },
+     { "img": "../tccn-ads/img/tote-coffee-in-hand.jpg", "line": "We listen first, and design second." } ] },
+  { "id": "w2", "service": "Websites", "page": "web-design", "headline": "Get found in Wigan", "hook": "Can people nearby find your business?",
+    "scenes": [
+     { "img": "../tccn-ads/img/web-design-2.png", "fit": true, "line": "We set up local SEO so people nearby actually find you." },
+     { "img": "../tccn-ads/img/web-design.png", "fit": true, "line": "Clean page titles, service-area pages and structured data." },
+     { "img": "../tccn-ads/img/web-home.png", "fit": true, "line": "Plus Google Business Profile setup." },
+     { "img": "../tccn-ads/img/og-default.jpg", "line": "For businesses, charities and community groups across Wigan and the North West." } ] },
+  { "id": "f2", "service": "Print", "page": "design-print", "headline": "Business cards and brand packs", "hook": "First impressions start with your card.",
+    "scenes": [
+     { "img": "../tccn-ads/img/c-ste-print-workshop.jpg", "line": "Our full branding pack has your logo, colours and fonts." },
+     { "img": "../tccn-ads/img/c-ste-handyman-print.jpg", "line": "Plus business cards and a one-page brand sheet." },
+     { "img": "../tccn-ads/img/design-print.png", "fit": true, "line": "Every job is quoted individually, usually within one working day." },
+     { "img": "../tccn-ads/img/the-wigan.jpg", "line": "Designed and printed in Wigan." } ] },
+  { "id": "d2", "service": "Drone", "page": "drone-services", "headline": "Aerial photos and video", "hook": "Show your place from above.",
+    "scenes": [
+     { "img": "../tccn-ads/img/drone-aerial.jpg", "line": "Aerial photography and video for homes, land, businesses and community projects." },
+     { "img": "../tccn-ads/img/drone-pilot.jpg", "line": "Repeat flights let you compare a site across weeks, months or seasons." },
+     { "img": "../tccn-ads/img/drone-rooftop.jpg", "line": "We also take on filming, photography, editing and hyperlapse work." },
+     { "img": "../tccn-ads/img/drone-page.png", "fit": true, "line": "Your final price is confirmed in your quote before any work begins." } ] },
+  { "id": "h2", "service": "Heritage", "page": "roots", "headline": "Roots: what your surname means", "hook": "What does your surname really mean?",
+    "scenes": [
+     { "img": "../tccn-ads/img/roots.png", "fit": true, "line": "Roots is our heritage and family history service." },
+     { "img": "../tccn-ads/img/roots-2.png", "fit": true, "line": "We research your surname: what it means, where it comes from, and where it is most common." },
+     { "img": "../tccn-ads/img/roots-2.png", "fit": true, "line": "Then we print it on a certificate, ready to frame." },
+     { "img": "../tccn-ads/img/roots.png", "fit": true, "line": "Surname certificates from twenty nine ninety nine." } ] },
+  { "id": "w3", "service": "Websites", "page": "web-design", "headline": "Websites that take bookings", "hook": "Bookings, payments and enquiries, sorted by your website.",
+    "scenes": [
+     { "img": "../tccn-ads/img/web-home.png", "fit": true, "line": "Take payments, bookings, enquiries and newsletter sign-ups." },
+     { "img": "../tccn-ads/img/web-design.png", "fit": true, "line": "Connected to the tools you already use." },
+     { "img": "../tccn-ads/img/web-design-2.png", "fit": true, "line": "Before launch, you try every page, form and button, and we fix anything first." },
+     { "img": "../tccn-ads/img/og-default.jpg", "line": "Got a quote from someone else? Send it to us." } ] },
+  { "id": "b2", "service": "Design & branding", "page": "design-print", "headline": "Signs, print and branded clothing", "hook": "Make your brand look the part.",
+    "scenes": [
+     { "img": "../tccn-ads/img/c-ste-handyman-print.jpg", "line": "Signage, posters, flyers and branding, designed and printed in Wigan." },
+     { "img": "../tccn-ads/img/tote-mum-heart.jpg", "line": "Branded clothing, workwear and tote bags too." },
+     { "img": "../tccn-ads/img/the-wigan.jpg", "line": "From a single item to a full batch." },
+     { "img": "../tccn-ads/img/design-print.png", "fit": true, "line": "Tell us what you need. We quote within one working day." } ] },
+  { "id": "d3", "service": "Drone", "page": "drone-services", "headline": "Drone work for businesses", "hook": "Need a view from above?",
+    "scenes": [
+     { "img": "../tccn-ads/img/drone-pilot.jpg", "line": "The Cross Network flies drones across Wigan and the North West." },
+     { "img": "../tccn-ads/img/drone-aerial.jpg", "line": "For sites, land, property and community projects." },
+     { "img": "../tccn-ads/img/drone-rooftop.jpg", "line": "Flown within CAA rules, and insured for commercial work." },
+     { "img": "../tccn-ads/img/drone-page.png", "fit": true, "line": "Tell us the location and what you need, and we will be honest about whether we are the right fit." } ] }
+ ]
+}

@@ -4446,7 +4446,7 @@ function platBar(p){const L=platPlan(p),tc=isTc(p),nm=k=>k==='fb'?(tc?'TCCN Face
 const SOC_NAMES={ig:'Instagram',fb:'Facebook',fbm:'Magpye Map Facebook',yt:'YouTube',li:'LinkedIn',tt:'TikTok'};
 // Failed posts box (Steve, 23 Dec 2026): any approved post that failed somewhere, or was moved for another try.
 // shown while it failed somewhere and hasn't since gone out on every platform it's ticked for
-const LI_HOLD=true; // LinkedIn on hold until Steve's account is verified and connected (23 Dec 2026)
+const LI_HOLD=false; // lifted 24 Dec 2026: LinkedIn connected (Steve's own profile, only posts ticked LinkedIn)
 const socPlats=p=>Object.keys(p.res||{}).concat((p.fails||[]).map(f=>f.plat)).filter((k,i,a)=>SOC_NAMES[k]&&a.indexOf(k)===i&&(p.on||{})[k]!==false&&!(LI_HOLD&&k==='li'));
 const socFailed=p=>!!p.ok&&socPlats(p).some(k=>{const st=((p.res||{})[k]||{}).st;return st==='fail'||(Array.isArray(p.fails)&&p.fails.length>0&&st!=='done')});
 function renderSocFail(){const el=$('socFail');if(!el)return;

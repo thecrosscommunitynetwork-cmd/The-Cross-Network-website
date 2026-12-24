@@ -2142,7 +2142,7 @@ const ytKey = t => String(t || '').toLowerCase().replace(/[^a-z0-9]/g, '').repla
 export const SOC_TT = 'the.cross.network';
 // LinkedIn on hold (Steve, 23 Dec 2026): LinkedIn asks him to verify his account before it can be connected.
 // Until it's connected, nothing is sent to LinkedIn and posts don't fail because of it. Ticks are kept for later.
-export const SOC_LI_HOLD = true; // env.LI_ON lifts the hold (tests only, until connected)
+export const SOC_LI_HOLD = false; // lifted 24 Dec 2026: Steve's LinkedIn is connected; only posts ticked LinkedIn go there
 export const SOC_PLATS = s => ['ig', 'fb', ...(s && s.kind === 'reel' ? ['yt'] : []), 'li', 'fbm', ...(s && s.kind === 'reel' ? ['tt'] : [])];
 // LinkedIn text: the post's own LinkedIn words, else the Facebook caption, with the usual AI tells taken out (li-human)
 export function liText(s) {
@@ -2335,13 +2335,57 @@ async function socFb(env, s, r, page = SOC_FB) {
 }
 
 // LinkedIn: Steve's personal profile. Videos upload natively; pictures go with the post, or as a text post if LinkedIn won't take them.
+// LinkedIn's "little" text format for its Posts API: reserved characters need a backslash, and a #word becomes a hashtag
+export function liLittle(t) {
+  return String(t || '').replace(/[\\|{}@\[\]()<>*_~]/g, c => '\\' + c)
+    .replace(/#(?![A-Za-z0-9_\\])/g, '\\#').replace(/#([A-Za-z0-9_\\]+)/g, (m, w) => '{hashtag|\\#|' + w.replace(/\\_/g, '_') + '}');
+}
+// Videos to LinkedIn (24 Dec 2026): Composio removed its LinkedIn video steps, so the video goes through LinkedIn's own
+// upload (start, send the parts, finish) and the post through its Posts API, all on the connected account (Steve's own
+// profile, his chosen exception, only for posts ticked LinkedIn).
+const LI_VER = '202611', LI_H = { 'LinkedIn-Version': LI_VER, 'X-Restli-Protocol-Version': '2.0.0' };
+async function liVideoPost(env, s, commentary) {
+  const j = await cxAccounts(env, '&toolkit_slugs=linkedin');
+  const acct = ((j.items || []).find(a => a.status === 'ACTIVE' && (!a.toolkit?.slug || a.toolkit.slug === 'linkedin')) || {}).id;
+  if (!acct) throw new Error('LinkedIn isn’t connected.');
+  const sub = String((await cxProxy(env, acct, 'https://api.linkedin.com/v2/userinfo')).sub || '');
+  if (!sub) throw new Error('LinkedIn didn’t say whose account it is.');
+  const owner = 'urn:li:person:' + sub, buf = await ownVideo(env, s.video);
+  const init = (await cxProxyFull(env, acct, 'https://api.linkedin.com/rest/videos?action=initializeUpload', 'POST',
+    { initializeUploadRequest: { owner, fileSizeBytes: buf.length, uploadCaptions: false, uploadThumbnail: false } }, LI_H)).data;
+  const v = init.value || init, video = String(v.video || '');
+  if (!/^urn:li:video:/.test(video) || !(v.uploadInstructions || []).length) throw new Error('LinkedIn didn’t start the upload.');
+  const parts = [];
+  for (const u of v.uploadInstructions) {
+    if (!/^https:\/\/[a-z0-9.-]*linkedin\.com\//.test(String(u.uploadUrl))) throw new Error('LinkedIn gave an unexpected upload address.');
+    const part = buf.subarray(+u.firstByte, +u.lastByte + 1);
+    const put = await fetch(u.uploadUrl, { method: 'PUT', headers: { 'content-type': 'application/octet-stream' }, body: part });
+    let etag = put.headers.get('etag') || '';
+    if (!put.ok) { // the upload address wanted the sign-in: send this part through the connection instead
+      let b64 = ''; for (let i = 0; i < part.length; i += 0x8000) b64 += String.fromCharCode(...part.subarray(i, i + 0x8000));
+      const r = await fetch('https://backend.composio.dev/api/v3/tools/execute/proxy', { method: 'POST', headers: { 'x-api-key': env.COMPOSIO_API_KEY, 'content-type': 'application/json' },
+        body: JSON.stringify({ user_id: SOC_USER, connected_account_id: acct, endpoint: u.uploadUrl, method: 'PUT', binary_body: { base64: btoa(b64), content_type: 'application/octet-stream' } }) });
+      const pj = await r.json().catch(() => ({}));
+      etag = String((pj.headers || {}).etag || (pj.headers || {}).ETag || '');
+      if (!r.ok || (pj.status && pj.status >= 400) || !etag) throw new Error('LinkedIn didn’t take the video (' + put.status + '/' + (pj.status || r.status) + ').');
+    }
+    if (!etag) throw new Error('LinkedIn didn’t confirm a part of the video.');
+    parts.push(etag);
+  }
+  await cxProxyFull(env, acct, 'https://api.linkedin.com/rest/videos?action=finalizeUpload', 'POST',
+    { finalizeUploadRequest: { video, uploadToken: String(v.uploadToken || ''), uploadedPartIds: parts } }, LI_H);
+  const post = await cxProxyFull(env, acct, 'https://api.linkedin.com/rest/posts', 'POST', {
+    author: owner, commentary: liLittle(commentary), visibility: 'PUBLIC',
+    distribution: { feedDistribution: 'MAIN_FEED', targetEntities: [], thirdPartyDistributionChannels: [] },
+    content: { media: { title: String(s.title || '').replace(/^TCCN:\s*/, '').slice(0, 200), id: video } },
+    lifecycleState: 'PUBLISHED', isReshareDisabledByAuthor: false }, LI_H);
+  return String(post.headers['x-restli-id'] || post.headers['X-RestLi-Id'] || post.headers['x-linkedin-id'] || '');
+}
 async function socLi(env, s, r) {
   const commentary = liText(s);
   let id = '';
   if (s.kind === 'reel') {
-    const up = await composio(env, 'LINKEDIN_UPLOAD_VIDEO', { video_url: s.video });
-    if (!up.video_urn) throw new Error('LinkedIn didn’t take the video.');
-    id = String((await composio(env, 'LINKEDIN_CREATE_VIDEO_POST', { video_urn: up.video_urn, commentary, title: String(s.title || '').slice(0, 200) })).post_id || '');
+    id = await liVideoPost(env, s, commentary);
   } else {
     const me = await composio(env, 'LINKEDIN_GET_MY_INFO', {});
     if (!me.id) throw new Error('LinkedIn isn’t connected.');

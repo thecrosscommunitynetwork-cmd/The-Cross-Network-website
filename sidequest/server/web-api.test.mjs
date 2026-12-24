@@ -1332,28 +1332,44 @@ test('LinkedIn: only posts ticked for LinkedIn go there; videos upload natively;
   const boss = await signIn('boss@example.org'), mem = await signIn('m@example.org');
   const calls = [];
   globalThis.fetch = async (u, o) => {
-    const url = String(u), slug = url.split('/').pop().split('?')[0], a = o && o.body ? JSON.parse(o.body).arguments : null;
+    const url = String(u), slug = url.split('/').pop().split('?')[0], b = o && typeof o.body === 'string' ? JSON.parse(o.body) : {}, a = b.arguments || null;
+    // LinkedIn's own video upload: the parts go straight to its upload addresses
+    if (url.startsWith('https://www.linkedin.com/dms-uploads/')) { calls.push({ slug: 'LIPUT', url, bytes: [...new Uint8Array(o.body)] }); return new Response('', { status: 200, headers: { etag: 'e-' + url.slice(-2) } }); }
+    if (slug === 'proxy') {
+      const e = b.endpoint; calls.push({ slug: 'LI ' + e.replace('https://api.linkedin.com', '').split('?action=').join(' '), b });
+      if (e.endsWith('/v2/userinfo')) return new Response(JSON.stringify({ status: 200, data: { sub: 'abc' } }));
+      if (e.includes('initializeUpload')) return new Response(JSON.stringify({ status: 200, data: { value: { video: 'urn:li:video:V1', uploadToken: '', uploadInstructions: [
+        { uploadUrl: 'https://www.linkedin.com/dms-uploads/u1', firstByte: 0, lastByte: 1 }, { uploadUrl: 'https://www.linkedin.com/dms-uploads/u2', firstByte: 2, lastByte: 3 }] } } }));
+      if (e.includes('finalizeUpload')) return new Response(JSON.stringify({ status: 200, data: {} }));
+      if (e.endsWith('/rest/posts')) return new Response(JSON.stringify({ status: 201, data: {}, headers: { 'x-restli-id': 'urn:li:share:77' } }));
+    }
     calls.push({ slug, a, url });
-    if (url.includes('/connected_accounts?')) return new Response(JSON.stringify({ items: [{ toolkit: { slug: 'linkedin' }, status: 'ACTIVE' }] }));
+    if (url.includes('/connected_accounts?')) return new Response(JSON.stringify({ items: [{ id: 'ca_li', toolkit: { slug: 'linkedin' }, status: 'ACTIVE' }] }));
     if (url.includes('/auth_configs')) return new Response(JSON.stringify({ items: [{ id: 'ac_li' }] }));
     if (url.endsWith('/connected_accounts/link')) return new Response(JSON.stringify({ redirect_url: 'https://connect.composio.dev/link/x' }));
-    const data = slug === 'LINKEDIN_UPLOAD_VIDEO' ? { video_urn: 'urn:li:video:V1', status: 'AVAILABLE' }
-      : slug === 'LINKEDIN_CREATE_VIDEO_POST' ? { post_id: 'urn:li:share:77', status: 'PUBLISHED' }
-      : slug.startsWith('FACEBOOK') ? { response_data: { id: SOC_FB + '_9' } } : { id: 'c' + calls.length };
+    const data = slug.startsWith('FACEBOOK') ? { response_data: { id: SOC_FB + '_9' } } : { id: 'c' + calls.length };
     return new Response(JSON.stringify({ successful: true, data }), { status: 200 });
   };
-  env.LI_ON = 1; // LinkedIn is on hold on the live site until Steve's account is connected
   env.COMPOSIO_API_KEY = 'ak_test';
+  await env.DB.prepare('INSERT INTO files(id,owner,type,data,created_at) VALUES (?1,?2,?3,?4,?5)').bind('fvidli000001', 'social', 'video/mp4', new Uint8Array([9, 8, 7, 6]), Date.now()).run();
   const F = 'https://themagpyemap.co.uk/api/file/', now = Date.now();
   const put = (p, d) => call('PUT', '/api/doc', { cookie: boss, body: { p, d } });
-  const reel = { week: '2026-W51', when: now - 60e3, kind: 'reel', title: 'Pier', fb: 'Wigan Pier \u2014 a \u201Cgem\u201D', video: F + 'fvid01', cover: F + 'fimg01', images: [], ok: true };
+  const reel = { week: '2026-W51', when: now - 60e3, kind: 'reel', title: 'Pier', fb: 'Wigan Pier \u2014 a \u201Cgem\u201D', video: F + 'fvidli000001', cover: F + 'fimg01', images: [], ok: true };
   await put('spost/a', { ...reel, on: { ig: false, fb: true } });
   await put('spost/b', { ...reel, title: 'Pier 2', on: { ig: false, fb: false, li: true } });
   await socialSweep(env, now + 61e3);
-  const li = calls.filter(c => c.slug.startsWith('LINKEDIN'));
-  assert.equal(li.length, 2, 'only the ticked post goes to LinkedIn');
-  assert.equal(li[0].slug, 'LINKEDIN_UPLOAD_VIDEO'); assert.equal(li[0].a.video_url, F + 'fvid01');
-  assert.equal(li[1].a.video_urn, 'urn:li:video:V1'); assert.equal(li[1].a.commentary, 'Wigan Pier, a "gem"');
+  // one post (only the ticked one): who am I, start the upload, send both parts, finish, then the post with the video
+  assert.deepEqual(calls.filter(c => c.slug.startsWith('LI')).map(c => c.slug), ['LI /v2/userinfo', 'LI /rest/videos initializeUpload', 'LIPUT', 'LIPUT', 'LI /rest/videos finalizeUpload', 'LI /rest/posts']);
+  const init = calls.find(c => c.slug === 'LI /rest/videos initializeUpload').b;
+  assert.equal(init.body.initializeUploadRequest.owner, 'urn:li:person:abc');
+  assert.equal(init.body.initializeUploadRequest.fileSizeBytes, 4);
+  assert.deepEqual(calls.filter(c => c.slug === 'LIPUT').map(c => c.bytes), [[9, 8], [7, 6]], 'the video goes up in the parts LinkedIn asked for');
+  assert.deepEqual(calls.find(c => c.slug === 'LI /rest/videos finalizeUpload').b.body.finalizeUploadRequest.uploadedPartIds, ['e-u1', 'e-u2']);
+  const post = calls.find(c => c.slug === 'LI /rest/posts').b;
+  assert.equal(post.body.content.media.id, 'urn:li:video:V1');
+  assert.equal(post.body.commentary, 'Wigan Pier, a "gem"');
+  assert.equal(post.body.author, 'urn:li:person:abc');
+  assert.ok(post.parameters.some(x => x.name === 'LinkedIn-Version' && x.type === 'header'));
   const d = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs;
   assert.equal(d.find(x => x.p === 'spost/b').d.res.li.st, 'done');
   assert.ok(d.some(x => x.p === 'snote/b-li' && /Posted on LinkedIn/.test(x.d.msg) && /linkedin\.com/.test(x.d.link)));
