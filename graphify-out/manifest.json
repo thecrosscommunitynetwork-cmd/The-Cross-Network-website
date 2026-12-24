@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1798063718.530127,
-    "seen": 1798069915.0456975,
-    "ast_hash": "e8bcc8093292755e8bae754724dd0cf6",
+    "mtime": 1798072037.9930716,
+    "seen": 1798073997.64958,
+    "ast_hash": "9ca75f75c372920458f5aaffd4c87a91",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -1188,15 +1188,15 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1798068560.4725857,
-    "seen": 1798069915.0437942,
-    "ast_hash": "81f6982d6f7dcaeb9f9541ef24ad6022",
+    "mtime": 1798072008.3506248,
+    "seen": 1798073997.6484454,
+    "ast_hash": "9c7f9400a96bec65e5d99cb6afa50671",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1798068569.840524,
-    "seen": 1798069915.0437963,
-    "ast_hash": "a1ce7b07bb5b3d6eed69bed491a87f25",
+    "mtime": 1798072024.3367293,
+    "seen": 1798073997.6484478,
+    "ast_hash": "5e5ccecb93e38a99638fd7cc02f04ebf",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
@@ -3564,9 +3564,9 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1798069857.6792147,
-    "seen": 1798069915.0450323,
-    "ast_hash": "4e97b0fbf855117d3315bc759d3c3bf2",
+    "mtime": 1798073990.6994271,
+    "seen": 1798073997.6491535,
+    "ast_hash": "a0ab4ee7bb6c5217530b8b178c8b66f9",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
@@ -5304,9 +5304,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/find-places/request.txt": {
-    "mtime": 1798004926.790359,
-    "seen": 1798019654.996234,
-    "ast_hash": "a9e5d15c7a400d6a16c6101e1d5029ec",
+    "mtime": 1798071815.516717,
+    "seen": 1798073997.6497095,
+    "ast_hash": "01acc525b89e8b44a522266e174ec232",
     "semantic_hash": ""
   },
   "sidequest/marketing/find-places/pics/abbey-ruin.jpg": {
@@ -5631,6 +5631,36 @@
     "mtime": 1798069589.2365847,
     "seen": 1798069915.0423715,
     "ast_hash": "198e69ee1c4e0c79dd1e3e9a04c11876",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/linkedin-ads/ads.json": {
+    "mtime": 1798072291.0865004,
+    "seen": 1798073997.6467144,
+    "ast_hash": "7a1dff90c9fc0ef4dcb4e6cb5c55e4f4",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/linkedin-ads/build.mjs": {
+    "mtime": 1798073582.2335217,
+    "seen": 1798073997.646717,
+    "ast_hash": "918b621471669f76582d1203a132100d",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/linkedin-ads/img/map-home.png": {
+    "mtime": 1798072162.3127375,
+    "seen": 1798073997.6544268,
+    "ast_hash": "edf1b03aca8376143ce7df6dfb14cdd0",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/linkedin-ads/img/map-pins.png": {
+    "mtime": 1798072228.5927415,
+    "seen": 1798073997.6544285,
+    "ast_hash": "f7d1cad630eda53094f6e433f0c49e0f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/linkedin-ads/img/map-place.png": {
+    "mtime": 1798072170.744738,
+    "seen": 1798073997.65443,
+    "ast_hash": "d416201b3ca87de7614b2ebe0423c601",
     "semantic_hash": ""
   },
   "package-lock.json": {
