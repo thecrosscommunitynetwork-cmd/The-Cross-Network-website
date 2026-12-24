@@ -1938,8 +1938,15 @@ test('YouTube: map videos go only to OMG Exploring, TCCN videos only to The CIC 
     if (u.includes('/connected_accounts?')) return new Response(JSON.stringify({ items: accounts }), { status: 200 });
     if (u.endsWith('/files/upload/request')) { const a = JSON.parse(o.body); calls.push({ slug: 'UPREQ', a }); return new Response(JSON.stringify({ key: 'k/' + a.md5, new_presigned_url: 'https://s3.example/put' }), { status: 200 }); }
     if (u === 'https://s3.example/put') { calls.push({ slug: 'PUT' }); return new Response('', { status: 200 }); }
+    // step 2 of YouTube's own upload: the video itself goes to the upload address YouTube gave back
+    if (u.startsWith('https://www.googleapis.com/upload/youtube/v3/videos?upload_id=')) { const acct = u.split('upload_id=U_')[1]; calls.push({ slug: 'YTPUT', acct, bytes: [...new Uint8Array(o.body)] }); return new Response(JSON.stringify({ id: 'yt_' + acct }), { status: 200 }); }
     const slug = u.split('/').pop(), b = JSON.parse(o.body || '{}');
     calls.push({ slug, acct: b.connected_account_id, a: b.arguments });
+    // step 1 of YouTube's own upload, through Composio's pass-through: title etc., YouTube answers with an upload address
+    if (slug === 'proxy' && b.endpoint.includes('/upload/youtube/v3/videos?uploadType=resumable')) {
+      calls[calls.length - 1] = { slug: 'YTINIT', acct: b.connected_account_id, a: b.body.snippet, b };
+      return new Response(JSON.stringify({ status: 200, data: {}, headers: { location: 'https://www.googleapis.com/upload/youtube/v3/videos?upload_id=U_' + b.connected_account_id } }), { status: 200 });
+    }
     // "which channel is this?" goes straight to YouTube through Composio's pass-through
     if (slug === 'proxy') assert.match(b.endpoint, /youtube\/v3\/channels\?part=snippet&mine=true/);
     if (slug === 'proxy' && quota) return new Response(JSON.stringify({ status: 403, data: { error: { message: 'The request cannot be completed because you have exceeded your quota.' } } }), { status: 200 });
@@ -1958,7 +1965,7 @@ test('YouTube: map videos go only to OMG Exploring, TCCN videos only to The CIC 
   await put('spost/early', { ...base, title: 'Before connecting' });
   await socialSweep(env, now + 61e3);
   assert.equal((await get('spost/early')).res?.yt, undefined);
-  assert.equal(calls.filter(c => c.slug === 'YOUTUBE_UPLOAD_VIDEO').length, 0);
+  assert.equal(calls.filter(c => c.slug === 'YTINIT').length, 0);
   // three accounts connected, one of them not Steve's channel
   accounts = ['a3', 'a1', 'a2'].map(id => ({ id, status: 'ACTIVE', toolkit: { slug: 'youtube' } }));
   const ch = await ytChannels(env, now, true);
@@ -1967,15 +1974,19 @@ test('YouTube: map videos go only to OMG Exploring, TCCN videos only to The CIC 
   await put('spost/textreel', { ...base, title: 'Old-style text video', when: now + 1500 }); // no OMG copy: never goes to OMG Exploring
   await put('spost/tc', { ...base, title: 'TCCN advert', brand: 'tccn', when: now + 2e3 });
   await socialSweep(env, now + 200e3);
-  const up = calls.filter(c => c.slug === 'YOUTUBE_UPLOAD_VIDEO');
+  const up = calls.filter(c => c.slug === 'YTINIT');
   assert.deepEqual(up.map(c => c.a.title.split(' #')[0] + '>' + c.acct).sort(), ['Map video>a1', 'TCCN advert>a2'], 'only the story video with its OMG copy, and the TCCN advert');
   const omg = up.find(c => c.acct === 'a1');
-  // YouTube needs the file itself, not a link: our stored copy is uploaded first and its key passed on
-  const key = b => 'k/' + createHash('md5').update(Buffer.from(b)).digest('hex');
-  assert.deepEqual(omg.a.videoFilePath, { name: 'magpye-map.mp4', mimetype: 'video/mp4', s3key: key([5, 6, 7]) }, 'OMG Exploring gets the copy with the ending card');
+  assert.equal(omg.b.method, 'POST');
+  assert.equal(omg.b.body.status.privacyStatus, 'public');
+  assert.deepEqual(omg.b.parameters.find(x => x.name === 'X-Upload-Content-Length'), { name: 'X-Upload-Content-Length', type: 'header', value: '3' });
   assert.match(omg.a.description, /OMG Exploring is affiliated with The Magpye Map/);
-  assert.equal(up.find(c => c.acct === 'a2').a.videoFilePath.s3key, key([1, 2, 3, 4]));
-  assert.ok(calls.filter(c => c.slug === 'UPREQ').every(c => c.a.toolkit_slug === 'youtube' && c.a.tool_slug === 'YOUTUBE_UPLOAD_VIDEO'));
+  assert.equal(omg.a.title.match(/#Shorts/g).length, 1, '#Shorts only once');
+  // YouTube gets the video file itself: the OMG copy (with its ending card) for OMG Exploring, the advert for The CIC Insider
+  const sent = calls.filter(c => c.slug === 'YTPUT');
+  assert.deepEqual(sent.find(c => c.acct === 'a1').bytes, [5, 6, 7], 'OMG Exploring gets the copy with the ending card');
+  assert.deepEqual(sent.find(c => c.acct === 'a2').bytes, [1, 2, 3, 4]);
+  assert.equal((await get('spost/mm')).res.yt.id, 'yt_a1');
   assert.equal((await get('spost/textreel')).res?.yt, undefined);
   // a YouTube account connected, but not the right channel: the video goes to the Failed box with the reason, not skipped quietly
   accounts = [{ id: 'a3', status: 'ACTIVE', toolkit: { slug: 'youtube' } }];
@@ -1985,7 +1996,7 @@ test('YouTube: map videos go only to OMG Exploring, TCCN videos only to The CIC 
   const lost = (await get('spost/lost')).res.yt;
   assert.equal(lost.n, 1, 'recorded as a failed try, retried later and shown in the Failed box after 3');
   assert.match(lost.err, /OMG Exploring/);
-  assert.ok(!up.some(c => c.acct === 'a3'), 'never the other channel');
+  assert.ok(!calls.some(c => (c.slug === 'YTINIT' || c.slug === 'YTPUT') && c.acct === 'a3'), 'never the other channel');
   // YouTube's shared daily allowance used up: the Failed box says so plainly
   accounts = [{ id: 'a1', status: 'ACTIVE', toolkit: { slug: 'youtube' } }]; quota = true;
   await ytChannels(env, now + 5 * 3600e3, true);

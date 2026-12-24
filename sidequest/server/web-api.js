@@ -2164,16 +2164,18 @@ async function composio(env, slug, args, acct) {
 }
 // Composio's pass-through to an app's own API, for calls it has no ready-made step for (e.g. "which YouTube channel
 // is this connection?", since its channel-statistics step now needs a channel ID first, 23 Dec 2026)
-async function cxProxy(env, acct, endpoint) {
+async function cxProxyFull(env, acct, endpoint, method = 'GET', body, headers = {}) {
   const r = await fetch('https://backend.composio.dev/api/v3/tools/execute/proxy', {
     method: 'POST', headers: { 'x-api-key': env.COMPOSIO_API_KEY, 'content-type': 'application/json' },
-    body: JSON.stringify({ user_id: SOC_USER, connected_account_id: acct, endpoint, method: 'GET' }),
+    body: JSON.stringify({ user_id: SOC_USER, connected_account_id: acct, endpoint, method, ...(body ? { body } : {}),
+      ...(Object.keys(headers).length ? { parameters: Object.entries(headers).map(([name, value]) => ({ name, type: 'header', value })) } : {}) }),
   });
   const j = await r.json().catch(() => ({}));
   const data = j.data || {};
   if (!r.ok || j.error || (j.status && j.status >= 400)) throw new Error(String(j.error?.message || data.error?.message || j.error || 'Composio ' + (j.status || r.status)).slice(0, 200));
-  return data;
+  return { data, headers: j.headers || {} };
 }
+const cxProxy = async (env, acct, endpoint) => (await cxProxyFull(env, acct, endpoint)).data;
 const socId = d => String(d?.id || d?.response_data?.id || d?.response_data?.post_id || d?.post_id || '');
 
 // what a post may contain before it goes anywhere: our own file links only, captions within the platforms' limits
@@ -2255,19 +2257,29 @@ async function socYtGo(env, s, r) {
   // OMG Exploring: animated story videos only, using the copy that ends "OMG Exploring is affiliated with The Magpye Map"
   if (!tc && !/^https:\/\/themagpyemap\.co\.uk\/api\/file\/f[A-Za-z0-9]{10,20}$/.test(String(s.ytVideo || ''))) throw new Error('No OMG Exploring copy of this video.');
   const y = s.yt || {}, tags = (y.tags && y.tags.length ? y.tags : String(s.ig || '').match(/#[A-Za-z0-9_]+/g) || []).map(t => String(t).replace('#', '')).slice(0, 15);
-  const title = (String(y.title || s.title || 'The Magpye Map').slice(0, 90) + ' #Shorts').slice(0, 100);
+  const t0 = String(y.title || s.title || 'The Magpye Map').slice(0, 90);
+  const title = (/#shorts\b/i.test(t0) ? t0 : t0 + ' #Shorts').slice(0, 100);
   const desc = (String(y.desc || s.fb || s.ig || '').slice(0, 4700) + (tc ? '' : '\n\nOMG Exploring is affiliated with The Magpye Map: https://themagpyemap.co.uk')).slice(0, 4900);
-  const key = await cxVideoFile(env, tc ? s.video : s.ytVideo, 'youtube', 'YOUTUBE_UPLOAD_VIDEO', 'YouTube');
-  const d = await composio(env, 'YOUTUBE_UPLOAD_VIDEO', { title, description: desc, tags, categoryId: '27', privacyStatus: 'public', videoFilePath: { name: 'magpye-map.mp4', mimetype: 'video/mp4', s3key: key } }, ch.acct);
-  const id = socId(d) || String(d?.response_data?.videoId || d?.videoId || '');
-  if (!id) throw new Error('YouTube didn’t publish it.');
+  // YouTube's own upload (23 Dec 2026): Composio's upload step only takes a file on its own computer, so YouTube got an
+  // empty file ("Processing abandoned"). YouTube's standard two-step upload instead: start it through our connection
+  // (title, description, public), then send the video itself to the private upload address YouTube gives back.
+  const buf = await ownVideo(env, tc ? s.video : s.ytVideo);
+  const init = await cxProxyFull(env, ch.acct, 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', 'POST',
+    { snippet: { title, description: desc, tags, categoryId: '27' }, status: { privacyStatus: 'public', selfDeclaredMadeForKids: false } },
+    { 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': String(buf.length) });
+  const at = String(init.headers.location || init.headers.Location || '');
+  if (!/^https:\/\/www\.googleapis\.com\/upload\/youtube\//.test(at)) throw new Error('YouTube didn’t start the upload.');
+  const up = await fetch(at, { method: 'PUT', headers: { 'content-type': 'video/mp4' }, body: buf });
+  const d = await up.json().catch(() => ({}));
+  const id = String(d.id || '');
+  if (!up.ok || !id) throw new Error('YouTube didn’t take the video (' + up.status + ' ' + String(d.error?.message || '').slice(0, 80) + ').');
   return { ...r, st: 'done', id, link: 'https://www.youtube.com/shorts/' + id, ch: ch.title };
 }
 
 // our own stored video as bytes (it's kept in 2 MB pieces), for apps that need the file itself rather than a link
 async function ownVideo(env, url) {
   const m = /^https:\/\/themagpyemap\.co\.uk\/api\/file\/(f[A-Za-z0-9]{10,20})$/.exec(String(url || ''));
-  if (!m) throw new Error('Only our own stored videos can go to TikTok.');
+  if (!m) throw new Error('Only our own stored videos can be uploaded.');
   const row = await env.DB.prepare('SELECT type, data FROM files WHERE id=?1').bind(m[1]).first();
   if (inR2(env, row)) { const o = await env.MEDIA.get(m[1]); if (!o) throw new Error('The video file is missing.'); return new Uint8Array(await o.arrayBuffer()); }
   const { results: ids = [] } = await env.DB.prepare("SELECT id FROM files WHERE id=?1 OR (id > ?1 || '.' AND id < ?1 || '/') ORDER BY id").bind(m[1]).all();
