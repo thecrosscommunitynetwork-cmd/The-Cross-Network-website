@@ -1,8 +1,8 @@
 # What goes live, where and when
 
-UK times. Updated Friday, 25 December 2026 at 08:17.
+UK times. Updated Friday, 25 December 2026 at 08:47.
 
-**56 posts to come.** ✅ = approved, will go out by itself. ⏳ = waiting for you to press Approve in the admin panel (Social posts box); it won't go out until you do.
+**55 posts to come.** ✅ = approved, will go out by itself. ⏳ = waiting for you to press Approve in the admin panel (Social posts box); it won't go out until you do.
 Each post goes to all its platforms at the same time.
 
 **Waiting for your Approve (3):** 28 December 12:45 The Liver Birds' warning; 28 December 18:11 The highwayman of Up Holland; 28 December 20:27 Penshaw Hill and the Lambton Worm.
@@ -12,12 +12,6 @@ Each post goes to all its platforms at the same time.
 # Day by day
 
 ## Friday 25 December
-
-### 08:47 ✅ LinkedIn: The Magpye Map
-- **What:** Video from The Cross Network (batch LinkedIn-2026-12-24)
-- **Where:** LinkedIn: your profile
-- **Caption starts:** “The Magpye Map | The Cross Network, Wigan Wigan's hidden history, on one map. The Magpye Map is a free guide to hidden gems, heritage and local stories across Wigan. Find places to explore near you, from canals to old…”
-- **Link:** https://themagpyemap.co.uk/
 
 ### 09:28 ✅ A 17th-century house, saved by its community.
 - **What:** Post (5 pictures) from The Magpye Map (batch 2026-12-13)
@@ -572,9 +566,8 @@ Each post goes to all its platforms at the same time.
 - Friday 1 January 17:23 ✅ Holly Holy Day in Nantwich
 - Friday 1 January 20:16 ✅ One of Lancashire's last Royalist strongholds
 
-## LinkedIn: your profile (9)
+## LinkedIn: your profile (8)
 
-- Friday 25 December 08:47 ✅ LinkedIn: The Magpye Map
 - Friday 25 December 12:19 ✅ LinkedIn: Logos and branding
 - Friday 25 December 17:23 ✅ LinkedIn: Get found in Wigan
 - Saturday 26 December 08:47 ✅ LinkedIn: Business cards and brand packs
