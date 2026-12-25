@@ -25,7 +25,17 @@ function music(secs, file) { // the same calm pad as the weekly Reels, a little 
   const br = await chromium.launch({ args: ['--allow-file-access-from-files'] });
   const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
   const S = JSON.parse(fs.readFileSync(spec, 'utf8')), base = path.dirname(path.resolve(spec));
-  S.scenes = S.scenes.map(sc => ({ ...sc, img: 'file://' + path.resolve(base, sc.img) }));
+  // a scene can be a moving AI clip (vid, any video file): it is turned into a .webm the browser can seek frame by frame
+  S.scenes = S.scenes.map(sc => {
+    const out = { ...sc };
+    if (sc.img) out.img = 'file://' + path.resolve(base, sc.img);
+    if (sc.vid) {
+      const src = path.resolve(base, sc.vid), webm = src.replace(/\.[^.]+$/, '') + '.seek.webm';
+      if (!fs.existsSync(webm)) execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-an', '-vf', 'scale=1080:-2:flags=lanczos', '-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', '28', '-row-mt', '1', '-g', '1', '-deadline', 'good', '-cpu-used', '4', webm]);
+      out.vid = 'file://' + webm;
+    }
+    return out;
+  });
   if (S.hook) { const s0 = S.scenes[0]; S.scenes[0] = { ...s0, line: S.hook + ' ' + s0.line, say: S.hook + ' ' + (s0.say || s0.line) }; }
   const clips = []; // [{file, ms}] voice clip per scene, then the end card
   if (S.voice) {
