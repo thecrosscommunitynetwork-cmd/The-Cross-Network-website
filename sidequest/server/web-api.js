@@ -1541,6 +1541,14 @@ async function reelsList(env) {
     .map(r => ({ y: r.y, t: str(r.t || '', 120), b: r.b === 'tccn' ? 'tccn' : 'magpye', c: str(r.ch || '', 40), w: +r.at || 0 }));
   return json({ ok: true, list }, 200, { 'cache-control': 'public, max-age=300' });
 }
+// Live cameras layer (Steve, 25 Dec 2026): public YouTube live webcams, checked by marketing/cams.mjs and saved in content/cams.
+async function camsList(env) {
+  const d = await readDoc(env, 'content/cams').catch(() => null);
+  const list = ((d && d.list) || []).filter(c => c && c.live !== false && /^[A-Za-z0-9_-]{11}$/.test(c.y || '') && Number.isFinite(+c.lat) && Number.isFinite(+c.lng)
+    && Math.abs(+c.lat) <= 90 && Math.abs(+c.lng) <= 180).slice(0, 500)
+    .map(c => ({ y: c.y, n: str(c.n || '', 90), a: str(c.a || '', 60), ch: str(c.ch || '', 60), lat: Math.round(+c.lat * 1e5) / 1e5, lng: Math.round(+c.lng * 1e5) / 1e5 }));
+  return json({ ok: true, list, checked: +(d && d.checked) || 0 }, 200, { 'cache-control': 'public, max-age=600' });
+}
 async function discList(env) {
   const { results = [] } = await env.DB.prepare("SELECT path, json_extract(data,'$.n') n, json_extract(data,'$.lat') lat, json_extract(data,'$.lng') lng, json_extract(data,'$.cat') c, json_extract(data,'$.kind') k FROM docs WHERE coll='disc' AND del=0 AND json_extract(data,'$.st')='live' LIMIT 60000").all();
   const pic = await readDoc(env, 'discpic/map').catch(() => null);
@@ -2771,6 +2779,7 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'GET' && p === '/api/places.txt') return placesList(env, url);
     if (method === 'GET' && p === '/api/discoveries') return discList(env);
     if (method === 'GET' && p === '/api/reels') return reelsList(env);
+    if (method === 'GET' && p === '/api/cams') return camsList(env);
     if (method === 'GET' && p === '/api/discoveries/one') return discOne(env, me, url);
     if (method === 'GET' && p === '/api/discoveries/review') return discReview(env, me, url);
     if (method === 'POST' && p === '/api/discoveries/approve') return discApprove(env, me, body);

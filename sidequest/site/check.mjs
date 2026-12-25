@@ -20,6 +20,7 @@ const srv = http.createServer((q, r) => {
   if (q.url.startsWith('/api/me')) { r.writeHead(200, { 'content-type': 'application/json' }); return r.end('{"ok":true,"signedIn":false}'); }
   if (q.url.startsWith('/api/articles/pins')) { r.writeHead(200, { 'content-type': 'application/json' }); return r.end('{"ok":true,"pins":[]}'); } // archive story pins (the worker serves them)
   if (q.url.startsWith('/api/discoveries')) { r.writeHead(200, { 'content-type': 'application/json' }); return r.end('{"ok":true,"rows":[],"pics":{}}'); } // daily discoveries (the worker serves them)
+  if (q.url.startsWith('/api/cams')) { r.writeHead(200, { 'content-type': 'application/json' }); return r.end('{"ok":true,"list":[]}'); } // live cameras (the worker serves them)
   if (q.url.startsWith('/api/hit')) { r.writeHead(200, { 'content-type': 'application/json' }); return r.end('{"ok":true}'); } // our own statistics
   let f = decodeURIComponent(q.url.split(/[?#]/)[0]); if (f.endsWith('/')) f += 'index.html';
   const p = path.join(DIST, f);

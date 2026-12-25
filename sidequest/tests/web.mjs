@@ -49,6 +49,7 @@ try {
   log('signed-out-map', await p.isVisible('#v-map'));
   { // Reels (25 Dec 2026): a 🎥 tab on the map opens the posted videos; nothing loads from YouTube until play is tapped
     const g = await noAsk(await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage());
+    await g.route('**/api/cams', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, list: [{ y: 'CCCCCCCCCCC', n: 'Wigan Pier test cam', a: 'Wigan', ch: 'Test Channel', lat: 53.5418, lng: -2.6378 }] }) }));
     await g.route('**/api/reels', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, list: [{ y: 'AAAAAAAAAAA', t: 'The Liver Birds', b: 'magpye', c: 'OMG Exploring', w: Date.now() }, { y: 'BBBBBBBBBBB', t: 'One network', b: 'tccn', c: '', w: 0 }] }) }));
     const yt = []; g.on('request', q => { if (/youtube/.test(q.url())) yt.push(q.url()); });
     await g.goto(BASE + '/'); await g.waitForTimeout(800);
@@ -68,6 +69,13 @@ try {
     await g.evaluate(() => { location.hash = 'map'; }); await g.waitForTimeout(300);
     const stopped = await g.evaluate(() => !document.querySelector('#reelsBox iframe'));
     log('reels-tab-and-player', tab && cards === 2 && before === 0 && src.startsWith('https://www.youtube-nocookie.com/embed/AAAAAAAAAAA') && stopped, JSON.stringify([tab, cards, before, src.slice(0, 60), stopped]));
+    { await g.evaluate(() => { location.hash = '#map'; }); await g.waitForTimeout(1200);
+      const pin = await g.evaluate(() => { const b = document.querySelector('.cam[data-cam="0"]'); if (!b) return null; b.click(); return true; });
+      await g.waitForTimeout(400);
+      const sheet = await g.evaluate(() => { const s = document.getElementById('camSheet'); const f = s && s.querySelector('iframe'); return s ? { t: s.querySelector('h3').textContent, src: f && f.src, credit: /Test Channel/.test(s.textContent) } : null; });
+      await g.keyboard.press('Escape'); await g.waitForTimeout(200);
+      const closed = await g.evaluate(() => !document.getElementById('camSheet'));
+      log('live-cameras-layer', pin === true && sheet && sheet.t === 'Wigan Pier test cam' && /youtube-nocookie\.com\/embed\/CCCCCCCCCCC/.test(sheet.src || '') && sheet.credit && closed, JSON.stringify({ pin, sheet, closed })); }
     await g.close(); }
   log('light-colours', await p.evaluate(() => document.documentElement.dataset.theme === 'light'));
   // a welcome screen, and a sign-in button at the top
