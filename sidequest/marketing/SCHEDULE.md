@@ -1,8 +1,8 @@
 # What goes live, where and when
 
-UK times. Updated Friday, 25 December 2026 at 09:46.
+UK times. Updated Friday, 25 December 2026 at 10:46.
 
-**54 posts to come.** ✅ = approved, will go out by itself. ⏳ = waiting for you to press Approve in the admin panel (Social posts box); it won't go out until you do.
+**53 posts to come.** ✅ = approved, will go out by itself. ⏳ = waiting for you to press Approve in the admin panel (Social posts box); it won't go out until you do.
 Each post goes to all its platforms at the same time.
 
 **Waiting for your Approve (3):** 28 December 12:45 The Liver Birds' warning; 28 December 18:11 The highwayman of Up Holland; 28 December 20:27 Penshaw Hill and the Lambton Worm.
@@ -12,12 +12,6 @@ Each post goes to all its platforms at the same time.
 # Day by day
 
 ## Friday 25 December
-
-### 10:07 ✅ Merry Christmas from The Magpye Map
-- **What:** Video from The Magpye Map (batch Specials-Christmas-NewYear)
-- **Where:** Instagram: The Cross Network; Facebook: The Cross Network page; Facebook: The Magpye Map page; TikTok: the.cross.network (goes to drafts; you tap Post)
-- **Caption starts:** “Merry Christmas from The Magpye Map 🎄 From all of us at The Magpye Map and The Cross Network, Merry Christmas. This year, The Magpye Map grew to over 550 places, from Wigan to London and Wales. Every one of them has a…”
-- **Link:** https://themagpyemap.co.uk
 
 ### 12:19 ✅ LinkedIn: Logos and branding
 - **What:** Video from The Cross Network (batch LinkedIn-2026-12-24)
@@ -399,9 +393,8 @@ Each post goes to all its platforms at the same time.
 
 # Platform by platform
 
-## Facebook: The Cross Network page (34)
+## Facebook: The Cross Network page (33)
 
-- Friday 25 December 10:07 ✅ Merry Christmas from The Magpye Map
 - Friday 25 December 13:29 ✅ Roots: heritage & lineage
 - Friday 25 December 16:13 ✅ The king crowned on Christmas Day
 - Friday 25 December 20:37 ✅ Tom Fool and the word tomfoolery
@@ -436,9 +429,8 @@ Each post goes to all its platforms at the same time.
 - Thursday 7 January 12:53 ✅ An ancient wood the mines missed.
 - Friday 8 January 12:28 ✅ Once among the deepest mines in the world.
 
-## Facebook: The Magpye Map page (16)
+## Facebook: The Magpye Map page (15)
 
-- Friday 25 December 10:07 ✅ Merry Christmas from The Magpye Map
 - Friday 25 December 12:45 ✅ The Battle of Wigan Lane
 - Friday 25 December 16:13 ✅ The king crowned on Christmas Day
 - Friday 25 December 18:09 ✅ The village under the water
@@ -455,9 +447,8 @@ Each post goes to all its platforms at the same time.
 - Friday 1 January 10:31 ✅ Happy New Year from The Magpye Map
 - Friday 1 January 17:23 ✅ Holly Holy Day in Nantwich
 
-## Instagram: The Cross Network (34)
+## Instagram: The Cross Network (33)
 
-- Friday 25 December 10:07 ✅ Merry Christmas from The Magpye Map
 - Friday 25 December 13:29 ✅ Roots: heritage & lineage
 - Friday 25 December 16:13 ✅ The king crowned on Christmas Day
 - Friday 25 December 20:37 ✅ Tom Fool and the word tomfoolery
@@ -492,9 +483,8 @@ Each post goes to all its platforms at the same time.
 - Thursday 7 January 12:53 ✅ An ancient wood the mines missed.
 - Friday 8 January 12:28 ✅ Once among the deepest mines in the world.
 
-## TikTok: the.cross.network (goes to drafts; you tap Post) (21)
+## TikTok: the.cross.network (goes to drafts; you tap Post) (20)
 
-- Friday 25 December 10:07 ✅ Merry Christmas from The Magpye Map
 - Friday 25 December 12:45 ✅ The Battle of Wigan Lane
 - Friday 25 December 16:13 ✅ The king crowned on Christmas Day
 - Friday 25 December 18:09 ✅ The village under the water
