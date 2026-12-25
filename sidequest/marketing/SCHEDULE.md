@@ -1,8 +1,8 @@
 # What goes live, where and when
 
-UK times. Updated Friday, 25 December 2026 at 08:47.
+UK times. Updated Friday, 25 December 2026 at 09:46.
 
-**55 posts to come.** ✅ = approved, will go out by itself. ⏳ = waiting for you to press Approve in the admin panel (Social posts box); it won't go out until you do.
+**54 posts to come.** ✅ = approved, will go out by itself. ⏳ = waiting for you to press Approve in the admin panel (Social posts box); it won't go out until you do.
 Each post goes to all its platforms at the same time.
 
 **Waiting for your Approve (3):** 28 December 12:45 The Liver Birds' warning; 28 December 18:11 The highwayman of Up Holland; 28 December 20:27 Penshaw Hill and the Lambton Worm.
@@ -12,12 +12,6 @@ Each post goes to all its platforms at the same time.
 # Day by day
 
 ## Friday 25 December
-
-### 09:28 ✅ A 17th-century house, saved by its community.
-- **What:** Post (5 pictures) from The Magpye Map (batch 2026-12-13)
-- **Where:** Instagram: The Cross Network; Facebook: The Cross Network page
-- **Caption starts:** “A 17th-century house, saved by its community. 🏡 Damhouse in Astley was built in the 17th century for the Mort family, major landowners in the area. It later became part of Astley Hospital. A local trust has restored…”
-- **Link:** https://themagpyemap.co.uk/places/damhouse/?s=p21
 
 ### 10:07 ✅ Merry Christmas from The Magpye Map
 - **What:** Video from The Magpye Map (batch Specials-Christmas-NewYear)
@@ -405,9 +399,8 @@ Each post goes to all its platforms at the same time.
 
 # Platform by platform
 
-## Facebook: The Cross Network page (35)
+## Facebook: The Cross Network page (34)
 
-- Friday 25 December 09:28 ✅ A 17th-century house, saved by its community.
 - Friday 25 December 10:07 ✅ Merry Christmas from The Magpye Map
 - Friday 25 December 13:29 ✅ Roots: heritage & lineage
 - Friday 25 December 16:13 ✅ The king crowned on Christmas Day
@@ -462,9 +455,8 @@ Each post goes to all its platforms at the same time.
 - Friday 1 January 10:31 ✅ Happy New Year from The Magpye Map
 - Friday 1 January 17:23 ✅ Holly Holy Day in Nantwich
 
-## Instagram: The Cross Network (35)
+## Instagram: The Cross Network (34)
 
-- Friday 25 December 09:28 ✅ A 17th-century house, saved by its community.
 - Friday 25 December 10:07 ✅ Merry Christmas from The Magpye Map
 - Friday 25 December 13:29 ✅ Roots: heritage & lineage
 - Friday 25 December 16:13 ✅ The king crowned on Christmas Day
