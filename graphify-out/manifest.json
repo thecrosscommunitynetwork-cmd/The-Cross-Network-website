@@ -5616,9 +5616,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/last-reviewed.txt": {
-    "mtime": 1798215566.3356087,
-    "seen": 1798216074.2987206,
-    "ast_hash": "41576fbade7ce4071e59b1a9b93aff38",
+    "mtime": 1798217232.4691038,
+    "seen": 1798217235.284161,
+    "ast_hash": "d00a00b504cf7fa9a2411616c938acd8",
     "semantic_hash": ""
   },
   "sidequest/marketing/move-to-r2.mjs": {
@@ -6054,9 +6054,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/2026-12-25-diff.md": {
-    "mtime": 1798215562.7137282,
-    "seen": 1798215565.7613811,
-    "ast_hash": "444cfc2805d38915f55d15f52603486f",
+    "mtime": 1798217232.4651039,
+    "seen": 1798217235.2841578,
+    "ast_hash": "eb57349bf344e63a2d2615c00083bd59",
     "semantic_hash": ""
   },
   "docs/links.md": {
@@ -6071,22 +6071,10 @@
     "ast_hash": "f1287463556439bf6ddced0b0ad95d9f",
     "semantic_hash": ""
   },
-  "reels-tab.png": {
-    "mtime": 1798214943.1216912,
-    "seen": 1798214950.644771,
-    "ast_hash": "cc1c8604f765882938a7e3846e8064da",
-    "semantic_hash": ""
-  },
   "sidequest/maggie-bird.webp": {
     "mtime": 1798215615.7697313,
     "seen": 1798216074.3015199,
     "ast_hash": "f394cdb41fd398d0fb401ce5d0bbb3ad",
-    "semantic_hash": ""
-  },
-  "tagline-maggie-sample.jpg": {
-    "mtime": 1798215627.7621875,
-    "seen": 1798216074.3196733,
-    "ast_hash": "79a9eb52074c0e96d21384b1da112fc1",
     "semantic_hash": ""
   },
   "package-lock.json": {
