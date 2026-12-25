@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1798215627.666631,
-    "seen": 1798216074.298788,
-    "ast_hash": "9ee393e07b72a7abb3be6c42a852dc21",
+    "mtime": 1798220461.0442588,
+    "seen": 1798221649.0704534,
+    "ast_hash": "10a8e48d8090c9703d5722cae49dcfbf",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
-    "mtime": 1798002223.153383,
-    "seen": 1798205692.2300193,
-    "ast_hash": "f35a3bf92451a5bcff160d836ccd64aa",
+    "mtime": 1798220461.0455256,
+    "seen": 1798221649.0690129,
+    "ast_hash": "d3d5440c8a262675eaf8529bb4145ed2",
     "semantic_hash": ""
   },
   "sidequest/site/README.md": {
@@ -1188,15 +1188,15 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1798203791.2991104,
-    "seen": 1798205692.2300136,
-    "ast_hash": "7e65e9ed12c4e3bfece9279d1be9b91f",
+    "mtime": 1798219839.7132587,
+    "seen": 1798221649.0689902,
+    "ast_hash": "f0b7f50a90cba00dbf34f66489fac68d",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1798203837.0722013,
-    "seen": 1798205692.2300153,
-    "ast_hash": "efd6d5acfe255fca781041b43b536029",
+    "mtime": 1798219839.7146595,
+    "seen": 1798221649.068992,
+    "ast_hash": "351ed3f1b75878fc2532c737cfce055e",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
@@ -1206,9 +1206,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1798215115.1079147,
-    "seen": 1798215565.7602847,
-    "ast_hash": "c10a1b3c6fb7d422560dada34a557b29",
+    "mtime": 1798219865.4370005,
+    "seen": 1798221649.0691378,
+    "ast_hash": "85c6d4a9d1c39aac07e5f78c1e9a5c47",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -6075,6 +6075,42 @@
     "mtime": 1798215615.7697313,
     "seen": 1798216074.3015199,
     "ast_hash": "f394cdb41fd398d0fb401ce5d0bbb3ad",
+    "semantic_hash": ""
+  },
+  ".github/workflows/cams-geo.yml": {
+    "mtime": 1798218996.0012085,
+    "seen": 1798221649.0658052,
+    "ast_hash": "963ac57ec79d4ca2612956099d7708c2",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/cams.mjs": {
+    "mtime": 1798219865.4343019,
+    "seen": 1798221649.0665748,
+    "ast_hash": "30643ebadfe0cd92f1d4922a6b02e618",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/cams/cams.json": {
+    "mtime": 1798219850.2161276,
+    "seen": 1798221649.0665774,
+    "ast_hash": "40991ca4a22f23359ad7d46f240e490e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/cams/geo-queries.json": {
+    "mtime": 1798218995.99589,
+    "seen": 1798221649.0665789,
+    "ast_hash": "03be18ff2329e41f113024fc9e4101db",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/cams/geo.json": {
+    "mtime": 1798219839.6692588,
+    "seen": 1798221649.0665812,
+    "ast_hash": "008d9a5000756a44590ff6ee32300230",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/cams/geo.py": {
+    "mtime": 1798218996.0007355,
+    "seen": 1798221649.0665832,
+    "ast_hash": "22b860078bbba1f3dff6375f89b9185d",
     "semantic_hash": ""
   },
   "package-lock.json": {
