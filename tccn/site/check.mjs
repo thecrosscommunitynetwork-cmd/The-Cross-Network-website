@@ -67,7 +67,58 @@ let chromium; try { ({ chromium } = require('playwright')); } catch { ({ chromiu
 const http = await import('node:http');
 const srv = http.createServer(async (req, res) => { const r = await W.fetch(new Request('http://localhost' + req.url)); res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(Buffer.from(await r.arrayBuffer())); }).listen(0);
 const base = `http://localhost:${srv.address().port}`;
-const browser = await chromium.launch();
+// Hard stop: every request except localhost goes to a dead proxy, so a test can never reach the live sites (and send a
+// real enquiry), even if one of the page.route() stand-ins below misses an address.
+const browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', bypass: 'localhost' } });
+// ---- the enquiry funnel, as a first-time visitor on a phone: nothing may stand between them and sending an enquiry
+{
+  const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' };
+  const fresh = async (reply = { status: 200, body: '{"ok":true,"mailed":true}' }) => {
+    const c = await browser.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(), leads = [], acts = [], errs = [];
+    p.on('pageerror', e => errs.push(e.message));
+    await p.route('**/*', async r => {
+      const u = r.request().url(); if (u.startsWith(base)) return r.continue(); if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
+      if (u.endsWith('/api/hit')) { const b = JSON.parse(r.request().postData()); if (b.ev === 'act') acts.push(b.a); return r.fulfill({ status: 200, headers: cors, body: '{"ok":true}' }); }
+      if (u.endsWith('/tccn/lead')) { leads.push(JSON.parse(r.request().postData())); return r.fulfill({ contentType: 'application/json', headers: cors, ...reply }); }
+      return r.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: '{"ok":true,"hold":false,"pay":{},"reviews":[],"sites":[]}' });
+    });
+    return { c, p, leads, acts, errs, join: () => p.isVisible('dialog.join') };
+  };
+  const fill = async p => { await p.fill('[data-lead] [name=first]', 'Jo'); await p.fill('[data-lead] [name=email]', 'jo@example.org'); await p.check('[data-lead] [name=agree]'); };
+  const send = '[data-lead] button[type=submit]';
+  { // from a service page: the right box is already ticked
+    const { c, p, leads, acts, errs, join } = await fresh();
+    await p.goto(base + '/web-design'); await p.click('.band a[href^="/get-started"]'); await p.waitForURL('**/get-started?need=websites');
+    ok(!(await join()), 'funnel: "Start a project" goes straight through on a first click');
+    ok(await p.isVisible('[data-lead-2]') && !(await p.isVisible('[data-lead-1]')) && (await p.textContent('[data-lead-picked]')).includes('A website'), 'funnel: opens on your details with the website box ticked');
+    await p.click(send); ok(await p.isVisible('[data-lead-err2]') && !leads.length, 'funnel: asks for missing details');
+    await fill(p); await p.selectOption('[data-lead] [name=when]', 'month'); await p.click(send); await p.waitForSelector('[data-lead-done]:not([hidden])');
+    ok(leads.length === 1 && leads[0].needs.join() === 'websites' && leads[0].when === 'month' && leads[0].src === '/web-design', 'funnel: sends one enquiry with need, timing and the page they came from');
+    ok(!(await join()) && (await p.textContent('[data-lead-done]')).includes('Thank you, Jo') && !(await p.isVisible('[data-lead]')), 'funnel: thank-you with next steps, no pop-up');
+    ok(acts.includes('go:start') && acts.includes('enquire:sent'), 'funnel: steps are counted');
+    await p.click('[data-join-open]'); ok(await join(), 'funnel: joining is offered after the enquiry is sent');
+    ok(!errs.length, 'funnel: no script errors ' + errs.join()); await c.close();
+  }
+  { // straight from an advert, nothing picked yet
+    const { c, p, leads } = await fresh();
+    await p.goto(base + '/get-started?s=advert'); ok(await p.isVisible('[data-lead-1]') && !(await p.isVisible('[data-lead-2]')), 'funnel: starts at step 1 with nothing picked');
+    await p.click('[data-lead-next]'); ok(await p.isVisible('[data-lead-err1]'), 'funnel: asks for at least one pick');
+    await p.click('.need:has([value=media])'); await p.click('.need:has([value=other])'); await p.click('[data-lead-next]');
+    await p.click('[data-lead-back]'); ok(await p.isVisible('[data-lead-1]'), 'funnel: can go back and change'); await p.click('[data-lead-next]');
+    await fill(p); await p.click(send); await p.waitForSelector('[data-lead-done]:not([hidden])');
+    ok(leads[0].needs.join() === 'media,other' && leads[0].src === 'advert', 'funnel: advert source and both picks are sent');
+    ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'funnel: fits a phone'); ok(!(await p.isVisible('[data-netsw]')), 'funnel: the network switch does not cover the Send button'); await c.close();
+  }
+  { // the server refuses: say so, keep what they typed
+    const { c, p } = await fresh({ status: 400, body: '{"ok":false,"error":"Please remove links."}' });
+    await p.goto(base + '/get-started?need=drone'); await fill(p); await p.click(send); await p.waitForSelector('[data-lead-err2]:not([hidden])');
+    ok((await p.textContent('[data-lead-err2]')).includes('remove links') && await p.inputValue('[data-lead] [name=first]') === 'Jo' && await p.isEnabled(send), 'funnel: a refused enquiry explains why and can be sent again'); await c.close();
+  }
+  { // without scripts every field is there
+    const c = await browser.newContext({ javaScriptEnabled: false }), p = await c.newPage(); await p.goto(base + '/get-started');
+    ok(await p.isVisible('[data-lead-1]') && await p.isVisible('[data-lead-2]') && await p.isVisible(send), 'funnel: every step shows without scripts'); await c.close();
+  }
+}
 // ---- "Join our network" pop-up (in a fresh browser, as a first-time visitor)
 {
   const jp = await browser.newPage({ viewport: { width: 390, height: 844 } }), jerrs = []; jp.on('pageerror', e => jerrs.push(e.message));

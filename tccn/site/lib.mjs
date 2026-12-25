@@ -70,6 +70,16 @@ const ICONS = {
 };
 export const icon = (n, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
 
+// Which box to tick on the enquiry page, from the page the visitor was reading.
+const NEED_FOR = [
+  [/^\/(web-design|journal\/(local-seo|website-for))/, 'websites'], [/^\/(drone-services|aerial-photography|journal\/drone)/, 'drone'],
+  [/^\/(media|video-production)/, 'media'], [/^\/(design-print|logo-design|t-shirt|flyers|journal\/custom-printed)/, 'apparel'],
+  [/^\/(roots|journal\/how-to-trace)/, 'roots'], [/^\/(courses|events)/, 'community'], [/^\/journal\/the-magpye-map/, 'map'],
+];
+export const needFor = path => (NEED_FOR.find(([re]) => re.test(path)) || [])[1] || '';
+export const startUrl = need => '/get-started' + (need ? '?need=' + need : '');
+const withNeed = (html, path) => { const n = needFor(path); return n ? html.replaceAll('href="/get-started"', `href="${startUrl(n)}"`) : html; };
+
 function header(path) {
   const cur = p => (path === p || (p !== '/' && path.startsWith(p + '/'))) ? ' aria-current="page"' : '';
   const svcOn = SERVICES.some(s => path.startsWith(s[0]));
@@ -162,7 +172,7 @@ export function page({ path, title, desc, body, ld = [], image = 'og-default', t
 <link rel="preload" href="/fonts/PlusJakartaSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v=__V__"><script src="/app.js?v=__V__" defer></script>
 ${[ORG_LD, ...ld].map(jsonLd).join('\n')}
-</head><body${bodyClass ? ` class="${bodyClass}"` : ''}><div class="hold-bar" data-holdbar role="status" hidden><div class="wrap"><b>We’re very busy right now.</b> <span data-holdmsg>New jobs will take a little longer, but please send us a message: we reply to every one as soon as we can.</span> <a href="/contact">Send a message</a></div></div>${header(path)}<main id="main">${body}</main>${footer()}${netSwitch()}${joinDialog()}
+</head><body${bodyClass ? ` class="${bodyClass}"` : ''}><div class="hold-bar" data-holdbar role="status" hidden><div class="wrap"><b>We’re very busy right now.</b> <span data-holdmsg>New jobs will take a little longer, but please send us a message: we reply to every one as soon as we can.</span> <a href="/contact">Send a message</a></div></div>${withNeed(header(path), path)}<main id="main">${withNeed(body, path)}</main>${footer()}${netSwitch()}${joinDialog()}
 <a class="wa-float" href="${wa('Hi TCCN, ')}" rel="noopener" aria-label="Message us on WhatsApp">${icon('chat')}</a>
 </body></html>`;
 }
@@ -240,6 +250,11 @@ export function joinDialog() {
 }
 
 export const reviewsBlock = (h = 'What our customers say') => `<section class="sec alt" data-reviews hidden><div class="wrap"><p class="eyebrow">Customer feedback</p><h2>${h}</h2><div class="reviews" data-reviewlist></div></div></section>`;
+
+// Sends TCCN readers on to The Magpye Map, from pages where heritage or days out are already the subject.
+export function mapBand(h = 'Explore Wigan’s heritage for free', p = 'The Magpye Map is our free map of historic places, stories and legends across Wigan and the North West.') {
+  return `<section class="sec map-band"><div class="wrap split"><div><p class="eyebrow">The Magpye Map</p><h2>${h}</h2><p>${p}</p><div class="ctas">${btn('https://themagpyemap.co.uk/', 'Open the map')}${btn('https://themagpyemap.co.uk/stories/', 'Read the stories', 'ghost')}</div></div><figure class="pic map-pic">${img('maggie', 'Maggie the Magpye, mascot of The Magpye Map')}</figure></div></section>`;
+}
 
 export function ctaBand(h = 'Got a project in mind?', p = 'Tell us what you need. A real person replies, usually within one working day.') {
   return `<section class="band"><div class="wrap band-in"><div><h2>${h}</h2><p>${p}</p></div><div class="ctas">${btn('/get-started', 'Start a project')}${waBtn('WhatsApp us', 'Hi TCCN, I have a project I’d like to talk about.', 'light')}</div></div></section>`;

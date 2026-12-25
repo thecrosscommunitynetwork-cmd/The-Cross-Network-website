@@ -1,5 +1,5 @@
 // Home, about, community and the other main pages.
-import { esc, icon, img, hero, btn, waBtn, ctaBand, reviewsBlock, faqBlock, faqLd, crumbs, SERVICES, NETWORK, SITE, EMAIL, ORG, wa } from './lib.mjs';
+import { esc, icon, img, hero, btn, waBtn, ctaBand, mapBand, reviewsBlock, faqBlock, faqLd, crumbs, SERVICES, NETWORK, SITE, EMAIL, ORG, wa } from './lib.mjs';
 
 const svcImg = { drone: ['drone-rooftop', 'Drone view of a roof in Wigan'], web: ['services-design', 'Web and brand design work'], media: ['hero', 'TCCN media work in Wigan'], print: ['tote-mum-heart', 'Tote bag printed by TCCN'], courses: ['courses', 'A creative community workshop'] };
 
@@ -8,7 +8,7 @@ export function homePage(posts) {
 <div class="hh-txt"><p class="eyebrow">Professional services · Community impact · Lasting stories</p>
 <h1>Drone, web, media &amp; print in Wigan: <em>work that does good</em>.</h1>
 <p class="lead">We’re The Cross Community Network: a Wigan Community Interest Company offering drone, web, media, design and print services. Every job helps fund our community, wellbeing and heritage work.</p>
-<div class="ctas">${btn('/contact', 'Hire us for a project')}${waBtn('WhatsApp us', 'Hi TCCN, ')}</div>
+<div class="ctas">${btn('/get-started', 'Get a free quote')}${waBtn('WhatsApp us', 'Hi TCCN, ')}</div>
 <ul class="hh-facts"><li>${icon('shield')}Registered CIC No. 16834292</li><li>${icon('pin')}Based in Wigan, working across the North West</li><li>${icon('heart')}Profits reinvested locally</li></ul></div>
 <div class="hh-art" aria-hidden="true">${img('drone-aerial', '', { eager: true, cls: 'a1' })}${img('tote-coffee-in-hand', '', { cls: 'a2' })}${img('community-support-dog-haigh-hall', '', { cls: 'a3' })}</div>
 </div></section>
@@ -209,7 +209,7 @@ export function journalPost(p, others) {
 <figure class="art-img wrap">${img(p.cover, '', { eager: true })}</figure>
 <div class="wrap art-grid">${p.toc.length > 2 ? `<nav class="toc" aria-label="In this article"><p>In this article</p><ol>${p.toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ol></nav>` : '<span></span>'}
 <div class="prose">${p.html}</div></div></article>
-<section class="sec alt"><div class="wrap"><h2>More from the journal</h2><div class="posts">${others.map(postCard).join('')}</div></div></section>${ctaBand()}`;
+<section class="sec alt"><div class="wrap"><h2>More from the journal</h2><div class="posts">${others.map(postCard).join('')}</div></div></section>${/heritage|family-history|haigh|magpye/.test(p.slug) ? mapBand() : ''}${ctaBand()}`;
   return {
     path: `/journal/${p.slug}`, title: p.title, desc: p.excerpt, image: p.cover, type: 'article', body,
     ld: [crumbs([['/journal', 'Journal'], [`/journal/${p.slug}`, p.title]]), { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.excerpt, datePublished: p.date, image: `${SITE}/img/${p.cover}.webp`, author: { '@type': 'Organization', name: ORG }, publisher: { '@id': SITE + '/#org' }, mainEntityOfPage: `${SITE}/journal/${p.slug}` }],

@@ -283,6 +283,14 @@ dialog.join{position:fixed}
 .lead-f .tick{display:flex;gap:10px;align-items:flex-start;font-weight:500}.lead-f .tick input{margin-top:.3em;width:20px;height:20px;flex:none}
 .lead-f .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .lead-alt{margin-top:14px;text-align:center}
+.lead-f [hidden],.lead-done[hidden]{display:none}
+.lead-step{margin:0;font-weight:700;color:var(--mut);font-size:.92rem}
+.lead-picked{margin:0 0 .6em;padding:.6em 1em;border-radius:12px;background:var(--emberbg);font-weight:600}
+.lead-done:focus{outline:none}.lead-done h2,.lead-done h3{margin:0}
+.map-band{background:var(--emberbg)}.map-pic img{width:260px;max-width:100%;height:auto;aspect-ratio:auto;object-fit:contain;margin:0 auto;display:block}
+/* the network switch would sit on top of the Send button on a phone, so the enquiry page leaves it out */
+.enq .netsw{display:none}
+@media (max-width:560px){.need-in{padding:12px 14px}.need-in small{font-size:.85rem}}
 
 .prices.p3{grid-template-columns:repeat(3,1fr)}@media (max-width:900px){.prices.p3{grid-template-columns:1fr}}
 .price .pl{margin:.6em 0 0;padding-left:1.1em}.price .pl li{margin:.25em 0}.price .mut,.mut{color:var(--mut);font-size:.9rem}

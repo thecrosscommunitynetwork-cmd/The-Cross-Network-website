@@ -1709,7 +1709,7 @@ test('TCCN enquiries: thank-you and team emails, opt-in follow-ups on day 2 and 
     const r = await handleApi(new Request(ORIGIN + '/api/tccn/lead', { method: 'POST', headers: { origin, 'content-type': 'application/json', 'cf-connecting-ip': '9.9.9.' + (ip++) }, body: JSON.stringify(body) }), env);
     return { status: r.status, j: await r.json() };
   };
-  const good = { first: 'Jo', email: 'Jo@Example.org', needs: ['websites', 'drone', 'nonsense'], msg: 'Need a site for my cafe', agree: true, follow: true };
+  const good = { first: 'Jo', email: 'Jo@Example.org', needs: ['websites', 'drone', 'nonsense'], when: 'month', src: '/web-design', msg: 'Need a site for my cafe', agree: true, follow: true };
   assert.equal((await send(good, 'https://evil.example')).status, 403);
   assert.equal((await send({ ...good, needs: [] })).status, 400);
   assert.equal((await send({ ...good, agree: false })).status, 400);
@@ -1727,6 +1727,7 @@ test('TCCN enquiries: thank-you and team emails, opt-in follow-ups on day 2 and 
   assert.match(thanks.text, /You asked about: A website, Drone and aerial work\./);
   assert.match(thanks.text, /api\/tccn\/lead\/stop\?i=l[a-z0-9]+&k=/);
   assert.ok(JSON.stringify(team.to).includes('info@thecrossnetwork.co.uk') && team.text.includes('Need a site for my cafe'));
+  assert.match(team.text, /When: In the next month/); assert.match(team.text, /Came from: \/web-design/);
   // staff only
   const mem = await signIn('m@example.org'), boss = await signIn('boss@example.org');
   assert.ok(!(await call('GET', '/api/sync?since=0', { cookie: mem })).j.docs.some(d => d.p.startsWith('tlead/')));

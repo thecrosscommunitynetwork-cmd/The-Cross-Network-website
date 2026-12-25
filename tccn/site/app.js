@@ -34,6 +34,15 @@
     const w = innerWidth, dev = w < 700 ? 'mobile' : w < 1100 ? 'tablet' : 'desktop';
     stat({ path: location.pathname.replace(/\/+$/, '') || '/', first, ref: first ? document.referrer : '', dev });
   }
+  // Funnel counts (totals only): which buttons send people to the enquiry page, WhatsApp, email or The Magpye Map.
+  // start.js reports the enquiry steps through the same counter.
+  document.addEventListener('tccn-stat', e => stat({ ev: 'act', a: String(e.detail || '') }));
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    const h = a.getAttribute('href');
+    const go = /^\/get-started/.test(h) ? 'start' : /^https:\/\/wa\.me\//.test(h) ? 'whatsapp' : /^mailto:/.test(h) ? 'email' : /^https:\/\/themagpyemap\.co\.uk/.test(h) ? 'map' : '';
+    if (go) stat({ ev: 'act', a: 'go:' + go });
+  });
   $$('[data-nostats]').forEach(b => {
     const paint = () => { const off = statsOff(); b.textContent = off ? 'Statistics are off on this device. Turn them back on' : 'Turn statistics off on this device'; b.setAttribute('aria-pressed', off); };
     paint();
@@ -168,16 +177,20 @@
       else if (p.el && document.contains(p.el)) { bypass = true; p.el.click(); bypass = false; }
     };
     const skip = () => { if (store(KEY) !== 'member') store(KEY, 'skip:' + Date.now()); carryOn(); };
+    // Never stand between a visitor and an enquiry: links to the enquiry or contact page, WhatsApp, email and phone,
+    // and anything inside a form, go straight through. They can still join later (or from the thank-you message).
+    const ENQUIRE = 'a[href^="/get-started"], a[href^="/contact"], a[href^="https://wa.me/"], a[href^="mailto:"], a[href^="tel:"], form *, [data-lead-done] *';
     document.addEventListener('click', e => {
       if (bypass || e.defaultPrevented || e.button !== 0) return;
       const el = e.target.closest('a[href], button, [role=button], .g-it');
-      if (!el || jd.contains(el) || el.closest('.menu-b, summary, .skip') || el.hasAttribute('aria-expanded') || !shouldAsk()) return;
+      if (!el || jd.contains(el) || el.matches(ENQUIRE) || el.closest('.menu-b, summary, .skip') || el.hasAttribute('aria-expanded') || !shouldAsk()) return;
       e.preventDefault(); e.stopPropagation();
       asked(true);
       pending = el.matches('a[href]') ? { href: el.href, newTab: el.target === '_blank' || e.ctrlKey || e.metaKey } : { el };
       err(f1, ''); step(1); jd.showModal();
     }, true);
     openJoin = () => { pending = null; asked(true); err(f1, ''); step(1); jd.showModal(); };
+    $$('[data-join-open]').forEach(b => { b.hidden = store(KEY) === 'member'; b.addEventListener('click', openJoin); });
     jd.addEventListener('cancel', e => { e.preventDefault(); skip(); });
     $$('[data-join-skip]', jd).forEach(b => b.addEventListener('click', skip));
     $('[data-join-back]', jd).addEventListener('click', () => step(1));

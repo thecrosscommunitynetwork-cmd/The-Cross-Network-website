@@ -1959,12 +1959,15 @@ async function needSend(req, env, cors) {
 const TCCN = 'https://thecrossnetwork.co.uk';
 export const LEAD_NEEDS = {
   websites: ['A website', TCCN + '/web-design/', 'Bespoke, fast, mobile-first websites with local SEO for Wigan businesses, charities and community groups, with fixed quotes.'],
+  media: ['Photos and video', TCCN + '/media/', 'Filming, editing and photography for businesses, events and community projects in Wigan.'],
   community: ['Community work', TCCN + '/events/', 'Community drop-ins, TechMates digital help at Hindley Library, volunteering, and art, media, heritage and wellbeing workshops shaped around your group.'],
   apparel: ['Clothing and print', TCCN + '/design-print/', 'Custom tote bags, t-shirts, workwear, signage, flyers and branding, designed and printed in Wigan.'],
   roots: ['Roots: family heritage', TCCN + '/roots/', 'Surname history certificates from £29.99 plus postage: your name’s meaning and origins, ready to frame.'],
   drone: ['Drone and aerial work', TCCN + '/drone-services/', 'Drone roof checks, aerial photography, video, mapping and heritage documentation across Wigan, Greater Manchester and the North West.'],
   map: ['The Magpye Map', 'https://themagpyemap.co.uk/', 'Our free interactive heritage map of Wigan and the North West, with places, stories and old photos.'],
+  other: ['Something else', TCCN + '/questions/', 'Tell us your idea and we’ll say what we can do, or point you to someone who can help.'],
 };
+export const LEAD_WHEN = { asap: 'As soon as possible', month: 'In the next month', quarter: 'In the next three months', looking: 'Just looking for now' };
 export const LEAD_FOLLOW_DAYS = [2, 7];
 const LEAD_ID = /^l[a-z0-9]{6,20}$/, LEAD_TOK = /^[A-Za-z0-9_-]{20,40}$/;
 const leadNeedLines = needs => needs.map(k => '- ' + LEAD_NEEDS[k][0] + ': ' + LEAD_NEEDS[k][1]);
@@ -1972,7 +1975,7 @@ async function tccnLead(req, env, cors) {
   const b = await req.json().catch(() => ({})), out = (o, st) => json(o, st, cors);
   if (str(b.website, 200).trim()) return out({ ok: true }, 200); // honeypot: bots fill the hidden field
   const first = cleanName(b.first), email = String(b.email || '').trim().toLowerCase(), phone = str(b.phone, 30).replace(/[^0-9+() -]/g, '').trim();
-  const needs = [...new Set((Array.isArray(b.needs) ? b.needs : []).filter(k => Object.hasOwn(LEAD_NEEDS, k)))].slice(0, 6);
+  const needs = [...new Set((Array.isArray(b.needs) ? b.needs : []).filter(k => Object.hasOwn(LEAD_NEEDS, k)))].slice(0, 8), when = Object.hasOwn(LEAD_WHEN, String(b.when || '')) ? b.when : '';
   const msg = str(b.msg, 1000).trim();
   if (first.length < 2) return out({ ok: false, error: 'Please add your first name.' }, 400);
   if (!EMAIL_RE.test(email) || email.length > 200) return out({ ok: false, error: 'Please add a valid email address.' }, 400);
@@ -1985,7 +1988,7 @@ async function tccnLead(req, env, cors) {
   if (!await limit(env.DB, 'lead:' + ip, 5, 3600e3) || !await limit(env.DB, 'lead:e:' + email, 3, 864e5)) return out({ ok: false, error: 'Thanks, we’ve already had your enquiry. We’ll be in touch.' }, 429);
   const now = Date.now(), id = 'l' + now.toString(36) + rand(4).replace(/[^A-Za-z0-9]/g, 'x').toLowerCase(), tok = rand(18);
   const follow = b.follow === true;
-  await putDoc(env, 'tlead/' + id, JSON.stringify({ first, email, phone, needs, msg, flag: bad ? bad.why : '', follow, sent: 0, next: follow ? now + LEAD_FOLLOW_DAYS[0] * 864e5 : 0,
+  await putDoc(env, 'tlead/' + id, JSON.stringify({ first, email, phone, needs, when, msg, flag: bad ? bad.why : '', follow, sent: 0, next: follow ? now + LEAD_FOLLOW_DAYS[0] * 864e5 : 0,
     stopH: await sha('lead:' + id + ':' + tok), status: 'new', src: str(b.src, 60), t: now }), false, 'tccn');
   const stop = 'https://themagpyemap.co.uk/api/tccn/lead/stop?i=' + id + '&k=' + tok;
   const names = needs.map(k => LEAD_NEEDS[k][0]).join(', ');
@@ -1995,7 +1998,7 @@ async function tccnLead(req, env, cors) {
     needs.map(k => '<li><a href="' + LEAD_NEEDS[k][1] + '">' + escHtml(LEAD_NEEDS[k][0]) + '</a></li>').join('') + '</ul>' + (follow ? '<p style="color:#666">You asked for two short follow-up emails. <a href="' + stop + '">Stop them</a> any time.</p>' : '') + '<p>The Cross Community Network CIC, Wigan</p>';
   const ok = await sendFrom(env, tccnFrom(env), email, 'Thanks for getting in touch with The Cross Network', text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk');
   await sendFrom(env, tccnFrom(env), env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk', 'New TCCN enquiry: ' + names, ['New enquiry from the "What do you need?" page.', '', 'Name: ' + first, 'Email: ' + email, 'Phone: ' + (phone || 'not given'),
-    'Needs: ' + names, 'Follow-up emails: ' + (follow ? 'yes' : 'no'), '', 'Message:', msg || '(none)', '', 'See all enquiries in the admin panel: https://themagpyemap.co.uk/map#admin'].join('\n'), null, email);
+    'Needs: ' + names, 'When: ' + (LEAD_WHEN[when] || 'not given'), 'Came from: ' + (str(b.src, 60) || 'not known'), 'Follow-up emails: ' + (follow ? 'yes' : 'no'), '', 'Message:', msg || '(none)', '', 'See all enquiries in the admin panel: https://themagpyemap.co.uk/map#admin'].join('\n'), null, email);
   return out({ ok: true, mailed: ok }, 200);
 }
 const LEAD_MAILS = [
