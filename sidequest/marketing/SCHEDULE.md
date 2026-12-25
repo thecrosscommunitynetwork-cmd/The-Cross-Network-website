@@ -1,9 +1,11 @@
 # What goes live, where and when
 
-UK times. Updated Friday, 25 December 2026 at 06:47.
+UK times. Updated Friday, 25 December 2026 at 08:17.
 
-**53 posts to come.** ✅ = approved, will go out by itself. ⏳ = waiting for you to press Approve in the admin panel (Social posts box); it won't go out until you do.
+**56 posts to come.** ✅ = approved, will go out by itself. ⏳ = waiting for you to press Approve in the admin panel (Social posts box); it won't go out until you do.
 Each post goes to all its platforms at the same time.
+
+**Waiting for your Approve (3):** 28 December 12:45 The Liver Birds' warning; 28 December 18:11 The highwayman of Up Holland; 28 December 20:27 Penshaw Hill and the Lambton Worm.
 
 ---
 
@@ -220,12 +222,33 @@ Each post goes to all its platforms at the same time.
 - **Caption starts:** “The minister who led his congregation to battle. ⚔️⛪ In 1715 James Wood, minister at Chowbent in Atherton, led a band of local men to fight the Jacobite army at the Battle of Preston. He became known as "General" Wood.…”
 - **Link:** https://themagpyemap.co.uk/places/chowbent-unitarian-chapel/?s=p12
 
+### 12:45 ⏳ The Liver Birds' warning
+- **What:** Video from The Magpye Map (batch OMG-2026-12-27)
+- **Where:** Facebook: The Magpye Map page; TikTok: the.cross.network (goes to drafts; you tap Post); YouTube: OMG Exploring
+- **YouTube title:** Did you know? The Liver Birds' warning
+- **Caption starts:** “Did you know? The Liver Birds' warning 👀 At the Pier Head in Liverpool stands the Royal Liver Building. It opened in 1911. It was one of the first big buildings in the world made of reinforced concrete, and its clock…”
+- **Link:** https://themagpyemap.co.uk/places/royal-liver-building/
+
+### 18:11 ⏳ The highwayman of Up Holland
+- **What:** Video from The Magpye Map (batch OMG-2026-12-27)
+- **Where:** Facebook: The Magpye Map page; TikTok: the.cross.network (goes to drafts; you tap Post); YouTube: OMG Exploring
+- **YouTube title:** Did you know? The highwayman of Up Holland
+- **Caption starts:** “Did you know? The highwayman of Up Holland 👀 On a hilltop near Wigan, in Up Holland, stands Upholland Priory. It was founded in 1319 as a house of Benedictine monks. Its church survives as the parish church of St…”
+- **Link:** https://themagpyemap.co.uk/places/upholland-priory/
+
 ### 18:41 ✅ Custom t-shirt printing in Wigan
 - **What:** Video from The Cross Network (batch 2026-12-27)
 - **Where:** Instagram: The Cross Network; Facebook: The Cross Network page; YouTube: The CIC Insider; TikTok: the.cross.network (goes to drafts; you tap Post)
 - **YouTube title:** Custom t-shirt printing in Wigan | The Cross Network, Wigan #Shorts
 - **Caption starts:** “Custom t-shirt printing in Wigan | The Cross Network One t-shirt or a whole team's worth? We printed these race-day tops for Ataraxia CIC's fundraisers at the Wigan 10K. T-shirts, hoodies, polo shirts, workwear and…”
 - **Link:** https://thecrossnetwork.co.uk/t-shirt-printing-wigan/
+
+### 20:27 ⏳ Penshaw Hill and the Lambton Worm
+- **What:** Video from The Magpye Map (batch OMG-2026-12-27)
+- **Where:** Facebook: The Magpye Map page; TikTok: the.cross.network (goes to drafts; you tap Post); YouTube: OMG Exploring
+- **YouTube title:** Did you know? Penshaw Hill and the Lambton Worm
+- **Caption starts:** “Did you know? Penshaw Hill and the Lambton Worm 👀 On a hill near Sunderland stands Penshaw Monument, a half-size copy of a Greek temple, built in 1844. It honours John Lambton, the first Earl of Durham, and can be…”
+- **Link:** https://themagpyemap.co.uk/places/penshaw-monument/
 
 ### 21:32 ✅ A Roman cavalry fort by the Ribble
 - **What:** Video from The Magpye Map (batch 2026-12-13)
@@ -426,7 +449,7 @@ Each post goes to all its platforms at the same time.
 - Thursday 7 January 12:53 ✅ An ancient wood the mines missed.
 - Friday 8 January 12:28 ✅ Once among the deepest mines in the world.
 
-## Facebook: The Magpye Map page (13)
+## Facebook: The Magpye Map page (16)
 
 - Friday 25 December 10:07 ✅ Merry Christmas from The Magpye Map
 - Friday 25 December 12:45 ✅ The Battle of Wigan Lane
@@ -439,6 +462,9 @@ Each post goes to all its platforms at the same time.
 - Sunday 27 December 12:45 ✅ The beacon on Billinge Hill
 - Sunday 27 December 18:11 ✅ The leaning hall and its grey lady
 - Sunday 27 December 20:27 ✅ Sir Guy and Dunstanburgh Castle
+- Monday 28 December 12:45 ⏳ The Liver Birds' warning
+- Monday 28 December 18:11 ⏳ The highwayman of Up Holland
+- Monday 28 December 20:27 ⏳ Penshaw Hill and the Lambton Worm
 - Friday 1 January 10:31 ✅ Happy New Year from The Magpye Map
 - Friday 1 January 17:23 ✅ Holly Holy Day in Nantwich
 
@@ -480,7 +506,7 @@ Each post goes to all its platforms at the same time.
 - Thursday 7 January 12:53 ✅ An ancient wood the mines missed.
 - Friday 8 January 12:28 ✅ Once among the deepest mines in the world.
 
-## TikTok: the.cross.network (goes to drafts; you tap Post) (18)
+## TikTok: the.cross.network (goes to drafts; you tap Post) (21)
 
 - Friday 25 December 10:07 ✅ Merry Christmas from The Magpye Map
 - Friday 25 December 12:45 ✅ The Battle of Wigan Lane
@@ -494,7 +520,10 @@ Each post goes to all its platforms at the same time.
 - Sunday 27 December 17:23 ✅ Logo design & branding in Wigan
 - Sunday 27 December 18:11 ✅ The leaning hall and its grey lady
 - Sunday 27 December 20:27 ✅ Sir Guy and Dunstanburgh Castle
+- Monday 28 December 12:45 ⏳ The Liver Birds' warning
+- Monday 28 December 18:11 ⏳ The highwayman of Up Holland
 - Monday 28 December 18:41 ✅ Custom t-shirt printing in Wigan
+- Monday 28 December 20:27 ⏳ Penshaw Hill and the Lambton Worm
 - Tuesday 29 December 17:47 ✅ Flyers & business cards in Wigan
 - Wednesday 30 December 18:13 ✅ Aerial photography in Wigan
 - Thursday 31 December 17:29 ✅ Video production in Wigan
@@ -512,7 +541,7 @@ Each post goes to all its platforms at the same time.
 - Wednesday 30 December 18:13 ✅ Aerial photography in Wigan
 - Thursday 31 December 17:29 ✅ Video production in Wigan
 
-## YouTube: OMG Exploring (25)
+## YouTube: OMG Exploring (28)
 
 - Friday 25 December 12:45 ✅ The Battle of Wigan Lane
 - Friday 25 December 16:13 ✅ The king crowned on Christmas Day
@@ -529,6 +558,9 @@ Each post goes to all its platforms at the same time.
 - Sunday 27 December 18:56 ✅ The man found in the bog after 2,000 years
 - Sunday 27 December 20:27 ✅ Sir Guy and Dunstanburgh Castle
 - Monday 28 December 09:51 ✅ The minister who led his congregation to battle.
+- Monday 28 December 12:45 ⏳ The Liver Birds' warning
+- Monday 28 December 18:11 ⏳ The highwayman of Up Holland
+- Monday 28 December 20:27 ⏳ Penshaw Hill and the Lambton Worm
 - Monday 28 December 21:32 ✅ A Roman cavalry fort by the Ribble
 - Tuesday 29 December 11:22 ✅ Two villages drowned to give us water.
 - Tuesday 29 December 20:46 ✅ The Wigan woods planted by mill workers
