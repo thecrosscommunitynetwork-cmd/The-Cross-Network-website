@@ -1,0 +1,14 @@
+/blog /journal 301
+/services /drone-services 301
+/services/drone /drone-services 301
+/inspections /drone-services 301
+/print-and-merchandise /design-print 301
+/missions /about 301
+/funding /growth-hub 301
+/opportunities /growth-hub 301
+/events/register /events 301
+/events/new /events 301
+/auth / 301
+/admin / 301
+/faq /questions 301
+/qa /questions 301

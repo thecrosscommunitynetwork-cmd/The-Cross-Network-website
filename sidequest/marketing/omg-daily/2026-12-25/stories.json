@@ -1,0 +1,172 @@
+{
+ "_about": "Christmas Day and New Year's Day specials (Steve, 23 Dec 2026): a festive greeting and a place story each day. Place lines use the map's checked text; the Christmas coronation facts are from Westminster Abbey's own website, credited. Pictures and voices are AI, labelled.",
+ "week": "Specials-Christmas-NewYear",
+ "byUser": "specials",
+ "style": "cinematic oil painting, festive winter atmosphere, warm candlelight and snow, muted rich colours, northern england, highly detailed, no text",
+ "stories": [
+  {
+   "id": "g51",
+   "kind": "greeting",
+   "at": "2026-12-25T10:07",
+   "voice": 1,
+   "headline": "Merry Christmas from The Magpye Map",
+   "emoji": "🎄",
+   "hook": "Merry Christmas!",
+   "endQ": "Where will you explore next year?",
+   "endSay": "Find your next adventure on The Magpye Map dot co dot uk. Merry Christmas.",
+   "tagList": [
+    "#MerryChristmas",
+    "#MagpyeMap",
+    "#TheCrossNetwork",
+    "#Wigan",
+    "#Christmas2026"
+   ],
+   "scenes": [
+    {
+     "p": "a snowy northern english town square at night with a big lit christmas tree and old stone buildings, warm lights, no people in focus",
+     "line": "From all of us at The Magpye Map and The Cross Network, Merry Christmas."
+    },
+    {
+     "p": "a glowing map of northern england on an old wooden table with candles and pine branches, christmas",
+     "line": "This year, The Magpye Map grew to over 550 places, from Wigan to London and Wales.",
+     "say": "This year, The Magpye Map grew to over five hundred and fifty places, from Wigan to London and Wales."
+    },
+    {
+     "p": "a frosty country path leading to a ruined abbey at sunrise, snow, peaceful",
+     "line": "Every one of them has a story, and the map is free for everyone."
+    },
+    {
+     "p": "warm lit windows of a terraced street in snow at dusk, christmas wreaths on doors",
+     "line": "Thank you for exploring with us this year."
+    },
+    {
+     "p": "a cosy fireside with stockings and a window looking out on snowy hills at night",
+     "line": "Have a peaceful Christmas, and we will see you out exploring soon."
+    }
+   ]
+  },
+  {
+   "id": "x53",
+   "at": "2026-12-25T16:13",
+   "page": "westminster-abbey",
+   "voice": 4,
+   "tags": "hist",
+   "on": {
+    "ig": true,
+    "fb": true,
+    "fbm": true,
+    "tt": true,
+    "yt": true
+   },
+   "headline": "The king crowned on Christmas Day",
+   "hook": "Did you know?",
+   "endQ": "Did you know a king was crowned on Christmas Day?",
+   "credit": "Coronation facts: Westminster Abbey (westminster-abbey.org).",
+   "scenes": [
+    {
+     "p": "a vast gothic abbey church in london at dusk in snow, twin towers, warm light",
+     "line": "At Westminster Abbey in London, every coronation since 1066 has taken place.",
+     "say": "At Westminster Abbey in London, every coronation since ten sixty-six has taken place."
+    },
+    {
+     "p": "a norman king in a fur cloak walking towards a candlelit abbey altar, eleventh century, from behind",
+     "line": "The first was William the Conqueror's, on Christmas Day, 1066.",
+     "say": "The first was William the Conqueror's, on Christmas Day, ten sixty-six."
+    },
+    {
+     "p": "a crowded candlelit medieval abbey interior with banners and clergy, eleventh century coronation, no faces",
+     "line": "He was proclaimed king in both English and French."
+    },
+    {
+     "p": "norman soldiers with shields outside an abbey on a winter night, alarmed, torches, from behind",
+     "line": "Outside, Norman soldiers mistook the noise for an attack on the king."
+    },
+    {
+     "p": "wooden medieval houses burning on a winter night near an abbey, smoke, from far away",
+     "line": "Riots broke out, and houses were set on fire, on Christmas Day."
+    }
+   ]
+  },
+  {
+   "id": "g52",
+   "kind": "greeting",
+   "at": "2027-01-01T10:31",
+   "voice": 8,
+   "headline": "Happy New Year from The Magpye Map",
+   "emoji": "🎆",
+   "hook": "Happy New Year!",
+   "endQ": "What's the first place you'll visit this year?",
+   "endSay": "Find it on The Magpye Map dot co dot uk. Happy New Year.",
+   "tagList": [
+    "#HappyNewYear",
+    "#MagpyeMap",
+    "#TheCrossNetwork",
+    "#Wigan",
+    "#NewYear2027"
+   ],
+   "scenes": [
+    {
+     "p": "fireworks over a northern english town with old stone buildings at midnight, winter, from far away",
+     "line": "Happy New Year from The Magpye Map and The Cross Network."
+    },
+    {
+     "p": "a new dawn over misty lancashire hills and a stone tower, frost, golden light",
+     "line": "In 2027, we will keep adding new places and stories to the map.",
+     "say": "In twenty twenty-seven, we will keep adding new places and stories to the map."
+    },
+    {
+     "p": "a smartphone glowing on a wooden table beside an old paper map and a compass, winter morning",
+     "line": "Our iPhone and Android apps are coming soon."
+    },
+    {
+     "p": "a busy community workshop with screen printing tables and laptops, warm light, no faces, from behind",
+     "line": "And The Cross Network will keep building websites, apparel and community projects across Wigan."
+    },
+    {
+     "p": "walkers on a hilltop path at sunrise looking out over a wide valley, from behind, far away",
+     "line": "Here's to a year of exploring together."
+    }
+   ]
+  },
+  {
+   "id": "x54",
+   "at": "2027-01-01T17:23",
+   "page": "battle-of-nantwich-battlefield",
+   "voice": 6,
+   "tags": "hist",
+   "on": {
+    "ig": true,
+    "fb": true,
+    "fbm": true,
+    "tt": true,
+    "yt": true
+   },
+   "headline": "Holly Holy Day in Nantwich",
+   "hook": "Did you know?",
+   "endQ": "Will you be at Holly Holy Day this January?",
+   "scenes": [
+    {
+     "p": "a black and white timber framed market town in cheshire in winter frost, seventeenth century",
+     "line": "In Nantwich, Cheshire, a battle was fought on 25 January 1644.",
+     "say": "In Nantwich, Cheshire, a battle was fought on the twenty-fifth of January, sixteen forty-four."
+    },
+    {
+     "p": "english civil war soldiers with pikes advancing across snowy fields towards a town, seventeenth century battle painting",
+     "line": "Sir Thomas Fairfax's Parliamentarian army broke the Royalist siege of the town."
+    },
+    {
+     "p": "a winter battlefield at dusk with smoke and banners, from far away",
+     "line": "It was a turning point for the war in Cheshire."
+    },
+    {
+     "p": "sprigs of holly with red berries pinned to a seventeenth century hat, close up, snow",
+     "line": "To celebrate, townspeople wore sprigs of holly."
+    },
+    {
+     "p": "a crowd of civil war re-enactors marching through a market town street in winter, from behind",
+     "line": "Nantwich still marks the day each January as Holly Holy Day, with a re-enactment by the Sealed Knot."
+    }
+   ]
+  }
+ ]
+}

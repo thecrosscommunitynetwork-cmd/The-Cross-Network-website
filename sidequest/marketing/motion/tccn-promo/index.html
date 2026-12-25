@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Jakarta"; src: url("assets/fonts/PlusJakartaSans.ttf") format("truetype"); font-weight: 200 800; }
+      :root {
+        --bg: #faf7f2;
+        --ink: #0b1220;
+        --ember: #c9582b;
+        --gold: #f2b84b;
+        --red: #d8152b;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 100%; height: 100%; }
+      #root > div { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <!-- TCCN self-promotion, 24 Dec 2026. Script from Steve; voice is a free AI voice (Piper, Northern English male). -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="51" data-width="1080" data-height="1920">
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html"
+        data-start="0" data-duration="3.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="services" data-composition-id="services" data-composition-src="compositions/services.html"
+        data-start="3.4" data-duration="8.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="magpye" data-composition-id="magpye" data-composition-src="compositions/magpye.html"
+        data-start="11.6" data-duration="8.8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="switch" data-composition-id="switch" data-composition-src="compositions/switch.html"
+        data-start="20.4" data-duration="6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="ai" data-composition-id="ai" data-composition-src="compositions/ai.html"
+        data-start="26.4" data-duration="13.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="secure" data-composition-id="secure" data-composition-src="compositions/secure.html"
+        data-start="40" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html"
+        data-start="43.6" data-duration="7.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <audio id="v1" class="clip" src="assets/vo/v1.wav" data-start="0.3" data-duration="2.73" data-track-index="2"></audio>
+      <audio id="v2" class="clip" src="assets/vo/v2.wav" data-start="3.6" data-duration="3.59" data-track-index="2"></audio>
+      <audio id="v3" class="clip" src="assets/vo/v3.wav" data-start="7.5" data-duration="3.63" data-track-index="2"></audio>
+      <audio id="v4" class="clip" src="assets/vo/v4.wav" data-start="11.8" data-duration="4.24" data-track-index="2"></audio>
+      <audio id="v5" class="clip" src="assets/vo/v5.wav" data-start="16.4" data-duration="3.29" data-track-index="2"></audio>
+      <audio id="v6" class="clip" src="assets/vo/v6.wav" data-start="20.6" data-duration="2.89" data-track-index="2"></audio>
+      <audio id="v7" class="clip" src="assets/vo/v7.wav" data-start="23.8" data-duration="1.8" data-track-index="2"></audio>
+      <audio id="v8" class="clip" src="assets/vo/v8.wav" data-start="26.6" data-duration="3.53" data-track-index="2"></audio>
+      <audio id="v9" class="clip" src="assets/vo/v9.wav" data-start="30.4" data-duration="4.84" data-track-index="2"></audio>
+      <audio id="v10" class="clip" src="assets/vo/v10.wav" data-start="35.5" data-duration="3.96" data-track-index="2"></audio>
+      <audio id="v11" class="clip" src="assets/vo/v11.wav" data-start="40.2" data-duration="2.83" data-track-index="2"></audio>
+      <audio id="v12" class="clip" src="assets/vo/v12.wav" data-start="43.8" data-duration="2.94" data-track-index="2"></audio>
+      <audio id="v13" class="clip" src="assets/vo/v13.wav" data-start="47" data-duration="2" data-track-index="2"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

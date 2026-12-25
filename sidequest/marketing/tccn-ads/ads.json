@@ -1,0 +1,399 @@
+{
+ "note": "One TCCN services video a day at 17:30 UK time. Every line comes from the wording on thecrossnetwork.co.uk (checked 15 Dec 2026). Real TCCN photos and real screenshots of the TCCN site; the voice is an AI voice and is labelled as one.",
+ "ads": [
+  {
+   "id": "t01",
+   "date": "2026-12-16",
+   "service": "Drone",
+   "page": "drone-services",
+   "headline": "Drone & aerial services",
+   "hook": "See your roof without a ladder.",
+   "endQ": "Need a view from above? Ask us 👇",
+   "scenes": [
+    {
+     "img": "img/drone-pilot.jpg",
+     "fit": true,
+     "line": "The Cross Network flies drones across Wigan and the North West."
+    },
+    {
+     "img": "img/drone-aerial.jpg",
+     "fit": true,
+     "line": "Aerial photography and video for homes, land, businesses and community projects."
+    },
+    {
+     "img": "img/drone-rooftop.jpg",
+     "fit": true,
+     "line": "Roof checks of gutters, rooflines and chimneys, with no scaffolding needed."
+    },
+    {
+     "img": "img/drone-page.png",
+     "line": "Flown responsibly, within CAA rules, and insured for commercial work."
+    }
+   ]
+  },
+  {
+   "id": "t02",
+   "date": "2026-12-17",
+   "service": "Custom apparel",
+   "page": "design-print",
+   "headline": "Custom clothing & totes",
+   "hook": "Your design. On a tee, a hoodie or a tote.",
+   "endQ": "What would you put on yours? 👇",
+   "scenes": [
+    {
+     "img": "img/tote-coffee-in-hand.jpg",
+     "fit": true,
+     "line": "We design and print clothing, workwear and tote bags in Wigan."
+    },
+    {
+     "img": "img/the-wigan.jpg",
+     "fit": true,
+     "line": "From a single tee or tote to a full batch."
+    },
+    {
+     "img": "img/tote-mum-heart.jpg",
+     "fit": true,
+     "line": "Designed in-house, never templated."
+    },
+    {
+     "img": "img/design-print.png",
+     "line": "Profits go back into our Art, Media and Heritage projects."
+    }
+   ]
+  },
+  {
+   "id": "t03",
+   "date": "2026-12-18",
+   "service": "Websites",
+   "page": "web-design",
+   "headline": "Websites that do the work",
+   "hook": "Bookings, payments and enquiries, sorted by your website.",
+   "endQ": "What should your website do for you? 👇",
+   "scenes": [
+    {
+     "img": "img/web-design.png",
+     "line": "We hand-build websites for businesses, charities and community groups."
+    },
+    {
+     "img": "img/web-design-2.png",
+     "line": "Fast, easy to read on a phone, and set up to be found by people searching in Wigan."
+    },
+    {
+     "img": "img/web-home.png",
+     "line": "Take payments, bookings and enquiries, connected to the tools you already use."
+    },
+    {
+     "img": "img/og-default.jpg",
+     "fit": true,
+     "line": "Built by a Community Interest Company, right here in Wigan."
+    }
+   ]
+  },
+  {
+   "id": "t04",
+   "date": "2026-12-19",
+   "service": "Media",
+   "page": "media",
+   "headline": "Media production in Wigan",
+   "hook": "Your story, filmed properly.",
+   "endQ": "What story should we tell next? 👇",
+   "scenes": [
+    {
+     "img": "img/media.png",
+     "line": "Filming, editing, photography and podcasting in Wigan."
+    },
+    {
+     "img": "img/drone-aerial.jpg",
+     "fit": true,
+     "line": "Promos, event coverage and documentary work, filmed and edited end to end."
+    },
+    {
+     "img": "img/community-support-dog-haigh-hall.jpg",
+     "fit": true,
+     "line": "Social content packages give you a steady stream of reels, photos and captions."
+    },
+    {
+     "img": "img/og-default.jpg",
+     "fit": true,
+     "line": "Commercial work is priced fairly, and the surplus goes into community work."
+    }
+   ]
+  },
+  {
+   "id": "t05",
+   "date": "2026-12-20",
+   "service": "Heritage",
+   "page": "roots",
+   "headline": "Roots: heritage & lineage",
+   "hook": "What does your surname really mean?",
+   "endQ": "Tell us your surname 👇",
+   "scenes": [
+    {
+     "img": "img/roots.png",
+     "line": "Roots is our heritage and family history service."
+    },
+    {
+     "img": "img/roots-2.png",
+     "line": "We research your surname: what it means, where it comes from, and where it's most common."
+    },
+    {
+     "img": "img/roots-2.png",
+     "line": "Then we print it on a certificate, ready to frame. A lovely gift."
+    },
+    {
+     "img": "img/roots.png",
+     "line": "Surname certificates start from twenty nine ninety nine, plus postage."
+    }
+   ]
+  },
+  {
+   "id": "t06",
+   "date": "2026-12-21",
+   "service": "Design & branding",
+   "page": "design-print",
+   "headline": "Logos & branding",
+   "hook": "A logo made for you, not a template.",
+   "endQ": "Does your business need a fresh look? 👇",
+   "scenes": [
+    {
+     "img": "img/c-ste-handyman-print.jpg",
+     "fit": true,
+     "line": "We design logos, brand kits, signage, posters and flyers."
+    },
+    {
+     "img": "img/c-ste-print-workshop.jpg",
+     "fit": true,
+     "line": "A custom logo comes with two rounds of changes, and final files for web and print."
+    },
+    {
+     "img": "img/design-print.png",
+     "line": "We listen first, and design second."
+    },
+    {
+     "img": "img/tote-coffee-in-hand.jpg",
+     "fit": true,
+     "line": "Tell us what you need. We quote within one working day."
+    }
+   ]
+  },
+  {
+   "id": "t07",
+   "date": "2026-12-22",
+   "service": "All our services",
+   "page": "",
+   "headline": "The Cross Network, Wigan",
+   "hook": "One local team. Lots of ways to help.",
+   "endQ": "Which of these could you use? 👇",
+   "scenes": [
+    {
+     "img": "img/og-default.jpg",
+     "fit": true,
+     "line": "The Cross Network is a Community Interest Company based in Wigan."
+    },
+    {
+     "img": "img/drone-pilot.jpg",
+     "fit": true,
+     "line": "Drone and aerial work. Filming, photography and podcasts."
+    },
+    {
+     "img": "img/web-design.png",
+     "line": "Websites with bookings and payments. Logos, print and custom clothing."
+    },
+    {
+     "img": "img/roots.png",
+     "line": "And heritage research with Roots. Profits are reinvested locally."
+    }
+   ]
+  },
+  {
+   "id": "plum1",
+   "date": "2026-12-23",
+   "time": "17:47",
+   "service": "Money",
+   "page": "money",
+   "headline": "Featured app: Plum",
+   "hook": "Want saving to happen without thinking about it?",
+   "endQ": "Link in the caption 👇",
+   "endVo": "The link is in the caption. Follow the page for more.",
+   "ref": "https://withplum.com/referral?referralCode=hPy5Eev6E1",
+   "disclose": "Not financial advice.",
+   "scenes": [
+    {
+     "img": "img/money-plum.png",
+     "line": "This month our free money guide features Plum."
+    },
+    {
+     "img": "img/money-plum.png",
+     "line": "An app that helps you save, gives you pots to invest in, and helps you track your spending."
+    },
+    {
+     "img": "img/money-sliders.png",
+     "line": "Small amounts saved early can grow into big amounts later. Move the sliders and watch it happen."
+    },
+    {
+     "img": "img/money-accounts.png",
+     "line": "Our guide also explains ISAs, pensions, shares, bonds and ETFs, in plain words."
+    },
+    {
+     "img": "img/money-plum.png",
+     "line": "Plum is for over eighteens, and investments can fall as well as rise. It's a referral link, so we may get a reward."
+    }
+   ],
+   "site": "https://thecrossnetwork.co.uk/money"
+  },
+  {
+   "id": "t08",
+   "date": "2026-12-27",
+   "time": "17:23",
+   "service": "Design & branding",
+   "page": "logo-design-wigan",
+   "headline": "Logo design & branding in Wigan",
+   "hook": "Is your logo doing you justice?",
+   "endQ": "Need a logo? Ask us for a quote 👇",
+   "scenes": [
+    {
+     "img": "img/polished-to-perfection.jpg",
+     "fit": true,
+     "line": "The Cross Network designs logos from scratch in Wigan, never from a template."
+    },
+    {
+     "img": "img/logo-page.png",
+     "line": "A custom logo with two rounds of changes, and final files for web and print."
+    },
+    {
+     "img": "img/snakes-lions.jpg",
+     "fit": true,
+     "line": "Or a full branding pack: logo, colours, fonts, business cards and a one-page brand sheet."
+    },
+    {
+     "img": "img/tote-made-little.jpg",
+     "fit": true,
+     "line": "And we print it too, on clothing, tote bags, signs and flyers."
+    }
+   ]
+  },
+  {
+   "id": "t09",
+   "date": "2026-12-28",
+   "time": "18:41",
+   "service": "Custom apparel",
+   "page": "t-shirt-printing-wigan",
+   "headline": "Custom t-shirt printing in Wigan",
+   "hook": "One t-shirt or a whole team's worth?",
+   "endQ": "Need printed tops? Ask us 👇",
+   "scenes": [
+    {
+     "img": "img/tccn-print-work-2533.jpg",
+     "fit": true,
+     "line": "We printed these race-day tops for Ataraxia CIC's fundraisers at the Wigan 10K."
+    },
+    {
+     "img": "img/tshirt-page.png",
+     "line": "T-shirts, hoodies, polo shirts, workwear and tote bags, printed in-house in Wigan."
+    },
+    {
+     "img": "img/project-independence.jpg",
+     "fit": true,
+     "line": "From a single item to full batches, for events, clubs, staff and community groups."
+    },
+    {
+     "img": "img/polo-my-daddy-my-hero.jpg",
+     "fit": true,
+     "line": "We can design the artwork for you, and single items are usually ready in three to five working days."
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "date": "2026-12-29",
+   "time": "17:47",
+   "service": "Design & branding",
+   "page": "flyers-and-business-cards-wigan",
+   "headline": "Flyers & business cards in Wigan",
+   "hook": "Got an event or a business to shout about?",
+   "endQ": "Need flyers or cards? Ask us 👇",
+   "scenes": [
+    {
+     "img": "img/flyers-page.png",
+     "line": "The Cross Network designs and prints flyers, posters, business cards, banners and signs in Wigan."
+    },
+    {
+     "img": "img/the-wigan.jpg",
+     "fit": true,
+     "line": "Posters and flyers from A6 to A2, in full colour, with a fast turnaround."
+    },
+    {
+     "img": "img/design-print.png",
+     "line": "Send us your artwork, or we design it for you, and you see a proof before anything is printed."
+    },
+    {
+     "img": "img/tote-coffee-in-hand.jpg",
+     "fit": true,
+     "line": "Every job gets a fixed quote, usually within one working day."
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "date": "2026-12-30",
+   "time": "18:13",
+   "service": "Drone",
+   "page": "aerial-photography-wigan",
+   "headline": "Aerial photography in Wigan",
+   "hook": "See your place from the sky.",
+   "endQ": "Need photos from above? Ask us 👇",
+   "scenes": [
+    {
+     "img": "img/drone-aerial.jpg",
+     "fit": true,
+     "line": "Aerial photography and drone video of homes, businesses, land, events and heritage sites."
+    },
+    {
+     "img": "img/aerial-page.png",
+     "line": "Our own imagery, never stock, flown responsibly from our base in Wigan."
+    },
+    {
+     "img": "img/drone-pilot.jpg",
+     "fit": true,
+     "line": "We fly within CAA rules and are insured for commercial work."
+    },
+    {
+     "img": "img/drone-rooftop.jpg",
+     "fit": true,
+     "line": "Travel up to ten miles from Wigan is included in the price."
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "date": "2026-12-31",
+   "time": "17:29",
+   "service": "Media",
+   "page": "video-production-wigan",
+   "headline": "Video production in Wigan",
+   "hook": "Got a story worth filming?",
+   "endQ": "Need a video made? Ask us 👇",
+   "scenes": [
+    {
+     "img": "img/pretoria-pit-thumb.jpg",
+     "fit": true,
+     "line": "We made this tribute film to the three hundred and forty-four lives lost in the Pretoria Pit disaster of 1910.",
+     "say": "We made this tribute film to the three hundred and forty-four lives lost in the Pretoria Pit disaster of nineteen ten."
+    },
+    {
+     "img": "img/video-page.png",
+     "line": "Promos, event films and documentaries, scripted, filmed and edited end to end in Wigan."
+    },
+    {
+     "img": "img/media.png",
+     "line": "Editing, colour, sound and subtitles, delivered in every format you need for web and social."
+    },
+    {
+     "img": "img/hero.jpg",
+     "fit": true,
+     "line": "We work with businesses, charities and community groups, with fair community pricing where budgets are tight."
+    }
+   ]
+  }
+ ]
+}
