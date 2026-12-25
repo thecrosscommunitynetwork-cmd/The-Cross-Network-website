@@ -20,3 +20,7 @@ prospects/private/
 
 # stray code-map build made from inside sidequest/ (the real one is graphify-out/ at the top)
 sidequest/graphify-out/
+
+# screenshots sent to Steve
+/reels-tab.png
+/tagline-maggie-sample.jpg
