@@ -1531,6 +1531,16 @@ export async function placesList(env, url) {
 // at random, then approves the day's batch. The map loads the live ones as one small list and the words on opening.
 export const DISC_CATS = ['dark', 'mystery', 'ancient', 'folk', 'front', 'forgot'];
 const DISC_ID = /^[a-z0-9]{3,40}$/;
+// Reels (Steve, 25 Dec 2026): everyone can watch the videos we've already posted, from the 🎥 tab on the map. Only posts
+// that went out to YouTube are listed, so they play from YouTube and take no space on the site. Nothing else is shared.
+async function reelsList(env) {
+  const { results = [] } = await env.DB.prepare("SELECT json_extract(data,'$.title') t, json_extract(data,'$.brand') b, json_extract(data,'$.res.yt.id') y, json_extract(data,'$.res.yt.st') st, json_extract(data,'$.res.yt.at') at, json_extract(data,'$.res.yt.ch') ch FROM docs WHERE coll='spost' AND del=0 AND json_extract(data,'$.kind')='reel'").all();
+  const seen = new Set(), list = results
+    .filter(r => r.st === 'done' && /^[A-Za-z0-9_-]{11}$/.test(r.y || '') && !seen.has(r.y) && seen.add(r.y))
+    .sort((a, b) => (+b.at || 0) - (+a.at || 0)).slice(0, 80)
+    .map(r => ({ y: r.y, t: str(r.t || '', 120), b: r.b === 'tccn' ? 'tccn' : 'magpye', c: str(r.ch || '', 40), w: +r.at || 0 }));
+  return json({ ok: true, list }, 200, { 'cache-control': 'public, max-age=300' });
+}
 async function discList(env) {
   const { results = [] } = await env.DB.prepare("SELECT path, json_extract(data,'$.n') n, json_extract(data,'$.lat') lat, json_extract(data,'$.lng') lng, json_extract(data,'$.cat') c, json_extract(data,'$.kind') k FROM docs WHERE coll='disc' AND del=0 AND json_extract(data,'$.st')='live' LIMIT 60000").all();
   const pic = await readDoc(env, 'discpic/map').catch(() => null);
@@ -2760,6 +2770,7 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'GET' && p === '/api/articles/pins') return archivePins(env);
     if (method === 'GET' && p === '/api/places.txt') return placesList(env, url);
     if (method === 'GET' && p === '/api/discoveries') return discList(env);
+    if (method === 'GET' && p === '/api/reels') return reelsList(env);
     if (method === 'GET' && p === '/api/discoveries/one') return discOne(env, me, url);
     if (method === 'GET' && p === '/api/discoveries/review') return discReview(env, me, url);
     if (method === 'POST' && p === '/api/discoveries/approve') return discApprove(env, me, body);

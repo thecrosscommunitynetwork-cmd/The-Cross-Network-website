@@ -2176,3 +2176,20 @@ test('email list: confirm by email, unsubscribe link, robots and bad lists refus
   assert.equal(allowed('nl/x', 'read', { id: 'm1' }), false, 'members never see the list');
   assert.equal(allowed('nl/x', 'read', { id: 'a1', admin: true }), true);
 });
+
+test('reels: anyone can list videos that went out to YouTube, newest first, and nothing else from the post', async () => {
+  const { env, call } = setup();
+  const add = (id, d) => env.DB.prepare('INSERT INTO docs(path,coll,data,t,del,by_user) VALUES (?1,?2,?3,?4,0,?5)').bind('spost/' + id, 'spost', JSON.stringify(d), Date.now(), 'weekly-posts').run();
+  await add('a1', { kind: 'reel', title: 'Older story', ig: 'secret caption', video: 'https://x/api/file/fabc', res: { yt: { st: 'done', id: 'AAAAAAAAAAA', ch: 'OMG Exploring', at: 1000 } } });
+  await add('a2', { kind: 'reel', title: 'Newer advert', brand: 'tccn', res: { yt: { st: 'done', id: 'BBBBBBBBBBB', ch: 'The CIC Insider', at: 2000 } } });
+  await add('a3', { kind: 'reel', title: 'Failed one', res: { yt: { st: 'failed', id: 'CCCCCCCCCCC', at: 3000 } } });
+  await add('a4', { kind: 'reel', title: 'Not yet posted', ok: true });
+  await add('a5', { kind: 'post', title: 'A picture post', res: { yt: { st: 'done', id: 'DDDDDDDDDDD', at: 4000 } } });
+  await add('a6', { kind: 'reel', title: 'Bad id', res: { yt: { st: 'done', id: 'x"><script>', at: 5000 } } });
+  const r = await call('GET', '/api/reels');
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.j.list.map(x => x.y), ['BBBBBBBBBBB', 'AAAAAAAAAAA']);
+  assert.deepEqual(r.j.list[0], { y: 'BBBBBBBBBBB', t: 'Newer advert', b: 'tccn', c: 'The CIC Insider', w: 2000 });
+  assert.equal(r.j.list[1].b, 'magpye');
+  assert.ok(!JSON.stringify(r.j).includes('secret caption') && !JSON.stringify(r.j).includes('/api/file/'), 'captions and files stay private');
+});

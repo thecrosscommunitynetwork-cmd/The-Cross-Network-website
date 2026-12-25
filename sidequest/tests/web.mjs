@@ -47,6 +47,20 @@ try {
   // signed out: the map opens and free places can be tapped (soft lock)
   await p.goto(BASE + '/#map'); await wait(800);
   log('signed-out-map', await p.isVisible('#v-map'));
+  { // Reels (25 Dec 2026): a 🎥 tab on the map opens the posted videos; nothing loads from YouTube until play is tapped
+    const g = await noAsk(await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage());
+    await g.route('**/api/reels', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, list: [{ y: 'AAAAAAAAAAA', t: 'The Liver Birds', b: 'magpye', c: 'OMG Exploring', w: Date.now() }, { y: 'BBBBBBBBBBB', t: 'One network', b: 'tccn', c: '', w: 0 }] }) }));
+    const yt = []; g.on('request', q => { if (/youtube/.test(q.url())) yt.push(q.url()); });
+    await g.goto(BASE + '/'); await g.waitForTimeout(800);
+    const tab = await g.evaluate(() => { const t = document.getElementById('reelTab'); return !!t && t.getAttribute('href') === '#reels' && t.getBoundingClientRect().left <= 1; });
+    await g.evaluate(() => { location.hash = 'reels'; }); await g.waitForTimeout(800);
+    const cards = await g.$$eval('#reelsBox .reelc', x => x.length), before = yt.length;
+    await g.evaluate(() => document.querySelector('#reelsBox .reelc .reelplay').click()); await g.waitForTimeout(300);
+    const src = await g.evaluate(() => (document.querySelector('#reelsBox iframe') || {}).src || '');
+    await g.evaluate(() => { location.hash = 'map'; }); await g.waitForTimeout(300);
+    const stopped = await g.evaluate(() => !document.querySelector('#reelsBox iframe'));
+    log('reels-tab-and-player', tab && cards === 2 && before === 0 && src.startsWith('https://www.youtube-nocookie.com/embed/AAAAAAAAAAA') && stopped, JSON.stringify([tab, cards, before, src.slice(0, 60), stopped]));
+    await g.close(); }
   log('light-colours', await p.evaluate(() => document.documentElement.dataset.theme === 'light'));
   // a welcome screen, and a sign-in button at the top
   log('welcome-shown', await p.isVisible('#welcome'));

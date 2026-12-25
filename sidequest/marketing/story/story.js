@@ -1,5 +1,5 @@
 // Renders a story video (9:16, 30 fps, with a soft music bed made here, no licensing needed).
-// Run: NODE_PATH=$(npm root -g) node story.js <story.json> <out.mp4>
+// Run: NODE_PATH=$(npm root -g) node story.js <story.json> <out.mp4>   (CHECK_ONLY=1: only run the visibility check)
 // story.json: { headline, ai: true|false, endH, voice?, endVo?, hook?, endQ?, endF?, style?, title?, subtitle?, scenes: [{ img, line, pan?, say? }] }  (paths relative to story.json)
 // style "cinematic": natural colour, very slow movement, a big carved-look title (title, or headline) with an optional
 // subtitle line, one calm subtitle per scene and no word-by-word captions. Leave voice out for music only.
@@ -62,6 +62,29 @@ function music(secs, file) { // the same calm pad as the weekly Reels, a little 
   await pg.waitForFunction(() => window.READY === true);
   await pg.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); });
   const dur = await pg.evaluate(() => window.DUR), audio = outFile.replace(/\.mp4$/, '') + '.m4a';
+  // Check before making the video (Steve, 25 Dec 2026: "always checked before published to me"). All through the video
+  // the captions, the AI label and the logo must be on top and visible, and the end screen with the web address must
+  // show at the end. If anything is covered or missing, stop: no video is made.
+  const probs = await pg.evaluate(async ({ ai, url }) => {
+    const top = el => { if (!el) return false; const b = el.getBoundingClientRect(); if (!b.width || !b.height) return false;
+      const vis = n => { for (let x = n; x && x.nodeType === 1; x = x.parentElement) { const c = getComputedStyle(x); if (+c.opacity < 0.05 || c.visibility === 'hidden' || c.display === 'none') return false; } return true; };
+      const h = document.elementsFromPoint(b.left + b.width / 2, b.top + b.height / 2).find(vis); return !!h && (h === el || el.contains(h)); }; // the first layer you can actually see
+    const seen = el => el && +getComputedStyle(el).opacity > 0.9 && top(el);
+    const out = [], D = window.DUR, endMs = D - 300, endEl = document.getElementById('end');
+    let capOk = 0;
+    for (let t = 0; t < D - 600; t += 1000) { await window.setT(t); if (endEl && +getComputedStyle(endEl).opacity > 0.05) continue; // the end screen covers the rest on purpose
+      if (!seen(document.querySelector('.brand'))) out.push('logo hidden at ' + (t / 1000) + 's');
+      if (ai && !seen(document.querySelector('.ai'))) out.push('AI label hidden at ' + (t / 1000) + 's');
+      const cap = document.getElementById('cap'); if (cap && cap.textContent.trim()) { if (top(cap)) capOk++; else out.push('captions covered at ' + (t / 1000) + 's'); } }
+    await window.setT(endMs);
+    if (!seen(endEl)) out.push('end screen not visible');
+    if (!endEl || !endEl.textContent.includes(url)) out.push('end screen has no ' + url);
+    if (!document.querySelector('.sub') && !capOk) out.push('no captions shown at all');
+    await window.setT(0); return [...new Set(out)].slice(0, 12);
+  }, { ai: !!(S.ai || S.aiText), url: S.url || 'themagpyemap.co.uk' });
+  if (probs.length) { console.error('Video check FAILED, no video made:\n- ' + probs.join('\n- ')); await br.close(); process.exit(2); }
+  console.log('Video check passed: captions, AI label, logo and end screen all visible.');
+  if (process.env.CHECK_ONLY) { await br.close(); process.exit(0); }
   music(Math.ceil(dur / 1000) + 1, audio);
   if (clips.length) { // lay each voice clip at its scene's start (+0.3 s), music lowered underneath
     const starts = []; let at = 0;

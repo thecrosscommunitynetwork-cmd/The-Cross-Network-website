@@ -239,8 +239,12 @@ await p.click('#stats a[data-mf=reply]');await p.waitForTimeout(400);
 {const t=await p.textContent('#memList');log('admin-sees-reply',t.includes('other side')&&t.includes('Sent you a message')&&!t.includes('visitor2@'),t.slice(0,120))}
 log('admin-sees-reply-photo',(await p.$$('#memList .msgs .me img.mimg')).length===1,'');
 await p.selectOption('#mF','');await p.waitForTimeout(200);
-await p.click('#bcCard summary');await p.selectOption('#bcTo','memb');await p.waitForTimeout(100);
+await p.click('#bcCard summary');
+{const n=await p.evaluate(()=>{const s=document.getElementById('bcTo');s.value='every';const e=bcList(),all=members();s.value='all';const j=bcList();return [e.length,all.length,j.length,e.some(m=>m.id==='admin1')]});log('broadcast-every-account',n[0]===n[1]-1&&n[0]>=n[2]&&!n[3],JSON.stringify(n))}
+
+await p.click('#bcCard summary');await p.evaluate(()=>{const s=document.getElementById('bcTo');s.value='memb';s.dispatchEvent(new Event('change',{bubbles:true}))});await p.waitForTimeout(100);
 {const want=(await p.evaluate(()=>bcList().length));log('broadcast-count',(await p.textContent('#bcGo')).includes('Send to all paid members ('+want+' ')&&want>0,await p.textContent('#bcGo'))}
+await p.evaluate(()=>{document.getElementById('bcCard').open=true});await p.waitForTimeout(150);
 await p.click('#bcGo');log('broadcast-needs-text',(await p.textContent('#bcM')).includes('Write a message'),'');
 await p.fill('#bcT','Photo walk this Saturday at 10am, meet at the pier!');await p.setInputFiles('#bcF',__dirname+'/photo2.jpg');await p.waitForTimeout(700);
 await p.click('#bcGo');log('broadcast-confirm',(await p.textContent('#bcGo')).includes('Tap again'),'');await p.click('#bcGo');await p.waitForTimeout(800);
@@ -248,6 +252,9 @@ await p.click('#bcGo');log('broadcast-confirm',(await p.textContent('#bcGo')).in
  log('broadcast-paid-members',got.includes('visitor1')&&!got.includes('visitor4')&&!got.includes('admin1'),got.join(','));
  log('broadcast-has-photo',(STORE['msgs/visitor1'].list.slice(-1)[0].img||'').startsWith('data:image/'),'');
  log('broadcast-result',(await p.textContent('#bcM')).includes('Sent to '+got.length),await p.textContent('#bcM'))}
+await p.evaluate(()=>{const d=document.getElementById('nlCard');if(d)d.open=true;renderNl()});await p.waitForTimeout(200);await p.click('#nlMemShow');await p.waitForTimeout(200);
+{const h=await p.evaluate(()=>document.getElementById('nlBox').innerHTML);log('email-list-shows-members',/Everyone who has registered/.test(h)&&/nlMemCsv/.test(h)&&/<table>/.test(h)&&/Hide the email/.test(h),h.slice(-300))}
+await p.evaluate(()=>{const d=document.getElementById('nlCard');if(d)d.open=false});
 {const base=Object.values(STORE).find(v=>v&&Array.isArray(v.subs)&&v.subs.length)?.subs[0];STORE['inbox/visitor5']={subs:[Object.assign({},base,{k:'rjx1',title:'Blurry bridge',t:Date.now()})]};}
 await p.reload();await go('review');await p.waitForTimeout(500);await p.selectOption('#why-rjx1','Poor quality');await p.click('[data-reject=rjx1]');await p.waitForTimeout(400);
 {const l=STORE['msgs/visitor5']?.list||[],x=l[l.length-1]||{};log('decline-notifies-member',x.text&&x.text.includes('Blurry bridge')&&x.text.includes('wasn\'t approved')&&x.text.includes('Poor quality'),(x.text||'').slice(0,120))}

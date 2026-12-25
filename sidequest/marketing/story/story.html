@@ -68,7 +68,7 @@ async function main(){
     <div class="end" id="end">${S.endQ?`<div class="pin"><i></i></div><div class="q">${esc(S.endQ)}</div><p class="f">${esc(S.endF||'Follow for more stories like this')}</p>`:`<h2>${esc(S.endH||'Find it on the map.')}</h2>`}<p>${S.url?'':'Free at '}<span>${esc(S.url||'themagpyemap.co.uk')}</span></p></div>`);
   const END=S.endQ?Math.max(3600,(+S.endVoMs||0)+1400):3600;window.DUR=at+END;const bar=document.getElementById('bar'),hk=document.getElementById('hook'),HK=+S.hookMs||2600,last=plan[plan.length-1];const cap=document.getElementById('cap'),hd=document.getElementById('hd'),end=document.getElementById('end');
   window.setT=t=>{let cur=null;const seeks=[];
-    for(const r of plan){const u=t-r.start,inn=u>=0&&(u<r.d+700||r===last);r.el.style.opacity=!inn?0:u<700&&r.start>0?ease(u/700):1;r.el.style.zIndex=1+plan.indexOf(r);
+    for(const r of plan){const u=t-r.start,inn=u>=0&&(u<r.d+700||r===last);r.el.style.opacity=!inn?0:u<700&&r.start>0?ease(u/700):1;r.el.style.zIndex=1; /* later scenes sit above earlier ones by page order; captions, labels and the end card always stay on top (a 1+index stack hid them after scene 8) */
       const p=Math.max(0,Math.min(1,u/(r.d+700))),k=CINE?0.6:1,z=r.pan==='out'?1+0.16*k-0.12*k*p:1+0.04*k+0.12*k*p,x=(r.pan==='left'?40-80*p:r.pan==='right'?-40+80*p:0)*k;
       r.img.style.transform=`scale(${z}) translateX(${x}px)`;if(u>=0&&u<r.d)cur={r,u}
       if(inn&&r.img.tagName==='VIDEO'){const vd=r.img.duration||4,ct=Math.min(vd-0.05,p*vd);if(Math.abs(r.img.currentTime-ct)>0.001){seeks.push(new Promise(ok=>r.img.addEventListener('seeked',ok,{once:true})));r.img.currentTime=ct}}}
