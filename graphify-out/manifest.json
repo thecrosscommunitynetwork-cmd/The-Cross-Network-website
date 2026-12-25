@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1798215115.1017015,
-    "seen": 1798215565.7614334,
-    "ast_hash": "f109fe71a8b1bdb8343cb39260c80356",
+    "mtime": 1798215627.666631,
+    "seen": 1798216074.298788,
+    "ast_hash": "9ee393e07b72a7abb3be6c42a852dc21",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1798201377.5320551,
-    "seen": 1798205692.2300172,
-    "ast_hash": "3d7f6d36308de6361cdf48750c710d79",
+    "mtime": 1798215627.6679928,
+    "seen": 1798216074.2969992,
+    "ast_hash": "741d09482c9059fada8ec163a447bc62",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
@@ -5616,9 +5616,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/last-reviewed.txt": {
-    "mtime": 1798205701.0315125,
-    "seen": 1798214950.6427004,
-    "ast_hash": "82e7cd82384ba69100ded73fb4831ac3",
+    "mtime": 1798215566.3356087,
+    "seen": 1798216074.2987206,
+    "ast_hash": "41576fbade7ce4071e59b1a9b93aff38",
     "semantic_hash": ""
   },
   "sidequest/marketing/move-to-r2.mjs": {
@@ -6075,6 +6075,18 @@
     "mtime": 1798214943.1216912,
     "seen": 1798214950.644771,
     "ast_hash": "cc1c8604f765882938a7e3846e8064da",
+    "semantic_hash": ""
+  },
+  "sidequest/maggie-bird.webp": {
+    "mtime": 1798215615.7697313,
+    "seen": 1798216074.3015199,
+    "ast_hash": "f394cdb41fd398d0fb401ce5d0bbb3ad",
+    "semantic_hash": ""
+  },
+  "tagline-maggie-sample.jpg": {
+    "mtime": 1798215627.7621875,
+    "seen": 1798216074.3196733,
+    "ast_hash": "79a9eb52074c0e96d21384b1da112fc1",
     "semantic_hash": ""
   },
   "package-lock.json": {
