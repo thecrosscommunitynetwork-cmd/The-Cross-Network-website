@@ -53,7 +53,15 @@ try {
     const yt = []; g.on('request', q => { if (/youtube/.test(q.url())) yt.push(q.url()); });
     await g.goto(BASE + '/'); await g.waitForTimeout(800);
     const tab = await g.evaluate(() => { const t = document.getElementById('reelTab'); return !!t && t.getAttribute('href') === '#reels' && t.getBoundingClientRect().left <= 1; });
-    await g.evaluate(() => { location.hash = 'reels'; }); await g.waitForTimeout(800);
+    const tuck = await g.evaluate(() => { const t = document.getElementById('reelTab'), r = t.getBoundingClientRect(); return r.right < 70; });
+    await g.evaluate(() => document.getElementById('reelTab').click()); await g.waitForTimeout(450);
+    const slid = await g.evaluate(() => ({ out: document.getElementById('reelTab').classList.contains('out'), hash: location.hash, right: document.getElementById('reelTab').getBoundingClientRect().right }));
+    await g.waitForTimeout(4300);
+    const back = await g.evaluate(() => !document.getElementById('reelTab').classList.contains('out'));
+    await g.evaluate(() => document.getElementById('reelTab').click()); await g.waitForTimeout(450); await g.evaluate(() => document.getElementById('reelTab').click()); await g.waitForTimeout(800);
+    const opened = await g.evaluate(() => location.hash === '#reels');
+    log('reels-tab-tucks-and-slides', tuck && slid.out && slid.hash !== '#reels' && slid.right > 100 && back && opened, JSON.stringify([tuck, slid, back, opened]));
+
     const cards = await g.$$eval('#reelsBox .reelc', x => x.length), before = yt.length;
     await g.evaluate(() => document.querySelector('#reelsBox .reelc .reelplay').click()); await g.waitForTimeout(300);
     const src = await g.evaluate(() => (document.querySelector('#reelsBox iframe') || {}).src || '');
