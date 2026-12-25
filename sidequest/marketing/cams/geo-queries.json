@@ -1,0 +1,382 @@
+[
+ {
+  "k": "seacombe",
+  "f": "nwr[\"name\"~\"Seacombe Ferry\"]",
+  "box": [
+   53.39,
+   -3.05,
+   53.42,
+   -3.0
+  ]
+ },
+ {
+  "k": "ramsbottom",
+  "f": "nwr[\"railway\"=\"station\"][\"name\"=\"Ramsbottom\"]",
+  "box": [
+   53.6,
+   -2.35,
+   53.7,
+   -2.28
+  ]
+ },
+ {
+  "k": "rawtenstall",
+  "f": "nwr[\"railway\"=\"station\"][\"name\"=\"Rawtenstall\"]",
+  "box": [
+   53.68,
+   -2.32,
+   53.72,
+   -2.26
+  ]
+ },
+ {
+  "k": "bury",
+  "f": "nwr[\"railway\"=\"station\"][\"name\"=\"Bury Bolton Street\"]",
+  "box": [
+   53.58,
+   -2.32,
+   53.61,
+   -2.28
+  ]
+ },
+ {
+  "k": "heywood",
+  "f": "nwr[\"railway\"=\"station\"][\"name\"=\"Heywood\"]",
+  "box": [
+   53.57,
+   -2.25,
+   53.61,
+   -2.19
+  ]
+ },
+ {
+  "k": "burrs",
+  "f": "nwr[\"railway\"~\"station|halt\"][\"name\"~\"Burrs\"]",
+  "box": [
+   53.59,
+   -2.32,
+   53.62,
+   -2.28
+  ]
+ },
+ {
+  "k": "townsend",
+  "f": "nwr[\"name\"~\"Townsend Fold\"]",
+  "box": [
+   53.66,
+   -2.33,
+   53.71,
+   -2.27
+  ]
+ },
+ {
+  "k": "lowwood",
+  "f": "nwr[\"name\"~\"Low Wood Bay\"]",
+  "box": [
+   54.38,
+   -2.97,
+   54.43,
+   -2.92
+  ]
+ },
+ {
+  "k": "horton",
+  "f": "nwr[\"railway\"=\"station\"][\"name\"=\"Horton-in-Ribblesdale\"]",
+  "box": [
+   54.12,
+   -2.32,
+   54.17,
+   -2.26
+  ]
+ },
+ {
+  "k": "ribviaduct",
+  "f": "nwr[\"name\"=\"Ribblehead Viaduct\"]",
+  "box": [
+   54.19,
+   -2.4,
+   54.23,
+   -2.34
+  ]
+ },
+ {
+  "k": "stationinn",
+  "f": "nwr[\"name\"=\"Station Inn\"]",
+  "box": [
+   54.19,
+   -2.4,
+   54.23,
+   -2.34
+  ]
+ },
+ {
+  "k": "oxenhope",
+  "f": "nwr[\"railway\"=\"station\"][\"name\"=\"Oxenhope\"]",
+  "box": [
+   53.8,
+   -1.98,
+   53.83,
+   -1.93
+  ]
+ },
+ {
+  "k": "oakworth",
+  "f": "nwr[\"railway\"=\"station\"][\"name\"=\"Oakworth\"]",
+  "box": [
+   53.83,
+   -1.97,
+   53.86,
+   -1.92
+  ]
+ },
+ {
+  "k": "haworth",
+  "f": "nwr[\"railway\"=\"station\"][\"name\"=\"Haworth\"]",
+  "box": [
+   53.82,
+   -1.97,
+   53.85,
+   -1.93
+  ]
+ },
+ {
+  "k": "manair",
+  "f": "nwr[\"aeroway\"=\"aerodrome\"][\"name\"=\"Manchester Airport\"]",
+  "box": [
+   53.33,
+   -2.31,
+   53.38,
+   -2.24
+  ]
+ },
+ {
+  "k": "crewe",
+  "f": "nwr[\"railway\"=\"station\"][\"name\"=\"Crewe\"]",
+  "box": [
+   53.08,
+   -2.45,
+   53.1,
+   -2.41
+  ]
+ },
+ {
+  "k": "york",
+  "f": "nwr[\"railway\"=\"station\"][\"name\"=\"York\"]",
+  "box": [
+   53.95,
+   -1.1,
+   53.97,
+   -1.08
+  ]
+ },
+ {
+  "k": "sidings",
+  "f": "nwr[\"name\"~\"Sidings\"]",
+  "box": [
+   53.96,
+   -1.12,
+   54.0,
+   -1.06
+  ]
+ },
+ {
+  "k": "dringhouses",
+  "f": "nwr[\"name\"~\"Model Engineer\"]",
+  "box": [
+   53.92,
+   -1.15,
+   53.96,
+   -1.08
+  ]
+ },
+ {
+  "k": "highley",
+  "f": "nwr[\"railway\"=\"station\"][\"name\"=\"Highley\"]",
+  "box": [
+   52.43,
+   -2.4,
+   52.46,
+   -2.36
+  ]
+ },
+ {
+  "k": "blueanchor",
+  "f": "nwr[\"railway\"=\"station\"][\"name\"=\"Blue Anchor\"]",
+  "box": [
+   51.17,
+   -3.42,
+   51.19,
+   -3.38
+  ]
+ },
+ {
+  "k": "bishops",
+  "f": "nwr[\"railway\"=\"station\"][\"name\"=\"Bishops Lydeard\"]",
+  "box": [
+   51.04,
+   -3.2,
+   51.07,
+   -3.17
+  ]
+ },
+ {
+  "k": "williton",
+  "f": "nwr[\"railway\"=\"station\"][\"name\"=\"Williton\"]",
+  "box": [
+   51.15,
+   -3.33,
+   51.17,
+   -3.3
+  ]
+ },
+ {
+  "k": "quiddles",
+  "f": "nwr[\"name\"~\"Quiddles\"]",
+  "box": [
+   50.55,
+   -2.47,
+   50.58,
+   -2.43
+  ]
+ },
+ {
+  "k": "ventnor",
+  "f": "nwr[\"name\"~\"Ventnor\"][\"natural\"=\"beach\"]",
+  "box": [
+   50.58,
+   -1.22,
+   50.6,
+   -1.19
+  ]
+ },
+ {
+  "k": "floatbridge",
+  "f": "nwr[\"name\"~\"Floating Bridge\"]",
+  "box": [
+   50.74,
+   -1.31,
+   50.77,
+   -1.28
+  ]
+ },
+ {
+  "k": "sandown",
+  "f": "nwr[\"man_made\"=\"pier\"]",
+  "box": [
+   50.64,
+   -1.17,
+   50.66,
+   -1.14
+  ]
+ },
+ {
+  "k": "alumbay",
+  "f": "nwr[\"name\"=\"Alum Bay\"]",
+  "box": [
+   50.65,
+   -1.6,
+   50.68,
+   -1.56
+  ]
+ },
+ {
+  "k": "redfunnel",
+  "f": "nwr[\"name\"~\"Red Funnel\"]",
+  "box": [
+   50.88,
+   -1.42,
+   50.91,
+   -1.38
+  ]
+ },
+ {
+  "k": "ryde",
+  "f": "nwr[\"name\"~\"Royal Esplanade\"]",
+  "box": [
+   50.72,
+   -1.17,
+   50.74,
+   -1.14
+  ]
+ },
+ {
+  "k": "stbrides",
+  "f": "nwr[\"name\"~\"St Brides\"]",
+  "box": [
+   51.7,
+   -4.71,
+   51.72,
+   -4.69
+  ]
+ },
+ {
+  "k": "fortwilliam",
+  "f": "nwr[\"amenity\"=\"parking\"]",
+  "box": [
+   56.815,
+   -5.115,
+   56.822,
+   -5.105
+  ]
+ },
+ {
+  "k": "hastings",
+  "f": "nwr[\"man_made\"=\"pier\"]",
+  "box": [
+   50.85,
+   -0.6,
+   50.86,
+   -0.58
+  ]
+ },
+ {
+  "k": "abbeyroad",
+  "f": "nwr[\"name\"=\"Abbey Road Studios\"]",
+  "box": [
+   51.52,
+   -0.19,
+   51.54,
+   -0.17
+  ]
+ },
+ {
+  "k": "epping",
+  "f": "nwr[\"railway\"=\"station\"][\"name\"=\"Epping\"]",
+  "box": [
+   51.68,
+   0.1,
+   51.7,
+   0.12
+  ]
+ },
+ {
+  "k": "seaton",
+  "f": "nwr[\"name\"~\"Riverside\"]",
+  "box": [
+   50.7,
+   -3.08,
+   50.73,
+   -3.05
+  ]
+ },
+ {
+  "k": "swanage",
+  "f": "nwr[\"natural\"=\"beach\"]",
+  "box": [
+   50.6,
+   -1.97,
+   50.62,
+   -1.94
+  ]
+ },
+ {
+  "k": "seatown",
+  "f": "nwr[\"name\"~\"Anchor\"]",
+  "box": [
+   50.71,
+   -2.84,
+   50.73,
+   -2.81
+  ]
+ }
+]
