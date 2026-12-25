@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1798125190.8713017,
-    "seen": 1798125798.6689432,
-    "ast_hash": "e489c4a63fbb2f3a772de5a8aeee0cdc",
+    "mtime": 1798196545.3455894,
+    "seen": 1798197701.558684,
+    "ast_hash": "259a78e51608320af7c990fa4228eb5e",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -1206,9 +1206,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1798116807.4635382,
-    "seen": 1798117124.4056888,
-    "ast_hash": "11c06fc036f7913aa2ad609109496916",
+    "mtime": 1798197371.313656,
+    "seen": 1798197701.5574472,
+    "ast_hash": "26770a2fdf4ed6f9adec0699c8b7649e",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -2046,9 +2046,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/WEEKLY.md": {
-    "mtime": 1797988892.2643044,
-    "seen": 1797988919.8968918,
-    "ast_hash": "d31a8bafeac707fde91abb8a1bdccd69",
+    "mtime": 1798196553.7623477,
+    "seen": 1798197701.558768,
+    "ast_hash": "fc97efd69e8e94ae4303f33ddaedf704",
     "semantic_hash": ""
   },
   "sidequest/marketing/make-reels.mjs": {
@@ -2622,15 +2622,15 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/story/story.js": {
-    "mtime": 1797988052.806653,
-    "seen": 1797988919.8947074,
-    "ast_hash": "68c2db2aae56172306392b2845153619",
+    "mtime": 1798189584.8323233,
+    "seen": 1798197701.5562837,
+    "ast_hash": "22e505e645a9aa14cfe4b8aeb8f91580",
     "semantic_hash": ""
   },
   "sidequest/marketing/story/story.html": {
-    "mtime": 1797988701.7427404,
-    "seen": 1797988919.897142,
-    "ast_hash": "d1bacb157484625b27e2038585f8aa20",
+    "mtime": 1798189576.8781679,
+    "seen": 1798197701.5593348,
+    "ast_hash": "463fc39fbb69762b22097801a5b19026",
     "semantic_hash": ""
   },
   "sidequest/marketing/story/get-voices.sh": {
@@ -3564,9 +3564,9 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1798073990.6994271,
-    "seen": 1798073997.6491535,
-    "ast_hash": "a0ab4ee7bb6c5217530b8b178c8b66f9",
+    "mtime": 1798190635.7925897,
+    "seen": 1798197701.5581443,
+    "ast_hash": "14ff2bd2d7fa4343953fe7db7c9a6392",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
@@ -3798,9 +3798,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/flagged.mjs": {
-    "mtime": 1797374178.7033746,
-    "seen": 1797374942.677525,
-    "ast_hash": "45192a0a29467fab1befc5035ef387e4",
+    "mtime": 1798196553.761857,
+    "seen": 1798197701.5548217,
+    "ast_hash": "e2657cdd7728c27f784186b94c25683b",
     "semantic_hash": ""
   },
   "sidequest/marketing/tccn-ads/ads.json": {
@@ -5304,9 +5304,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/find-places/request.txt": {
-    "mtime": 1798071815.516717,
-    "seen": 1798073997.6497095,
-    "ast_hash": "01acc525b89e8b44a522266e174ec232",
+    "mtime": 1798158221.0475073,
+    "seen": 1798197701.5588212,
+    "ast_hash": "051bf9be60abbcd0c5791161b74ebc3b",
     "semantic_hash": ""
   },
   "sidequest/marketing/find-places/pics/abbey-ruin.jpg": {
@@ -5616,9 +5616,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/last-reviewed.txt": {
-    "mtime": 1798120009.8559482,
-    "seen": 1798125798.6688993,
-    "ast_hash": "3bbdbbbca4f5458d64259ab748a3da27",
+    "mtime": 1798192010.9253347,
+    "seen": 1798197701.5586405,
+    "ast_hash": "5641a287e56bb72f4463d78f63115c48",
     "semantic_hash": ""
   },
   "sidequest/marketing/move-to-r2.mjs": {
@@ -5664,9 +5664,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/2026-12-24-diff.md": {
-    "mtime": 1798117187.914808,
-    "seen": 1798117190.477269,
-    "ast_hash": "292a7b849b0a4d48e5e31c13ddeaa894",
+    "mtime": 1798127213.9177709,
+    "seen": 1798197701.5586357,
+    "ast_hash": "bedb1a846b0cd4f842be2c10f779bf0b",
     "semantic_hash": ""
   },
   "tccn/site/pages-local.mjs": {
@@ -5706,9 +5706,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/SCHEDULE.md": {
-    "mtime": 1798123611.0019164,
-    "seen": 1798125798.6690242,
-    "ast_hash": "d097e35102d1a342a97fb997e4c9a3eb",
+    "mtime": 1798195615.339099,
+    "seen": 1798197701.5587661,
+    "ast_hash": "ce76a6631c5bdbaf58216b3be2b183dc",
     "semantic_hash": ""
   },
   "sidequest/marketing/tccn-ads/img/aerial-page.png": {
@@ -6039,6 +6039,24 @@
     "mtime": 1798125182.1076012,
     "seen": 1798125798.6743174,
     "ast_hash": "9c0eb407d79257c6ea0aad6c4384382c",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/omg-daily/2026-12-27/picks.json": {
+    "mtime": 1798186147.8729615,
+    "seen": 1798197701.5559971,
+    "ast_hash": "1a55e47ef12957ed52321fbb155ac51f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/omg-daily/2026-12-27/stories.json": {
+    "mtime": 1798184860.583141,
+    "seen": 1798197701.5559998,
+    "ast_hash": "2ca00ade766b5aef1f6b32f8b830dda3",
+    "semantic_hash": ""
+  },
+  "sidequest/docs/security/2026-12-25-diff.md": {
+    "mtime": 1798197693.5893586,
+    "seen": 1798197701.5586376,
+    "ast_hash": "b51f3710153846f9a6495a410c02092f",
     "semantic_hash": ""
   },
   "package-lock.json": {

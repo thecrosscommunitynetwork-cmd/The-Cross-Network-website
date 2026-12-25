@@ -1,5 +1,6 @@
 // Posts staff flagged "🚩 Needs re-doing" in the admin panel's Social posts box.
-//   node flagged.mjs list          -> JSON list of flagged posts (id, brand, kind, title, when, note, video/cover/images)
+//   node flagged.mjs list          -> JSON list of flagged posts (id, brand, kind, title, when, note, pics, video/cover/images)
+//   pics: real pictures Steve picked or uploaded on the card ({src, label, credit}); put them into the re-made post.
 //   node flagged.mjs done <id> [json file with new fields, e.g. {"video":…,"cover":…,"ig":…,"fb":…}]
 //                                  -> saves the re-made version and puts it back in the box for staff to check again
 // It never posts anything and never approves anything.
@@ -27,7 +28,7 @@ const q = async (sql, params = []) => (await api('/' + db.uuid + '/query', { sql
 
 if (cmd === 'list') {
   const rows = await q("SELECT path, data FROM docs WHERE coll='spost' AND del=0 AND json_extract(data,'$.flag') IS NOT NULL AND json_extract(data,'$.flag.at') IS NOT NULL");
-  console.log(JSON.stringify(rows.map(r => { const d = JSON.parse(r.data); return { id: r.path.slice(6), brand: d.brand || 'magpye', kind: d.kind, title: d.title, when: new Date(d.when).toISOString(), note: d.flag.note || '', video: d.video, cover: d.cover, images: d.images }; }), null, 1));
+  console.log(JSON.stringify(rows.map(r => { const d = JSON.parse(r.data); return { id: r.path.slice(6), brand: d.brand || 'magpye', kind: d.kind, title: d.title, when: new Date(d.when).toISOString(), note: d.flag.note || '', pics: d.flag.pics || [], video: d.video, cover: d.cover, images: d.images }; }), null, 1));
 } else {
   const row = (await q("SELECT data FROM docs WHERE path=?1 AND del=0", ['spost/' + id]))[0];
   if (!row) { console.error('No such post:', id); process.exit(1); }

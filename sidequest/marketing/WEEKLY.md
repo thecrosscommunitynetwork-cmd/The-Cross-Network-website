@@ -88,6 +88,9 @@ Network** (id `420313497842997`). Posts ticked "Also post to The Magpye Map Face
    post (new pictures, wording, voice or music as his note asks; TCCN ones via `tccn-ads/`, Magpye story videos via that
    week's `stories/` scripts, uploaded under a new file id), then `node flagged.mjs done <id> fields.json` with the new
    `video`/`cover`/`images`/`ig`/`fb`. That puts it back in the box, unapproved, for Steve to check again.
+   If the card has `pics` (🖼️ Add a real picture, Steve 25 Dec 2026), put those real pictures into the re-made post
+   (in a video, as scenes in place of AI pictures, with `real` styling so they are not tinted, and never labelled AI;
+   download them from the site; add any `credit` to the caption).
 8. **Search check (SEO, AEO, GEO).** Check the live pages' titles, descriptions, structured data, sitemap and
    `robots.txt`, that the pages answer common questions plainly (for AI answers and search snippets), and that the
    places named in the posts have their own pages. Fix small problems in the code; list anything bigger in the

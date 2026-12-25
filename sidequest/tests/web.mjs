@@ -629,14 +629,17 @@ try {
         const nudge = await a.textContent('#socMsg');
         await a.check('#socList [data-sp="w1a"] input[value="ok"]'); await a.check('#socList [data-sp="w1b"] input[value="flag"]'); await a.waitForTimeout(200);
         await a.fill('#socList [data-sp="w1b"] [data-fnote]', 'Brighter music');
+        await a.click('#socList [data-sp="w1b"] details[data-xb="pic"] summary'); await a.waitForTimeout(300);
+        await a.setInputFiles('#socList [data-sp="w1b"] [data-spfile]', { name: 'real.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64') }); await a.waitForTimeout(400);
+        const picked = await a.evaluate(() => (document.querySelector('#socList [data-sp="w1b"] details[data-xb="pic"] summary') || {}).textContent || '');
         await a.click('#socList [data-sp="w1a"] details[data-xb="cap"] summary'); await a.waitForTimeout(200);
         await a.fill('#socList [data-sp="w1a"] [data-cap]', 'Corrected caption');
-        log('social-review-layout', look.vid && look.img && !look.words && /Tick/.test(nudge), JSON.stringify(look) + ' ' + nudge);
+        log('social-review-layout', look.vid && look.img && !look.words && /Tick/.test(nudge) && /1 picked/.test(picked), JSON.stringify(look) + ' ' + nudge + ' ' + picked);
       }
       await a.click('#socOk'); await a.waitForTimeout(1500);
       { const d = await a.evaluate(async () => Object.fromEntries((await (await fetch('/api/sync?since=0')).json()).docs.filter(x => x.p.startsWith('spost/w1')).map(x => [x.p.slice(6), x.d])));
         const left = await a.evaluate(() => document.querySelectorAll('#socList [data-sp]').length);
-        log('social-ok-and-flag', d.w1a.ok === true && d.w1a.ig === 'Corrected caption' && d.w1b.ok === false && d.w1b.flag && d.w1b.flag.note === 'Brighter music' && left === 0 && /1 will be posted.*1 sent back/.test(await a.textContent('#socMsg')), JSON.stringify([d.w1a.ok, d.w1b.flag, left])); }
+        log('social-ok-and-flag', d.w1a.ok === true && d.w1a.ig === 'Corrected caption' && d.w1b.ok === false && d.w1b.flag && d.w1b.flag.note === 'Brighter music' && (d.w1b.flag.pics || []).length === 1 && /\/api\/file\//.test(d.w1b.flag.pics[0].src) && left === 0 && /1 will be posted.*1 sent back/.test(await a.textContent('#socMsg')), JSON.stringify([d.w1a.ok, d.w1b.flag, left])); }
       { // a post from another week that still needs an OK shows in the review list too (Steve, 16 Dec)
         await a.evaluate(() => fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p: 'spost/w2a', d: { week: '2099-W02', when: Date.now() + 8 * 864e5, kind: 'post', title: 'Next week post', images: ['https://themagpyemap.co.uk/api/file/fimg01'], on: { ig: true } } }) }));
         await a.waitForSelector('#socList [data-sp="w2a"]', { timeout: 20000 }).catch(() => {});
@@ -676,7 +679,8 @@ try {
         const dim = own.length ? await a.evaluate(u => new Promise(r => { const i = new Image(); i.onload = () => r(i.width + 'x' + i.height); i.onerror = () => r('error'); i.src = u; }), own[0].images[0]) : 'none';
         log('social-own-photo-is-4x5', dim === '1080x1350', dim); }
       await a.setInputFiles('#smFile', pic); await a.waitForTimeout(400); await a.fill('#smPlace', 'Pennington Flash'); await a.click('#smKeep'); await a.waitForTimeout(2500);
-      log('social-own-saved-for-weekly', /Saved/.test(await a.textContent('#smMsg')) && (await a.$$('#smList .smi')).length === 3);
+      // 4: two earlier photos, this one, and the real picture uploaded on a review card (it joins the library too)
+      log('social-own-saved-for-weekly', /Saved/.test(await a.textContent('#smMsg')) && (await a.$$('#smList .smi')).length === 4, String((await a.$$('#smList .smi')).length));
       await a.setViewportSize({ width: 360, height: 760 });
       const wideViews = [];
       for (const v of await a.evaluate(() => [...document.querySelectorAll('section.view')].map(x => x.id.slice(2)))) {
