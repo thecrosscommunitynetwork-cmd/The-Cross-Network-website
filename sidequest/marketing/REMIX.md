@@ -12,7 +12,10 @@ and choose 5 or 10 versions. It is saved as `sidea/<id>` with `st: "wait"`. The 
    - `angle`: the idea in a few words (e.g. "then and now", "a question", "a local hero")
    - `line`: the message said again in that feeling, under 220 characters, keeping the original meaning
    - `pic`: which picture fits and why (e.g. "Wigan Pier at dusk: the warm light carries the pride")
-   - `img`: one URL from that tagline's `pictures` (or empty if none fits)
+   - `img`: one URL from that tagline's `pictures`, a **different picture for every version** where there are enough (Steve,
+     25 Dec 2026: real pictures, not the text graphic; never og.png or og-maggie.png). Prefer pictures from the tagline's
+     place or area. Copy the picture's `credit` and `ai` into the version (fields `credit`, `ai`); the box adds the credit, and
+     "Picture: AI-generated, not a real photo." for AI pictures, to the caption. When the post is made, Maggie the Magpye is added to the picture's corner (not on members' photos).
    - `ig` / `fb`: a short caption built on the line (no hashtags or links; the box adds the join-free line and tags)
    - `tags`: up to 4 hashtags from `hashtags.md`, plus #MagpyeMap
 3. `node remix.mjs save <id> <file>`. If it can't be done (for example the tagline is offensive or unclear), use
@@ -34,6 +37,7 @@ and choose 5 or 10 versions. It is saved as `sidea/<id>` with `st: "wait"`. The 
 | calm | 🌿 | slow, peaceful | water, woods, canal towpaths |
 | urgency | ⏳ | gentle "before it's gone" (lost places only) | at-risk buildings, closing events |
 
+Never pair a disaster or death picture (pit disasters, wartime losses) with a light feeling (fun, warmth, invitation).
 Rules: never change the facts or invent dates, names or family details; plain, warm, local words; no jokes about
 the town; every version keeps the original message. Pictures: never crop or edit staff or member photos.
 The caption the box builds starts with `line`, then `ig` (or `fb`), then the join-free line and the tags.

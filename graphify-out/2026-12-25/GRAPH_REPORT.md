@@ -1,17 +1,17 @@
 # Graph Report - The-Cross-Network-website  (2026-12-25)
 
 ## Corpus Check
-- 250 files · ~430,379 words
+- 250 files · ~430,608 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 46 file(s) not represented in the graph (top: (none) 19, .woff2 4, .overpass 3)
 
 ## Summary
-- 3025 nodes · 5242 edges · 194 communities (170 shown, 24 thin omitted)
+- 3026 nodes · 5243 edges · 193 communities (169 shown, 24 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 197 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `01495a9d`
+- Built from commit: `1408fbdd`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,7 +19,7 @@
 - ref_node_fs
 - Magpye marketing: week-2026-12-06/schedule.md
 - Magpye Map: start.js
-- wt
+- Rm
 - ref_node_path
 - import.mjs
 - Magpye marketing: week-2026-12-06/build.js
@@ -127,7 +127,7 @@
 - Saturday 26 December
 - OMG Exploring: daily place videos, kept in stock
 - 2. Emails to send (copy, paste, add your name)
-- Wm
+- Im
 - fundReminders
 - l_
 - tccn-ads/upload.mjs
@@ -138,7 +138,6 @@
 - week-2026-12-20/stories/upload.mjs
 - tccn-promo/hyperframes.json
 - Magpye site build: build.mjs
-- Ym
 - Security diff review, 25 December 2026
 - load
 - links.md
@@ -231,7 +230,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (194 total, 24 thin omitted)
+## Communities (193 total, 24 thin omitted)
 
 ### Community 0 - "ref_node_fs"
 Cohesion: 0.14
@@ -245,9 +244,9 @@ Nodes (29): p01 · Sun 6 Dec 07:45 · Wigan has a hidden side., p02 · Sun 6 Dec
 Cohesion: 0.08
 Nodes (30): bars(), change(), coin(), dayAt(), dayOf(), dayOfYear(), daysFrom(), daysInMonth() (+22 more)
 
-### Community 3 - "wt"
-Cohesion: 0.15
-Nodes (12): ut(), Ph(), ae(), me(), Nt(), oe(), rt(), x() (+4 more)
+### Community 3 - "Rm"
+Cohesion: 0.33
+Nodes (8): Bl(), n(), Rm(), C(), E(), m(), p(), y()
 
 ### Community 4 - "ref_node_path"
 Cohesion: 0.08
@@ -366,8 +365,8 @@ Cohesion: 0.05
 Nodes (36): app, camera, CAT_COLOURS, CENTRE, cinema, clickable, controlsRow, films (+28 more)
 
 ### Community 38 - "s_"
-Cohesion: 0.09
-Nodes (18): e_(), eu(), i_(), Jh(), qg(), Qh(), s_(), ce() (+10 more)
+Cohesion: 0.07
+Nodes (28): ut(), e_(), eu(), i_(), Jh(), Ph(), qg(), Qh() (+20 more)
 
 ### Community 39 - "applyMatrix4"
 Cohesion: 0.07
@@ -394,12 +393,12 @@ Cohesion: 0.14
 Nodes (22): _allocateTarget(), Am(), _applyPMREM(), _blur(), Bm(), compileCubemapShader(), compileEquirectangularShader(), _compileMaterial() (+14 more)
 
 ### Community 45 - "R_"
-Cohesion: 0.18
-Nodes (21): Bl(), R_(), a(), c(), d(), e(), g(), h() (+13 more)
+Cohesion: 0.36
+Nodes (13): R_(), a(), c(), d(), e(), g(), h(), l() (+5 more)
 
 ### Community 46 - "It"
-Cohesion: 0.12
-Nodes (7): It(), Im(), Lm(), Pm(), b(), Q(), Y()
+Cohesion: 0.08
+Nodes (12): It(), Lm(), Pm(), b(), Q(), Y(), Wm(), Xm() (+4 more)
 
 ### Community 47 - "_normalize"
 Cohesion: 0.11
@@ -685,13 +684,9 @@ Nodes (9): authoringSkill, media, autoProxy, paths, assets, blocks, components, 
 Cohesion: 0.32
 Nodes (8): bg(), credit(), esc(), md(), mdRaw(), related(), tile(), getWorldQuaternion()
 
-### Community 124 - "Ym"
-Cohesion: 0.67
-Nodes (3): Ym(), a(), l()
-
 ### Community 126 - "Security diff review, 25 December 2026"
-Cohesion: 0.50
-Nodes (3): First review, Second review, Security diff review, 25 December 2026
+Cohesion: 0.40
+Nodes (4): First review, Second review, Security diff review, 25 December 2026, Third review
 
 ### Community 127 - "load"
 Cohesion: 0.83
@@ -915,23 +910,23 @@ Nodes (5): fitDesc(), fitTitle(), head(), ld(), page()
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `PackageDescription`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1518 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1519 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **24 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `w()` connect `_onChangeCallback` to `vr.bundle.js`, `Magpye site build: build.mjs + node:crypto`, `s_`, `TCCN website: check.mjs + node:http`?**
-  _High betweenness centrality (0.176) - this node is a cross-community bridge._
+  _High betweenness centrality (0.166) - this node is a cross-community bridge._
 - **Are the 14 inferred relationships involving `constructor()` (e.g. with `a()` and `bt()`) actually correct?**
   _`constructor()` has 14 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `PackageDescription` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ref_node_fs` be split into smaller, more focused modules?**
   _Cohesion score 0.14166666666666666 - nodes in this community are weakly interconnected._
-- **Why does `constructor()` connect `constructor` to `wt`, `applyMatrix4`, `updateProjectionMatrix`, `vr.bundle.js`, `copy`, `_e`, `TCCN website: lib.mjs + build.mjs`, `It`, `bt`, `_normalize`, `Rt`, `update`, `toJSON`, `Zi`?**
-  _High betweenness centrality (0.044) - this node is a cross-community bridge._
+- **Why does `constructor()` connect `constructor` to `s_`, `applyMatrix4`, `updateProjectionMatrix`, `vr.bundle.js`, `copy`, `_e`, `TCCN website: lib.mjs + build.mjs`, `It`, `bt`, `_normalize`, `Rt`, `update`, `toJSON`, `Zi`?**
+  _High betweenness centrality (0.054) - this node is a cross-community bridge._
 - **Should `Magpye marketing: week-2026-12-06/schedule.md` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
-- **Why does `s_()` connect `s_` to `wt`, `ref_fs`, `Magpye site build: build.mjs + node:crypto`, `vr.bundle.js`, `o_`, `It`?**
-  _High betweenness centrality (0.035) - this node is a cross-community bridge._
+- **Why does `wa()` connect `TCCN website: lib.mjs + build.mjs` to `constructor`?**
+  _High betweenness centrality (0.037) - this node is a cross-community bridge._

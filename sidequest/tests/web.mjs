@@ -566,7 +566,7 @@ try {
         await a.evaluate(() => { const i = document.getElementById('rxpWhen'), d = new Date(Math.min(Date.now() + 2 * 3600e3, new Date(i.max).getTime())), z = n => String(n).padStart(2, '0'); i.value = d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + 'T' + z(d.getHours()) + ':' + z(d.getMinutes()); });
         await a.click('#rxpGo'); await a.waitForTimeout(3000);
         const made = await a.evaluate(async () => (await (await fetch('/api/sync?since=0')).json()).docs.filter(x => x.p.startsWith('spost/') && x.d.from === 'remix').map(x => x.d));
-        log('tagline-remix-schedules-post', picked === 1 && made.length === 1 && made[0].ok === true && made[0].images.length === 1 && /Do you remember your street/.test(made[0].ig) && /Scheduled for/.test(await a.textContent('#rxList')), JSON.stringify(made.map(x => [x.week, x.images.length, x.title])));
+        log('tagline-remix-schedules-post', picked === 1 && made.length === 1 && made[0].ok === true && made[0].images.length === 1 && /Do you remember your street/.test(made[0].ig) && /Scheduled for.*with Maggie in the picture/.test(await a.textContent('#rxList')), JSON.stringify(made.map(x => [x.week, x.images.length, x.title])));
       }
       {
         // Muse sends an entry with its key; staff see it on the Review page and approve it onto the map

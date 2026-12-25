@@ -48,6 +48,13 @@ if (cmd === 'list') {
   for (const r of await q("SELECT data FROM docs WHERE coll='inbox' AND del=0")) for (const s of (JSON.parse(r.data || '{}').subs || [])) if (s && s.k && s.marketing === true && s.age !== 'u16') ok.add(s.k);
   const members = (await q("SELECT path, data FROM docs WHERE coll='posts' AND del=0")).filter(r => ok.has(r.path.slice(6))).map(r => { const p = JSON.parse(r.data); return { img: p.img, place: p.place, title: p.title, from: 'member' }; });
   const placeDir = path.join(HERE, '..', 'site', 'dist', 'places');
+  const SITE = 'https://themagpyemap.co.uk', abs = u => /^\//.test(u || '') ? SITE + u : u;
+  const arcPics = [], seenArc = new Set();
+  const arcAdd = (a, from) => { const im = a && a.img; if (!im || !im.src || seenArc.has(im.src)) return; seenArc.add(im.src);
+    arcPics.push({ img: abs(im.src), place: (a.loc && a.loc.name) || a.t, title: a.t, credit: im.credit || '', ai: !!(im.ai || /\bAI\b/.test(im.credit || '')), from: from }); };
+  try { for (const a of JSON.parse(fs.readFileSync(path.join(HERE, '..', 'articles.json'), 'utf8'))) arcAdd(a, 'archive'); } catch { /* no archive file */ }
+  for (const r of await q("SELECT data FROM docs WHERE coll='arcp' AND del=0")) arcAdd(JSON.parse(r.data), 'archive');
+  const poiPics = (await q("SELECT data FROM docs WHERE coll='pois' AND del=0 AND json_extract(data,'$.img') IS NOT NULL")).map(r => JSON.parse(r.data)).filter(p => !p.hidden).map(p => ({ img: abs(p.img), place: p.name, from: 'map place' }));
   for (const w of waiting) {
     const want = slug(w.place);
     const own = [];
@@ -55,7 +62,9 @@ if (cmd === 'list') {
       const h = fs.readFileSync(path.join(placeDir, d, 'index.html'), 'utf8'), m = h.match(/property="og:image" content="([^"]+)"/);
       if (m) own.push({ img: m[1], place: d, from: 'place page' });
     }
-    w.pictures = [...own, ...staff, ...members].filter(x => x.img && FILE.test(x.img)).slice(0, 60);
+    // archive story pictures and map place photos too (Steve, 25 Dec 2026: real pictures, a different one for each
+    // version, never the text graphic og.png). credit goes in the caption; ai:true pictures are labelled AI there.
+    w.pictures = [...own, ...staff, ...members, ...arcPics, ...poiPics].filter(x => x.img && FILE.test(x.img) && !/\/og(-maggie)?\.png$/.test(x.img)).slice(0, 120);
   }
   console.log(JSON.stringify(waiting, null, 1));
 } else {
@@ -66,6 +75,7 @@ if (cmd === 'list') {
     emo: String(v.emo || '').slice(0, 20), angle: String(v.angle || '').slice(0, 60), line: String(v.line || '').slice(0, 220),
     pic: String(v.pic || '').slice(0, 160), img: FILE.test(String(v.img || '')) ? v.img : '', ig: String(v.ig || '').slice(0, 1500), fb: String(v.fb || '').slice(0, 2000),
     tags: (v.tags || []).map(t => String(t)).filter(t => /^#[A-Za-z0-9_]{2,40}$/.test(t)).slice(0, 5),
+    credit: String(v.credit || '').slice(0, 200), ai: v.ai === true,
   })).filter(v => v.line);
   if (vars.length < 3) { console.error('Too few versions in', file); process.exit(1); }
   await put(p, { ...cur, st: 'done', vars, doneAt: Date.now() });
