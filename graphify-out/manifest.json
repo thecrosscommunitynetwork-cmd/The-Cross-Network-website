@@ -1188,15 +1188,15 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1798241493.6649637,
-    "seen": 1798243354.5255992,
-    "ast_hash": "7f617cbe4dcdaa8bfb5ca06a9d75e4c4",
+    "mtime": 1798243466.8266118,
+    "seen": 1798243978.4252543,
+    "ast_hash": "7569b8684e9dfd9e29a7596aabf3f588",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1798236388.9434366,
-    "seen": 1798243354.5256028,
-    "ast_hash": "52d00271792c90ed59d6c26c12f1110d",
+    "mtime": 1798243479.7190802,
+    "seen": 1798243978.4252603,
+    "ast_hash": "bfc726b5275601a5edf7056ce8a1c5ce",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
@@ -1206,9 +1206,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1798242583.073232,
-    "seen": 1798243354.5258152,
-    "ast_hash": "8c5f70d212757c05be662aea8af86699",
+    "mtime": 1798243466.830897,
+    "seen": 1798243978.4254649,
+    "ast_hash": "e992f45452aae560a1d55d0ecb1eb52b",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -3564,9 +3564,9 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1798201377.5015645,
-    "seen": 1798205692.230102,
-    "ast_hash": "a30c63285461ca81b76a86a1eec0e60b",
+    "mtime": 1798243974.2134483,
+    "seen": 1798243978.4261665,
+    "ast_hash": "0f2d4b91c99fb39ae6b53c4290ffadea",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
@@ -6054,9 +6054,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/2026-12-25-diff.md": {
-    "mtime": 1798228015.1551666,
-    "seen": 1798228017.747529,
-    "ast_hash": "c8d4df24c61ccb40e9c395023b81cde3",
+    "mtime": 1798243974.194642,
+    "seen": 1798243978.4267612,
+    "ast_hash": "5261760bf23fac4da6ba9a16702c4a82",
     "semantic_hash": ""
   },
   "docs/links.md": {
@@ -6084,9 +6084,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/cams.mjs": {
-    "mtime": 1798219865.4343019,
-    "seen": 1798221649.0665748,
-    "ast_hash": "30643ebadfe0cd92f1d4922a6b02e618",
+    "mtime": 1798243473.4070063,
+    "seen": 1798243978.4224083,
+    "ast_hash": "3c1d8e16192a35baeae4adf61aee9fb3",
     "semantic_hash": ""
   },
   "sidequest/marketing/cams/cams.json": {

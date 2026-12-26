@@ -574,7 +574,7 @@ try {
     { // a close grid of identical test cameras over Wigan, so one is on screen in the admin's local map view
       const grid = []; for (let la = 53.45; la <= 53.62; la += 0.01) for (let lo = -2.75; lo <= -2.5; lo += 0.01) grid.push({ y: 'CCCCCCCCCCC', n: 'Wigan Pier test cam', a: 'Wigan', ch: 'Test Channel', lat: la, lng: lo });
       // saved through the real server (the page's service worker answers /api/ calls, so a browser mock wouldn't be used here)
-      const saved = await a.evaluate(async list => (await fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p: 'content/cams', d: { list, checked: Date.now() } }) })).status, grid);
+      const saved = await a.evaluate(async list => (await fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p: 'cams/list', d: { list, checked: Date.now() } }) })).status, grid);
       await a.evaluate(() => fetch('/api/cams', { cache: 'reload' })); // the browser keeps the list for 10 minutes
       await a.route('https://www.youtube-nocookie.com/**', r => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>video</title>' })); // no outside network in tests
       await a.goto(BASE + '/?cams=1#map'); await a.waitForTimeout(2500); // a real reload, so the new list is fetched

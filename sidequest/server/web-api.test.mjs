@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { SOC_TT, SOC_STEPS_PER_TICK, r2Delete, AI_PEND, YT_QUOTA_MSG, socRetry, socNextFree, ytChannels, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep, LI_UPLOAD_URL } from './web-api.js';
+import { sync, SOC_TT, SOC_STEPS_PER_TICK, r2Delete, AI_PEND, YT_QUOTA_MSG, socRetry, socNextFree, ytChannels, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep, LI_UPLOAD_URL } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -2179,20 +2179,22 @@ test('email list: confirm by email, unsubscribe link, robots and bad lists refus
 
 test('cams: paying members can list live cameras; ended or bad ones are left out, and members cannot change the list', async () => {
   const { env, call, signIn } = setup();
-  await env.DB.prepare('INSERT INTO docs(path,coll,data,t,del,by_user) VALUES (?1,?2,?3,?4,0,?5)').bind('content/cams', 'content', JSON.stringify({ checked: 5, list: [
+  await env.DB.prepare('INSERT INTO docs(path,coll,data,t,del,by_user) VALUES (?1,?2,?3,?4,0,?5)').bind('cams/list', 'cams', JSON.stringify({ checked: 5, list: [
     { y: 'AAAAAAAAAAA', n: 'Ramsbottom station', a: 'Bury', ch: 'Railcam', lat: 53.647, lng: -2.316, src: 'osm', live: true },
     { y: 'BBBBBBBBBBB', n: 'Ended stream', lat: 53.6, lng: -2.3, live: false },
     { y: 'x"><b>', n: 'Bad id', lat: 53.6, lng: -2.3 },
     { y: 'CCCCCCCCCCC', n: 'No place', lat: 'x', lng: -2.3 },
   ] }), Date.now(), 'cams').run();
   assert.equal((await call('GET', '/api/cams')).status, 401, 'signed-out visitors get nothing');
+  assert.ok(!(await sync(env, null, 0)).some(d => d.p === 'cams/list'), 'the list never goes out in the public sync');
+  assert.ok(!(await sync(env, { id: 'u1', email: 'member@example.org' }, 0)).some(d => d.p === 'cams/list'), 'nor to a signed-in member');
   const m = await signIn('member@example.org');
   assert.equal((await call('GET', '/api/cams', { cookie: m })).status, 403, 'free accounts get nothing');
   const boss = await signIn('boss@example.org');
   const r = await call('GET', '/api/cams', { cookie: boss });
   assert.equal(r.status, 200);
   assert.deepEqual(r.j.list, [{ y: 'AAAAAAAAAAA', n: 'Ramsbottom station', a: 'Bury', ch: 'Railcam', lat: 53.647, lng: -2.316 }]);
-  const w = await call('PUT', '/api/doc', { cookie: m, body: { path: 'content/cams', data: { list: [] } } });
+  const w = await call('PUT', '/api/doc', { cookie: m, body: { path: 'cams/list', data: { list: [] } } });
   assert.ok(w.status >= 400, 'members cannot overwrite the camera list');
   assert.equal((await call('GET', '/api/cams', { cookie: boss })).j.list.length, 1);
 });

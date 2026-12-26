@@ -1,7 +1,7 @@
 // Live cameras layer on the map (Steve, 25 Dec 2026).
 // Public YouTube live webcams only, each placed where the camera is (from the stream's own location, or the named
 // station/landmark found on OpenStreetMap). Never cameras on private homes, and never wildlife setts or nests.
-//   node cams.mjs save <file.json>   -> saves the list (cams/cams.json) to the site as content/cams
+//   node cams.mjs save <file.json>   -> saves the list (cams/cams.json) to the site as cams/list (staff-only)
 //   node cams.mjs check              -> asks YouTube (1 unit per 50 cameras) which streams are still live, and
 //                                       hides the ones that ended; they come back by themselves if they go live again
 //   node cams.mjs list               -> prints the list with live/hidden
@@ -22,10 +22,10 @@ const api = async (p, body) => {
 };
 const db = (await api('')).find(d => d.name === DB_NAME);
 const q = async (sql, params = []) => (await api('/' + db.uuid + '/query', { sql, params }))[0].results;
-const PATH = 'content/cams';
+const PATH = 'cams/list';
 const read = async () => { const r = (await q('SELECT data FROM docs WHERE path=?1 AND del=0', [PATH]))[0]; return r ? JSON.parse(r.data) : null; };
 const put = d => q('INSERT INTO docs(path,coll,data,t,del,by_user) VALUES(?1,?2,?3,?4,0,?5) ON CONFLICT(path) DO UPDATE SET data=?3, t=?4, del=0, by_user=?5',
-  [PATH, 'content', JSON.stringify(d), Date.now(), 'cams']);
+  [PATH, 'cams', JSON.stringify(d), Date.now(), 'cams']);
 const ID = /^[A-Za-z0-9_-]{11}$/;
 const clean = c => ({ y: String(c.y), n: String(c.n || '').slice(0, 90), a: String(c.a || '').slice(0, 60), ch: String(c.ch || '').slice(0, 60),
   lat: Math.round(+c.lat * 1e5) / 1e5, lng: Math.round(+c.lng * 1e5) / 1e5, src: String(c.src || '').slice(0, 120), live: c.live !== false });

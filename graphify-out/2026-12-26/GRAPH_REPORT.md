@@ -1,17 +1,17 @@
-# Graph Report - The-Cross-Network-website  (2026-12-25)
+# Graph Report - The-Cross-Network-website  (2026-12-26)
 
 ## Corpus Check
-- 256 files · ~435,023 words
+- 256 files · ~435,341 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 46 file(s) not represented in the graph (top: (none) 19, .woff2 4, .overpass 3)
 
 ## Summary
-- 3067 nodes · 5300 edges · 196 communities (173 shown, 23 thin omitted)
+- 3067 nodes · 5301 edges · 196 communities (173 shown, 23 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 198 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `810bbc20`
+- Built from commit: `75b8ecc9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -26,7 +26,7 @@
 - TCCN website: lib.mjs + build.mjs
 - ref_node_path
 - vr.bundle.js
-- socStep
+- stripeWebhook
 - Tools that run our 3 websites
 - Morning journalist requests (Qwoted)
 - web-api.test.mjs
@@ -208,8 +208,8 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `route()` - 84 edges
-2. `constructor()` - 64 edges
-3. `json()` - 64 edges
+2. `json()` - 64 edges
+3. `constructor()` - 64 edges
 4. `readDoc()` - 53 edges
 5. `fail()` - 52 edges
 6. `putDoc()` - 51 edges
@@ -275,9 +275,9 @@ Nodes (17): form, H, HERE, api(), db, HERE, put(), q() (+9 more)
 Cohesion: 0.01
 Nodes (41): _addPointer(), compose(), cross(), crossVectors(), decompose(), determinantAffine(), distanceTo(), distanceToSquared() (+33 more)
 
-### Community 10 - "socStep"
-Cohesion: 0.14
-Nodes (24): composio(), cxAccounts(), cxApi(), cxProxy(), cxProxyFull(), cxVideoFile(), inR2(), liLittle() (+16 more)
+### Community 10 - "stripeWebhook"
+Cohesion: 0.17
+Nodes (12): addReceipt(), addrText(), extendPaid(), hexOf(), money(), payBiz(), payerUid(), payJob() (+4 more)
 
 ### Community 11 - "Tools that run our 3 websites"
 Cohesion: 0.22
@@ -288,8 +288,8 @@ Cohesion: 0.33
 Nodes (5): Each morning, Morning journalist requests (Qwoted), Never, One-time setup (with Steve, on his PC), Where it runs
 
 ### Community 13 - "web-api.test.mjs"
-Cohesion: 0.07
-Nodes (30): openLocal(), AI_PEND, countVisit(), handleApi(), hashtags(), LI_UPLOAD_URL, logErr(), NET_DEFAULT (+22 more)
+Cohesion: 0.06
+Nodes (34): openLocal(), AI_PEND, anClean(), anCount(), anHit(), anPrivate(), countVisit(), handleApi() (+26 more)
 
 ### Community 14 - "rig.js"
 Cohesion: 0.08
@@ -336,8 +336,8 @@ Cohesion: 0.22
 Nodes (8): name, private, scripts, check, dev, render, share, type
 
 ### Community 26 - "listEvents"
-Cohesion: 0.24
-Nodes (11): archivePins(), clean(), cleanStory(), fromSkiddle(), fromTicketmaster(), getJson(), httpsOnly(), inUK() (+3 more)
+Cohesion: 0.36
+Nodes (8): clean(), fromSkiddle(), fromTicketmaster(), getJson(), httpsOnly(), inUK(), isoDay(), listEvents()
 
 ### Community 27 - "HyperFrames Composition Project"
 Cohesion: 0.25
@@ -760,8 +760,8 @@ Cohesion: 0.11
 Nodes (15): errs, HERE, hits, ideas, nav, pages, q, require (+7 more)
 
 ### Community 203 - "limit"
-Cohesion: 0.14
-Nodes (44): aiAccess(), aiLog(), aiSubmit(), autoDraw(), cleanName(), drawOne(), emailGate(), escHtml() (+36 more)
+Cohesion: 0.12
+Nodes (48): aiAccess(), aiAccessAdmin(), aiCodeFor(), aiLog(), aiPasses(), aiSecret(), aiSubmit(), autoDraw() (+40 more)
 
 ### Community 219 - "Magpye marketing: week-2026-12-06/posts.js + week-2026-12-06/queue.js"
 Cohesion: 0.21
@@ -817,11 +817,11 @@ Nodes (6): Message you can send (email, Facebook or Instagram DM, or say it in p
 
 ### Community 374 - "Magpye server: web-api.js (3)"
 Cohesion: 0.03
-Nodes (96): addReceipt(), addrText(), ageFrom(), AI_CATS, AI_TYPES, aiAccessAdmin(), aiCodeFor(), aiPasses() (+88 more)
+Nodes (100): ageFrom(), AI_CATS, AI_TYPES, allowed(), AN_KEEP_DAYS, AN_KINDS, AN_SITES, AUTO_KINDS (+92 more)
 
 ### Community 376 - "route"
-Cohesion: 0.12
-Nodes (50): addFreeDays(), aiDecide(), aiNum(), aiParas(), archiveArticles(), authStart(), camsList(), digestNow() (+42 more)
+Cohesion: 0.11
+Nodes (53): addFreeDays(), aiDecide(), aiNum(), aiParas(), archiveArticles(), archivePins(), authStart(), camsList() (+45 more)
 
 ### Community 377 - "Magpye marketing: REMIX.md"
 Cohesion: 0.50
@@ -936,7 +936,7 @@ Nodes (5): fitDesc(), fitTitle(), head(), ld(), page()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `w()` connect `s_` to `vr.bundle.js`, `Magpye site build: build.mjs + node:crypto`, `_onChangeCallback`, `TCCN website: check.mjs + node:http`?**
-  _High betweenness centrality (0.167) - this node is a cross-community bridge._
+  _High betweenness centrality (0.182) - this node is a cross-community bridge._
 - **Are the 14 inferred relationships involving `constructor()` (e.g. with `a()` and `bt()`) actually correct?**
   _`constructor()` has 14 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `PackageDescription` to the rest of the system?**
@@ -944,8 +944,8 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `ref_node_fs` be split into smaller, more focused modules?**
   _Cohesion score 0.14166666666666666 - nodes in this community are weakly interconnected._
 - **Why does `constructor()` connect `constructor` to `s_`, `applyMatrix4`, `updateProjectionMatrix`, `vr.bundle.js`, `copy`, `_e`, `TCCN website: lib.mjs + build.mjs`, `It`, `bt`, `_normalize`, `wt`, `Rt`, `update`, `toJSON`, `Zi`?**
-  _High betweenness centrality (0.056) - this node is a cross-community bridge._
+  _High betweenness centrality (0.040) - this node is a cross-community bridge._
 - **Should `Magpye marketing: week-2026-12-06/schedule.md` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
-- **Why does `wa()` connect `TCCN website: lib.mjs + build.mjs` to `constructor`?**
+- **Why does `s_()` connect `s_` to `ref_fs`, `vr.bundle.js`, `o_`, `It`, `wt`?**
   _High betweenness centrality (0.036) - this node is a cross-community bridge._

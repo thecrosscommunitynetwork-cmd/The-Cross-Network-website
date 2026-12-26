@@ -11,6 +11,7 @@
 // admin (owner or a staff member), owner (main admin). A "{self}" rule covers the signed-in person's own doc.
 
 const RULES = {
+  cams: ['admin', 'admin'], // live camera list: only staff read it as a document; paying members get it through /api/cams
   minv: ['admin', 'admin'], // staff invites: pending until the person accepts with the link we email them
   inbox: ['admin', 'admin'], 'inbox/{self}': ['interact', 'interact'],
   reviews: ['view', 'owner'], posts: ['view', 'owner'], jobs: ['view', 'admin'], places: ['view', 'admin'],
@@ -1541,11 +1542,11 @@ async function reelsList(env) {
     .map(r => ({ y: r.y, t: str(r.t || '', 120), b: r.b === 'tccn' ? 'tccn' : 'magpye', c: str(r.ch || '', 40), w: +r.at || 0 }));
   return json({ ok: true, list }, 200, { 'cache-control': 'public, max-age=300' });
 }
-// Live cameras layer (Steve, 25 Dec 2026): public YouTube live webcams, checked by marketing/cams.mjs and saved in content/cams.
+// Live cameras layer (Steve, 25 Dec 2026): public YouTube live webcams, checked by marketing/cams.mjs and saved in cams/list (staff-only, so it never goes out in the public sync).
 // paying members only (Steve, 25 Dec 2026: every map layer is for paid members)
 async function camsList(env, me) {
   if (!me || !(me.admin || await isPaidMember(env, me))) return json({ ok: false, paid: false, error: 'Live cameras are for paying members.' }, me ? 403 : 401);
-  const d = await readDoc(env, 'content/cams').catch(() => null);
+  const d = await readDoc(env, 'cams/list').catch(() => null);
   const list = ((d && d.list) || []).filter(c => c && c.live !== false && /^[A-Za-z0-9_-]{11}$/.test(c.y || '') && Number.isFinite(+c.lat) && Number.isFinite(+c.lng)
     && Math.abs(+c.lat) <= 90 && Math.abs(+c.lng) <= 180).slice(0, 500)
     .map(c => ({ y: c.y, n: str(c.n || '', 90), a: str(c.a || '', 60), ch: str(c.ch || '', 60), lat: Math.round(+c.lat * 1e5) / 1e5, lng: Math.round(+c.lng * 1e5) / 1e5 }));
