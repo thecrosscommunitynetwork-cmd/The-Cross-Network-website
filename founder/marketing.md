@@ -5,7 +5,7 @@ Written 26 Dec 2026 using the Founder skill methods (Offers lens, Monopoly lens,
 **What this is based on (checked):**
 - Our own price lists on thecrossnetwork.co.uk and themagpyemap.co.uk.
 - A Google check of 16 searches on 24 Dec 2026.
-- Our database numbers on 26 Dec: 24 accounts on The Magpye Map, and 2 enquiries through the TCCN "What do you need?" page.
+- Our database numbers on 26 Dec: 24 accounts on The Magpye Map, and 0 real enquiries through the TCCN "What do you need?" page (the 2 in the database are our own tests from 25 Dec).
 
 **What it is not:** a survey of real customers. The Founder skill can also run a "panel" of 100 AI-imagined buyers. I did not run it, because it's guesswork dressed up as research. The real test is in Step 6.
 
@@ -84,7 +84,7 @@ Not "things to do in Wigan": TripAdvisor and Visit Wigan own that. We're already
 | 5 | **Google Business Profile** for TCCN with real reviews from your first clients | Shows up on the map in "near me" searches | Free | Calls and direction requests |
 | Later | **Sellbird** once you get the Pi 5 (limited companies only) | Finds more businesses automatically | Free | Interested replies (daily report) |
 
-**Not doing yet:** paid ads. With 2 enquiries so far, we don't yet know what a customer is worth, so we can't set a safe ad budget. Revisit once 5 sales are done.
+**Not doing yet:** paid ads. With no real enquiries yet, we don't yet know what a customer is worth, so we can't set a safe ad budget. Revisit once 5 sales are done.
 
 ---
 
