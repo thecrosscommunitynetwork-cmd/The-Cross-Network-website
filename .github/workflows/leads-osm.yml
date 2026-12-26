@@ -1,0 +1,28 @@
+# Finds Wigan borough community groups and heritage places from OpenStreetMap, on GitHub's servers (for when the
+# Claude session can't reach Overpass). Triggered by a push of sidequest/marketing/leads/request.txt.
+# The result holds public contact details, so it is NOT committed (this repository is public): it is kept as a
+# private workflow download for one day, for the session to fetch. It never touches the website or its database.
+name: Local groups (OpenStreetMap)
+
+on:
+  push:
+    paths:
+      - 'sidequest/marketing/leads/request.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look up local groups and heritage places
+        run: python3 -I sidequest/marketing/leads/osm.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: leads
+          path: sidequest/marketing/leads/leads.json
+          retention-days: 1
