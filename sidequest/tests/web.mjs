@@ -49,6 +49,7 @@ try {
   log('signed-out-map', await p.isVisible('#v-map'));
   { // Reels (25 Dec 2026): a 🎥 tab on the map opens the posted videos; nothing loads from YouTube until play is tapped
     const g = await noAsk(await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage());
+    await g.route('**/api/discoveries', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, rows: [['tb1', 'Test Barrow', 53.54, -2.63, 'ancient', 'barrow']] }) }));
     await g.route('**/api/cams', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, list: [{ y: 'CCCCCCCCCCC', n: 'Wigan Pier test cam', a: 'Wigan', ch: 'Test Channel', lat: 53.5418, lng: -2.6378 }] }) }));
     await g.route('**/api/reels', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, list: [{ y: 'AAAAAAAAAAA', t: 'The Liver Birds', b: 'magpye', c: 'OMG Exploring', w: Date.now() }, { y: 'BBBBBBBBBBB', t: 'One network', b: 'tccn', c: '', w: 0 }] }) }));
     const yt = []; g.on('request', q => { if (/youtube/.test(q.url())) yt.push(q.url()); });
@@ -71,7 +72,8 @@ try {
     log('reels-tab-and-player', tab && cards === 2 && before === 0 && src.startsWith('https://www.youtube-nocookie.com/embed/AAAAAAAAAAA') && stopped, JSON.stringify([tab, cards, before, src.slice(0, 60), stopped]));
     { await g.evaluate(() => { location.hash = '#map'; }); await g.waitForTimeout(1200);
       const pins = await g.evaluate(() => document.querySelectorAll('.cam').length);
-      log('live-cameras-paid-only', pins === 0, 'guest sees ' + pins + ' camera pins'); }
+      const lyr = await g.evaluate(() => { document.getElementById('lyrBtn').click(); const q = k => { const i = document.querySelector('[data-layer="' + k + '"]'); return i ? { dis: i.disabled, grp: i.closest('section').querySelector('h4').textContent } : null; }; const r = { osm: q('osm'), cams: q('cams'), ancient: q('ancient'), ancT: ((document.querySelector('[data-layer="ancient"]') || {}).closest && document.querySelector('[data-layer="ancient"]').closest('label').title) || '' }; document.getElementById('lyrBtn').click(); return r; });
+      log('live-cameras-paid-only', pins === 0 && lyr.cams && lyr.cams.dis && lyr.osm && !lyr.osm.dis && /Free for everyone/.test(lyr.osm.grp) && lyr.ancient && lyr.ancient.dis && /Sign in free/.test(lyr.ancT || ''), 'guest sees ' + pins + ' camera pins; ' + JSON.stringify(lyr)); }
     await g.close(); }
   log('light-colours', await p.evaluate(() => document.documentElement.dataset.theme === 'light'));
   // a welcome screen, and a sign-in button at the top

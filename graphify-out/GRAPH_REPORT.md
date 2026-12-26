@@ -1,9 +1,9 @@
 # Graph Report - The-Cross-Network-website  (2026-12-26)
 
 ## Corpus Check
-- 256 files · ~435,602 words
+- 256 files · ~435,756 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 46 file(s) not represented in the graph (top: (none) 19, .woff2 4, .overpass 3)
+- Unclassified: 48 file(s) not represented in the graph (top: (none) 19, .done 4, .gz 4)
 
 ## Summary
 - 3068 nodes · 5303 edges · 195 communities (172 shown, 23 thin omitted)
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3db638e1`
+- Built from commit: `99d26564`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -207,8 +207,8 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `route()` - 84 edges
-2. `json()` - 64 edges
-3. `constructor()` - 64 edges
+2. `constructor()` - 64 edges
+3. `json()` - 64 edges
 4. `readDoc()` - 53 edges
 5. `fail()` - 52 edges
 6. `putDoc()` - 51 edges
@@ -931,16 +931,16 @@ Nodes (5): fitDesc(), fitTitle(), head(), ld(), page()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `w()` connect `s_` to `vr.bundle.js`, `Magpye site build: build.mjs + node:crypto`, `_onChangeCallback`, `TCCN website: check.mjs + node:http`?**
-  _High betweenness centrality (0.172) - this node is a cross-community bridge._
+  _High betweenness centrality (0.167) - this node is a cross-community bridge._
 - **Are the 14 inferred relationships involving `constructor()` (e.g. with `a()` and `bt()`) actually correct?**
   _`constructor()` has 14 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `PackageDescription` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ref_node_fs` be split into smaller, more focused modules?**
   _Cohesion score 0.14166666666666666 - nodes in this community are weakly interconnected._
-- **Why does `b_()` connect `b_` to `be`, `vr.bundle.js`, `It`, `update`, `Zi`, `ft`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+- **Why does `constructor()` connect `constructor` to `s_`, `applyMatrix4`, `updateProjectionMatrix`, `vr.bundle.js`, `dispatchEvent`, `_e`, `copy`, `TCCN website: lib.mjs + build.mjs`, `It`, `_normalize`, `Rt`, `toJSON`, `update`, `Zi`, `ft`?**
+  _High betweenness centrality (0.050) - this node is a cross-community bridge._
 - **Should `Magpye marketing: week-2026-12-06/schedule.md` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
-- **Why does `constructor()` connect `constructor` to `s_`, `applyMatrix4`, `updateProjectionMatrix`, `vr.bundle.js`, `dispatchEvent`, `_e`, `copy`, `TCCN website: lib.mjs + build.mjs`, `It`, `_normalize`, `Rt`, `toJSON`, `update`, `Zi`, `ft`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+- **Why does `wa()` connect `TCCN website: lib.mjs + build.mjs` to `constructor`?**
+  _High betweenness centrality (0.040) - this node is a cross-community bridge._
