@@ -1,0 +1,68 @@
+{
+ "_about": "OMG Exploring stock batch made 26 Dec 2026 (Steve: keep about 12 ready, 3 a day). Lines use only facts and legends from each place's page on themagpyemap.co.uk; legends are said as legends. Pictures are AI images (SD-Turbo) and voices are AI, labelled AI content.",
+ "style": "cinematic oil painting, dark moody winter atmosphere, dramatic low light, muted earthy colours, northern england, highly detailed, no text",
+ "stories": [
+  {
+   "id": "x61",
+   "page": "crank-hill",
+   "voice": 9,
+   "tags": "folk",
+   "headline": "The Crank Caverns",
+   "endQ": "Have you heard the stories of the Crank Caverns?",
+   "hook": "Did you know?",
+   "scenes": [
+    {
+     "p": "a small hilltop hamlet of stone cottages far away on a ridge, wide views over flat green countryside, winter dusk",
+     "line": "Between Billinge and Rainford sits Crank, a hilltop hamlet with wide views over south-west Lancashire."
+    },
+    {
+     "p": "an overgrown old sandstone quarry face with ivy and bare trees, cold mist",
+     "line": "The hill is dotted with old sandstone quarries."
+    },
+    {
+     "p": "a dark sandstone cave entrance in a hillside half hidden by brambles, a rusty fence in front, gloomy light",
+     "line": "Nearby are underground sandstone workings known as the Crank Caverns. They're on private land and dangerous to enter."
+    },
+    {
+     "p": "faint ghostly glowing lights drifting in a dark sandstone tunnel, no people",
+     "line": "Local stories tell of a ghostly figure and strange lights deep inside."
+    },
+    {
+     "p": "a long dark tunnel disappearing into blackness under a hill, eerie glow far away",
+     "line": "Some say tunnels run for miles under the hill. For years they've drawn ghost hunters."
+    }
+   ]
+  },
+  {
+   "id": "x62",
+   "page": "dinas-emrys",
+   "voice": 5,
+   "tags": "folk",
+   "headline": "Merlin and the two dragons",
+   "endQ": "Did you know where the red dragon of Wales comes from?",
+   "hook": "Did you know?",
+   "scenes": [
+    {
+     "p": "a steep wooded hill rising above a valley in snowdonia, mountains behind, misty winter morning",
+     "line": "Near Beddgelert in Wales rises Dinas Emrys, a wooded hill with the remains of an early medieval fort."
+    },
+    {
+     "p": "crumbling ancient stone walls on a wooded hilltop, stones falling, stormy sky",
+     "line": "Legend says King Vortigern tried to build a fortress here, but its walls kept falling down."
+    },
+    {
+     "p": "a young boy in a hooded cloak seen from behind on a misty hilltop, ancient ruins around him",
+     "line": "A boy called Merlin revealed why."
+    },
+    {
+     "p": "a dark pool deep beneath a hill with a red dragon and a white dragon fighting in the water, fantasy painting",
+     "line": "Two dragons, one red and one white, were fighting in a pool beneath the hill."
+    },
+    {
+     "p": "a fierce red dragon rising victorious over misty welsh mountains at sunrise",
+     "line": "The red dragon won, and it became the symbol of Wales."
+    }
+   ]
+  }
+ ]
+}
