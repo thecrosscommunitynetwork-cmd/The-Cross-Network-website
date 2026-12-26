@@ -28,3 +28,4 @@ sidequest/graphify-out/
 /cams-open.png
 /sidequest/marketing/leads/leads.json
 /founder/leads/
+__pycache__/

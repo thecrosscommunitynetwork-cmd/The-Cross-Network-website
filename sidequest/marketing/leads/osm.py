@@ -1,8 +1,8 @@
 """Finds Wigan borough community groups and heritage places that publish their own contact details on
 OpenStreetMap (museums, community and arts centres, places of worship, charities, clubs, sports centres,
 historic places). Run on GitHub's servers by .github/workflows/leads-osm.yml when the Claude session can't
-reach Overpass. Writes leads.json, which the workflow hands back as a private download kept for one day:
-it is never saved into git, because this repository is public. Only reads public map data."""
+reach Overpass. Writes leads.json, which the workflow locks with pub.pem before saving
+(only the locked copy goes into git, because this repository is public). Only reads public map data."""
 import json
 import os
 import time

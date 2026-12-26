@@ -1,7 +1,8 @@
 # Finds Wigan borough community groups and heritage places from OpenStreetMap, on GitHub's servers (for when the
 # Claude session can't reach Overpass). Triggered by a push of sidequest/marketing/leads/request.txt.
-# The result holds public contact details, so it is NOT committed (this repository is public): it is kept as a
-# private workflow download for one day, for the session to fetch. It never touches the website or its database.
+# The result holds contact details, so it is never committed as plain text (this repository is public): it is
+# locked with pub.pem (the matching key stays only in the Claude session) and only the locked file is saved.
+# It never touches the website or its database.
 name: Local groups (OpenStreetMap)
 
 on:
@@ -11,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   find:
@@ -19,10 +20,20 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Look up local groups and heritage places
         run: python3 -I sidequest/marketing/leads/osm.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: leads
-          path: sidequest/marketing/leads/leads.json
-          retention-days: 1
+      - name: Lock the result and save only the locked copy
+        run: |
+          cd sidequest/marketing/leads
+          openssl rand -out k.bin 32
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in leads.json -out leads.json.enc -pass file:k.bin
+          openssl pkeyutl -encrypt -pubin -inkey pub.pem -pkeyopt rsa_padding_mode:oaep -in k.bin -out leads.key.enc
+          rm -f k.bin leads.json
+          git config user.name "magpye-finder"
+          git config user.email "actions@users.noreply.github.com"
+          git add leads.json.enc leads.key.enc
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: locked list of local groups (OpenStreetMap)"
+          for i in 1 2 3 4; do git pull --rebase --no-edit && git push && break; sleep $((i * 5)); done
