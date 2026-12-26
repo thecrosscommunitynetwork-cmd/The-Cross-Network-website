@@ -1662,9 +1662,9 @@
     "semantic_hash": ""
   },
   "tccn/site/pages-services.mjs": {
-    "mtime": 1798201377.6800551,
-    "seen": 1798205692.2300885,
-    "ast_hash": "ca51412cfff2f5ff02378e78674aff57",
+    "mtime": 1798259018.6069102,
+    "seen": 1798259134.642539,
+    "ast_hash": "3bec8143c375029658caac26aaf7e900",
     "semantic_hash": ""
   },
   "tccn/site/serve.mjs": {
@@ -3564,9 +3564,9 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1798254152.3843932,
-    "seen": 1798256368.5995333,
-    "ast_hash": "d36e8a7dffb65c556cfe620c212acbbc",
+    "mtime": 1798258521.731257,
+    "seen": 1798259134.6427467,
+    "ast_hash": "ff72b9d978133c98b9bc7b926eef1b76",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
@@ -6114,9 +6114,27 @@
     "semantic_hash": ""
   },
   "founder/marketing.md": {
-    "mtime": 1798258256.6117613,
-    "seen": 1798258264.6719232,
-    "ast_hash": "a2eeb3d02016b6fe1247139268f8a409",
+    "mtime": 1798258620.0763092,
+    "seen": 1798259134.6428587,
+    "ast_hash": "466f7c4282808490f1aedc2b5cc38dd9",
+    "semantic_hash": ""
+  },
+  ".github/workflows/leads-osm.yml": {
+    "mtime": 1798258772.6225786,
+    "seen": 1798259134.6372108,
+    "ast_hash": "b6ed8e066b136c2dddf68b3de67332a3",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/leads/osm.py": {
+    "mtime": 1798258772.6235611,
+    "seen": 1798259134.6385548,
+    "ast_hash": "993137935fd7b9cbc990119a556786b9",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/leads/request.txt": {
+    "mtime": 1798258772.6263103,
+    "seen": 1798259134.6439612,
+    "ast_hash": "59a80ffa82a049782b95de70970a2e37",
     "semantic_hash": ""
   },
   "package-lock.json": {
