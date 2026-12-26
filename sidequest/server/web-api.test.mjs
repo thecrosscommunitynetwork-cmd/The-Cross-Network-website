@@ -1778,9 +1778,13 @@ test('map messages: a new "Message us" message is emailed to the team as a prior
   assert.match(sent[0].subject, /^🔴 PRIORITY: New message from The Magpye Map: Book a drone operator/);
   assert.ok(JSON.stringify(sent[0].to).includes('info@thecrossnetwork.co.uk') && sent[0].text.includes('Can you film our fun day?'));
   assert.equal(sent[0].headers.Importance, 'high'); assert.equal(sent[0].reply_to, 'jo@example.org');
+  // a line break in the title can't reach the subject line
+  const b2 = mail.length;
+  assert.equal((await call('PUT', '/api/doc', { cookie: jo, body: { p: 'flags/' + uid, d: { items: [msg, { ...msg, k: 'c2', title: 'Hi\r\nBcc: x@evil.example' }] } } })).status, 200);
+  assert.ok(!/[\r\n]/.test(mail[b2].subject));
   // saving again (or adding a non-message report) doesn't email again
   const n = mail.length;
-  assert.equal((await call('PUT', '/api/doc', { cookie: jo, body: { p: 'flags/' + uid, d: { items: [msg, { k: 'p1', type: 'photo', t: Date.now() }] } } })).status, 200);
+  assert.equal((await call('PUT', '/api/doc', { cookie: jo, body: { p: 'flags/' + uid, d: { items: [msg, { ...msg, k: 'c2' }, { k: 'p1', type: 'photo', t: Date.now() }] } } })).status, 200);
   assert.equal(mail.length, n);
 });
 

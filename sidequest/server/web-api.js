@@ -669,7 +669,7 @@ export async function contactMail(env, me, before, after) {
     const email = str(x.email, 200), lines = ['New message from The Magpye Map.', '', 'About: ' + (str(x.title, 80) || str(x.topic, 40) || 'Message'),
       'Name: ' + (str(x.name, 80) || 'not given'), 'Email: ' + (email || 'not given'), x.shot ? 'Screenshot: attached in the admin panel' : '', '', 'Message:', str(x.note, 4000) || '(none)', '',
       'Reply from the admin panel: https://themagpyemap.co.uk/map#review'].filter((l, i) => l || i !== 5);
-    if (await sendFrom(env, tccnFrom(env), env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk', '🔴 PRIORITY: New message from The Magpye Map: ' + (str(x.title, 80) || 'Message'),
+    if (await sendFrom(env, tccnFrom(env), env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk', '🔴 PRIORITY: New message from The Magpye Map: ' + (str(x.title, 80).replace(/[\r\n]+/g, ' ') || 'Message'),
       lines.join('\n'), null, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : undefined, true)) sent++;
   }
   return sent;
