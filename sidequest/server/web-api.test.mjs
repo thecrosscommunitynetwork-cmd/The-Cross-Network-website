@@ -1723,7 +1723,9 @@ test('TCCN enquiries: thank-you and team emails, opt-in follow-ups on day 2 and 
   assert.equal(ok.status, 200);
   const sent = mail.slice(before);
   assert.equal(sent.length, 2);
-  const thanks = sent.find(m => JSON.stringify(m.to).includes('jo@example.org')), team = sent.find(m => m.subject.startsWith('New TCCN enquiry'));
+  const thanks = sent.find(m => JSON.stringify(m.to).includes('jo@example.org')), team = sent.find(m => m.subject.includes('New TCCN enquiry'));
+  // the team's copy is a priority email (Steve, 26 Dec 2026); the customer's thank-you is not
+  assert.match(team.subject, /^🔴 PRIORITY/); assert.equal(team.headers && team.headers.Importance, 'high'); assert.ok(!thanks.headers);
   assert.match(thanks.text, /You asked about: A website, Drone and aerial work\./);
   assert.match(thanks.text, /api\/tccn\/lead\/stop\?i=l[a-z0-9]+&k=/);
   assert.ok(JSON.stringify(team.to).includes('info@thecrossnetwork.co.uk') && team.text.includes('Need a site for my cafe'));
@@ -1761,6 +1763,25 @@ test('TCCN enquiries: thank-you and team emails, opt-in follow-ups on day 2 and 
   // one email can't flood the box
   await send({ ...good, email: 'lots@example.org' }); await send({ ...good, email: 'lots@example.org' }); await send({ ...good, email: 'lots@example.org' });
   assert.equal((await send({ ...good, email: 'lots@example.org' })).status, 429);
+});
+
+test('map messages: a new "Message us" message is emailed to the team as a priority email, only once', async () => {
+  const { mail, call, signIn } = setup();
+  const jo = await signIn('jo@example.org'), me = (await call('GET', '/api/me', { cookie: jo })).j;
+  const uid = me.uid || me.id || (me.user && (me.user.uid || me.user.id));
+  assert.ok(uid, 'signed-in id');
+  const msg = { k: 'c1', type: 'contact', topic: 'drone', title: 'Book a drone operator', name: 'Jo', email: 'jo@example.org', note: 'Can you film our fun day?', t: Date.now() };
+  const before = mail.length;
+  assert.equal((await call('PUT', '/api/doc', { cookie: jo, body: { p: 'flags/' + uid, d: { items: [msg] } } })).status, 200);
+  const sent = mail.slice(before);
+  assert.equal(sent.length, 1);
+  assert.match(sent[0].subject, /^🔴 PRIORITY: New message from The Magpye Map: Book a drone operator/);
+  assert.ok(JSON.stringify(sent[0].to).includes('info@thecrossnetwork.co.uk') && sent[0].text.includes('Can you film our fun day?'));
+  assert.equal(sent[0].headers.Importance, 'high'); assert.equal(sent[0].reply_to, 'jo@example.org');
+  // saving again (or adding a non-message report) doesn't email again
+  const n = mail.length;
+  assert.equal((await call('PUT', '/api/doc', { cookie: jo, body: { p: 'flags/' + uid, d: { items: [msg, { k: 'p1', type: 'photo', t: Date.now() }] } } })).status, 200);
+  assert.equal(mail.length, n);
 });
 
 test('The Magpye Map Facebook page gets only posts ticked for it, and nothing else', async () => {

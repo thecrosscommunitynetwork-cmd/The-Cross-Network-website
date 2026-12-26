@@ -651,7 +651,28 @@ async function writeDoc(env, me, body, del) {
   const data = del ? null : JSON.stringify(body.d ?? null);
   if (data && data.length > MAX_DOC) return fail(413, 'That\'s too big to save.');
   if (data && !me.admin) { const bad = await safetyGate(env, me, path.split('/')[0], scanDoc(body.d), data.replace(/data:[^"]{60,}/g, '[photo]')); if (bad) return bad; }
-  return json({ ok: true, t: await putDoc(env, path, data, del, me.id) });
+  const before = !del && /^flags\/[^/]+$/.test(path) ? await readDoc(env, path) : null;
+  const t = await putDoc(env, path, data, del, me.id);
+  if (!del && /^flags\/[^/]+$/.test(path)) await contactMail(env, me, before, body.d).catch(e => logErr(env, 'contact-mail', e && e.message));
+  return json({ ok: true, t });
+}
+
+// A message sent from the map's "Message us" form is saved in flags/<uid> (type 'contact'). Steve (26 Dec 2026): every
+// enquiry shows in the admin panel and also arrives in the inbox as a priority email. Only new messages are emailed,
+// at most 3 per save and 10 an hour per account, so an edit or a busy sender can't flood the inbox.
+export async function contactMail(env, me, before, after) {
+  const old = new Set(((before && before.items) || []).map(x => x && x.k));
+  const fresh = ((after && Array.isArray(after.items) && after.items) || []).filter(x => x && x.type === 'contact' && x.k && !old.has(x.k)).slice(0, 3);
+  let sent = 0;
+  for (const x of fresh) {
+    if (!await limit(env.DB, 'cmail:' + me.id, 10, 3600e3)) break;
+    const email = str(x.email, 200), lines = ['New message from The Magpye Map.', '', 'About: ' + (str(x.title, 80) || str(x.topic, 40) || 'Message'),
+      'Name: ' + (str(x.name, 80) || 'not given'), 'Email: ' + (email || 'not given'), x.shot ? 'Screenshot: attached in the admin panel' : '', '', 'Message:', str(x.note, 4000) || '(none)', '',
+      'Reply from the admin panel: https://themagpyemap.co.uk/map#review'].filter((l, i) => l || i !== 5);
+    if (await sendFrom(env, tccnFrom(env), env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk', '🔴 PRIORITY: New message from The Magpye Map: ' + (str(x.title, 80) || 'Message'),
+      lines.join('\n'), null, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : undefined, true)) sent++;
+  }
+  return sent;
 }
 
 async function upload(req, env, me) {
@@ -1161,10 +1182,12 @@ async function feedbackAsk(env, me, body) {
   const ok = await sendFrom(env, tccnFrom(env), job.email, 'How did we do? Your ' + (job.item || 'order').toLowerCase() + ' from The Cross Community Network', text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk');
   return ok ? json({ ok: true, asked: Date.now() }) : fail(502, 'The email couldn\'t be sent. Please try again.');
 }
-async function sendFrom(env, from, to, subject, text, html, replyTo) {
+// prio: marks the email as high importance in the inbox (Steve, 26 Dec 2026: every enquiry arrives as a priority email)
+const PRIO_HEADERS = { 'X-Priority': '1 (Highest)', 'X-MSMail-Priority': 'High', Importance: 'high' };
+async function sendFrom(env, from, to, subject, text, html, replyTo, prio) {
   const key = String(env.RESEND_API_KEY || '').replace(/[\s"'​-‍﻿]/g, '');
   if (!key) return false;
-  try { const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + key, 'content-type': 'application/json' }, body: JSON.stringify({ from, to: [to], subject, text, html, reply_to: replyTo }) }); if (!r.ok) await logErr(env, 'feedback-mail ' + r.status, ''); return r.ok; }
+  try { const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + key, 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ from, to: [to], subject, text, html, reply_to: replyTo }, prio ? { headers: PRIO_HEADERS } : {})) }); if (!r.ok) await logErr(env, 'feedback-mail ' + r.status, ''); return r.ok; }
   catch (e) { await logErr(env, 'feedback-mail', e && e.message); return false; }
 }
 function escHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
@@ -2018,8 +2041,8 @@ async function tccnLead(req, env, cors) {
   const html = '<p>Hello ' + escHtml(first) + ',</p><p>Thank you for getting in touch with The Cross Network. You asked about: <b>' + escHtml(names) + '</b>.</p><p>One of the team will reply to this email address soon. You can also just reply to this email.</p><p>While you wait, here’s more about each:</p><ul>' +
     needs.map(k => '<li><a href="' + LEAD_NEEDS[k][1] + '">' + escHtml(LEAD_NEEDS[k][0]) + '</a></li>').join('') + '</ul>' + (follow ? '<p style="color:#666">You asked for two short follow-up emails. <a href="' + stop + '">Stop them</a> any time.</p>' : '') + '<p>The Cross Community Network CIC, Wigan</p>';
   const ok = await sendFrom(env, tccnFrom(env), email, 'Thanks for getting in touch with The Cross Network', text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk');
-  await sendFrom(env, tccnFrom(env), env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk', 'New TCCN enquiry: ' + names, ['New enquiry from the "What do you need?" page.', '', 'Name: ' + first, 'Email: ' + email, 'Phone: ' + (phone || 'not given'),
-    'Needs: ' + names, 'When: ' + (LEAD_WHEN[when] || 'not given'), 'Came from: ' + (str(b.src, 60) || 'not known'), 'Follow-up emails: ' + (follow ? 'yes' : 'no'), '', 'Message:', msg || '(none)', '', 'See all enquiries in the admin panel: https://themagpyemap.co.uk/map#admin'].join('\n'), null, email);
+  await sendFrom(env, tccnFrom(env), env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk', '🔴 PRIORITY: New TCCN enquiry: ' + names, ['New enquiry from the "What do you need?" page.', '', 'Name: ' + first, 'Email: ' + email, 'Phone: ' + (phone || 'not given'),
+    'Needs: ' + names, 'When: ' + (LEAD_WHEN[when] || 'not given'), 'Came from: ' + (str(b.src, 60) || 'not known'), 'Follow-up emails: ' + (follow ? 'yes' : 'no'), '', 'Message:', msg || '(none)', '', 'See all enquiries in the admin panel: https://themagpyemap.co.uk/map#admin'].join('\n'), null, email, true);
   return out({ ok: true, mailed: ok }, 200);
 }
 const LEAD_MAILS = [
