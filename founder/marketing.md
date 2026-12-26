@@ -61,7 +61,7 @@ Not "things to do in Wigan": TripAdvisor and Visit Wigan own that. We're already
 | "What if I don't like it?" | We change the design until you're happy before it goes live, and you only pay the second half then |
 | "Can I trust a small firm?" | We're a CIC, profits go back into community projects, and you see the site before paying the rest |
 
-**Honest urgency:** you can only take on a few builds a month. Saying "We take 4 new website clients a month" is true, and it's real scarcity, not a fake countdown.
+**Honest urgency:** Steve's answer (26 Dec): **4 to 6 new website clients a month** for now. Saying "We take a small number of new clients each month" is true, and it's real scarcity, not a fake countdown. After the first sale, Steve plans to buy a second PC so Carina can build too, which will raise capacity. Update this number then.
 
 ⚠️ **Your decision before we use it:** the drone shot and the "change it until you're happy" promise cost your time. Only offer them if they suit you. I won't put them on the site until you say yes.
 
@@ -141,5 +141,5 @@ Not "things to do in Wigan": TripAdvisor and Visit Wigan own that. We're already
 ## 8. What I need from you
 
 1. Yes, no, or changes to the "Get Found in Wigan" offer (Step 3), especially the drone shot and the "change it until you're happy" promise.
-2. How many new website clients a month you can comfortably take (I suggested 4).
+2. ~~How many clients a month?~~ Answered: 4 to 6 a month; more once Carina has her own PC after the first sale.
 3. Okay to start building the list of 40 community groups and heritage places?
