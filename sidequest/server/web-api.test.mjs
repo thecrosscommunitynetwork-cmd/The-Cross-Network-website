@@ -2177,7 +2177,7 @@ test('email list: confirm by email, unsubscribe link, robots and bad lists refus
   assert.equal(allowed('nl/x', 'read', { id: 'a1', admin: true }), true);
 });
 
-test('cams: anyone can list live cameras; ended or bad ones are left out, and members cannot change the list', async () => {
+test('cams: paying members can list live cameras; ended or bad ones are left out, and members cannot change the list', async () => {
   const { env, call, signIn } = setup();
   await env.DB.prepare('INSERT INTO docs(path,coll,data,t,del,by_user) VALUES (?1,?2,?3,?4,0,?5)').bind('content/cams', 'content', JSON.stringify({ checked: 5, list: [
     { y: 'AAAAAAAAAAA', n: 'Ramsbottom station', a: 'Bury', ch: 'Railcam', lat: 53.647, lng: -2.316, src: 'osm', live: true },
@@ -2185,13 +2185,16 @@ test('cams: anyone can list live cameras; ended or bad ones are left out, and me
     { y: 'x"><b>', n: 'Bad id', lat: 53.6, lng: -2.3 },
     { y: 'CCCCCCCCCCC', n: 'No place', lat: 'x', lng: -2.3 },
   ] }), Date.now(), 'cams').run();
-  const r = await call('GET', '/api/cams');
+  assert.equal((await call('GET', '/api/cams')).status, 401, 'signed-out visitors get nothing');
+  const m = await signIn('member@example.org');
+  assert.equal((await call('GET', '/api/cams', { cookie: m })).status, 403, 'free accounts get nothing');
+  const boss = await signIn('boss@example.org');
+  const r = await call('GET', '/api/cams', { cookie: boss });
   assert.equal(r.status, 200);
   assert.deepEqual(r.j.list, [{ y: 'AAAAAAAAAAA', n: 'Ramsbottom station', a: 'Bury', ch: 'Railcam', lat: 53.647, lng: -2.316 }]);
-  const m = await signIn('member@example.org');
   const w = await call('PUT', '/api/doc', { cookie: m, body: { path: 'content/cams', data: { list: [] } } });
   assert.ok(w.status >= 400, 'members cannot overwrite the camera list');
-  assert.equal((await call('GET', '/api/cams')).j.list.length, 1);
+  assert.equal((await call('GET', '/api/cams', { cookie: boss })).j.list.length, 1);
 });
 test('reels: anyone can list videos that went out to YouTube, newest first, and nothing else from the post', async () => {
   const { env, call } = setup();

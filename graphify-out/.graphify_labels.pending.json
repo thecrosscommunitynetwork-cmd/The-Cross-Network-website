@@ -5,7 +5,7 @@
   "5": "import.mjs",
   "8": "ref_node_path",
   "9": "vr.bundle.js",
-  "10": "socStep",
+  "10": "stripeWebhook",
   "11": "Tools that run our 3 websites",
   "12": "Morning journalist requests (Qwoted)",
   "13": "web-api.test.mjs",

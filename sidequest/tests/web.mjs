@@ -70,15 +70,8 @@ try {
     const stopped = await g.evaluate(() => !document.querySelector('#reelsBox iframe'));
     log('reels-tab-and-player', tab && cards === 2 && before === 0 && src.startsWith('https://www.youtube-nocookie.com/embed/AAAAAAAAAAA') && stopped, JSON.stringify([tab, cards, before, src.slice(0, 60), stopped]));
     { await g.evaluate(() => { location.hash = '#map'; }); await g.waitForTimeout(1200);
-      // a real tap at the pin's spot (not element.click), so a pin the map can't receive taps on fails here
-      const box = await g.evaluate(() => { document.querySelectorAll('#welcome,#gpsAsk').forEach(x => x.remove()); const b = document.querySelector('.cam[data-cam="0"]'); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, top: document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === b || b.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)) }; });
-      if (box) await g.mouse.click(box.x, box.y);
-      const pin = box && box.top;
-      await g.waitForTimeout(400);
-      const sheet = await g.evaluate(() => { const s = document.getElementById('camSheet'); const f = s && s.querySelector('iframe'); return s ? { t: s.querySelector('h3').textContent, src: f && f.src, credit: /Test Channel/.test(s.textContent), open: (s.querySelector('#camOpen') || {}).href } : null; });
-      await g.keyboard.press('Escape'); await g.waitForTimeout(200);
-      const closed = await g.evaluate(() => !document.getElementById('camSheet'));
-      log('live-cameras-layer', pin === true && sheet && sheet.t === 'Wigan Pier test cam' && /youtube-nocookie\.com\/embed\/CCCCCCCCCCC/.test(sheet.src || '') && sheet.credit && sheet.open === 'https://www.youtube.com/watch?v=CCCCCCCCCCC' && closed, JSON.stringify({ pin, sheet, closed })); }
+      const pins = await g.evaluate(() => document.querySelectorAll('.cam').length);
+      log('live-cameras-paid-only', pins === 0, 'guest sees ' + pins + ' camera pins'); }
     await g.close(); }
   log('light-colours', await p.evaluate(() => document.documentElement.dataset.theme === 'light'));
   // a welcome screen, and a sign-in button at the top
@@ -578,6 +571,22 @@ try {
         await a.click('#rxpGo'); await a.waitForTimeout(3000);
         const made = await a.evaluate(async () => (await (await fetch('/api/sync?since=0')).json()).docs.filter(x => x.p.startsWith('spost/') && x.d.from === 'remix').map(x => x.d));
         log('tagline-remix-schedules-post', picked === 1 && made.length === 1 && made[0].ok === true && made[0].images.length === 1 && /Do you remember your street/.test(made[0].ig) && /Scheduled for.*with Maggie in the picture/.test(await a.textContent('#rxList')), JSON.stringify(made.map(x => [x.week, x.images.length, x.title])));
+    { // a close grid of identical test cameras over Wigan, so one is on screen in the admin's local map view
+      const grid = []; for (let la = 53.45; la <= 53.62; la += 0.01) for (let lo = -2.75; lo <= -2.5; lo += 0.01) grid.push({ y: 'CCCCCCCCCCC', n: 'Wigan Pier test cam', a: 'Wigan', ch: 'Test Channel', lat: la, lng: lo });
+      // saved through the real server (the page's service worker answers /api/ calls, so a browser mock wouldn't be used here)
+      const saved = await a.evaluate(async list => (await fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p: 'content/cams', d: { list, checked: Date.now() } }) })).status, grid);
+      await a.evaluate(() => fetch('/api/cams', { cache: 'reload' })); // the browser keeps the list for 10 minutes
+      await a.route('https://www.youtube-nocookie.com/**', r => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>video</title>' })); // no outside network in tests
+      await a.goto(BASE + '/?cams=1#map'); await a.waitForTimeout(2500); // a real reload, so the new list is fetched
+      // a real tap at the pin's spot (not element.click), so a pin the map can't receive taps on fails here
+      const box = await a.evaluate(() => { document.querySelectorAll('#welcome,#gpsAsk').forEach(x => x.remove()); const b = [...document.querySelectorAll('.cam')].find(x => { const r = x.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return r.top > 0 && r.bottom < innerHeight && t && x.contains(t); }); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, top: document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === b || b.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)) }; });
+      if (box) await a.mouse.click(box.x, box.y);
+      const pin = box && box.top;
+      await a.waitForTimeout(400);
+      const sheet = await a.evaluate(() => { const s = document.getElementById('camSheet'); const f = s && s.querySelector('iframe'); return s ? { t: s.querySelector('h3').textContent, src: f && f.src, credit: /Test Channel/.test(s.textContent), open: (s.querySelector('#camOpen') || {}).href } : null; });
+      await a.keyboard.press('Escape'); await a.waitForTimeout(200);
+      const closed = await a.evaluate(() => !document.getElementById('camSheet'));
+      log('live-cameras-layer', pin === true && sheet && sheet.t === 'Wigan Pier test cam' && /youtube-nocookie\.com\/embed\/CCCCCCCCCCC/.test(sheet.src || '') && sheet.credit && sheet.open === 'https://www.youtube.com/watch?v=CCCCCCCCCCC' && closed, JSON.stringify({ saved, pin, sheet, closed })); }
       }
       {
         // Muse sends an entry with its key; staff see it on the Review page and approve it onto the map
