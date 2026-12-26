@@ -53,10 +53,10 @@ try {
     const q = await noAsk(await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage());
     await q.goto(BASE + '/#map'); await q.waitForSelector('#welcome');
     const first = await q.locator('#welcome .acts > *').allInnerTexts(), fits = await q.evaluate(() => { const r = document.querySelector('#welcome>div').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.right <= innerWidth; });
-    if (process.env.SHOT) await q.screenshot({ path: process.env.SHOT + '-welcome.png' });
+    if (process.env.SOC_SHOT) await q.screenshot({ path: process.env.SOC_SHOT + '-welcome.png' });
     await q.click('[data-wl=go]'); await q.waitForSelector('#wSignIn'); const form = await q.locator('#wSignIn .socb').count();
-    if (process.env.SHOT) await q.screenshot({ path: process.env.SHOT + '-form.png' });
-    log('social-sign-in-buttons', none === 0 && first.join('|') === "Get started, it's free|Continue with Google|Continue with Facebook|Have a look around first" && fits && form === 2, JSON.stringify([none, first, fits, form]));
+    if (process.env.SOC_SHOT) await q.screenshot({ path: process.env.SOC_SHOT + '-form.png' });
+    log('social-sign-in-buttons', none === 0 && first.join('|') === "Get started, it's free|Continue with Google|Continue with Facebook" && fits && form === 2, JSON.stringify([none, first, fits, form]));
     for (const k of ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'FACEBOOK_APP_ID', 'FACEBOOK_APP_SECRET']) delete env[k];
     await q.context().close(); }
   { // Reels (25 Dec 2026): a 🎥 tab on the map opens the posted videos; nothing loads from YouTube until play is tapped
@@ -91,7 +91,7 @@ try {
   // a welcome screen, and a sign-in button at the top
   log('welcome-shown', await p.isVisible('#welcome'));
   log('sign-in-button-top', await p.isVisible('header #signBtn'));
-  await p.click('[data-wl=look]'); await wait(200);
+  log('welcome-no-look-around-button', !(await p.locator('#welcome').innerText()).includes('look around')); await p.mouse.click(5, 5); await wait(200);
   log('welcome-closes', !(await p.isVisible('#welcome')));
   // one free look, then we ask them to sign in
   await p.evaluate(() => peek('pier')); await wait(200);
@@ -769,7 +769,7 @@ try {
   { // a brand-new visitor is asked for location once; "Drop a pin" lets them tap the map, but a pin can't collect points
     const g = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage(); g.on('pageerror', e => errs.push('gps: ' + e.message));
     await g.goto(BASE + '/'); await g.waitForTimeout(1500);
-    const lk = await g.$('text=Have a look around first'); if (lk) { await lk.click(); await g.waitForTimeout(1200); }
+    if (await g.$('#welcome')) { await g.keyboard.press('Escape'); await g.waitForTimeout(1200); }
     const card = await g.$('#gpsAsk'), hasAllow = !!(await g.$('#gpsYes'));
     if (card) { await g.click('#gpsPin'); await g.waitForTimeout(400); }
     const placing = await g.evaluate(() => document.getElementById('status').textContent);

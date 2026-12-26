@@ -2520,7 +2520,7 @@ function closeWelcome(){const w=$('welcome');if(w){w.remove();try{sessionStorage
 function showWelcome(){if($('gpsAsk'))$('gpsAsk').remove();if($('welcome'))return;const w=document.createElement('div');w.className='welcome';w.id='welcome';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','wlT');
   w.innerHTML='<div>'+document.querySelector('#homeLink svg').outerHTML.replace('width="28" height="28"','width="56" height="56"')+'<h2 id="wlT">Welcome to The Magpye Map</h2><p>Your guide to hidden gems, heritage and local stories across Wigan.</p>'+
   '<ul><li>Find places to explore near you</li><li>Collect points and swap them for rewards</li><li>Enter photo competitions and share memories</li></ul>'+
-  '<div class="acts"><button class="btn" type="button" data-wl="go">Get started, it\'s free</button>'+(WEB&&WEB.social?WEB.social():'')+'<button class="btn ghost" type="button" data-wl="look">Have a look around first</button></div>'+
+  '<div class="acts"><button class="btn" type="button" data-wl="go">Get started, it\'s free</button>'+(WEB&&WEB.social?WEB.social():'')+'</div>'+
   '<p class="note">The Magpye Map is a brand of The Cross Community Network CIC.</p></div>';
   document.body.appendChild(w);w.querySelector('[data-wl=go]').focus();
   w.addEventListener('click',e=>{const k=e.target.closest('[data-wl]');if(!k&&e.target!==w)return;closeWelcome();if(k&&k.dataset.wl==='go')openSignIn();else if((location.hash.slice(1)||'map')==='map')toast('Tap any place on the map to take a look.')});
