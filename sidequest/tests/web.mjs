@@ -91,17 +91,21 @@ try {
   // a welcome screen, and a sign-in button at the top
   log('welcome-shown', await p.isVisible('#welcome'));
   log('sign-in-button-top', await p.isVisible('header #signBtn'));
-  log('welcome-no-look-around-button', !(await p.locator('#welcome').innerText()).includes('look around')); await p.mouse.click(5, 5); await wait(200);
-  log('welcome-closes', !(await p.isVisible('#welcome')));
-  // one free look, then we ask them to sign in
-  await p.evaluate(() => peek('pier')); await wait(200);
-  log('signed-out-free-place', (await p.textContent('#peek')).includes('Wigan Pier'));
-  const other = await p.evaluate(() => [...document.querySelectorAll('#pins [data-place]')].map(e => e.dataset.place).find(id => id !== 'pier'));
-  await p.evaluate(id => peek(id), other); await wait(500);
-  log('second-look-asks-sign-in', (await p.url()).endsWith('#me') && await p.isVisible('#wSignIn'), await p.url());
-  // the welcome screen isn't shown again in the same visit; the logo reloads to the map
+  log('welcome-no-look-around-button', !(await p.locator('#welcome').innerText()).includes('look around')); await p.mouse.click(5, 5); await p.keyboard.press('Escape'); await wait(200);
+  log('welcome-stays-until-sign-in', await p.isVisible('#welcome') && await p.evaluate(() => document.querySelector('header').inert));
+  // the map itself needs a sign-in, but the privacy policy and other public pages stay open
+  await p.click('#welcome a[href="#privacy"]'); await wait(400);
+  log('privacy-open-to-visitors', !(await p.isVisible('#welcome')) && await p.isVisible('#v-privacy') && !(await p.evaluate(() => document.querySelector('header').inert)));
+  await p.evaluate(() => peek('pier')); await wait(500);
+  log('places-ask-sign-in', (await p.url()).endsWith('#me') && await p.isVisible('#wSignIn') && !(await p.isVisible('#peek')), await p.url());
+  await p.goto(BASE + '/#at-pier'); await p.reload(); await wait(900);
+  log('place-links-ask-sign-in', await p.isVisible('#welcome') && !(await p.isVisible('#peek')));
+  { const o = await noAsk(await (await b.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 } })).newPage());
+    await o.route('**/api/me', r => r.abort()); await o.goto(BASE + '/#map'); await o.waitForTimeout(1000);
+    log('no-lock-out-when-offline', !(await o.isVisible('#welcome')) && await o.isVisible('#v-map')); await o.context().close(); }
+  await p.click('[data-wl=go]'); await wait(300);
   await p.click('#homeLink'); await p.waitForLoadState('load'); await wait(800);
-  log('logo-goes-home', !(await p.url()).includes('#') && await p.isVisible('#v-map') && !(await p.isVisible('#welcome')), await p.url());
+  log('logo-goes-home', !(await p.url()).includes('#') && await p.isVisible('#v-map') && await p.isVisible('#welcome'), await p.url());
   // visitors who haven't joined: Map, What's on, More, red switch, then Explore and Heritage greyed; no Compete, no report button
   log('guest-tab-order', await p.evaluate(() => [...document.querySelectorAll('#pubTabs > *')].filter(e => e.offsetParent).sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(e => e.id || e.getAttribute('href')).join(' ')) === '#map #archives netSw #business #more');
   log('guest-archives-heritage-grey', await p.evaluate(() => ['archives'].every(v => document.querySelector('#pubTabs a[href="#' + v + '"]').classList.contains('lk')) && ['heritage'].every(v => document.querySelector('#v-more .menu a[href="#' + v + '"]').classList.contains('lk'))));
@@ -116,6 +120,7 @@ try {
   // the big red network switch: visitors see it locked
   log('switch-in-middle-of-menu', await p.evaluate(() => { const t = [...document.querySelectorAll('#pubTabs > *')]; return t.length === 5 && t[2].id === 'netSw'; }));
   log('switch-locked-for-visitors', await p.evaluate(() => document.getElementById('netSw').classList.contains('lk')));
+  await p.goto(BASE + '/#me'); await wait(400);
   await p.click('#netSw'); await wait(300);
   const lockedT = await p.textContent('#netList');
   log('switch-list-locked', lockedT.includes('The Cross Network') && lockedT.includes('🔒 Members') && !(await p.$('#netList a[data-net]')) && await p.isVisible('#netJoin'), lockedT.slice(0, 160));
@@ -769,7 +774,11 @@ try {
   { // a brand-new visitor is asked for location once; "Drop a pin" lets them tap the map, but a pin can't collect points
     const g = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage(); g.on('pageerror', e => errs.push('gps: ' + e.message));
     await g.goto(BASE + '/'); await g.waitForTimeout(1500);
-    if (await g.$('#welcome')) { await g.keyboard.press('Escape'); await g.waitForTimeout(1200); }
+    { const H = { 'content-type': 'application/json', 'x-magpye': '1' }, post = (u, d) => g.evaluate(([u, d, H]) => fetch(u, { method: 'POST', headers: H, body: JSON.stringify(d) }).then(r => r.status), [u, d, H]);
+      await post('/api/auth/start', { email: 'gps@example.org' }); await post('/api/auth/verify', { email: 'gps@example.org', code: mail.at(-1).subject.slice(0, 6) });
+      await g.reload(); await g.waitForTimeout(2000); }
+    { const m = await noAsk(await g.context().newPage()); await m.goto(BASE + '/#at-pier'); await m.waitForTimeout(2000);
+      log('members-place-link-opens', !(await m.$('#welcome')) && (await m.textContent('#peek')).includes('Wigan Pier')); await m.close(); await g.evaluate(() => localStorage.removeItem('mm-gpsask')); await g.reload(); await g.waitForTimeout(2000); }
     const card = await g.$('#gpsAsk'), hasAllow = !!(await g.$('#gpsYes'));
     if (card) { await g.click('#gpsPin'); await g.waitForTimeout(400); }
     const placing = await g.evaluate(() => document.getElementById('status').textContent);

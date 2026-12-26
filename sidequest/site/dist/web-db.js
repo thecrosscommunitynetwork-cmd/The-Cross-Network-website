@@ -12,9 +12,9 @@
     if (!r.ok || j.ok === false) { const e = new Error(j.error || 'Something went wrong.'); e.code = r.status; throw e; }
     return j;
   };
-  const meP = api('/me').catch(() => ({ signedIn: false }));
+  const meP = api('/me').catch(() => ({ signedIn: false, off: true })); // off: we couldn't ask, so members aren't locked out by a bad connection
 
-  let me = { signedIn: false };
+  let me = { signedIn: false, off: true }; // until the server answers, nobody is asked to sign in
   meP.then(m => { me = m; });
 
   // ---------- local copy of the data, kept fresh by polling ----------
@@ -99,7 +99,7 @@
   document.addEventListener('input', e => { if (e.target.id === 'wCode') { const p = pending(); if (p) setPending({ ...p, code: e.target.value.slice(0, 6) }); } });
   window.MAGPYE_WEB = {
     ready: meP.then(() => {}),
-    form, social, get waitingForCode() { return !me.signedIn && !!pending(); }, get email() { return me.email || ''; }, get signedIn() { return !!me.signedIn; },
+    form, social, get waitingForCode() { return !me.signedIn && !!pending(); }, get email() { return me.email || ''; }, get signedIn() { return !!me.signedIn; }, get off() { return !!me.off; },
     signOut: () => '<button class="btn sm ghost" type="button" data-wsignout>Sign out</button>',
     // a trusted member's own photo goes live without review (the server checks the trust)
     publish: (k, at = {}) => api('/publish', { method: 'POST', headers: HDR, body: JSON.stringify({ k, lat: at.lat, lng: at.lng }) }),

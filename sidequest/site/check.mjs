@@ -91,7 +91,8 @@ log('no requests to other sites', !outside.size, [...outside].slice(0, 5).join('
   const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e => errs.push(e.message));
   await pg.setViewportSize({ width: 390, height: 844 });
   await pg.goto(BASE + '/#at-pier'); await pg.waitForTimeout(1500);
-  log('app deep link opens the place', (await pg.textContent('#peek')).includes('Wigan Pier Basin'));
+  // the map needs a free sign-in (Steve, 26 Dec 2026); tests/web.mjs checks that members' links open the place
+  log('app deep link asks visitors to sign in', await pg.isVisible('#welcome') && !(await pg.isVisible('#peek')));
   await pg.screenshot({ path: path.join(DIST, '..', 'check-app.png') });
   await pg.goto(BASE + '/#more'); await pg.waitForTimeout(300);
   log('app links to the guide', !!(await pg.$('#v-more a[href="/places/"]')));
