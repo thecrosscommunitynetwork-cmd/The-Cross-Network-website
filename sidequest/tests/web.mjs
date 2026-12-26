@@ -47,6 +47,18 @@ try {
   // signed out: the map opens and free places can be tapped (soft lock)
   await p.goto(BASE + '/#map'); await wait(800);
   log('signed-out-map', await p.isVisible('#v-map'));
+  { // Google and Facebook buttons (26 Dec 2026): on the welcome box and the sign-in form, only once their keys are set
+    const none = await p.locator('.socb').count();
+    Object.assign(env, { GOOGLE_CLIENT_ID: 'gid', GOOGLE_CLIENT_SECRET: 's', FACEBOOK_APP_ID: 'fid', FACEBOOK_APP_SECRET: 's' });
+    const q = await noAsk(await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage());
+    await q.goto(BASE + '/#map'); await q.waitForSelector('#welcome');
+    const first = await q.locator('#welcome .acts > *').allInnerTexts(), fits = await q.evaluate(() => { const r = document.querySelector('#welcome>div').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.right <= innerWidth; });
+    if (process.env.SHOT) await q.screenshot({ path: process.env.SHOT + '-welcome.png' });
+    await q.click('[data-wl=go]'); await q.waitForSelector('#wSignIn'); const form = await q.locator('#wSignIn .socb').count();
+    if (process.env.SHOT) await q.screenshot({ path: process.env.SHOT + '-form.png' });
+    log('social-sign-in-buttons', none === 0 && first.join('|') === "Get started, it's free|Continue with Google|Continue with Facebook|Have a look around first" && fits && form === 2, JSON.stringify([none, first, fits, form]));
+    for (const k of ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'FACEBOOK_APP_ID', 'FACEBOOK_APP_SECRET']) delete env[k];
+    await q.context().close(); }
   { // Reels (25 Dec 2026): a 🎥 tab on the map opens the posted videos; nothing loads from YouTube until play is tapped
     const g = await noAsk(await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage());
     await g.route('**/api/discoveries', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, rows: [['tb1', 'Test Barrow', 53.54, -2.63, 'ancient', 'barrow']] }) }));

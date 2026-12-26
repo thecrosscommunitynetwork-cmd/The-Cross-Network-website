@@ -43,3 +43,12 @@ Run the tests with `node --test sidequest/server/ledger.test.mjs` (Node 22). The
 - Wire `handleEvent` to a `/api/stripe/webhook` route in the Worker, with the webhook secret stored as a Worker secret.
 - Implement `deps.fees()` by fetching the charge's balance transaction from Stripe.
 - The D1 database `magpye-map` now exists and already has these tables.
+
+## Google and Facebook sign-in
+
+Optional extra ways in, beside the email code. Each button shows only when its two settings exist in the Cloudflare project (as secrets, never in git):
+
+- Google: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`. Return address: `https://themagpyemap.co.uk/api/auth/google/callback`
+- Facebook: `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET`. Return address: `https://themagpyemap.co.uk/api/auth/facebook/callback`
+
+Accounts are matched by email address, so members keep one account, one line in the members list and the same messages however they sign in. Staff accounts use the email code, except with Google when Google runs that mailbox. The buttons are hidden inside other apps' built-in browsers and in the phone app.

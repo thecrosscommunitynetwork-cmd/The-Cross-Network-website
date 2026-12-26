@@ -2239,3 +2239,50 @@ test('reels: anyone can list videos that went out to YouTube, newest first, and 
   assert.equal(r.j.list[1].b, 'magpye');
   assert.ok(!JSON.stringify(r.j).includes('secret caption') && !JSON.stringify(r.j).includes('/api/file/'), 'captions and files stay private');
 });
+
+// ---------- Google and Facebook sign-in ----------
+const gTok = o => 'x.' + Buffer.from(JSON.stringify({ aud: 'gid', iss: 'https://accounts.google.com', exp: Date.now() / 1000 + 600, email_verified: true, ...o })).toString('base64url') + '.x';
+function setupSocial() {
+  const s = setup(); Object.assign(s.env, { GOOGLE_CLIENT_ID: 'gid', GOOGLE_CLIENT_SECRET: 'gs', FACEBOOK_APP_ID: 'fid', FACEBOOK_APP_SECRET: 'fs' });
+  const mailFetch = globalThis.fetch, who = { email: 'sam@gmail.com' };
+  globalThis.fetch = async (u, opt) => {
+    u = String(u);
+    if (u.startsWith('https://oauth2.googleapis.com/token')) return new Response(JSON.stringify({ id_token: gTok({ nonce: who.nonce, ...who }) }));
+    if (u.includes('graph.facebook.com') && u.includes('access_token')) return new Response(JSON.stringify({ access_token: 'T' }));
+    if (u.includes('graph.facebook.com')) return new Response(JSON.stringify({ id: '1', email: who.email }));
+    return mailFetch(u, opt);
+  };
+  const via = async (p, { state } = {}) => {
+    const a = await s.call('GET', '/api/auth/' + p), to = new URL(a.r.headers.get('location'));
+    if (!('nonce' in who) || who.auto) { who.nonce = to.searchParams.get('nonce'); who.auto = true; }
+    const b = await s.call('GET', `/api/auth/${p}/callback?code=c&state=${state || to.searchParams.get('state')}`, { cookie: a.cookie });
+    return { to, loc: b.r.headers.get('location'), sid: (b.r.headers.getSetCookie().find(c => /^__Host-mm_sid=u?./.test(c)) || '').split(';')[0] };
+  };
+  return { ...s, who, via };
+}
+test('social buttons only show once their keys are set', async () => {
+  const { call, env } = setup();
+  assert.deepEqual((await call('GET', '/api/me')).j.social, []);
+  assert.equal((await call('GET', '/api/auth/google')).r.headers.get('location'), '/#signin-off');
+  Object.assign(env, { GOOGLE_CLIENT_ID: 'g', GOOGLE_CLIENT_SECRET: 's' });
+  assert.deepEqual((await call('GET', '/api/me')).j.social, ['google']);
+});
+test('Google, Facebook and the email code all open the same member account', async () => {
+  const { call, signIn, via } = setupSocial();
+  const g = await via('google'); assert.equal(g.loc, '/#me'); assert.equal(g.to.searchParams.get('code_challenge_method'), 'S256');
+  const f = await via('facebook'); assert.equal(f.loc, '/#me');
+  const ids = []; for (const c of [g.sid, f.sid, await signIn('sam@gmail.com')]) ids.push((await call('GET', '/api/me', { cookie: c })).j.id);
+  assert.ok(ids[0]); assert.equal(new Set(ids).size, 1);
+});
+test('social sign-in refuses a wrong state, a token for another site, an unchecked email and no email', async () => {
+  const { via, who } = setupSocial();
+  assert.equal((await via('google', { state: 'nope' })).loc, '/#signin-failed');
+  who.aud = 'someone-else'; assert.equal((await via('google')).loc, '/#signin-failed'); delete who.aud;
+  who.auto = false; who.nonce = 'old'; assert.equal((await via('google')).loc, '/#signin-failed'); who.auto = true;
+  who.email_verified = false; assert.equal((await via('google')).loc, '/#signin-noemail');
+  who.email = ''; const r = await via('facebook'); assert.equal(r.loc, '/#signin-noemail'); assert.equal(r.sid, '');
+});
+test('the owner account cannot be opened through Facebook or a mailbox Google does not run', async () => {
+  const { via, who } = setupSocial(); who.email = 'boss@example.org';
+  for (const p of ['facebook', 'google']) { const r = await via(p); assert.equal(r.loc, '/#signin-staff'); assert.equal(r.sid, ''); }
+});

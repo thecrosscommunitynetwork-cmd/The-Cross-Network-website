@@ -238,6 +238,76 @@ async function authLink(env, url) {
   return back('#me', await startSession(env, email));
 }
 
+// ---------- sign in with Google or Facebook ----------
+// An extra way in beside the email code. It ends in the same startSession(email), so the person gets the same account,
+// the same place in the members list and the same messages whichever way they sign in. Each button only appears once its
+// keys are set (GOOGLE_CLIENT_ID + GOOGLE_CLIENT_SECRET, FACEBOOK_APP_ID + FACEBOOK_APP_SECRET).
+const OA_COOKIE = '__Host-mm_oa', OA_MS = 10 * 60e3, FB_API = 'v25.0';
+const oaKeys = (env, who) => who === 'google' ? [env.GOOGLE_CLIENT_ID, env.GOOGLE_CLIENT_SECRET] : who === 'facebook' ? [env.FACEBOOK_APP_ID, env.FACEBOOK_APP_SECRET] : [];
+export const socialOn = env => ['google', 'facebook'].filter(w => { const [a, b] = oaKeys(env, w); return !!(a && b); });
+const oaBack = (env, req, who) => (env.SITE_URL || new URL(req.url).origin).replace(/\/$/, '') + '/api/auth/' + who + '/callback';
+const oaGo = (location, cookies = []) => { const h = new Headers({ location, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' }); cookies.forEach(c => h.append('set-cookie', c)); return new Response(null, { status: 302, headers: h }); };
+const oaClear = `${OA_COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`;
+
+async function socialStart(req, env, who) {
+  if (!socialOn(env).includes(who)) return oaGo('/#signin-off');
+  const ip = await sha(req.headers.get('cf-connecting-ip') || 'local');
+  if (!await limit(env.DB, 'oa:ip:' + ip, 40, 3600e3)) return oaGo('/#signin-failed');
+  const state = rand(24), verifier = rand(48), nonce = rand(24), [id] = oaKeys(env, who);
+  const q = new URLSearchParams({ client_id: id, redirect_uri: oaBack(env, req, who), response_type: 'code', state });
+  let to;
+  if (who === 'google') {
+    q.set('scope', 'openid email'); q.set('nonce', nonce); q.set('prompt', 'select_account');
+    q.set('code_challenge', await sha(verifier)); q.set('code_challenge_method', 'S256');
+    to = 'https://accounts.google.com/o/oauth2/v2/auth?' + q;
+  } else { q.set('scope', 'email'); to = `https://www.facebook.com/${FB_API}/dialog/oauth?` + q; }
+  return oaGo(to, [`${OA_COOKIE}=${who}.${state}.${verifier}.${nonce}; Path=/; Max-Age=${OA_MS / 1000}; HttpOnly; Secure; SameSite=Lax`]);
+}
+
+// what Google says about the person: only an email address Google itself has checked is accepted
+async function googlePerson(env, code, verifier, nonce, back) {
+  const [id, secret] = oaKeys(env, 'google');
+  const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ client_id: id, client_secret: secret, code, code_verifier: verifier, grant_type: 'authorization_code', redirect_uri: back }).toString() });
+  if (!r.ok) throw new Error('google token ' + r.status);
+  // the token comes straight from Google over https, so its contents can be read without checking the signature again
+  const part = String((await r.json()).id_token || '').split('.')[1] || '';
+  const c = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(part.replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0))));
+  if (c.aud !== id || !['https://accounts.google.com', 'accounts.google.com'].includes(c.iss) || !(c.exp * 1000 > Date.now()) || !sameStr(String(c.nonce || ''), nonce)) throw new Error('google token not for us');
+  const email = c.email_verified === true ? String(c.email || '').trim().toLowerCase() : '';
+  return { email, sure: !!email && (/@(gmail|googlemail)\.com$/.test(email) || !!c.hd) };
+}
+async function facebookPerson(env, code, back) {
+  const [id, secret] = oaKeys(env, 'facebook');
+  const r = await fetch(`https://graph.facebook.com/${FB_API}/oauth/access_token`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ client_id: id, client_secret: secret, code, redirect_uri: back }).toString() });
+  if (!r.ok) throw new Error('facebook token ' + r.status);
+  const tok = String((await r.json()).access_token || ''); if (!tok) throw new Error('facebook token missing');
+  const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const proof = [...new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(tok)))].map(b => b.toString(16).padStart(2, '0')).join('');
+  const m = await fetch(`https://graph.facebook.com/${FB_API}/me?fields=id,email&appsecret_proof=${proof}`, { headers: { authorization: 'Bearer ' + tok } });
+  if (!m.ok) throw new Error('facebook profile ' + m.status);
+  return { email: String((await m.json()).email || '').trim().toLowerCase(), sure: false };
+}
+async function staffEmail(env, email) {
+  if (owners(env).includes(email)) return true;
+  return !!await env.DB.prepare("SELECT 1 AS x FROM users u JOIN docs d ON d.path='staff/'||u.id AND d.del=0 WHERE u.email=?1").bind(email).first();
+}
+async function socialBack(req, env, url, who) {
+  const no = why => oaGo('/#signin-' + why, [oaClear]);
+  if (!socialOn(env).includes(who)) return no('off');
+  const m = (req.headers.get('cookie') || '').match(new RegExp(OA_COOKIE + '=(google|facebook)\\.([A-Za-z0-9_-]+)\\.([A-Za-z0-9_-]+)\\.([A-Za-z0-9_-]+)'));
+  if (!m || m[1] !== who || !sameStr(m[2], String(url.searchParams.get('state') || ''))) return no('failed');
+  if (url.searchParams.get('error')) return no('cancelled');
+  const code = String(url.searchParams.get('code') || ''); if (!code) return no('failed');
+  let p;
+  try { p = who === 'google' ? await googlePerson(env, code, m[3], m[4], oaBack(env, req, who)) : await facebookPerson(env, code, oaBack(env, req, who)); }
+  catch (e) { await logErr(env, 'social-signin', who + ': ' + (e && e.message)); return no('failed'); }
+  if (!EMAIL_RE.test(p.email) || p.email.length > 200) return no('noemail');
+  if (await emailGate(env, p.email, 'Magpye Map ' + who + ' sign-in')) return no('failed');
+  // accounts that can run the site keep the stronger email code, unless Google itself runs that mailbox
+  if (!p.sure && await staffEmail(env, p.email)) return no('staff');
+  return oaGo('/#me', [oaClear, await startSession(env, p.email)]);
+}
+
 async function logout(req, env) {
   const m = (req.headers.get('cookie') || '').match(new RegExp(COOKIE + '=([A-Za-z0-9_-]{20,})'));
   if (m) await env.DB.prepare('DELETE FROM sessions WHERE hash=?1').bind(await sha(m[1])).run();
@@ -2613,7 +2683,7 @@ export const SEC_SWEEP_MS = 600e3, SEC_LOCK_MS = 30 * 60e3, SEC_QUIET_MS = 2 * 3
 // flood: sign-in and sign-up attempts by people not signed in, from anywhere, in 10 minutes (a family joining is a handful;
 // hundreds means an automated attack). Cloudflare also absorbs large network floods before they reach us.
 export const SEC_LIMITS = { badcode: 40, blocked: 5, flood: 300 };
-const SEC_PATHS = /^\/api\/(auth\/(start|verify|link)|tccn\/(join|verify|signin|signin\/check)|invite\/accept|ai-access|ai-submissions|file|member\/remove|invite(\/delete)?)$/;
+const SEC_PATHS = /^\/api\/(auth\/(start|verify|link|google\/callback|facebook\/callback)|tccn\/(join|verify|signin|signin\/check)|invite\/accept|ai-access|ai-submissions|file|member\/remove|invite(\/delete)?)$/;
 const SEC_GATE = /^\/api\/(tccn\/join|invite\/accept|ai-access|ai-submissions|file)$/;
 const DISPOSABLE = /@(mailinator|guerrillamail|10minutemail|tempmail|temp-mail|yopmail|trashmail|sharklasers|getnada|dispostable|maildrop|fakeinbox|throwawaymail|mintemail|mohmal|emailondeck|spamgourmet|moakt|tempr|burnermail)\./i;
 export function scanEmail(email) {
@@ -2640,7 +2710,7 @@ async function emailGate(env, email, where) {
 }
 async function secLocked(env, now = Date.now()) { const l = await readDoc(env, 'secstat/lock'); return l && +l.until > now ? l : null; }
 export async function secGuard(req, env, p, method, me, now = Date.now()) {
-  if (!SEC_PATHS.test(p) || (method === 'GET' && p !== '/api/auth/link' && p !== '/api/file')) return null;
+  if (!SEC_PATHS.test(p) || (method === 'GET' && p !== '/api/auth/link' && !/^\/api\/auth\/\w+\/callback$/.test(p) && p !== '/api/file')) return null;
   if (p === '/api/file' && method !== 'POST') return null;
   if (!me && p !== '/api/file') await secCount(env, 'anon', now);
   const c = String((req.cf && req.cf.country) || req.headers.get('cf-ipcountry') || '').toUpperCase();
@@ -2781,12 +2851,14 @@ async function route(req, env, url, p, method, net, ctx) {
     if (me && net && (method !== 'GET' || p === '/api/sync')) await noteSeen(env, me, net);
     // the automatic sign-in reminders ride along on ordinary visits (Pages has no timer), after the reply is sent
     if (p === '/api/sync' && ctx && typeof ctx.waitUntil === 'function') { ctx.waitUntil(remindSweep(env).catch(e => logErr(env, 'remind-sweep', e && e.message))); ctx.waitUntil(insightsSweep(env).catch(e => logErr(env, 'insights-sweep', e && e.message))); ctx.waitUntil(leadSweep(env).catch(e => logErr(env, 'lead-sweep', e && e.message))); ctx.waitUntil(socialSweep(env).catch(e => logErr(env, 'social-sweep', e && e.message))); }
-    if (method === 'GET' && p === '/api/me') return json(me ? { ok: true, signedIn: true, id: me.id, email: me.email, admin: me.admin, owner: me.owner } : { ok: true, signedIn: false });
+    if (method === 'GET' && p === '/api/me') return json(me ? { ok: true, signedIn: true, id: me.id, email: me.email, admin: me.admin, owner: me.owner } : { ok: true, signedIn: false, social: socialOn(env) });
     if (method === 'GET' && p === '/api/visits') return visitCounts(env, me);
     if (method === 'GET' && p === '/api/insights') return insights(env, me, url);
     if (method === 'POST' && p === '/api/insights/digest') return digestNow(env, me);
     if (method === 'GET' && p === '/api/sync') { const since = Math.max(0, +url.searchParams.get('since') || 0); return json({ ok: true, now: Date.now(), docs: await sync(env, me, since) }); }
     if (method === 'POST' && p === '/api/file') return upload(req, env, me);
+    const oa = method === 'GET' && p.match(/^\/api\/auth\/(google|facebook)(\/callback)?$/);
+    if (oa) return oa[2] ? socialBack(req, env, url, oa[1]) : socialStart(req, env, oa[1]);
     const body = method === 'GET' ? {} : await req.json().catch(() => ({}));
     if (method === 'POST' && p === '/api/auth/start') return authStart(req, env, body);
     if (method === 'POST' && p === '/api/auth/verify') return authVerify(env, body);

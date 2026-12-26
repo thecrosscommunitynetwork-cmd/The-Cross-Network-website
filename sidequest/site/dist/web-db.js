@@ -14,6 +14,9 @@
   };
   const meP = api('/me').catch(() => ({ signedIn: false }));
 
+  let me = { signedIn: false };
+  meP.then(m => { me = m; });
+
   // ---------- local copy of the data, kept fresh by polling ----------
   let cache = {}, since = 0, started = null, timer = null;
   const subs = [];
@@ -63,6 +66,11 @@
   const pending = () => { try { const p = JSON.parse(localStorage.getItem(PEND) || 'null'); return p && p.email && Date.now() - p.at < PEND_MS ? p : null; } catch (e) { return null; } };
   const setPending = p => { try { if (p) localStorage.setItem(PEND, JSON.stringify(p)); else localStorage.removeItem(PEND); } catch (e) { /* private mode: the form still works while the page stays open */ } };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // Google and Facebook buttons: an extra way in, shown only when switched on. Google refuses to open inside other apps'
+  // built-in browsers, and the phone app uses the email code, so the buttons stay hidden there.
+  const inApp = () => !!window.Capacitor || /FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent);
+  const SOC = { google: ['Continue with Google', '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.6c0-1.600-.1-3.100-.4-4.600H24v9h12.900c-.6 3-2.200 5.500-4.800 7.200l7.700 6C44.400 38 47 31.900 47 24.600z"/><path fill="#FBBC05" d="M10.500 28.600a14.500 14.500 0 0 1 0-9.200l-8-6.200a24 24 0 0 0 0 21.600z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.500-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg>'], facebook: ['Continue with Facebook', '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M24 12a12 12 0 1 0-13.900 11.900v-8.400h-3V12h3V9.400c0-3 1.800-4.700 4.500-4.700 1.300 0 2.700.2 2.700.2v3h-1.500c-1.500 0-2 .9-2 1.900V12h3.400l-.5 3.500h-2.900v8.400A12 12 0 0 0 24 12z"/></svg>'] };
+  const social = () => { const on = (!me.signedIn && !inApp() && Array.isArray(me.social) ? me.social : []).filter(k => SOC[k]); return on.map(k => '<a class="btn socb ' + k + '" href="/api/auth/' + k + '">' + SOC[k][1] + '<span>' + SOC[k][0] + '</span></a>').join(''); };
   const form = () => { const p = pending(); return '<form class="card f" id="wSignIn" novalidate><h3>Sign in or join free</h3>' +
     '<p class="note">Enter your email and we\'ll send you a 6-digit code and a sign-in button. No password needed.</p>' +
     '<div id="wStep1"' + (p ? ' class="hide"' : '') + '><label>Email<input id="wEmail" type="email" maxlength="200" autocomplete="email" required value="' + esc(p ? p.email : '') + '"></label>' +
@@ -70,7 +78,7 @@
     '<div id="wStep2"' + (p ? '' : ' class="hide"') + '>' + (p ? '<p class="note" id="wSent">We sent a code to <b>' + esc(p.email) + '</b>. Check your email (and junk folder), then come back here and type it in. This page will wait for you.</p>' : '') +
     '<label>6-digit code<input id="wCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" value="' + esc(p && p.code || '') + '"></label>' +
     '<div class="row"><button class="btn" id="wVerify">Sign in</button><button class="btn ghost" type="button" id="wBack">Use a different email</button></div></div>' +
-    '<span class="msg" id="wMsg" role="alert"></span>' +
+    '<span class="msg" id="wMsg" role="alert"></span>' + (social() ? '<p class="note socor">or</p><div class="socbs">' + social() + '</div>' : '') +
     '<p class="note">By signing in you agree to our <a href="#privacy">privacy policy</a>. The Magpye Map is a brand of The Cross Community Network CIC.</p></form>'; };
   const say = (t, ok) => { const m = document.getElementById('wMsg'); if (m) { m.textContent = t; m.className = 'msg ' + (ok ? 'ok' : 'bad'); } };
   const show = step => { document.getElementById('wStep1').classList.toggle('hide', step !== 1); document.getElementById('wStep2').classList.toggle('hide', step !== 2); };
@@ -89,11 +97,9 @@
 
   // keep a half-typed code if the page redraws while the visitor is typing
   document.addEventListener('input', e => { if (e.target.id === 'wCode') { const p = pending(); if (p) setPending({ ...p, code: e.target.value.slice(0, 6) }); } });
-  let me = { signedIn: false };
-  meP.then(m => { me = m; });
   window.MAGPYE_WEB = {
     ready: meP.then(() => {}),
-    form, get waitingForCode() { return !me.signedIn && !!pending(); }, get email() { return me.email || ''; }, get signedIn() { return !!me.signedIn; },
+    form, social, get waitingForCode() { return !me.signedIn && !!pending(); }, get email() { return me.email || ''; }, get signedIn() { return !!me.signedIn; },
     signOut: () => '<button class="btn sm ghost" type="button" data-wsignout>Sign out</button>',
     // a trusted member's own photo goes live without review (the server checks the trust)
     publish: (k, at = {}) => api('/publish', { method: 'POST', headers: HDR, body: JSON.stringify({ k, lat: at.lat, lng: at.lng }) }),
