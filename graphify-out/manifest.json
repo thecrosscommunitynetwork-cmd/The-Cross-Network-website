@@ -6113,6 +6113,12 @@
     "ast_hash": "22b860078bbba1f3dff6375f89b9185d",
     "semantic_hash": ""
   },
+  "founder/marketing.md": {
+    "mtime": 1798258256.6117613,
+    "seen": 1798258264.6719232,
+    "ast_hash": "a2eeb3d02016b6fe1247139268f8a409",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
     "mtime": 1798206398.0311382,
     "seen": 1798214950.6605506,
