@@ -677,7 +677,7 @@ try {
         log('social-brand-labels', /MAGPYE MAP\|false/.test(lab[0]) && /THE CROSS NETWORK\|true/.test(lab[1]) && onlyTc.length === 1 && onlyTc[0] === 'w1b' && /Magpye Map \(1\)/.test(await a.textContent('#socFlt')), JSON.stringify([lab, onlyTc]));
       }
       { // LinkedIn tickbox under each post saves straight away; the people-finder switch is in the box too
-        await a.check('#socList [data-sp="w1a"] input[data-sf="li"]'); await a.waitForTimeout(1200);
+        await a.evaluate(() => document.querySelectorAll('#socList details[data-xb="dec"]').forEach(d => { d.open = true; })); await a.check('#socList [data-sp="w1a"] input[data-sf="li"]'); await a.waitForTimeout(1200);
         const li = await a.evaluate(async () => (await (await fetch('/api/sync?since=0')).json()).docs.find(x => x.p === 'spost/w1a').d.on);
         await a.uncheck('#socList [data-sp="w1a"] input[data-sf="li"]'); await a.waitForTimeout(1000);
         await a.evaluate(() => { document.getElementById('leadBox').open = true; }); await a.check('#leadOn'); await a.waitForTimeout(1200);
@@ -689,9 +689,9 @@ try {
         await a.evaluate(async () => { const put = (p, d) => fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p, d }) });
           const t = Date.now() + 3 * 864e5; await put('spost/w9m', { week: '2099-W09', when: t, kind: 'post', title: 'Move me', ig: 'a', fb: 'b', on: { ig: true, fb: true } });
           await put('spost/w9n', { week: '2099-W09', when: t, kind: 'post', title: 'Repeat post', ig: 'a', fb: 'b', on: { ig: true, fb: true } }); });
-        await a.waitForSelector('#socList [data-sp="w9n"] [data-pick][value="no"]', { timeout: 20000 });
+        await a.waitForSelector('#socList [data-sp="w9n"] [data-pick][value="no"]', { state: 'attached', timeout: 20000 }); await a.evaluate(() => document.querySelectorAll('#socList details[data-xb="dec"]').forEach(d => { d.open = true; })); await a.waitForTimeout(300);
         const where = await a.evaluate(() => [...document.querySelectorAll('#socList [data-sp="w9m"] .socwhere input')].map(i => i.dataset.sf + (i.checked ? '+' : '-')).join(' '));
-        await a.uncheck('#socList [data-sp="w9m"] input[data-sf="ig"]'); await a.waitForTimeout(1000);
+        await a.evaluate(() => document.querySelectorAll('#socList details[data-xb="dec"]').forEach(d => { d.open = true; })); await a.uncheck('#socList [data-sp="w9m"] input[data-sf="ig"]'); await a.waitForTimeout(1000);
         await a.check('#socList [data-sp="w9m"] [data-pick][value="date"]'); await a.waitForSelector('#socList [data-sp="w9m"] [data-pickwhen]');
         const nd = new Date(Date.now() + 9 * 864e5), pad = n => String(n).padStart(2, '0'), ndv = nd.getFullYear() + '-' + pad(nd.getMonth() + 1) + '-' + pad(nd.getDate()) + 'T10:21';
         await a.fill('#socList [data-sp="w9m"] [data-pickwhen]', ndv); await a.dispatchEvent('#socList [data-sp="w9m"] [data-pickwhen]', 'change');
@@ -723,7 +723,7 @@ try {
         const look = await a.evaluate(() => ({ vid: !!document.querySelector('#socList [data-sp="w1b"] video[src]'), img: !!document.querySelector('#socList [data-sp="w1a"] img'), words: [...document.querySelectorAll('#socList textarea')].some(x => x.checkVisibility()) }));
         await a.click('#socOk'); await a.waitForTimeout(300);
         const nudge = await a.textContent('#socMsg');
-        await a.check('#socList [data-sp="w1a"] input[value="ok"]'); await a.check('#socList [data-sp="w1b"] input[value="flag"]'); await a.waitForTimeout(200);
+        await a.evaluate(() => document.querySelectorAll('#socList details[data-xb="dec"]').forEach(d => { d.open = true; })); await a.check('#socList [data-sp="w1a"] input[value="ok"]'); await a.check('#socList [data-sp="w1b"] input[value="flag"]'); await a.waitForTimeout(200);
         await a.fill('#socList [data-sp="w1b"] [data-fnote]', 'Brighter music');
         await a.click('#socList [data-sp="w1b"] details[data-xb="pic"] summary'); await a.waitForTimeout(300);
         await a.setInputFiles('#socList [data-sp="w1b"] [data-spfile]', { name: 'real.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64') }); await a.waitForTimeout(400);
@@ -740,7 +740,7 @@ try {
         await a.evaluate(() => fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p: 'spost/w2a', d: { week: '2099-W02', when: Date.now() + 8 * 864e5, kind: 'post', title: 'Next week post', images: ['https://themagpyemap.co.uk/api/file/fimg01'], on: { ig: true } } }) }));
         await a.waitForSelector('#socList [data-sp="w2a"]', { timeout: 20000 }).catch(() => {});
         const seen = await a.evaluate(() => !!document.querySelector('#socList [data-sp="w2a"]') && document.getElementById('socWeek').value);
-        await a.check('#socList [data-sp="w2a"] input[value="ok"]'); await a.click('#socOk'); await a.waitForTimeout(1200);
+        await a.evaluate(() => document.querySelectorAll('#socList details[data-xb="dec"]').forEach(d => { d.open = true; })); await a.check('#socList [data-sp="w2a"] input[value="ok"]'); await a.click('#socOk'); await a.waitForTimeout(1200);
         log('social-waiting-other-week', seen === '2099-W01', String(seen));
       }
       await a.click('#socDoneBox summary'); await a.waitForTimeout(300);
