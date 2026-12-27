@@ -394,6 +394,36 @@
      "line": "We work with businesses, charities and community groups, with fair community pricing where budgets are tight."
     }
    ]
+  },
+  {
+   "id": "t13",
+   "date": "2027-01-02",
+   "time": "17:37",
+   "service": "Websites",
+   "page": "web-design",
+   "headline": "Get Found in Wigan",
+   "hook": "Is your club or group easy to find online?",
+   "endQ": "Want a quote? Ask us 👇",
+   "scenes": [
+    {
+     "img": "img/web-design.png",
+     "line": "Get Found in Wigan: a website, a drone shot and a place on the map."
+    },
+    {
+     "img": "img/hero.jpg",
+     "fit": true,
+     "line": "Your new website comes with a free story and pin on The Magpye Map, linking straight to your site."
+    },
+    {
+     "img": "img/drone-aerial.jpg",
+     "fit": true,
+     "line": "Plus one drone photo of your building or area, where it is legal and safe to fly."
+    },
+    {
+     "img": "img/web-home.png",
+     "line": "We change the design until you are happy before it goes live, and you only pay the second half then."
+    }
+   ]
   }
  ]
 }
