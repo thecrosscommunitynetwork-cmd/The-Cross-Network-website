@@ -100,6 +100,12 @@ test('requests from other sites are refused', async () => {
 test('access rules: own docs, admin-only docs and public docs', () => {
   const user = { id: 'u1', owner: false, admin: false }, admin = { id: 'a1', owner: false, admin: true }, owner = { id: 'o1', owner: true, admin: true };
   assert.equal(allowed('board/u1', 'write', user), true);
+  // prospect and sales tracker: staff only, even for a member whose id matches the deal id
+  assert.equal(allowed('deal/u1', 'read', user), false);
+  assert.equal(allowed('deal/u1', 'write', user), false);
+  assert.equal(allowed('deal/d1', 'read', null), false);
+  assert.equal(allowed('deal/d1', 'read', admin), true);
+  assert.equal(allowed('deal/d1', 'write', admin), true);
   assert.equal(allowed('board/u2', 'write', user), false);
   assert.equal(allowed('board/u2', 'read', null), true);
   assert.equal(allowed('memb/u1', 'read', user), true);

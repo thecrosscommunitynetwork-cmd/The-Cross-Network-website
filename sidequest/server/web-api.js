@@ -72,6 +72,7 @@ const RULES = {
   // community needs and suggestions sent from TheCrossNetwork site (/api/tccn/suggest), and the team's research
   // registers: organisations, funding, heritage records, planning, market demand, industry news and project outcomes
   need: ['admin', 'admin'], intel: ['admin', 'admin'], tlead: ['admin', 'admin'], // tlead: enquiries from the TCCN 'What do you need?' page
+  deal: ['admin', 'admin'], // prospect and sales tracker (Steve, 27 Dec 2026): every business contacted, quote, follow-up and sale; staff only
   // Insights emails: inset/site turns the weekly summary and funding deadline reminders on or off (both on by default)
   inset: ['admin', 'admin'],
   // weekly social posts (spost/<id>) staff approve in the admin panel, and the notices the site leaves after posting

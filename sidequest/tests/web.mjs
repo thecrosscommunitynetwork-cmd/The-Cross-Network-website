@@ -3,6 +3,7 @@
 // and catches the sign-in email instead of sending it.
 //   node sidequest/site/build.mjs && DRY_RUN=1 node sidequest/site/deploy.mjs && node sidequest/tests/web.mjs
 import http from 'node:http';
+import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { openLocal } from '../server/d1-local.mjs';
 import worker from '../site/_worker.js';
@@ -378,6 +379,23 @@ try {
       log('insights-unanswered-search', (await a.textContent('#inNo')).includes('grants for churches'));
       log('insights-checklist-15', (await a.$$('#inPlan tr')).length === 15);
       log('insights-tools', (await a.textContent('#inTools')).includes('Airtable') && (await a.textContent('#inTools')).includes('n8n') && (await a.textContent('#inTools')).includes('Google Analytics'));
+      // Prospects and sales tracker (Steve, 27 Dec 2026): add a business, quote it, win it, and see the totals and the CSV
+      { await a.click('#dlAdd summary'); await a.fill('#dlForm [name=biz]', 'Test Bakery Wigan'); await a.fill('#dlForm [name=who]', 'Jo');
+        await a.selectOption('#dlForm [name=svc]', 'Website'); await a.selectOption('#dlForm [name=src]', 'LinkedIn'); await a.fill('#dlForm [name=quote]', '499');
+        await a.click('#dlForm button[type=submit]'); await a.waitForTimeout(900);
+        const t1 = await a.textContent('#dlBox');
+        log('sales-tracker-adds', t1.includes('Test Bakery Wigan') && /1\s*Businesses contacted/.test(t1) && t1.includes('£499'), t1.slice(0, 220));
+        await a.evaluate(() => { window.__p = window.prompt; window.prompt = () => '499'; });
+        await a.selectOption('#dlBox [data-dlmove]', 'won'); await a.evaluate(() => { window.prompt = window.__p; }); await a.waitForTimeout(900);
+        const t2 = await a.textContent('#dlBox');
+        log('sales-tracker-won', /1\s*Sales won/.test(t2) && /£499\s*Sales so far/.test(t2) && /100%\s*Win rate/.test(t2), t2.slice(0, 260));
+        await a.click('#dlBox details summary:has-text("Which marketing")');
+        log('sales-tracker-by-source', /LinkedIn\s*1\s*1\s*1\s*£499/.test(await a.textContent('#dlBox table')));
+        const [dl] = await Promise.all([a.waitForEvent('download'), a.click('#dlCsv')]);
+        const csv = fs.readFileSync(await dl.path(), 'utf8');
+        log('sales-tracker-csv', csv.includes('Test Bakery Wigan') && csv.includes('LinkedIn') && csv.includes('Sale won'), csv.slice(0, 200));
+        const anon = await (await fetch(BASE + '/api/sync?since=0')).json().catch(() => ({}));
+        log('sales-tracker-staff-only', !(anon.docs || []).some(d => String(d.p).startsWith('deal/'))); }
       const nd = await a.textContent('#ndList');
       log('suggestion-in-admin', nd.includes('youth club') && nd.includes('Ince') && nd.includes('sam@example.org'), nd.slice(0, 160));
       await a.click('#ndList [data-st="read"]'); await a.waitForTimeout(600);
@@ -659,13 +677,30 @@ try {
         log('social-brand-labels', /MAGPYE MAP\|false/.test(lab[0]) && /THE CROSS NETWORK\|true/.test(lab[1]) && onlyTc.length === 1 && onlyTc[0] === 'w1b' && /Magpye Map \(1\)/.test(await a.textContent('#socFlt')), JSON.stringify([lab, onlyTc]));
       }
       { // LinkedIn tickbox under each post saves straight away; the people-finder switch is in the box too
-        await a.check('#socList [data-sp="w1a"] input[data-li]'); await a.waitForTimeout(1200);
+        await a.check('#socList [data-sp="w1a"] input[data-sf="li"]'); await a.waitForTimeout(1200);
         const li = await a.evaluate(async () => (await (await fetch('/api/sync?since=0')).json()).docs.find(x => x.p === 'spost/w1a').d.on);
-        await a.uncheck('#socList [data-sp="w1a"] input[data-li]'); await a.waitForTimeout(1000);
+        await a.uncheck('#socList [data-sp="w1a"] input[data-sf="li"]'); await a.waitForTimeout(1000);
         await a.evaluate(() => { document.getElementById('leadBox').open = true; }); await a.check('#leadOn'); await a.waitForTimeout(1200);
         const cfg = await a.evaluate(async () => ((await (await fetch('/api/sync?since=0')).json()).docs.find(x => x.p === 'lcfg/site') || {}).d);
         await a.uncheck('#leadOn'); await a.waitForTimeout(800);
         log('linkedin-tick-and-leads-switch', li && li.li === true && cfg && cfg.on === true && /Weekly search on/.test(await a.textContent('#leadBox')), JSON.stringify([li, cfg && cfg.on]));
+      }
+      { // each card: untick where it posts, hold and move the date, or ❌ don't post (Steve, 27 Dec 2026)
+        await a.evaluate(async () => { const put = (p, d) => fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p, d }) });
+          const t = Date.now() + 3 * 864e5; await put('spost/w9m', { week: '2099-W09', when: t, kind: 'post', title: 'Move me', ig: 'a', fb: 'b', on: { ig: true, fb: true } });
+          await put('spost/w9n', { week: '2099-W09', when: t, kind: 'post', title: 'Repeat post', ig: 'a', fb: 'b', on: { ig: true, fb: true } }); });
+        await a.waitForSelector('#socList [data-sp="w9n"] [data-pick][value="no"]', { timeout: 20000 });
+        const where = await a.evaluate(() => [...document.querySelectorAll('#socList [data-sp="w9m"] .socwhere input')].map(i => i.dataset.sf + (i.checked ? '+' : '-')).join(' '));
+        await a.uncheck('#socList [data-sp="w9m"] input[data-sf="ig"]'); await a.waitForTimeout(1000);
+        await a.check('#socList [data-sp="w9m"] [data-pick][value="date"]'); await a.waitForSelector('#socList [data-sp="w9m"] [data-pickwhen]');
+        const nd = new Date(Date.now() + 9 * 864e5), pad = n => String(n).padStart(2, '0'), ndv = nd.getFullYear() + '-' + pad(nd.getMonth() + 1) + '-' + pad(nd.getDate()) + 'T10:21';
+        await a.fill('#socList [data-sp="w9m"] [data-pickwhen]', ndv); await a.dispatchEvent('#socList [data-sp="w9m"] [data-pickwhen]', 'change');
+        await a.check('#socList [data-sp="w9n"] [data-pick][value="no"]');
+        await a.evaluate(() => { window.__c = window.confirm; window.confirm = () => true; });
+        await a.click('#socOk'); await a.waitForTimeout(2500); await a.evaluate(() => { window.confirm = window.__c; });
+        const got = await a.evaluate(async () => { const d = (await (await fetch('/api/sync?since=0')).json()).docs; const f = id => (d.find(x => x.p === 'spost/' + id) || {}); return [f('w9m').d, !!f('w9n').d && !f('w9n').del]; });
+        const m = got[0] || {};
+        log('social-card-where-date-remove', where === 'ig+ fb+ fbm+ li-' && m.ok === true && m.on && m.on.ig === false && new Date(m.when).getDate() === nd.getDate() && new Date(m.when).getHours() === 10 && got[1] === false, JSON.stringify([where, m.ok, m.on, m.when && new Date(m.when).toString(), got[1], await a.textContent('#socMsg')]));
       }
       { // journalist requests: only ticked pitches become "approved", with Steve's edited words; skip hides it
         await a.evaluate(async () => {
