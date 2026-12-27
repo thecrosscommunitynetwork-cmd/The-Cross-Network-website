@@ -1,5 +1,5 @@
 @font-face{font-family:'Jakarta';src:url('/fonts/PlusJakartaSans.woff2') format('woff2'),url('/fonts/PlusJakartaSans.ttf') format('truetype');font-weight:200 800;font-display:swap}
-:root{--ink:#0b1220;--ink2:#1c2436;--text:#243042;--mut:#5a6678;--line:#e6e1d8;--bg:#faf7f2;--card:#fff;--ember:#c9582b;--ember2:#e07a4a;--emberbg:#fbeee6;--gold:#f2b84b;--r:18px;--sh:0 1px 2px rgba(11,18,32,.06),0 8px 24px -12px rgba(11,18,32,.18);--sh2:0 2px 4px rgba(11,18,32,.06),0 24px 48px -20px rgba(11,18,32,.35)}
+:root{--ink:#0b1220;--ink2:#1c2436;--text:#243042;--mut:#5a6678;--line:#e6e1d8;--bg:#faf7f2;--card:#fff;--ember:#b34b22;--ember2:#e07a4a;--emberbg:#fbeee6;--gold:#f2b84b;--r:18px;--sh:0 1px 2px rgba(11,18,32,.06),0 8px 24px -12px rgba(11,18,32,.18);--sh2:0 2px 4px rgba(11,18,32,.06),0 24px 48px -20px rgba(11,18,32,.35)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 html,body{overflow-x:clip;overscroll-behavior-x:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}html{touch-action:manipulation}
@@ -186,7 +186,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:14px}legend{font-weight:80
 .ft-brand img{width:60px;height:60px;border-radius:14px;background:#fff;object-fit:contain;margin-bottom:12px}.ft-brand b{color:#fff}
 .ft-c{line-height:2}.ft-c .ic{color:var(--ember2)}
 .ft-soc{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 18px}.ft-soc a{border:1px solid #243049;border-radius:999px;padding:.4em 1em;font-weight:600}.ft-soc a:hover{border-color:var(--gold)}
-.ft-b{border-top:1px solid #1a2438;padding-top:18px;font-size:.82rem;margin:0}
+.ft-b{border-top:1px solid #1a2438;padding-top:18px;font-size:.82rem;margin:0}.ft-b a{text-decoration:underline;text-underline-offset:2px}
 .wa-float{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#1f9d55;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);z-index:30;transition:transform .2s}
 .wa-float:hover{transform:scale(1.07);color:#fff}.wa-float .ic{width:28px;height:28px}
 /* gentle reveal */
