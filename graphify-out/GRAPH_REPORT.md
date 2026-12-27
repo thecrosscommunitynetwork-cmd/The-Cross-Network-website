@@ -1,17 +1,17 @@
 # Graph Report - The-Cross-Network-website  (2026-12-27)
 
 ## Corpus Check
-- 269 files · ~444,764 words
+- 270 files · ~446,083 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 52 file(s) not represented in the graph (top: (none) 19, .done 5, .gz 5)
 
 ## Summary
-- 3148 nodes · 5433 edges · 200 communities (177 shown, 23 thin omitted)
+- 3165 nodes · 5451 edges · 201 communities (177 shown, 24 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 199 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `68655b3f`
+- Built from commit: `1cea21f1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -24,7 +24,7 @@
 - import.mjs
 - Magpye marketing: week-2026-12-06/build.js
 - TCCN website: lib.mjs + build.mjs
-- ref_node_path
+- week-2026-12-13/upload.mjs
 - vr.bundle.js
 - steps
 - Tools that run our 3 websites
@@ -62,7 +62,7 @@
 - R_
 - It
 - _normalize
-- web.mjs
+- pdf-import.mjs
 - Cm
 - film4.py
 - setStyle
@@ -72,14 +72,14 @@
 - ps
 - getValueSize
 - iu
-- tccn-ads/build.mjs
-- I
+- daily-cap.mjs
+- b_
 - check.py
 - su
 - week-2026-12-20/stories/upload.mjs
 - find-places.yml
 - Magpye site build: check.mjs + serve.mjs
-- shuffle-times.mjs
+- Pm
 - at
 - createButton
 - TCCN website: drone-mapping-explained.md
@@ -90,7 +90,7 @@
 - Magpye marketing: week-2026-12-07/schedule.md
 - Magpye marketing: weeks/2026-12-07.md
 - Hd
-- b_
+- Rt
 - bind
 - make.mjs
 - Magpye Map: widget.js (2)
@@ -153,9 +153,10 @@
 - translateOnAxis
 - scripts
 - week-2026-12-06/upload.mjs
-- load-week.mjs
+- ref_node_path
 - Tuesday 29 December
-- Rt
+- bt
+- be
 - size
 - TCCN website: local-seo-for-wigan-businesses.md
 - Magpye marketing: prelaunch.md
@@ -230,17 +231,17 @@
   sidequest/vr/vr.bundle.js → tccn/site/lib.mjs
 - `Toolbox` --references--> `auditTrail()`  [INFERRED]
   sidequest/playbooks/monthly-finance.md → sidequest/server/ledger.js
-- `Finance server (stage 1)` --references--> `handleEvent()`  [INFERRED]
-  sidequest/server/README.md → sidequest/server/stripe.js
+- `Toolbox` --references--> `ledgerCsv()`  [INFERRED]
+  sidequest/playbooks/monthly-finance.md → sidequest/server/ledger.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (200 total, 23 thin omitted)
+## Communities (201 total, 24 thin omitted)
 
 ### Community 0 - "ref_node_fs"
-Cohesion: 0.11
-Nodes (14): api(), [cmd, id, file], db, q(), clean(), tidy(), DIST, fd (+6 more)
+Cohesion: 0.14
+Nodes (10): [dir, branch], fd, files, T, api(), [cmd, id, file], db, q() (+2 more)
 
 ### Community 1 - "Magpye marketing: week-2026-12-06/schedule.md"
 Cohesion: 0.07
@@ -270,9 +271,9 @@ Nodes (8): { chromium }, { execFileSync, spawn }, fs, img, music(), out, path, r
 Cohesion: 0.05
 Nodes (117): CACHE, css, DIST, FAQ, GROUPS, HERE, JDIR, js (+109 more)
 
-### Community 8 - "ref_node_path"
-Cohesion: 0.12
-Nodes (14): [dir, branch], fd, files, T, form, H, HERE, { ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID, TOKEN = process.env.CLOUDFLARE_API_TOKEN } (+6 more)
+### Community 8 - "week-2026-12-13/upload.mjs"
+Cohesion: 0.29
+Nodes (7): { ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID, TOKEN = process.env.CLOUDFLARE_API_TOKEN }, api(), db, HERE, list, media, q()
 
 ### Community 9 - "vr.bundle.js"
 Cohesion: 0.01
@@ -360,7 +361,7 @@ Nodes (12): ut(), Ph(), ae(), me(), Nt(), oe(), rt(), x() (+4 more)
 
 ### Community 31 - "constructor"
 Cohesion: 0.07
-Nodes (31): au(), At(), constructor(), bt(), C(), dc(), fc(), fe() (+23 more)
+Nodes (28): au(), At(), constructor(), C(), dc(), fc(), fe(), fr() (+20 more)
 
 ### Community 36 - "_onChangeCallback"
 Cohesion: 0.06
@@ -404,15 +405,15 @@ Nodes (21): Bl(), R_(), a(), c(), d(), e(), g(), h() (+13 more)
 
 ### Community 46 - "It"
 Cohesion: 0.13
-Nodes (9): It(), Lm(), Pm(), b(), Q(), Y(), Ym(), a() (+1 more)
+Nodes (9): It(), Im(), Lm(), b(), Q(), Y(), Ym(), a() (+1 more)
 
 ### Community 47 - "_normalize"
 Cohesion: 0.11
 Nodes (20): applyMatrix3(), applyNormalMatrix(), _denormalize(), Dh(), getComponent(), getW(), getX(), getY() (+12 more)
 
-### Community 48 - "web.mjs"
-Cohesion: 0.14
-Nodes (7): { chromium }, env, errs, mail, R, require, srv
+### Community 48 - "pdf-import.mjs"
+Cohesion: 0.13
+Nodes (13): clean(), PLACE, tidy(), TOPICS, WEEK_CAP_USD, api(), [cmd, id, arg], CMDS (+5 more)
 
 ### Community 49 - "Cm"
 Cohesion: 0.26
@@ -450,13 +451,13 @@ Nodes (12): containsPoint(), getBarycoord(), getInterpolation(), getValueSize(),
 Cohesion: 0.21
 Nodes (8): $h(), t(), iu(), a(), c(), l(), o(), zg()
 
-### Community 58 - "tccn-ads/build.mjs"
-Cohesion: 0.17
-Nodes (9): { ads }, BASE_TAGS, HERE, only, queues, STORY, SVC_TAGS, TCCN_IMG (+1 more)
+### Community 58 - "daily-cap.mjs"
+Cohesion: 0.14
+Nodes (10): accounts(), api(), CAP, db, drop, groups, isStory(), now (+2 more)
 
-### Community 59 - "I"
-Cohesion: 0.29
-Nodes (8): B(), H(), I(), J(), N(), R(), V(), z()
+### Community 59 - "b_"
+Cohesion: 0.24
+Nodes (15): b_(), A(), B(), D(), H(), Ht(), I(), J() (+7 more)
 
 ### Community 60 - "check.py"
 Cohesion: 0.14
@@ -475,12 +476,8 @@ Cohesion: 0.13
 Nodes (14): concurrency, cancel-in-progress, group, runs-on, timeout-minutes, jobs, fetch, name (+6 more)
 
 ### Community 64 - "Magpye site build: check.mjs + serve.mjs"
-Cohesion: 0.12
-Nodes (13): { chromium }, DIST, dupUrls, hdrs, links, outside, PIXEL, R (+5 more)
-
-### Community 65 - "shuffle-times.mjs"
-Cohesion: 0.22
-Nodes (4): day(), BANDS, oddMinute(), pickTimes()
+Cohesion: 0.07
+Nodes (19): { chromium }, DIST, dupUrls, hdrs, links, outside, PIXEL, R (+11 more)
 
 ### Community 66 - "at"
 Cohesion: 0.25
@@ -522,9 +519,9 @@ Nodes (18): Before you post: 2 decisions, Done means: checked, Facebook, Faceboo
 Cohesion: 0.43
 Nodes (5): Hd(), e(), n(), o(), s()
 
-### Community 76 - "b_"
+### Community 76 - "Rt"
 Cohesion: 0.21
-Nodes (27): b_(), A(), ae(), be(), C(), ce(), D(), E() (+19 more)
+Nodes (19): C(), ce(), E(), f(), Ke(), Kt(), M(), nn() (+11 more)
 
 ### Community 77 - "bind"
 Cohesion: 0.40
@@ -547,8 +544,8 @@ Cohesion: 0.33
 Nodes (6): cineBtn, mapBtn, playBtn, setPlayLabel(), setRoom(), togglePlay()
 
 ### Community 82 - "omg-endcard.mjs"
-Cohesion: 0.06
-Nodes (39): clean(), PLACE, tidy(), TOPICS, WEEK_CAP_USD, api(), FONT, HERE (+31 more)
+Cohesion: 0.11
+Nodes (26): api(), FONT, HERE, makeReel(), note(), probe(), putDoc(), q() (+18 more)
 
 ### Community 83 - "loadFilm"
 Cohesion: 0.40
@@ -615,8 +612,8 @@ Cohesion: 0.05
 Nodes (33): a, app, ARTICLES, b, CAT, { chromium }, COL_PIC, COL_SLUG (+25 more)
 
 ### Community 100 - "schedule.mjs"
-Cohesion: 0.17
-Nodes (10): clean(), cut(), db, HERE, KIND, list, NAME, now (+2 more)
+Cohesion: 0.09
+Nodes (14): clean(), cut(), day(), db, HERE, KIND, list, NAME (+6 more)
 
 ### Community 102 - "move-to-r2.mjs"
 Cohesion: 0.50
@@ -711,8 +708,8 @@ Cohesion: 0.83
 Nodes (4): load(), c(), h(), l()
 
 ### Community 126 - "Security diff review, 25 December 2026"
-Cohesion: 0.14
-Nodes (13): Eighth review (26 Dec 2026, 00:10 UTC): paid-only map layers, Fifth review (c1d81b5..aacbae1), First review, Fourth review, Ninth review (26 Dec 2026, 03:50 UTC): transport free again, Ancient Britain for signed-in accounts, Review 11 (26 Dec 2026, 140af12 → enquiries change), Review 12 (26 Dec 2026, de1a78d → dedf30e, branch social-sign-in merged), Second review (+5 more)
+Cohesion: 0.13
+Nodes (14): Eighth review (26 Dec 2026, 00:10 UTC): paid-only map layers, Fifth review (c1d81b5..aacbae1), First review, Fourth review, Ninth review (26 Dec 2026, 03:50 UTC): transport free again, Ancient Britain for signed-in accounts, Review 11 (26 Dec 2026, 140af12 → enquiries change), Review 12 (26 Dec 2026, de1a78d → dedf30e, branch social-sign-in merged), Review 13 (27 Dec 2026, up to a4d6ffa) (+6 more)
 
 ### Community 127 - "Niche and marketing plan: TCCN and The Magpye Map"
 Cohesion: 0.14
@@ -754,17 +751,21 @@ Nodes (8): name, private, scripts, check, dev, render, share, type
 Cohesion: 0.29
 Nodes (7): { ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID, TOKEN = process.env.CLOUDFLARE_API_TOKEN }, api(), db, HERE, list, media, q()
 
-### Community 139 - "load-week.mjs"
-Cohesion: 0.38
-Nodes (6): api(), db, HERE, put(), q(), queue
+### Community 139 - "ref_node_path"
+Cohesion: 0.07
+Nodes (25): form, H, HERE, api(), db, HERE, put(), q() (+17 more)
 
 ### Community 140 - "Tuesday 29 December"
 Cohesion: 0.50
 Nodes (4): 11:22 ✅ Two villages drowned to give us water., 17:47 ✅ Flyers & business cards in Wigan, 20:46 ✅ The Wigan woods planted by mill workers, Tuesday 29 December
 
-### Community 147 - "Rt"
-Cohesion: 0.14
-Nodes (9): ft(), me(), Vt(), computeLineDistances(), Im(), Rt(), setInterpolation(), setValues() (+1 more)
+### Community 142 - "bt"
+Cohesion: 0.67
+Nodes (3): bt(), Ft(), Ul()
+
+### Community 147 - "be"
+Cohesion: 0.28
+Nodes (9): ae(), be(), ft(), Ge(), Je(), me(), oe(), re() (+1 more)
 
 ### Community 151 - "TCCN website: local-seo-for-wigan-businesses.md"
 Cohesion: 0.17
@@ -923,8 +924,8 @@ Cohesion: 0.40
 Nodes (4): Free heritage map puts 550 historic places across Wigan and the North West in your pocket, Notes for editors, Press release (ready to send), Who to send it to (check each address on their website first)
 
 ### Community 421 - "Magpye marketing: week-2026-12-13/stories/build.mjs + week-2026-12-20/stories/bu"
-Cohesion: 0.10
-Nodes (17): mb, out, { size }, HERE, only, picksFile, SLOT, spec (+9 more)
+Cohesion: 0.08
+Nodes (19): mb, out, { size }, { ads }, BASE_TAGS, HERE, only, queues (+11 more)
 
 ### Community 422 - "Project notes: PROJECTS.md"
 Cohesion: 0.20
@@ -948,23 +949,23 @@ Nodes (5): fitDesc(), fitTitle(), head(), ld(), page()
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `PackageDescription`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1588 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **23 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1600 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **24 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `w()` connect `s_` to `vr.bundle.js`, `Magpye site build: build.mjs + node:crypto`, `_onChangeCallback`, `TCCN website: check.mjs + node:http`?**
-  _High betweenness centrality (0.167) - this node is a cross-community bridge._
+  _High betweenness centrality (0.175) - this node is a cross-community bridge._
 - **Are the 14 inferred relationships involving `constructor()` (e.g. with `a()` and `bt()`) actually correct?**
   _`constructor()` has 14 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `PackageDescription` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ref_node_fs` be split into smaller, more focused modules?**
-  _Cohesion score 0.11052631578947368 - nodes in this community are weakly interconnected._
-- **Why does `constructor()` connect `constructor` to `s_`, `applyMatrix4`, `updateProjectionMatrix`, `vr.bundle.js`, `copy`, `_e`, `TCCN website: lib.mjs + build.mjs`, `It`, `_normalize`, `Rt`, `update`, `toJSON`, `wt`, `sRGBToLinear`?**
-  _High betweenness centrality (0.043) - this node is a cross-community bridge._
+  _Cohesion score 0.14166666666666666 - nodes in this community are weakly interconnected._
+- **Why does `constructor()` connect `constructor` to `s_`, `applyMatrix4`, `updateProjectionMatrix`, `vr.bundle.js`, `copy`, `_e`, `Rt`, `TCCN website: lib.mjs + build.mjs`, `bt`, `It`, `_normalize`, `update`, `toJSON`, `wt`, `sRGBToLinear`?**
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._
 - **Should `Magpye marketing: week-2026-12-06/schedule.md` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
 - **Why does `wa()` connect `TCCN website: lib.mjs + build.mjs` to `constructor`?**
-  _High betweenness centrality (0.032) - this node is a cross-community bridge._
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._

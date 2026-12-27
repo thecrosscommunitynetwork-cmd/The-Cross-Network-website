@@ -424,6 +424,37 @@
      "line": "We change the design until you are happy before it goes live, and you only pay the second half then."
     }
    ]
+  },
+  {
+   "id": "t14",
+   "date": "2027-01-01",
+   "time": "17:23",
+   "service": "All our services",
+   "page": "",
+   "headline": "New year, new project?",
+   "hook": "Got a project planned for the new year?",
+   "endQ": "Need a free quote? Ask us 👇",
+   "scenes": [
+    {
+     "img": "img/hero.jpg",
+     "fit": true,
+     "line": "We're The Cross Community Network: a Wigan Community Interest Company offering drone, web, media, design and print services."
+    },
+    {
+     "img": "img/drone-aerial.jpg",
+     "fit": true,
+     "line": "Simple briefs, honest quotes, no jargon."
+    },
+    {
+     "img": "img/web-home.png",
+     "line": "Professional and fairly priced. From first sketch to final delivery, we look after the detail."
+    },
+    {
+     "img": "img/tccn-print-work-2533.jpg",
+     "fit": true,
+     "line": "Your invoice helps fund mental health support, veteran support, SEND families and local heritage in Wigan."
+    }
+   ]
   }
  ]
 }

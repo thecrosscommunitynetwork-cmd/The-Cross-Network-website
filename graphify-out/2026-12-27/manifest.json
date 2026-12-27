@@ -3804,9 +3804,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/tccn-ads/ads.json": {
-    "mtime": 1798100331.592645,
-    "seen": 1798205692.229934,
-    "ast_hash": "c05cb41ac03ca11789a755410f399c60",
+    "mtime": 1798331139.0580134,
+    "seen": 1798332582.2246115,
+    "ast_hash": "f40aac13966126e132a05f205afb4561",
     "semantic_hash": ""
   },
   "sidequest/marketing/tccn-ads/build.mjs": {
@@ -3822,14 +3822,14 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-13/tccn/queue.json": {
-    "mtime": 1798101357.5657246,
-    "seen": 1798205692.2299852,
+    "mtime": 1798331380.3548014,
+    "seen": 1798332582.225144,
     "ast_hash": "127d1f3b044e7a84e69f9f15474a05b5",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/tccn/queue.json": {
-    "mtime": 1798101357.5697246,
-    "seen": 1798205692.2300048,
+    "mtime": 1798331380.3548014,
+    "seen": 1798332582.2253573,
     "ast_hash": "28e734c207a9878037396f4d3e9ec5ee",
     "semantic_hash": ""
   },
@@ -5304,9 +5304,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/find-places/request.txt": {
-    "mtime": 1798244612.235066,
-    "seen": 1798246044.0970433,
-    "ast_hash": "3bb174bc77b434239c55a8b5fc5682c8",
+    "mtime": 1798331036.746781,
+    "seen": 1798332582.2275307,
+    "ast_hash": "2018c67137919c4691207d11c9eb5fdd",
     "semantic_hash": ""
   },
   "sidequest/marketing/find-places/pics/abbey-ruin.jpg": {
@@ -5694,9 +5694,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-27/tccn/queue.json": {
-    "mtime": 1798101357.5697246,
-    "seen": 1798205692.2300065,
-    "ast_hash": "75f943c0587c08aa8f13658d97da9cb4",
+    "mtime": 1798331380.3548014,
+    "seen": 1798332582.225374,
+    "ast_hash": "22b80d6450d3695505caec8b62f3efec",
     "semantic_hash": ""
   },
   "sidequest/marketing/BACKLINKS.md": {
@@ -6147,6 +6147,90 @@
     "mtime": 1798271259.0033174,
     "seen": 1798272207.609869,
     "ast_hash": "99b654369536ef56809bda861d655696",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-27/perf.json": {
+    "mtime": 1798331853.7844036,
+    "seen": 1798332582.2253602,
+    "ast_hash": "aca328263be47c70998fbabf7bc6ed98",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-27/stories/build.mjs": {
+    "mtime": 1798331096.2877836,
+    "seen": 1798332582.2253633,
+    "ast_hash": "667cc79d9620754f559ebfcfe88593bb",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-27/stories/gen2.py": {
+    "mtime": 1798331096.2535949,
+    "seen": 1798332582.2253644,
+    "ast_hash": "695a20f665184a94f6016ef445aaef0a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-27/stories/picks.json": {
+    "mtime": 1798331663.5508182,
+    "seen": 1798332582.225366,
+    "ast_hash": "2a7c5e21198a96f68532f044536454b3",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-27/stories/queue.json": {
+    "mtime": 1798331826.5174077,
+    "seen": 1798332582.2253678,
+    "ast_hash": "f200bc009cd6a3eafb9705ad99082d4a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-27/stories/stories.json": {
+    "mtime": 1798331110.6669648,
+    "seen": 1798332582.225369,
+    "ast_hash": "aebc83303663faa5143e22229da862ab",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-27/stories/upload.mjs": {
+    "mtime": 1798331096.2879717,
+    "seen": 1798332582.225371,
+    "ast_hash": "4f5c00d7120d49ffefd634ec32365acb",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/weeks/2026-12-20.md": {
+    "mtime": 1798331853.7512448,
+    "seen": 1798332582.2283087,
+    "ast_hash": "ce555d387471a6c665465cb377d309a1",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-27/stories/img/x08-1.jpg": {
+    "mtime": 1798331663.8348184,
+    "seen": 1798332582.244785,
+    "ast_hash": "652d5c4e1ff3cfcebc7fc78eb55de0c0",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-27/stories/img/x08-2.jpg": {
+    "mtime": 1798331663.9905405,
+    "seen": 1798332582.2447894,
+    "ast_hash": "2cf09321a1994e6bf0bbfd63dbe329d7",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-27/stories/img/x08-3.jpg": {
+    "mtime": 1798331664.132489,
+    "seen": 1798332582.2447913,
+    "ast_hash": "7fe242f120db7438531cb169e031a10a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-27/stories/img/x08-4.jpg": {
+    "mtime": 1798331664.2712908,
+    "seen": 1798332582.2447941,
+    "ast_hash": "661f7be3e7b54b3de3a94fa2309cc12c",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-27/stories/img/x08-5.jpg": {
+    "mtime": 1798331664.4254339,
+    "seen": 1798332582.2447972,
+    "ast_hash": "42d16f2ff6e2016000d44f67b80b9f52",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/week-2026-12-27/stories/reels/x08-cover.jpg": {
+    "mtime": 1798331815.3268273,
+    "seen": 1798332582.2448006,
+    "ast_hash": "72cde408c5c3857976301d3577af2822",
     "semantic_hash": ""
   },
   "package-lock.json": {

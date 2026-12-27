@@ -95,9 +95,14 @@ Network** (id `420313497842997`). Posts ticked "Also post to The Magpye Map Face
    `robots.txt`, that the pages answer common questions plainly (for AI answers and search snippets), and that the
    places named in the posts have their own pages. Fix small problems in the code; list anything bigger in the
    weekly notes.
+8b. **Daily limits.** After loading and shuffling new posts, run `node daily-cap.mjs plan`, then `node daily-cap.mjs apply`
+   (see the rule below). It never deletes a post: it only unticks the extra Facebook page or YouTube channel.
 9. **Save.** Commit and push the week folder, the notes and any fixes, then deploy the site if anything changed.
 
 ## Rules
+- **Daily limits (Steve, 27 Dec 2026, unless he says otherwise):** each Facebook page (TCCN and The Magpye Map) and each
+  YouTube channel (OMG Exploring and The CIC Insider) gets no more than 3 posts a day: one morning, one midday, one
+  evening. LinkedIn gets TCCN business adverts only. Plan new posts inside these limits; `daily-cap.mjs` trims any extra.
 - Plain, warm, local words. No jokes about the town. Hashtags: #MagpyeMap plus up to 4 more, from a set in
   `hashtags.md` (keep that file up to date with what step 1 shows works).
 - Push engagement: every post ends with one call to action from `hashtags.md`, mixing "join, it's FREE", "add your
