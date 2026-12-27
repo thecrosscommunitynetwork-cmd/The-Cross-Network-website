@@ -1,0 +1,135 @@
+{
+ "_about": "OMG Exploring batch made 27 Dec 2026. Lines only from each place's checked map text (lore.json); legends said as legends.",
+ "style": "cinematic oil painting, dark moody winter atmosphere, dramatic low light, muted earthy colours, northern england, highly detailed, no text",
+ "stories": [
+  {
+   "id": "x63",
+   "page": "durham-cathedral",
+   "voice": 2,
+   "tags": "folk",
+   "headline": "The milkmaid who found Durham",
+   "endQ": "Have you seen the dun cow carving at Durham?",
+   "hook": "Did you know?",
+   "scenes": [
+    {
+     "p": "a huge Norman cathedral with three towers high on a wooded rock above a river, misty morning",
+     "line": "Durham Cathedral was begun in 1093, and it's one of the greatest Norman buildings in Europe.",
+     "say": "Durham Cathedral was begun in ten ninety-three, and it's one of the greatest Norman buildings in Europe."
+    },
+    {
+     "p": "monks in hooded robes seen from behind carrying a wooden coffin along a muddy moorland track, grey sky, no faces",
+     "line": "Legend says monks fleeing the Vikings carried St Cuthbert's coffin around the north for years."
+    },
+    {
+     "p": "a plain wooden coffin resting on a hillside path, monks far away, evening light, no faces",
+     "line": "When the coffin stopped and would not move, they had to choose a new home for it."
+    },
+    {
+     "p": "a brown dun cow grazing on a wooded hilltop by a river bend, a milkmaid far away seen from behind, no faces",
+     "line": "A milkmaid looking for her dun cow pointed them to Dun Holm, and they built the cathedral there."
+    },
+    {
+     "p": "a weathered stone carving of a milkmaid and a cow on an old cathedral wall, soft light",
+     "line": "Today a carving of the milkmaid and her cow is on the cathedral wall."
+    }
+   ]
+  },
+  {
+   "id": "x64",
+   "page": "st-oswalds-church",
+   "voice": 6,
+   "tags": "folk",
+   "headline": "The chest that chose farmers' wives",
+   "endQ": "Could you lift the lid of the Peover chest?",
+   "hook": "Did you know?",
+   "scenes": [
+    {
+     "p": "a black and white timber-framed medieval church with a stone tower at the end of a cobbled lane, winter afternoon",
+     "line": "In Lower Peover, Cheshire, stands St Oswald's, one of the oldest timber-framed churches in England."
+    },
+    {
+     "p": "old dark oak box pews inside a timber-framed church, candlelight, empty",
+     "line": "A church was founded here in 1269. It still has its old box pews.",
+     "say": "A church was founded here in twelve sixty-nine. It still has its old box pews."
+    },
+    {
+     "p": "a huge ancient oak chest carved from a single tree trunk, iron bands, in a dim church",
+     "line": "The church keeps a great oak chest, cut from a single tree."
+    },
+    {
+     "p": "a heavy wooden chest lid being raised by one arm, close-up of a hand and sleeve only, no face, candlelight",
+     "line": "Legend says a local girl who could lift its heavy lid with one arm was strong enough to be a Cheshire farmer's wife."
+    },
+    {
+     "p": "a cobbled lane leading to a black and white church and an old inn, golden evening light, no people",
+     "line": "The church stands at the end of a cobbled lane, beside an old inn."
+    }
+   ]
+  },
+  {
+   "id": "x65",
+   "page": "robin-hoods-stone",
+   "voice": 8,
+   "tags": "anc",
+   "headline": "Robin Hood's Stone",
+   "endQ": "Have you spotted Robin Hood's Stone in Liverpool?",
+   "hook": "Did you know?",
+   "scenes": [
+    {
+     "p": "a tall rough prehistoric standing stone behind low railings in a quiet city street, autumn leaves",
+     "line": "In Mossley Hill, Liverpool, stands Robin Hood's Stone, a prehistoric standing stone."
+    },
+    {
+     "p": "close-up of small round cup marks carved into an ancient weathered stone surface",
+     "line": "It has cup marks carved into it, probably from the Bronze Age."
+    },
+    {
+     "p": "an ancient landscape at dawn with a lone standing stone on open grassland, Bronze Age, no people",
+     "line": "It's one of the few prehistoric monuments in Liverpool, along with the Calder Stones."
+    },
+    {
+     "p": "medieval archers seen from behind sharpening arrows on a large stone, dusk, no faces",
+     "line": "The deep grooves on the stone are said to have been made by archers sharpening their arrows."
+    },
+    {
+     "p": "a standing stone in a small fenced garden at dusk, street lamp glow, no people",
+     "line": "That's how it got its link to Robin Hood. It was moved to where it stands today in 1928.",
+     "say": "That's how it got its link to Robin Hood. It was moved to where it stands today in nineteen twenty-eight."
+    }
+   ]
+  },
+  {
+   "id": "x66",
+   "page": "rufford-old-hall",
+   "voice": 10,
+   "tags": "hist",
+   "headline": "Did Shakespeare play here?",
+   "endQ": "Do you think Shakespeare performed at Rufford?",
+   "hook": "Did you know?",
+   "scenes": [
+    {
+     "p": "a black and white Tudor timber-framed hall with tall chimneys and a lawn, winter morning",
+     "line": "Near Ormskirk stands Rufford Old Hall, built in the 1530s by Sir Robert Hesketh.",
+     "say": "Near Ormskirk stands Rufford Old Hall, built in the fifteen thirties by Sir Robert Hesketh."
+    },
+    {
+     "p": "a Tudor great hall with a hammerbeam roof and a carved wooden screen, candlelight, empty",
+     "line": "Its great hall has a hammerbeam roof and a rare carved wooden screen that can be moved."
+    },
+    {
+     "p": "Elizabethan travelling players seen from behind unloading costumes from a cart at a manor, no faces",
+     "line": "Tradition says a young William Shakespeare spent time with Alexander Hoghton, who left his players and costumes to his Hesketh neighbour."
+    },
+    {
+     "p": "a candlelit Tudor hall set up as a stage, an actor in Elizabethan costume seen from behind, no face",
+     "line": "Some believe Shakespeare performed in this very hall."
+    },
+    {
+     "p": "a Tudor hall at dusk with warm windows and a garden path, no people",
+     "line": "The Hesketh family lived here until 1936, when they gave it to the National Trust.",
+     "say": "The Hesketh family lived here until nineteen thirty-six, when they gave it to the National Trust."
+    }
+   ]
+  }
+ ]
+}
