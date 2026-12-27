@@ -5616,9 +5616,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/last-reviewed.txt": {
-    "mtime": 1798404539.814951,
-    "seen": 1798404541.591459,
-    "ast_hash": "68529a90104904361b41a1cb20d08aa1",
+    "mtime": 1798411619.8566449,
+    "seen": 1798411622.2827232,
+    "ast_hash": "e8c736809d4668210a927d856dffb073",
     "semantic_hash": ""
   },
   "sidequest/marketing/move-to-r2.mjs": {
@@ -5700,9 +5700,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/BACKLINKS.md": {
-    "mtime": 1798100475.7856722,
-    "seen": 1798205692.2301621,
-    "ast_hash": "4845d7189faf42415f40bf01828cc5f0",
+    "mtime": 1798408115.127591,
+    "seen": 1798411622.2828183,
+    "ast_hash": "a8ceccf05d2b1b977ecc9345976503cc",
     "semantic_hash": ""
   },
   "sidequest/marketing/SCHEDULE.md": {
@@ -6054,9 +6054,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/2026-12-25-diff.md": {
-    "mtime": 1798404539.811115,
-    "seen": 1798404541.5914571,
-    "ast_hash": "4529ac732cfc95a88aaf10730ba13396",
+    "mtime": 1798411619.8525178,
+    "seen": 1798411622.2827184,
+    "ast_hash": "a862fc78ec8d829422c76c1fc4082e90",
     "semantic_hash": ""
   },
   "docs/links.md": {
@@ -6255,6 +6255,24 @@
     "mtime": 1798392866.296357,
     "seen": 1798394331.8991032,
     "ast_hash": "8d76e4a1727c05edfef093a4db3da704",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/linkedin-carousels/website-signs.html": {
+    "mtime": 1798408494.443238,
+    "seen": 1798411622.2832606,
+    "ast_hash": "9655d3493031ca8262ee15daa4d0cfeb",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/linkedin-carousels/website-signs.txt": {
+    "mtime": 1798408505.9402626,
+    "seen": 1798411622.2832632,
+    "ast_hash": "d6a6884503e37a9f24f1bab7d0573af2",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/linkedin-carousels/website-signs.pdf": {
+    "mtime": 1798408495.4641225,
+    "seen": 1798411622.2852793,
+    "ast_hash": "ba5f7f79f1ada3a582dea637abefe1c6",
     "semantic_hash": ""
   },
   "package-lock.json": {
