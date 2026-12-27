@@ -42,6 +42,27 @@ Most important first:
 7. **Tech Behemoths**: techbehemoths.com free company profile. It already shows on page 1 for "web design Wigan".
 8. **Facebook, Instagram, LinkedIn, YouTube and TikTok "About" sections**: make sure each one links to the website.
 
+More free UK directories (checked 27 Dec 2026 against several UK directory round-ups; each says the basic listing is free):
+9. **Thomson Local**: thomsonlocal.com
+10. **Scoot**: scoot.co.uk (one listing also shows on Touch Local and the Scoot network)
+11. **Cylex UK**: cylex-uk.co.uk
+12. **Hotfrog UK**: hotfrog.co.uk
+13. **192.com business**: 192.com
+14. **Yelp UK**: yelp.co.uk (business owners' page: biz.yelp.co.uk)
+15. **Brownbook**: brownbook.net
+16. **Foursquare**: foursquare.com (feeds other apps' maps)
+17. **Nextdoor business page**: nextdoor.co.uk (local neighbours recommend businesses)
+18. **socialenterprises.co.uk**: says "add a listing for free"; good fit for a CIC.
+Not free: the Social Enterprise UK directory (members only, paid membership). Skip anything that asks for a card.
+
+Address: every listing asks for one. Until you choose the address to show (Steve's compliance choice 2), pick
+"I serve customers at their location / hide my address" where the directory offers it, and use the same name,
+website, phone and email everywhere. Mismatched details on different sites can stop Google trusting them.
+
+Do one business listing for TCCN only, and put The Magpye Map in its description and links. A second business
+listing with the same details could look like a duplicate. The Magpye Map gets its links from history and heritage
+websites instead (section 2).
+
 For The Magpye Map (themagpyemap.co.uk), use the description:
 "A free interactive heritage map of Wigan and beyond: history, folklore, ghost stories and hidden gems at real
 places, made by The Cross Community Network CIC."
