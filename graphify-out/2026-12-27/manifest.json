@@ -1674,9 +1674,9 @@
     "semantic_hash": ""
   },
   "tccn/site/style.css": {
-    "mtime": 1798201377.6800551,
-    "seen": 1798205692.2300959,
-    "ast_hash": "6bd8373f38e465c8cd8ea3aae299df99",
+    "mtime": 1798348512.392338,
+    "seen": 1798350428.8414235,
+    "ast_hash": "f65a91134335379891c2d71595a4be23",
     "semantic_hash": ""
   },
   "tccn/README.md": {
@@ -5616,9 +5616,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/last-reviewed.txt": {
-    "mtime": 1798336030.4620206,
-    "seen": 1798339681.9481618,
-    "ast_hash": "8e35e42c45dbda4d072e3c0cf54f0f31",
+    "mtime": 1798339682.6051338,
+    "seen": 1798350428.841971,
+    "ast_hash": "57a4d3424836c97d2eff59caa94f3ff9",
     "semantic_hash": ""
   },
   "sidequest/marketing/move-to-r2.mjs": {
@@ -6054,9 +6054,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/2026-12-25-diff.md": {
-    "mtime": 1798336030.4620206,
-    "seen": 1798339681.9481564,
-    "ast_hash": "c1f23e7fe3e61f628c8f99d8e9134be5",
+    "mtime": 1798339682.6051338,
+    "seen": 1798350428.8419683,
+    "ast_hash": "8769083f27b7550d7d4f7a79ebcfae2a",
     "semantic_hash": ""
   },
   "docs/links.md": {

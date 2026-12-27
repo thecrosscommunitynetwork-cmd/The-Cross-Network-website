@@ -5616,9 +5616,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/last-reviewed.txt": {
-    "mtime": 1798339682.6051338,
-    "seen": 1798350428.841971,
-    "ast_hash": "57a4d3424836c97d2eff59caa94f3ff9",
+    "mtime": 1798350429.3029828,
+    "seen": 1798360805.21443,
+    "ast_hash": "4831550849707a833a2bdd460b022302",
     "semantic_hash": ""
   },
   "sidequest/marketing/move-to-r2.mjs": {
@@ -5634,9 +5634,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/linkedin-ads/ads.json": {
-    "mtime": 1798072291.0865004,
-    "seen": 1798205692.2297788,
-    "ast_hash": "7a1dff90c9fc0ef4dcb4e6cb5c55e4f4",
+    "mtime": 1798357694.381954,
+    "seen": 1798360805.2110329,
+    "ast_hash": "4d5a35cc738f45d71ea0c05c52fb1653",
     "semantic_hash": ""
   },
   "sidequest/marketing/linkedin-ads/build.mjs": {
@@ -6054,9 +6054,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/2026-12-25-diff.md": {
-    "mtime": 1798339682.6051338,
-    "seen": 1798350428.8419683,
-    "ast_hash": "8769083f27b7550d7d4f7a79ebcfae2a",
+    "mtime": 1798350429.3029828,
+    "seen": 1798360805.214428,
+    "ast_hash": "0719d8259afaef1400af98e3a41fd29e",
     "semantic_hash": ""
   },
   "docs/links.md": {
@@ -6237,6 +6237,18 @@
     "mtime": 1798337441.1562092,
     "seen": 1798339681.9404347,
     "ast_hash": "23c89ad6925f2b3e2a74fe1b4914bd7b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/omg-daily/2026-12-29/picks.json": {
+    "mtime": 1798360193.8927746,
+    "seen": 1798360805.2120364,
+    "ast_hash": "739f0de3774c4361069ce2388880a328",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/omg-daily/2026-12-29/stories.json": {
+    "mtime": 1798357650.47901,
+    "seen": 1798360805.2120385,
+    "ast_hash": "f1a587fd58ec8aeaa338cda6c88a8a6e",
     "semantic_hash": ""
   },
   "package-lock.json": {
