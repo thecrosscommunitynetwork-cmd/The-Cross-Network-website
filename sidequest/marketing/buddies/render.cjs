@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const http=require('http');const fs=require('fs');const path=require('path');
 const D=__dirname, EP=process.argv[2], only=process.argv[3]?process.argv[3].split(',').map(Number):null;
 const T={'.html':'text/html','.js':'text/javascript','.json':'application/json'};
-const srv=http.createServer((q,r)=>{const f=path.join(D,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,b)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});r.end(b)})}).listen(8767);
+const srv=http.createServer((q,r)=>{const f=path.resolve(D,'.'+path.posix.normalize('/'+decodeURIComponent(q.url.split('?')[0])));if(!f.startsWith(path.resolve(D)+path.sep)){r.writeHead(403);r.end();return}fs.readFile(f,(e,b)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});r.end(b)})}).listen(8767,'127.0.0.1');
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:1080,height:1920}});
 p.on('pageerror',e=>console.log('PAGEERR',e.message));p.on('console',m=>{if(m.type()==='error')console.log('CONSOLE',m.text())});
 await p.goto('http://localhost:8767/world.html');await p.waitForFunction(()=>window.ready,{timeout:60000});
