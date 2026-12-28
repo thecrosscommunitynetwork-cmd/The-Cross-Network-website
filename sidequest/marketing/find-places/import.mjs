@@ -101,6 +101,7 @@ for (const e of raw.elements || []) {
   const [cat, kind] = c;
   if (theme !== 'mix' && cat !== theme) continue;
   if (e.tags.name && /^(pillbox|bunker|ruin|ruins|stone|well|cross|tumulus|barrow|cairn)$/i.test(e.tags.name.trim())) e.tags = { ...e.tags, name: '' }; // a bare word is not a real name
+  if (e.tags.historic === 'wreck' && /\b(divable|dive|diving|training)\b/i.test(e.tags.name || '')) continue; // dive-training props in quarries (28 Dec 2026), not real wrecks
   if (!e.tags.name && !['pillbox', 'bunker', 'frontline-place'].includes(kind)) continue; // only wartime defences may be named from the nearest town
   const near = nearest(e.lat, e.lon), w = words(e.tags, kind, near);
   if (dupe(w.name, e.lat, e.lon)) continue;
