@@ -2169,6 +2169,18 @@ test('discoveries wait hidden until staff approve their day, then show on the ma
   assert.ok(txt.includes('Old Barrow | Discovery: barrow |'));
   assert.ok(txt.includes('Other Day | Discovery: barrow (waiting) |'), 'waiting ones too, so they are not found twice');
   assert.ok(txt.includes('Stone Circle | Discovery: legend-stone'), 'the | in a name is cleaned');
+  // old villages (Steve, 28 Dec 2026): a named set approved on its own, with facts reworded from Wikipedia
+  await add('vheptonstall', { ...base, n: 'Heptonstall', cat: 'village', kind: 'old-village', src: 'https://en.wikipedia.org/wiki/Heptonstall', batch: 'villages-2026-12-28' });
+  await add('vbad', { ...base, n: 'Bad Link', cat: 'village', kind: 'old-village', src: 'https://evil.example/wiki/x', batch: 'villages-2026-12-28' });
+  const vr = await call('GET', '/api/discoveries/review?list=1&batch=villages-2026-12-28&n=5', { cookie: boss });
+  assert.deepEqual(vr.j.sample.map(x => x.n), ['Bad Link', 'Heptonstall'], 'a named set can be listed');
+  assert.equal((await call('POST', '/api/discoveries/approve', { cookie: boss, body: { batch: 'villages-<b>' } })).status, 400, 'bad set names are refused');
+  assert.equal((await call('POST', '/api/discoveries/approve', { cookie: boss, body: { batch: 'villages-2026-12-28' } })).j.approved, 2);
+  r = await call('GET', '/api/discoveries');
+  assert.ok(r.j.rows.some(x => x[0] === 'vheptonstall' && x[4] === 'village'), 'villages show on their own layer');
+  assert.ok(r.j.rows.some(x => x[0] === 'osmn789') === false, 'the other day is still waiting');
+  assert.equal((await call('GET', '/api/discoveries/one?id=vheptonstall')).j.src, 'https://en.wikipedia.org/wiki/Heptonstall', 'Wikipedia links are kept');
+  assert.equal((await call('GET', '/api/discoveries/one?id=vbad')).j.src, '', 'other links are dropped');
 });
 
 // ---------- email list: double opt-in from the map, TheCrossNetwork site and plain forms ----------

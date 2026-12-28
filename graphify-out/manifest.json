@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1798403719.1347158,
-    "seen": 1798404476.8316834,
-    "ast_hash": "66243567f9fd734139540dc5db6f3e64",
+    "mtime": 1798453390.2391856,
+    "seen": 1798454903.676362,
+    "ast_hash": "9f5915781e36570f1bdbd8e31df2b439",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -1188,15 +1188,15 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1798391937.1512315,
-    "seen": 1798394331.902701,
-    "ast_hash": "8c5ee2c96dea203febb64f3a92de710f",
+    "mtime": 1798453384.332158,
+    "seen": 1798454903.674912,
+    "ast_hash": "b4964fdf343bceb2c085f8d47342d7b2",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1798391945.4084773,
-    "seen": 1798394331.9027057,
-    "ast_hash": "d86a47e6a0f7fa990fd84df354297cd1",
+    "mtime": 1798453612.9901235,
+    "seen": 1798454903.674914,
+    "ast_hash": "53ad51c243392c1fd821f7ceef7fa4f3",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
@@ -3564,9 +3564,9 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1798394326.687448,
-    "seen": 1798394331.9037466,
-    "ast_hash": "047370163e769fb5f79856c74b7a8d85",
+    "mtime": 1798454900.1941803,
+    "seen": 1798454903.6757824,
+    "ast_hash": "27a60bd6b47b473966e5900fee4c36b8",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
@@ -5274,9 +5274,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/find-places/kinds.json": {
-    "mtime": 1798004867.7391243,
-    "seen": 1798205692.2297685,
-    "ast_hash": "5864a816c9721000e3c8483d806a1843",
+    "mtime": 1798453416.97049,
+    "seen": 1798454903.672212,
+    "ast_hash": "4ed1d9768038ba0bb570104b2335b5c6",
     "semantic_hash": ""
   },
   "sidequest/marketing/find-places/themes.mjs": {
@@ -5298,9 +5298,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/find-places/README.md": {
-    "mtime": 1798015216.6594868,
-    "seen": 1798205692.2301743,
-    "ast_hash": "f3e0accded92b6daa81e70d33e26b4df",
+    "mtime": 1798454900.1953948,
+    "seen": 1798454903.6764884,
+    "ast_hash": "605896f3ece06dcefc4594238db3fbd1",
     "semantic_hash": ""
   },
   "sidequest/marketing/find-places/request.txt": {
@@ -6054,9 +6054,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/2026-12-25-diff.md": {
-    "mtime": 1798426088.69466,
-    "seen": 1798426090.8554947,
-    "ast_hash": "1c6674c39dceeed999905c0e443443a3",
+    "mtime": 1798454900.1953948,
+    "seen": 1798454903.6763058,
+    "ast_hash": "4ccebb5933ef021376374e696ea9ae3f",
     "semantic_hash": ""
   },
   "docs/links.md": {
@@ -6285,6 +6285,18 @@
     "mtime": 1798444091.2535493,
     "seen": 1798445553.3757145,
     "ast_hash": "bfe81be61b7269fd66aeca94414e25fd",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/lost-village.jpg": {
+    "mtime": 1798453595.1792066,
+    "seen": 1798454903.6792817,
+    "ast_hash": "a2f374f516ab9ea6d86319a24020540a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/old-village.jpg": {
+    "mtime": 1798453595.1554058,
+    "seen": 1798454903.6793835,
+    "ast_hash": "6afec5c70a72b60b42dc163d2f458a25",
     "semantic_hash": ""
   },
   "package-lock.json": {

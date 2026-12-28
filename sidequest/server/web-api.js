@@ -1624,7 +1624,11 @@ export async function placesList(env, url) {
 // ---------- Discoveries: places found each day from OpenStreetMap (marketing/find-places.mjs) ----------
 // Each is disc/<id>: { n, lat, lng, cat, kind, about, src, osm, batch, st: 'pending'|'live', t }. Steve checks a few
 // at random, then approves the day's batch. The map loads the live ones as one small list and the words on opening.
-export const DISC_CATS = ['dark', 'mystery', 'ancient', 'folk', 'front', 'forgot'];
+export const DISC_CATS = ['dark', 'mystery', 'ancient', 'folk', 'front', 'forgot', 'village']; // village: old picturesque villages (Steve, 28 Dec 2026)
+// A batch is a day (the daily finder) or a named set on a day, such as villages-2026-12-28, so a set can be approved on its own.
+const DISC_BATCH = /^(?:[a-z]{3,12}-)?\d{4}-\d{2}-\d{2}$/;
+// A place's facts come from OpenStreetMap, or (villages) from Wikipedia, reworded and linked.
+const DISC_SRC = /^https:\/\/(?:www\.openstreetmap\.org\/(?:node|way|relation)\/\d+|en\.wikipedia\.org\/wiki\/[A-Za-z0-9%_(),.'-]{1,120})$/;
 const DISC_ID = /^[a-z0-9]{3,40}$/;
 // Reels (Steve, 25 Dec 2026): everyone can watch the videos we've already posted, from the 🎥 tab on the map. Only posts
 // that went out to YouTube are listed, so they play from YouTube and take no space on the site. Nothing else is shared.
@@ -1659,7 +1663,7 @@ async function discOne(env, me, url) {
   if (!DISC_ID.test(id)) return fail(400, 'Bad id.');
   const d = await readDoc(env, 'disc/' + id);
   if (!d || (d.st !== 'live' && !(me && me.admin))) return fail(404, 'Not found.');
-  return json({ ok: true, id, n: str(d.n, 100), about: str(d.about, 1200), src: /^https:\/\/www\.openstreetmap\.org\/(node|way|relation)\/\d+$/.test(d.src || '') ? d.src : '', kind: str(d.kind, 30), st: d.st }, 200, d.st === 'live' ? { 'cache-control': 'public, max-age=3600' } : {});
+  return json({ ok: true, id, n: str(d.n, 100), about: str(d.about, 1200), src: DISC_SRC.test(d.src || '') ? d.src : '', kind: str(d.kind, 30), st: d.st }, 200, d.st === 'live' ? { 'cache-control': 'public, max-age=3600' } : {});
 }
 // staff: how many are waiting in each day's batch, and a random handful from one batch to spot-check
 async function discReview(env, me, url) {
@@ -1669,7 +1673,7 @@ async function discReview(env, me, url) {
   // list=1 pages through a day's waiting places in name order (off = how many to skip); otherwise a random sample.
   const list = url.searchParams.get('list') === '1', off = Math.max(0, Math.min(100000, +url.searchParams.get('off') || 0));
   let sample = [], pics = {};
-  if (/^\d{4}-\d{2}-\d{2}$/.test(b)) {
+  if (DISC_BATCH.test(b)) {
     const q = "SELECT path, data FROM docs WHERE coll='disc' AND del=0 AND json_extract(data,'$.batch')=?1 AND json_extract(data,'$.st')='pending' ORDER BY " + (list ? "json_extract(data,'$.n') COLLATE NOCASE, path LIMIT ?2 OFFSET ?3" : 'RANDOM() LIMIT ?2');
     const { results = [] } = await (list ? env.DB.prepare(q).bind(b, k, off) : env.DB.prepare(q).bind(b, k)).all();
     sample = results.map(r => { const d = JSON.parse(r.data); return { id: r.path.slice(5), n: d.n, cat: d.cat, kind: d.kind, about: d.about, lat: d.lat, lng: d.lng, src: d.src, near: d.near }; });
@@ -1681,7 +1685,7 @@ async function discReview(env, me, url) {
 async function discApprove(env, me, body) {
   if (!me || !me.admin) return fail(403, 'Staff only.');
   const b = String(body && body.batch || '');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(b)) return fail(400, 'Which day?');
+  if (!DISC_BATCH.test(b)) return fail(400, 'Which day?');
   const r = await env.DB.prepare("UPDATE docs SET data=json_set(data,'$.st','live','$.ok',?2,'$.okBy',?3), t=?2 WHERE coll='disc' AND del=0 AND json_extract(data,'$.batch')=?1 AND json_extract(data,'$.st')='pending'").bind(b, Date.now(), me.id).run();
   return json({ ok: true, approved: (r.meta && r.meta.changes) || 0 });
 }
