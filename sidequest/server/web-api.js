@@ -2367,6 +2367,51 @@ export async function ytChannels(env, now = Date.now(), fresh = false) {
 // YouTube's daily allowance (23 Dec 2026): through Composio's own Google app it is shared with every Composio user,
 // so it runs out. Say that plainly instead of a puzzling "couldn't find the channel".
 export const YT_QUOTA_MSG = 'YouTube’s daily upload allowance is used up. It is shared with other Composio users until our own free Google key is set up. It will try again later.';
+// YouTube tags (Steve, 28 Dec 2026): as many as YouTube allows (500 characters in all, a tag with spaces counts its
+// quote marks) and a different set on every post: the post's own tags and title words first, then topic tags in an
+// order shuffled by the post itself.
+const YT_POOL = {
+  mm: ['The Magpye Map', 'Magpye Map', 'OMG Exploring', 'Wigan', 'Wigan history', 'Leigh', 'Lancashire', 'Lancashire history', 'Greater Manchester',
+    'North West England', 'England', 'UK history', 'British history', 'local history', 'heritage', 'history', 'hidden history', 'history facts',
+    'did you know', 'folklore', 'legends', 'local legends', 'myths and legends', 'ghost stories', 'mysteries', 'old buildings', 'historic places',
+    'historic buildings', 'churches', 'castles', 'heritage sites', 'places to visit', 'days out', 'days out UK', 'things to do', 'explore', 'exploring',
+    'UK travel', 'walks', 'history shorts', 'shorts', 'storytelling', 'true stories', 'history lovers', 'heritage walks', 'family days out', 'Britain'],
+  tc: ['The Cross Community Network', 'TCCN', 'CIC', 'community interest company', 'social enterprise', 'Wigan', 'Wigan business', 'Greater Manchester',
+    'Lancashire', 'local business', 'small business', 'small business tips', 'web design', 'website design', 'websites', 'web development', 'branding',
+    'logo design', 'flyers', 'business cards', 'printing', 'drone', 'drone services', 'aerial photography', 'aerial video', 'digital marketing',
+    'marketing', 'community', 'community projects', 'heritage', 'The Magpye Map', 'UK business', 'startup', 'shorts', 'get a quote']
+};
+// place- and subject-specific topic tags: only added when the post itself mentions them, so no tag misleads
+const YT_ONLY_IF_SAID = new Set(['Wigan', 'Wigan history', 'Leigh', 'Lancashire', 'Lancashire history', 'Greater Manchester', 'North West England',
+  'folklore', 'legends', 'local legends', 'myths and legends', 'ghost stories', 'mysteries', 'churches', 'castles', 'walks', 'heritage walks',
+  'Wigan business', 'web design', 'website design', 'websites', 'web development', 'branding', 'logo design', 'flyers', 'business cards', 'printing',
+  'drone', 'drone services', 'aerial photography', 'aerial video', 'community projects', 'The Magpye Map', 'startup', 'get a quote']);
+const ytTagLen = t => t.length + (t.includes(' ') ? 2 : 0);
+export function ytTags(s, tc) {
+  const y = s.yt || {}, seen = new Set(), out = [];
+  let used = 0;
+  const add = t => {
+    t = String(t || '').replace(/^#/, '').replace(/[<>",]/g, '').replace(/\s+/g, ' ').trim();
+    const k = t.toLowerCase();
+    if (t.length < 2 || t.length > 40 || seen.has(k)) return;
+    const n = ytTagLen(t) + (out.length ? 1 : 0);
+    if (used + n > 500) return;
+    seen.add(k); out.push(t); used += n;
+  };
+  (y.tags || []).forEach(add);
+  (String(s.ig || '') + ' ' + String(s.fb || '')).match(/#[A-Za-z0-9_]+/g)?.forEach(h => add(h.slice(1).replace(/_/g, ' ')));
+  const title = String(y.title || s.title || '').replace(/#\w+/g, '').trim();
+  if (title) add(title);
+  title.split(/\s*[|:\-–—,!?]\s*/).forEach(add);
+  title.split(/\s+/).filter(w => w.length > 3 && /^[A-Z]/.test(w)).forEach(w => add(w.replace(/[^A-Za-z'’]/g, '')));
+  // shuffle the topic tags by the post's own text, so every post gets them in a different order
+  let h = 2166136261; for (const ch of title + String(s.when || '') + String(s.ig || '').slice(0, 80)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  const pool = [...YT_POOL[tc ? 'tc' : 'mm']];
+  for (let i = pool.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; const j = h % (i + 1); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const said = (title + ' ' + String(s.ig || '') + ' ' + String(s.fb || '') + ' ' + (y.tags || []).join(' ')).toLowerCase();
+  pool.filter(t => !YT_ONLY_IF_SAID.has(t) || said.includes(t.toLowerCase().replace(/ (history|business|stories)$/, '').replace(/s$/, ''))).forEach(add);
+  return out;
+}
 const ytQuota = e => /quota/i.test(String(e && e.message || e || ''));
 async function socYt(env, s, r) {
   try { return await socYtGo(env, s, r); } catch (e) { if (ytQuota(e)) throw new Error(YT_QUOTA_MSG); throw e; }
@@ -2378,7 +2423,7 @@ async function socYtGo(env, s, r) {
   if (!ch) throw new Error('Couldn’t find the “' + SOC_YT_CH[tc ? 'tc' : 'mm'] + '” YouTube channel. In the admin panel’s Social posts box, check the YouTube line shows ✅ for it; if not, tap Connect a YouTube channel and pick that channel when Google asks.');
   // OMG Exploring: animated story videos only, using the copy that ends "OMG Exploring is affiliated with The Magpye Map"
   if (!tc && !/^https:\/\/themagpyemap\.co\.uk\/api\/file\/f[A-Za-z0-9]{10,20}$/.test(String(s.ytVideo || ''))) throw new Error('No OMG Exploring copy of this video.');
-  const y = s.yt || {}, tags = (y.tags && y.tags.length ? y.tags : String(s.ig || '').match(/#[A-Za-z0-9_]+/g) || []).map(t => String(t).replace('#', '')).slice(0, 15);
+  const y = s.yt || {}, tags = ytTags(s, tc);
   const t0 = String(y.title || s.title || 'The Magpye Map').slice(0, 90);
   const title = (/#shorts\b/i.test(t0) ? t0 : t0 + ' #Shorts').slice(0, 100);
   const desc = (String(y.desc || s.fb || s.ig || '').slice(0, 4700) + (tc ? '' : '\n\nOMG Exploring is affiliated with The Magpye Map: https://themagpyemap.co.uk')).slice(0, 4900);

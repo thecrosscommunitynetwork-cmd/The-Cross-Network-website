@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { sync, SOC_TT, SOC_STEPS_PER_TICK, r2Delete, AI_PEND, YT_QUOTA_MSG, socRetry, socNextFree, ytChannels, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep, LI_UPLOAD_URL } from './web-api.js';
+import { sync, SOC_TT, SOC_STEPS_PER_TICK, r2Delete, AI_PEND, YT_QUOTA_MSG, socRetry, socNextFree, ytChannels, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ytTags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep, LI_UPLOAD_URL } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -2303,4 +2303,16 @@ test('social sign-in refuses a wrong state, a token for another site, an uncheck
 test('the owner account cannot be opened through Facebook or a mailbox Google does not run', async () => {
   const { via, who } = setupSocial(); who.email = 'boss@example.org';
   for (const p of ['facebook', 'google']) { const r = await via(p); assert.equal(r.loc, '/#signin-staff'); assert.equal(r.sid, ''); }
+});
+
+test('YouTube tags: fill up to 500 characters and differ between posts', () => {
+  const a = ytTags({ title: 'Haigh Hall: the lady in grey', ig: 'A story #Haigh #WiganHistory', when: 1 }, false);
+  const b = ytTags({ title: 'Mab\'s Cross, Wigan', ig: 'Legend #MabsCross', when: 2 }, false);
+  const len = x => x.reduce((n, t) => n + t.length + (t.includes(' ') ? 2 : 0), 0) + x.length - 1;
+  assert.ok(len(a) <= 500 && len(b) <= 500);
+  assert.ok(a.length >= 25 && b.length >= 25, 'many tags');
+  assert.ok(a.includes('Haigh') && a.includes('WiganHistory') && a.includes('Haigh Hall'));
+  assert.notDeepEqual(a, b);
+  assert.equal(new Set(a.map(x => x.toLowerCase())).size, a.length, 'no repeats');
+  assert.ok(ytTags({ title: 'Web design', brand: 'tccn' }, true).includes('TCCN'));
 });
