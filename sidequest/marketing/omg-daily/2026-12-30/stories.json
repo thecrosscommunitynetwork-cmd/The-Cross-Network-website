@@ -1,0 +1,104 @@
+{
+ "_about": "OMG Exploring batch made 28 Dec 2026. Lines only from each place's checked map text (lore.json); legends said as legends.",
+ "style": "cinematic oil painting, dark moody winter atmosphere, dramatic low light, muted earthy colours, northern england, highly detailed, no text",
+ "stories": [
+  {
+   "id": "x67",
+   "page": "richmond-castle",
+   "voice": 3,
+   "tags": "folk",
+   "headline": "The knights asleep under Richmond Castle",
+   "endQ": "Would you go looking for the sleeping knights?",
+   "hook": "Did you know?",
+   "scenes": [
+    {
+     "p": "a large ruined Norman stone castle keep on a cliff above a river and a small market town, misty morning",
+     "line": "Richmond Castle in North Yorkshire was begun in the 1070s by Alan the Red, a follower of William the Conqueror.",
+     "say": "Richmond Castle in North Yorkshire was begun in the ten seventies by Alan the Red, a follower of William the Conqueror."
+    },
+    {
+     "p": "old grey stone castle walls and a tall square keep against a pale sky, grass in front, no people",
+     "line": "It's one of the best-preserved Norman castles in Britain."
+    },
+    {
+     "p": "armoured knights asleep around a stone table in a dark candlelit cave, seen from far away, no faces",
+     "line": "Legend says King Arthur and his knights sleep in a cave beneath the castle."
+    },
+    {
+     "p": "a lone man holding a lantern seen from behind walking into a dark rocky cave tunnel, no faces",
+     "line": "A man called Potter Thompson is said to have found them…"
+    },
+    {
+     "p": "a man running out of a cave mouth at dusk seen from behind, a castle on the cliff above, no faces",
+     "line": "…but he fled when they began to wake."
+    }
+   ]
+  },
+  {
+   "id": "x68",
+   "page": "calderstones-park",
+   "voice": 7,
+   "tags": "anc",
+   "headline": "Liverpool's 5,000-year-old stones",
+   "endQ": "Have you seen the Calder Stones?",
+   "hook": "Did you know?",
+   "scenes": [
+    {
+     "p": "ancient standing stones in a park, soft daylight, trees behind, no people",
+     "line": "In Calderstones Park in Liverpool there are six stones from a Neolithic tomb about 5,000 years old.",
+     "say": "In Calderstones Park in Liverpool there are six stones from a Neolithic tomb about five thousand years old."
+    },
+    {
+     "p": "close-up of a weathered grey stone carved with spiral patterns and small round cup marks",
+     "line": "They're carved with spirals and cup marks, and they're among the oldest monuments in Merseyside."
+    },
+    {
+     "p": "a Victorian park with a grand old house, wide lawns and tall trees, people far away, no faces",
+     "line": "The park was once a private estate, and it's been public since 1902.",
+     "say": "The park was once a private estate, and it's been public since nineteen oh two."
+    },
+    {
+     "p": "a huge ancient gnarled oak tree with heavy spreading branches held up by supports, autumn light",
+     "line": "Legend says a medieval court met under the Allerton Oak, which is said to be over 1,000 years old.",
+     "say": "Legend says a medieval court met under the Allerton Oak, which is said to be over a thousand years old."
+    },
+    {
+     "p": "an old wooden sailing ship on the open sea at sunset, sailors far away seen from behind, no faces",
+     "line": "It's said sailors once carried its acorns around the world for luck."
+    }
+   ]
+  },
+  {
+   "id": "x69",
+   "page": "old-dee-bridge",
+   "voice": 11,
+   "tags": "hist",
+   "headline": "Chester's old road into Wales",
+   "endQ": "Have you walked across the Old Dee Bridge?",
+   "hook": "Did you know?",
+   "scenes": [
+    {
+     "p": "an old medieval red sandstone arched bridge across a wide river with a weir, a historic city on the far bank, morning light",
+     "line": "For centuries, the Old Dee Bridge was the only bridge into Chester from Wales."
+    },
+    {
+     "p": "close view of weathered red sandstone arches of a medieval bridge reflected in calm river water",
+     "line": "The stone bridge you see today dates mostly from about 1387.",
+     "say": "The stone bridge you see today dates mostly from about thirteen eighty-seven."
+    },
+    {
+     "p": "Roman soldiers seen from far away wading across a shallow river ford in mist, no faces",
+     "line": "And there was a crossing here in Roman times."
+    },
+    {
+     "p": "an old stone watermill with a turning wooden wheel beside a river weir, painted in an old style",
+     "line": "The weir beside it was built to power the city's corn mills, the famous Dee Mills."
+    },
+    {
+     "p": "an old miller in an apron seen from behind beside sacks of flour inside a dusty mill, warm light, no faces",
+     "line": "The miller there became the subject of the old song \"The Miller of Dee\": \"I care for nobody, no, not I, and nobody cares for me.\""
+    }
+   ]
+  }
+ ]
+}
