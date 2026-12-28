@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { sync, SOC_TT, SOC_STEPS_PER_TICK, r2Delete, AI_PEND, YT_QUOTA_MSG, socRetry, socNextFree, ytChannels, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ytTags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep, LI_UPLOAD_URL } from './web-api.js';
+import { sync, SOC_TT, SOC_STEPS_PER_TICK, r2Delete, AI_PEND, YT_QUOTA_MSG, socRetry, socNextFree, ytChannels, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ytTags, capTags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep, LI_UPLOAD_URL } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -1300,7 +1300,7 @@ test('weekly social posts: only approved posts go out, on time, and only to The 
   assert.equal(r1.did, 2);
   const ig = calls.filter(c => c.slug.startsWith('INSTAGRAM')), fb = calls.filter(c => c.slug.startsWith('FACEBOOK'));
   assert.ok(ig.every(c => !('ig_user_id' in c.a) || c.a.ig_user_id === SOC_IG));
-  assert.ok(fb.length === 1 && fb[0].a.page_id === SOC_FB && fb[0].a.url === F + 'fimg01' && fb[0].a.message === 'fb text');
+  assert.ok(fb.length === 1 && fb[0].a.page_id === SOC_FB && fb[0].a.url === F + 'fimg01' && fb[0].a.message.startsWith('fb text') && (fb[0].a.message.match(/#\w+/g) || []).length <= 5);
   assert.equal(ig.filter(c => c.slug === 'INSTAGRAM_CREATE_MEDIA_CONTAINER' && c.a.is_carousel_item).length, 2);
   assert.ok(calls.every(c => c.key === 'ak_test'));
   // the later post isn't touched, and Instagram is still processing
@@ -1373,7 +1373,7 @@ test('LinkedIn: only posts ticked for LinkedIn go there; videos upload natively;
   assert.deepEqual(calls.find(c => c.slug === 'LI /rest/videos finalizeUpload').b.body.finalizeUploadRequest.uploadedPartIds, ['e-u1', 'e-u2']);
   const post = calls.find(c => c.slug === 'LI /rest/posts').b;
   assert.equal(post.body.content.media.id, 'urn:li:video:V1');
-  assert.equal(post.body.commentary, 'Wigan Pier, a "gem"');
+  assert.ok(post.body.commentary.startsWith('Wigan Pier, a "gem"') && (post.body.commentary.match(/\{hashtag/g) || []).length <= 5);
   assert.equal(post.body.author, 'urn:li:person:abc');
   assert.ok(post.parameters.some(x => x.name === 'LinkedIn-Version' && x.type === 'header'));
   const d = (await call('GET', '/api/sync?since=0', { cookie: boss })).j.docs;
@@ -2093,7 +2093,7 @@ test('TikTok gets only videos ticked for it, only on The Cross Network account (
   assert.equal(up.length, 1, 'only the ticked video goes to TikTok');
   assert.equal(up[0].a.publish, false, 'it lands in drafts, never posted straight out');
   assert.ok(calls.some(c => c.slug === 'proxy' && /open\.tiktokapis\.com\/v2\/user\/info\/.*username/.test(c.ep)), 'the account name came from TikTok');
-  assert.equal(up[0].a.caption, 'Caption #Wigan');
+  assert.ok(up[0].a.caption.startsWith('Caption') && up[0].a.caption.includes('#Wigan') && up[0].a.caption.match(/#\w+/g).length <= 6);
   assert.equal(calls.find(c => c.slug === 'PUT').bytes, 4, 'our own stored video is what gets sent');
   const done = JSON.parse((await env.DB.prepare("SELECT data FROM docs WHERE path='spost/tt'").first()).data);
   assert.equal(done.res.tt.st, 'done');
@@ -2315,4 +2315,16 @@ test('YouTube tags: fill up to 500 characters and differ between posts', () => {
   assert.notDeepEqual(a, b);
   assert.equal(new Set(a.map(x => x.toLowerCase())).size, a.length, 'no repeats');
   assert.ok(ytTags({ title: 'Web design', brand: 'tccn' }, true).includes('TCCN'));
+});
+
+test('caption hashtags: within each platform limit, own tags kept, different mix per post', () => {
+  const c = 'The lady in grey walks the halls of Haigh Hall, Wigan.\n\n#HaighHall #Wigan #GhostStory #History #Heritage #UKHistory #Lancashire #Folklore';
+  const n = x => (x.match(/#[A-Za-z0-9_]+/g) || []).length;
+  const ig = capTags(c, { title: 'Haigh Hall', when: 5 }, 'ig', false), tt = capTags(c, { title: 'Haigh Hall', when: 5 }, 'tt', false);
+  assert.ok(n(ig) <= 5 && n(tt) <= 6);
+  assert.ok(ig.startsWith('The lady in grey walks the halls of Haigh Hall, Wigan.'));
+  assert.ok(ig.includes('#HaighHall'));
+  const other = capTags('Old Dee Bridge legend in Chester.\n#OldDeeBridge #Chester', { title: 'Old Dee Bridge', when: 9 }, 'ig', false);
+  assert.notEqual(ig.split('\n').pop(), other.split('\n').pop());
+  assert.equal(capTags('Plain words, no tags.', { title: 'x' }, 'fb', false).startsWith('Plain words, no tags.'), true);
 });

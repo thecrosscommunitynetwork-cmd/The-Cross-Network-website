@@ -1188,15 +1188,15 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1798453384.332158,
-    "seen": 1798454903.674912,
-    "ast_hash": "b4964fdf343bceb2c085f8d47342d7b2",
+    "mtime": 1798481280.4966788,
+    "seen": 1798481776.3407388,
+    "ast_hash": "a91b3e20f54cfa92c556a94bae5e5953",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1798453612.9901235,
-    "seen": 1798454903.674914,
-    "ast_hash": "53ad51c243392c1fd821f7ceef7fa4f3",
+    "mtime": 1798481258.4231331,
+    "seen": 1798481776.3407416,
+    "ast_hash": "5c025d8f8e159cbedd70d5eb76237563",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
@@ -5616,9 +5616,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/last-reviewed.txt": {
-    "mtime": 1798426091.2825572,
-    "seen": 1798445553.3782134,
-    "ast_hash": "9966727c9f2383e5726a74d4de1f05ac",
+    "mtime": 1798472800.9481437,
+    "seen": 1798481776.3421295,
+    "ast_hash": "5f9e68e4a613d463a9eea3b02b9599aa",
     "semantic_hash": ""
   },
   "sidequest/marketing/move-to-r2.mjs": {
@@ -6297,6 +6297,12 @@
     "mtime": 1798453595.1554058,
     "seen": 1798454903.6793835,
     "ast_hash": "6afec5c70a72b60b42dc163d2f458a25",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/maggie-school/all-saints-script.md": {
+    "mtime": 1798470598.37576,
+    "seen": 1798481776.3424838,
+    "ast_hash": "1b398d5f2c3acef7226ac2957b122df1",
     "semantic_hash": ""
   },
   "package-lock.json": {

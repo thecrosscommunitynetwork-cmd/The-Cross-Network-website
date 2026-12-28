@@ -2321,12 +2321,12 @@ async function socNote(env, id, plat, ok, s, msg, link) {
 async function socIg(env, s, r) {
   if (!r.cid) {
     let cid;
-    if (s.kind === 'reel') cid = socId(await composio(env, 'INSTAGRAM_CREATE_MEDIA_CONTAINER', { ig_user_id: SOC_IG, media_type: 'REELS', content_type: 'reel', video_url: s.video, ...(s.cover ? { cover_url: s.cover } : {}), caption: s.ig || '' }));
-    else if (s.images.length === 1) cid = socId(await composio(env, 'INSTAGRAM_CREATE_MEDIA_CONTAINER', { ig_user_id: SOC_IG, content_type: 'photo', image_url: s.images[0], caption: s.ig || '' }));
+    if (s.kind === 'reel') cid = socId(await composio(env, 'INSTAGRAM_CREATE_MEDIA_CONTAINER', { ig_user_id: SOC_IG, media_type: 'REELS', content_type: 'reel', video_url: s.video, ...(s.cover ? { cover_url: s.cover } : {}), caption: capTags(s.ig, s, 'ig', s.brand === 'tccn') }));
+    else if (s.images.length === 1) cid = socId(await composio(env, 'INSTAGRAM_CREATE_MEDIA_CONTAINER', { ig_user_id: SOC_IG, content_type: 'photo', image_url: s.images[0], caption: capTags(s.ig, s, 'ig', s.brand === 'tccn') }));
     else {
       const kids = [];
       for (const u of s.images) kids.push(socId(await composio(env, 'INSTAGRAM_CREATE_MEDIA_CONTAINER', { ig_user_id: SOC_IG, content_type: 'carousel_item', is_carousel_item: true, image_url: u })));
-      cid = socId(await composio(env, 'INSTAGRAM_CREATE_CAROUSEL_CONTAINER', { ig_user_id: SOC_IG, children: kids, caption: s.ig || '' }));
+      cid = socId(await composio(env, 'INSTAGRAM_CREATE_CAROUSEL_CONTAINER', { ig_user_id: SOC_IG, children: kids, caption: capTags(s.ig, s, 'ig', s.brand === 'tccn') }));
     }
     if (!cid) throw new Error('Instagram didn’t accept the post.');
     r = { ...r, cid, st: 'wait', since: Date.now() };
@@ -2375,7 +2375,7 @@ const YT_POOL = {
     'North West England', 'England', 'UK history', 'British history', 'local history', 'heritage', 'history', 'hidden history', 'history facts',
     'did you know', 'folklore', 'legends', 'local legends', 'myths and legends', 'ghost stories', 'mysteries', 'old buildings', 'historic places',
     'historic buildings', 'churches', 'castles', 'heritage sites', 'places to visit', 'days out', 'days out UK', 'things to do', 'explore', 'exploring',
-    'UK travel', 'walks', 'history shorts', 'shorts', 'storytelling', 'true stories', 'history lovers', 'heritage walks', 'family days out', 'Britain'],
+    'UK travel', 'history shorts', 'shorts', 'storytelling', 'true stories', 'history lovers', 'heritage walks', 'family days out', 'Britain'],
   tc: ['The Cross Community Network', 'TCCN', 'CIC', 'community interest company', 'social enterprise', 'Wigan', 'Wigan business', 'Greater Manchester',
     'Lancashire', 'local business', 'small business', 'small business tips', 'web design', 'website design', 'websites', 'web development', 'branding',
     'logo design', 'flyers', 'business cards', 'printing', 'drone', 'drone services', 'aerial photography', 'aerial video', 'digital marketing',
@@ -2383,7 +2383,7 @@ const YT_POOL = {
 };
 // place- and subject-specific topic tags: only added when the post itself mentions them, so no tag misleads
 const YT_ONLY_IF_SAID = new Set(['Wigan', 'Wigan history', 'Leigh', 'Lancashire', 'Lancashire history', 'Greater Manchester', 'North West England',
-  'folklore', 'legends', 'local legends', 'myths and legends', 'ghost stories', 'mysteries', 'churches', 'castles', 'walks', 'heritage walks',
+  'folklore', 'legends', 'local legends', 'myths and legends', 'ghost stories', 'mysteries', 'churches', 'castles', 'heritage walks',
   'Wigan business', 'web design', 'website design', 'websites', 'web development', 'branding', 'logo design', 'flyers', 'business cards', 'printing',
   'drone', 'drone services', 'aerial photography', 'aerial video', 'community projects', 'The Magpye Map', 'startup', 'get a quote']);
 const ytTagLen = t => t.length + (t.includes(' ') ? 2 : 0);
@@ -2411,6 +2411,31 @@ export function ytTags(s, tc) {
   const said = (title + ' ' + String(s.ig || '') + ' ' + String(s.fb || '') + ' ' + (y.tags || []).join(' ')).toLowerCase();
   pool.filter(t => !YT_ONLY_IF_SAID.has(t) || said.includes(t.toLowerCase().replace(/ (history|business|stories)$/, '').replace(/s$/, ''))).forEach(add);
   return out;
+}
+// Caption hashtags (Steve, 28 Dec 2026): a different mix on every post so we don't crowd the same tags. Each platform
+// gets a small set (Instagram allows 5 since 18 Dec 2025): the post's own tags first (at most 3), then topic tags from
+// the YouTube list (only ones the post mentions, where that matters), in an order shuffled by the post.
+export const CAP_TAGS = { ig: 5, fb: 5, li: 5, tt: 6 };
+const camel = t => String(t).replace(/['’]/g, '').split(/[^A-Za-z0-9]+/).filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join('');
+export function capTags(text, s, plat, tc) {
+  text = String(text || ''); const max = CAP_TAGS[plat] || 5;
+  // take the hashtag-only lines (and a hashtag run at the very end) off the caption, keep the rest as written
+  const lines = text.replace(/\s+$/, '').split('\n');
+  const own = [];
+  while (lines.length && /^\s*(#[A-Za-z0-9_]+\s*)+$/.test(lines[lines.length - 1])) own.unshift(...lines.pop().match(/#[A-Za-z0-9_]+/g));
+  let body = lines.join('\n').replace(/\s+$/, '');
+  const tail = body.match(/(\s#[A-Za-z0-9_]+)+$/); if (tail) { own.unshift(...tail[0].match(/#[A-Za-z0-9_]+/g)); body = body.slice(0, -tail[0].length).replace(/\s+$/, ''); }
+  const inline = body.match(/#[A-Za-z0-9_]+/g) || [];
+  const seen = new Set(inline.map(t => t.toLowerCase())), out = [];
+  const add = t => { const k = t.toLowerCase(); if (t.length < 3 || t.length > 31 || seen.has(k) || inline.length + out.length >= max) return; seen.add(k); out.push(t); };
+  own.slice(0, 3).forEach(add);
+  const yt = ytTags({ ...s, ig: text, fb: '', yt: { title: (s.yt && s.yt.title) || s.title } }, tc).filter(t => !/^shorts$/i.test(t) && !/\s.*\s.*\s/.test(t));
+  // skip the post's own title words (already used) and mix the rest by platform too
+  let h = 0; for (const ch of plat + String(s.when || '') + text.slice(0, 60)) h = Math.imul(h ^ ch.charCodeAt(0), 2654435761) >>> 0;
+  const topic = yt.slice(Math.min(yt.length, 4));
+  for (let i = topic.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 13), 1597334677) >>> 0; const j = h % (i + 1); [topic[i], topic[j]] = [topic[j], topic[i]]; }
+  topic.forEach(t => add('#' + camel(t)));
+  return out.length ? body + '\n\n' + out.join(' ') : body;
 }
 const ytQuota = e => /quota/i.test(String(e && e.message || e || ''));
 async function socYt(env, s, r) {
@@ -2490,7 +2515,7 @@ async function socTt(env, s, r) {
     throw new Error('TikTok isn’t connected to ' + SOC_TT + (seen ? ' (it says the account is “' + seen + '”)' : ' (TikTok didn’t send an account name: ' + who.slice(0, 90) + ')') + ', so nothing was sent.');
   }
   const key = await cxVideoFile(env, s.video, 'tiktok', 'TIKTOK_UPLOAD_VIDEO', 'TikTok');
-  const caption = String(s.tt || s.ig || s.fb || '').slice(0, 2200);
+  const caption = capTags(s.tt || s.ig || s.fb, s, 'tt', s.brand === 'tccn').slice(0, 2200);
   // TikTok's upload step no longer takes the AI label, so the draft note reminds Steve to switch on "AI-generated content"
   const d = await composio(env, 'TIKTOK_UPLOAD_VIDEO', { file_to_upload: { name: 'magpye-map.mp4', mimetype: 'video/mp4', s3key: key }, caption, publish: false });
   const id = String(d.publish_id || d.data?.publish_id || d.response_data?.publish_id || '');
@@ -2502,8 +2527,8 @@ async function socTt(env, s, r) {
 // Never a profile or any other Page.
 async function socFb(env, s, r, page = SOC_FB) {
   const d = s.kind === 'reel'
-    ? await composio(env, 'FACEBOOK_CREATE_VIDEO_POST', { page_id: page, file_url: s.video, description: s.fb || '', published: true })
-    : await composio(env, 'FACEBOOK_CREATE_PHOTO_POST', { page_id: page, url: s.images[0], message: s.fb || '', published: true });
+    ? await composio(env, 'FACEBOOK_CREATE_VIDEO_POST', { page_id: page, file_url: s.video, description: capTags(s.fb, s, 'fb', s.brand === 'tccn'), published: true })
+    : await composio(env, 'FACEBOOK_CREATE_PHOTO_POST', { page_id: page, url: s.images[0], message: capTags(s.fb, s, 'fb', s.brand === 'tccn'), published: true });
   const id = socId(d);
   if (!id) throw new Error('Facebook didn’t publish it.');
   return { ...r, st: 'done', id, link: 'https://www.facebook.com/' + (id.includes('_') ? id : page + '/posts/' + id) };
@@ -2558,7 +2583,7 @@ async function liVideoPost(env, s, commentary) {
   return String(post.headers['x-restli-id'] || post.headers['X-RestLi-Id'] || post.headers['x-linkedin-id'] || '');
 }
 async function socLi(env, s, r) {
-  const commentary = liText(s);
+  const commentary = liText({ ...s, li: capTags(s.li || s.fb || s.ig, s, 'li', true) });
   let id = '';
   if (s.kind === 'reel') {
     id = await liVideoPost(env, s, commentary);
