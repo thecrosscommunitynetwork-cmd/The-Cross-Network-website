@@ -1,0 +1,38 @@
+{
+  "id": "ep01",
+  "title": "It's OK to Talk",
+  "moral": "Feelings get lighter when you share them.",
+  "cast": {
+    "alfie": {"voice": "vctk", "speaker": 60, "pitch": 1.18, "shirt": "#2f7de1", "pants": "#3a3f5c", "skin": "#c98f6b", "hair": "#4a2c17", "hairStyle": "short"},
+    "ruby": {"voice": "vctk", "speaker": 90, "pitch": 1.14, "shirt": "#e0453a", "pants": "#2c2c34", "skin": "#8d5a3b", "hair": "#1d1209", "hairStyle": "long"},
+    "ade": {"voice": "northern_english_male", "speaker": null, "pitch": 1.0, "shirt": "#2e8b57", "pants": "#4b3a2a", "skin": "#5c3a24", "hair": "#111111", "hairStyle": "short", "tall": true}
+  },
+  "scenes": [
+    {"set": "yard", "lines": [
+      ["ruby", "Hey Alfie! Race you to the skate park?"],
+      ["alfie", "Nah. I'm fine."],
+      ["ruby", "You said that yesterday. And the day before."]
+    ]},
+    {"set": "bench", "lines": [
+      ["alfie", "Everyone thinks I'm fine. But inside, my head feels heavy. Like it's full of rocks."],
+      ["ruby", "Can I sit with you? You don't have to talk. But I'm here if you want to."],
+      ["alfie", "My grandad's been really poorly. I didn't want to bother anyone."],
+      ["ruby", "You're not a bother. When my dog died, I kept it all in, and it felt worse. Talking to my mum really helped."]
+    ]},
+    {"set": "school", "lines": [
+      ["ruby", "Mister Ade is really kind. Shall we tell him together?"],
+      ["alfie", "Mister Ade? I've been feeling sad about my grandad."],
+      ["ade", "Thank you for telling me, Alfie. That took courage. Feelings are like a backpack full of rocks. The more you carry on your own, the heavier it gets. Sharing makes it lighter."],
+      ["alfie", "It does feel a bit lighter already."]
+    ]},
+    {"set": "park", "lines": [
+      ["alfie", "Ruby? Thanks for noticing."],
+      ["ruby", "That's what buddies are for. Race you!"]
+    ]},
+    {"set": "end", "lines": [
+      ["alfie", "If you feel heavy inside, tell someone you trust. A friend, someone at home, or a teacher."],
+      ["ruby", "And if you need to talk to someone else, you can call Childline for free, any time, on oh eight hundred, one one one one."],
+      ["alfie", "It's OK to talk."]
+    ]}
+  ]
+}
