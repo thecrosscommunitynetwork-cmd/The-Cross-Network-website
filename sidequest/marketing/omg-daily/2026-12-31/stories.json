@@ -1,0 +1,107 @@
+{
+ "_about": "OMG Exploring batch made 29 Dec 2026. Lines only from each place's checked map text (lore.json); legends said as legends.",
+ "style": "cinematic oil painting, dark moody winter atmosphere, dramatic low light, muted earthy colours, northern england, highly detailed, no text",
+ "stories": [
+  {
+   "id": "x70",
+   "page": "towneley-hall-art-gallery-and-museum",
+   "voice": 5,
+   "tags": "folk",
+   "headline": "The restless ghost of Towneley Hall",
+   "endQ": "Would you walk the grounds of Towneley after dark?",
+   "hook": "Did you know?",
+   "scenes": [
+    {
+     "p": "a large old stone country hall with battlements and towers in green parkland, Lancashire, misty morning, no people",
+     "line": "Towneley Hall in Burnley was home to the Towneley family for over 500 years.",
+     "say": "Towneley Hall in Burnley was home to the Towneley family for over five hundred years."
+    },
+    {
+     "p": "ancient stone walls and mullioned windows of an old hall, warm afternoon light, no people",
+     "line": "The oldest parts of the hall date from the 1400s.",
+     "say": "The oldest parts of the hall date from the fourteen hundreds."
+    },
+    {
+     "p": "a quiet wood-panelled museum gallery with paintings on the walls, soft light, no people",
+     "line": "Burnley bought the hall in 1901, and it became the town's art gallery and museum.",
+     "say": "Burnley bought the hall in nineteen oh one, and it became the town's art gallery and museum."
+    },
+    {
+     "p": "open green common land with a stone wall at dusk, a lone figure in an old cloak seen far away from behind, no faces",
+     "line": "Legend says Sir John Towneley took the common land for himself."
+    },
+    {
+     "p": "a pale ghostly figure seen from behind drifting through misty parkland at night near an old hall, no faces",
+     "line": "His restless ghost is said to wander the grounds, crying out for the land to be given back."
+    }
+   ]
+  },
+  {
+   "id": "x71",
+   "page": "piel-castle",
+   "voice": 9,
+   "tags": "her",
+   "headline": "The island with its own king",
+   "endQ": "Would you sit in the chair and become a Knight of Piel?",
+   "hook": "Did you know?",
+   "scenes": [
+    {
+     "p": "a ruined medieval stone castle on a small flat island in the sea, grey sky, waves, no people",
+     "line": "Piel Castle stands on a tiny island off Barrow in Cumbria.",
+     "say": "Piel Castle stands on a tiny island off Barrow in Cumbria."
+    },
+    {
+     "p": "medieval monks in brown robes seen from far away building stone walls by a harbour, no faces",
+     "line": "It was built by the monks of Furness Abbey in the 1320s to protect their harbour.",
+     "say": "It was built by the monks of Furness Abbey in the thirteen twenties to protect their harbour."
+    },
+    {
+     "p": "old wooden sailing ships with soldiers landing on a beach below a stone castle, seen from far away, no faces",
+     "line": "In 1487, Lambert Simnel, a boy who claimed to be king, landed here with an army.",
+     "say": "In fourteen eighty seven, Lambert Simnel, a boy who claimed to be king, landed here with an army."
+    },
+    {
+     "p": "a small old stone pub on an island beside a castle ruin, warm light in the windows at dusk, no people",
+     "line": "Today the landlord of the island's pub is crowned King of Piel."
+    },
+    {
+     "p": "an old wooden chair by a fireplace in a cosy old pub, pints of beer on a table, no people",
+     "line": "And anyone who sits in a special chair is said to become a Knight of Piel… and must buy everyone a drink!"
+    }
+   ]
+  },
+  {
+   "id": "x72",
+   "page": "mow-cop-castle",
+   "voice": 1,
+   "tags": "her",
+   "headline": "The castle that was never a castle",
+   "endQ": "Can you see the old man's face in the rock?",
+   "hook": "Did you know?",
+   "scenes": [
+    {
+     "p": "a small ruined stone castle tower on top of a high hill with wide views over green countryside, no people",
+     "line": "Mow Cop Castle in Cheshire looks like a ruined medieval fortress…"
+    },
+    {
+     "p": "a grand Georgian country house in a valley seen from far away, a ruined tower on the hill above, no people",
+     "line": "…but it was built in 1754 by Randle Wilbraham, as a summerhouse and eye-catcher seen from Rode Hall below.",
+     "say": "but it was built in seventeen fifty four by Randle Wilbraham, as a summerhouse and eye-catcher seen from Rode Hall below."
+    },
+    {
+     "p": "a huge crowd of people in old-fashioned clothes gathered on a grassy hilltop seen from far away, no faces",
+     "line": "In 1807, a great outdoor prayer meeting on the hill led to the founding of the Primitive Methodist church.",
+     "say": "In eighteen oh seven, a great outdoor prayer meeting on the hill led to the founding of the Primitive Methodist church."
+    },
+    {
+     "p": "a tall lone pillar of rock standing on a quarried hillside, evening light, no people",
+     "line": "Close by stands the Old Man of Mow, a tall rock left when the rest was quarried away."
+    },
+    {
+     "p": "a tall rock pillar on a hill whose side looks a little like an old man's face in profile, dramatic sky, no people",
+     "line": "Some say it has the profile of an old man's face."
+    }
+   ]
+  }
+ ]
+}
