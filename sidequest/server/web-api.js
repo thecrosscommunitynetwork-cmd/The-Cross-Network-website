@@ -11,7 +11,8 @@
 // admin (owner or a staff member), owner (main admin). A "{self}" rule covers the signed-in person's own doc.
 
 const RULES = {
-  cams: ['admin', 'admin'], // live camera list: only staff read it as a document; paying members get it through /api/cams
+  cams: ['admin', 'admin'],
+  platreq: ['admin', 'admin'], // Connections page: new platforms Steve asked for (30 Dec 2026) // live camera list: only staff read it as a document; paying members get it through /api/cams
   minv: ['admin', 'admin'], // staff invites: pending until the person accepts with the link we email them
   inbox: ['admin', 'admin'], 'inbox/{self}': ['interact', 'interact'],
   reviews: ['view', 'owner'], posts: ['view', 'owner'], jobs: ['view', 'admin'], places: ['view', 'admin'],
@@ -2636,7 +2637,7 @@ async function socConnect(env, me, body) {
   if (!me || !me.admin) return fail(403, 'Only staff can do this.');
   if (!env.COMPOSIO_API_KEY) return fail(400, 'Posting isn’t set up yet.');
   const app = body && body.app;
-  if (!['linkedin', 'youtube', 'tiktok'].includes(app)) return fail(400, 'Only LinkedIn, YouTube or TikTok can be connected here.');
+  if (!SOC_APPS.includes(app)) return fail(400, 'That account can’t be connected here.');
   const cfgs = (await cxApi(env, '/auth_configs?toolkit_slug=' + app)).items || [];
   let cfg = cfgs.find(c => c.is_composio_managed === false && c.status !== 'DISABLED') || cfgs[0]; // our own key first
   if (!cfg) cfg = (await cxApi(env, '/auth_configs', { toolkit: { slug: app }, auth_config: { type: 'use_composio_managed_auth' } })).auth_config;

@@ -721,8 +721,8 @@ try {
       }
       { // review layout: the picture or video shows, the words are hidden, OKAY needs a tick first
         const look = await a.evaluate(() => ({ vid: !!document.querySelector('#socList [data-sp="w1b"] video[src]'), img: !!document.querySelector('#socList [data-sp="w1a"] img'), words: [...document.querySelectorAll('#socList textarea')].some(x => x.checkVisibility()) }));
-        await a.click('#socOk'); await a.waitForTimeout(300);
-        const nudge = await a.textContent('#socMsg');
+        const prevDlg = a.listeners('dialog'); a.removeAllListeners('dialog'); let nudge = ''; a.once('dialog', d => { nudge = d.message(); d.dismiss(); }); // nothing ticked: OKAY offers to approve all (30 Dec 2026); say no here, keep the later handlers
+        await a.click('#socOk'); await a.waitForTimeout(300); prevDlg.forEach(f => a.once('dialog', f));
         await a.evaluate(() => document.querySelectorAll('#socList details[data-xb="dec"]').forEach(d => { d.open = true; })); await a.check('#socList [data-sp="w1a"] input[value="ok"]'); await a.check('#socList [data-sp="w1b"] input[value="flag"]'); await a.waitForTimeout(200);
         await a.fill('#socList [data-sp="w1b"] [data-fnote]', 'Brighter music');
         await a.click('#socList [data-sp="w1b"] details[data-xb="pic"] summary'); await a.waitForTimeout(300);
@@ -730,7 +730,7 @@ try {
         const picked = await a.evaluate(() => (document.querySelector('#socList [data-sp="w1b"] details[data-xb="pic"] summary') || {}).textContent || '');
         await a.click('#socList [data-sp="w1a"] details[data-xb="cap"] summary'); await a.waitForTimeout(200);
         await a.fill('#socList [data-sp="w1a"] [data-cap]', 'Corrected caption');
-        log('social-review-layout', look.vid && look.img && !look.words && /Tick/.test(nudge) && /1 picked/.test(picked), JSON.stringify(look) + ' ' + nudge + ' ' + picked);
+        log('social-review-layout', look.vid && look.img && !look.words && /Approve all \d+ waiting/.test(nudge) && /1 picked/.test(picked), JSON.stringify(look) + ' ' + nudge + ' ' + picked);
       }
       await a.click('#socOk'); await a.waitForTimeout(1500);
       { const d = await a.evaluate(async () => Object.fromEntries((await (await fetch('/api/sync?since=0')).json()).docs.filter(x => x.p.startsWith('spost/w1')).map(x => [x.p.slice(6), x.d])));
