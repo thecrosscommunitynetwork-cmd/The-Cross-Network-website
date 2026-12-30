@@ -174,6 +174,7 @@ nav.tabs a.lk{opacity:.6}nav.tabs a.lk::after,.menu a.lk div::after{content:'�
 .dd-native{position:absolute;opacity:0;pointer-events:none;width:1px!important;height:1px;min-height:0!important;padding:0!important;border:0!important;bottom:0;left:0}
 .dd{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:500;text-align:left;cursor:pointer}
 .dd span{overflow:hidden;text-overflow:ellipsis}.dd:disabled{opacity:.55;cursor:default}.ddo:disabled{opacity:.45;cursor:default}.dd svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;transition:transform .15s}.dd[aria-expanded=true]{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}.dd[aria-expanded=true] svg{transform:rotate(180deg)}
+.ddq{position:sticky;top:-6px;z-index:1;width:100%;min-height:44px;margin:0 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}.ddo.hide{display:none}
 .ddlist{position:absolute;left:0;min-width:100%;width:max-content;max-width:min(360px,calc(100vw - 32px));top:100%;margin-top:6px;z-index:30;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.18);max-height:min(340px,55vh);overflow-y:auto;padding:6px;display:flex;flex-direction:column;gap:2px}
 .ddlist.hide{display:none}
 .ddo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:500;text-align:left;cursor:pointer}
@@ -2830,11 +2831,14 @@ function ddMake(sel){if(sel.dataset.dd||sel.multiple||sel.size>1)return;sel.data
   const close=f=>{if(ls.classList.contains('hide'))return;ls.classList.add('hide');ls.style.left='';b.setAttribute('aria-expanded','false');if(f)b.focus();if(refresh.later){refresh.later=false;setTimeout(refresh)}};
   const open=()=>{DD.forEach(d=>d.close());const o=[...sel.options];
     ls.innerHTML=o.map((x,i)=>'<button type="button" role="option" class="ddo" data-i="'+i+'" aria-selected="'+x.selected+'"'+(x.disabled?' disabled':'')+'><span>'+esc(x.text)+'</span>'+(x.dataset.hint?'<small>'+esc(x.dataset.hint)+'</small>':'')+'</button>').join('')||'<p class="note" style="padding:10px 14px">Nothing to choose yet.</p>';
+    const q=o.length>10?document.createElement('input'):null;if(q){q.type='search';q.className='ddq';q.placeholder='Type to find…';q.setAttribute('aria-label','Type to find');q.autocomplete='off';ls.prepend(q);const nf=document.createElement('p');nf.className='note ddnf hide';nf.style.padding='10px 14px';nf.textContent='No match. Try another word.';ls.append(nf);
+      q.oninput=()=>{const w=q.value.trim().toLowerCase();let c=0;ls.querySelectorAll('.ddo').forEach(x=>{const v=sel.options[+x.dataset.i],keep=!w||x.textContent.toLowerCase().includes(w)||v.value==='__new';x.classList.toggle('hide',!keep);if(keep&&v.value!=='__new')c++});nf.classList.toggle('hide',!w||c>0)};
+      q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ls.querySelector('.ddo:not(.hide):not([disabled])')?.click()}else if(e.key==='Home'||e.key==='End')e.stopPropagation()}}
     ls.classList.remove('hide');b.setAttribute('aria-expanded','true');const r=ls.getBoundingClientRect();if(r.right>innerWidth-8)ls.style.left=Math.round(innerWidth-8-r.right)+'px';
-    ls.scrollIntoView({block:'nearest'});const cur=ls.querySelector('[aria-selected=true]')||ls.querySelector('.ddo');if(cur){cur.focus({preventScroll:true});cur.scrollIntoView({block:'nearest'})}};
+    ls.scrollIntoView({block:'nearest'});const cur=ls.querySelector('[aria-selected=true]')||ls.querySelector('.ddo');if(cur){cur.scrollIntoView({block:'nearest'});if(!q)cur.focus({preventScroll:true})}if(q)q.focus({preventScroll:true})};
   b.onclick=()=>ls.classList.contains('hide')?open():close();
   ls.onclick=e=>{const o=e.target.closest('.ddo');if(!o||o.disabled)return;const ch=sel.selectedIndex!==+o.dataset.i;sel.selectedIndex=+o.dataset.i;close(true);sync();if(ch){sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))}};
-  ls.onkeydown=e=>{const os=[...ls.querySelectorAll('.ddo:not([disabled])')],i=os.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();os[Math.max(0,Math.min(os.length-1,i+(e.key==='ArrowDown'?1:-1)))]?.focus()}else if(e.key==='Home'||e.key==='End'){e.preventDefault();os[e.key==='Home'?0:os.length-1]?.focus()}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close(true)}else if(e.key==='Tab')close()};
+  ls.onkeydown=e=>{const os=[...ls.querySelectorAll('.ddo:not([disabled]):not(.hide)')],i=os.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();os[Math.max(0,Math.min(os.length-1,i+(e.key==='ArrowDown'?1:-1)))]?.focus()}else if(e.key==='Home'||e.key==='End'){e.preventDefault();os[e.key==='Home'?0:os.length-1]?.focus()}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close(true)}else if(e.key==='Tab')close()};
   b.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open()}};
   const sync=()=>{const o=sel.options[sel.selectedIndex],txt=o?o.text:'Choose…';b.disabled=sel.disabled;if(b.dataset.t===txt)return;b.dataset.t=txt;b.innerHTML='<span>'+esc(txt)+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'};
   const d={sel,close,sync,box,isOpen:()=>!ls.classList.contains('hide')};sel._dd=d;DD.add(d);sync();return d}
@@ -4682,8 +4686,12 @@ function socPicBox(p){const sel=socPics[p.id]||[];
 function socPicToggle(id,it){const sel=socPics[id]=socPics[id]||[],at=sel.findIndex(x=>x.src===it.src);
   if(at>-1)sel.splice(at,1);else{if(sel.length>=2)sel.shift();sel.push(it)}
   if(sel.length){socPick[id]='flag'}else delete socPics[id];renderSoc(true)}
-async function socSubmit(){const ids=Object.keys(socPick).filter(id=>spost[id]&&!spost[id].ok&&!spost[id].flag);
-  if(!ids.length){$('socMsg').textContent='Tick ✅ Agree, 🚀 Post today, 📅 Move the date, 🔄 Resubmit or ❌ Don’t post under at least one post first.';return}
+async function socSubmit(){let ids=Object.keys(socPick).filter(id=>spost[id]&&!spost[id].ok&&!spost[id].flag);
+  // Nothing ticked: OKAY approves every waiting post in one go, after one check (Steve, 30 Dec 2026)
+  if(!ids.length){const w=Object.keys(spost).filter(id=>!spost[id].ok&&!spost[id].flag&&!socBusy(spost[id]));
+    if(!w.length){$('socMsg').textContent='Nothing is waiting for you.';return}
+    if(!confirm('Approve all '+w.length+' waiting post'+(w.length===1?'':'s')+'? Each one goes out on its own at its time, to the places shown under it.'))return;
+    for(const id of w)socPick[id]='ok';ids=w}
   for(const id of ids)if(socPick[id]==='date'){const t=new Date(socWhenPick[id]||document.querySelector('[data-sp="'+id+'"] [data-pickwhen]')?.value||'').getTime();if(!(t>Date.now())){$('socMsg').textContent='Please pick a new date in the future for “'+(spost[id].title||'the post')+'”.';return}}
   const nNo=ids.filter(id=>socPick[id]==='no').length;if(nNo&&!confirm(nNo===1?'Remove the post you marked ❌? It won’t be posted.':'Remove the '+nNo+' posts you marked ❌? They won’t be posted.'))return;
   $('socMsg').textContent='Sending…';let nOk=0,nFl=0,nNow=0,nDate=0,nDel=0;
