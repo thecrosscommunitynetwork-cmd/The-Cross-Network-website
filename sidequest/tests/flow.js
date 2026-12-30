@@ -7,6 +7,8 @@ const ctx=await b.newContext({viewport:{width:390,height:844},geolocation:{latit
 const STORE={};global.STORE=STORE;await ctx.exposeFunction('__dbGet',()=>STORE);await ctx.exposeFunction('__dbPut',(k,v)=>{if(v===null)delete STORE[k];else STORE[k]=v});await ctx.addInitScript(MOCK+';window.__mockInit()');
 // the app loads history and folklore from /lore.json; the tests open map.html from disk, so serve it here
 await ctx.addInitScript('(()=>{const L='+fs.readFileSync(__dirname+'/../lore.json','utf8')+';const f=window.fetch.bind(window);window.fetch=(u,o)=>String(u)==="/lore.json"?Promise.resolve(new Response(JSON.stringify(L),{headers:{"content-type":"application/json"}})):f(u,o)})()');
+// most tests check the drawn map; the street map is the default (30 Dec 2026) and has its own tests
+await ctx.addInitScript(()=>{try{if(localStorage.getItem('mm-newmap')===null)localStorage.setItem('mm-newmap','0')}catch(e){}});
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>{if(!/localStorage/.test(e.message)||!p.url().startsWith('about:'))errs.push(e.message)});p.on('console',m=>{if(m.type()==='error'&&!/ERR_TUNNEL|ERR_PROXY|ERR_NAME/.test(m.text()))errs.push('console: '+m.text())});
 const msg=async()=>(await p.textContent('#fMsg')).trim();
 // the members page shows closed boxes; tests open them all, as an admin would with Open all
@@ -916,7 +918,7 @@ await as(false,'visitor1');await go('map');await p.waitForTimeout(300);
 {const PNG=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mN89+7dfwAJKgPUlNVmJwAAAABJRU5ErkJggg==','base64');
  await ctx.route('https://tile.openstreetmap.org/**',r=>r.fulfill({contentType:'image/png',body:PNG})); // no outside network in tests
  const vis=sel=>p.evaluate(s=>[...document.querySelectorAll(s)].map(e=>{const b=e.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2,t=document.elementFromPoint(x,y);return {x,y,ok:!!t&&(t===e||e.contains(t))}}).filter(o=>o.ok),sel);
- await as(false,'visitor1');await go('map');await p.click('#lyrBtn');await p.waitForTimeout(200);log('newmap-switch-admin-only',!(await p.$('#lyrPanel [data-newmap]')),'');await p.keyboard.press('Escape');
+ await as(false,'visitor1');await go('map');await p.click('#lyrBtn');await p.waitForTimeout(200);log('newmap-switch-for-everyone',!!(await p.$('#lyrPanel [data-newmap]')),'');await p.keyboard.press('Escape');
  await as(true,'admin1');await go('map');await p.waitForTimeout(400);await p.click('#lyrBtn');await p.waitForTimeout(200);await p.click('#lyrPanel [data-newmap]');await p.keyboard.press('Escape');
  await p.waitForSelector('#lfMap .leaflet-marker-icon',{timeout:10000}).catch(()=>{});
  const st=await p.evaluate(()=>({old:getComputedStyle(document.getElementById('mapSvg')).display,pins:document.querySelectorAll('#lfMap [data-place]').length,tile:!!document.querySelector('#lfMap img.leaflet-tile[src^="https://tile.openstreetmap.org/"]'),kept:localStorage.getItem('mm-newmap')}));
@@ -933,9 +935,12 @@ await as(false,'visitor1');await go('map');await p.waitForTimeout(300);
   await p.evaluate(()=>setView('gb'));await p.waitForTimeout(1200);const n=new Set(await p.evaluate(()=>lfIds())),miss=o.filter(x=>!n.has(x));
   const far=await p.evaluate(()=>({far:document.getElementById('lfMap').classList.contains('far'),q:[...document.querySelectorAll('#lfMap .mk.qst')].every(e=>getComputedStyle(e.querySelector('.lb')).display==='none'),names:document.querySelectorAll('#lfMap .mk.lbon').length}));
   log('newmap-all-places-zoomed-out',miss.length===0&&o.length>0&&far.far&&far.q&&far.names>0,JSON.stringify([o.length,miss.slice(0,5),far]));await p.evaluate(()=>setView('local'));await p.waitForTimeout(600)}
+ {await p.evaluate(()=>{window.DISC_TEST={pics:{},one:{},rows:[['osmw1','Test Barrow',53.545,-2.632,'ancient','barrow'],['osmn3','Far Away Fort',50.1,-5.5,'front','fort']]};return loadDisc(true)});await p.waitForTimeout(300);
+  await p.evaluate(()=>setView('gb'));await p.waitForTimeout(1200);const ids=await p.evaluate(()=>lfIds());await p.evaluate(()=>drawViewMenu());const gb=await p.textContent('#viewMenu [data-view="gb"] .ct');
+  log('newmap-discoveries-every-zoom',ids.includes('d-osmw1')&&ids.includes('d-osmn3')&&+gb.replace(/,/g,'')>=ids.length,JSON.stringify([ids.length,gb]));await p.evaluate(()=>setView('local'));await p.waitForTimeout(500)}
  await p.reload();await p.waitForTimeout(1200);log('newmap-kept-on-reload',!!(await p.$('#lfMap')),'');
  await p.click('#lyrBtn');await p.waitForTimeout(200);await p.click('#lyrPanel [data-newmap]');await p.keyboard.press('Escape');await p.waitForTimeout(400);
- log('newmap-off-restores-drawn-map',!(await p.$('#lfMap'))&&(await p.$$eval('#pins .mk',a=>a.length))>0&&(await p.evaluate(()=>localStorage.getItem('mm-newmap')))===null,'');}
+ log('newmap-off-restores-drawn-map',!(await p.$('#lfMap'))&&(await p.$$eval('#pins .mk',a=>a.length))>0&&(await p.evaluate(()=>localStorage.getItem('mm-newmap')))==='0','');}
 // desktop
 await p.setViewportSize({width:1280,height:800});await as(true,'admin1');for(const v of ['map','explore','heritage','admin','review','members','business','abiz']){await go(v);await p.screenshot({path:D+'/d-'+v+'.png'})}
 log('no-js-errors',errs.length===0,JSON.stringify(errs.slice(0,8)));

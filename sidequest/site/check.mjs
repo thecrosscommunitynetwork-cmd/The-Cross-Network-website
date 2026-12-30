@@ -14,7 +14,7 @@ const DIST = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist');
 const { chromium } = createRequire(import.meta.url)('playwright');
 const hdrs = {};
 fs.readFileSync(path.join(DIST, '_headers'), 'utf8').split(/\n\/(?:fonts|embed)\//)[0].split('\n').slice(1).forEach(l => { const m = l.match(/^\s+([\w-]+):\s*(.+)$/); if (m) hdrs[m[1]] = m[2]; });
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.png': 'image/png', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.webmanifest': 'application/manifest+json' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.png': 'image/png', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.webmanifest': 'application/manifest+json' };
 const srv = http.createServer((q, r) => {
   // no real API here: answer as a signed-out visitor
   if (q.url.startsWith('/api/me')) { r.writeHead(200, { 'content-type': 'application/json' }); return r.end('{"ok":true,"signedIn":false}'); }
@@ -37,6 +37,8 @@ const R = []; const log = (n, ok, info = '') => { R.push([n, ok ? 'PASS' : 'FAIL
 const br = await chromium.launch(); const ctx = await br.newContext();
 // the affiliate script comes from Impact's servers, which this offline check can't reach
 await ctx.route(/impactcdn\.com/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+// the street map's pictures come from OpenStreetMap (named in the privacy policy, 30 Dec 2026); this offline check can't reach it
+await ctx.route(/^https:\/\/tile\.openstreetmap\.org\//, r => r.fulfill({ status: 200, contentType: 'image/png', body: PIXEL }));
 // the site's API isn't here either: place pages get no community photos, except Mesnes Park, which gets two
 const PIXEL = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
 const SAMPLE = [{ u: '/api/file/fAAAAAAAAAAAA', title: 'The lucky shoe', by: 'Sam', t: 2 }, { u: '/api/file/fBBBBBBBBBBBB', title: '', by: '', t: 1 }, { u: 'https://evil.example/x.jpg', title: 'x', by: 'x', t: 0 }];
@@ -46,7 +48,7 @@ const links = new Set(); const outside = new Set();
 for (const u of urls) {
   const pg = await ctx.newPage(); const errs = [];
   pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-  pg.on('request', q => { if (!q.url().startsWith(BASE) && !/^https:\/\/[a-z0-9.-]*impactcdn\.com\//.test(q.url()) && !q.url().startsWith('data:') && !q.url().startsWith('blob:')) outside.add(q.url()); });
+  pg.on('request', q => { if (!q.url().startsWith(BASE) && !/^https:\/\/[a-z0-9.-]*impactcdn\.com\//.test(q.url()) && !/^https:\/\/tile\.openstreetmap\.org\//.test(q.url()) && !q.url().startsWith('data:') && !q.url().startsWith('blob:')) outside.add(q.url()); });
   const res = await pg.goto(BASE + u, { waitUntil: 'load' }); await pg.waitForTimeout(u === '/' ? 1500 : 100);
   const info = await pg.evaluate(() => ({
     title: document.title, desc: document.querySelector('meta[name=description]')?.content || '',

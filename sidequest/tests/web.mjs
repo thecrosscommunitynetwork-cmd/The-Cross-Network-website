@@ -34,7 +34,8 @@ const srv = http.createServer(async (q, r) => {
 await new Promise(ok => srv.listen(0, ok));
 const BASE = 'http://localhost:' + srv.address().port;
 
-const noAsk = async pg => { await pg.addInitScript(() => { try { localStorage.setItem('mm-gpsask', '1'); } catch (e) {} }); return pg; };
+// most tests check the drawn map; the street map is the default (30 Dec 2026) and has its own tests below
+const noAsk = async pg => { await pg.addInitScript(() => { try { localStorage.setItem('mm-gpsask', '1'); if (localStorage.getItem('mm-newmap') === null) localStorage.setItem('mm-newmap', '0'); } catch (e) {} }); return pg; };
 const R = []; const log = (id, ok, msg = '') => { R.push(ok); console.log(ok ? 'PASS' : 'FAIL', id, msg); };
 const b = await chromium.launch();
 const p = await noAsk(await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage());
@@ -808,7 +809,12 @@ try {
   log('expired-link-message', (await p.textContent('#toast')).includes('expired'));
   { // a brand-new visitor is asked for location once; "Drop a pin" lets them tap the map, but a pin can't collect points
     const g = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage(); g.on('pageerror', e => errs.push('gps: ' + e.message));
+    await g.route('https://tile.openstreetmap.org/**', r => r.fulfill({ contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mN89+7dfwAJKgPUlNVmJwAAAABJRU5ErkJggg==', 'base64') })); // no outside network in tests
     await g.goto(BASE + '/'); await g.waitForTimeout(1500);
+    // the street map is the main map for every visitor (Steve, 30 Dec 2026), served from our own site
+    { await g.waitForSelector('#lfMap .leaflet-marker-icon', { timeout: 8000 }).catch(() => {});
+      const sm = await g.evaluate(() => ({ lf: !!document.getElementById('lfMap'), tile: !!document.querySelector('#lfMap img.leaflet-tile[src^="https://tile.openstreetmap.org/"]'), pins: document.querySelectorAll('#lfMap [data-place]').length, old: getComputedStyle(document.getElementById('mapSvg')).display, js: !!document.querySelector('script[src="/vendor/leaflet/leaflet.js"]') }));
+      log('street-map-default-for-visitors', sm.lf && sm.tile && sm.pins > 0 && sm.old === 'none' && sm.js, JSON.stringify(sm)); }
     { const H = { 'content-type': 'application/json', 'x-magpye': '1' }, post = (u, d) => g.evaluate(([u, d, H]) => fetch(u, { method: 'POST', headers: H, body: JSON.stringify(d) }).then(r => r.status), [u, d, H]);
       await post('/api/auth/start', { email: 'gps@example.org' }); await post('/api/auth/verify', { email: 'gps@example.org', code: mail.at(-1).subject.slice(0, 6) });
       await g.reload(); await g.waitForTimeout(2000); }
