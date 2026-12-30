@@ -579,7 +579,7 @@ try {
         const allShut = await a.$$eval('#v-admin .asec', e => e.every(x => x.classList.contains('shut')));
         await a.click('#v-admin [data-asall="1"]'); await a.waitForTimeout(300);
         const allOpen = await a.$$eval('#v-admin .asec', e => e.every(x => !x.classList.contains('shut'))) && await a.isVisible('#socList');
-        log('admin-sections-open-close', secs.length === 6 && /Site security/.test(secs[0]) && /To do today/.test(secs[1]) && shut && allShut && allOpen, secs.join(' | '));
+        log('admin-sections-open-close', secs.length === 7 && /Site security/.test(secs[0]) && /To do today/.test(secs[1]) && /Connections/.test(secs[2]) && shut && allShut && allOpen, secs.join(' | '));
       }
       {
         await a.fill('#rxText', 'Every street in Wigan has a story'); await a.fill('#rxPlace', 'Wigan Pier'); await a.click('#rxGo'); await a.waitForTimeout(1200);

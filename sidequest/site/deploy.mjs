@@ -15,8 +15,8 @@ const DIST = path.join(HERE, 'dist');
 const ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID;
 const TOKEN = process.env.CLOUDFLARE_API_TOKEN;
 const PROJECT = process.env.PAGES_PROJECT || 'wigan-side-quest';
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.json': 'application/json' };
-const TEXT = new Set(['.html', '.js', '.txt', '.xml', '.svg', '.webmanifest', '.json']);
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.json': 'application/json' };
+const TEXT = new Set(['.html', '.js', '.css', '.txt', '.xml', '.svg', '.webmanifest', '.json']);
 
 // headers: "/*" applies everywhere; "/fonts/*" adds long caching
 const H = { all: {}, fonts: {}, embed: {} }; let cur = null;
@@ -37,6 +37,10 @@ const files = {};
     }
   }
 })(DIST);
+// The same picture saved under two names (e.g. og.png and og-maggie.png) is packed once and served at both, to stay under
+// Cloudflare's 25 MiB worker limit (30 Dec 2026).
+const ALIAS = {}, seen = {};
+for (const [rel, f] of Object.entries(files)) { if (!f.b) continue; const k = f.t + ':' + f.d; if (seen[k]) { ALIAS[rel] = seen[k]; delete files[rel]; } else seen[k] = rel; }
 
 // The website API (sign-in, data, photos) from sidequest/server/web-api.js, inlined into the worker.
 const API = fs.readFileSync(path.join(HERE, '..', 'server', 'web-api.js'), 'utf8').replace(/^export /gm, '');
@@ -50,6 +54,7 @@ ${API}
 globalThis.MAGPYE_ARTICLES=${ARTICLES};
 globalThis.MAGPYE_PLACES=${PLACES_LIST};
 const F=${JSON.stringify(files)};
+for(const [a,b] of Object.entries(${JSON.stringify(ALIAS)}))F[a]=F[b];
 const H=${JSON.stringify(H)};
 const R=${JSON.stringify(REDIRECTS)};
 // Place links sometimes get cut short when shared (e.g. /places/lancaster-). Send them to the place they start, or to the list.

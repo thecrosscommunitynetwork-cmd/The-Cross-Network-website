@@ -467,8 +467,8 @@ await p.keyboard.press('Escape');
 await as(false,'visitor4');await go('bizjoin');await p.waitForTimeout(300);log('autofill-business-contact',(await p.inputValue('#bzCE'))==='alex@example.org'&&(await p.inputValue('#bzCN'))==='Alex Owner',await p.inputValue('#bzCE'));}
 // add your own place from the share form
 {await as(false,'visitor6');await go('map');await p.click('#postBtn');await p.waitForTimeout(250);await p.selectOption('#fKind','memory');
-await p.click('#fPlace-dd');await p.waitForTimeout(100);const last=await p.textContent('#fPlace-dd ~ .ddlist .ddo:last-child');log('new-place-option',last.includes('Somewhere new'),last);
-await p.click('#fPlace-dd ~ .ddlist .ddo:last-child');await p.waitForTimeout(150);log('new-place-box-shows',await p.isVisible('#fNewBox'),'');
+await p.click('#fPlace-dd');await p.waitForTimeout(100);const last=await p.textContent('#fPlace-dd ~ .ddlist .ddo >> nth=-1');log('new-place-option',last.includes('Somewhere new'),last);
+await p.click('#fPlace-dd ~ .ddlist .ddo >> nth=-1');await p.waitForTimeout(150);log('new-place-box-shows',await p.isVisible('#fNewBox'),'');
 await p.fill('#fTitle','Grandad at the old brickworks');await p.fill('#fName','Jo');await p.fill('#fEmail','jo@example.org');await p.check('#c1');await p.check('#c2');
 await p.setInputFiles('#fPhoto',__dirname+'/photo2.jpg');await p.waitForTimeout(600);
 await p.click('#fGo');await p.waitForTimeout(200);log('new-place-needs-name',(await msg()).includes('name of the new place'),await msg());
@@ -543,6 +543,7 @@ await as(true,'admin1');await go('whatson');await p.waitForTimeout(200);
  log('event-added',Object.keys(STORE).some(k=>k.startsWith('events/')&&STORE[k].title==='Mesnes Park picnic'&&STORE[k].area==='wigan'),'')}
 await as(false,'guest1');await go('whatson');await p.waitForTimeout(300);
 {const d=new Date(Date.now()+3*864e5),iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ if(!(await p.$('.cd[data-cday="'+iso+'"]'))){await p.click('[data-calm="1"]');await p.waitForTimeout(200)} // three days ahead can be next month
  log('calendar-shows-count',(await p.textContent('.cd[data-cday="'+iso+'"]')).includes('1')&&!(await p.textContent('#evList')).includes('Mesnes Park picnic'),'');
  await p.click('.calG [data-cday="'+iso+'"]');await p.waitForTimeout(200);
  log('guest-sees-whatson',(await p.textContent('#evList')).includes('Mesnes Park picnic')&&(await p.textContent('#calDayH')).includes(String(d.getDate()))&&!(await p.isVisible('#evForm')),'')}
@@ -911,6 +912,26 @@ await as(false,'visitor1');await go('map');await p.waitForTimeout(300);
  await p.evaluate(()=>showPlace('d-osmw1'));await p.waitForTimeout(400);const t=await p.textContent('#sheet');log('disc-card',t.includes('Test Barrow')&&t.includes('OpenStreetMap contributors')&&t.includes('A Bronze Age round barrow on the hill.')&&!!(await p.$('#sheet a[href="https://www.openstreetmap.org/way/1"]')),'');
  await p.evaluate(()=>drawChips());log('disc-layers',(await p.textContent('#lyrPanel')).includes('Discoveries'),'');
  await p.keyboard.press('Escape');await as(true,'admin1');await go('review');log('disc-review-box',!!(await p.$('#discCard')),'');}
+// new map engine (Steve, 30 Dec 2026): Leaflet street map behind an admin-only switch in Layers; the drawn map stays
+{const PNG=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mN89+7dfwAJKgPUlNVmJwAAAABJRU5ErkJggg==','base64');
+ await ctx.route('https://tile.openstreetmap.org/**',r=>r.fulfill({contentType:'image/png',body:PNG})); // no outside network in tests
+ const vis=sel=>p.evaluate(s=>[...document.querySelectorAll(s)].map(e=>{const b=e.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2,t=document.elementFromPoint(x,y);return {x,y,ok:!!t&&(t===e||e.contains(t))}}).filter(o=>o.ok),sel);
+ await as(false,'visitor1');await go('map');await p.click('#lyrBtn');await p.waitForTimeout(200);log('newmap-switch-admin-only',!(await p.$('#lyrPanel [data-newmap]')),'');await p.keyboard.press('Escape');
+ await as(true,'admin1');await go('map');await p.waitForTimeout(400);await p.click('#lyrBtn');await p.waitForTimeout(200);await p.click('#lyrPanel [data-newmap]');await p.keyboard.press('Escape');
+ await p.waitForSelector('#lfMap .leaflet-marker-icon',{timeout:10000}).catch(()=>{});
+ const st=await p.evaluate(()=>({old:getComputedStyle(document.getElementById('mapSvg')).display,pins:document.querySelectorAll('#lfMap [data-place]').length,tile:!!document.querySelector('#lfMap img.leaflet-tile[src^="https://tile.openstreetmap.org/"]'),kept:localStorage.getItem('mm-newmap')}));
+ log('newmap-on',st.old==='none'&&st.pins>0&&st.tile&&st.kept==='1',JSON.stringify(st));
+ await p.click('#zout');await p.waitForTimeout(400);await p.click('#zout');await p.waitForTimeout(700);
+ const ps=await vis('#lfMap .lfi [data-place]');if(ps[0]){await p.mouse.click(ps[0].x,ps[0].y);await p.waitForTimeout(600)}
+ log('newmap-pin-opens-card',!!ps[0]&&await p.isVisible('#peek')&&!!(await p.$('#lfMap .mk.sel')),String(ps.length));
+ await p.click('#zout');await p.waitForTimeout(400);await p.click('#zout');await p.waitForTimeout(400);await p.click('#zout');await p.waitForTimeout(800);
+ const cs=await vis('#lfMap .lfc'),z0=(await p.evaluate(()=>lfView())).z;if(cs[0]){await p.mouse.click(cs[0].x,cs[0].y);await p.waitForTimeout(900)}
+ log('newmap-group-zooms-in',cs.length>0&&(await p.evaluate(()=>lfView())).z>z0,String(cs.length));
+ await p.evaluate(()=>flyTo(53.5455,-2.6327,1));await p.waitForTimeout(500);const c=await p.evaluate(()=>{const v=lfView();return [v.lat,v.lng]});
+ log('newmap-follows-app-moves',Math.abs(c[0]-53.5455)<.01&&Math.abs(c[1]+2.6327)<.01,JSON.stringify(c));
+ await p.reload();await p.waitForTimeout(1200);log('newmap-kept-on-reload',!!(await p.$('#lfMap')),'');
+ await p.click('#lyrBtn');await p.waitForTimeout(200);await p.click('#lyrPanel [data-newmap]');await p.keyboard.press('Escape');await p.waitForTimeout(400);
+ log('newmap-off-restores-drawn-map',!(await p.$('#lfMap'))&&(await p.$$eval('#pins .mk',a=>a.length))>0&&(await p.evaluate(()=>localStorage.getItem('mm-newmap')))===null,'');}
 // desktop
 await p.setViewportSize({width:1280,height:800});await as(true,'admin1');for(const v of ['map','explore','heritage','admin','review','members','business','abiz']){await go(v);await p.screenshot({path:D+'/d-'+v+'.png'})}
 log('no-js-errors',errs.length===0,JSON.stringify(errs.slice(0,8)));

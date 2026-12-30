@@ -672,7 +672,7 @@ put('_headers', `/*
   Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=()
   X-Frame-Options: DENY
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://utt.impactcdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org ${IMPACT_HOSTS}; font-src 'self'; connect-src 'self' ${IMPACT_HOSTS}; frame-src 'self' https://www.youtube-nocookie.com https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://utt.impactcdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://tile.openstreetmap.org ${IMPACT_HOSTS}; font-src 'self'; connect-src 'self' ${IMPACT_HOSTS}; frame-src 'self' https://www.youtube-nocookie.com https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
 
 /embed/*
   ! X-Frame-Options
@@ -707,6 +707,9 @@ fs.copyFileSync(path.join(ROOT, 'marketing/fonts/PlusJakartaSans.woff2'), path.j
 for (const f of ['og.png', 'og-maggie.png']) fs.copyFileSync(path.join(ROOT, 'marketing/graphics/og-maggie.png'), path.join(OUT, f));
 // pictures for the archive articles and the stories (AI ones are labelled wherever they are shown)
 for (const d of ['st']) { fs.mkdirSync(path.join(OUT, 'img', d), { recursive: true }); for (const f of fs.readdirSync(path.join(ROOT, 'marketing/graphics', d))) fs.copyFileSync(path.join(ROOT, 'marketing/graphics', d, f), path.join(OUT, 'img', d, f)); }
+// New map engine (Steve, 30 Dec 2026): Leaflet and its pin-grouping add-on, free and open source, served from our own site.
+fs.mkdirSync(path.join(OUT, 'vendor/leaflet'), { recursive: true });
+for (const f of fs.readdirSync(path.join(ROOT, 'site/vendor/leaflet'))) fs.copyFileSync(path.join(ROOT, 'site/vendor/leaflet', f), path.join(OUT, 'vendor/leaflet', f));
 fs.mkdirSync(path.join(OUT, 'img/arc'), { recursive: true });
 for (const f of fs.readdirSync(path.join(ROOT, 'marketing/graphics/arc'))) fs.copyFileSync(path.join(ROOT, 'marketing/graphics/arc', f), path.join(OUT, 'img/arc', f));
 // PNG icons, drawn with the browser that ships with Playwright
