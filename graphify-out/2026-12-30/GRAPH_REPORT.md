@@ -1,17 +1,17 @@
 # Graph Report - The-Cross-Network-website  (2026-12-30)
 
 ## Corpus Check
-- 292 files · ~465,553 words
+- 292 files · ~466,006 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 59 file(s) not represented in the graph (top: (none) 20, .done 8, .gz 8)
 
 ## Summary
-- 59 nodes · 58 edges · 5 communities
+- 60 nodes · 59 edges · 5 communities
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ada7699d`
+- Built from commit: `7aa1cd79`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -25,14 +25,14 @@
 ## God Nodes (most connected - your core abstractions)
 1. `Projects: what's built, what's waiting on you, what's next` - 8 edges
 2. `Recently finished (VCFSE)` - 2 edges
-3. `DIST` - 1 edges
+3. `require` - 1 edges
 4. `{ chromium }` - 1 edges
-5. `hdrs` - 1 edges
-6. `TYPES` - 1 edges
+5. `env` - 1 edges
+6. `mail` - 1 edges
 7. `srv` - 1 edges
-8. `urls` - 1 edges
-9. `dupUrls` - 1 edges
-10. `R` - 1 edges
+8. `R` - 1 edges
+9. `errs` - 1 edges
+10. `Review: d5753d5 (map.html)` - 1 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
@@ -55,8 +55,8 @@ Cohesion: 0.25
 Nodes (4): {chromium}, fs, MOCK, R
 
 ### Community 48 - "2026-12-30-diff.md"
-Cohesion: 0.29
-Nodes (6): Review: 4200b9a (buddies video maker), Review: 4839e3f (Connections page), Review: d5753d5 (map.html), Review: new map zoomed-out fix, Review: new street map (Leaflet), Review: street map for everyone, all discoveries shown
+Cohesion: 0.25
+Nodes (7): Review: 4200b9a (buddies video maker), Review: 4839e3f (Connections page), Review: archive stories take readers' details and photos (30 Dec 2026), Review: d5753d5 (map.html), Review: new map zoomed-out fix, Review: new street map (Leaflet), Review: street map for everyone, all discoveries shown
 
 ### Community 422 - "Project notes: PROJECTS.md"
 Cohesion: 0.20

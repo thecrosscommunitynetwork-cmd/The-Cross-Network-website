@@ -39,3 +39,19 @@ If a download fails (the free OpenStreetMap service is sometimes busy), push the
 
 ## Old villages (Steve, 28 Dec 2026)
 A hand-picked set of lesser-known old villages is a separate layer (`cat: 'village'`, kinds `old-village` and `lost-village`), saved as the named batch `villages-<date>` so it is approved on its own. Facts are reworded from each village's Wikipedia page and linked on the card (Wikipedia, CC BY-SA). To add more: check the place is new with /api/places.txt, write 2-3 checked facts in our own words, and save it waiting (`st: 'pending'`) under a new `villages-<date>` batch.
+
+## WW1 & WW2 defences (Steve, 30 Dec 2026)
+`node dob.mjs <doc.kml> <towns.json.gz> [--dry]` turns the Defence of Britain Archive's Google Earth file
+(© Council for British Archaeology, via the Archaeology Data Service, doi:10.5284/1000327) into discoveries in the free
+"WW1 & WW2 defences" layer (cat `dob`). Steve's rules (see CLAUDE.md): the layer is never locked or sold, every pin
+credits the CBA and ADS, our wording is public domain, and eDoB Online is linked for photos, never copied.
+- Removed or filled-in defences say "There was once a … here", as Steve asked.
+- Skipped: anything that looks like a private home or garden, and anything within 75 m of a pin we already have.
+- One batch per area (`dobe-`, `dobsw-`, `dobn-`, `dobw-`, `dobs-`, `dobcy-`, `dobnw-`, `dobln-`, `dobni-` + date), so Steve can approve an area at a time.
+
+## Underground places (Steve, 30 Dec 2026)
+`node subbrit.mjs [--dry]` loads Subterranea Britannica's 340 "places to visit" into the "Underground places" layer
+(cat `under`). `subbrit-words.json` holds our own 1-3 sentence write-up of each place (written from the facts, never
+copied), with its name, county or country and position. Each pin credits Subterranea Britannica and links to its page.
+- Skipped as already on the map: within 15 m, or within 150 m and sharing a telling word in the name (or both a Cold War bunker).
+- Two batches: `sbuk-<date>` (UK, Ireland, Jersey) and `sbabroad-<date>` (the rest of Europe and Gibraltar).

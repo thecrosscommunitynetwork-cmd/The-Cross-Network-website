@@ -1625,11 +1625,12 @@ export async function placesList(env, url) {
 // ---------- Discoveries: places found each day from OpenStreetMap (marketing/find-places.mjs) ----------
 // Each is disc/<id>: { n, lat, lng, cat, kind, about, src, osm, batch, st: 'pending'|'live', t }. Steve checks a few
 // at random, then approves the day's batch. The map loads the live ones as one small list and the words on opening.
-export const DISC_CATS = ['dark', 'mystery', 'ancient', 'folk', 'front', 'forgot', 'village']; // village: old picturesque villages (Steve, 28 Dec 2026)
+export const DISC_CATS = ['dark', 'mystery', 'ancient', 'folk', 'front', 'forgot', 'village', 'dob', 'under']; // village: old picturesque villages (Steve, 28 Dec 2026)
+// dob: WW1 & WW2 defences from the Defence of Britain Archive (free for everyone, its licence); under: Subterranea Britannica places to visit (30 Dec 2026)
 // A batch is a day (the daily finder) or a named set on a day, such as villages-2026-12-28, so a set can be approved on its own.
 const DISC_BATCH = /^(?:[a-z]{3,12}-)?\d{4}-\d{2}-\d{2}$/;
 // A place's facts come from OpenStreetMap, or (villages) from Wikipedia, reworded and linked.
-const DISC_SRC = /^https:\/\/(?:www\.openstreetmap\.org\/(?:node|way|relation)\/\d+|en\.wikipedia\.org\/wiki\/[A-Za-z0-9%_(),.'-]{1,120})$/;
+const DISC_SRC = /^https:\/\/(?:www\.openstreetmap\.org\/(?:node|way|relation)\/\d+|en\.wikipedia\.org\/wiki\/[A-Za-z0-9%_(),.'-]{1,120}|archaeologydataservice\.ac\.uk\/archives\/view\/dob\/ai_full_r\.cfm\?refno=\d{1,7}|www\.subbrit\.org\.uk\/sites\/[a-z0-9-]{1,120}\/)$/;
 const DISC_ID = /^[a-z0-9]{3,40}$/;
 // Reels (Steve, 25 Dec 2026): everyone can watch the videos we've already posted, from the 🎥 tab on the map. Only posts
 // that went out to YouTube are listed, so they play from YouTube and take no space on the site. Nothing else is shared.

@@ -29,6 +29,7 @@ Steve is the only person who gives instructions for now. He has a chronic illnes
 - **Privacy.** Never put member data, emails, keys or one-time links in git, chat or other websites. Member photos only with permission, credited by first name, never under-16s.
 - **Upgrade, don't replace.** When Steve shares a new tool or idea, add it to what we already have as a new feature. Never swap out or remove a working tool, skill or video maker unless he asks.
 - **Copyright.** Reword sources in our own words with credit; never copy text or photos.
+- **Defence of Britain data (Steve's choice, 30 Dec 2026).** The "WW1 & WW2 defences" map layer comes from the Defence of Britain Archive (© Council for British Archaeology, via the Archaeology Data Service, doi:10.5284/1000327) under the ADS Terms of Use: it stays free for everyone (never locked, never behind paid membership, never sold or used in paid or monetised content), every pin credits the CBA and ADS, and our own wording for those pins is public domain. eDoB Online (edobmap.com) is linked for photos, never copied. Subterranea Britannica places are written in our own words with a credit link on each pin.
 
 ### How much to do without asking
 - Build, test, deploy, then tell Steve. Site changes can go live once every test passes.

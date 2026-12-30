@@ -914,6 +914,13 @@ await as(false,'visitor1');await go('map');await p.waitForTimeout(300);
  await p.evaluate(()=>showPlace('d-osmw1'));await p.waitForTimeout(400);const t=await p.textContent('#sheet');log('disc-card',t.includes('Test Barrow')&&t.includes('OpenStreetMap contributors')&&t.includes('A Bronze Age round barrow on the hill.')&&!!(await p.$('#sheet a[href="https://www.openstreetmap.org/way/1"]')),'');
  await p.evaluate(()=>drawChips());log('disc-layers',(await p.textContent('#lyrPanel')).includes('Discoveries'),'');
  await p.keyboard.press('Escape');await as(true,'admin1');await go('review');log('disc-review-box',!!(await p.$('#discCard')),'');}
+// WW1 & WW2 defences (Defence of Britain Archive, Steve 30 Dec 2026): credited to the CBA and ADS, linked to eDoB, and free: it can't be locked
+{await go('map');await p.evaluate(()=>{window.DISC_TEST={pics:{},one:{dob176:{ok:true,about:'There was once an anti-tank cube here.',src:'https://archaeologydataservice.ac.uk/archives/view/dob/ai_full_r.cfm?refno=176'},sbchis:{ok:true,about:'Miles of old chalk mine tunnels.',src:'https://www.subbrit.org.uk/sites/chislehurst-caves/'}},rows:[['dob176','Anti-tank cube, Matlock',53.546,-2.633,'dob','anti-tank'],['sbchis','Chislehurst Caves',51.41,0.07,'under','cave']]};return loadDisc(true)});await p.waitForTimeout(300);
+ await p.evaluate(()=>showPlace('d-dob176'));await p.waitForTimeout(500);const t=await p.textContent('#sheet');
+ log('dob-card-credits',t.includes('Council for British Archaeology')&&t.includes('There was once an anti-tank cube here.')&&!!(await p.$('#sheet a[href="https://edobmap.com/map/S0000176"]'))&&!!(await p.$('#sheet a[href="https://doi.org/10.5284/1000327"]')),t.slice(0,160));
+ await p.evaluate(()=>showPlace('d-sbchis'));await p.waitForTimeout(500);log('subbrit-card-credits',(await p.textContent('#sheet')).includes('Subterranea Britannica')&&!!(await p.$('#sheet a[href="https://www.subbrit.org.uk/sites/chislehurst-caves/"]')),'');
+ await p.keyboard.press('Escape');await p.click('#lyrBtn');await p.waitForTimeout(200);await p.evaluate(()=>{const d=document.querySelector('#lyrPanel details.ladm');if(d)d.open=true});
+ log('dob-layer-never-locked',(await p.textContent('#lyrPanel')).includes('WW1 & WW2 defences')&&!(await p.$('#lyrPanel [data-lock="dob"]')),'');await p.keyboard.press('Escape');}
 // new map engine (Steve, 30 Dec 2026): Leaflet street map behind an admin-only switch in Layers; the drawn map stays
 {const PNG=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mN89+7dfwAJKgPUlNVmJwAAAABJRU5ErkJggg==','base64');
  await ctx.route('https://tile.openstreetmap.org/**',r=>r.fulfill({contentType:'image/png',body:PNG})); // no outside network in tests

@@ -2181,6 +2181,15 @@ test('discoveries wait hidden until staff approve their day, then show on the ma
   assert.ok(r.j.rows.some(x => x[0] === 'osmn789') === false, 'the other day is still waiting');
   assert.equal((await call('GET', '/api/discoveries/one?id=vheptonstall')).j.src, 'https://en.wikipedia.org/wiki/Heptonstall', 'Wikipedia links are kept');
   assert.equal((await call('GET', '/api/discoveries/one?id=vbad')).j.src, '', 'other links are dropped');
+  // WW1 & WW2 defences (Defence of Britain Archive) and Subterranea Britannica places (Steve, 30 Dec 2026)
+  await add('dob176', { ...base, n: 'Anti-invasion defence site, Matlock', cat: 'dob', kind: 'frontline-place', src: 'https://archaeologydataservice.ac.uk/archives/view/dob/ai_full_r.cfm?refno=176', batch: 'dobn-2026-12-30' });
+  await add('sbchislehurst', { ...base, n: 'Chislehurst Caves', cat: 'under', kind: 'cave', src: 'https://www.subbrit.org.uk/sites/chislehurst-caves/', batch: 'subbrit-2026-12-30' });
+  assert.equal((await call('POST', '/api/discoveries/approve', { cookie: boss, body: { batch: 'dobn-2026-12-30' } })).j.approved, 1, 'an area of defences is approved on its own');
+  assert.equal((await call('POST', '/api/discoveries/approve', { cookie: boss, body: { batch: 'subbrit-2026-12-30' } })).j.approved, 1);
+  r = await call('GET', '/api/discoveries');
+  assert.ok(r.j.rows.some(x => x[0] === 'dob176' && x[4] === 'dob') && r.j.rows.some(x => x[0] === 'sbchislehurst' && x[4] === 'under'), 'both new layers are listed');
+  assert.equal((await call('GET', '/api/discoveries/one?id=dob176')).j.src, 'https://archaeologydataservice.ac.uk/archives/view/dob/ai_full_r.cfm?refno=176', 'the archive record link is kept');
+  assert.equal((await call('GET', '/api/discoveries/one?id=sbchislehurst')).j.src, 'https://www.subbrit.org.uk/sites/chislehurst-caves/', 'the Subterranea Britannica link is kept');
 });
 
 // ---------- email list: double opt-in from the map, TheCrossNetwork site and plain forms ----------
