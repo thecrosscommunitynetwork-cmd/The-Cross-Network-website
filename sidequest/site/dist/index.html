@@ -196,7 +196,7 @@ nav.tabs a.lk{opacity:.6}nav.tabs a.lk::after,.menu a.lk div::after{content:'ðŸ”
 #mapSvg text{fill:var(--lbl);stroke:var(--halo);paint-order:stroke;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:600;dominant-baseline:central}#mapSvg .tw{fill:#1f5f8a;font-style:italic}
 #mapSvg .zr,#mapSvg .zk,#mapSvg .le,#mapSvg .lr{display:none}#mapSvg.z1 .zk,#mapSvg.z2 .zr,#mapSvg.z2 .zk,#mapSvg.z3 .le,#mapSvg.z2 .le{display:inline}#mapSvg.z3 .lr{display:inline}#mapSvg.z0 .lm,#mapSvg.z1 .lm{display:none}
 .mk.osm{width:24px;height:24px;margin:-12px 0 0 -12px}
-#mapBox.lf{cursor:auto}#mapBox.lf #mapSvg,#mapBox.lf #pins{display:none}#lfMap{position:absolute;inset:0;z-index:0;background:var(--land);font:inherit}#lfMap .lfi{background:none;border:0}#lfMap .lfi .mk,#lfMap .lfi .cam,#lfMap .lfi .ph,#lfMap .lfi .me,#lfMap .lfi .spotpin{position:relative;transform:none;margin:0;border-color:#fff}#lfMap .lfi .me{border:0}#lfMap .lfc{background:none;border:0}#lfMap .lfc span{display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#14181a;color:#fff;font-weight:800;font-size:13px;border:3px solid #fff;outline:3px solid rgba(20,24,26,.25);box-shadow:0 2px 8px rgba(0,0,0,.35)}#lfMap .leaflet-control-attribution{font-size:11px}.lfsw{display:flex;gap:8px;align-items:flex-start;margin:0 0 10px;padding:10px;border-radius:12px;background:var(--sf2);font-weight:700}.lfsw small{font-weight:500;opacity:.8}.mk.osm svg{display:block}
+#mapBox.lf{cursor:auto}#mapBox.lf #mapSvg,#mapBox.lf #pins{display:none}#lfMap{position:absolute;inset:0;z-index:0;background:var(--land);font:inherit}#lfMap .lfi{background:none;border:0}#lfMap .lfi .mk,#lfMap .lfi .cam,#lfMap .lfi .ph,#lfMap .lfi .me,#lfMap .lfi .spotpin{position:relative;transform:none;margin:0;border-color:#fff}#lfMap .lfi .me{border:0}#lfMap .lfc{background:none;border:0}#lfMap .lfc span{display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#14181a;color:#fff;font-weight:800;font-size:13px;border:3px solid #fff;outline:3px solid rgba(20,24,26,.25);box-shadow:0 2px 8px rgba(0,0,0,.35)}#lfMap .leaflet-control-attribution{font-size:11px}#lfMap .mk .lb.rgl{display:none}#lfMap .mk.lbon .lb.rgl{display:block}#lfMap.far .lfi .mk{transform:scale(.55)}#lfMap.far .lfi .mk.qst{transform:scale(.5);transform-origin:50% 100%}#lfMap.far .lfi .mk .lb{display:none}#lfMap.far .lfi .mk.lbon .lb.rgl,#lfMap.far .lfi .mk.sel .lb{display:block;font-size:20px;padding:1px 10px}.lfsw{display:flex;gap:8px;align-items:flex-start;margin:0 0 10px;padding:10px;border-radius:12px;background:var(--sf2);font-weight:700}.lfsw small{font-weight:500;opacity:.8}.mk.osm svg{display:block}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--acc);text-decoration:underline;cursor:pointer;min-height:24px}
 .ddw{position:relative;display:grid;gap:5px;font-weight:600;font-size:14px}.ddw.hide{display:none}.ddi{display:inline-grid;gap:0;font-weight:400;vertical-align:middle;max-width:100%}.ddsr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .dd-native{position:absolute;opacity:0;pointer-events:none;width:1px!important;height:1px;min-height:0!important;padding:0!important;border:0!important;bottom:0;left:0}
@@ -2446,8 +2446,9 @@ async function lfStart(){if(LF||lfBusy)return;lfBusy=true;
   const m=Lf.map(el,{zoomControl:false,zoomSnap:.25,zoomDelta:.5,wheelPxPerZoomLevel:100,minZoom:5,maxZoom:19,keyboard:true});
   m.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
   Lf.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'Â© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(m);
-  const cl=Lf.markerClusterGroup({showCoverageOnHover:false,spiderfyOnMaxZoom:true,chunkedLoading:true,maxClusterRadius:z=>z>=15?34:54,
+  const cl=Lf.markerClusterGroup({showCoverageOnHover:false,spiderfyOnMaxZoom:true,chunkedLoading:false,maxClusterRadius:z=>z>=15?34:54,
     iconCreateFunction:c=>{const n=c.getChildCount(),s=n<10?34:n<100?40:46;return Lf.divIcon({className:'lfc',html:'<span>'+(n>999?(Math.round(n/100)/10)+'k':n)+'</span>',iconSize:[s,s]})}}).addTo(m);
+  cl.on('animationend',()=>setTimeout(lfLabels,30));
   LF={m,cl,top:Lf.layerGroup().addTo(m),ov:Lf.layerGroup().addTo(m),sig:'',meKey:'',follow:false,pushing:0};
   m.setView([ilat(cy),ilng(cx)],Math.max(5,Math.min(19,Z+Math.log2(sc))),{animate:false});
   m.on('moveend',lfPull);m.on('dragstart',()=>{if(LF)LF.follow=false});
@@ -2456,6 +2457,7 @@ async function lfStart(){if(LF||lfBusy)return;lfBusy=true;
   el.addEventListener('pointerout',e=>{const k=e.target.closest('.mk');if(k&&!k.contains(e.relatedTarget))hideTip()});
   lfBusy=false;$('attr').classList.add('hide');drawMap()}
 function lfStop(){if(!LF)return;try{LF.m.remove()}catch(e){}const el=$('lfMap');if(el)el.remove();box.classList.remove('lf');LF=null;$('attr').classList.remove('hide');hideTip();drawMap()}
+function lfIds(){if(!LF)return [];const out=[],f=m=>{const h=m.options&&m.options.icon&&m.options.icon.options.html,r=/data-place="([^"]+)"/.exec(h||'');if(r)out.push(r[1])};LF.cl.eachLayer(f);LF.top.eachLayer(f);return out}
 function lfView(){if(!LF)return null;const c=LF.m.getCenter();return {z:LF.m.getZoom(),lat:c.lat,lng:c.lng}}// for the tests
 function lfSet(on){try{on?localStorage.setItem('mm-newmap','1'):localStorage.removeItem('mm-newmap')}catch(e){}on?lfStart():lfStop()}
 // Leaflet moved (drag, pinch, wheel, a cluster tap): copy its view back, so the rest of the app sees where the map is.
@@ -2470,9 +2472,10 @@ const lfMk=(lat,lng,icon,z)=>window.L.marker([lat,lng],{icon,keyboard:false,rise
 const lfOk=(a,b)=>Number.isFinite(a)&&Number.isFinite(b);
 // The same pins as drawPins(), as Leaflet markers. Places, discoveries and map symbols go into the groups; quests, cameras,
 // photos and jobs stay on top. The groups are only rebuilt when something in them changes.
-function lfDraw(){if(!LF)return;lfPush();const Lf=window.L,lab=sc>.45,items=[];let sig='';
+function lfDraw(){if(!LF)return;lfPush();const Lf=window.L,lab=sc>.45,far=sc<FAR_SC,items=[];let sig=(region?'R':'')+(far?'F':'');const el=$('lfMap');if(el)el.classList.toggle('far',far);
   const one=(p,cls)=>{if(!lfOk(p.lat,p.lng))return;const on=sel===p.id,k=p.id+(on?'*':'')+(cls||'')+p.lat+','+p.lng;sig+=k+'|';
-    items.push([p.lat,p.lng,'<button class="mk poi'+(cls||'')+(on?' sel':'')+(p.ver==='unverified'?' unv':'')+'" data-place="'+esc(p.id)+'" aria-label="'+esc(p.name)+(p.ver==='unverified'?' (location not confirmed)':'')+'">'+pMark(p)+(lab||on?'<span class="lb">'+esc(p.name)+'</span>':'')+'</button>',26,26,13,13,on?900:0])};
+    const rg=region&&p.rg&&!lab&&!on;
+    items.push([p.lat,p.lng,'<button class="mk poi'+(cls||'')+(rg?' rg':'')+(on?' sel':'')+(p.ver==='unverified'?' unv':'')+'" data-place="'+esc(p.id)+'" aria-label="'+esc(p.name)+(p.ver==='unverified'?' (location not confirmed)':'')+'">'+pMark(p)+(lab||on?'<span class="lb">'+esc(p.name)+'</span>':rg?'<span class="lb rgl">'+esc(p.name)+'</span>':'')+'</button>',26,26,13,13,on?900:0])};
   POIS.map(fixd).concat(extra.map(fixd)).filter(vis).concat(bizPlaces(),hPlaces,arcPlaces).forEach(p=>{if(!layers[p.cat]||!CATS[p.cat]||!canSee(p.cat)||(colF&&!colsOf(p).includes(colF)))return;one(p,'')});
   if(sc>=DISC_SC)for(const p of disc){if(!layers[p.cat]||!canSee(p.cat))continue;one(p,' dsc')}
   if(layers.osm)BASE.p.forEach((q,i)=>{const K=OSMK[q[0]];if(!K||sc<osmMin[q[0]])return;sig+='o'+i+'|';
@@ -2487,13 +2490,17 @@ function lfDraw(){if(!LF)return;lfPush();const Lf=window.L,lab=sc>.45,items=[];l
     lfMk(p.lat,p.lng,lfIcon('<button class="mk" data-job="'+esc(j.id)+'" aria-label="Partner job: '+esc(j.title)+'"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="1.5" y="1.5" width="23" height="23" rx="7" fill="#14181a" stroke="#fff" stroke-width="2"/><path d="M8 11h10v8H8zM11 11V9h4v2" fill="none" stroke="#fff" stroke-width="1.6"/></svg></button>',26,26,-13,40),400).addTo(top)});
   if(layers.quest)quests().forEach((p,i)=>{if(!lfOk(p.lat,p.lng))return;const near=S.me&&dist(S.me.lat,S.me.lng,p.lat,p.lng)<=REACH;
     Lf.circle([p.lat,p.lng],{radius:REACH,color:'#b3261e',weight:1.5,opacity:.5,fillOpacity:.08,dashArray:'6 5',interactive:false}).addTo(ov);
-    lfMk(p.lat,p.lng,lfIcon('<button class="mk'+(near?' near':'')+(sel===p.id?' sel':'')+'" data-place="'+esc(p.id)+'" aria-label="'+esc(p.name)+(near?', in reach':'')+'">'+qMark(p,i)+'<span class="lb">'+esc(p.name)+'</span></button>',38,46,19,45),500).addTo(top)});
+    lfMk(p.lat,p.lng,lfIcon('<button class="mk qst'+(near?' near':'')+(sel===p.id?' sel':'')+'" data-place="'+esc(p.id)+'" aria-label="'+esc(p.name)+(near?', in reach':'')+'">'+qMark(p,i)+'<span class="lb">'+esc(p.name)+'</span></button>',38,46,19,45),far?-2000:500).addTo(top)});
   if(spot){Lf.circle([spot.lat,spot.lng],{radius:60,color:'#b3261e',weight:2,fillOpacity:.12,interactive:false}).addTo(ov);
     Lf.marker([spot.lat,spot.lng],{interactive:false,keyboard:false,zIndexOffset:800,icon:lfIcon('<svg class="spotpin" width="30" height="38" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 37C12 31 2 26 2 15a13 13 0 1 1 26 0c0 11-10 16-13 22z" fill="#14181a" stroke="#fff" stroke-width="2.5"/><circle cx="15" cy="15" r="4.5" fill="#fff"/></svg>',30,38,15,37)}).addTo(ov)}
   if(S.me&&lfOk(S.me.lat,S.me.lng)){Lf.circle([S.me.lat,S.me.lng],{radius:REACH,color:'#2a6fdb',weight:1.5,opacity:.6,fillOpacity:.1,interactive:false}).addTo(ov);
-    Lf.marker([S.me.lat,S.me.lng],{interactive:false,keyboard:false,zIndexOffset:1000,icon:lfIcon('<svg class="me" width="64" height="64" viewBox="-32 -32 64 64" aria-hidden="true"><circle class="pulse" r="12" fill="#2a6fdb"/><circle r="10" fill="#2a6fdb" stroke="#fff" stroke-width="3.5"/></svg>',64,64,32,32)}).addTo(ov);
+    Lf.marker([S.me.lat,S.me.lng],{interactive:false,keyboard:false,zIndexOffset:far?-1000:1000,icon:lfIcon('<svg class="me" width="64" height="64" viewBox="-32 -32 64 64" aria-hidden="true"><circle class="pulse" r="12" fill="#2a6fdb"/><circle r="10" fill="#2a6fdb" stroke="#fff" stroke-width="3.5"/></svg>',64,64,32,32)}).addTo(ov);
     const mk=S.me.lat.toFixed(6)+','+S.me.lng.toFixed(6);if(mk!==LF.meKey){LF.meKey=mk;if(LF.follow&&S.me.how==='gps'&&!LF.m.getBounds().pad(-.25).contains([S.me.lat,S.me.lng]))setTimeout(()=>{if(LF&&LF.follow)LF.m.panTo([S.me.lat,S.me.lng])},0)}}
-  if(typeof hideTip==='function')hideTip()}
+  if(typeof hideTip==='function')hideTip();clearTimeout(LF.lt);LF.lt=setTimeout(lfLabels,60)}
+// Regional place names on an area view, where there is room (as on the drawn map); a name that would sit on another is left off.
+function lfLabels(){if(!LF)return;const box2=[],sz=LF.m.getSize();
+  LF.cl.eachLayer(k=>{const el=k._icon,b=el&&el.querySelector('.mk.rg');if(!b)return;const pt=LF.m.latLngToContainerPoint(k.getLatLng()),w=(b.getAttribute('aria-label')||'').length*6.4+16,r={l:pt.x-w/2,r:pt.x+w/2,t:pt.y+6,b:pt.y+26};
+    const ok=pt.x>-20&&pt.y>-20&&pt.x<sz.x+20&&pt.y<sz.y+20&&!box2.some(q=>r.l<q.r&&r.r>q.l&&r.t<q.b&&r.b>q.t);if(ok)box2.push(r);b.classList.toggle('lbon',ok)})}
 if(lfWant()||lfUrl())setTimeout(lfStart,0);
 $('zin').onclick=()=>zoomAt(1.4);
 $('all').onclick=()=>{if(region){fitRegion();closePeek();drawMap();return}const ps=allPlaces().filter(p=>!p.rg).concat(posts.filter(o=>typeof o.lat==='number')),xs=ps.map(p=>wx(p.lng)),ys=ps.map(p=>wy(p.lat)),pad=50;

@@ -929,6 +929,10 @@ await as(false,'visitor1');await go('map');await p.waitForTimeout(300);
  log('newmap-group-zooms-in',cs.length>0&&(await p.evaluate(()=>lfView())).z>z0,String(cs.length));
  await p.evaluate(()=>flyTo(53.5455,-2.6327,1));await p.waitForTimeout(500);const c=await p.evaluate(()=>{const v=lfView();return [v.lat,v.lng]});
  log('newmap-follows-app-moves',Math.abs(c[0]-53.5455)<.01&&Math.abs(c[1]+2.6327)<.01,JSON.stringify(c));
+ {const o=await p.evaluate(()=>{lfSet(false);return [...new Set([...document.querySelectorAll('#pins [data-place]')].map(e=>e.dataset.place))]});await p.evaluate(()=>{lfSet(true)});await p.waitForTimeout(1200);
+  await p.evaluate(()=>setView('gb'));await p.waitForTimeout(1200);const n=new Set(await p.evaluate(()=>lfIds())),miss=o.filter(x=>!n.has(x));
+  const far=await p.evaluate(()=>({far:document.getElementById('lfMap').classList.contains('far'),q:[...document.querySelectorAll('#lfMap .mk.qst')].every(e=>getComputedStyle(e.querySelector('.lb')).display==='none'),names:document.querySelectorAll('#lfMap .mk.lbon').length}));
+  log('newmap-all-places-zoomed-out',miss.length===0&&o.length>0&&far.far&&far.q&&far.names>0,JSON.stringify([o.length,miss.slice(0,5),far]));await p.evaluate(()=>setView('local'));await p.waitForTimeout(600)}
  await p.reload();await p.waitForTimeout(1200);log('newmap-kept-on-reload',!!(await p.$('#lfMap')),'');
  await p.click('#lyrBtn');await p.waitForTimeout(200);await p.click('#lyrPanel [data-newmap]');await p.keyboard.press('Escape');await p.waitForTimeout(400);
  log('newmap-off-restores-drawn-map',!(await p.$('#lfMap'))&&(await p.$$eval('#pins .mk',a=>a.length))>0&&(await p.evaluate(()=>localStorage.getItem('mm-newmap')))===null,'');}
