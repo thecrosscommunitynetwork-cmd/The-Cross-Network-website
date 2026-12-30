@@ -1,17 +1,17 @@
 # Graph Report - The-Cross-Network-website  (2026-12-30)
 
 ## Corpus Check
-- 295 files · ~485,655 words
+- 295 files · ~487,316 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 59 file(s) not represented in the graph (top: (none) 20, .done 8, .gz 8)
 
 ## Summary
-- 458 nodes · 1250 edges · 23 communities (22 shown, 1 thin omitted)
+- 465 nodes · 1266 edges · 24 communities (23 shown, 1 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 2 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `eb22db54`
+- Built from commit: `91282f39`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -24,30 +24,31 @@
 - limit
 - dob.mjs
 - socStep
-- putDoc
+- secSweep
 - subbrit.mjs
-- stripeWebhook
 - socialBack
+- socStep
 - Working with Steve (owner, The Cross Community Network CIC)
 - listEvents
 - fundReminders
 - Daily discoveries (Steve, 23 Dec 2026)
 - whoAmI
-- anHit
-- secCount
+- payJob
+- socialSweep
 - widgetToday
+- geoLookup
 - flow.js
 - 2026-12-30-diff.md
 - Project notes: PROJECTS.md
 
 ## God Nodes (most connected - your core abstractions)
-1. `route()` - 87 edges
-2. `json()` - 64 edges
+1. `route()` - 88 edges
+2. `json()` - 65 edges
 3. `readDoc()` - 54 edges
-4. `fail()` - 52 edges
+4. `fail()` - 53 edges
 5. `putDoc()` - 51 edges
-6. `limit()` - 41 edges
-7. `sha()` - 35 edges
+6. `limit()` - 42 edges
+7. `sha()` - 36 edges
 8. `rand()` - 26 edges
 9. `logErr()` - 17 edges
 10. `nlJoin()` - 16 edges
@@ -63,7 +64,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (23 total, 1 thin omitted)
+## Communities (24 total, 1 thin omitted)
 
 ### Community 0 - "web.mjs"
 Cohesion: 0.12
@@ -75,43 +76,43 @@ Nodes (12): { chromium }, DIST, dupUrls, hdrs, links, outside, PIXEL, R (+4 more
 
 ### Community 2 - "web-api.js"
 Cohesion: 0.03
-Nodes (66): AI_CATS, AI_TYPES, AN_KEEP_DAYS, AN_KINDS, AN_SITES, AUTO_KINDS, CAP_TAGS, DISC_CATS (+58 more)
+Nodes (69): AI_CATS, AI_TYPES, aiParas(), AN_KEEP_DAYS, AN_KINDS, AN_SITES, AUTO_KINDS, CAP_TAGS (+61 more)
 
 ### Community 3 - "web-api.test.mjs"
-Cohesion: 0.05
-Nodes (49): AI_PEND, aiDecide(), aiLog(), aiNum(), aiParas(), aiSubmit(), allowed(), handleApi() (+41 more)
+Cohesion: 0.06
+Nodes (37): AI_PEND, allowed(), anClean(), anCount(), anHit(), anPrivate(), cleanStory(), countVisit() (+29 more)
 
 ### Community 4 - "route"
-Cohesion: 0.11
-Nodes (53): aiAccess(), aiAccessAdmin(), aiCodeFor(), aiPasses(), aiSecret(), archiveArticles(), archivePins(), authVerify() (+45 more)
+Cohesion: 0.10
+Nodes (72): addFreeDays(), aiAccess(), aiAccessAdmin(), aiCodeFor(), aiDecide(), aiLog(), aiNum(), aiPasses() (+64 more)
 
 ### Community 5 - "limit"
-Cohesion: 0.15
-Nodes (41): authLink(), authStart(), b64u(), cleanName(), contactMail(), countVisit(), declKey(), emailGate() (+33 more)
+Cohesion: 0.14
+Nodes (39): authLink(), authVerify(), b64u(), checkCode(), cleanName(), contactMail(), declKey(), drawOne() (+31 more)
 
 ### Community 6 - "dob.mjs"
 Cohesion: 0.07
 Nodes (29): about(), addHave(), AN(), api(), area(), args, byArea, byKind (+21 more)
 
 ### Community 7 - "socStep"
-Cohesion: 0.11
-Nodes (29): camel(), capTags(), composio(), cxAccounts(), cxApi(), cxProxy(), cxProxyFull(), cxVideoFile() (+21 more)
+Cohesion: 0.18
+Nodes (16): cxAccounts(), cxApi(), cxProxy(), cxProxyFull(), cxVideoFile(), inR2(), liLittle(), liVideoPost() (+8 more)
 
-### Community 8 - "putDoc"
-Cohesion: 0.15
-Nodes (22): addFreeDays(), autoDraw(), banNet(), drawOne(), isFrozen(), linkedToFrozen(), noteSeen(), owners() (+14 more)
+### Community 8 - "secSweep"
+Cohesion: 0.14
+Nodes (18): autoDraw(), banNet(), isFrozen(), lastOnline(), linkedToFrozen(), owners(), remindSweep(), safetyReport() (+10 more)
 
 ### Community 9 - "subbrit.mjs"
 Cohesion: 0.11
 Nodes (18): api(), byBatch, COMMON, DATE, DRY, embed, have, HERE (+10 more)
 
-### Community 10 - "stripeWebhook"
+### Community 10 - "socialBack"
 Cohesion: 0.15
-Nodes (13): addReceipt(), addrText(), extendPaid(), hexOf(), mailTo(), money(), payBiz(), payerUid() (+5 more)
+Nodes (18): addReceipt(), extendPaid(), facebookPerson(), googlePerson(), hexOf(), oaBack(), oaGo(), oaKeys() (+10 more)
 
-### Community 11 - "socialBack"
-Cohesion: 0.33
-Nodes (10): facebookPerson(), googlePerson(), leadStop(), oaBack(), oaGo(), oaKeys(), sameStr(), socialBack() (+2 more)
+### Community 11 - "socStep"
+Cohesion: 0.26
+Nodes (12): camel(), capTags(), composio(), liText(), socFb(), socId(), socIg(), socLi() (+4 more)
 
 ### Community 12 - "Working with Steve (owner, The Cross Community Network CIC)"
 Cohesion: 0.25
@@ -133,21 +134,25 @@ Nodes (6): Daily discoveries (Steve, 23 Dec 2026), How it runs, Old villages (St
 Cohesion: 0.33
 Nodes (6): ageFrom(), getFile(), hiddenAccess(), isAdult(), r2File(), whoAmI()
 
-### Community 17 - "anHit"
-Cohesion: 0.50
-Nodes (4): anClean(), anCount(), anHit(), anPrivate()
+### Community 17 - "payJob"
+Cohesion: 0.29
+Nodes (7): addrText(), mailTo(), money(), payJob(), remindOff(), remindToken(), sendReminder()
 
-### Community 18 - "secCount"
+### Community 18 - "socialSweep"
+Cohesion: 0.40
+Nodes (5): SOC_PLATS(), socCheck(), socialSweep(), socNextFree(), socRetry()
+
+### Community 20 - "geoLookup"
 Cohesion: 0.67
-Nodes (3): secCount(), secSum(), secWin()
+Nodes (3): geoFetch(), geoLookup(), geoNum()
 
 ### Community 30 - "flow.js"
 Cohesion: 0.25
 Nodes (4): {chromium}, fs, MOCK, R
 
 ### Community 48 - "2026-12-30-diff.md"
-Cohesion: 0.22
-Nodes (8): Review: 4200b9a (buddies video maker), Review: 4839e3f (Connections page), Review: archive stories take readers' details and photos (30 Dec 2026), Review: d5753d5 (map.html), Review: new map zoomed-out fix, Review: new street map (Leaflet), Review: street map for everyone, all discoveries shown, Review: WW1 & WW2 defences and Underground places layers
+Cohesion: 0.20
+Nodes (9): Review: 4200b9a (buddies video maker), Review: 4839e3f (Connections page), Review: archive stories take readers' details and photos (30 Dec 2026), Review: d5753d5 (map.html), Review: Find any town, postcode, grid reference or coordinates, Review: new map zoomed-out fix, Review: new street map (Leaflet), Review: street map for everyone, all discoveries shown (+1 more)
 
 ### Community 422 - "Project notes: PROJECTS.md"
 Cohesion: 0.20
@@ -159,7 +164,7 @@ Nodes (9): In progress, Linda, AI presenter for TCCN (ON HOLD, Steve will come b
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `route()` connect `route` to `web-api.js`, `web-api.test.mjs`, `limit`, `socStep`, `putDoc`, `stripeWebhook`, `socialBack`, `listEvents`, `fundReminders`, `whoAmI`, `anHit`, `widgetToday`?**
+- **Why does `route()` connect `route` to `web-api.js`, `web-api.test.mjs`, `limit`, `secSweep`, `socialBack`, `listEvents`, `fundReminders`, `whoAmI`, `payJob`, `socialSweep`, `widgetToday`?**
   _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **Should `web.mjs` be split into smaller, more focused modules?**
   _Cohesion score 0.125 - nodes in this community are weakly interconnected._
@@ -167,9 +172,9 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Should `check.mjs` be split into smaller, more focused modules?**
   _Cohesion score 0.125 - nodes in this community are weakly interconnected._
-- **Why does `json()` connect `route` to `web-api.js`, `web-api.test.mjs`, `limit`, `socStep`, `putDoc`, `stripeWebhook`, `listEvents`, `anHit`, `widgetToday`?**
+- **Why does `json()` connect `route` to `web-api.js`, `web-api.test.mjs`, `limit`, `socialBack`, `listEvents`, `widgetToday`?**
   _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Should `web-api.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.028985507246376812 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.027777777777777776 - nodes in this community are weakly interconnected._
 - **Should `web-api.test.mjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.0514216575922565 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05507246376811594 - nodes in this community are weakly interconnected._

@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1798016760.7840433,
-    "seen": 1798205692.2300982,
-    "ast_hash": "daea1fab5f6c10f1e5493283764dcdf7",
+    "mtime": 1798649605.3134203,
+    "seen": 1798651873.9390109,
+    "ast_hash": "8108919128229968aa2f288c029c7c05",
     "semantic_hash": ""
   },
   "docs/best-websites-for-programmers/README.md": {
@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1798648566.747427,
-    "seen": 1798649561.0277832,
-    "ast_hash": "0c563d6a7526c4d11e3a26884bb18a8d",
+    "mtime": 1798650035.4431221,
+    "seen": 1798651873.9396846,
+    "ast_hash": "fe69601e380a3c95a0049ad0ddb3f761",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/flow.js": {
-    "mtime": 1798637340.1024842,
-    "seen": 1798638197.0165963,
-    "ast_hash": "9650b9018face10b4cef5321a1ef3856",
+    "mtime": 1798650509.7061942,
+    "seen": 1798651873.938345,
+    "ast_hash": "40946f9da6aefa3e43b616323a6c6aae",
     "semantic_hash": ""
   },
   "sidequest/tests/mock.js": {
@@ -1188,15 +1188,15 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1798616891.3426538,
-    "seen": 1798618196.542829,
-    "ast_hash": "d4f583485b5bd356c5a80cf1e178c956",
+    "mtime": 1798649986.584052,
+    "seen": 1798651873.93809,
+    "ast_hash": "0e778e00a70364aa3225cbedbac9a51c",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1798492334.3741,
-    "seen": 1798492819.1476626,
-    "ast_hash": "1d85f7a936b32b503df0dc41060969af",
+    "mtime": 1798650509.7041318,
+    "seen": 1798651873.9380922,
+    "ast_hash": "cfc9c0afa38a0fab80135d78ba194cfb",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
@@ -3564,9 +3564,9 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1798638190.4255505,
-    "seen": 1798638197.0174053,
-    "ast_hash": "d0044af132cbbb14feb1b30cd7415c4f",
+    "mtime": 1798651866.2273417,
+    "seen": 1798651873.9390297,
+    "ast_hash": "b750f8ff296b4edb8e6ac8cf65880a83",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
@@ -5298,9 +5298,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/find-places/README.md": {
-    "mtime": 1798454900.1953948,
-    "seen": 1798454903.6764884,
-    "ast_hash": "605896f3ece06dcefc4594238db3fbd1",
+    "mtime": 1798651866.2113755,
+    "seen": 1798651873.9398615,
+    "ast_hash": "f7d8b224e18f3b20548fa86859141434",
     "semantic_hash": ""
   },
   "sidequest/marketing/find-places/request.txt": {
@@ -6414,9 +6414,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/2026-12-30-diff.md": {
-    "mtime": 1798649558.8912382,
-    "seen": 1798649561.0276992,
-    "ast_hash": "2e1f1397540e5cfed814587fb6b02cc8",
+    "mtime": 1798651866.2113755,
+    "seen": 1798651873.9396243,
+    "ast_hash": "fb3bfec6b3e1ef0aecd1ce9169024a78",
     "semantic_hash": ""
   },
   "sidequest/marketing/omg-daily/2027-01-01/picks.json": {
@@ -6471,6 +6471,48 @@
     "mtime": 1798625464.0385337,
     "seen": 1798629050.6381924,
     "ast_hash": "a948e59cfca88f44226dc9435c80c23e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/dob.mjs": {
+    "mtime": 1798649938.9160066,
+    "seen": 1798651873.9352932,
+    "ast_hash": "b56efd106ca5176f138ccdfe82068f26",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/subbrit-words.json": {
+    "mtime": 1798651115.3473308,
+    "seen": 1798651873.9353607,
+    "ast_hash": "3cd4642aebdae648f7d5f811630ee021",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/subbrit.mjs": {
+    "mtime": 1798651184.1487541,
+    "seen": 1798651873.9353638,
+    "ast_hash": "6c48634c07ec387300b81dbb1a06966a",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/anti-tank.jpg": {
+    "mtime": 1798649938.9029515,
+    "seen": 1798651873.942553,
+    "ast_hash": "285f0677590da60466147d38a68b4b9b",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/cave.jpg": {
+    "mtime": 1798650440.5042722,
+    "seen": 1798651873.9426684,
+    "ast_hash": "9b70afc81134efd3fe4adc1e23c187de",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/tunnel.jpg": {
+    "mtime": 1798650440.5061202,
+    "seen": 1798651873.9433784,
+    "ast_hash": "cd9e6003a03d777a5253fe3c9b5e8bc9",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/find-places/pics/underground-place.jpg": {
+    "mtime": 1798650440.5076385,
+    "seen": 1798651873.9433808,
+    "ast_hash": "88897fe83db23cebbea8dae933dccd74",
     "semantic_hash": ""
   },
   "package-lock.json": {

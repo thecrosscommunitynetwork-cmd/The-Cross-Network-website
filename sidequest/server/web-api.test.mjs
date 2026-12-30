@@ -2337,3 +2337,40 @@ test('caption hashtags: within each platform limit, own tags kept, different mix
   assert.notEqual(ig.split('\n').pop(), other.split('\n').pop());
   assert.equal(capTags('Plain words, no tags.', { title: 'x' }, 'fb', false).startsWith('Plain words, no tags.'), true);
 });
+
+test('geocode: postcodes go to postcodes.io, other names to OpenStreetMap, both from our server', async () => {
+  const { call } = setup();
+  const hits = [];
+  globalThis.fetch = async (u, opt) => {
+    hits.push({ u: String(u), ua: opt && opt.headers && opt.headers['user-agent'] });
+    if (String(u).startsWith('https://api.postcodes.io/postcodes/WN11AA')) return new Response(JSON.stringify({ result: { postcode: 'WN1 1AA', latitude: 53.5451, longitude: -2.6320, admin_district: 'Wigan', admin_ward: 'Wigan Central' } }));
+    if (String(u).startsWith('https://nominatim.openstreetmap.org/search')) return new Response(JSON.stringify([{ display_name: 'Leigh, Wigan, Greater Manchester, England, United Kingdom', lat: '53.4975', lon: '-2.5194', addresstype: 'town', boundingbox: ['53.46', '53.53', '-2.58', '-2.47'] }]));
+    return new Response('{}', { status: 404 });
+  };
+  const pc = await call('GET', '/api/geocode?q=wn1%201aa');
+  assert.equal(pc.status, 200);
+  assert.equal(pc.j.src, 'pc');
+  assert.deepEqual(pc.j.list[0], { n: 'WN1 1AA', t: 'Wigan Central, Wigan', lat: 53.5451, lng: -2.632, z: 17 });
+  const town = await call('GET', '/api/geocode?q=Leigh');
+  assert.equal(town.j.src, 'osm');
+  assert.equal(town.j.list[0].n, 'Leigh, Wigan');
+  assert.equal(town.j.list[0].t, 'town · Greater Manchester, England');
+  assert.deepEqual(town.j.list[0].bb, [53.46, 53.53, -2.58, -2.47]);
+  assert.ok(hits.every(h => /^TheMagpyeMap\//.test(h.ua)), 'we say who we are, as Nominatim asks');
+  assert.ok(hits.some(h => h.u.includes('countrycodes=gb')), 'only places in Britain');
+  assert.equal((await call('GET', '/api/geocode?q=a')).status, 400, 'too short');
+  // a road number that looks like an outcode falls through to OpenStreetMap
+  const road = await call('GET', '/api/geocode?q=A57');
+  assert.equal(road.j.src, 'osm');
+  assert.ok(hits.some(h => h.u.startsWith('https://api.postcodes.io/outcodes/A57')));
+});
+
+test('geocode: each visitor gets 30 searches an hour', async () => {
+  const { call } = setup();
+  globalThis.fetch = async () => new Response('[]');
+  let last;
+  for (let i = 0; i < 31; i++) last = await call('GET', '/api/geocode?q=place' + i, { headers: { 'cf-connecting-ip': '203.0.113.9' } });
+  assert.equal(last.status, 429);
+  const other = await call('GET', '/api/geocode?q=elsewhere', { headers: { 'cf-connecting-ip': '203.0.113.10' } });
+  assert.equal(other.status, 200);
+});

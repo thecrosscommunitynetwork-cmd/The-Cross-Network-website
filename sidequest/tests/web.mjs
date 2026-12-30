@@ -541,11 +541,17 @@ try {
         const back = await a.evaluate(() => location.hash);
         await a.evaluate(() => { location.hash = '#review'; }); await a.waitForTimeout(600);
         await a.evaluate(() => { const d = document.getElementById('discCard'); d.open = false; document.getElementById('discSample').innerHTML = ''; d.open = true; });
-        await a.waitForSelector('#discSample .dcard', { timeout: 8000 }).catch(() => {});
-        const n1 = (await a.$$('#discSample .dcard')).length, more = await a.$('#discSample [data-dmore]');
+        await a.waitForSelector('#discList .dres .dcard', { timeout: 8000 }).catch(() => {});
+        const n1 = (await a.$$('#discList .dres .dcard')).length, more = await a.$('#discList .dres [data-dmore]');
         if (more) { await more.click(); await a.waitForTimeout(1500); }
-        const n2 = (await a.$$('#discSample .dcard')).length, first = await a.textContent('#discSample .dcard b').catch(() => '');
+        const n2 = (await a.$$('#discList .dres .dcard')).length, first = await a.textContent('#discList .dres .dcard b').catch(() => '');
         log('discoveries-list-shows-places', n1 === 20 && n2 === 23 && first === 'Test Barrow 00' && !!(await a.$('#discList [data-dlist="2099-01-01"]')), JSON.stringify({ n1, n2, first }));
+        { // the random check shows under its own batch's buttons, not off-screen at the bottom (Steve, 30 Dec 2026)
+          await a.click('#discList [data-dsamp="2099-01-01"]'); await a.waitForTimeout(1500);
+          const r = await a.evaluate(() => { const box = [...document.querySelectorAll('#discList [data-dres]')].find(x => x.dataset.dres === '2099-01-01'), card = box && box.closest('.card');
+            return { inCard: !!card && card.contains(document.querySelector('#discList [data-dsamp="2099-01-01"]')), head: box ? (box.querySelector('h4') || {}).textContent : '', n: box ? box.querySelectorAll('.dcard').length : 0, sample: document.getElementById('discSample').innerHTML.trim().length }; });
+          log('discoveries-check-shows-under-its-batch', r.inCard && /Random check: 2099-01-01/.test(r.head) && r.n === 12 && r.sample === 0, JSON.stringify(r));
+        }
         { // every line in the Needs my approval box lands on its box, opened and on screen
           await a.evaluate(() => { location.hash = '#admin'; }); await a.reload(); await a.waitForTimeout(2500);
           await a.waitForSelector('#apprvList a[data-go="Discoveries waiting"]', { timeout: 8000 }).catch(() => {});

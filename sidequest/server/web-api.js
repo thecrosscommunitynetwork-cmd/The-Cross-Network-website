@@ -1652,6 +1652,56 @@ async function camsList(env, me) {
     .map(c => ({ y: c.y, n: str(c.n || '', 90), a: str(c.a || '', 60), ch: str(c.ch || '', 60), lat: Math.round(+c.lat * 1e5) / 1e5, lng: Math.round(+c.lng * 1e5) / 1e5 }));
   return json({ ok: true, list, checked: +(d && d.checked) || 0 }, 200, { 'cache-control': 'private, no-cache' });
 }
+// ---------- Find: any town, village, street or postcode (Steve, 30 Dec 2026) ----------
+// The map's Find box asks here when a name isn't one of our own pins. Postcodes go to postcodes.io (free, open data);
+// everything else to OpenStreetMap's Nominatim, only when someone presses Search (its rules forbid search-as-you-type),
+// from our server so visitors' addresses aren't passed on. Answers are cached for 30 days and each visitor is limited,
+// which keeps us well inside Nominatim's one-request-a-second rule. Results carry the OpenStreetMap credit.
+export const GEO_POSTCODE = /^([A-Z]{1,2}\d[A-Z\d]?)\s*(\d[A-Z]{2})?$/i;
+const GEO_UA = 'TheMagpyeMap/1.0 (+https://themagpyemap.co.uk)';
+const geoNum = v => Number.isFinite(+v) ? +(+v).toFixed(6) : null;
+export function geoClean(q) { return String(q || '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 100); }
+async function geoFetch(u) {
+  const r = await fetch(u, { headers: { 'user-agent': GEO_UA, referer: 'https://themagpyemap.co.uk/', accept: 'application/json' } });
+  if (!r.ok) return null;
+  try { return await r.json(); } catch { return null; }
+}
+export async function geoLookup(q) {
+  const pc = q.match(GEO_POSTCODE);
+  if (pc) {
+    if (pc[2]) {
+      const j = await geoFetch('https://api.postcodes.io/postcodes/' + encodeURIComponent((pc[1] + pc[2]).toUpperCase()));
+      const r = j && j.result;
+      if (r && geoNum(r.latitude) != null) return { ok: true, src: 'pc', list: [{ n: r.postcode, t: [r.admin_ward, r.admin_district].filter(Boolean).join(', '), lat: geoNum(r.latitude), lng: geoNum(r.longitude), z: 17 }] };
+      return { ok: true, src: 'pc', list: [] };
+    }
+    const j = await geoFetch('https://api.postcodes.io/outcodes/' + encodeURIComponent(pc[1].toUpperCase()));
+    const r = j && j.result;
+    if (r && geoNum(r.latitude) != null) return { ok: true, src: 'pc', list: [{ n: r.outcode, t: (r.admin_district || []).slice(0, 3).join(', '), lat: geoNum(r.latitude), lng: geoNum(r.longitude), z: 13 }] };
+  }
+  const j = await geoFetch('https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=gb&limit=6&q=' + encodeURIComponent(q));
+  const list = (Array.isArray(j) ? j : []).map(r => {
+    const bb = Array.isArray(r.boundingbox) ? r.boundingbox.map(Number) : [];
+    const parts = String(r.display_name || '').split(', ');
+    return { n: parts.slice(0, 2).join(', ').slice(0, 90), t: [String(r.addresstype || r.type || '').replace(/_/g, ' '), parts.slice(2, 4).join(', ')].filter(Boolean).join(' · ').slice(0, 90),
+      lat: geoNum(r.lat), lng: geoNum(r.lon), bb: bb.length === 4 && bb.every(Number.isFinite) ? bb.map(v => +v.toFixed(5)) : undefined };
+  }).filter(r => r.lat != null && r.lng != null);
+  return { ok: true, src: 'osm', list };
+}
+async function geocode(req, env, url, ctx) {
+  const q = geoClean(url.searchParams.get('q'));
+  if (q.length < 2) return fail(400, 'Type at least 2 letters.');
+  const ip = await sha(req.headers.get('cf-connecting-ip') || 'local');
+  const key = new Request('https://geo.cache/' + encodeURIComponent(q.toLowerCase()));
+  const cache = typeof caches !== 'undefined' ? caches.default : null;
+  const hit = cache && await cache.match(key);
+  if (hit) return new Response(hit.body, { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+  if (!await limit(env.DB, 'geo:ip:' + ip, 30, 3600e3) || !await limit(env.DB, 'geo:all', 3000, 3600e3)) return fail(429, 'Too many searches. Please wait a few minutes and try again.');
+  const out = await geoLookup(q);
+  const res = json(out);
+  if (cache && out.ok) { const c = new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=2592000' } }); const w = cache.put(key, c); if (ctx && ctx.waitUntil) ctx.waitUntil(w); else await w; }
+  return res;
+}
 async function discList(env) {
   const { results = [] } = await env.DB.prepare("SELECT path, json_extract(data,'$.n') n, json_extract(data,'$.lat') lat, json_extract(data,'$.lng') lng, json_extract(data,'$.cat') c, json_extract(data,'$.kind') k FROM docs WHERE coll='disc' AND del=0 AND json_extract(data,'$.st')='live' LIMIT 60000").all();
   const pic = await readDoc(env, 'discpic/map').catch(() => null);
@@ -2952,6 +3002,7 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'GET' && p === '/api/articles') return archiveArticles(env, me);
     if (method === 'GET' && p === '/api/articles/pins') return archivePins(env);
     if (method === 'GET' && p === '/api/places.txt') return placesList(env, url);
+    if (method === 'GET' && p === '/api/geocode') return geocode(req, env, url, ctx);
     if (method === 'GET' && p === '/api/discoveries') return discList(env);
     if (method === 'GET' && p === '/api/reels') return reelsList(env);
     if (method === 'GET' && p === '/api/cams') return camsList(env, me);

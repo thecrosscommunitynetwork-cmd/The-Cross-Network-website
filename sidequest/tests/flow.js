@@ -301,6 +301,20 @@ log('place-link-shown',!!(await p.$('#sheet a[href="https://example.org/pier-his
 log('place-share-buttons',!!(await p.$('#sheet .share a[href*="facebook.com/sharer"][href*="themagpyemap.co.uk%2Fplaces%2F"]')),'');
 await p.keyboard.press('Escape');await go('map');await p.click('#findChip');await p.fill('#mfQ','Leigh');await p.waitForTimeout(150);const ft=await p.textContent('#mfRes');await p.click('#mfRes [data-findtown="Leigh"]');await p.waitForTimeout(200);
 log('map-find-town',ft.includes('Leigh')&&(await p.isHidden('#findPanel')),ft.slice(0,80));
+{// Find any spot: coordinates, grid references, postcodes and Britain-wide names (Steve, 30 Dec 2026)
+const peekT=async()=>(await p.isVisible('#peek'))?(await p.textContent('#peek')):'';
+await p.click('#findChip');await p.fill('#mfQ','53.545, -2.632');await p.waitForTimeout(150);await p.click('#mfRes [data-findll]');await p.waitForTimeout(250);
+let t=await peekT();log('find-coords',t.includes('53.54500, -2.63200')&&(await p.isHidden('#findPanel')),t.slice(0,90));
+await p.click('#findChip');await p.fill('#mfQ','SD 624 000');await p.waitForTimeout(150);const gb=await p.$eval('#mfRes [data-findll]',b=>b.dataset.findll);await p.click('#mfRes [data-findll]');await p.waitForTimeout(250);
+const [gla,gln]=gb.split(',').map(Number);t=await peekT();log('find-grid-ref',Math.abs(gla-53.4958)<.0005&&Math.abs(gln+2.5675)<.0005&&t.includes('Grid reference SD 624 000'),gb+' '+t.slice(0,60));
+await p.click('#findChip');await p.fill('#mfQ','wn1 1aa');await p.waitForTimeout(150);t=await p.textContent('#mfRes');log('find-postcode-button',/Find postcode WN1 1AA/.test(t)&&!(await p.$('#mfRes [data-findplace]')),t.slice(0,60));
+await p.evaluate(()=>{window.__geoQ=[];const f0=window.fetch;window.fetch=(u,o)=>{if(String(u).startsWith('/api/geocode')){window.__geoQ.push(String(u));const pc=/wn1/i.test(decodeURIComponent(u));return Promise.resolve(new Response(JSON.stringify(pc?{ok:true,src:'pc',list:[{n:'WN1 1AA',t:'Wigan Central, Wigan',lat:53.5451,lng:-2.632,z:17}]}:{ok:true,src:'osm',list:[{n:'Rivington, Chorley',t:'village · Lancashire, England',lat:53.6253,lng:-2.5486,bb:[53.61,53.64,-2.57,-2.52]}]})))}return f0(u,o)}});
+await p.click('#mfRes [data-findgeo]');await p.waitForTimeout(250);t=await p.textContent('#mfRes');log('find-postcode-result',t.includes('WN1 1AA')&&t.includes('postcodes.io'),t.slice(0,80));
+await p.click('#mfRes [data-findgeoi="0"]');await p.waitForTimeout(250);t=await peekT();log('find-postcode-goes',t.includes('WN1 1AA'),t.slice(0,60));
+await p.click('#findChip');await p.fill('#mfQ','Rivington');await p.waitForTimeout(150);t=await p.textContent('#mfRes');log('find-britain-button',t.includes('Search all of Britain for “Rivington”'),t.slice(0,80));
+await p.click('#mfRes [data-findgeo]');await p.waitForTimeout(250);t=await p.textContent('#mfRes');log('find-britain-result',t.includes('Rivington, Chorley')&&t.includes('© OpenStreetMap contributors')&&(await p.evaluate(()=>window.__geoQ.at(-1)))==='/api/geocode?q=Rivington',t.slice(0,90));
+await p.click('#mfRes [data-findgeoi="0"]');await p.waitForTimeout(300);{const tt=await p.textContent('#toast');log('find-britain-area-fits',await p.isHidden('#findPanel')&&tt.includes('Showing Rivington, Chorley')&&!(await p.isVisible('#peek')),tt.slice(0,60))}
+await p.keyboard.press('Escape');}
 await p.click('#findChip');await p.fill('#mfQ','pier');await p.waitForTimeout(150);await p.click('#mfRes [data-findplace]');await p.waitForTimeout(300);log('map-find-place',(await p.isVisible('#sheet'))&&(await p.textContent('#sheet')).toLowerCase().includes('pier'),'');
 await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(300);
 await p.click('#sheet [data-vlink]');await p.waitForTimeout(200);await p.click('#vlU');await p.waitForTimeout(250);await p.click('#vlN');await p.waitForTimeout(250);log('form-stays-open-on-click',await p.isVisible('#vlU')&&!(await p.$eval('#sheet',s=>s.classList.contains('hide'))),'');await p.fill('#vlU','https://youtu.be/HuDkEFwo0aY');await p.fill('#vlName','Visitor Three');await p.fill('#vlE','v3@example.org');await p.check('#vlOk');await p.$eval('#vlF',f=>f.requestSubmit());
