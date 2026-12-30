@@ -11,8 +11,8 @@
 // admin (owner or a staff member), owner (main admin). A "{self}" rule covers the signed-in person's own doc.
 
 const RULES = {
-  cams: ['admin', 'admin'],
-  platreq: ['admin', 'admin'], // Connections page: new platforms Steve asked for (30 Dec 2026) // live camera list: only staff read it as a document; paying members get it through /api/cams
+  cams: ['admin', 'admin'], // live camera list: only staff read it as a document; paying members get it through /api/cams
+  platreq: ['admin', 'admin'], // Connections page: new platforms Steve asked for (30 Dec 2026)
   minv: ['admin', 'admin'], // staff invites: pending until the person accepts with the link we email them
   inbox: ['admin', 'admin'], 'inbox/{self}': ['interact', 'interact'],
   reviews: ['view', 'owner'], posts: ['view', 'owner'], jobs: ['view', 'admin'], places: ['view', 'admin'],
