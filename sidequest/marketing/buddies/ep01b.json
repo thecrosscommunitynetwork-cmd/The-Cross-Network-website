@@ -1,0 +1,136 @@
+{
+ "id": "ep01b",
+ "title": "It's OK to Talk",
+ "moral": "Feelings get lighter when you share them.",
+ "cast": {
+  "alfie": {
+   "voice": "bm_lewis",
+   "speaker": null,
+   "pitch": 1.22,
+   "shirt": "#2f7de1",
+   "pants": "#3a3f5c",
+   "skin": "#c98f6b",
+   "hair": "#4a2c17",
+   "hairStyle": "short",
+   "engine": "kokoro",
+   "speed": 0.95
+  },
+  "ruby": {
+   "voice": "bf_lily",
+   "speaker": null,
+   "pitch": 1.12,
+   "shirt": "#e0453a",
+   "pants": "#2c2c34",
+   "skin": "#8d5a3b",
+   "hair": "#1d1209",
+   "hairStyle": "long",
+   "engine": "kokoro",
+   "speed": 0.98
+  },
+  "ade": {
+   "voice": "bm_george",
+   "speaker": null,
+   "pitch": 1.0,
+   "shirt": "#2e8b57",
+   "pants": "#4b3a2a",
+   "skin": "#5c3a24",
+   "hair": "#111111",
+   "hairStyle": "short",
+   "tall": true,
+   "engine": "kokoro",
+   "speed": 0.92
+  }
+ },
+ "scenes": [
+  {
+   "set": "yard",
+   "lines": [
+    [
+     "ruby",
+     "Hey, Alfie! Race you to the skate park?"
+    ],
+    [
+     "alfie",
+     "Nah\u2026 I'm alright."
+    ],
+    [
+     "ruby",
+     "That's what you said yesterday. And the day before."
+    ]
+   ]
+  },
+  {
+   "set": "bench",
+   "lines": [
+    [
+     "alfie",
+     "Everyone thinks I'm fine. But inside, my head feels really heavy\u2026 like it's full of rocks."
+    ],
+    [
+     "ruby",
+     "Can I sit with you? You don't have to talk. I'm just here, if you want me."
+    ],
+    [
+     "alfie",
+     "My grandad's been really poorly. I didn't want to bother anyone."
+    ],
+    [
+     "ruby",
+     "You're not bothering me. When my dog died, I kept it all inside, and it just felt worse. Talking to my mum really helped."
+    ]
+   ]
+  },
+  {
+   "set": "school",
+   "lines": [
+    [
+     "ruby",
+     "Mister Ade is really kind. Shall we go and tell him together?"
+    ],
+    [
+     "alfie",
+     "Mister Ade? I've been feeling sad\u2026 about my grandad."
+    ],
+    [
+     "ade",
+     "Thank you for telling me, Alfie. That took a lot of courage. Feelings can be like a backpack full of rocks. The longer you carry it on your own, the heavier it gets. When you share it, it gets lighter."
+    ],
+    [
+     "alfie",
+     "It does feel a bit lighter already."
+    ]
+   ]
+  },
+  {
+   "set": "park",
+   "lines": [
+    [
+     "alfie",
+     "Ruby? Thanks for noticing."
+    ],
+    [
+     "ruby",
+     "That's what buddies are for! Now\u2026 race you!"
+    ]
+   ]
+  },
+  {
+   "set": "end",
+   "lines": [
+    [
+     "alfie",
+     "If you feel heavy inside, tell someone you trust. A friend, someone at home, or a teacher."
+    ],
+    [
+     "ruby",
+     "And if you'd like to talk to someone else, you can call Childline. It's free, any time, on oh eight hundred, one one one one."
+    ],
+    [
+     "alfie",
+     "It's OK to talk."
+    ]
+   ]
+  }
+ ],
+ "gap": 0.35
+}

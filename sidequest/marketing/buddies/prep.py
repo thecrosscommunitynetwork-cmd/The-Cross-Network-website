@@ -7,8 +7,26 @@ EP = json.load(open(sys.argv[1])); OUT = EP['id']; os.makedirs(OUT, exist_ok=Tru
 V = '/tmp/claude-0/s/850358784060/scratchpad/aigen/voices/'
 FPS, SR = 30, 22050
 voices = {}
+KOK = None
+def kokoro(cfg, text, raw):
+    # Kokoro: a free, smoother AI voice with British accents (idea from mattpocock/course-video-manager, 30 Dec 2026)
+    global KOK
+    import soundfile as sf
+    from kokoro_onnx import Kokoro
+    if KOK is None:
+        K = '/tmp/claude-0/s/850358784060/scratchpad/aigen/kokoro/'
+        KOK = Kokoro(K + 'kokoro-v1.0.onnx', K + 'voices-v1.0.bin')
+    a, sr = KOK.create(text, voice=cfg['voice'], speed=cfg.get('speed', 1.0), lang='en-gb')
+    sf.write(raw, a, sr, subtype='PCM_16')
 def synth(name, cfg, text, path):
     key = cfg['voice']
+    if cfg.get('engine') == 'kokoro':
+        raw = path + '.raw.wav'; kokoro(cfg, text, raw)
+        p = cfg.get('pitch', 1.0)
+        with wave.open(raw) as w: sr = w.getframerate()
+        af = (f'asetrate={int(sr*p)},atempo={1/p:.4f},' if p != 1.0 else '') + f'aresample={SR}'
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-af', af, '-ac', '1', path], check=True)
+        with wave.open(path) as w: return np.frombuffer(w.readframes(w.getnframes()), np.int16)
     if key not in voices:
         voices[key] = PiperVoice.load(V + ('en_GB-vctk-medium' if key == 'vctk' else 'en_GB-' + key + '-medium') + '.onnx')
     sc = SynthesisConfig(speaker_id=cfg['speaker']) if cfg['speaker'] is not None else None
@@ -35,7 +53,7 @@ for si, sc in enumerate(EP['scenes']):
         x = synth(who, EP['cast'][who], text, f'{OUT}/l{si}_{li}.wav')
         lines.append({'who': who, 'text': cap(text), 'a': round(t * FPS), 'b': round((t + len(x) / SR) * FPS), 'scene': si})
         audio.append(x); t += len(x) / SR
-        silence(0.45)
+        silence(EP.get('gap', 0.45))
     silence(1.4 if sc['set'] in ('park',) else (2.6 if sc['set'] == 'end' else 0.5))
     scenes.append({'set': sc['set'], 'a': round(s0 * FPS), 'b': round(t * FPS)})
 full = np.concatenate(audio); N = round(len(full) / SR * FPS)
