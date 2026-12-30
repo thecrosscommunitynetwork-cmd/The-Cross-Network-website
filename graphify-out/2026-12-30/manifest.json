@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1798632578.8972685,
-    "seen": 1798633537.3829074,
-    "ast_hash": "7b5d78bb94d047ac1e4bde5016868398",
+    "mtime": 1798636557.0685177,
+    "seen": 1798638197.018035,
+    "ast_hash": "4fb5363518513541f4b2810b54fb5ac0",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/flow.js": {
-    "mtime": 1798632128.9214182,
-    "seen": 1798633537.3815565,
-    "ast_hash": "ce58e365ec279560012d63bf8a416e26",
+    "mtime": 1798637340.1024842,
+    "seen": 1798638197.0165963,
+    "ast_hash": "9650b9018face10b4cef5321a1ef3856",
     "semantic_hash": ""
   },
   "sidequest/tests/mock.js": {
@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
-    "mtime": 1798298908.3779795,
-    "seen": 1798299862.0441065,
-    "ast_hash": "e2faf2465a1692ef8a587d6b46693a7b",
+    "mtime": 1798637340.1009321,
+    "seen": 1798638197.0163877,
+    "ast_hash": "96957b7ba3ce10f5f8aae1585808124c",
     "semantic_hash": ""
   },
   "sidequest/site/README.md": {
@@ -1206,9 +1206,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1798627789.4006639,
-    "seen": 1798629050.6358497,
-    "ast_hash": "949bd493c448ae193f2019e1cae5a38b",
+    "mtime": 1798635932.6184788,
+    "seen": 1798638197.016646,
+    "ast_hash": "3d216f19255d4a10964ba0a858734cff",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -3564,9 +3564,9 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1798629043.67996,
-    "seen": 1798629050.6364331,
-    "ast_hash": "ed31293515892b34e8e74778a9fd0516",
+    "mtime": 1798638190.4255505,
+    "seen": 1798638197.0174053,
+    "ast_hash": "d0044af132cbbb14feb1b30cd7415c4f",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
@@ -5616,9 +5616,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/last-reviewed.txt": {
-    "mtime": 1798629051.0383587,
-    "seen": 1798633537.3828669,
-    "ast_hash": "e22b413c0132d84bf4b592e8a70c7d44",
+    "mtime": 1798633537.7581196,
+    "seen": 1798638197.0179727,
+    "ast_hash": "606121f965fe7110da7fffadf22248a9",
     "semantic_hash": ""
   },
   "sidequest/marketing/move-to-r2.mjs": {
@@ -6414,9 +6414,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/2026-12-30-diff.md": {
-    "mtime": 1798633531.7701192,
-    "seen": 1798633537.3828647,
-    "ast_hash": "30ad1ad234f7421c1f39a69928e7ef0d",
+    "mtime": 1798638190.4255505,
+    "seen": 1798638197.017969,
+    "ast_hash": "4e3e72f1ca61474163b190a38a917673",
     "semantic_hash": ""
   },
   "sidequest/marketing/omg-daily/2027-01-01/picks.json": {

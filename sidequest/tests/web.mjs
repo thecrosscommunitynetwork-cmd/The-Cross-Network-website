@@ -487,6 +487,16 @@ try {
       log('archives-audio-really-plays', await a.evaluate(() => { const st = document.querySelector('#arcBox details .arcsayst'); return st && /AI voice/.test(st.textContent) && document.querySelector('#arcBox details [data-say]').textContent === '⏸'; }), await a.evaluate(() => document.querySelector('#arcBox details .arcsayst')?.textContent));
       const r = await a.evaluate(async () => { const id = document.querySelector('#arcBox [data-audio]').dataset.audio; const x = await fetch('/api/file/' + id, { headers: { range: 'bytes=0-1' }, credentials: 'include' }); return x.status; });
       log('archives-audio-range', r === 206, String(r));
+      // Steve, 30 Dec 2026: each archive story takes extra details and photos, like a place pin does
+      await a.evaluate(() => { const d = document.querySelector('#arcBox details'); d.open = true; });
+      log('archives-add-details-button', await a.evaluate(() => { const b = document.querySelector('#arcBox details .arcpst [data-pstadd]'); return !!b && /Add your details or photos/.test(b.textContent) && /^arc-/.test(b.dataset.pstadd); }));
+      await a.click('#arcBox details .arcpst [data-pstadd]'); await a.waitForTimeout(300);
+      await a.fill('#pstT', 'My grandad worked here'); await a.selectOption('#pstK', 'memory'); await a.fill('#pstX', 'He started at fourteen and walked there every morning in his clogs.');
+      await a.setInputFiles('#pstP', { name: 'old.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64') });
+      await a.check('#pstOk'); await a.$eval('#pstF', f => f.requestSubmit());
+      for (let i = 0; i < 40 && !(await a.evaluate(() => /Added/.test((document.getElementById('pstM') || {}).textContent || ''))); i++) await a.waitForTimeout(150);
+      await a.keyboard.press('Escape'); await a.waitForTimeout(1200);
+      log('archives-story-with-photo-shows', await a.evaluate(() => { const c = document.querySelector('#arcBox details .arcpst .pstc'); return !!c && /My grandad worked here/.test(c.textContent) && !!c.querySelector('img.pstimg[src^="/api/file/"]'); }), await a.evaluate(() => ((document.querySelector('#arcBox details .arcpst') || {}).innerHTML || '').slice(0, 300)));
       await a.goto(BASE + '/#admin'); await a.waitForTimeout(1500);
       log('admin-sign-out-at-bottom', await a.evaluate(() => { const pg = document.querySelector('#v-admin .page'), o = pg && pg.querySelector('.admout'); return !!o && pg.lastElementChild === o && !!o.querySelector('[data-wsignout]'); }));
       // duplicate tracker: two copies of the same place show up on the dashboard
