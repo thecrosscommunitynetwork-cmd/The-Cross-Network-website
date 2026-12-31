@@ -1929,6 +1929,21 @@ test('an approved place with an AI picture keeps its AI label and never becomes 
   assert.ok(!docs.some(d => d.p === 'posts/' + id), 'no feed photo from an AI picture');
 });
 
+test('an approved place keeps each photo credit and names the AI helper that sent it', async () => {
+  const { env, call, signIn } = setup();
+  const boss = await signIn('boss@example.org');
+  const id = 'aipasstest1234';
+  await env.DB.prepare("INSERT INTO docs(path,coll,data,t,del,by_user) VALUES(?1,'aisub',?2,1,0,'muse')").bind('aisub/' + id, JSON.stringify({ status: 'pending', source: 'pass', by: 'AI helper: Robin', title: 'Old mill', place: 'Old mill', text: 'A mill.', summary: 'A mill.',
+    photos: [{ url: '/api/file/fabcdefghij12', name: 'a.jpg', caption: 'Photo: Jane Smith, CC BY-SA 4.0, Wikimedia Commons' }, { url: '/api/file/fabcdefghij34', name: 'b.jpg', caption: '' }], t: 1 })).run();
+  const r = await call('POST', '/api/ai-submissions/decide', { body: { id, ok: true, lat: 53.5, lng: -2.6 }, cookie: boss });
+  assert.equal(r.status, 200);
+  const docs = (await call('GET', '/api/sync', { cookie: boss })).j.docs;
+  const poi = docs.find(d => d.p === 'pois/' + id).d;
+  assert.equal(poi.by, 'AI helper: Robin', 'credited to the helper that sent it, not Muse');
+  assert.deepEqual(poi.caps, ['Photo: Jane Smith, CC BY-SA 4.0, Wikimedia Commons', '']);
+  assert.deepEqual(docs.find(d => d.p === 'posts/' + id).d.caps, poi.caps, 'the feed photo keeps its credit too');
+});
+
 test('the place list for AI helpers shows public places only, as plain text anyone can read', async () => {
   const { env } = setup();
   globalThis.MAGPYE_PLACES = [['Wigan Pier Basin', 'wigan-pier-basin', 53.5426, -2.6418, 'Quest site']];

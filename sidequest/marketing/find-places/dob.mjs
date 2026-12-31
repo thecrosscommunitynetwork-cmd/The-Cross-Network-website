@@ -87,7 +87,7 @@ function about(r, thing) {
     s += { good: ' When it was recorded it was in good condition.', fair: ' When it was recorded it was in fair condition.', bad: ' When it was recorded it was in poor condition.', 'very bad': ' When it was recorded it was in very poor condition.',
       'extant but condition unknown': ' It was recorded as still standing, but its condition wasn\u2019t noted.' }[c] || ' Its condition wasn\u2019t recorded.';
   }
-  if (r.loc && !/private data/i.test(r.loc)) s += ' Recorded as: ' + r.loc.replace(/\.$/, '').slice(0, 220) + '.';
+  if (r.loc && !/private data/i.test(r.loc)) s += ' Recorded as (the archive\u2019s own words): \u201c' + r.loc.replace(/\.$/, '').slice(0, 220) + '\u201d.';
   return s + ' Recorded by the Defence of Britain Project (1995 to 2001), so things may have changed since.';
 }
 // never map private homes: buildings people live in, and anything in a garden or at a house

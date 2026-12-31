@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1798657688.1758118,
-    "seen": 1798658821.685483,
-    "ast_hash": "862f92d3b02c65d6e31f151470058ed0",
+    "mtime": 1798674523.583141,
+    "seen": 1798676340.9367633,
+    "ast_hash": "561d55c5845dbd81f786b20aa732c138",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/flow.js": {
-    "mtime": 1798656732.7673001,
-    "seen": 1798658821.6842859,
-    "ast_hash": "7204801c75479307c6c0f122dd3378e5",
+    "mtime": 1798674523.6052847,
+    "seen": 1798676340.9355354,
+    "ast_hash": "0bb4bc19ccfd6eae384b35613dd9c6b2",
     "semantic_hash": ""
   },
   "sidequest/tests/mock.js": {
@@ -1206,9 +1206,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1798657667.249697,
-    "seen": 1798658821.6843233,
-    "ast_hash": "526222e7ad9b040436839c18f7276c34",
+    "mtime": 1798675951.991508,
+    "seen": 1798676340.9355733,
+    "ast_hash": "e34f00f782cbbe13588087a58fe73aaa",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -3564,9 +3564,9 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1798657699.4952443,
-    "seen": 1798658821.684912,
-    "ast_hash": "9716c85b2b09ba7c2f1d44ec5f4b9948",
+    "mtime": 1798675486.1718438,
+    "seen": 1798676340.9361618,
+    "ast_hash": "fb9d7dd1732e5be11056282fe591806b",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
@@ -5304,9 +5304,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/find-places/request.txt": {
-    "mtime": 1798590231.606215,
-    "seen": 1798603583.6396976,
-    "ast_hash": "e70a63efa7568903f9e6ccc4ffbe6ed0",
+    "mtime": 1798676610.2112653,
+    "seen": 1798678055.603855,
+    "ast_hash": "a196b86554fb96f8692d2dd4ed6d7c7a",
     "semantic_hash": ""
   },
   "sidequest/marketing/find-places/pics/abbey-ruin.jpg": {
@@ -5616,9 +5616,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/last-reviewed.txt": {
-    "mtime": 1798658898.8797674,
-    "seen": 1798658900.00231,
-    "ast_hash": "b5368bc944dcc9cab09a0f231af9e253",
+    "mtime": 1798676341.4976094,
+    "seen": 1798678055.6035876,
+    "ast_hash": "baca838f1b65de263900c784823a3e11",
     "semantic_hash": ""
   },
   "sidequest/marketing/move-to-r2.mjs": {
@@ -6513,6 +6513,12 @@
     "mtime": 1798650440.5076385,
     "seen": 1798651873.9433808,
     "ast_hash": "88897fe83db23cebbea8dae933dccd74",
+    "semantic_hash": ""
+  },
+  "sidequest/docs/security/2026-12-31-diff.md": {
+    "mtime": 1798675486.1551983,
+    "seen": 1798676340.9367044,
+    "ast_hash": "ef651487a7207258f742538f1b68c354",
     "semantic_hash": ""
   },
   "package-lock.json": {

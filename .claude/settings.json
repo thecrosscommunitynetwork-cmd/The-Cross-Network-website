@@ -60,5 +60,16 @@
       "mcp__Composio__COMPOSIO_MULTI_EXECUTE_TOOL",
       "mcp__Composio__COMPOSIO_SEARCH_TOOLS"
     ]
+  },
+  "extraKnownMarketplaces": {
+    "egm": {
+      "source": {
+        "source": "github",
+        "repo": "google/elephant-goldfish-model"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "egm@egm": true
   }
 }

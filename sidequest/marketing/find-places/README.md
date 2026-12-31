@@ -35,7 +35,7 @@ Env for both: `NODE_USE_ENV_PROXY=1 CLOUDFLARE_API_TOKEN=proxy-injected CLOUDFLA
 - One AI picture per kind of place (`pics/`, made free with sd-turbo), always labelled as AI on the card. Real photos can be added later.
 - Up to 800 a day, spread across the country. Nothing is approved or published by these scripts.
 
-If a download fails (the free OpenStreetMap service is sometimes busy), push the same date again to retry.
+If a download fails (the free OpenStreetMap service is sometimes busy), pushing the same date again does nothing, because the file hasn't changed and GitHub only starts on a change. Instead start the download by hand: `gh api -X POST repos/thecrosscommunitynetwork-cmd/The-Cross-Network-website/actions/workflows/find-places.yml/dispatches -f ref=claude/cmax-slam-repo-2bf27h` (it reads the date already in `request.txt`), or change the file (for example add the day's theme after the date).
 
 ## Old villages (Steve, 28 Dec 2026)
 A hand-picked set of lesser-known old villages is a separate layer (`cat: 'village'`, kinds `old-village` and `lost-village`), saved as the named batch `villages-<date>` so it is approved on its own. Facts are reworded from each village's Wikipedia page and linked on the card (Wikipedia, CC BY-SA). To add more: check the place is new with /api/places.txt, write 2-3 checked facts in our own words, and save it waiting (`st: 'pending'`) under a new `villages-<date>` batch.

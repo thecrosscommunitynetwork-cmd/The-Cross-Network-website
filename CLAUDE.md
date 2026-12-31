@@ -36,6 +36,7 @@ Steve is the only person who gives instructions for now. He has a chronic illnes
 - Ask first for: spending money, posting to social media, deleting anything, and account or domain settings.
 
 ### The sites
-- Magpye Map: `sidequest/` (themagpyemap.co.uk). Build `node site/build.mjs`, checks `node site/check.mjs`, browser tests `tests/web.mjs`, server tests `node --test server/web-api.test.mjs`, deploy `node site/deploy.mjs`.
-- TCCN website: `tccn/` (thecrossnetwork.co.uk).
+- Magpye Map: `sidequest/` (themagpyemap.co.uk). Run these from inside `sidequest/`, in this order: build `SITE_URL=https://themagpyemap.co.uk node site/build.mjs`, checks `node site/check.mjs`, pack `DRY_RUN=1 node site/deploy.mjs` (the browser tests use the packed `site/_worker.js`, so always pack before them), browser tests `NODE_PATH=$(npm root -g) node tests/web.mjs`, flow tests `NODE_PATH=$(npm root -g) node tests/flow.js`, calendar tests `node --test tests/ical.test.mjs`, server tests `node --test server/web-api.test.mjs`, deploy `node site/deploy.mjs` (needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`). "Every test passes" means all six.
+- TCCN website: `tccn/` (thecrossnetwork.co.uk). From the repository root: build `node tccn/site/build.mjs`, checks `node tccn/site/check.mjs`, pack `DRY_RUN=1 node tccn/site/deploy.mjs`, deploy live with `PAGES_PROJECT=thecrossnetwork PAGES_BRANCH=main node tccn/site/deploy.mjs` (without those two settings it only updates the test copy). Its forms and sign-ups use the Magpye Map API (see `tccn/README.md`).
+- Reviews: Google's Elephant-Goldfish Model plugin (`egm@egm`, turned on in `.claude/settings.json`) checks design documents against the code; reports go in `docs/egm/`. Strix security skills are in `.claude/skills/` (they need Docker and an AI key, or a Strix Cloud account, so they are not run yet).
 - Keep `PROJECTS.md` up to date when work finishes or something starts waiting on Steve.

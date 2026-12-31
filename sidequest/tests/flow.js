@@ -982,6 +982,19 @@ await as(false,'visitor1');await go('map');await p.waitForTimeout(300);
  await p.reload();await p.waitForTimeout(1200);log('newmap-kept-on-reload',!!(await p.$('#lfMap')),'');
  await p.click('#lyrBtn');await p.waitForTimeout(200);await p.click('#lyrPanel [data-newmap]');await p.keyboard.press('Escape');await p.waitForTimeout(400);
  log('newmap-off-restores-drawn-map',!(await p.$('#lfMap'))&&(await p.$$eval('#pins .mk',a=>a.length))>0&&(await p.evaluate(()=>localStorage.getItem('mm-newmap')))==='0','');}
+// EGM review fixes (31 Dec 2026): approved places keep their photo credit, and AI pictures are labelled everywhere
+{await as(false,'visitor1');STORE['pois/egmcred']={name:'Credit Test Hall',lat:53.5430,lng:-2.6390,cat:'heritage',img:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',caps:['Photo: Jane Smith, CC BY-SA 4.0, Wikimedia Commons'],by:'AI helper: Robin',hidden:false,t:Date.now()};
+ STORE['pois/egmai']={name:'AI Test Hall',lat:53.5433,lng:-2.6393,cat:'heritage',img:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',imgAi:true,hidden:false,t:Date.now()};
+ await p.reload();await go('map');await p.waitForTimeout(400);
+ await p.evaluate(()=>showPlace('c-egmcred'));await p.waitForTimeout(300);const sh=await p.textContent('#sheet');
+ log('approved-place-shows-photo-credit',/📷 Photo: Jane Smith, CC BY-SA 4\.0, Wikimedia Commons/.test(sh)&&/Added by AI helper: Robin/.test(sh),sh.slice(0,160));
+ await p.keyboard.press('Escape');await p.waitForTimeout(200);
+ await p.evaluate(()=>peek('c-egmai'));await p.waitForTimeout(300);
+ const pk=await p.evaluate(()=>{const t=document.querySelector('#peek .im .aitag');return t?t.textContent:''});
+ log('ai-picture-labelled-in-pin-preview',pk==='AI picture',pk);
+ await p.evaluate(()=>{closePeek&&closePeek();showPlace('c-egmai')});await p.waitForTimeout(300);
+ log('ai-picture-labelled-on-card',!!(await p.$('#sheet .hero .aitag'))&&/This is an AI generated picture/.test(await p.textContent('#sheet')),'');
+ await p.keyboard.press('Escape');delete STORE['pois/egmcred'];delete STORE['pois/egmai']}
 // desktop
 await p.setViewportSize({width:1280,height:800});await as(true,'admin1');for(const v of ['map','explore','heritage','admin','review','members','business','abiz']){await go(v);await p.screenshot({path:D+'/d-'+v+'.png'})}
 log('no-js-errors',errs.length===0,JSON.stringify(errs.slice(0,8)));

@@ -1019,13 +1019,17 @@ export async function aiDecide(env, me, body) {
   if (lat === null || lng === null) return fail(400, 'Set where the pin goes (latitude and longitude) before approving.');
   const name = str(body.name || s.place || s.title, 80).trim() || 'Local place';
   const cat = AI_CATS.includes(body.cat) ? body.cat : AI_CATS.includes(s.cat) ? s.cat : 'heritage';
-  const pics = (s.photos || []).map(p => p.url).filter(u => FILE_URL.test(u)), img = pics[0] || '', more = pics.slice(1);
+  // keep each photo's caption (its credit and licence) with it, in the same order as the photos
+  const kept = (s.photos || []).filter(p => FILE_URL.test(p.url || '')), pics = kept.map(p => p.url), img = pics[0] || '', more = pics.slice(1);
+  const caps = kept.map(p => str(p.caption, 300)), hasCaps = caps.some(Boolean);
+  // credit the helper that sent it: the PDF job, Muse, or "AI helper: <name>"
+  const by = s.source === 'pdf' ? 'Magpye Map' : s.source === 'pass' ? str(s.by || 'AI helper', 40) : 'Muse';
   // the photos become public now
   await env.DB.prepare('UPDATE files SET owner=?2 WHERE owner=?1').bind(AI_PEND + id, 'muse').run();
   const story = aiParas(s.text);
-  await putDoc(env, 'pois/' + id, JSON.stringify({ name, about: str(s.summary || story[0] || '', 600), addr: '', cat, lat, lng, img, more, story, by: s.source === 'pdf' ? 'Magpye Map' : 'Muse', ...(s.aiPic ? { imgAi: true } : {}), hidden: false, t: now }), false, me.id);
+  await putDoc(env, 'pois/' + id, JSON.stringify({ name, about: str(s.summary || story[0] || '', 600), addr: '', cat, lat, lng, img, more, story, by, ...(hasCaps ? { caps } : {}), ...(s.aiPic ? { imgAi: true } : {}), hidden: false, t: now }), false, me.id);
   // an AI picture is never shown as a photo in the feed
-  if (img && !s.aiPic) await putDoc(env, 'posts/' + id, JSON.stringify({ kind: 'memory', place: 'c-' + id, comp: '', task: null, title: s.title, year: '', story: str(s.summary, 600), tags: [], by: 'Magpye Map', img, more, hash: '', lat, lng, t: now }), false, me.id);
+  if (img && !s.aiPic) await putDoc(env, 'posts/' + id, JSON.stringify({ kind: 'memory', place: 'c-' + id, comp: '', task: null, title: s.title, year: '', story: str(s.summary, 600), tags: [], by: 'Magpye Map', img, more, ...(hasCaps ? { caps } : {}), hash: '', lat, lng, t: now }), false, me.id);
   await putDoc(env, 'aisub/' + id, JSON.stringify({ ...s, status: 'approved', placeId: 'c-' + id, decidedBy: who, decidedAt: now }), false, me.id);
   return json({ ok: true, status: 'approved', place: 'c-' + id });
 }

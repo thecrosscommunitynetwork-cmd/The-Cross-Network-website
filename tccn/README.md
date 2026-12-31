@@ -18,7 +18,7 @@ Images are only scaled down and have their metadata (including any GPS location)
 ```
 node tccn/site/build.mjs
 DRY_RUN=1 node tccn/site/deploy.mjs
-node tccn/site/check.mjs          # ~300 checks: links, SEO tags, redirects, forms, gallery, Q&A, phone widths
+node tccn/site/check.mjs          # ~535 checks: links, SEO tags, redirects, forms, gallery, Q&A, phone widths
 node tccn/site/serve.mjs 8788     # look at it locally on http://localhost:8788
 ```
 
@@ -43,7 +43,21 @@ and the journal posts keep their exact old addresses, so existing links and sear
 
 ## Payments and HOLD (run from the Magpye Map admin)
 
-The site has no backend of its own. On every page it reads `https://themagpyemap.co.uk/api/tccn/status`,
+The site has no server of its own: everything it saves goes through the Magpye Map API (`https://themagpyemap.co.uk/api/...`),
+which only accepts calls from the addresses in `TCCN_ORIGIN` (`sidequest/server/web-api.js`). It uses:
+
+- `/api/tccn/status` on every page (payments and HOLD, below)
+- `/api/hit` (visit statistics) and `/api/tccn/suggest` (the suggestions form)
+- `/api/list/join` (the footer newsletter form, double opt-in)
+- the "Join our network" pop-up: join, email code check and network sign-in, which collect a first name, surname, email,
+  an over-16 tick and a marketing choice (`tccn/site/app.js`)
+- the network switch list and published customer reviews (`app.js`)
+- `/api/tccn/lead`, the "What do you need?" enquiry page (`tccn/site/start.js`), which sends a thank-you email and
+  optional follow-ups on day 2 and day 7
+
+Changing the Magpye Map API, `TCCN_ORIGIN` or this site's security header can break enquiries and joining.
+
+On every page it reads `https://themagpyemap.co.uk/api/tccn/status`,
 which the team sets in the Magpye Map admin (Dashboard):
 
 - **HOLD**: shows a "we're very busy" notice on every page and hides the card payment buttons. The contact
