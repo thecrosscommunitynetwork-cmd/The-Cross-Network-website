@@ -1,7 +1,7 @@
 # Graph Report - The-Cross-Network-website  (2026-12-31)
 
 ## Corpus Check
-- 298 files · ~493,744 words
+- 300 files · ~494,604 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 61 file(s) not represented in the graph (top: (none) 20, .done 9, .gz 9)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b57f7a14`
+- Built from commit: `09022c1e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -62,11 +62,11 @@
 ## Surprising Connections (you probably didn't know these)
 - `sidequest/docs/AI-SUBMISSIONS.md` --references--> `aiLog()`  [INFERRED]
   docs/egm/2026-12-31-magpye-drift-report.md → sidequest/server/web-api.js
-- `tccn/README.md` --references--> `limit()`  [INFERRED]
-  docs/egm/2026-12-31-tccn-drift-report.md → sidequest/server/web-api.js
 - `Summary` --references--> `aiDecide()`  [INFERRED]
   docs/egm/2026-12-31-magpye-drift-report.md → sidequest/server/web-api.js
 - `tccn/README.md` --references--> `insights()`  [INFERRED]
+  docs/egm/2026-12-31-tccn-drift-report.md → sidequest/server/web-api.js
+- `tccn/README.md` --references--> `limit()`  [INFERRED]
   docs/egm/2026-12-31-tccn-drift-report.md → sidequest/server/web-api.js
 - `tccn/README.md` --references--> `insightsSweep()`  [INFERRED]
   docs/egm/2026-12-31-tccn-drift-report.md → sidequest/server/web-api.js

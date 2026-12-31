@@ -525,6 +525,48 @@ body.guest #pts{display:none}
 .xplist{display:grid;gap:6px}.xprow{display:grid;text-align:left;background:var(--card,#fff);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer;min-height:44px}.xprow .note{margin:2px 0 0}.xpcol{border-top:1px solid var(--line);padding:8px 0}.xpday{padding-left:20px;display:grid;gap:6px}.xpbar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.xpbar span{display:block;height:100%;background:#2f7d4f}.xpgem{width:100%;max-height:260px;object-fit:cover;border-radius:12px}.xppass{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.xppass div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.xppass b{display:block;font-size:24px}.xppass span{font-size:13px}.xpfeat{padding-left:18px;display:grid;gap:6px}details.card>summary{cursor:pointer;list-style:none}details.card>summary h3{display:inline;margin:0}details.card>summary::-webkit-details-marker{display:none}.xpcolsel{width:auto}
 .ytwrap{margin:10px 0}.ytbox,.ytframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#111}.ytbox{position:relative;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:inherit}.ytplay{width:64px;height:64px;border-radius:50%;background:#e0261d;display:flex;align-items:center;justify-content:center;font-size:26px;padding-left:4px}.ytlbl{font-weight:700}.ytwrap .note{display:inline-block;margin-top:6px}
 .likegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px 12px}.mfold{margin-top:8px}
+
+/* ===== shadcn/ui look for the admin panel (Steve, 31 Dec 2026): borrowed style, our own CSS; upgrades only, nothing removed.
+   Scoped with :where(body.adm) so it only applies in admin mode and keeps the same strength as the rules it follows
+   (coloured tiles, the traffic-light box and other special cards keep their own colours). */
+[hidden]{display:none!important}
+body.adm{--sh-card:light-dark(#ffffff,#0f1214);--sh-border:light-dark(#e4e4e7,#2a2f33);--sh-muted:light-dark(#f4f4f5,#181c1f);--sh-mfg:light-dark(#71717a,#a1a1aa);--sh-ring:light-dark(#a1a1aa,#5b6166);--sh-shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.06)}
+/* sections: each one a clean card with a thin border and a chevron */
+:where(body.adm) .asec{margin:12px 0;border:1px solid var(--sh-border);border-radius:12px;background:var(--sh-card);box-shadow:var(--sh-shadow);padding:0 16px}
+:where(body.adm) .asec>h2{font-size:17px;font-weight:700;letter-spacing:-.01em}
+:where(body.adm) .asect{padding:14px 0;gap:10px;min-height:52px}
+:where(body.adm) .asect::after{content:'';width:8px;height:8px;margin:0 4px 0 auto;border-right:2px solid var(--sh-mfg);border-bottom:2px solid var(--sh-mfg);transform:translateY(-2px) rotate(45deg);transition:transform .2s ease}
+:where(body.adm) .asec.shut .asect::after{transform:rotate(-45deg)}
+:where(body.adm) .asec:not(.shut)>.asecb{border-top:1px solid var(--sh-border);padding:14px 0 16px}
+:where(body.adm) .asect:focus-visible{outline:2px solid var(--sh-ring);outline-offset:2px;border-radius:8px}
+/* boxes inside pages */
+:where(body.adm) .card{background:var(--sh-card);border:1px solid var(--sh-border);border-radius:12px;box-shadow:var(--sh-shadow)}
+:where(body.adm .asecb) .card{background:var(--sh-muted);box-shadow:none;border-color:transparent}
+:where(body.adm) .cmd{background:var(--sh-card);border:1px solid var(--sh-border);border-radius:12px;box-shadow:var(--sh-shadow);padding:16px}
+:where(body.adm) .cmdh{font-size:19px;letter-spacing:-.01em}
+:where(body.adm) .pil{border-left-color:var(--sh-border);border-right-color:var(--sh-border);border-bottom-color:var(--sh-border);border-top-width:4px;background:var(--sh-card)}
+:where(body.adm) .pil li{border-bottom-color:var(--sh-border)}
+:where(body.adm) .pil li a:hover{background:var(--sh-muted)}
+/* buttons: one height, softer corners, a clear focus ring */
+:where(body.adm) .btn{border-radius:8px;border-width:1px;font-size:14px;font-weight:600;min-height:40px;padding:8px 16px;box-shadow:0 1px 2px rgba(16,24,40,.06);transition:background-color .15s,border-color .15s,filter .15s}
+:where(body.adm) .btn:hover:not(:disabled){filter:brightness(.94)}
+:where(body.adm) .btn.ghost{background:var(--sh-card);border-color:var(--sh-border);color:var(--ink)}
+:where(body.adm) .btn.ghost:hover:not(:disabled){background:var(--sh-muted);filter:none}
+:where(body.adm) .btn.sm{min-height:36px;padding:6px 12px;font-size:13.5px}
+:where(body.adm) .btn:focus-visible{outline:2px solid var(--sh-ring);outline-offset:2px}
+/* form fields */
+:where(body.adm) select,:where(body.adm) textarea,:where(body.adm) input:where(:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color])){border-radius:8px;border-color:var(--sh-border);background:var(--sh-card);transition:border-color .15s,box-shadow .15s}
+:where(body.adm) select:focus-visible,:where(body.adm) textarea:focus-visible,:where(body.adm) input:focus-visible{outline:none;border-color:var(--sh-ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--sh-ring) 35%,transparent)}
+/* small labels */
+:where(body.adm) .asec>h2 .ptag{margin:-6px 0 12px}
+:where(body.adm) .ptag{font-size:10.5px;font-weight:700;letter-spacing:.05em;padding:2px 8px;border-radius:6px}
+:where(body.adm) .pill{border-radius:6px;font-weight:600}
+/* jump bar: compact tabs */
+:where(body.adm) .secjump{gap:6px;padding:8px 0;border-bottom-color:var(--sh-border);background:var(--bg)}
+:where(body.adm) .secjump a{min-height:36px;padding:6px 12px;border-radius:8px;border-color:var(--sh-border);background:var(--sh-card);font-size:13.5px;font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+:where(body.adm) .secjump a:hover{background:var(--sh-muted)}
+/* wide screens: the admin top bar turns pale in dark mode, so its tab words go dark there (they were pale on pale) */
+@media(min-width:1180px){body.adm nav.tabs a{color:light-dark(#c9d0ce,#3b4346)}body.adm nav.tabs a[aria-current=page]{background:light-dark(rgba(255,255,255,.14),rgba(0,0,0,.08));color:light-dark(#fff,#14181a)}}
 </style>
 </head>
 <body>
