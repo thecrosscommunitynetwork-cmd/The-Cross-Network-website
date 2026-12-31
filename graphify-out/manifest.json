@@ -5304,9 +5304,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/find-places/request.txt": {
-    "mtime": 1798590231.606215,
-    "seen": 1798603583.6396976,
-    "ast_hash": "e70a63efa7568903f9e6ccc4ffbe6ed0",
+    "mtime": 1798676610.2112653,
+    "seen": 1798678055.603855,
+    "ast_hash": "a196b86554fb96f8692d2dd4ed6d7c7a",
     "semantic_hash": ""
   },
   "sidequest/marketing/find-places/pics/abbey-ruin.jpg": {
@@ -5616,9 +5616,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/last-reviewed.txt": {
-    "mtime": 1798658898.8797674,
-    "seen": 1798658900.00231,
-    "ast_hash": "b5368bc944dcc9cab09a0f231af9e253",
+    "mtime": 1798676341.4976094,
+    "seen": 1798678055.6035876,
+    "ast_hash": "baca838f1b65de263900c784823a3e11",
     "semantic_hash": ""
   },
   "sidequest/marketing/move-to-r2.mjs": {
