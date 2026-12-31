@@ -802,6 +802,28 @@ try {
       await a.setInputFiles('#smFile', pic); await a.waitForTimeout(400); await a.fill('#smPlace', 'Pennington Flash'); await a.click('#smKeep'); await a.waitForTimeout(2500);
       // 4: two earlier photos, this one, and the real picture uploaded on a review card (it joins the library too)
       log('social-own-saved-for-weekly', /Saved/.test(await a.textContent('#smMsg')) && (await a.$$('#smList .smi')).length === 4, String((await a.$$('#smList .smi')).length));
+      // pick a real photo already on the site (Steve, 31 Dec 2026): AI pictures are left out; the post reuses the file
+      { const docs0 = await a.evaluate(async () => (await (await fetch('/api/sync?since=0')).json()).docs);
+        const realImg = docs0.filter(x => x.p.startsWith('spost/u') && x.d.from !== 'remix').map(x => x.d.images && x.d.images[0]).find(Boolean);
+        await a.evaluate(u => Promise.all([
+          fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p: 'pois/pkreal', d: { name: 'Picker Real Lane', lat: 53.551, lng: -2.631, img: u, hidden: false, t: Date.now() } }) }),
+          fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p: 'pois/pkai', d: { name: 'Picker AI Place', lat: 53.552, lng: -2.632, img: '/api/file/fimg01', imgAi: true, hidden: false, t: Date.now() } }) })]), realImg);
+        await a.reload(); await a.waitForTimeout(1800);
+        await a.click('#smPickBtn'); await a.waitForTimeout(500);
+        const pk = await a.textContent('#smPick');
+        if (process.env.SHOT_DIR) { const vp = a.viewportSize(); await a.setViewportSize({ width: 390, height: 844 }); await a.waitForTimeout(400);
+          await a.locator('#smPickBtn').scrollIntoViewIfNeeded(); await a.locator('#smPick').screenshot({ path: process.env.SHOT_DIR + '/own-post-picker.png' }).catch(() => {}); await a.setViewportSize(vp); }
+        log('own-post-picker-shows-real-photos-only', !!realImg && /Picker Real Lane/.test(pk) && /Haigh Hall/.test(pk) && !/Picker AI Place/.test(pk), pk.slice(0, 200));
+        const libBefore = docs0.filter(x => x.p.startsWith('smedia/')).length, ownBefore = docs0.filter(x => x.p.startsWith('spost/u') && x.d.from !== 'remix').length;
+        await a.click('#smPick [aria-label="Picker Real Lane"]'); await a.waitForTimeout(200);
+        await a.click('#smPkGo'); await a.waitForTimeout(1500);
+        log('own-post-picker-fills-the-form', await a.isVisible('#smForm') && await a.isHidden('#smPick') && (await a.inputValue('#smPlace')) === 'Picker Real Lane' && /Picker Real Lane/.test(await a.textContent('#smStage')), await a.inputValue('#smPlace'));
+        await a.fill('#smWhen', await a.evaluate(() => { const t = Date.now() + 3 * 864e5, d = new Date(t); return new Date(t - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); }));
+        a.once('dialog', d => d.accept()); await a.click('#smGo'); await a.waitForTimeout(3500);
+        const docs1 = await a.evaluate(async () => (await (await fetch('/api/sync?since=0')).json()).docs);
+        const own1 = docs1.filter(x => x.p.startsWith('spost/u') && x.d.from !== 'remix').map(x => x.d), newest = own1.find(d => d.title === 'Picker Real Lane');
+        log('own-post-picker-schedules-without-copying', own1.length === ownBefore + 1 && newest && newest.images.length === 1 && newest.ok === true && docs1.filter(x => x.p.startsWith('smedia/')).length === libBefore,
+          JSON.stringify(newest || {}).slice(0, 200) + ' lib ' + libBefore + '→' + docs1.filter(x => x.p.startsWith('smedia/')).length); }
       await a.setViewportSize({ width: 360, height: 760 });
       const wideViews = [];
       for (const v of await a.evaluate(() => [...document.querySelectorAll('section.view')].map(x => x.id.slice(2)))) {
