@@ -71,6 +71,7 @@ Last updated: 14 December 2026
   - Early-access code MAGPYE27 is live for the first 50 members (21 Dec). Profile photos must be the member's own face; staff tick a box to confirm before approving.
   - Next: check the weekly challenges suit Steve.
 ## In progress
+- **shadcn/ui look (Steve, 31 Dec 2026):** borrow its clean style (buttons, cards, menus, spacing) into our own CSS a bit at a time, starting with the Magpye admin panel. Upgrade only: nothing rebuilt in React, nothing removed. Show Steve a before and after of each piece.
 - **LinkedIn (23 Dec 2026):** connected again; Steve wants its own LinkedIn content, not copies of the other posts. Still on hold until that content is made.
 - **TikTok:** connected, but TikTok's stats don't include the account name, so the site can't yet confirm it's the.cross.network; nothing sent until that check is fixed.
 
