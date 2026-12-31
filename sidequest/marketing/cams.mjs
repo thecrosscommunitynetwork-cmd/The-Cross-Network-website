@@ -31,11 +31,22 @@ const clean = c => ({ y: String(c.y), n: String(c.n || '').slice(0, 90), a: Stri
   lat: Math.round(+c.lat * 1e5) / 1e5, lng: Math.round(+c.lng * 1e5) / 1e5, src: String(c.src || '').slice(0, 120), live: c.live !== false });
 const ok = c => ID.test(c.y || '') && c.n && Number.isFinite(+c.lat) && Number.isFinite(+c.lng) && +c.lat > 49 && +c.lat < 61 && +c.lng > -9 && +c.lng < 2.5;
 
-// YouTube through the site's own Composio connection (the same one that posts to OMG Exploring).
-const YT_ACCOUNT = 'ca_Qny0zW-z_1sc', YT_USER = 'magpye-site';
+// YouTube through the site's own Composio connection (the same ones that post to OMG Exploring and The CIC Insider).
+// Found fresh each run (31 Dec 2026): a reconnected channel gets a new connection id, so none is written in here.
+// Like the site, it prefers connections made through Steve's own Google key, as they have their own daily allowance.
+const YT_USER = 'magpye-site';
+let ytAccount = '';
+async function ytAcct() {
+  if (ytAccount) return ytAccount;
+  const r = await fetch('https://backend.composio.dev/api/v3/connected_accounts?toolkit_slugs=youtube&user_ids=' + YT_USER + '&limit=50', { headers: { 'x-api-key': 'proxy-injected' } });
+  const live = ((await r.json()).items || []).filter(a => a.status === 'ACTIVE'), own = live.filter(a => a.auth_config && a.auth_config.is_composio_managed === false);
+  ytAccount = ((own.length ? own : live)[0] || {}).id || '';
+  if (!ytAccount) throw new Error('No YouTube channel is connected. Reconnect one in the admin panel’s Social posts box.');
+  return ytAccount;
+}
 async function ytVideos(ids) {
   const r = await fetch('https://backend.composio.dev/api/v3/tools/execute/proxy', { method: 'POST', headers: { 'x-api-key': 'proxy-injected', 'content-type': 'application/json' },
-    body: JSON.stringify({ connected_account_id: YT_ACCOUNT, user_id: YT_USER, method: 'GET', endpoint: 'https://www.googleapis.com/youtube/v3/videos?part=snippet,status&id=' + ids.join(',') }) });
+    body: JSON.stringify({ connected_account_id: await ytAcct(), user_id: YT_USER, method: 'GET', endpoint: 'https://www.googleapis.com/youtube/v3/videos?part=snippet,status&id=' + ids.join(',') }) });
   const j = await r.json(); const items = j && j.data && j.data.items;
   if (!Array.isArray(items)) throw new Error('YouTube check failed: ' + JSON.stringify(j).slice(0, 200));
   return items;
