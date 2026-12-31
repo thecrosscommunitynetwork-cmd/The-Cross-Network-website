@@ -1,0 +1,38 @@
+name: Leak check
+# Looks for passwords, keys and tokens that slipped into the code (Steve asked on 31 Dec 2026).
+# Each push checks only its new commits; starting it by hand checks the whole history.
+# Values are never printed (--redact). Settings: .gitleaks.toml.
+on:
+  push:
+    branches: ['claude/cmax-slam-repo-2bf27h']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download gitleaks (checksum checked)
+        env:
+          V: 8.30.1
+          SHA: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          curl -fsSL -o gl.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${V}/gitleaks_${V}_linux_x64.tar.gz"
+          echo "${SHA}  gl.tgz" | sha256sum -c -
+          tar xzf gl.tgz gitleaks
+          rm gl.tgz
+      - name: Scan
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" = push ] && [ -n "$BEFORE" ] && [ "$BEFORE" != 0000000000000000000000000000000000000000 ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            ./gitleaks git --redact --no-banner -v --log-opts="$BEFORE..$AFTER" .
+          else
+            ./gitleaks git --redact --no-banner -v .
+          fi
