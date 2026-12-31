@@ -133,6 +133,7 @@ body.tale main{max-width:none;padding:0}body.tale nav.crumbs{max-width:760px;mar
 .lock{max-width:700px;width:calc(100% - 32px);margin:10px auto 24px;padding:18px 22px;border:1px solid var(--rule);border-radius:16px;background:light-dark(#fff,#1e1a15);font-size:17px}
 .more{max-width:1100px;margin:0 auto;padding:0 20px 40px}
 .listen{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.hero .in{position:relative}.hero .in>.listen{position:absolute;top:26px;left:22px;margin:0}
 .listen button{font-size:34px;line-height:1;width:72px;height:72px;border-radius:50%;border:3px solid #fff;background:#fff;color:#1d1812;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.35);padding:0}
 .listen button.stop,.listen button.spd{width:56px;height:56px;font-size:26px;background:rgba(0,0,0,.45);color:#fff;border-color:rgba(255,255,255,.7)}
 .listen button.go.on{background:#f3d9a4;animation:lpulse 1.6s ease-in-out infinite}@keyframes lpulse{50%{box-shadow:0 0 0 12px rgba(243,217,164,.25)}}
@@ -140,9 +141,12 @@ body.tale main{max-width:none;padding:0}body.tale nav.crumbs{max-width:760px;mar
 @media (prefers-reduced-motion:reduce){.listen button.go.on{animation:none}}
 .reading{background:light-dark(#fff2c7,#3d3215);border-radius:6px;box-shadow:0 0 0 6px light-dark(#fff2c7,#3d3215)}
 @media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
-@media (max-width:640px){.hero::before{background:linear-gradient(180deg,rgba(15,11,7,.2) 0%,rgba(15,11,7,.72) 38%,rgba(15,11,7,.96) 100%)}.hero .in{padding-top:90px}.read{font-size:19px}}
+@media (max-width:640px){.hero .in>.listen{top:8px}.hero::before{background:linear-gradient(180deg,rgba(15,11,7,.2) 0%,rgba(15,11,7,.72) 38%,rgba(15,11,7,.96) 100%)}.hero .in{padding-top:90px}.read{font-size:19px}}
 `;
-const SHELL_CSS = `${FONT_CSS}
+// Web pages (not the map app): the font is fetched early (preload in head()) and only used if it arrives in time, so the
+// words never re-wrap and push the page down after it has drawn (speed test, 31 Dec 2026: the story header jumped).
+// A first visit on a slow phone may show the phone's own font; the next page uses ours from the cache.
+const SHELL_CSS = `${FONT_CSS.replace('font-display:swap', 'font-display:optional')}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111416);--ink:light-dark(#14181a,#eef0ee);--mut:light-dark(#545b5f,#a9b0b2);--line:light-dark(#e4e6e2,#2a3033);--acc:#b3261e;--sf:light-dark(#f4f5f3,#1a1f21)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Plus Jakarta Sans',system-ui,sans-serif}
 a{color:var(--acc)}header,main,footer{max-width:760px;margin:auto;padding:0 20px}
@@ -178,6 +182,7 @@ function head({ title: rawTitle, desc: rawDesc, url, type = 'website', extra = '
   const g = geo || { region: 'GB-WGN', name: 'Wigan', lat: 53.5451, lng: -2.6325 };
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="/fonts/PlusJakartaSans.woff2" as="font" type="font/woff2" crossorigin>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(SITE + url)}">
@@ -261,7 +266,7 @@ const put = (f, s) => { files[f] = s; };
     { '@context': 'https://schema.org', '@type': 'WebApplication', name: NAME, url: SITE + '/', applicationCategory: 'TravelApplication', operatingSystem: 'Any (web browser)', description: DESC, offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' }, publisher: { '@id': SITE + '/#org' }, inLanguage: 'en-GB' },
     { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Places on the Magpye Map', itemListElement: PLACES.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/places/' + slug(p) + '/', name: p.name })) }];
   s = s.replace('<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">',
-    head({ title: `${NAME}: ${TAGLINE}`, desc: DESC, url: '/' }).replace('<meta charset="utf-8">\n', '').replace('<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">') + '\n' + appLd.map(ld).join('\n'));
+    head({ title: `${NAME}: ${TAGLINE}`, desc: DESC, url: '/' }).replace('<meta charset="utf-8">\n', '').replace(/<link rel="preload" href="\/fonts\/[^>]*>\n/, '').replace('<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">') + '\n' + appLd.map(ld).join('\n'));
   // a plain-text guide for people and crawlers without JavaScript
   s = s.replace('<body>', `<body>
 <noscript><div style="max-width:720px;margin:24px auto;padding:0 20px;font:17px/1.6 system-ui,sans-serif"><p style="font-size:28px;font-weight:800;margin:0">${NAME}</p><p>${esc(DESC)}</p><p>The interactive map needs JavaScript. You can still read about every place:</p><ul>${PLACES.map(p => `<li><a href="/places/${slug(p)}/">${esc(p.name)}</a>: ${esc(p.about)}</li>`).join('')}</ul><p><a href="/stories/">Heritage stories</a><a href="/articles/">From the archives</a> · <a href="/faq/">Questions and answers</a> · <a href="/privacy/">Privacy policy</a></p></div></noscript>`);
@@ -352,14 +357,35 @@ const sSlug = s => slug({ name: s.t });
 const sImg = s => { const m = STORY_META[s.t] || {}; return m.img ? { src: m.img, alt: m.cap, cap: m.cap, credit: m.credit, link: m.link, ai: m.ai } : null; };
 const tagsOf = x => x.tags || (STORY_META[x.t] || {}).tags || [];
 const chips = (tags, cls = 'tags') => tags.length ? `<div class="${cls}">${tags.map(t => `<a href="/tags/${tagSlug(t)}/">${esc(t)}</a>`).join('')}</div>` : '';
-const bg = i => i ? ` style="background-image:url('${esc(i.src)}')"` : '';
+// Smaller pictures (speed test, 31 Dec 2026): tiles use a 560px WebP copy, and big originals (over 100 KB) are served as a
+// 1600px JPEG (ImageMagick). Both are made from marketing/graphics/st and /arc, which stay untouched. The whole site must stay under
+// Cloudflare's 25 MiB limit (deploy.mjs packs every file into one worker), so only copies that save space are kept.
+// A copy is only kept when it is at least a quarter smaller than the original; otherwise the original is used.
+const SIZED = /^\/img\/(st|arc)\/([^/]+)\.(jpe?g|png|webp)$/i, SIZED_OK = new Set(), SIZED_FILES = [], BIG = 100 * 1024;
+const sized = (src, w) => { const u = SIZED.test(src || '') ? src.replace(SIZED, `/img/$1/w${w}/$2.webp`) : src; return SIZED_OK.has(u) ? u : src; };
+{ const crypto = await import('node:crypto'), { execFileSync } = await import('node:child_process'), CACHE = path.join(HERE, '.imgcache');
+  fs.mkdirSync(CACHE, { recursive: true }); let made = 0, kept = 0;
+  // ImageMagick, as the TCCN build uses: metadata stripped, never cropped or enlarged
+  const make = (src, out, w) => { execFileSync('convert', [src, '-auto-orient', '-strip', '-resize', `${w}x${w}>`, ...(out.endsWith('.webp') ? ['-quality', '70', '-define', 'webp:method=6'] : ['-sampling-factor', '4:2:0', '-quality', '74', '-interlace', 'Plane']), out]); made++; };
+  for (const d of ['st', 'arc']) for (const f of fs.readdirSync(path.join(ROOT, 'marketing/graphics', d)).filter(x => /\.(jpe?g|png|webp)$/i.test(x))) {
+    const src = path.join(ROOT, 'marketing/graphics', d, f), size = fs.statSync(src).size, h = crypto.createHash('sha1').update(fs.readFileSync(src)).digest('hex').slice(0, 16);
+    // 1. the tile copy
+    const t = path.join(CACHE, `${h}-m560.webp`); if (!fs.existsSync(t)) make(src, t, 560);
+    if (fs.statSync(t).size <= size * 0.75) { const rel = `img/${d}/w560/${f.replace(/\.\w+$/, '.webp')}`; SIZED_FILES.push([t, rel]); SIZED_OK.add('/' + rel); kept++; }
+    // 2. a lighter original for big JPEGs (same name, so link previews and pages keep working)
+    if (size >= BIG && /\.jpe?g$/i.test(f)) { const o = path.join(CACHE, `${h}-m1600.jpg`); if (!fs.existsSync(o)) make(src, o, 1600);
+      if (fs.statSync(o).size <= size * 0.85) { SIZED_FILES.push([o, `img/${d}/${f}`]); kept++; } }
+  }
+  for (const f of fs.readdirSync(CACHE)) if (!/-m(560\.webp|1600\.jpg)$/.test(f)) fs.rmSync(path.join(CACHE, f));
+  console.log(`Sized pictures: ${kept} lighter copies used (${made} newly made)`); }
+const bg = (i, w) => i ? ` style="background-image:url('${esc(w ? sized(i.src, w) : i.src)}')"` : '';
 const credit = i => i ? `<p class="credit${i.ai ? ' ai' : ''}">${esc(i.cap)} ${i.ai ? `<b>${esc(i.credit)}</b>` : i.link ? `<a href="${esc(i.link)}">${esc(i.credit)}</a>` : esc(i.credit)}</p>` : '';
 const firstSentence = t => { const m = String(t).match(/^.{40,220}?[.!?](\s|$)/); return m ? m[0].trim() : String(t).slice(0, 180); };
 const ITEMS = [
   ...STORIES.map(s => ({ kind: 'story', t: s.t, when: s.when, url: `/stories/${sSlug(s)}/`, sum: firstSentence(s.p[0]), img: sImg(s), tags: tagsOf(s), src: s })),
   ...ARTICLES.map(x => ({ kind: 'article', t: x.t, when: x.when, url: `/articles/${x.slug}/`, sum: x.sum, img: x.img, tags: x.tags || [], src: x, locked: true })),
 ];
-const tile = it => `<a class="tile" href="${it.url}"${bg(it.img)}>${it.img && it.img.ai ? '<span class="ai">AI picture</span>' : ''}<span class="in"><em>${esc(it.when)}${it.locked ? ' · 🔒 Members' : ''}</em><b>${esc(it.t)}</b><small>${esc(it.sum)}</small></span></a>`;
+const tile = it => `<a class="tile" href="${it.url}"${bg(it.img, 560)}>${it.img && it.img.ai ? '<span class="ai">AI picture</span>' : ''}<span class="in"><em>${esc(it.when)}${it.locked ? ' · 🔒 Members' : ''}</em><b>${esc(it.t)}</b><small>${esc(it.sum)}</small></span></a>`;
 const related = it => { const r = ITEMS.filter(o => o !== it && o.tags.some(t => it.tags.includes(t))).slice(0, 3); return r.length ? `<section class="more"><h2 style="font-family:Georgia,serif">More like this</h2><div class="grid">${r.map(tile).join('')}</div></section>` : ''; };
 const kw = it => [...it.tags, 'Wigan history', 'Lancashire heritage'].join(', ');
 
@@ -713,6 +739,7 @@ fs.mkdirSync(path.join(OUT, 'vendor/leaflet'), { recursive: true });
 for (const f of fs.readdirSync(path.join(ROOT, 'site/vendor/leaflet'))) fs.copyFileSync(path.join(ROOT, 'site/vendor/leaflet', f), path.join(OUT, 'vendor/leaflet', f));
 fs.mkdirSync(path.join(OUT, 'img/arc'), { recursive: true });
 for (const f of fs.readdirSync(path.join(ROOT, 'marketing/graphics/arc'))) fs.copyFileSync(path.join(ROOT, 'marketing/graphics/arc', f), path.join(OUT, 'img/arc', f));
+for (const [c, rel] of SIZED_FILES) { fs.mkdirSync(path.dirname(path.join(OUT, rel)), { recursive: true }); fs.copyFileSync(c, path.join(OUT, rel)); }
 // PNG icons, drawn with the browser that ships with Playwright
 const { chromium } = createRequire(import.meta.url)('playwright');
 const br = await chromium.launch(); const pg = await br.newPage();

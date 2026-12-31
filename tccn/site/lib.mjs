@@ -27,7 +27,9 @@ export const IMG = {};
 export function img(name, alt, { cls = '', sizes = '', eager = false } = {}) {
   const m = IMG[name];
   if (!m) throw new Error('Unknown image: ' + name);
-  return `<img src="/img/${name}.webp" alt="${esc(alt)}" width="${m.w}" height="${m.h}"${cls ? ` class="${cls}"` : ''}${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${sizes ? ` sizes="${sizes}"` : ''}>`;
+  // the small copy is only offered when the page says how wide the picture shows (sizes), so nothing gets blurry
+  const set = sizes && m.sm ? ` srcset="/img/${name}-560.webp ${m.sm}w, /img/${name}.webp ${m.w}w"` : '';
+  return `<img src="/img/${name}.webp"${set} alt="${esc(alt)}" width="${m.w}" height="${m.h}"${cls ? ` class="${cls}"` : ''}${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${sizes ? ` sizes="${sizes}"` : ''}>`;
 }
 
 // ---- navigation
@@ -86,7 +88,7 @@ function header(path) {
   return `<a class="skip" href="#main">Skip to content</a>
 <div class="netbar" aria-label="Our linked sites"><div class="wrap">${NETWORK.map(([n, u]) => u === SITE ? `<span class="on">${n}</span>` : `<a href="${u}" rel="noopener">${n}</a>`).join('<span aria-hidden="true">·</span>')}</div></div>
 <header class="hd"><div class="wrap hd-in">
-<a class="brand" href="/" aria-label="${ORG} home">${img('ccn-logo', '', { eager: true })}<span><b>TCCN</b><small>The Cross Community Network CIC</small></span></a>
+<a class="brand" href="/" aria-label="TCCN ${ORG} home">${img('ccn-logo', '', { eager: true })}<span><b>TCCN</b> <small>The Cross Community Network CIC</small></span></a>
 <nav class="nav" aria-label="Main">
 <div class="dd"><button class="dd-b" aria-expanded="false" aria-controls="dd-svc"${svcOn ? ' data-on' : ''}>Services <span aria-hidden="true">▾</span></button>
 <div class="dd-p" id="dd-svc">${SERVICES.map(([u, t, d, i]) => `<a href="${u}"${cur(u)}>${icon(i)}<span><b>${t}</b><small>${d}</small></span></a>`).join('')}</div></div>

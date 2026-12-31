@@ -52,8 +52,15 @@ for (const [name, [src, max]] of Object.entries(SOURCES)) {
   fs.copyFileSync(cached, path.join(DIST, 'img', name + '.webp'));
   const [w, h] = execFileSync('identify', ['-format', '%w %h', cached]).toString().split(' ').map(Number);
   IMG[name] = { w, h };
+  // a 560px copy for phones and small boxes (speed test, 31 Dec 2026); img() offers it when the page says how wide the picture shows
+  if (max === PHOTO && w > 700) {
+    const small = path.join(CACHE, `${name}-${key}-560.webp`);
+    if (!fs.existsSync(small)) execFileSync('convert', [src, '-auto-orient', '-strip', '-resize', '560x560>', '-quality', '72', '-define', 'webp:method=6', small]);
+    fs.copyFileSync(small, path.join(DIST, 'img', name + '-560.webp'));
+    IMG[name].sm = +execFileSync('identify', ['-format', '%w', small]).toString();
+  }
 }
-for (const f of fs.readdirSync(CACHE)) if (!Object.keys(SOURCES).some(n => f.startsWith(n + '-') && f.length === n.length + 18)) fs.rmSync(path.join(CACHE, f));
+for (const f of fs.readdirSync(CACHE)) if (!Object.keys(SOURCES).some(n => f.startsWith(n + '-') && (f.length === n.length + 18 || f.length === n.length + 22))) fs.rmSync(path.join(CACHE, f));
 
 // ---- content
 const FAQ = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'faqs.json'), 'utf8'));

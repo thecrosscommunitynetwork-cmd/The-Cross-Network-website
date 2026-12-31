@@ -37,6 +37,19 @@ const BASE = 'http://localhost:' + srv.address().port;
 // most tests check the drawn map; the street map is the default (30 Dec 2026) and has its own tests below
 const noAsk = async pg => { await pg.addInitScript(() => { try { localStorage.setItem('mm-gpsask', '1'); if (localStorage.getItem('mm-newmap') === null) localStorage.setItem('mm-newmap', '0'); } catch (e) {} }); return pg; };
 const R = []; const log = (id, ok, msg = '') => { R.push(ok); console.log(ok ? 'PASS' : 'FAIL', id, msg); };
+
+// The live worker serves pictures from R2 (31 Dec 2026, Cloudflare's 25 MiB limit): check it asks R2 for the right key,
+// sends the picture's type, still packs pages, and stays well under the limit.
+{ const crypto = await import('node:crypto'), live = (await import('../site/_worker.r2.js')).default, asked = [];
+  const media = { get: async k => { asked.push(k); return { body: 'R2:' + k }; } };
+  const pic = '/img/st/mabscross.jpg', want = 'site-' + crypto.createHash('sha1').update(fs.readFileSync(new URL('../site/dist' + pic, import.meta.url))).digest('hex').slice(0, 20) + '.jpg';
+  const r = await live.fetch(new Request('https://themagpyemap.co.uk' + pic), { ...env, MEDIA: media }), body = await r.text();
+  const page = await live.fetch(new Request('https://themagpyemap.co.uk/stories/'), { ...env, MEDIA: media });
+  const none = await live.fetch(new Request('https://themagpyemap.co.uk/img/st/not-a-picture.jpg'), { ...env, MEDIA: media });
+  const size = fs.statSync(new URL('../site/_worker.r2.js', import.meta.url)).size;
+  log('live-worker-pictures-from-r2', r.status === 200 && r.headers.get('content-type') === 'image/jpeg' && body === 'R2:' + want && asked[0] === want
+    && page.status === 200 && /Heritage stories/.test(await page.text()) && none.status === 404 && size < 24 * 1048576,
+    [r.status, r.headers.get('content-type'), body.slice(0, 40), page.status, none.status, (size / 1048576).toFixed(1) + ' MiB'].join(' ')); }
 const b = await chromium.launch();
 const p = await noAsk(await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage());
 const errs = []; p.on('pageerror', e => errs.push(e.message));
