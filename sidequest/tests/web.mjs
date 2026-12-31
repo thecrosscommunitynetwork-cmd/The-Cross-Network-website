@@ -113,7 +113,8 @@ try {
   log('guest-archives-heritage-grey', await p.evaluate(() => ['archives'].every(v => document.querySelector('#pubTabs a[href="#' + v + '"]').classList.contains('lk')) && ['heritage'].every(v => document.querySelector('#v-more .menu a[href="#' + v + '"]').classList.contains('lk'))));
   log('guest-no-report-button', !(await p.isVisible('#probBtn')));
   const lyrT = await p.evaluate(() => { drawChips(); return [...document.querySelectorAll('#lyrPanel section')].map(x => x.textContent).join(' | '); });
-  log('guest-layers-locked', /Members only.*Memorials/.test(lyrT) && /Members only.*Suggested by locals/.test(lyrT) && /Members only.*Parks/.test(lyrT) && !/Free for everyone[^|]*(Memorials|Suggested by locals|Parks)/.test(lyrT), lyrT.slice(0, 400));
+  // Steve's split (31 Dec 2026): memorials and parks free for everyone; heritage and locals' tips for free members (sign in)
+  log('guest-layers-locked', /Free members[^|]*Suggested by locals/.test(lyrT) && /Free members[^|]*Heritage/.test(lyrT) && /Free for everyone[^|]*Memorials/.test(lyrT) && /Free for everyone[^|]*Parks/.test(lyrT) && !/Free for everyone[^|]*(Suggested by locals|Heritage)/.test(lyrT) && /Paid members/.test(lyrT), lyrT.slice(0, 600));
   log('guest-collections-locked', await p.evaluate(() => { setCol('fh'); return localStorage.getItem('mm-col') !== 'fh' && location.hash.endsWith('#me'); }));
   await p.goto(BASE + '/#map'); await wait(800);
   log('guest-local-map-only', await p.evaluate(() => { setView('nw'); return localStorage.getItem('mm-view') !== 'nw'; }));
@@ -171,7 +172,8 @@ try {
     if (await p.isVisible('#hSee') && (await p.getAttribute('#hSee', 'aria-expanded')) !== 'true') { await p.click('#hSee'); await wait(500); }
     log('heritage-cards-with-websites', (await p.$$('#hProt article.story.prot svg')).length >= 3 && !!(await p.$('#hProt a[href="https://lancashireminingmuseum.org/"]')));
     if (process.env.SHOT_DIR) { await (await p.$('#hProt')).scrollIntoViewIfNeeded(); await p.screenshot({ path: process.env.SHOT_DIR + '/heritage-phone.png' }); }
-    { const t = await p.textContent('#hProt'); log('heritage-protected-list-for-members', t.includes('Mesnes Park') && /Members can see \d+ more/.test(t) && !t.includes("Mab's Cross"), t.slice(0, 300)); } }
+    { const t = await p.textContent('#hProt'); // heritage is free for signed-in members (Steve's split, 31 Dec 2026); only paid layers stay hidden
+      log('heritage-protected-list-for-members', t.includes('Mesnes Park') && t.includes("Mab's Cross") && !t.includes('Members can see'), t.slice(0, 300)); } }
   await p.goto(BASE + '/#me'); await wait(800);
   // sign out
   await p.click('[data-wsignout]'); await p.waitForLoadState('load'); await wait(800);
@@ -835,8 +837,10 @@ try {
     { const H = { 'content-type': 'application/json', 'x-magpye': '1' }, post = (u, d) => g.evaluate(([u, d, H]) => fetch(u, { method: 'POST', headers: H, body: JSON.stringify(d) }).then(r => r.status), [u, d, H]);
       await post('/api/auth/start', { email: 'gps@example.org' }); await post('/api/auth/verify', { email: 'gps@example.org', code: mail.at(-1).subject.slice(0, 6) });
       await g.reload(); await g.waitForTimeout(2000); }
-    { const m = await noAsk(await g.context().newPage()); await m.goto(BASE + '/#at-pier'); await m.waitForTimeout(2000);
-      log('members-place-link-opens', !(await m.$('#welcome')) && (await m.textContent('#peek')).includes('Wigan Pier')); await m.close(); await g.evaluate(() => localStorage.removeItem('mm-gpsask')); await g.reload(); await g.waitForTimeout(2000); }
+    { const m = await noAsk(await g.context().newPage()); await m.goto(BASE + '/#at-trencherfield'); await m.waitForTimeout(2000);
+      log('members-place-link-opens', !(await m.$('#welcome')) && (await m.textContent('#peek')).includes('Trencherfield Mill'));
+      await m.goto(BASE + '/#at-pier'); await m.waitForTimeout(2000);
+      log('paid-place-link-asks-to-join', ((await m.textContent('#sheet').catch(() => '')) || '').includes('Paid members only'), ((await m.textContent('#sheet').catch(() => '')) || '').slice(0, 120)); await m.close(); await g.evaluate(() => localStorage.removeItem('mm-gpsask')); await g.reload(); await g.waitForTimeout(2000); }
     const card = await g.$('#gpsAsk'), hasAllow = !!(await g.$('#gpsYes'));
     if (card) { await g.click('#gpsPin'); await g.waitForTimeout(400); }
     const placing = await g.evaluate(() => document.getElementById('status').textContent);
