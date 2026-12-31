@@ -188,8 +188,9 @@ try {
   log('whatson-select', (await p.textContent('#evAreaName')) === 'Chester');
   await p.selectOption('#evArea', 'wigan'); await wait(1200);
   log('calendar-today', (await p.textContent('#calDayH')).startsWith('Today') && (await p.$$('.calG .cd')).length >= 28);
-  { const t = await p.textContent('.calQ button:nth-child(2)'); const badge = await p.evaluate(() => { const d = new Date(Date.now() + 864e5), iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); const c = document.querySelector('.calG [data-cday="' + iso + '"] i'); return c ? c.textContent : ''; });
-    log('calendar-counts-library-events', t === 'Tomorrow' && badge === '2', badge); }
+  { const t = await p.textContent('.calQ button:nth-child(2)'); const badge = await p.evaluate(() => { const d = new Date(Date.now() + 864e5), iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); const c = document.querySelector('.calG [data-cday="' + iso + '"] i'); if (!c && d.getMonth() !== new Date().getMonth() && !document.querySelector('.calG [data-cday="' + iso + '"]')) return 'next month'; return c ? c.textContent : ''; });
+    // on the last day of a month, tomorrow is on next month's page, so only the "Tomorrow" button can be checked
+    log('calendar-counts-library-events', t === 'Tomorrow' && (badge === '2' || badge === 'next month'), badge); }
   await p.click('.calQ button:nth-child(2)'); await wait(300);
   log('calendar-picks-tomorrow', (await p.textContent('#calDayH')).startsWith('Tomorrow') && (await p.textContent('#calDayN')).includes('2 events'));
   log('library-events', (await p.textContent('#evLib')).includes('Rhyme Time') && (await p.textContent('#evLib')).includes('Lego Club'), (await p.textContent('#evLib')).slice(0, 200));

@@ -782,6 +782,26 @@ STORE['pown/visitor1']={list:[{id:'canal',t:Date.now()}]};await as(false,'visito
  await go('passes');await p.waitForTimeout(300);log('pass-finished-badge',(await p.textContent('#passList')).includes('Finished'),'');
  await go('me');await p.waitForTimeout(300);log('pass-badge-on-profile',(await p.textContent('#v-me')).includes('Canal and Mills Quest'),'');
  await go('passes');await p.screenshot({path:D+'/50-passes.png'});}
+// My places (Steve, 30 Dec 2026): any signed-in member saves places, a photo taken at a place marks it visited, and both lists show on the profile
+await as(false,'visitor4');await go('map');await p.waitForTimeout(300);await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(250);
+{const t=await p.textContent('#sheet [data-xpw="pier"]').catch(()=>'');log('save-button-for-every-member',t.includes('Save this place')&&!(await p.$('#sheet [data-xpd]')),t);
+ await p.click('#sheet [data-xpw="pier"]');await p.waitForTimeout(300);const t2=await p.textContent('#sheet [data-xpw="pier"]');
+ log('save-place-stored',(STORE['xp/visitor4']?.want||[]).includes('pier')&&t2.includes('Saved to my places'),JSON.stringify(STORE['xp/visitor4']?.want)+' '+t2);await p.keyboard.press('Escape');}
+await p.context().setGeolocation({latitude:53.5423,longitude:-2.6386});/* Bridge Warehouse, as in map.html */await go('map');await p.waitForTimeout(900);
+await p.evaluate(()=>openForm('bridgewh'));await p.waitForTimeout(250);await p.selectOption('#fKind','spotted');await p.selectOption('#fPlace','bridgewh').catch(()=>{});
+await p.setInputFiles('#fPhoto',__dirname+'/photo2.jpg');await p.waitForTimeout(700);await p.fill('#fTitle','Bridgewater today');await p.fill('#fStory','Easy to see from the towpath.');await p.fill('#fName','Vic');await p.fill('#fEmail','vic@example.org');await p.check('#c1');await p.check('#c2');await p.click('#fGo');await p.waitForTimeout(700);
+log('photo-form-about-and-trespass',(await p.textContent('#fStoryT'))==='About this place (optional)'&&(await p.isVisible('#fTrespass'))&&(await p.textContent('#fTrespass')).includes('don\'t condone trespassing'),await p.textContent('#fStoryT'));
+{const m=await msg();log('photo-at-place-marks-visited',!!STORE['xp/visitor4']?.been?.bridgewh&&/as visited/.test(m),m.slice(0,120));await p.click('#dX');await p.waitForTimeout(200);}
+await go('me');await p.waitForTimeout(400);
+{const pierName='Wigan Pier',bwName='Bridge Warehouse';let t=await p.textContent('#myPlaces');
+ const vis=await p.isVisible('#myPlaces');log('my-places-saved-list',vis&&t.includes('Saved (1)')&&t.includes(pierName)&&/Visited \(\d+\)/.test(t),'visible '+vis+' '+t.replace(/^.*?trespassing[^.]*\./,'').slice(0,220));
+ await p.click('#myPlaces [data-mpt="been"]');await p.waitForTimeout(200);t=await p.textContent('#myPlaces');
+ log('my-places-visited-list',t.includes(bwName)&&t.includes('your photo'),t.slice(0,160));
+ await p.click('#myPlaces [data-mpgo="bridgewh"]');await p.waitForTimeout(500);const pk=(await p.isVisible('#peek'))?await p.textContent('#peek'):'',sh=(await p.isVisible('#sheet'))?await p.textContent('#sheet'):'';log('my-places-opens-place',sh.includes(bwName)&&(await p.evaluate(()=>location.hash))==='#map',(pk+sh).slice(0,80));await p.keyboard.press('Escape');}
+// signed-out visitors are asked to join instead
+await as(false,'guest9');await go('map');await p.waitForTimeout(300);await p.evaluate(()=>showPlace('pier'));await p.waitForTimeout(250);
+{const b=await p.$('#sheet [data-xpw="pier"]');if(b)await b.click();await p.waitForTimeout(300);const h=await p.evaluate(()=>location.hash);log('save-asks-guest-to-join',(!b||h==='#gate')&&!STORE['xp/guest9'],(b?'button shown, ':'no button, ')+h);await p.keyboard.press('Escape').catch(()=>{});}
+await as(false,'visitor1');
 await p.context().setGeolocation({latitude:53.5417,longitude:-2.6375});
 // pie shops: their own map layer, and paid listings show as "Stop nearby" on place pages
 STORE['biz/bpie1']={name:'Test Pies',type:'pies',desc:'Meat and potato, fresh every morning.',paidUntil:'2099-01-01',hidden:false,lat:53.5428,lng:-2.6420,t:1};

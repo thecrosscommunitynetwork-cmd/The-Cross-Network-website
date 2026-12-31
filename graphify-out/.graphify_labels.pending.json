@@ -7,7 +7,7 @@
   "5": "limit",
   "6": "dob.mjs",
   "7": "socStep",
-  "8": "secSweep",
+  "8": "anHit",
   "9": "subbrit.mjs",
   "10": "socialBack",
   "11": "socStep",
@@ -17,9 +17,10 @@
   "15": "Daily discoveries (Steve, 23 Dec 2026)",
   "16": "whoAmI",
   "17": "payJob",
-  "18": "socialSweep",
+  "18": "Security review of new changes, 31 December 2026",
   "19": "widgetToday",
   "20": "geoLookup",
+  "21": "payBiz",
   "30": "flow.js",
   "48": "2026-12-30-diff.md"
 }
