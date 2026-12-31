@@ -98,6 +98,11 @@ log('no requests to other sites', !outside.size, [...outside].slice(0, 5).join('
   await pg.screenshot({ path: path.join(DIST, '..', 'check-app.png') });
   await pg.goto(BASE + '/#more'); await pg.waitForTimeout(300);
   log('app links to the guide', !!(await pg.$('#v-more a[href="/places/"]')));
+  // terms of use at the end of the privacy policy, and a contact link in the footers (Steve, 31 Dec 2026)
+  log('app More page has contact and terms links', !!(await pg.$('#v-more .mfoot a[href="#contact"]')) && !!(await pg.$('#v-more .mfoot a[href="#privacy"]')));
+  { const pv = fs.readFileSync(path.join(DIST, 'privacy', 'index.html'), 'utf8');
+    log('privacy page has the terms of use', pv.includes('Terms of Service, Copyright, Intellectual Property &amp; Data Usage') && (pv.match(/<h3/g) || []).length >= 16 && pv.includes('Effective date: 31 December 2026') && pv.includes('Defence of Britain Archive'));
+    log('site footer links to contact and terms', pv.includes('<a href="/#contact">Contact us</a>') && pv.includes('<a href="/privacy/">Privacy and terms</a>')); }
   log('app has no script errors', !errs.length, errs.join(' | ').slice(0, 300));
 }
 await br.close(); srv.close();

@@ -65,6 +65,7 @@ const ld = o => '<script type="application/ld+json">' + JSON.stringify(o).replac
 const md = t => mdRaw(t).replace(/\{email\}|\[add email address\]/g, `<a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>`).replace(/\{contact\}/g, '<a href="/#contact">send us a message</a>');
 const mdRaw = t => String(t || '').split(/\n{2,}/).map(b => {
   b = b.trim(); if (!b) return '';
+  if (b.startsWith('### ')) return '<h3>' + esc(b.slice(4)) + '</h3>';
   if (b.startsWith('## ')) return '<h2>' + esc(b.slice(3)) + '</h2>';
   if (/^- /m.test(b)) return '<ul>' + b.split('\n').map(l => '<li>' + esc(l.replace(/^- /, '')) + '</li>').join('') + '</ul>';
   return '<p>' + esc(b).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>') + '</p>';
@@ -219,7 +220,7 @@ ${body}
 </main>${wide ? `<script>${LISTEN_JS}</script>` : ''}
 <section class="nlbox" aria-labelledby="nlh"><h2 id="nlh">📬 Get the best finds by email</h2><p>Hidden places, dark tales and local legends, straight to your inbox.</p><form method="post" action="/api/list/join"><label>Your email<input type="email" name="email" required maxlength="200" autocomplete="email"></label><label>First name (optional)<input name="first" maxlength="60" autocomplete="given-name"></label><div class="ticks"><label><input type="checkbox" name="lists" value="mm" checked> 🗺️ New places and stories from The Magpye Map</label><label><input type="checkbox" name="lists" value="tc"> ✚ Community news and offers from The Cross Network</label></div><input type="hidden" name="src" value="web-page"><input name="web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button>📬 Sign me up</button><p class="small">Free. No more than one email a week. We send a link to confirm, and every email has a one-tap way to stop. We never share or sell your email. <a href="/privacy/">Privacy</a></p></form></section>
 <aside class="tcbox" aria-label="From the makers of the map"><p><b>Made in Wigan by ${ORG}.</b> We also build websites, print clothing and film from the air, and profits go back into projects like this map.</p><p><a href="https://thecrossnetwork.co.uk/get-started?s=magpye-page">Get a free quote</a></p></aside>
-<footer><p><a href="/">Open the map</a><a href="/places/">Places</a><a href="/stories/">Heritage stories</a><a href="/articles/">From the archives</a><a href="/collections/">Collections</a><a href="/guides/">Guides</a><a href="/link-to-us/">Add the map to your site</a><a href="/sources/">Sources</a><a href="/services/">Services</a><a href="/faq/">Questions</a><a href="/privacy/">Privacy</a></p><p class="note">📱 iPhone and Android apps coming soon. <a href="/#more">Add the map to your home screen today</a>.</p><p class="note">© ${new Date().getFullYear()} The Cross Community Network CIC · Company No. 16834292 · <a href="mailto:info@thecrossnetwork.co.uk">info@thecrossnetwork.co.uk</a></p>
+<footer><p><a href="/">Open the map</a><a href="/places/">Places</a><a href="/stories/">Heritage stories</a><a href="/articles/">From the archives</a><a href="/collections/">Collections</a><a href="/guides/">Guides</a><a href="/link-to-us/">Add the map to your site</a><a href="/sources/">Sources</a><a href="/services/">Services</a><a href="/faq/">Questions</a><a href="/#contact">Contact us</a><a href="/privacy/">Privacy and terms</a></p><p class="note">📱 iPhone and Android apps coming soon. <a href="/#more">Add the map to your home screen today</a>.</p><p class="note">© ${new Date().getFullYear()} The Cross Community Network CIC · Company No. 16834292 · <a href="mailto:info@thecrossnetwork.co.uk">info@thecrossnetwork.co.uk</a></p>
 <p>${NAME} is made by ${ORG}. <a href="/#contact">Message us</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p></footer>
 </body>
 </html>
@@ -623,8 +624,8 @@ put('services/index.html', page({
 
 // 5. privacy and about
 put('privacy/index.html', page({
-  title: `Privacy policy | ${NAME}`, url: '/privacy/', desc: `How ${ORG} collects, uses and protects your information on ${NAME}.`,
-  crumbs: [['Privacy', '/privacy/']], body: `<h1>Privacy policy</h1>${md(DEF.privacy)}`,
+  title: `Privacy policy and terms of use | ${NAME}`, url: '/privacy/', desc: `How ${ORG} collects, uses and protects your information on ${NAME}, and our terms of use.`,
+  crumbs: [['Privacy and terms', '/privacy/']], body: `<h1>Privacy policy and terms of use</h1>${md(DEF.privacy)}`,
 }));
 put('about/index.html', page({
   title: `About the free Wigan heritage map | ${NAME}`, url: '/about/', desc: `${NAME} is made by ${ORG} to turn Wigan’s overlooked places into destinations.`,

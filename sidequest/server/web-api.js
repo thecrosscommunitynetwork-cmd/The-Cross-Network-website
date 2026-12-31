@@ -1646,6 +1646,21 @@ async function reelsList(env) {
     .map(r => ({ y: r.y, t: str(r.t || '', 120), b: r.b === 'tccn' ? 'tccn' : 'magpye', c: str(r.ch || '', 40), w: +r.at || 0 }));
   return json({ ok: true, list }, 200, { 'cache-control': 'public, max-age=300' });
 }
+// Reels pictures (Steve, 31 Dec 2026): each posted video's YouTube picture, fetched here so a visitor's browser
+// doesn't contact YouTube until they press play (as the privacy policy says). Only our own posted videos.
+const THUMB_MAX = 2e6;
+async function reelThumb(env, id) {
+  const none = () => json({ ok: false, error: 'No picture for that video.' }, 404);
+  if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return none();
+  const row = await env.DB.prepare("SELECT 1 ok FROM docs WHERE coll='spost' AND del=0 AND json_extract(data,'$.res.yt.id')=?1 AND json_extract(data,'$.res.yt.st')='done' LIMIT 1").bind(id).first();
+  if (!row) return none();
+  const r = await fetch('https://i.ytimg.com/vi/' + id + '/hqdefault.jpg', { cf: { cacheTtl: 86400, cacheEverything: true } }).catch(() => null);
+  const type = (r && r.headers.get('content-type') || '').split(';')[0].trim();
+  if (!r || !r.ok || !/^image\/(jpeg|webp|png)$/.test(type) || +(r.headers.get('content-length') || 0) > THUMB_MAX) return none();
+  const buf = await r.arrayBuffer();
+  if (buf.byteLength > THUMB_MAX) return none();
+  return new Response(buf, { headers: { 'content-type': type, 'cache-control': 'public, max-age=86400', 'x-content-type-options': 'nosniff' } });
+}
 // Live cameras layer (Steve, 25 Dec 2026): public YouTube live webcams, checked by marketing/cams.mjs and saved in cams/list (staff-only, so it never goes out in the public sync).
 // paying members only (Steve, 25 Dec 2026: every map layer is for paid members)
 async function camsList(env, me) {
@@ -3009,6 +3024,7 @@ async function route(req, env, url, p, method, net, ctx) {
     if (method === 'GET' && p === '/api/geocode') return geocode(req, env, url, ctx);
     if (method === 'GET' && p === '/api/discoveries') return discList(env);
     if (method === 'GET' && p === '/api/reels') return reelsList(env);
+    if (method === 'GET' && p.startsWith('/api/reels/thumb/')) return reelThumb(env, p.slice(17));
     if (method === 'GET' && p === '/api/cams') return camsList(env, me);
     if (method === 'GET' && p === '/api/discoveries/one') return discOne(env, me, url);
     if (method === 'GET' && p === '/api/discoveries/review') return discReview(env, me, url);

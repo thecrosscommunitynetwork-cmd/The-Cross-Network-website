@@ -65,6 +65,7 @@ try {
     const g = await noAsk(await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage());
     await g.route('**/api/discoveries', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, rows: [['tb1', 'Test Barrow', 53.54, -2.63, 'ancient', 'barrow']] }) }));
     await g.route('**/api/cams', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, list: [{ y: 'CCCCCCCCCCC', n: 'Wigan Pier test cam', a: 'Wigan', ch: 'Test Channel', lat: 53.5418, lng: -2.6378 }] }) }));
+    await g.route('**/api/reels/thumb/*', r => r.fulfill({ contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64') }));
     await g.route('**/api/reels', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, list: [{ y: 'AAAAAAAAAAA', t: 'The Liver Birds', b: 'magpye', c: 'OMG Exploring', w: Date.now() }, { y: 'BBBBBBBBBBB', t: 'One network', b: 'tccn', c: '', w: 0 }] }) }));
     const yt = []; g.on('request', q => { if (/youtube/.test(q.url())) yt.push(q.url()); });
     await g.goto(BASE + '/'); await g.waitForTimeout(800);
@@ -79,6 +80,10 @@ try {
     log('reels-tab-tucks-and-slides', tuck && slid.out && slid.hash !== '#reels' && slid.right > 100 && back && opened, JSON.stringify([tuck, slid, back, opened]));
 
     const cards = await g.$$eval('#reelsBox .reelc', x => x.length), before = yt.length;
+    await g.waitForTimeout(400);
+    const thumbs = await g.$$eval('#reelsBox .reelc img.rthumb', x => x.map(i => i.getAttribute('src') + ':' + (i.complete && i.naturalWidth > 0)));
+    const twoUp = await g.$$eval('#reelsBox .reelc', x => x.length > 1 && Math.abs(x[0].getBoundingClientRect().top - x[1].getBoundingClientRect().top) < 2);
+    log('reels-small-cards-with-pictures', thumbs[0] === '/api/reels/thumb/AAAAAAAAAAA:true' && twoUp, JSON.stringify([thumbs, twoUp]));
     await g.evaluate(() => document.querySelector('#reelsBox .reelc .reelplay').click()); await g.waitForTimeout(300);
     const src = await g.evaluate(() => (document.querySelector('#reelsBox iframe') || {}).src || '');
     await g.evaluate(() => { location.hash = 'map'; }); await g.waitForTimeout(300);

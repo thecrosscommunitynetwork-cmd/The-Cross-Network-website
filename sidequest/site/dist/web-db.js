@@ -79,7 +79,7 @@
     '<label>6-digit code<input id="wCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" value="' + esc(p && p.code || '') + '"></label>' +
     '<div class="row"><button class="btn" id="wVerify">Sign in</button><button class="btn ghost" type="button" id="wBack">Use a different email</button></div></div>' +
     '<span class="msg" id="wMsg" role="alert"></span>' + (social() ? '<p class="note socor">or</p><div class="socbs">' + social() + '</div>' : '') +
-    '<p class="note">By signing in you agree to our <a href="#privacy">privacy policy</a>. The Magpye Map is a brand of The Cross Community Network CIC.</p></form>'; };
+    '<p class="note">By signing in you agree to our <a href="#privacy">terms of use</a> and <a href="#privacy">privacy policy</a>. The Magpye Map is a brand of The Cross Community Network CIC.</p></form>'; };
   const say = (t, ok) => { const m = document.getElementById('wMsg'); if (m) { m.textContent = t; m.className = 'msg ' + (ok ? 'ok' : 'bad'); } };
   const show = step => { document.getElementById('wStep1').classList.toggle('hide', step !== 1); document.getElementById('wStep2').classList.toggle('hide', step !== 2); };
   document.addEventListener('submit', async e => {

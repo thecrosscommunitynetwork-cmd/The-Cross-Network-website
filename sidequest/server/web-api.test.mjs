@@ -2281,6 +2281,22 @@ test('reels: anyone can list videos that went out to YouTube, newest first, and 
   assert.equal(r.j.list[1].b, 'magpye');
   assert.ok(!JSON.stringify(r.j).includes('secret caption') && !JSON.stringify(r.j).includes('/api/file/'), 'captions and files stay private');
 });
+test('reels: each posted video has its picture, fetched by our server, and nothing else is fetched', async () => {
+  const { env, call } = setup();
+  const add = (id, d) => env.DB.prepare('INSERT INTO docs(path,coll,data,t,del,by_user) VALUES (?1,?2,?3,?4,0,?5)').bind('spost/' + id, 'spost', JSON.stringify(d), Date.now(), 'weekly-posts').run();
+  await add('a1', { kind: 'reel', title: 'Story', res: { yt: { st: 'done', id: 'AAAAAAAAAAA', at: 1000 } } });
+  await add('a2', { kind: 'reel', title: 'Failed', res: { yt: { st: 'failed', id: 'CCCCCCCCCCC', at: 3000 } } });
+  const asked = [];
+  globalThis.fetch = async u => { asked.push(String(u)); return new Response(new Uint8Array(JPG), { status: 200, headers: { 'content-type': 'image/jpeg' } }); };
+  const ok = await call('GET', '/api/reels/thumb/AAAAAAAAAAA');
+  assert.equal(ok.status, 200);
+  assert.equal(ok.r.headers.get('content-type'), 'image/jpeg');
+  assert.deepEqual(asked, ['https://i.ytimg.com/vi/AAAAAAAAAAA/hqdefault.jpg']);
+  for (const id of ['CCCCCCCCCCC', 'ZZZZZZZZZZZ', 'x%22%3E%3Cscript%3E', '..%2F..%2Fetc']) assert.equal((await call('GET', '/api/reels/thumb/' + id)).status, 404, id);
+  assert.equal(asked.length, 1, 'only our own posted videos are fetched');
+  globalThis.fetch = async () => new Response('<html>', { status: 200, headers: { 'content-type': 'text/html' } });
+  assert.equal((await call('GET', '/api/reels/thumb/AAAAAAAAAAA')).status, 404, 'only pictures are passed on');
+});
 
 // ---------- Google and Facebook sign-in ----------
 const gTok = o => 'x.' + Buffer.from(JSON.stringify({ aud: 'gid', iss: 'https://accounts.google.com', exp: Date.now() / 1000 + 600, email_verified: true, ...o })).toString('base64url') + '.x';

@@ -576,7 +576,7 @@ await p.reload();await p.waitForTimeout(400);
 await go('heritage');await p.waitForTimeout(300);log('guest-gate-join',(await p.textContent('#gateBox')).includes('Join free')&&!!(await p.$('#regForm')),'');
 await p.screenshot({path:D+'/47-join-free.png'});
 await p.fill('#rgN','Alex');await p.click('#rgGo');await p.waitForTimeout(150);log('join-needs-surname',/surname/.test(await p.textContent('#rgMsg')),await p.textContent('#rgMsg'));
-await p.fill('#rgS','Smith');await p.fill('#rgE','alex@example.org');await p.fill('#rgD','2015-03-01');await p.check('#rgAge16');await p.check('#rgOk');await p.click('#rgGo');await p.waitForTimeout(200);
+await p.fill('#rgS','Smith');await p.fill('#rgE','alex@example.org');await p.fill('#rgD','2015-03-01');await p.check('#rgAge16');log('signup-agrees-to-terms',(await p.textContent('label:has(#rgOk)')).includes('terms of use'),'');await p.check('#rgOk');await p.click('#rgGo');await p.waitForTimeout(200);
 log('join-under-16-refused',/16 or over/.test(await p.textContent('#rgMsg'))&&!STORE['mem/guest1'],await p.textContent('#rgMsg'));
 await p.fill('#rgD','1990-06-15');await p.uncheck('#rgAge16');await p.click('#rgGo');await p.waitForTimeout(200);
 log('join-needs-16-tick',/confirm/i.test(await p.textContent('#rgMsg')),await p.textContent('#rgMsg'));
