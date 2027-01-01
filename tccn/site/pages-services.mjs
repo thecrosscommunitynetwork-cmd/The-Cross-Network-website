@@ -118,6 +118,12 @@ const MEDIA_VIDEOS = [
     date: '2026-12-21', dur: 'PT12M50S', place: 'Pretoria Pit, Westhoughton',
     about: 'A tribute film by The Cross Community Network CIC to the 344 men and boys who died in the Pretoria Pit explosion near Westhoughton on 21 December 1910.',
     tags: ['Pretoria Pit', 'Pretoria Pit disaster', '1910', 'Westhoughton', 'Wigan', 'mining heritage', 'Lancashire history'] },
+  // Added by Steve, 1 Jan 2027: second in "Films we've made", same size as the one above. Facts from the film's own YouTube page.
+  { fb: '', yt: '7aO6xffnEEo', ytImg: 'maxresdefault', w: 1920, h: 1080, title: 'Devil’s Tunnel, Lower Ince: from neglected subway to community mural', len: '7 min 2',
+    note: 'Carina Kenyon talks to Stella Blackledge of Ataraxia for All CIC about how the community cleaned up Devil’s Tunnel and filled it with murals.',
+    date: '2026-12-31', dur: 'PT7M2S', place: 'Devil’s Tunnel, Lower Ince, Wigan',
+    about: 'Devil’s Tunnel in Lower Ince, Wigan was dark and neglected until the local community cleaned it up and filled it with colourful murals. Carina Kenyon from The Cross Community Network CIC talks to Stella Blackledge from Ataraxia for All CIC about the tunnel’s history, local memories, the artists involved and the hope for lighting. Filmed by The Cross Community Network CIC.',
+    tags: ['Devil’s Tunnel', 'Lower Ince', 'Wigan', 'community mural', 'street art', 'Ataraxia for All', 'Westwood', 'Wigan history'] },
   { hidden: true, fb: '4144769732486466', yt: '', w: 1080, h: 1920, title: 'Devil’s Tunnel, Lower Ince: community in action', len: '1 min 51',
     note: 'A community clean-up day at Devil’s Tunnel, Lower Ince.',
     date: '2026-11-29', dur: 'PT1M51S', place: 'Devil’s Tunnel, Lower Ince, Wigan',
@@ -128,7 +134,7 @@ const MEDIA_VIDEOS = [
 const SITE_URL = 'https://thecrossnetwork.co.uk';
 const fbUrl = v => 'https://www.facebook.com/reel/' + v.fb + '/';
 const videoLd = v => ({ '@context': 'https://schema.org', '@type': 'VideoObject', name: v.title, description: v.about || v.note,
-  thumbnailUrl: [v.thumb ? SITE_URL + '/img/' + v.thumb + '.webp' : v.yt ? 'https://i.ytimg.com/vi/' + v.yt + '/hqdefault.jpg' : SITE_URL + '/img/hero.webp'], uploadDate: v.date + 'T12:00:00+00:00', duration: v.dur,
+  thumbnailUrl: [v.thumb ? SITE_URL + '/img/' + v.thumb + '.webp' : v.yt ? 'https://i.ytimg.com/vi/' + v.yt + '/' + (v.ytImg || 'hqdefault') + '.jpg' : SITE_URL + '/img/hero.webp'], uploadDate: v.date + 'T12:00:00+00:00', duration: v.dur,
   ...(v.yt ? { embedUrl: 'https://www.youtube-nocookie.com/embed/' + v.yt } : {}),
   url: SITE_URL + '/media#video-' + (v.yt || v.fb), inLanguage: 'en-GB', keywords: (v.tags || []).join(', '),
   contentLocation: v.place ? { '@type': 'Place', name: v.place } : undefined,
@@ -137,7 +143,7 @@ const VRATIO = { '824x720': 'r-824-720', '1080x1920': 'r-9-16', '1920x1080': 'r-
 const fbVideo = v => {
   const cls = 'fbv-box ' + (VRATIO[v.w + 'x' + v.h] || 'r-16-9'), inner = `<span class="fbv-icon" aria-hidden="true">▶</span><span class="fbv-t">${v.title}</span>`;
   const play = v.yt
-    ? `<button type="button" class="fbv-play has-thumb" data-ytv="${v.yt}" aria-label="Play video: ${v.title}">${v.thumb ? img(v.thumb, '', { cls: 'fbv-thumb' }) : `<img class="fbv-thumb" src="https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">`}<span class="fbv-icon" aria-hidden="true">▶</span></button>`
+    ? `<button type="button" class="fbv-play has-thumb" data-ytv="${v.yt}" aria-label="Play video: ${v.title}">${v.thumb ? img(v.thumb, '', { cls: 'fbv-thumb' }) : `<img class="fbv-thumb" src="https://i.ytimg.com/vi/${v.yt}/${v.ytImg || 'hqdefault'}.jpg" alt="" loading="lazy" width="${v.ytImg === 'maxresdefault' ? 1280 : 480}" height="${v.ytImg === 'maxresdefault' ? 720 : 360}">`}<span class="fbv-icon" aria-hidden="true">▶</span></button>`
     : `<a class="fbv-play" href="${fbUrl(v)}" target="_blank" rel="noopener" aria-label="Watch on Facebook: ${v.title}">${inner}<span class="fbv-n">${v.len} · Opens on Facebook</span></a>`;
   return `<figure class="fbv${v.h > v.w ? ' fbv-tall' : ''}" id="video-${v.yt || v.fb}"><div class="${cls}">${play}</div>
 <figcaption>${v.yt ? `To watch on YouTube, <a href="https://www.youtube.com/watch?v=${v.yt}" rel="noopener" target="_blank" aria-label="Watch ${v.title} on YouTube">press here</a>` : `To watch on Facebook, <a href="${fbUrl(v)}" rel="noopener" target="_blank" aria-label="Watch ${v.title} on Facebook">press here</a>`}</figcaption></figure>`;

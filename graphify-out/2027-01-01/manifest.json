@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1798797968.517506,
-    "seen": 1798799835.0380487,
-    "ast_hash": "64da2b9505a2feea78d24c42736a3f43",
+    "mtime": 1798804011.7241287,
+    "seen": 1798806553.6150742,
+    "ast_hash": "b4a48bd908169d8a90bc63d02ce94fc4",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -1188,15 +1188,15 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1798797203.2906816,
-    "seen": 1798797281.2887151,
-    "ast_hash": "46b1a992052b447c9db950a449b911de",
+    "mtime": 1798803975.8632045,
+    "seen": 1798806553.6135182,
+    "ast_hash": "e137c99392d8e83f6690b39d64ca8962",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1798797203.2918944,
-    "seen": 1798797281.2887201,
-    "ast_hash": "777d1d858d003f358c1b4e5e05062903",
+    "mtime": 1798804040.8059125,
+    "seen": 1798806553.6135206,
+    "ast_hash": "9b039142888140b79aad32696c8453e9",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
@@ -1206,9 +1206,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1798798589.8487065,
-    "seen": 1798799835.0369198,
-    "ast_hash": "48fa7ed880229bb77961a32498f4f70a",
+    "mtime": 1798804726.1276054,
+    "seen": 1798806553.6137984,
+    "ast_hash": "94b8b65685b4ef300493f7aca45d3f9b",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -1626,9 +1626,9 @@
     "semantic_hash": ""
   },
   "tccn/site/app.js": {
-    "mtime": 1798797176.9976199,
-    "seen": 1798797281.2893164,
-    "ast_hash": "065d45f6063325485dee8ec8c4f9dc4c",
+    "mtime": 1798803913.0837662,
+    "seen": 1798806553.6140485,
+    "ast_hash": "c1bd2190fb52612d3425d0d65ab78304",
     "semantic_hash": ""
   },
   "tccn/site/build.mjs": {
@@ -1638,9 +1638,9 @@
     "semantic_hash": ""
   },
   "tccn/site/check.mjs": {
-    "mtime": 1798797176.997971,
-    "seen": 1798797281.289336,
-    "ast_hash": "5ea8df91f7f031929865e91df746f380",
+    "mtime": 1798804062.6099744,
+    "seen": 1798806553.6140668,
+    "ast_hash": "37d7381429fc44bdd00832f12fab09cd",
     "semantic_hash": ""
   },
   "tccn/site/deploy.mjs": {
@@ -1650,9 +1650,9 @@
     "semantic_hash": ""
   },
   "tccn/site/lib.mjs": {
-    "mtime": 1798797176.998398,
-    "seen": 1798797281.2893553,
-    "ast_hash": "44a005f0548a8d52829ac33f64a6bc4b",
+    "mtime": 1798803913.0831769,
+    "seen": 1798806553.6140847,
+    "ast_hash": "f2d3425d7de75df09b860d524d63ab8e",
     "semantic_hash": ""
   },
   "tccn/site/pages-main.mjs": {
@@ -1674,9 +1674,9 @@
     "semantic_hash": ""
   },
   "tccn/site/style.css": {
-    "mtime": 1798797176.9873552,
-    "seen": 1798797281.2895353,
-    "ast_hash": "14550805c29115f86ea0b74de1e9ed55",
+    "mtime": 1798804273.0765715,
+    "seen": 1798806553.6142926,
+    "ast_hash": "16171b69e94df399a82e312cda731f4b",
     "semantic_hash": ""
   },
   "tccn/README.md": {
@@ -1728,9 +1728,9 @@
     "semantic_hash": ""
   },
   "tccn/content/legal/privacy.html": {
-    "mtime": 1798795473.923818,
-    "seen": 1798795674.8978572,
-    "ast_hash": "3d7f387ee762411ff3edcea180805218",
+    "mtime": 1798804024.3711753,
+    "seen": 1798806553.6165984,
+    "ast_hash": "234f35d1047f150b58708ad84cb5df72",
     "semantic_hash": ""
   },
   "tccn/assets/ccn-logo.webp": {
@@ -3564,9 +3564,9 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1798798289.934666,
-    "seen": 1798799835.0374484,
-    "ast_hash": "e216db0f53a00fb13de020c8beeb10c5",
+    "mtime": 1798806549.2841887,
+    "seen": 1798806553.6143277,
+    "ast_hash": "c5ea7316bbdfb64fd45758c8480d9d15",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
@@ -6600,15 +6600,15 @@
     "semantic_hash": ""
   },
   "sidequest/site/chat/chat.css": {
-    "mtime": 1798795415.2145712,
-    "seen": 1798795674.894621,
-    "ast_hash": "99f85d3d9fcb5ba18f167c6caf569c7a",
+    "mtime": 1798804721.1022186,
+    "seen": 1798806553.6135583,
+    "ast_hash": "003d46ef4f8e0184cd155fc486cce7c0",
     "semantic_hash": ""
   },
   "sidequest/site/chat/chat.js": {
-    "mtime": 1798795361.874568,
-    "seen": 1798795674.8946226,
-    "ast_hash": "91e3237a29897278586b4b5f7d5ce59f",
+    "mtime": 1798804716.4163902,
+    "seen": 1798806553.6135595,
+    "ast_hash": "ae9d5c94915089499a8ea106778d339b",
     "semantic_hash": ""
   },
   "founder/top-questions.md": {

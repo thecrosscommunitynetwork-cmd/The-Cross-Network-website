@@ -919,6 +919,10 @@ try {
     const wide = await c.evaluate(() => document.querySelector('.aichat-box').getBoundingClientRect().width);
     log('chat-box-answers-from-our-pages', fab && /I’m an AI, not a person/.test(note) && badge === 'AI' && ans.includes('Yes, the map is free for everyone.') && /\/faq\/ Questions and answers/.test(more) && wide >= 380,
       JSON.stringify([fab, note.slice(0, 40), badge, ans.slice(-80), more, wide]));
+    // after the first answer: the services stay as a row of chips, and the question stays in view above the answer (1 Jan 2027)
+    const after = await c.evaluate(() => { const l = document.querySelector('.aichat-log'), u = [...l.querySelectorAll('.aichat-u')].at(-1), lr = l.getBoundingClientRect(), ur = u.getBoundingClientRect(), m = document.querySelector('.aichat-more');
+      return { chips: [...m.querySelectorAll('.aichat-chip')].map(x => x.textContent.trim()), shown: !m.hidden && m.getBoundingClientRect().height > 30, qInView: ur.top >= lr.top - 1 && ur.top < lr.bottom }; });
+    log('chat-keeps-services-after-answer', after.shown && after.chips.length === 6 && after.chips.includes('Ghost stories') && after.qInView, JSON.stringify(after));
     log('chat-shows-what-we-offer', tiles.length === 6 && tiles.includes('Ghost stories') && tiles.includes('List a business') && /microphone=\(self\)/.test(hdr), JSON.stringify([tiles, hdr]));
     delete env.AI;
     await c.fill('.aichat-in', 'Can I hire the map for a school trip?'); await c.click('.aichat-send'); await c.waitForTimeout(1200);
@@ -964,6 +968,8 @@ try {
     // once Talk is picked, the AI notice folds to one line and the microphone panel shrinks, so the conversation has room (Steve, 1 Jan 2027)
     const fold = await t.evaluate(() => { const n = document.querySelector('.aichat-note'), m = document.querySelector('.aichat-bigmic'), l = document.querySelector('.aichat-log');
       return { open: n.open, noteH: n.getBoundingClientRect().height, micH: m.getBoundingClientRect().height, logH: l.getBoundingClientRect().height, still: /I’m an AI, not a person/.test(n.textContent) }; });
+    const talkChips = await t.evaluate(() => { const m = document.querySelector('.aichat-more'); return !m || m.hidden; });
+    log('chat-talk-mode-hides-service-chips', talkChips, String(talkChips));
     log('chat-notice-folds-and-talk-panel-shrinks', fold.open === false && fold.noteH < 44 && fold.micH <= 64 && fold.logH > 120 && fold.still, JSON.stringify(fold));
     log('chat-talk-mode-listens-and-reads-aloud', talkBtn && panel && !typing && asked.includes('Is the map free?') && said.includes('Yes, the map is free for everyone.') && terr.length === 0,
       JSON.stringify([talkBtn, panel, typing, asked.slice(0, 80), said, terr.slice(0, 2)]));

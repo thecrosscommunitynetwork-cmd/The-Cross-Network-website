@@ -63,7 +63,9 @@
   fabTxt.append(el('b', 'aichat-fab-t', 'Ask us'), tease);
   fab.append(avatar(), fabTxt, el('span', 'aichat-ping'));
   let ti = 0, teaseTimer = null;
-  if (FAB && !CALM) teaseTimer = setInterval(() => { ti += 1; tease.textContent = T.teasers[ti]; if (ti >= T.teasers.length - 1) clearInterval(teaseTimer); }, 3500);
+  const quiet = () => { if (teaseTimer) clearInterval(teaseTimer); teaseTimer = setTimeout(() => fab.classList.add('aichat-quiet'), 3500); };
+  if (FAB && !CALM) teaseTimer = setInterval(() => { ti += 1; tease.textContent = T.teasers[ti]; if (ti >= T.teasers.length - 1) quiet(); }, 3500);
+  else if (FAB) teaseTimer = setTimeout(() => fab.classList.add('aichat-quiet'), 8000);
 
   // ---- the box
   const box = el('div', 'aichat-box'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', T.title); box.hidden = true;
@@ -91,6 +93,9 @@
   const tiles = el('div', 'aichat-tiles');
   T.tiles.forEach(([ic, label, q], i) => { const b = btn('aichat-tile aichat-t' + i, label + ': ' + q, ic, label, 26); b.dataset.q = q; b.addEventListener('click', () => ask(q)); tiles.append(b); });
   welcome.append(hello, tiles, el('p', 'aichat-small', 'Tap one, or ask your own question below.'));
+  // once they've asked something, the services stay one tap away as a row of small chips (Steve: "show people what we offer")
+  const more = el('div', 'aichat-more'); more.hidden = true; more.setAttribute('role', 'group'); more.setAttribute('aria-label', 'Ask about something else');
+  T.tiles.forEach(([ic, label, q], i) => { const b = btn('aichat-chip aichat-t' + i, label + ': ' + q, ic, label, 16); b.addEventListener('click', () => ask(q)); more.append(b); });
   // typing row
   const form = el('form', 'aichat-form'), input = el('textarea', 'aichat-in');
   input.rows = 1; input.maxLength = MAX; input.placeholder = 'Type your question…'; input.setAttribute('aria-label', 'Your question');
@@ -101,24 +106,24 @@
   const talk = el('div', 'aichat-talk'); talk.hidden = true;
   const bigMic = btn('aichat-bigmic', 'Tap and speak', 'mic', '', 40), talkSay = el('p', 'aichat-talk-txt', 'Tap the microphone and ask your question.'), heard = el('p', 'aichat-heard');
   talkSay.setAttribute('role', 'status'); heard.setAttribute('aria-live', 'polite');
-  const talkWords = el('div', 'aichat-talk-w');
-  talk.append(bigMic, talkWords); talkWords.append(talkSay, heard, el('p', 'aichat-small aichat-talk-fine', TTS ? 'Your browser turns your voice into text. Replies are read out by your device’s computer voice, not a real person.' : 'Your browser turns your voice into text.'));
+  const talkWords = el('div', 'aichat-talk-w'), bars = el('span', 'aichat-bars'); bars.setAttribute('aria-hidden', 'true'); for (let i = 0; i < 5; i++) bars.append(el('i'));
+  talk.append(bigMic, talkWords, bars); talkWords.append(talkSay, heard, el('p', 'aichat-small aichat-talk-fine', TTS ? 'Your browser turns your voice into text. Replies are read out by your device’s computer voice, not a real person.' : 'Your browser turns your voice into text.'));
   const cbBtn = btn('aichat-cb', '', 'phone', 'Ask for a call back', 18);
   const cb = buildCallBack();
-  box.append(head, modes, note, log, welcome, form, talk, cbBtn, cb);
+  box.append(head, modes, note, log, welcome, more, form, talk, cbBtn, cb);
   root.append(box); if (FAB) root.append(fab);
 
   // ---- reading replies aloud (the device's computer voice)
   let mode = 'chat', speaking = null;
   const voice = () => { const v = TTS ? speechSynthesis.getVoices() : []; return v.find(x => /en-GB/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null; };
   const sayIdle = b => { if (!b) return; b.innerHTML = svg('speaker', 18); b.classList.remove('on'); b.setAttribute('aria-label', 'Listen (computer voice)'); };
-  function hush() { if (TTS) speechSynthesis.cancel(); const b = speaking; speaking = null; if (b && b !== true) sayIdle(b); }
+  function hush() { if (TTS) speechSynthesis.cancel(); const b = speaking; speaking = null; root.classList.remove('speaking'); if (b && b !== true) sayIdle(b); }
   function sayAloud(text, b) {
     if (!TTS) return;
     const same = speaking && speaking === b; hush(); if (same) return;
     const u = new SpeechSynthesisUtterance(String(text).slice(0, 900)); u.lang = 'en-GB'; const v = voice(); if (v) u.voice = v;
-    u.onend = u.onerror = () => { if (speaking === (b || true)) { speaking = null; sayIdle(b); } };
-    speaking = b || true;
+    u.onend = u.onerror = () => { if (speaking === (b || true)) { speaking = null; sayIdle(b); root.classList.remove('speaking'); } };
+    speaking = b || true; root.classList.add('speaking');
     if (b) { b.innerHTML = svg('stop', 18); b.classList.add('on'); b.setAttribute('aria-label', 'Stop reading'); }
     speechSynthesis.speak(u);
   }
@@ -144,7 +149,9 @@
     log.replaceChildren(...msgs.map(bubble));
     welcome.hidden = msgs.length > 0 || !cb.hidden;
     log.hidden = msgs.length === 0 || !cb.hidden;
-    log.scrollTop = log.scrollHeight;
+    more.hidden = msgs.length === 0 || !cb.hidden || mode === 'talk';
+    const ms = log.querySelectorAll('.aichat-m'), last = ms[ms.length - 1], q = ms[ms.length - 2];
+    log.scrollTop = last && last.classList.contains('aichat-a') && q ? q.offsetTop - 12 : log.scrollHeight;
   }
   let busy = false;
   async function ask(q) {
@@ -190,6 +197,7 @@
     mode = SR && m === 'talk' ? 'talk' : 'chat';
     for (const b of [mChat, mTalk]) b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false');
     form.hidden = mode === 'talk' || !cb.hidden; talk.hidden = mode !== 'talk' || !cb.hidden;
+    more.hidden = msgs.length === 0 || !cb.hidden || mode === 'talk';
     if (mode !== 'talk' && listening && rec) rec.stop();
     (mode === 'talk' ? bigMic : input).focus();
   }
@@ -231,10 +239,10 @@
     return f;
   }
   function showChat() { cb.hidden = true; note.hidden = false; cbBtn.hidden = false; modes.hidden = !SR; draw(); setMode(mode); }
-  function openCallBack() { open(); if (listening && rec) rec.stop(); hush(); [note, log, welcome, form, talk, cbBtn, modes].forEach(x => (x.hidden = true)); cb.hidden = false; const last = [...msgs].reverse().find(m => m.r === 'u'); cb.prefill(last ? last.t : ''); cb.querySelector('input').focus(); }
+  function openCallBack() { open(); if (listening && rec) rec.stop(); hush(); [note, log, welcome, more, form, talk, cbBtn, modes].forEach(x => (x.hidden = true)); cb.hidden = false; const last = [...msgs].reverse().find(m => m.r === 'u'); cb.prefill(last ? last.t : ''); cb.querySelector('input').focus(); }
   cbBtn.addEventListener('click', openCallBack);
 
-  function open() { if (!box.hidden) return; box.hidden = false; root.classList.add('on'); fab.setAttribute('aria-expanded', 'true'); if (teaseTimer) clearInterval(teaseTimer); draw(); if (cb.hidden) setMode(mode); }
+  function open() { if (!box.hidden) return; box.hidden = false; root.classList.add('on'); fab.setAttribute('aria-expanded', 'true'); if (teaseTimer) { clearInterval(teaseTimer); clearTimeout(teaseTimer); } fab.classList.add('aichat-quiet'); draw(); if (cb.hidden) setMode(mode); }
   function shut() { box.hidden = true; root.classList.remove('on'); fab.setAttribute('aria-expanded', 'false'); if (listening && rec) rec.stop(); hush(); if (FAB) fab.focus(); }
   fab.addEventListener('click', () => (box.hidden ? open() : shut()));
   close.addEventListener('click', shut);

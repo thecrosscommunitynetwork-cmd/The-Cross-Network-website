@@ -37,6 +37,9 @@ const rt = await (await get('/roots')).text();
 ok(rt.includes('The Cross family') && rt.includes('Furness Abbey') && rt.includes('10th century') && rt.includes('Find a Grave') && rt.includes('FamilySearch'), 'Roots page tells the family history story');
 ok(rt.includes('isn’t affiliated'), 'Roots page says TCCN is independent of Ancestry and FamilySearch');
 ok((await (await get('/')).text()).includes('href="/roots#surname"'), 'home page links to Roots surname certificates');
+{ const md = await (await get('/media')).text(), ids = [...md.matchAll(/<figure class="fbv[^"]*" id="video-([^"]+)"><div class="([^"]+)"/g)];
+  ok(ids.length >= 2 && ids[0][1] === 'HuDkEFwo0aY' && ids[1][1] === '7aO6xffnEEo' && ids[0][2] === ids[1][2] && md.includes('i.ytimg.com/vi/7aO6xffnEEo/maxresdefault.jpg') && md.includes('Devil’s Tunnel, Lower Ince'),
+    'Media page: Devil’s Tunnel film is second in Films we’ve made, the same size as Pretoria Pit, with its own cover picture'); }
 ok(rt.includes('From £29.99') && rt.includes('"@type":"Service"') && rt.includes('"price":"29.99"'), 'Roots page shows the surname certificate price, marked up for search engines');
 
 // ---- worker behaviour
