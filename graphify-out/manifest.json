@@ -6581,6 +6581,18 @@
     "ast_hash": "3ca45997d5919215ac94275417cc0b61",
     "semantic_hash": ""
   },
+  "sidequest/marketing/omg-daily/2027-01-03/picks.json": {
+    "mtime": 1798790633.9859838,
+    "seen": 1798791050.6827886,
+    "ast_hash": "3b59056b0f52873a3d3ee7908c514405",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/omg-daily/2027-01-03/stories.json": {
+    "mtime": 1798789735.775932,
+    "seen": 1798791050.682791,
+    "ast_hash": "fc11e9557ef36ee992c95e6065958704",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
     "mtime": 1798206398.0311382,
     "seen": 1798214950.6605506,
