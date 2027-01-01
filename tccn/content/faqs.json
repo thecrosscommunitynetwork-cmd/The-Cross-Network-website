@@ -23,6 +23,10 @@
   {
    "q": "Are you a charity?",
    "a": "TCCN is a Community Interest Company (CIC) — a not-for-profit social enterprise. Prices are commercial, but profits fund workshops, equipment and heritage projects for people in Wigan, including SEND young people and carers."
+  },
+  {
+   "q": "What's the difference between screen printing, DTG and DTF?",
+   "a": "Screen printing pushes ink through a screen, one colour at a time. It gives bold, long-lasting colour and is usually the best value for bigger runs of the same design, but each colour needs setting up, so there is often a minimum order. DTG (direct-to-garment) prints full colour straight onto the fabric, much like an inkjet printer, with no set-up, so it suits one-offs and small orders and works best on cotton. DTF (direct-to-film) prints the design onto a film that is then heat-pressed on. It handles full colour, works on many fabrics including polyester, and suits small runs. Tell us your design, the garment and how many you need, and we'll recommend the best option."
   }
  ],
  "drone-services": [
@@ -93,6 +97,10 @@
   {
    "q": "Do you support VCFSE groups outside Wigan?",
    "a": "Yes — we work with VCFSE groups across Greater Manchester (GM), Lancashire, Merseyside and the wider North West of England."
+  },
+  {
+   "q": "What is a Community Interest Company (CIC)?",
+   "a": "A CIC is a limited company set up to benefit a community rather than private shareholders. To become one, a company has to pass a 'community interest test', and an 'asset lock' keeps its money and property working for the community. Every CIC sends in a yearly community interest report, and CICs are overseen by the CIC Regulator. A CIC isn't a charity and pays the same taxes as other companies. The Cross Community Network became a CIC on 4 November 2025. Source: GOV.UK guidance on community interest companies."
   }
  ],
  "web-design": [
@@ -119,6 +127,14 @@
   {
    "q": "Do you offer discounted rates for charities?",
    "a": "We offer fair community pricing for VCFSE groups, charities and CICs in the Wigan borough where budgets are tight. Tell us your situation and we'll be straight with you."
+  },
+  {
+   "q": "How many pages does my website need?",
+   "a": "Usually fewer than you think. One clear page can work well for a simple local service, if it says what you do, where you work, how to get a quote and how to contact you. Many clubs and small firms add a few more, such as About, Services, Events, Gallery and Contact. We'll help you plan only the pages you need, and your written quote lists exactly which pages are included."
+  },
+  {
+   "q": "What does a business website have to show by law in the UK?",
+   "a": "If you're a limited company (a CIC is one), GOV.UK says your website must show your company's registered name, its company number, its registered office address, where it's registered (England and Wales, Scotland or Northern Ireland) and that it's a limited company. If you name any directors, you must name them all. If you collect personal details, for example through a contact form, you'll also need a privacy notice, and clear information about any cookies. This is general guidance, not legal advice. We can help you add these details when we build your site. Source: GOV.UK, 'Running a limited company: signs, stationery and promotional material'."
   }
  ]
 }

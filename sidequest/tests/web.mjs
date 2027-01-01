@@ -417,7 +417,17 @@ try {
         const csv = fs.readFileSync(await dl.path(), 'utf8');
         log('sales-tracker-csv', csv.includes('Test Bakery Wigan') && csv.includes('LinkedIn') && csv.includes('Sale won'), csv.slice(0, 200));
         const anon = await (await fetch(BASE + '/api/sync?since=0')).json().catch(() => ({}));
-        log('sales-tracker-staff-only', !(anon.docs || []).some(d => String(d.p).startsWith('deal/'))); }
+        log('sales-tracker-staff-only', !(anon.docs || []).some(d => String(d.p).startsWith('deal/')));
+        // ready-made outreach messages (1 Jan 2027): "To contact" with the message, copy, their Facebook page, Mark as sent
+        await a.evaluate(() => fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p: 'deal/dtodo1', d: { biz: 'Test Social Club', svc: 'Website', src: 'Facebook', st: 'todo', how: 'Facebook message', fb: 'https://www.facebook.com/testsocialclub', msg: 'Hi, I\u2019m Steve from The Cross Community Network.', t: Date.now() } }) }));
+        await a.goto(BASE + '/#admin'); await a.reload(); await a.waitForTimeout(1500); await a.click('#v-admin a.inlink'); await a.waitForTimeout(1500);
+        await a.click('#dlBox [data-dlf=todo]'); await a.waitForTimeout(300);
+        const t3 = await a.textContent('#dlBox'), fbLink = await a.getAttribute('#dlBox .dlmsg a[href*="facebook.com"]', 'href').catch(() => ''), copy = await a.getAttribute('#dlBox .dlmsg [data-copytext]', 'data-copytext').catch(() => '');
+        const ap = await a.textContent('#apprvList').catch(() => '');
+        await a.click('#dlBox [data-dlsent=dtodo1]'); await a.waitForTimeout(700);
+        const sent = await a.evaluate(async () => { const j = await (await fetch('/api/sync?since=0', { headers: { 'x-magpye': '1' } })).json(); const r = (j.docs || []).find(x => x.p === 'deal/dtodo1'); return r && r.d; });
+        log('sales-tracker-ready-messages', /1\s*Messages ready to send/.test(t3) && t3.includes('Test Social Club') && fbLink === 'https://www.facebook.com/testsocialclub' && copy.includes('The Cross Community Network')
+          && /Messages ready to send/.test(ap) && !!sent && sent.st === 'contacted' && !!sent.sentOn && sent.next > sent.sentOn, JSON.stringify([t3.slice(0, 120), fbLink, copy.slice(0, 30), sent && sent.st, sent && sent.next])); }
       const nd = await a.textContent('#ndList');
       log('suggestion-in-admin', nd.includes('youth club') && nd.includes('Ince') && nd.includes('sam@example.org'), nd.slice(0, 160));
       await a.click('#ndList [data-st="read"]'); await a.waitForTimeout(600);

@@ -39,12 +39,15 @@
   "37": "The Magpye Map: design drift report (31 Dec 2026)",
   "38": "Drift report: TCCN website, iPhone app and \"The sites\" (31 Dec 2026)",
   "39": "sidequest/site/check.mjs",
-  "40": "secCount",
-  "41": "remindSweep",
+  "40": "socialSweep",
+  "41": "deals.mjs",
   "42": "owners",
-  "43": "geoLookup",
-  "44": "stripeSigOk",
-  "45": "widgetToday",
+  "43": "Board review: TCCN and The Magpye Map (1 Jan 2027)",
+  "44": "Board brief: TCCN and The Magpye Map, January 2027",
+  "45": "Monopoly lens",
   "46": "app.js",
-  "48": "2026-12-30-diff.md"
+  "47": "Offers lens",
+  "48": "2026-12-30-diff.md",
+  "49": "Product lens",
+  "50": "idea.md"
 }

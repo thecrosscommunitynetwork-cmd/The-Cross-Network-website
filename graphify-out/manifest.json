@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1798797177.010676,
-    "seen": 1798797281.290324,
-    "ast_hash": "7e9e19ad5cce56f1132c5c0d657e7125",
+    "mtime": 1798797968.517506,
+    "seen": 1798799835.0380487,
+    "ast_hash": "64da2b9505a2feea78d24c42736a3f43",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "sidequest/site/build.mjs": {
-    "mtime": 1798795289.6732857,
-    "seen": 1798795674.8946164,
-    "ast_hash": "32a8cb98e82f1147f2be7a1562911320",
+    "mtime": 1798798244.8787394,
+    "seen": 1798799835.0366645,
+    "ast_hash": "e790adb24c619091bd946de45a5bc376",
     "semantic_hash": ""
   },
   "sidequest/site/check.mjs": {
@@ -1206,9 +1206,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1798797177.0014505,
-    "seen": 1798797281.289047,
-    "ast_hash": "27e5dca012415725609e0d1a9548a528",
+    "mtime": 1798798589.8487065,
+    "seen": 1798799835.0369198,
+    "ast_hash": "48fa7ed880229bb77961a32498f4f70a",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -1620,9 +1620,9 @@
     "semantic_hash": ""
   },
   "tccn/content/faqs.json": {
-    "mtime": 1797841917.0132225,
-    "seen": 1798205692.2300615,
-    "ast_hash": "b6ac13c5f5ba197343383945a09fd6cf",
+    "mtime": 1798798237.3456028,
+    "seen": 1798799835.0371277,
+    "ast_hash": "543b3b294db305b7c07b3031b8a948d4",
     "semantic_hash": ""
   },
   "tccn/site/app.js": {
@@ -3564,9 +3564,9 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1798766346.4159358,
-    "seen": 1798768050.3590598,
-    "ast_hash": "b93998bb7f788c3d16046f035ea8d04a",
+    "mtime": 1798798289.934666,
+    "seen": 1798799835.0374484,
+    "ast_hash": "e216db0f53a00fb13de020c8beeb10c5",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
@@ -6252,9 +6252,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/deals.mjs": {
-    "mtime": 1798392866.296357,
-    "seen": 1798394331.8991032,
-    "ast_hash": "8d76e4a1727c05edfef093a4db3da704",
+    "mtime": 1798798032.0137422,
+    "seen": 1798799835.0339875,
+    "ast_hash": "117543ece4b22523d7810957277f4c89",
     "semantic_hash": ""
   },
   "sidequest/marketing/linkedin-carousels/website-signs.html": {
@@ -6615,6 +6615,42 @@
     "mtime": 1798795644.5530014,
     "seen": 1798795674.8956027,
     "ast_hash": "72c16af7034f0c334459cde3dd3d6433",
+    "semantic_hash": ""
+  },
+  "founder/board.md": {
+    "mtime": 1798797901.290719,
+    "seen": 1798799835.0375495,
+    "ast_hash": "4cff0f0fc7fcadd018178a4792200f1b",
+    "semantic_hash": ""
+  },
+  "founder/board/brief.md": {
+    "mtime": 1798797760.4769216,
+    "seen": 1798799835.037551,
+    "ast_hash": "a54852bf6c87b00ac1dea9a2f1fc1557",
+    "semantic_hash": ""
+  },
+  "founder/board/monopoly.md": {
+    "mtime": 1798797843.5507154,
+    "seen": 1798799835.0375524,
+    "ast_hash": "e6bf58ef3e3c80c67bc709fedc879f18",
+    "semantic_hash": ""
+  },
+  "founder/board/offers.md": {
+    "mtime": 1798797858.7347164,
+    "seen": 1798799835.037554,
+    "ast_hash": "5c59528658079d437899d31f2527dc08",
+    "semantic_hash": ""
+  },
+  "founder/board/product.md": {
+    "mtime": 1798797845.166935,
+    "seen": 1798799835.0375555,
+    "ast_hash": "b0b262372f47546373380812c1a5bcd5",
+    "semantic_hash": ""
+  },
+  "founder/idea.md": {
+    "mtime": 1798797760.4756207,
+    "seen": 1798799835.0375562,
+    "ast_hash": "b2986d4b2868869e69b64fe2e33db95c",
     "semantic_hash": ""
   },
   "package-lock.json": {

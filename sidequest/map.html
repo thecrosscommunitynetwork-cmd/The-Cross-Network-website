@@ -584,6 +584,7 @@ body.adm{--sh-card:light-dark(#ffffff,#0f1214);--sh-border:light-dark(#e4e4e7,#2
 :where(body.adm) .secjump a:hover{background:var(--sh-muted)}
 /* wide screens: the admin top bar turns pale in dark mode, so its tab words go dark there (they were pale on pale) */
 @media(min-width:1180px){body.adm nav.tabs a{color:light-dark(#c9d0ce,#3b4346)}body.adm nav.tabs a[aria-current=page]{background:light-dark(rgba(255,255,255,.14),rgba(0,0,0,.08));color:light-dark(#fff,#14181a)}}
+.dlmsg{margin:8px 0;padding:8px 10px;border:1px dashed var(--line,#d9d2c5);border-radius:10px;background:#fffaf0}.dlmsg summary{cursor:pointer}.dlmsgt{white-space:pre-wrap;margin:8px 0;font-size:15px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -4156,6 +4157,7 @@ function renderApprv(){const L=$('apprvList');if(!L)return;discWaitLoad();
     ['📣','Social posts to check','r',cmdTry(()=>{const now=Date.now();return Object.values(spost).filter(p=>p.week&&!p.ok&&!p.flag&&!socBusy(p)&&+p.when>now-12*3600e3).length},0),'#admin','Social posts'],
     ['⚠️','Posts that failed to go out','r',cmdTry(()=>Object.values(spost).filter(socFailed).length,0),'#admin','#socFailBox'],
     ['📞','Sales follow-ups due','a',cmdTry(()=>dlDue().length,0),'#insights','#dlBox'],
+    ['📨','Messages ready to send (prospects)','a',cmdTry(()=>Object.values(deals).filter(x=>x&&x.st==='todo').length,0),'#insights','#dlBox'],
     ['🧭','New places to check (discoveries)','a',discWaitN,'#review','Discoveries waiting'],
     ['📜','Archive stories to check','a',cmdTry(()=>Object.keys(arcq).length,0),'#review','Stories waiting for checking'],
     ['🗳️','Posts and photos sent in by members','a',cmdTry(()=>allSubs.filter(x=>!reviews[x.k]).length,0),'#review','Waiting for review'],
@@ -5364,7 +5366,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-ldst
  if(b.dataset.ldst){const x=tleads[b.dataset.ldst];if(!x)return;try{const d=Object.assign({},x,{status:b.dataset.st});delete d.id;await db.doc('tlead/'+x.id).set(d);tleads[x.id]=Object.assign({},x,{status:b.dataset.st});renderLeads()}catch(err){toast('Couldn’t save: '+(err.message||'error'))}}
  else{const x=tleads[b.dataset.lddel];if(x&&confirm('Delete this enquiry? This can’t be undone.'))try{await db.doc('tlead/'+x.id).delete();delete tleads[x.id];renderLeads()}catch(err){toast('Couldn’t delete: '+(err.message||'error'))}}});
 // Prospects and sales tracker (Steve, 27 Dec 2026): every business contacted, quote sent, follow-up and sale, so we can see which marketing works. Staff only (deal/<id>).
-const DL_ST=[['contacted','📞 Contacted'],['quoted','📝 Quote sent'],['followup','🔁 Following up'],['won','✅ Sale won'],['lost','✖ Not this time']],DL_N=Object.fromEntries(DL_ST);
+const DL_ST=[['todo','📨 To contact'],['contacted','📞 Contacted'],['quoted','📝 Quote sent'],['followup','🔁 Following up'],['won','✅ Sale won'],['lost','✖ Not this time']],DL_N=Object.fromEntries(DL_ST);
 const DL_SRC=['Website enquiry','LinkedIn','Facebook','Instagram','TikTok','YouTube','The Magpye Map','Outreach email','Phone call','Flyer or business card','Word of mouth','Event or in person','Other'];
 const DL_SVC=['Website','Social media automation','Drone','Photos and video','Logo and branding','Flyers and business cards','Clothing and print','Magpye Map','Community work','Other'];
 const DL_LD={websites:'Website',drone:'Drone',media:'Photos and video',apparel:'Clothing and print',map:'Magpye Map',community:'Community work',roots:'Community work',other:'Other'};
@@ -5372,9 +5374,9 @@ let deals={},dlEdit='',dlF='open';
 const dlToday=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),dlPlus=n=>new Date(Date.now()+n*864e5-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const dlGbp=v=>'£'+(+v||0).toLocaleString('en-GB',{maximumFractionDigits:0}),dlVal=x=>+x.won||+x.quote||0,dlOpen=x=>x.st!=='won'&&x.st!=='lost';
 const dlDue=()=>Object.values(deals).filter(x=>dlOpen(x)&&x.next&&x.next<=dlToday());
-const dlQuoted=x=>x.st!=='contacted'||+x.quote>0||(x.log||[]).some(l=>l.st==='quoted');
+const dlQuoted=x=>(x.st!=='contacted'&&x.st!=='todo')||+x.quote>0||(x.log||[]).some(l=>l.st==='quoted');
 function dlStats(L){const won=L.filter(x=>x.st==='won'),lost=L.filter(x=>x.st==='lost'),q=L.filter(dlQuoted);
- return {n:L.length,q:q.length,won:won.length,lost:lost.length,gbp:won.reduce((a,x)=>a+dlVal(x),0),pipe:L.filter(x=>dlOpen(x)&&+x.quote>0).reduce((a,x)=>a+(+x.quote||0),0),rate:won.length+lost.length?Math.round(100*won.length/(won.length+lost.length)):null}}
+ return {n:L.filter(x=>x.st!=='todo').length,q:q.length,won:won.length,lost:lost.length,gbp:won.reduce((a,x)=>a+dlVal(x),0),pipe:L.filter(x=>dlOpen(x)&&+x.quote>0).reduce((a,x)=>a+(+x.quote||0),0),rate:won.length+lost.length?Math.round(100*won.length/(won.length+lost.length)):null}}
 function renderDeals(){const b=$('dlBox');if(!b)return;const L=Object.values(deals),S=dlStats(L),mo=dlToday().slice(0,7),moW=L.filter(x=>x.st==='won'&&String(x.wonOn||'').startsWith(mo)).reduce((a,x)=>a+dlVal(x),0),due=dlDue(),ed=dlEdit&&deals[dlEdit]||{};
  const tile=(i,n,l,c)=>'<div class="dlt '+c+'"><span aria-hidden="true">'+i+'</span><b>'+n+'</b><small>'+esc(l)+'</small></div>';
  const bySrc={};L.forEach(x=>{const k=x.src||'Not recorded';(bySrc[k]=bySrc[k]||[]).push(x)});
@@ -5382,7 +5384,7 @@ function renderDeals(){const b=$('dlBox');if(!b)return;const L=Object.values(dea
  const sel=(k,l,opts,cur,lab)=>'<label>'+esc(l)+'<select name="'+k+'">'+(lab?'<option value="">'+esc(lab)+'</option>':'')+opts.map(o=>{const [v,t]=Array.isArray(o)?o:[o,o];return '<option value="'+esc(v)+'"'+(cur===v?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select></label>';
  const inp=(k,l,t,extra)=>'<label>'+esc(l)+'<input name="'+k+'" value="'+esc(ed[k]??(k==='next'&&!dlEdit?dlPlus(3):''))+'"'+(t?' type="'+t+'"':'')+(extra||'')+'></label>';
  const list=L.filter(x=>dlF==='all'?true:dlF==='open'?dlOpen(x):dlF==='due'?dlOpen(x)&&x.next&&x.next<=dlToday():x.st===dlF).sort((a,c)=>dlOpen(a)&&dlOpen(c)?String(a.next||'9999').localeCompare(String(c.next||'9999')):(c.u||c.t||0)-(a.u||a.t||0));
- b.innerHTML='<div class="dlts">'+tile('📞',S.n,'Businesses contacted','gl-blue')+tile('📝',S.q,'Quotes sent','gl-purple')+tile('🔁',L.filter(x=>x.st==='followup').length,'Following up','gl-amber')+tile('✅',S.won,'Sales won','gl-green')+tile('💷',dlGbp(S.gbp),'Sales so far','gl-teal')+tile('📅',dlGbp(moW),'Sales this month','gl-teal')+tile('⏳',dlGbp(S.pipe),'Quotes waiting','gl-slate')+tile('🎯',S.rate===null?'–':S.rate+'%','Win rate (won ÷ decided)','gl-blue')+'</div>'
+ b.innerHTML='<div class="dlts">'+tile('📨',L.filter(x=>x.st==='todo').length,'Messages ready to send','gl-amber')+tile('📞',S.n,'Businesses contacted','gl-blue')+tile('📝',S.q,'Quotes sent','gl-purple')+tile('🔁',L.filter(x=>x.st==='followup').length,'Following up','gl-amber')+tile('✅',S.won,'Sales won','gl-green')+tile('💷',dlGbp(S.gbp),'Sales so far','gl-teal')+tile('📅',dlGbp(moW),'Sales this month','gl-teal')+tile('⏳',dlGbp(S.pipe),'Quotes waiting','gl-slate')+tile('🎯',S.rate===null?'–':S.rate+'%','Win rate (won ÷ decided)','gl-blue')+'</div>'
   +(due.length?'<div class="card dldue"><h3>⏰ Follow-ups due ('+due.length+')</h3><p class="note">Contact these today, then move them on or set a new follow-up date.</p>'+due.sort((a,c)=>a.next.localeCompare(c.next)).map(x=>'<p><b>'+esc(x.biz)+'</b> · '+esc(DL_N[x.st]||'')+' · due '+esc(ukDate(x.next))+' <button class="btn sm ghost" type="button" data-dlsnooze="'+esc(x.id)+'">Done, follow up again in 3 days</button></p>').join('')+'</div>':'')
   +'<details id="dlAdd"'+(dlEdit?' open':'')+' style="margin:10px 0"><summary class="btn sm">'+(dlEdit?'✏️ Edit '+esc(ed.biz||'business'):'+ Add a business')+'</summary><form class="f" id="dlForm" style="margin-top:10px">'
   +inp('biz','Business name','',' required maxlength="120"')+inp('who','Contact name','',' maxlength="80"')+inp('email','Email','email',' maxlength="200"')+inp('phone','Phone','tel',' maxlength="40"')
@@ -5395,6 +5397,12 @@ function renderDeals(){const b=$('dlBox');if(!b)return;const L=Object.values(dea
    +'<p class="note">'+[x.svc,x.src&&'came from '+x.src,+x.quote?'quote '+dlGbp(x.quote):'',x.st==='won'?'sale '+dlGbp(dlVal(x))+(x.wonOn?' on '+ukDate(x.wonOn):''):'',dlOpen(x)&&x.next?(late?'⏰ ':'')+'follow up '+ukDate(x.next):''].filter(Boolean).map(esc).join(' · ')+'</p>'
    +(x.who||x.email||x.phone?'<p class="note">'+[x.who&&esc(x.who),x.email&&'<a href="mailto:'+esc(x.email)+'">'+esc(x.email)+'</a>',x.phone&&'<a href="tel:'+esc(String(x.phone).replace(/[^\d+]/g,''))+'">'+esc(x.phone)+'</a>'].filter(Boolean).join(' · ')+'</p>':'')
    +(x.notes?'<p style="margin:6px 0;white-space:pre-wrap">'+esc(x.notes)+'</p>':'')
+   +(x.msg?'<details class="dlmsg"'+(x.st==='todo'?' open':'')+'><summary><b>✉️ Message to send</b>'+(x.how?' · '+esc(x.how):'')+'</summary><p class="dlmsgt">'+esc(x.msg)+'</p>'
+     +(x.script?'<p class="note"><b>If you phone, say:</b> '+esc(x.script)+'</p>':'')
+     +'<div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" type="button" data-copytext="'+esc(x.msg)+'">📋 Copy message</button>'
+     +(/^https:\/\/(www\.|m\.)?facebook\.com\//.test(x.fb||'')?'<a class="btn sm ghost" href="'+esc(x.fb)+'" target="_blank" rel="noopener">Open their Facebook page</a>':'')
+     +(/^https:\/\//.test(x.web||'')?'<a class="btn sm ghost" href="'+esc(x.web)+'" target="_blank" rel="noopener">Open their website</a>':'')
+     +(x.st==='todo'?'<button class="btn sm" type="button" data-dlsent="'+esc(x.id)+'">✅ Mark as sent</button>':'')+'</div></details>':'')
    +'<div class="row" style="gap:6px;flex-wrap:wrap"><label class="note">Move to <select data-dlmove="'+esc(x.id)+'" aria-label="Move '+esc(x.biz)+' to stage">'+DL_ST.map(([k,t])=>'<option value="'+k+'"'+(x.st===k?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label><button class="btn sm ghost" type="button" data-dled="'+esc(x.id)+'">Edit</button><button class="btn sm ghost" type="button" data-dldel="'+esc(x.id)+'" style="color:var(--bad)">Delete</button></div></div>'}).join(''):'<p class="note">'+(L.length?'Nothing here.':'No businesses yet. Add the first one above, or press “Add to sales tracker” on a website enquiry.')+'</p>')}
 async function dlSave(id,d){const o=Object.assign({},d);delete o.id;o.u=Date.now();await db.doc('deal/'+id).set(o);deals[id]=Object.assign({},o,{id});renderDeals();cmdTry(renderApprv);cmdTry(renderLeads)}
 const dlId=()=>'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -5402,7 +5410,7 @@ function dlMove(x,st){if(!x||x.st===st)return null;const d=Object.assign({},x,{s
  if(st==='won'){d.wonOn=dlToday();if(!(+d.won>0)){const v=prompt('What was the sale worth in £? (leave blank if not known yet)',+d.quote>0?String(d.quote):'');if(v===null)return null;d.won=Math.max(0,Math.min(1e6,Math.round(+String(v).replace(/[£,\s]/g,''))||0))}d.next=''}
  else if(st==='lost')d.next='';else{delete d.wonOn;if(!d.next||d.next<dlToday())d.next=dlPlus(3)}
  return d}
-function dlRows(){return [['Added','Business','Contact','Email','Phone','What they need','Came from','Stage','Quote £','Sale £','Won on','Next follow-up','Notes']].concat(Object.values(deals).sort((a,c)=>(a.t||0)-(c.t||0)).map(x=>[x.t?new Date(x.t).toISOString().slice(0,10):'',x.biz,x.who,x.email,x.phone,x.svc,x.src,(DL_N[x.st]||x.st||'').replace(/^\S+\s/,''),+x.quote||'',x.st==='won'?dlVal(x):'',x.wonOn||'',dlOpen(x)?x.next||'':'',x.notes]))}
+function dlRows(){return [['Added','Business','Contact','Email','Phone','What they need','Came from','Stage','Sent on','Quote £','Sale £','Won on','Next follow-up','Notes']].concat(Object.values(deals).sort((a,c)=>(a.t||0)-(c.t||0)).map(x=>[x.t?new Date(x.t).toISOString().slice(0,10):'',x.biz,x.who,x.email,x.phone,x.svc,x.src,(DL_N[x.st]||x.st||'').replace(/^\S+\s/,''),x.sentOn||'',+x.quote||'',x.st==='won'?dlVal(x):'',x.wonOn||'',dlOpen(x)?x.next||'':'',x.notes]))}
 document.addEventListener('submit',async e=>{if(e.target.id!=='dlForm'||!isAdmin)return;e.preventDefault();const f=e.target,m=$('dlMsg'),g=k=>String(f.elements[k]?.value??'').trim(),old=dlEdit&&deals[dlEdit]||null;
  const d=Object.assign({},old||{},{biz:g('biz').slice(0,120),who:g('who').slice(0,80),email:g('email').slice(0,200),phone:g('phone').slice(0,40),svc:g('svc'),src:g('src'),st:DL_N[g('st')]?g('st'):'contacted',notes:g('notes').slice(0,2000),next:/^\d{4}-\d\d-\d\d$/.test(g('next'))?g('next'):''});
  for(const k of ['quote','won']){const v=g(k);d[k]=v===''?'':Math.max(0,Math.min(1e6,Math.round(+v)||0))}
@@ -5417,6 +5425,7 @@ document.addEventListener('click',async e=>{const t=e.target;if(!isAdmin||!t.clo
  if(b=t.closest('[data-dled]')){dlEdit=b.dataset.dled;renderDeals();$('dlForm')?.scrollIntoView({block:'center',behavior:'smooth'});return}
  if(t.closest('#dlCancel')){dlEdit='';renderDeals();return}
  if(t.closest('#dlCsv')){const q=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s},a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+dlRows().map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}));a.download='prospects-and-sales-'+dlToday()+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return}
+ if(b=t.closest('[data-dlsent]')){const x=deals[b.dataset.dlsent];if(!x)return;try{await dlSave(x.id,Object.assign({},x,{st:'contacted',sentOn:dlToday(),next:dlPlus(10),log:(x.log||[]).concat([{t:Date.now(),st:'contacted',note:'message sent'}]).slice(-50)}));toast('Marked as sent. Follow up (once) on '+ukDate(dlPlus(10)))}catch(err){toast('Couldn’t save: '+(err.message||'error'))}return}
  if(b=t.closest('[data-dlsnooze]')){const x=deals[b.dataset.dlsnooze];if(!x)return;try{await dlSave(x.id,Object.assign({},x,{next:dlPlus(3),log:(x.log||[]).concat([{t:Date.now(),st:x.st,note:'followed up'}]).slice(-50)}));toast('Next follow-up set for '+ukDate(dlPlus(3)))}catch(err){toast('Couldn’t save: '+(err.message||'error'))}return}
  if(b=t.closest('[data-dldel]')){const x=deals[b.dataset.dldel];if(x&&confirm('Delete '+x.biz+' from the sales tracker? This can’t be undone.'))try{await db.doc('deal/'+x.id).delete();delete deals[x.id];renderDeals();cmdTry(renderApprv);cmdTry(renderLeads)}catch(err){toast('Couldn’t delete: '+(err.message||'error'))}return}
  if(b=t.closest('[data-ld2dl]')){const l=tleads[b.dataset.ld2dl];if(!l)return;if(Object.values(deals).some(x=>x.lead===l.id)){toast('Already in the sales tracker');return}
