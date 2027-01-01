@@ -1,0 +1,37 @@
+# Builds the Magpye Map iPhone app on a free GitHub Mac, to check it compiles.
+# No signing yet: that is added once Apple approves the developer account.
+name: iPhone app build
+
+on:
+  push:
+    paths:
+      - 'sidequest/app-shell/**'
+      - '.github/workflows/ios-app.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: sidequest/app-shell
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install
+        run: npm ci
+      - name: Copy settings into the iPhone project
+        run: npx cap sync ios
+      - name: Build for the iPhone simulator (unsigned)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -40
+          test ${PIPESTATUS[0]} -eq 0
+        shell: bash

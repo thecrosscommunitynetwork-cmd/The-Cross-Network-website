@@ -1,0 +1,305 @@
+{
+ "_about": "OMG Exploring stock batch made 23 Dec 2026 for 24 Dec onwards (Steve: keep about 12 ready, 3 a day). Lines use only facts and legends from each place's page on themagpyemap.co.uk; legends are said as legends. Pictures are AI images (SD-Turbo) and voices are AI, labelled AI content.",
+ "style": "cinematic oil painting, dark moody winter atmosphere, dramatic low light, muted earthy colours, northern england, highly detailed, no text",
+ "stories": [
+  {
+   "id": "x41",
+   "page": "haigh-hall",
+   "voice": 2,
+   "tags": "folk",
+   "headline": "The grey lady of Haigh Hall",
+   "endQ": "Would you walk the corridors of Haigh Hall at night?",
+   "scenes": [
+    {
+     "p": "a grand stone country hall in a wooded park near wigan, winter dusk",
+     "line": "In Haigh, near Wigan, stands Haigh Hall. The Bradshaigh family lived at Haigh from the Middle Ages."
+    },
+    {
+     "p": "a large neoclassical stone mansion with columns, snow on the lawns",
+     "line": "The present hall was built between about 1827 and 1840. The Earls who lived here grew rich from the coal and iron under the estate.",
+     "say": "The present hall was built between about eighteen twenty-seven and eighteen forty. The Earls who lived here grew rich from the coal and iron under the estate."
+    },
+    {
+     "p": "a medieval lady in a long gown waiting at a castle window, candlelight, from behind",
+     "line": "Legend says Lady Mabel Bradshaigh remarried, believing her husband Sir William was dead."
+    },
+    {
+     "p": "a medieval woman walking barefoot along a frosty country road towards a stone cross, from far away",
+     "line": "When he came home, he killed her new husband, and she did penance by walking barefoot to Mab's Cross."
+    },
+    {
+     "p": "a faint grey ghostly figure in a long dim corridor of an old mansion, candlelight, far away",
+     "line": "Some say a grey figure still walks the hall's corridors."
+    }
+   ],
+   "hook": "Did you know?"
+  },
+  {
+   "id": "x42",
+   "page": "lyme-park",
+   "voice": 5,
+   "tags": "folk",
+   "headline": "The White Lady of Lyme Park",
+   "endQ": "Have you ever been to Lyme Park?",
+   "scenes": [
+    {
+     "p": "a grand italian style country house beside a lake in the cheshire hills, winter morning",
+     "line": "Near Disley in Cheshire, Lyme Park was home to the Legh family for 600 years.",
+     "say": "Near Disley in Cheshire, Lyme Park was home to the Legh family for six hundred years."
+    },
+    {
+     "p": "an eighteenth century architect drawing plans of a palace by candlelight, from behind",
+     "line": "In the 1720s, the architect Giacomo Leoni rebuilt the Tudor house in Italian style.",
+     "say": "In the seventeen twenties, the architect Giacomo Leoni rebuilt the Tudor house in Italian style."
+    },
+    {
+     "p": "a calm lake reflecting a grand stately home, mist on the water",
+     "line": "Its lake is where Mr Darcy famously emerged soaking wet, in the BBC's Pride and Prejudice in 1995.",
+     "say": "Its lake is where Mr Darcy famously emerged soaking wet, in the BBC's Pride and Prejudice, in nineteen ninety-five."
+    },
+    {
+     "p": "a wounded medieval knight resting on a battlefield at dusk, banners, from far away",
+     "line": "Sir Piers Legh was wounded at Agincourt in 1415, and died soon after.",
+     "say": "Sir Piers Legh was wounded at Agincourt in fourteen fifteen, and died soon after."
+    },
+    {
+     "p": "a pale ghostly woman in white among deer in a misty park at dawn, far away",
+     "line": "Legend says his lover Blanche died of grief, and her ghost, the White Lady, is said to walk in the park."
+    }
+   ],
+   "hook": "Did you know?"
+  },
+  {
+   "id": "x43",
+   "page": "whitby-abbey",
+   "voice": 10,
+   "tags": "folk",
+   "headline": "The abbey that inspired Dracula",
+   "endQ": "Would you climb up to the abbey after dark?",
+   "scenes": [
+    {
+     "p": "the gothic ruins of a great abbey on a headland above a fishing town, stormy sky",
+     "line": "In Whitby, North Yorkshire, stand the ruins of Whitby Abbey."
+    },
+    {
+     "p": "an anglo saxon abbess in plain robes beside a small early monastery, seventh century, from behind",
+     "line": "It was founded in 657 by Abbess Hild.",
+     "say": "It was founded in six hundred and fifty-seven, by Abbess Hild."
+    },
+    {
+     "p": "robed monks and bishops gathered in a candlelit anglo saxon hall, seventh century, from a distance",
+     "line": "In 664 it hosted the Synod of Whitby, which settled how the date of Easter would be calculated.",
+     "say": "In six hundred and sixty-four it hosted the Synod of Whitby, which settled how the date of Easter would be calculated."
+    },
+    {
+     "p": "tall pointed gothic arches of a roofless ruined abbey, moonlight",
+     "line": "The ruins you see today are of a later abbey, mostly from the 1200s.",
+     "say": "The ruins you see today are of a later abbey, mostly from the twelve hundreds."
+    },
+    {
+     "p": "a huge black dog leaping from a shipwreck onto a beach below an abbey at night, storm, gothic novel",
+     "line": "Bram Stoker stayed in Whitby in 1890, and the abbey inspired scenes in Dracula, where the Count comes ashore as a great black dog.",
+     "say": "Bram Stoker stayed in Whitby in eighteen ninety, and the abbey inspired scenes in Dracula, where the Count comes ashore as a great black dog."
+    }
+   ],
+   "hook": "Did you know?"
+  },
+  {
+   "id": "x44",
+   "page": "tyldesley-monument",
+   "voice": 6,
+   "tags": "hist",
+   "headline": "The Battle of Wigan Lane",
+   "endQ": "Have you spotted this monument on Wigan Lane?",
+   "scenes": [
+    {
+     "p": "an old weathered stone monument by a town road, winter evening, lancashire",
+     "line": "On Wigan Lane in Wigan, a stone marks where Sir Thomas Tyldesley, a Royalist commander, was killed."
+    },
+    {
+     "p": "english civil war cavalry charging across a field, seventeenth century battle painting, smoke",
+     "line": "He died at the Battle of Wigan Lane, on 25 August 1651.",
+     "say": "He died at the Battle of Wigan Lane, on the twenty-fifth of August, sixteen fifty-one."
+    },
+    {
+     "p": "parliamentarian soldiers with pikes advancing in a lane, seventeenth century, from behind",
+     "line": "Parliament's army beat the Earl of Derby's Royalists here, a week before the final battle of the Civil War at Worcester."
+    },
+    {
+     "p": "a stonemason carving an inscription into a stone pillar, seventeenth century workshop",
+     "line": "The monument was put up in 1679 by Alexander Rigby, who had served under Tyldesley in the battle.",
+     "say": "The monument was put up in sixteen seventy-nine, by Alexander Rigby, who had served under Tyldesley in the battle."
+    },
+    {
+     "p": "a wounded cavalier slipping into an old coaching inn at night, lantern light, from behind",
+     "line": "Local tradition says the wounded Earl of Derby escaped through Wigan, and hid in an inn before riding south to join the King."
+    }
+   ],
+   "hook": "Did you know?"
+  },
+  {
+   "id": "x45",
+   "page": "mardale-green-drowned-village",
+   "voice": 7,
+   "tags": "her",
+   "headline": "The village under the water",
+   "endQ": "Would you walk the old bridge when it reappears?",
+   "scenes": [
+    {
+     "p": "a wide still reservoir between lakeland fells, low cloud, cumbria",
+     "line": "At Haweswater in Cumbria, there's a village under the water: Mardale Green."
+    },
+    {
+     "p": "a small stone farming village in a lakeland valley, 1930s, before a flood",
+     "line": "It was a farming village, flooded in the 1930s when the reservoir was built to supply water to Manchester.",
+     "say": "It was a farming village, flooded in the nineteen thirties when the reservoir was built to supply water to Manchester."
+    },
+    {
+     "p": "a small old stone church being taken down by workmen, 1930s, misty valley",
+     "line": "Its church was taken down, and the bodies in the churchyard were reburied elsewhere."
+    },
+    {
+     "p": "old stone walls and a packhorse bridge emerging from a low reservoir in a dry summer",
+     "line": "In dry summers, when the water is low, walls and the old bridge reappear."
+    },
+    {
+     "p": "a church bell drifting under dark green water, eerie, light rays",
+     "line": "Some people say they hear a church bell ringing under the water, though the church was taken down before the valley was flooded."
+    }
+   ],
+   "hook": "Did you know?"
+  },
+  {
+   "id": "x46",
+   "page": "rivington-pike",
+   "voice": 8,
+   "tags": "hist",
+   "headline": "The beacon that warned of the Armada",
+   "endQ": "Have you climbed the Pike?",
+   "scenes": [
+    {
+     "p": "a small square stone tower on a bare hilltop above lancashire moors, winter sunset",
+     "line": "Above Horwich, Rivington Pike is a hill crowned by a stone tower."
+    },
+    {
+     "p": "a beacon fire burning on a hilltop at night, sparks, wide view of dark countryside",
+     "line": "The tower was built in 1733 as a hunting lodge, but a beacon was lit on the summit long before that.",
+     "say": "The tower was built in seventeen thirty-three as a hunting lodge, but a beacon was lit on the summit long before that."
+    },
+    {
+     "p": "a chain of beacon fires on distant hills at night, tudor england, sailing ships on a far sea",
+     "line": "In 1588, a beacon here was lit to warn of the Spanish Armada.",
+     "say": "In fifteen eighty-eight, a beacon here was lit to warn of the Spanish Armada."
+    },
+    {
+     "p": "overgrown stone terraced gardens with a ruined folly and a tall pigeon tower on a hillside",
+     "line": "Below it are Lord Leverhulme's terraced gardens, with ruined follies, a Japanese garden and the Pigeon Tower."
+    },
+    {
+     "p": "walkers climbing a steep hill path to a stone tower in spring, from behind, far away",
+     "line": "And locals have a tradition of climbing the Pike on Good Friday."
+    }
+   ],
+   "hook": "Did you know?"
+  },
+  {
+   "id": "x47",
+   "page": "tower-of-london",
+   "voice": 11,
+   "tags": "folk",
+   "headline": "The ravens of the Tower",
+   "endQ": "Would you spend a night in the Tower?",
+   "scenes": [
+    {
+     "p": "a great medieval stone fortress beside a river, white keep with four turrets, winter dusk",
+     "line": "In London, the Tower of London was begun by William the Conqueror."
+    },
+    {
+     "p": "norman stonemasons building a huge white stone keep, eleventh century, scaffolding",
+     "line": "The White Tower was built in the 1070s and 1080s.",
+     "say": "The White Tower was built in the ten seventies and ten eighties."
+    },
+    {
+     "p": "a dark castle prison corridor with an iron gate and torchlight",
+     "line": "It has been a royal palace, a fortress, a prison, the Royal Mint, and the home of the Crown Jewels."
+    },
+    {
+     "p": "black ravens perched on old castle battlements in fog",
+     "line": "Legend says that if the ravens ever leave the Tower, the kingdom will fall, so at least six are always kept there."
+    },
+    {
+     "p": "a pale ghostly tudor lady walking a foggy castle green at night, far away",
+     "line": "And the ghost of Anne Boleyn, executed within its walls, is said to walk the Tower, sometimes carrying her head."
+    }
+   ],
+   "hook": "Did you know?"
+  },
+  {
+   "id": "x48",
+   "page": "hoghton-tower",
+   "voice": 12,
+   "tags": "hist",
+   "headline": "The king who knighted a joint of beef",
+   "endQ": "Did you know where sirloin got its name?",
+   "scenes": [
+    {
+     "p": "a fortified stone manor house on a hilltop above lancashire fields, winter morning",
+     "line": "On a hilltop between Preston and Blackburn stands Hoghton Tower, a fortified manor house."
+    },
+    {
+     "p": "an elizabethan stone manor house courtyard with a gatehouse, warm light",
+     "line": "It was built in the 1560s by Thomas Hoghton, and the family has lived here for centuries.",
+     "say": "It was built in the fifteen sixties by Thomas Hoghton, and the family has lived here for centuries."
+    },
+    {
+     "p": "a royal procession of horses arriving at a manor gatehouse, jacobean england, from far away",
+     "line": "In 1617, King James the First came to visit.",
+     "say": "In sixteen seventeen, King James the First came to visit."
+    },
+    {
+     "p": "a lavish jacobean banquet table with a huge roast joint of beef, candlelight, no faces",
+     "line": "So the story goes, the king was so pleased with a joint of beef that he knighted it, calling it Sir Loin."
+    },
+    {
+     "p": "a sword resting on a platter beside a roast joint of beef, dramatic light, still life",
+     "line": "That is said to be how sirloin got its name."
+    }
+   ],
+   "hook": "Did you know?"
+  },
+  {
+   "id": "x49",
+   "page": "pendle-hill",
+   "voice": 3,
+   "tags": "folk",
+   "headline": "The hill of the Pendle witches",
+   "endQ": "Have you climbed Pendle Hill?",
+   "scenes": [
+    {
+     "p": "a lone flat topped hill rising above a green river valley, stormy winter sky, lancashire",
+     "line": "Near Clitheroe in Lancashire, Pendle Hill rises to 557 metres, standing alone above the Ribble Valley.",
+     "say": "Near Clitheroe in Lancashire, Pendle Hill rises to five hundred and fifty-seven metres, standing alone above the Ribble Valley."
+    },
+    {
+     "p": "a seventeenth century man in plain clothes standing on a windswept hilltop looking at the view, from behind",
+     "line": "In 1652, George Fox climbed it and had a vision that led him to found the Quakers.",
+     "say": "In sixteen fifty-two, George Fox climbed it and had a vision that led him to found the Quakers."
+    },
+    {
+     "p": "a dark brooding hill under a full moon, mist in the valley below",
+     "line": "But Pendle is forever linked with the Pendle witches."
+    },
+    {
+     "p": "a grim medieval castle on a hill under storm clouds, seventeenth century",
+     "line": "In 1612, a group of local people, mostly women, were accused of witchcraft. Ten were hanged at Lancaster.",
+     "say": "In sixteen twelve, a group of local people, mostly women, were accused of witchcraft. Ten were hanged at Lancaster."
+    },
+    {
+     "p": "a line of walkers with lanterns climbing a dark hill at halloween, far away",
+     "line": "Every Halloween, people climb the hill in their memory."
+    }
+   ],
+   "hook": "Did you know?"
+  }
+ ]
+}

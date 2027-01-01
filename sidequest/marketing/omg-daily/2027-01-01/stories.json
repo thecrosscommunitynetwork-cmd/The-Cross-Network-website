@@ -1,0 +1,45 @@
+{
+ "_about": "OMG Exploring batch made 30 Dec 2026. Lines only from each place's checked map text (lore.json); legends said as legends.",
+ "style": "cinematic oil painting, dark moody winter atmosphere, dramatic low light, muted earthy colours, highly detailed, no text",
+ "stories": [
+  {
+   "id": "x73", "page": "bamburgh-castle", "voice": 3, "tags": "folk",
+   "headline": "The dragon princess of Bamburgh",
+   "endQ": "Would you walk the shore below Bamburgh at dusk?",
+   "hook": "Did you know?",
+   "scenes": [
+    {"p": "a huge stone castle on a high rock above a wide sandy beach and the sea, Northumberland coast, stormy sky, no people", "line": "Bamburgh Castle stands on a rock above the Northumberland coast."},
+    {"p": "an ancient wooden hall with a royal throne and shields on the walls, firelight, early medieval, no people", "line": "It was the royal seat of the Anglo-Saxon kingdom of Northumbria."},
+    {"p": "a grand Victorian stone castle interior with a great hall, carved wood and tall windows, soft light, no people", "line": "It was rebuilt by the Victorian industrialist William Armstrong, and his family still own it."},
+    {"p": "a great green dragon coiled on a rocky crag above the sea, misty, fairy tale painting", "line": "A legend tells of the Laidly Worm: a princess of Bamburgh turned into a dragon by her wicked stepmother."},
+    {"p": "a knight in armour seen from behind facing a green dragon on a rocky hill at sunset, fairy tale painting, no faces", "line": "She was freed when her brother kissed her three times."}
+   ]
+  },
+  {
+   "id": "x74", "page": "caernarfon-castle", "voice": 7, "tags": "her",
+   "headline": "The castle built for a prince",
+   "endQ": "Have you seen Caernarfon's striped walls for yourself?",
+   "hook": "Did you know?",
+   "scenes": [
+    {"p": "a massive medieval stone castle with striped walls and many-sided towers beside a river estuary, Wales, grey sky, no people", "line": "Caernarfon Castle was begun in 1283 by Edward I, after his conquest of Wales.", "say": "Caernarfon Castle was begun in twelve eighty-three by Edward the First, after his conquest of Wales."},
+    {"p": "close view of tall castle towers with bands of different coloured stone, dramatic light, no people", "line": "Its striped walls and many-sided towers were modelled on the walls of Constantinople."},
+    {"p": "a medieval royal bedchamber in a stone castle tower with a cradle by the fire, candlelight, no people", "line": "Edward's son, the first English Prince of Wales, was born here in 1284.", "say": "Edward's son, the first English Prince of Wales, was born here in twelve eighty-four."},
+    {"p": "a medieval king in robes seen from behind on a castle balcony holding up a bundle, crowd below far away, no faces", "line": "Legend says Edward presented his newborn son to the Welsh as a prince born in Wales, who spoke no English."},
+    {"p": "a great castle courtyard with stone towers and banners, bright day, wide view, no people", "line": "Prince Charles was invested here in 1969. Today it is a World Heritage Site.", "say": "Prince Charles was invested here in nineteen sixty-nine. Today it is a World Heritage Site."}
+   ]
+  },
+  {
+   "id": "x75", "page": "dunwich", "voice": 2, "tags": "folk",
+   "headline": "The town that fell into the sea",
+   "endQ": "Would you listen for the bells of Dunwich?",
+   "hook": "Did you know?",
+   "scenes": [
+    {"p": "a busy medieval harbour town with many church towers and wooden ships, Suffolk coast, morning, seen from far away", "line": "Dunwich was once one of the largest ports in England, with many churches and a bishop."},
+    {"p": "huge storm waves crashing against crumbling sandy cliffs at night, a medieval town at the cliff edge, dramatic", "line": "Storms from 1286 onwards washed much of the town into the sea.", "say": "Storms from twelve eighty-six onwards washed much of the town into the sea."},
+    {"p": "a lonely ruined medieval friary wall on a clifftop above the sea, grey sky, no people", "line": "Today it is a small village on the cliffs, with the ruins of a friary."},
+    {"p": "an old church tower sunk beneath green sea water, shafts of light from above, eerie underwater painting", "line": "Legend says the bells of its drowned churches can still be heard ringing beneath the waves."},
+    {"p": "a calm grey sea at dusk seen from an empty shingle beach, soft mist, no people", "line": "So if you stand on the beach at Dunwich… listen carefully."}
+   ]
+  }
+ ]
+}

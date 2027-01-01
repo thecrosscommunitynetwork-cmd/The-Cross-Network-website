@@ -1,0 +1,26 @@
+{
+ "reels": { "n": 20, "eng": null, "reach": null, "visits": 67 },
+ "photos": { "n": 1, "eng": null, "reach": null, "visits": 35 },
+ "signups": 3,
+ "visits": 102,
+ "top": [
+  { "title": "🖼️ Haigh Hall on a winter morning.", "kind": "post", "eng": null, "link": "35 site visits" },
+  { "title": "🎬 A lift for boats.", "kind": "reel", "eng": null, "link": "10 site visits" },
+  { "title": "🎬 Did Shakespeare perform here?", "kind": "reel", "eng": null, "link": "10 site visits" },
+  { "title": "🎬 A Civil War battle, just south of Wigan.", "kind": "reel", "eng": null, "link": "7 site visits" },
+  { "title": "🎬 The hill of the Pendle witches.", "kind": "reel", "eng": null, "link": "6 site visits" }
+ ],
+ "low": [
+  { "title": "⭐ Feature: Bill Owen and the SS Browning", "kind": "reel", "eng": null, "link": "0 site visits" },
+  { "title": "🎬 AI story: A king's vow in a storm at sea", "kind": "reel", "eng": null, "link": "1 site visit" },
+  { "title": "🎬 AI story: Where Wigan's barges unloaded", "kind": "reel", "eng": null, "link": "1 site visit" }
+ ],
+ "words": ["Haigh Hall", "Anderton Boat Lift", "Shakespeare and Rufford", "the Civil War near Wigan", "Pendle witches"],
+ "tags": [],
+ "feedback": ["Likes, comments and reach couldn't be read this week (the Instagram and Facebook figures need an approval tap in the chat), so this week is judged on site visits only."],
+ "change": [
+  "Midday old-style posts sent about 3 times more visits than the evening AI story videos (52 from 8 vs 15 from 7). Keep both while you watch, but the evening slot may just be quieter.",
+  "The one picture post (Haigh Hall) beat everything with 35 visits: add more picture posts of well-known places.",
+  "One story video (White Lady of Samlesbury, 13 Dec) failed to post; check it in the Social posts box."
+ ]
+}

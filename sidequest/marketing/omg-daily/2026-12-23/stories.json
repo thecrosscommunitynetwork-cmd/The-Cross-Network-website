@@ -1,0 +1,45 @@
+{
+ "_about": "OMG Exploring daily videos, 23 Dec 2026 (Steve: 3 places a day, 'Did you know in X there is…'). Lines use only facts and legends from each place's page on themagpyemap.co.uk; legends are said as legends. Pictures are AI images (SD-Turbo) and the voices are AI, labelled AI content.",
+ "style": "cinematic oil painting, dark moody winter atmosphere, dramatic low light, muted earthy colours, northern england, highly detailed, no text",
+ "stories": [
+  {
+   "id": "x31", "page": "long-meg-and-her-daughters", "voice": 9, "tags": "anc",
+   "headline": "The witches turned to stone",
+   "hook": "Did you know?",
+   "endQ": "Would you try to count the stones?",
+   "scenes": [
+    { "p": "a huge ancient circle of standing stones in a frosty cumbrian field at dawn, wide view", "line": "In Little Salkeld, Cumbria, there's a stone circle called Long Meg and Her Daughters." },
+    { "p": "giant weathered prehistoric standing stones in a ring under a stormy sky", "line": "It's one of the largest stone circles in England, and it's about 4,500 years old.", "say": "It's one of the largest stone circles in England, and it's about four and a half thousand years old." },
+    { "p": "a tall standing stone carved with spiral and ring patterns, close up, low winter sun", "line": "Long Meg, a tall stone outside the circle, is carved with spirals and rings." },
+    { "p": "shadowy women dancing in a ring on a moor at night under a full moon, seen from far away, folklore painting", "line": "Legend says Meg and her daughters were witches, turned to stone for dancing on the Sabbath." },
+    { "p": "a lone tall standing stone at night, mist, a red glow at its base, eerie", "line": "They say no one can count the stones, and if Long Meg is ever damaged, she will bleed." }
+   ]
+  },
+  {
+   "id": "x32", "page": "st-oswald-and-st-edmund-arrowsmith", "voice": 1, "tags": "hist",
+   "headline": "The Holy Hand of Ashton-in-Makerfield",
+   "hook": "Did you know?",
+   "endQ": "Had you heard of the Holy Hand?",
+   "scenes": [
+    { "p": "a stone catholic church in a lancashire town on a winter evening, warm light in the windows", "line": "In Ashton-in-Makerfield, near Wigan, St Oswald's church keeps a relic called the Holy Hand." },
+    { "p": "a seventeenth century catholic priest in a black cassock walking a misty lancashire lane, from behind", "line": "It's said to be the hand of Edmund Arrowsmith, a Catholic priest born near Haydock." },
+    { "p": "lancaster castle on a hill under dark storm clouds, seventeenth century", "line": "He was executed at Lancaster in 1628, and made a saint in 1970.", "say": "He was executed at Lancaster in sixteen twenty-eight, and made a saint in nineteen seventy." },
+    { "p": "pilgrims with candles queueing inside a dim old church, seventeenth century, from behind", "line": "For centuries, pilgrims came to be touched by the hand, believing it could cure illness." },
+    { "p": "an old stone holy well in a quiet field at dusk, ferns, mist", "line": "Legend also says a holy well at Bryn sprang where King Oswald fell in battle in 642.", "say": "Legend also says a holy well at Bryn sprang where King Oswald fell in battle, in the year six hundred and forty-two." }
+   ]
+  },
+  {
+   "id": "x33", "page": "gawsworth-old-hall", "voice": 4, "tags": "folk",
+   "headline": "England's last jester",
+   "hook": "Did you know?",
+   "endQ": "Would you walk past the jester's grave at night?",
+   "scenes": [
+    { "p": "a black and white timber framed tudor manor house beside a pond in cheshire, winter afternoon", "line": "In Cheshire, Gawsworth Old Hall is a timber-framed house built mostly in the late 1400s and 1500s.", "say": "In Cheshire, Gawsworth Old Hall is a timber-framed house, built mostly in the late fourteen hundreds and fifteen hundreds." },
+    { "p": "an elizabethan lady in a dark gown at a royal court, candlelight, from a distance", "line": "Mary Fitton, born here in 1578, was a maid of honour to Elizabeth I.", "say": "Mary Fitton, born here in fifteen seventy-eight, was a maid of honour to Queen Elizabeth the First." },
+    { "p": "an eighteenth century court jester in a dim great hall, from behind, candle shadows", "line": "It was also home to Samuel 'Maggoty' Johnson, said to be the last professional jester in England.", "say": "It was also home to Samuel, known as Maggoty, Johnson, said to be the last professional jester in England." },
+    { "p": "a lonely old grave stone in a dark winter wood, fallen leaves, moonlight", "line": "He died in 1773 and asked to be buried alone in a wood near the hall. His grave is still there.", "say": "He died in seventeen seventy-three, and asked to be buried alone in a wood near the hall. His grave is still there." },
+    { "p": "a faint ghostly woman in a tudor gown on a misty country lane by an old church at night, far away", "line": "And Mary Fitton's ghost is said to walk the lanes around the hall and church." }
+   ]
+  }
+ ]
+}

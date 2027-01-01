@@ -1,0 +1,84 @@
+{
+ "reels": {
+  "n": 8,
+  "eng": null,
+  "reach": null,
+  "visits": 65
+ },
+ "photos": {
+  "n": 6,
+  "eng": null,
+  "reach": null,
+  "visits": 31
+ },
+ "signups": 2,
+ "visits": 97,
+ "top": [
+  {
+   "title": "🎬 The White Lady of Samlesbury Hall",
+   "kind": "reel",
+   "eng": null,
+   "link": "10 site visits"
+  },
+  {
+   "title": "🎬 The little stone devil of Chester",
+   "kind": "reel",
+   "eng": null,
+   "link": "9 site visits"
+  },
+  {
+   "title": "🎬 The lost treasure of Beeston Castle",
+   "kind": "reel",
+   "eng": null,
+   "link": "9 site visits"
+  },
+  {
+   "title": "🎬 The phantom horseman of Wycoller",
+   "kind": "reel",
+   "eng": null,
+   "link": "8 site visits"
+  },
+  {
+   "title": "🖼️ A 17th-century house, saved by its community",
+   "kind": "post",
+   "eng": null,
+   "link": "7 site visits"
+  }
+ ],
+ "low": [
+  {
+   "title": "🖼️ An old hall that outlived an ironworks",
+   "kind": "post",
+   "eng": null,
+   "link": "3 site visits"
+  },
+  {
+   "title": "🎬 The Crier of Claife",
+   "kind": "reel",
+   "eng": null,
+   "link": "5 site visits"
+  },
+  {
+   "title": "🖼️ An Elizabethan church, still standing",
+   "kind": "post",
+   "eng": null,
+   "link": "5 site visits"
+  }
+ ],
+ "words": [
+  "ghosts and white ladies",
+  "lost treasure",
+  "devils and legends",
+  "Chester",
+  "Samlesbury Hall"
+ ],
+ "tags": [],
+ "feedback": [
+  "Likes, comments and reach couldn't be read this week (they need an approval tap in the chat), so this week is judged on site visits only."
+ ],
+ "change": [
+  "Evening story videos beat picture posts this week (8.1 vs 5.2 visits each), the opposite of last week: keep the mix and keep watching.",
+  "Ghosts, legends and treasure did best: lean into those stories.",
+  "Add a counted link to OMG Exploring and TCCN posts so their visits can be measured."
+ ]
+}

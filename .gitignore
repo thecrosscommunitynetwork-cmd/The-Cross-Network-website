@@ -1,3 +1,31 @@
 node_modules/
 *.mp4
 .DS_Store
+
+# graphify build caches and local state (regenerated on each build)
+graphify-out/cache/
+graphify-out/.graphify_*
+
+# Skills installed by .claude/hooks/session-start.sh (not committed)
+.claude/skills/last30days/
+.claude/skills/huashu-art-motion/
+.venv-quant/
+sidequest/site/check-app.png
+sidequest/site/_worker.js
+graphify-out/cache/hook_sessions/
+sidequest/marketing/member-photos.json
+
+# Private lead lists (business contact details) - never commit
+prospects/private/
+
+# stray code-map build made from inside sidequest/ (the real one is graphify-out/ at the top)
+sidequest/graphify-out/
+
+# screenshots sent to Steve
+/reels-tab.png
+/tagline-maggie-sample.jpg
+/cams-map.png
+/cams-open.png
+/sidequest/marketing/leads/leads.json
+/founder/leads/
+__pycache__/

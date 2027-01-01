@@ -1,0 +1,8 @@
+{"level": 3, "use": "office", "core": "new sign-ups today (hero), sign-ups over 7 days, new members today, social posts waiting for Approve", "asked": "", "theme": false, "build": "rates",
+ "things": ["map pin", "magpie feathers", "visitor book", "tally marks", "notice board", "door counter"],
+ "ideas": [
+  {"name": "Magpie wing", "body": "near-black ground, white ink, iridescent blue-teal accent like a magpie's wing", "holds": "big white count of today's sign-ups, teal 7-day bars, two small facts below", "detail": "no bird drawing", "own": true, "ground": "#111418 #1B2229 #2E8FA8 #F4F6F8 / dark same", "type": "rounded", "rows": "label left, number right", "fit": 5, "calm": false},
+  {"name": "Map pin", "body": "a teal pin shape holding the count on a pale map-green ground", "holds": "pin holds today's count, facts beside it", "detail": "no map lines", "own": false, "ground": "#EEF4EF #2E8FA8 #16302A / #10201B", "type": "rounded", "rows": "icon, label, number", "fit": 3, "calm": false},
+  {"name": "Visitor book", "body": "cream page with ruled rows, ink numbers", "holds": "each row a count", "detail": "no handwriting", "own": false, "ground": "#FBF7EE #1F2A33 #2E8FA8 / #1A1712", "type": "default", "rows": "ruled line rows", "fit": 3, "calm": false},
+  {"name": "Plain card", "body": "white card, ink and grey text, teal for the bars", "holds": "count left, bars right", "detail": "no ornament", "own": false, "ground": "#FFFFFF #1C1F23 #2E8FA8 / #16191D", "type": "default", "rows": "label and number", "fit": 4, "calm": true}
+ ]}

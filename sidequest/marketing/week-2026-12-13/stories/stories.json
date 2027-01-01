@@ -1,0 +1,439 @@
+{
+ "_about": "14 AI story videos for 13-19 Dec 2026. Lines use only facts from each place's page on themagpyemap.co.uk; legends are said as legends. Scenes are AI images (SD-Turbo), labelled AI content. voice = number in ../../story/voices.json.",
+ "style": "cinematic oil painting, dark moody atmosphere, dramatic low light, muted earthy colours, northern England, highly detailed, no text",
+ "stories": [
+  {
+   "id": "s01",
+   "page": "lancaster-castle",
+   "voice": 1,
+   "tags": "hist",
+   "headline": "The castle they called the Hanging Town",
+   "scenes": [
+    {
+     "p": "a grim medieval stone castle on a hill above a river at dusk, storm clouds",
+     "line": "Lancaster Castle has stood on the hill above the Lune since Norman times."
+    },
+    {
+     "p": "a dark stone prison corridor with heavy iron doors lit by a single lantern",
+     "line": "For centuries it was both a court and a prison. It was a working prison until 2011."
+    },
+    {
+     "p": "an old wooden courtroom in candlelight, empty dock, seventeenth century",
+     "line": "The Pendle witches were tried here in 1612, and ten were hanged.",
+     "say": "The Pendle witches were tried here in sixteen twelve, and ten were hanged."
+    },
+    {
+     "p": "a lonely wooden gallows silhouette on a hill under a grey sky, crows",
+     "line": "More people were sentenced to death here than at any court in England outside London."
+    },
+    {
+     "p": "a medieval castle gatehouse at night with torches, rain on cobbles",
+     "line": "It earned Lancaster a grim name: the Hanging Town."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "page": "samlesbury-hall",
+   "voice": 2,
+   "tags": "folk",
+   "headline": "The White Lady of Samlesbury Hall",
+   "scenes": [
+    {
+     "p": "a black and white timber framed tudor manor house at twilight, mist on the lawn",
+     "line": "Samlesbury Hall is a black-and-white timber-framed house, built in 1325.",
+     "say": "Samlesbury Hall is a black and white timber framed house, built in thirteen twenty five."
+    },
+    {
+     "p": "a candlelit wood panelled great hall in a medieval manor house",
+     "line": "The Southworth family lived here for centuries and stayed Catholic through the Reformation."
+    },
+    {
+     "p": "three women in seventeenth century dress standing in a dim old courtroom, seen from behind",
+     "line": "In 1612 three women from Samlesbury were tried as witches. Unlike the Pendle witches, they were found not guilty.",
+     "say": "In sixteen twelve, three women from Samlesbury were tried as witches. Unlike the Pendle witches, they were found not guilty."
+    },
+    {
+     "p": "a pale ghostly lady in a white gown walking across a misty garden at night, seen from far away",
+     "line": "Legend tells of a White Lady, said to be Dorothy Southworth."
+    },
+    {
+     "p": "two lovers running through a dark misty wood at night, lantern light, seen from far away",
+     "line": "The legend says her brothers killed the man she loved as the couple tried to run away."
+    },
+    {
+     "p": "an old timber framed manor house window glowing faintly at night, fog",
+     "line": "Her ghost is still said to walk the hall and grounds."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "page": "lindow-common",
+   "voice": 3,
+   "tags": "anc",
+   "headline": "The man found in the bog after 2,000 years",
+   "scenes": [
+    {
+     "p": "a dark lake on a lowland heath at dawn, heather and birch trees, mist",
+     "line": "Lindow Common is a rare patch of lowland heath with a lake called the Black Lake."
+    },
+    {
+     "p": "a misty peat bog with dark pools and cut peat banks under a heavy sky",
+     "line": "Next to it lies the peat bog of Lindow Moss."
+    },
+    {
+     "p": "a wide misty peat bog with dark pools and cut peat banks, 1980s, overcast",
+     "line": "In 1984, Lindow Man was found there.",
+     "say": "In nineteen eighty four, Lindow Man was found there."
+    },
+    {
+     "p": "an ancient iron age man in a fur cloak standing in a misty marsh, seen from behind",
+     "line": "The preserved body of a man who died violently about 2,000 years ago.",
+     "say": "The preserved body of a man who died violently, about two thousand years ago."
+    },
+    {
+     "p": "a grand classical museum hall with stone columns, soft light",
+     "line": "He is now in the British Museum."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "page": "castercliff",
+   "voice": 4,
+   "tags": "anc",
+   "headline": "The hillfort whose walls melted",
+   "scenes": [
+    {
+     "p": "a grassy hilltop with ancient earth banks and ditches above moorland, wind, dramatic sky",
+     "line": "Castercliff is an Iron Age hillfort on a hilltop near Colne."
+    },
+    {
+     "p": "iron age roundhouses inside a wooden palisade on a hill at dusk, smoke",
+     "line": "Its banks and ditches can still be seen in the grass."
+    },
+    {
+     "p": "a stone rampart engulfed in roaring flames at night, sparks, iron age",
+     "line": "Excavations found its stone rampart had burnt so fiercely the stone partly melted."
+    },
+    {
+     "p": "warriors with spears silhouetted against a burning hillfort at night",
+     "line": "Was it an attack, or an accident?"
+    },
+    {
+     "p": "a lonely grassy hill with ancient ramparts under a stormy sky at sunset",
+     "line": "No one knows."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "page": "bremetennacum",
+   "voice": 5,
+   "tags": "anc",
+   "headline": "A Roman cavalry fort by the Ribble",
+   "scenes": [
+    {
+     "p": "a roman timber fort beside a wide river in a green valley, misty morning",
+     "line": "Bremetennacum was a Roman cavalry fort beside the River Ribble at Ribchester, founded around AD 72.",
+     "say": "Bremetennacum was a Roman cavalry fort beside the River Ribble at Ribchester, founded around A D seventy two."
+    },
+    {
+     "p": "armoured cavalry riders in scale armour on horseback by a river, roman era",
+     "line": "Soldiers from Sarmatia, in what is now Ukraine and southern Russia, were stationed here."
+    },
+    {
+     "p": "a boy kneeling by a riverbank in 1796 finding a buried bronze object, rural england",
+     "line": "In 1796 a boy found a magnificent Roman cavalry parade helmet here.",
+     "say": "In seventeen ninety six, a boy found a magnificent Roman cavalry parade helmet here."
+    },
+    {
+     "p": "an ornate bronze roman cavalry parade helmet with a face mask on dark velvet, museum light",
+     "line": "The original is in the British Museum."
+    },
+    {
+     "p": "ruins of a roman bath house with low stone walls in a village, soft evening light",
+     "line": "An old rhyme says Ribchester was once as rich as any town in Christendom."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "page": "st-patricks-chapel-heysham",
+   "voice": 6,
+   "tags": "anc",
+   "headline": "Graves cut into solid rock",
+   "scenes": [
+    {
+     "p": "a ruined tiny stone chapel on a grassy headland above the sea at sunset",
+     "line": "St Patrick's Chapel is a ruined Anglo-Saxon chapel on the headland at Heysham."
+    },
+    {
+     "p": "anglo saxon monks in hooded robes walking on a windswept cliff by the sea",
+     "line": "It dates from the 700s or 800s, one of the oldest Christian buildings in Lancashire.",
+     "say": "It dates from the seven hundreds or eight hundreds. One of the oldest Christian buildings in Lancashire."
+    },
+    {
+     "p": "six empty body shaped graves carved into flat sandstone rock on a cliff, evening",
+     "line": "Beside it are six graves cut into the solid rock, each with a socket for a cross."
+    },
+    {
+     "p": "a wooden sailing ship wrecked in a storm near a rocky shore, dark sea",
+     "line": "Legend says St Patrick was shipwrecked here,"
+    },
+    {
+     "p": "a small stone chapel on a headland with candlelight in the window, stormy sea",
+     "line": "and founded the chapel in thanks for his rescue."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "page": "haigh-woodland-park",
+   "voice": 7,
+   "tags": "walk",
+   "headline": "The Wigan woods planted by mill workers",
+   "scenes": [
+    {
+     "p": "a grand georgian stone hall surrounded by dark woodland at dusk",
+     "line": "The woods at Haigh were planted by the Earls of Crawford and Balcarres around Haigh Hall."
+    },
+    {
+     "p": "silent cotton mill looms in an empty mill, dust in light beams, 1860s",
+     "line": "In the 1860s the Lancashire Cotton Famine left mill workers out of work.",
+     "say": "In the eighteen sixties, the Lancashire Cotton Famine left mill workers out of work."
+    },
+    {
+     "p": "victorian workers in flat caps planting young trees on a hillside estate, overcast",
+     "line": "Many were given jobs on the estate, planting the woods."
+    },
+    {
+     "p": "ornate iron estate gates at the edge of a wood in autumn",
+     "line": "Wigan Corporation bought the estate in 1947 and opened it to the public.",
+     "say": "Wigan Corporation bought the estate in nineteen forty seven, and opened it to the public."
+    },
+    {
+     "p": "a woodland path through tall autumn trees beside a canal, golden light",
+     "line": "Today it has miles of woodland paths and the canal."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "page": "vale-royal-abbey",
+   "voice": 8,
+   "tags": "her",
+   "headline": "A king's vow in a storm at sea",
+   "scenes": [
+    {
+     "p": "a medieval sailing ship tossed in a violent storm at sea, lightning",
+     "line": "Edward I survived a storm at sea, and made a vow."
+    },
+    {
+     "p": "a vast gothic abbey church under construction with wooden scaffolding, 13th century",
+     "line": "In the 1270s he founded Vale Royal Abbey to keep it.",
+     "say": "In the twelve seventies, he founded Vale Royal Abbey to keep it."
+    },
+    {
+     "p": "cistercian monks in white robes walking in a huge gothic cloister",
+     "line": "It was meant to be the largest Cistercian church in England."
+    },
+    {
+     "p": "a tudor country house built among abbey ruins, evening light",
+     "line": "After it closed in 1538 a country house was built on the site.",
+     "say": "After it closed in fifteen thirty eight, a country house was built on the site."
+    },
+    {
+     "p": "a lonely stone monument among trees in mist, a nun's grave",
+     "line": "In the grounds, a monument called the Nun's Grave. Legend says it marks a nun called Ellen."
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "page": "hale-duck-decoy",
+   "voice": 9,
+   "tags": "folk",
+   "headline": "The giant of Hale",
+   "scenes": [
+    {
+     "p": "a hidden pond in dark woodland surrounded by a moat, morning mist",
+     "line": "Hale Duck Decoy was built in the 1600s as a trap for wild ducks.",
+     "say": "Hale Duck Decoy was built in the sixteen hundreds as a trap for wild ducks."
+    },
+    {
+     "p": "curving netted channels over water in an old wood, wild ducks swimming",
+     "line": "Curving netted channels called pipes led off the pond."
+    },
+    {
+     "p": "a small dog running along a reed screen beside a pond, ducks watching, old england",
+     "line": "A trained dog lured curious ducks into them. It caught thousands of birds a year."
+    },
+    {
+     "p": "an enormous man twice the height of villagers in tudor clothes in a village street, from far away",
+     "line": "Hale is also home to a legend: the Childe of Hale, born in 1578 and said to be nine feet three inches tall.",
+     "say": "Hale is also home to a legend. The Childe of Hale, born in fifteen seventy eight, and said to be nine feet three inches tall."
+    },
+    {
+     "p": "an old english village churchyard with a long grave at dusk",
+     "line": "Legend says he beat the king's champion at wrestling. His grave is in Hale churchyard."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "page": "queen-street-mill",
+   "voice": 10,
+   "tags": "her",
+   "headline": "The engine called Peace",
+   "scenes": [
+    {
+     "p": "a victorian weaving mill with a tall chimney on a terraced street, smoky sky",
+     "line": "Queen Street Mill in Burnley was built in 1894.",
+     "say": "Queen Street Mill in Burnley was built in eighteen ninety four."
+    },
+    {
+     "p": "a huge polished victorian steam engine with a flywheel in an engine house",
+     "line": "Its steam engine, called Peace, still drives the looms."
+    },
+    {
+     "p": "hundreds of clattering looms in a long weaving shed, light through roof windows",
+     "line": "Rows of looms fill the weaving shed. The noise shows how deafening mill work was."
+    },
+    {
+     "p": "mill workers in aprons and clogs at looms, victorian lancashire, dim light",
+     "line": "It wove cloth until 1982.",
+     "say": "It wove cloth until nineteen eighty two."
+    },
+    {
+     "p": "a quiet old mill chimney at sunset over terraced houses",
+     "line": "It was the last steam-powered weaving mill in the world still working commercially."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "page": "whalley-abbey",
+   "voice": 11,
+   "tags": "her",
+   "headline": "The abbot who defied a king",
+   "scenes": [
+    {
+     "p": "a cistercian abbey in a green river valley, 13th century, morning mist",
+     "line": "Whalley Abbey was a Cistercian monastery founded in 1296.",
+     "say": "Whalley Abbey was a Cistercian monastery founded in twelve ninety six."
+    },
+    {
+     "p": "white robed monks walking along a muddy road with carts, moving home",
+     "line": "Its monks had moved here from Stanlow in Cheshire."
+    },
+    {
+     "p": "a crowd of tudor rebels with banners marching on a country road, 1536",
+     "line": "Its last abbot, John Paslew, supported the Pilgrimage of Grace against the king."
+    },
+    {
+     "p": "a dark tudor prison cell with a single window and straw floor",
+     "line": "He was executed in 1537.",
+     "say": "He was executed in fifteen thirty seven."
+    },
+    {
+     "p": "a medieval stone abbey gatehouse with an arch, ivy, evening light",
+     "line": "Its gatehouses and parts of the cloister still stand."
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "page": "bridge-warehouse",
+   "voice": 12,
+   "tags": "canal",
+   "headline": "Where Wigan's barges unloaded",
+   "scenes": [
+    {
+     "p": "a red brick victorian canal warehouse beside a canal with barges, northern england",
+     "line": "The Bridge Warehouse is one of the canal warehouses at Wigan Pier."
+    },
+    {
+     "p": "horse drawn narrow boats loaded with coal on a busy canal, victorian, smoke",
+     "line": "Barges loaded and unloaded cotton, coal and goods here."
+    },
+    {
+     "p": "a busy victorian canal wharf with cranes and barrels, misty morning",
+     "line": "The Leeds and Liverpool Canal was then the busiest way to move freight across Lancashire."
+    },
+    {
+     "p": "wooden loading doors high on a brick warehouse wall with a hoist above a canal",
+     "line": "Its loading doors show how goods were lifted straight from the boats into the storerooms."
+    },
+    {
+     "p": "a restored brick canal warehouse reflected in calm canal water at sunset",
+     "line": "Today it's part of the regenerated Pier Quarter."
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "page": "greenhalgh-castle",
+   "voice": 1,
+   "tags": "hist",
+   "headline": "One of Lancashire's last Royalist strongholds",
+   "scenes": [
+    {
+     "p": "a small stone castle on a low mound in flat green countryside, 15th century",
+     "line": "Greenhalgh Castle was built in 1490 by Thomas Stanley, first Earl of Derby.",
+     "say": "Greenhalgh Castle was built in fourteen ninety, by Thomas Stanley, first Earl of Derby."
+    },
+    {
+     "p": "english civil war cavalier soldiers defending castle walls with muskets, smoke",
+     "line": "In the Civil War it was held for the King."
+    },
+    {
+     "p": "a castle under siege by roundhead soldiers with cannons, winter",
+     "line": "It was one of the last Royalist strongholds in Lancashire."
+    },
+    {
+     "p": "soldiers pulling down castle walls with ropes, rubble and dust",
+     "line": "After it surrendered in 1645, it was pulled down.",
+     "say": "After it surrendered in sixteen forty five, it was pulled down."
+    },
+    {
+     "p": "a lone crumbling fragment of a stone tower in a field at dusk",
+     "line": "Only part of one tower still stands."
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "page": "norton-priory-museum-and-gardens",
+   "voice": 2,
+   "tags": "her",
+   "headline": "Secrets under the priory floor",
+   "scenes": [
+    {
+     "p": "a medieval priory church in green countryside, augustinian canons, 12th century",
+     "line": "Norton Priory was a house of Augustinian canons, founded in 1115.",
+     "say": "Norton Priory was a house of Augustinian canons, founded in eleven fifteen."
+    },
+    {
+     "p": "a tudor country house built from old priory stone, gardens",
+     "line": "After it closed in 1536 the Brooke family turned it into a country house.",
+     "say": "After it closed in fifteen thirty six, the Brooke family turned it into a country house."
+    },
+    {
+     "p": "archaeologists excavating stone foundations in the 1970s, trowels, overcast",
+     "line": "Excavations from the 1970s uncovered the priory's foundations,",
+     "say": "Excavations from the nineteen seventies uncovered the priory's foundations,"
+    },
+    {
+     "p": "a medieval patterned clay tiled floor in a trench, soft light",
+     "line": "a medieval tiled floor, and the graves of canons and local people."
+    },
+    {
+     "p": "a giant medieval stone statue of saint christopher carrying a child, museum light",
+     "line": "The star of the museum is a huge 14th-century statue of St Christopher."
+    }
+   ]
+  }
+ ]
+}

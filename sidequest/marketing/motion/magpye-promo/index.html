@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0e1112;
+        --ink: #eef1ef;
+        --red: #e5533f;
+        --green: #5cc98a;
+        --gold: #e2b34a;
+        --font-display: "Archivo Black";
+        --font-body: "Inter";
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; }
+      #root > div { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="26" data-width="1080" data-height="1920">
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html"
+        data-start="0" data-duration="7" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="pins" data-composition-id="pins" data-composition-src="compositions/pins.html"
+        data-start="7" data-duration="11" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html"
+        data-start="18" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <audio id="v1" class="clip" src="assets/vo/v1.wav" data-start="0.2" data-duration="3.32" data-track-index="2"></audio>
+      <audio id="v2" class="clip" src="assets/vo/v2.wav" data-start="3.7" data-duration="2.26" data-track-index="2"></audio>
+      <audio id="v3" class="clip" src="assets/vo/v3.wav" data-start="7.3" data-duration="1.75" data-track-index="2"></audio>
+      <audio id="v4" class="clip" src="assets/vo/v4.wav" data-start="9.25" data-duration="0.88" data-track-index="2"></audio>
+      <audio id="v5" class="clip" src="assets/vo/v5.wav" data-start="10.55" data-duration="1.27" data-track-index="2"></audio>
+      <audio id="v6" class="clip" src="assets/vo/v6.wav" data-start="11.85" data-duration="1.16" data-track-index="2"></audio>
+      <audio id="v7" class="clip" src="assets/vo/v7.wav" data-start="13.15" data-duration="1.4" data-track-index="2"></audio>
+      <audio id="v8" class="clip" src="assets/vo/v8.wav" data-start="14.7" data-duration="2.65" data-track-index="2"></audio>
+      <audio id="v9" class="clip" src="assets/vo/v9.wav" data-start="18.3" data-duration="3.07" data-track-index="2"></audio>
+      <audio id="v10" class="clip" src="assets/vo/v10.wav" data-start="21.6" data-duration="2.54" data-track-index="2"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

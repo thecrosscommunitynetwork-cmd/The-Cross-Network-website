@@ -1,0 +1,38 @@
+{
+ "_about": "Sat 2 Jan 2027 evening story video, made 27 Dec 2026. Lines use only the place's text on themagpyemap.co.uk (legends said as legends). Pictures are AI images (SD-Turbo); the voice is AI.",
+ "style": "cinematic oil painting, dark moody winter atmosphere, dramatic low light, muted earthy colours, northern england, highly detailed, no text",
+ "stories": [
+  {
+   "id": "x08",
+   "page": "stoodley-pike",
+   "voice": 10,
+   "tags": "folk",
+   "headline": "The monument that warns of war",
+   "scenes": [
+    {
+     "p": "a tall dark stone obelisk monument on a bleak high moorland ridge above a deep valley, winter dusk, storm clouds",
+     "line": "On the moor above Todmorden stands Stoodley Pike, a stone monument you can see for miles."
+    },
+    {
+     "p": "a stone obelisk on a hilltop under a pale dawn sky, celebratory mood, distant valley towns",
+     "line": "The first Pike was built in 1814, to celebrate the defeat of Napoleon.",
+     "say": "The first Pike was built in eighteen fourteen, to celebrate the defeat of Napoleon."
+    },
+    {
+     "p": "a collapsed pile of stone rubble on a misty moor where a monument once stood, grey sky",
+     "line": "In 1854 it collapsed.",
+     "say": "In eighteen fifty-four it collapsed."
+    },
+    {
+     "p": "a newly rebuilt tall stone monument on a moorland hill with a balcony, clouds rushing past",
+     "line": "It was rebuilt in 1856. Local legend says that if the Pike falls, war will follow: it fell just as the Crimean War began.",
+     "say": "It was rebuilt in eighteen fifty-six. Local legend says that if the Pike falls, war will follow: it fell just as the Crimean War began."
+    },
+    {
+     "p": "a walker far away seen from behind on a moorland footpath leading to a stone monument, golden evening light, no faces",
+     "line": "Today the Pennine Way passes right beside it."
+    }
+   ]
+  }
+ ]
+}

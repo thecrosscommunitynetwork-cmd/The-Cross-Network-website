@@ -1,0 +1,73 @@
+{
+ "_about": "OMG Exploring batch made 1 Jan 2027 (folder named for the next free date). Lines only from each place's checked map text (lore.json); legends said as legends.",
+ "style": "cinematic oil painting, dark moody winter atmosphere, dramatic low light, muted earthy colours, british isles, highly detailed, no text",
+ "stories": [
+  {
+   "id": "x78",
+   "page": "round-loaf",
+   "voice": 11,
+   "tags": "folk",
+   "headline": "The giant's loaf on Anglezarke Moor",
+   "endQ": "Would you walk out across the moor to see it?",
+   "hook": "Did you know?",
+   "scenes": [
+    {"p": "a large round grassy mound on a bleak open moorland, heather and rough grass, grey sky, no people",
+     "line": "Round Loaf is a large round mound on Anglezarke Moor in Lancashire."},
+    {"p": "a bronze age burial scene far away on a wild moor at dusk, small figures seen from behind, no faces",
+     "line": "It's thought to be a Bronze Age burial mound, about 4,000 years old.",
+     "say": "It's thought to be a Bronze Age burial mound, about four thousand years old."},
+    {"p": "an untouched grassy mound on a lonely moor under a dramatic cloudy sky, no digging, no people",
+     "line": "It has never been excavated."},
+    {"p": "a huge shadowy giant seen from far behind striding across a misty moor, no face",
+     "line": "Local legend says Round Loaf was dropped by a giant."},
+    {"p": "a giant round loaf of bread flying through a stormy sky over a moor, fantasy painting, no people",
+     "line": "Or that it was a loaf a giant threw at a rival."}
+   ]
+  },
+  {
+   "id": "x79",
+   "page": "phoenix-tower-chester",
+   "voice": 4,
+   "tags": "hist",
+   "headline": "The tower where a king watched his army lose",
+   "endQ": "Would you climb Chester's walls to stand where the king stood?",
+   "hook": "Did you know?",
+   "scenes": [
+    {"p": "a square medieval red sandstone tower on old city walls, cloudy sky, no people",
+     "line": "This tower on Chester's city walls is named after a phoenix carved over its door."},
+    {"p": "a carved stone phoenix bird above an old wooden door in a red sandstone wall, close up, no people",
+     "line": "A city guild carved the phoenix in 1613.",
+     "say": "A city guild carved the phoenix in sixteen thirteen."},
+    {"p": "an old sandstone city wall walkway leading to a square tower, soft evening light, no people",
+     "line": "It is also known as King Charles' Tower."},
+    {"p": "a figure in seventeenth century royal clothing seen from behind standing on top of a stone tower looking out over distant fields, no face",
+     "line": "Tradition says King Charles I stood on this tower on 24 September 1645.",
+     "say": "Tradition says King Charles the First stood on this tower on the twenty-fourth of September, sixteen forty-five."},
+    {"p": "a distant seventeenth century cavalry battle on an open heath seen from a city wall, smoke, tiny figures far away, no faces",
+     "line": "From here, it's said, he watched his army defeated at the Battle of Rowton Heath."}
+   ]
+  },
+  {
+   "id": "x80",
+   "page": "glamis-castle",
+   "voice": 8,
+   "tags": "folk",
+   "headline": "The secret room of Glamis Castle",
+   "endQ": "Would you go looking for the hidden room?",
+   "hook": "Did you know?",
+   "scenes": [
+    {"p": "a fairytale scottish castle with pale stone turrets and towers at the end of a long tree-lined drive, misty, no people",
+     "line": "Glamis Castle in Angus has been home to the Lyon family, the Earls of Strathmore, since 1372.",
+     "say": "Glamis Castle in Angus has been home to the Lyon family, the Earls of Strathmore, since thirteen seventy-two."},
+    {"p": "an elegant old castle drawing room with portraits and a fireplace, soft light, no people",
+     "line": "It was the childhood home of Queen Elizabeth the Queen Mother."},
+    {"p": "a grand castle bedroom with a canopy bed and tall windows, candlelight, no people",
+     "line": "And Princess Margaret was born here."},
+    {"p": "a hidden doorway behind a tapestry in a dark castle corridor, a faint glow, mysterious, no people",
+     "line": "Glamis is said to hide a secret room containing a monster."},
+    {"p": "a candlelit card table in a dark castle room, a shadowy horned figure seen from behind holding playing cards, no faces",
+     "line": "A legend also says a lord played cards with the Devil there."}
+   ]
+  }
+ ]
+}

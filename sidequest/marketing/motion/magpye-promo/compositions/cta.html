@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: radial-gradient(900px 900px at 50% 45%, #3a1611 0%, #0e1112 75%); overflow: hidden; }
+    #root .wrap { position: absolute; left: 140px; right: 140px; top: 440px; text-align: center; color: #eef1ef; }
+    #root .free { font: 400 150px/0.95 "Archivo Black"; }
+    #root .free .w { display: block; } #root .free .big { color: #e5533f; font-size: 220px; } #root .free .pop { display: inline-block; }
+    #root .three { display: flex; justify-content: center; gap: 18px; margin-top: 46px; }
+    #root .three span { font: 700 40px/1 "Inter"; background: #eef1ef; color: #0e1112; padding: 16px 24px; border-radius: 16px; }
+    #root .url { font: 400 58px/1 "Archivo Black"; color: #e2b34a; margin-top: 70px; }
+    #root .bio { font: 700 34px/1 "Inter"; color: #a3adab; margin-top: 22px; }
+    #root .ai { margin-top: 40px; font: 700 28px/1 "Inter"; color: #7d8785; }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="c-main" class="clip" data-start="0" data-duration="8">
+      <div class="wrap">
+        <div class="free f1"><span class="w">It's</span><span class="w big"><span class="pop">FREE</span></span><span class="w">to join</span></div>
+        <div class="three"><span class="t1">Explore</span><span class="t2">Collect</span><span class="t3">Share</span></div>
+        <div class="url u1">themagpyemap.co.uk</div>
+        <div class="bio u2">Link in bio 👆</div>
+        <div class="ai">Voiceover: AI-generated voice</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.from(".f1", { scale: 0.5, opacity: 0, duration: 0.6, ease: "back.out(2.2)" }, 0.1);
+    tl.from(".t1", { y: 50, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 1.2);
+    tl.from(".t2", { y: 50, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 1.5);
+    tl.from(".t3", { y: 50, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 1.8);
+    tl.from(".u1", { opacity: 0, y: 30, duration: 0.5, ease: "power3.out" }, 2.6);
+    tl.from(".u2", { opacity: 0, duration: 0.5 }, 3.2);
+    tl.to(".f1 .pop", { scale: 1.08, duration: 0.5, yoyo: true, repeat: 5, ease: "sine.inOut" }, 3.6);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

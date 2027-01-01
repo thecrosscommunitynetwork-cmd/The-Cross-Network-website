@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bramble &amp; Barm | Example online shop by TCCN</title>
+<meta name="description" content="An example online shop built by The Cross Community Network CIC: a made-up Wigan deli and bakery, to show what a TCCN online shop can do.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234b2e5a'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23ffd166' font-family='Georgia'%3EB%3C/text%3E%3C/svg%3E">
+<style>
+:root{--plum:#4b2e5a;--plum2:#311c3d;--berry:#c2416b;--sun:#ffd166;--mint:#3aa98a;--cream:#fff8ef;--ink:#221a26;--soft:#6c6170;--line:#eadfd2;--r:20px;--sh:0 18px 40px -22px rgba(49,28,61,.45)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;font-size:17px}
+a{color:var(--berry)}.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+.demo{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:8px 12px;margin:0}.demo a{color:var(--sun)}
+header{background:var(--plum);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px rgba(0,0,0,.2)}
+header .wrap{display:flex;align-items:center;gap:16px;padding:12px 20px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;margin-right:auto}
+.brand i{width:42px;height:42px;border-radius:12px;background:var(--sun);color:var(--plum);display:grid;place-items:center;font:700 24px Georgia,serif;font-style:normal}
+.brand b{font:700 24px Georgia,serif;line-height:1}.brand small{display:block;color:var(--sun);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.search{flex:0 1 320px;position:relative}.search input{width:100%;border:0;border-radius:999px;padding:11px 16px 11px 40px;font:inherit;font-size:15px}
+.search span{position:absolute;left:14px;top:50%;transform:translateY(-50%)}
+.cartbtn{position:relative;background:var(--sun);color:var(--plum2);border:0;border-radius:999px;padding:10px 18px;font-weight:800;min-height:44px;display:flex;align-items:center;gap:8px}
+.cartbtn .n{background:var(--berry);color:#fff;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+.cartbtn.bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.15)}}
+.hero{background:linear-gradient(120deg,var(--plum2),var(--plum) 55%,#7b3e6f);color:#fff;padding:56px 0 70px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.hero h1{font:700 clamp(38px,6vw,64px)/1.03 Georgia,serif;margin:12px 0 14px}.hero h1 em{color:var(--sun)}
+.hero p{color:#e6d6ea;font-size:19px;max-width:30em}
+.pill{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 14px;font-size:14px}
+.perks{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.perks span{background:rgba(255,255,255,.1);border-radius:12px;padding:8px 12px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;background:var(--berry);color:#fff;text-decoration:none;font-weight:800;padding:13px 22px;min-height:46px;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.ghost{background:transparent;border:2px solid currentColor;color:inherit}.btn.mint{background:var(--mint)}
+.stack{position:relative;height:300px}
+.stack .t{position:absolute;width:170px;height:170px;border-radius:28px;display:grid;place-items:center;font-size:84px;box-shadow:var(--sh);animation:float 6s ease-in-out infinite}
+.stack .t:nth-child(1){background:#ffe6a8;left:10%;top:10%;transform:rotate(-8deg)}.stack .t:nth-child(2){background:#ffd3df;left:45%;top:0;animation-delay:-2s;transform:rotate(6deg)}.stack .t:nth-child(3){background:#c9f0e2;left:28%;top:45%;animation-delay:-4s;transform:rotate(-3deg)}
+@keyframes float{50%{translate:0 -12px}}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:34px 0 18px}
+.chip{border:2px solid var(--plum);background:#fff;color:var(--plum);border-radius:999px;padding:7px 16px;font-weight:700;min-height:44px}
+.chip[aria-pressed=true]{background:var(--plum);color:#fff}
+.bar select{margin-left:auto;border:2px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;background:#fff;min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--sh)}
+.pic{aspect-ratio:4/3;display:grid;place-items:center;font-size:78px;position:relative;border:0;width:100%}
+.pic .tag{position:absolute;left:12px;top:12px;background:var(--berry);color:#fff;border-radius:999px;font-size:12px;font-weight:800;padding:3px 10px}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:18px}.card p{margin:0;color:var(--soft);font-size:15px}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px}
+.price{font-weight:800;font-size:20px;color:var(--plum)}
+.add{border:0;background:var(--plum);color:#fff;border-radius:12px;padding:9px 14px;font-weight:800;min-height:44px}.add:hover{background:var(--berry)}
+.empty{text-align:center;color:var(--soft);padding:40px 0}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:60px 0}
+.how div{background:#fff;border-radius:var(--r);padding:20px;border:1px solid var(--line)}.how b{display:block;font-size:30px}
+.drawer{position:fixed;inset:0;z-index:40;display:none}.drawer.open{display:block}
+.shade{position:absolute;inset:0;background:rgba(34,26,38,.5);animation:fade .2s}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:#fff;display:flex;flex-direction:column;animation:slide .25s ease-out}
+@keyframes slide{from{transform:translateX(100%)}}@keyframes fade{from{opacity:0}}
+.panel header{position:static;background:#fff;color:var(--ink);box-shadow:none;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
+.panel h2{margin:0;font:700 26px Georgia,serif}
+.x{border:0;background:var(--cream);border-radius:12px;width:44px;height:44px;font-size:20px}
+.lines{flex:1;overflow:auto;padding:10px 20px}
+.line{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .e{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:28px}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:800}
+.sum{padding:16px 20px;border-top:1px solid var(--line);background:var(--cream)}
+.sum p{display:flex;justify-content:space-between;margin:4px 0}.sum .tot{font-size:20px;font-weight:800}
+.opt{display:flex;gap:8px;margin:8px 0 12px}.opt label{flex:1;border:2px solid var(--line);border-radius:12px;padding:8px;text-align:center;font-weight:700;cursor:pointer;background:#fff}
+.opt input{position:absolute;opacity:0}.opt input:checked+span{color:var(--plum)}.opt label:has(input:checked){border-color:var(--plum);background:#f6eef9}
+.opt label:has(input:focus-visible){outline:3px solid var(--sun)}
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:16px}.modal.open{display:grid}
+.modal .box{position:relative;background:#fff;border-radius:24px;max-width:520px;width:100%;padding:26px;animation:pop .2s}
+@keyframes pop{from{transform:scale(.95);opacity:0}}
+.modal label{display:grid;gap:4px;font-weight:600;margin:10px 0}.modal input,.modal textarea{font:inherit;border:1px solid #cfc3d3;border-radius:12px;padding:11px}
+.msg{font-weight:700;color:var(--berry);min-height:1.4em;margin:6px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}.toast.show{opacity:1}
+footer{background:var(--plum2);color:#d8c9de;padding:30px 0;font-size:15px}footer a{color:#fff}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.stack{display:none}.how{grid-template-columns:1fr 1fr}.search{display:none}}
+@media (max-width:520px){.toast{top:80px;bottom:auto;max-width:90vw;text-align:center}.how{grid-template-columns:1fr}.bar select{margin-left:0;width:100%}.brand small{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<p class="demo">🛍️ <b>Example online shop</b> by <a href="https://thecrossnetwork.co.uk/web-design">The Cross Community Network CIC</a>. Bramble &amp; Barm is a made-up shop and the prices are examples. Nothing is sold and no payment is taken.</p>
+<header><div class="wrap">
+  <a class="brand" href="#top"><i>B</i><span><b>Bramble &amp; Barm</b><small>Deli · Bakery · Wigan</small></span></a>
+  <label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Search the shop" aria-label="Search the shop"></label>
+  <button class="cartbtn" id="openCart" aria-label="Open basket">🧺 Basket <span class="n" id="count">0</span></button>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="pill">Fresh every morning · Order online</span>
+    <h1>Local bakes and deli treats, <em>ready when you are</em></h1>
+    <p>Pick your favourites, choose collection or local delivery, and we'll have them ready.</p>
+    <a class="btn" href="#shop">Start shopping</a>
+    <div class="perks"><span>🚲 Local delivery</span><span>🏪 Free click &amp; collect</span><span>💳 Secure checkout</span></div>
+  </div>
+  <div class="stack" aria-hidden="true"><div class="t">🥐</div><div class="t">🧀</div><div class="t">🍓</div></div>
+</div></section>
+
+<div class="wrap" id="shop">
+  <div class="bar" role="group" aria-label="Filter products">
+    <button class="chip" aria-pressed="true" data-cat="all">All</button>
+    <button class="chip" aria-pressed="false" data-cat="bakery">🥖 Bakery</button>
+    <button class="chip" aria-pressed="false" data-cat="deli">🧀 Deli</button>
+    <button class="chip" aria-pressed="false" data-cat="sweet">🍰 Sweet treats</button>
+    <button class="chip" aria-pressed="false" data-cat="hampers">🎁 Hampers</button>
+    <select id="sort" aria-label="Sort products"><option value="pop">Most popular</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
+  </div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+
+  <div class="how">
+    <div><b>1️⃣</b>Pick what you'd like and add it to your basket.</div>
+    <div><b>2️⃣</b>Choose free collection or local delivery.</div>
+    <div><b>3️⃣</b>Pay securely online (on a real shop).</div>
+    <div><b>4️⃣</b>Get an email when your order is ready.</div>
+  </div>
+</div>
+</main>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="shade" data-close></div>
+  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="bh">
+    <header><h2 id="bh">Your basket</h2><button class="x" data-close aria-label="Close basket">✕</button></header>
+    <div class="lines" id="lines"></div>
+    <div class="sum">
+      <div class="opt" role="radiogroup" aria-label="Delivery or collection">
+        <label><input type="radio" name="ship" value="0" checked><span>🏪 Collect (free)</span></label>
+        <label><input type="radio" name="ship" value="350"><span>🚲 Deliver (£3.50)</span></label>
+      </div>
+      <p><span>Items</span><span id="sub">£0.00</span></p>
+      <p><span>Delivery</span><span id="shipv">Free</span></p>
+      <p class="tot"><span>Total</span><span id="tot">£0.00</span></p>
+      <button class="btn mint" id="checkout" style="width:100%;margin-top:10px">Go to checkout</button>
+    </div>
+  </aside>
+</div>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="shade" data-mclose></div>
+  <form class="box" id="form" role="dialog" aria-modal="true" aria-labelledby="ch" novalidate>
+    <button type="button" class="x" data-mclose aria-label="Close checkout" style="position:absolute;right:16px;top:16px">✕</button>
+    <h2 id="ch" style="font-family:Georgia,serif;margin:0 0 4px">Checkout</h2>
+    <p style="color:var(--soft);margin:0">This is an example. On a real shop, the next step takes a secure card payment.</p>
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Notes for the shop (optional)<textarea name="notes" rows="2"></textarea></label>
+    <p class="msg" id="fmsg" role="status"></p>
+    <button class="btn" type="submit" style="width:100%">Place example order</button>
+  </form>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<footer><div class="wrap">Bramble &amp; Barm is a made-up shop to show what an online shop can do. Want one for your business? <a href="https://thecrossnetwork.co.uk/web-design#prices">Online shops from £1,499 at The Cross Community Network CIC</a>.</div></footer>
+
+<script>
+// Example products for a made-up shop. Prices are in pence.
+const P=[
+ {id:1,n:'Sourdough loaf',d:'Slow-proved, crackly crust',c:'bakery',p:450,e:'🍞',bg:'#ffe6a8',pop:9},
+ {id:2,n:'Butter croissants (4)',d:'Flaky and golden',c:'bakery',p:520,e:'🥐',bg:'#ffeccc',pop:8,t:'Best seller'},
+ {id:3,n:'Barm cakes (6)',d:'Soft, floury, perfect for butties',c:'bakery',p:300,e:'🥯',bg:'#fff0d6',pop:10},
+ {id:4,n:'Lancashire cheese',d:'Crumbly, 250g',c:'deli',p:480,e:'🧀',bg:'#fff4b8',pop:7},
+ {id:5,n:'Pork pie',d:'Hand-raised, serves 2',c:'deli',p:390,e:'🥧',bg:'#f6dcc0',pop:6},
+ {id:6,n:'Olives & antipasti',d:'Deli pot, 200g',c:'deli',p:350,e:'🫒',bg:'#d9efd0',pop:4},
+ {id:7,n:'Strawberry tart',d:'Fresh cream and berries',c:'sweet',p:420,e:'🍓',bg:'#ffd3df',pop:7,t:'New'},
+ {id:8,n:'Chocolate brownies (4)',d:'Gooey middles',c:'sweet',p:600,e:'🍫',bg:'#e9d3c4',pop:9},
+ {id:9,n:'Eccles cakes (4)',d:'Buttery pastry, spiced fruit',c:'sweet',p:480,e:'🍪',bg:'#f3e1c7',pop:5},
+ {id:10,n:'Picnic hamper',d:'Bread, cheese, pie and treats',c:'hampers',p:3500,e:'🧺',bg:'#c9f0e2',pop:6},
+ {id:11,n:'Afternoon tea box',d:'Scones, cakes and sandwiches for 2',c:'hampers',p:2800,e:'🫖',bg:'#e3dcf7',pop:8,t:'Gift idea'},
+ {id:12,n:'Gift voucher',d:'Any amount from £10',c:'hampers',p:1000,e:'🎁',bg:'#ffe0ea',pop:3}];
+const $=s=>document.querySelector(s), gbp=p=>'£'+(p/100).toFixed(2);
+let cat='all', basket=JSON.parse(localStorage.getItem('bb-basket')||'{}');
+const save=()=>localStorage.setItem('bb-basket',JSON.stringify(basket));
+function el(tag,attrs={},kids=[]){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==='text')e.textContent=v;else if(k==='style')e.style.cssText=v;else e.setAttribute(k,v)}kids.forEach(k=>e.append(k));return e}
+function render(){
+  const q=$('#q').value.trim().toLowerCase(), s=$('#sort').value;
+  let list=P.filter(x=>(cat==='all'||x.c===cat)&&(!q||(x.n+' '+x.d).toLowerCase().includes(q)));
+  list.sort((a,b)=>s==='lo'?a.p-b.p:s==='hi'?b.p-a.p:b.pop-a.pop);
+  const g=$('#grid');g.replaceChildren();
+  if(!list.length){g.append(el('p',{class:'empty',text:'Nothing matches that. Try another word.'}));return}
+  list.forEach(x=>{
+    const pic=el('div',{class:'pic',style:'background:'+x.bg,'aria-hidden':'true',text:x.e});if(x.t)pic.append(el('span',{class:'tag',text:x.t}));
+    const add=el('button',{class:'add','aria-label':'Add '+x.n+' to basket',text:'Add +'});add.onclick=()=>addItem(x.id);
+    g.append(el('article',{class:'card'},[pic,el('div',{class:'body'},[el('h3',{text:x.n}),el('p',{text:x.d}),el('div',{class:'row'},[el('span',{class:'price',text:gbp(x.p)}),add])])]));
+  });
+}
+function addItem(id){basket[id]=(basket[id]||0)+1;save();paint();toast(P.find(x=>x.id===id).n+' added to your basket');const b=$('#openCart');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+function paint(){
+  const ids=Object.keys(basket).filter(k=>basket[k]>0), n=ids.reduce((a,k)=>a+basket[k],0);
+  $('#count').textContent=n;const L=$('#lines');L.replaceChildren();
+  if(!ids.length)L.append(el('p',{class:'empty',text:'Your basket is empty.'}));
+  let sub=0;ids.forEach(k=>{const x=P.find(p=>p.id==k);sub+=x.p*basket[k];
+    const minus=el('button',{'aria-label':'One less '+x.n,text:'−'}),plus=el('button',{'aria-label':'One more '+x.n,text:'+'});
+    minus.onclick=()=>{basket[k]--;if(basket[k]<=0)delete basket[k];save();paint()};plus.onclick=()=>{basket[k]++;save();paint()};
+    L.append(el('div',{class:'line'},[el('div',{class:'e',style:'background:'+x.bg,'aria-hidden':'true',text:x.e}),el('div',{},[el('b',{text:x.n}),el('div',{class:'qty'},[minus,el('span',{text:String(basket[k])}),plus])]),el('b',{text:gbp(x.p*basket[k])})]))});
+  const ship=ids.length?+document.querySelector('[name=ship]:checked').value:0;
+  $('#sub').textContent=gbp(sub);$('#shipv').textContent=ship?gbp(ship):'Free';$('#tot').textContent=gbp(sub+ship);$('#checkout').disabled=!ids.length;
+}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)}
+let last=null;
+function open(id){last=document.activeElement;const d=$(id);d.classList.add('open');d.setAttribute('aria-hidden','false');setTimeout(()=>d.querySelector('button,input').focus(),50)}
+function close(id){const d=$(id);d.classList.remove('open');d.setAttribute('aria-hidden','true');last&&last.focus()}
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('#q').oninput=render;$('#sort').onchange=render;
+document.querySelectorAll('[name=ship]').forEach(r=>r.onchange=paint);
+$('#openCart').onclick=()=>open('#drawer');
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>close('#drawer'));
+document.querySelectorAll('[data-mclose]').forEach(b=>b.onclick=()=>close('#modal'));
+$('#checkout').onclick=()=>{close('#drawer');open('#modal')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#modal').classList.contains('open'))close('#modal');else if($('#drawer').classList.contains('open'))close('#drawer')}});
+$('#form').onsubmit=e=>{e.preventDefault();const f=e.target,m=$('#fmsg');
+  const bad=[...f.querySelectorAll('[required]')].find(x=>!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value)));
+  if(bad){m.textContent='Please check: '+bad.closest('label').firstChild.textContent.trim();bad.focus();return}
+  basket={};save();paint();f.reset();close('#modal');toast('Thanks! That was an example order. Nothing was charged.')};
+render();paint();
+</script>
+</body>
+</html>

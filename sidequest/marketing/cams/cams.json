@@ -1,0 +1,444 @@
+{
+ "list": [
+  {
+   "y": "icwJLbTOvyk",
+   "n": "Seacombe Ferry & Liverpool waterfront",
+   "a": "Wallasey, Wirral",
+   "ch": "Mersey View Live",
+   "lat": 53.409793,
+   "lng": -3.0162578,
+   "src": "OpenStreetMap: Seacombe Ferry",
+   "live": true
+  },
+  {
+   "y": "jLyy1TdfnYQ",
+   "n": "Ramsbottom station (north)",
+   "a": "East Lancashire Railway",
+   "ch": "Railcam - ELR- 2",
+   "lat": 53.6473535,
+   "lng": -2.3146606,
+   "src": "OpenStreetMap: Ramsbottom",
+   "live": true
+  },
+  {
+   "y": "V2bRIiCd5f0",
+   "n": "Ramsbottom station (looking north)",
+   "a": "East Lancashire Railway",
+   "ch": "Railcam - ELR- 2",
+   "lat": 53.6473535,
+   "lng": -2.3146606,
+   "src": "OpenStreetMap: Ramsbottom",
+   "live": true
+  },
+  {
+   "y": "97pbmWNTQw0",
+   "n": "Rawtenstall signal box",
+   "a": "East Lancashire Railway",
+   "ch": "Railcam - ELR- 2",
+   "lat": 53.698586,
+   "lng": -2.2918033,
+   "src": "OpenStreetMap: Rawtenstall",
+   "live": true
+  },
+  {
+   "y": "W-iQhbYyUcI",
+   "n": "Rawtenstall crossing",
+   "a": "East Lancashire Railway",
+   "ch": "Railcam - ELR- 2",
+   "lat": 53.698586,
+   "lng": -2.2918033,
+   "src": "OpenStreetMap: Rawtenstall",
+   "live": true
+  },
+  {
+   "y": "UUssiy2sgvU",
+   "n": "Rawtenstall station platform",
+   "a": "East Lancashire Railway",
+   "ch": "Railcam - ELR- 2",
+   "lat": 53.698586,
+   "lng": -2.2918033,
+   "src": "OpenStreetMap: Rawtenstall",
+   "live": true
+  },
+  {
+   "y": "xdNbJ9g_K38",
+   "n": "Heywood station",
+   "a": "East Lancashire Railway",
+   "ch": "Railcam - ELR",
+   "lat": 53.589009,
+   "lng": -2.2070104,
+   "src": "OpenStreetMap: Heywood",
+   "live": true
+  },
+  {
+   "y": "g5lBo2j-AZI",
+   "n": "Heywood station (towards Bury)",
+   "a": "East Lancashire Railway",
+   "ch": "Railcam - ELR",
+   "lat": 53.589009,
+   "lng": -2.2070104,
+   "src": "OpenStreetMap: Heywood",
+   "live": true
+  },
+  {
+   "y": "5u0JwNVmEEE",
+   "n": "Burrs Country Park station",
+   "a": "East Lancashire Railway",
+   "ch": "Railcam - ELR- 2",
+   "lat": 53.6113055,
+   "lng": -2.3032556,
+   "src": "OpenStreetMap: Burrs Country Park Halt",
+   "live": true
+  },
+  {
+   "y": "rKCC6_8SWmI",
+   "n": "Townsend Fold signal box",
+   "a": "East Lancashire Railway",
+   "ch": "Railcam - ELR- 2",
+   "lat": 53.6930425,
+   "lng": -2.3010029,
+   "src": "OpenStreetMap: Townsend Fold Signal Box",
+   "live": true
+  },
+  {
+   "y": "MK6MjpRLPWs",
+   "n": "Lake Windermere at Low Wood Bay",
+   "a": "Lake District",
+   "ch": "English Lakes Hotels, Resorts & Venues",
+   "lat": 54.4103269,
+   "lng": -2.9478095,
+   "src": "OpenStreetMap: Low Wood Bay Resort & Spa",
+   "live": true
+  },
+  {
+   "y": "BnIq_jumCl8",
+   "n": "Horton-in-Ribblesdale station",
+   "a": "Settle–Carlisle line",
+   "ch": "Railcam",
+   "lat": 54.149217,
+   "lng": -2.3020982,
+   "src": "OpenStreetMap: Horton-in-Ribblesdale",
+   "live": true
+  },
+  {
+   "y": "-mzoyELW2Tg",
+   "n": "Pen-y-Ghent from Horton station",
+   "a": "Yorkshire Dales",
+   "ch": "Railcam Live2",
+   "lat": 54.149217,
+   "lng": -2.3020982,
+   "src": "OpenStreetMap: Horton-in-Ribblesdale",
+   "live": true
+  },
+  {
+   "y": "k8DV46qMblY",
+   "n": "Ribblehead Viaduct",
+   "a": "Settle–Carlisle line",
+   "ch": "Railcam Live2",
+   "lat": 54.2104113,
+   "lng": -2.3700898,
+   "src": "OpenStreetMap: Ribblehead Viaduct",
+   "live": true
+  },
+  {
+   "y": "yWKuWgVgFDQ",
+   "n": "Oxenhope station",
+   "a": "Keighley & Worth Valley Railway",
+   "ch": "RailcamLive- Heritage-5-KWVR",
+   "lat": 53.8149232,
+   "lng": -1.9524846,
+   "src": "OpenStreetMap: Oxenhope",
+   "live": true
+  },
+  {
+   "y": "LSnDVHJKrXQ",
+   "n": "Oakworth station (The Railway Children)",
+   "a": "Keighley & Worth Valley Railway",
+   "ch": "RailcamLive- Heritage-5-KWVR",
+   "lat": 53.8413266,
+   "lng": -1.9419575,
+   "src": "OpenStreetMap: Oakworth",
+   "live": true
+  },
+  {
+   "y": "9k_sQv7EMoU",
+   "n": "Haworth station",
+   "a": "Keighley & Worth Valley Railway",
+   "ch": "RailcamLive- Heritage-5-KWVR",
+   "lat": 53.8313183,
+   "lng": -1.9488416,
+   "src": "OpenStreetMap: Haworth",
+   "live": true
+  },
+  {
+   "y": "HBCiJLaafLk",
+   "n": "Manchester Airport",
+   "a": "Manchester",
+   "ch": "Lena Magic Travel ",
+   "lat": 53.3503197,
+   "lng": -2.2798822,
+   "src": "OpenStreetMap: Manchester Airport",
+   "live": true
+  },
+  {
+   "y": "t65TCpcJOPQ",
+   "n": "Crewe station",
+   "a": "Cheshire",
+   "ch": "Railcam",
+   "lat": 53.0889629,
+   "lng": -2.4326364,
+   "src": "OpenStreetMap: Crewe",
+   "live": true
+  },
+  {
+   "y": "LMUz_1hJOiM",
+   "n": "York station",
+   "a": "York",
+   "ch": "Railcam",
+   "lat": 53.9577037,
+   "lng": -1.0937301,
+   "src": "OpenStreetMap: York",
+   "live": true
+  },
+  {
+   "y": "4P2n_wCQAHo",
+   "n": "York South, Dringhouses",
+   "a": "York",
+   "ch": "Railcam",
+   "lat": 53.9437736,
+   "lng": -1.1105243,
+   "src": "OpenStreetMap: York Model Engineers",
+   "live": true
+  },
+  {
+   "y": "L60Zg6dY0fU",
+   "n": "Highley station",
+   "a": "Severn Valley Railway",
+   "ch": "Severn Valley Railway",
+   "lat": 52.444908,
+   "lng": -2.3705819,
+   "src": "OpenStreetMap: Highley",
+   "live": true
+  },
+  {
+   "y": "oURn7l3gpr4",
+   "n": "Blue Anchor station",
+   "a": "West Somerset Railway",
+   "ch": "RailcamLive - WSR ",
+   "lat": 51.1816647,
+   "lng": -3.4009333,
+   "src": "OpenStreetMap: Blue Anchor",
+   "live": true
+  },
+  {
+   "y": "rSDPkfCzqnA",
+   "n": "Bishops Lydeard station",
+   "a": "West Somerset Railway",
+   "ch": "RailcamLive - WSR ",
+   "lat": 51.0541419,
+   "lng": -3.1941161,
+   "src": "OpenStreetMap: Bishops Lydeard",
+   "live": true
+  },
+  {
+   "y": "77rYzQYyQYQ",
+   "n": "Williton station",
+   "a": "West Somerset Railway",
+   "ch": "RailcamLive - WSR ",
+   "lat": 51.1664654,
+   "lng": -3.3094908,
+   "src": "OpenStreetMap: Williton",
+   "live": true
+  },
+  {
+   "y": "oKHp1joZDMU",
+   "n": "Weymouth Beach",
+   "a": "Dorset",
+   "ch": "Beach Life Cams",
+   "lat": 50.6103088,
+   "lng": -2.4524221,
+   "src": "YouTube stream location",
+   "live": true
+  },
+  {
+   "y": "OYVUBm7AB1Y",
+   "n": "Bowleaze Cove",
+   "a": "Weymouth, Dorset",
+   "ch": "Beach Life Cams",
+   "lat": 50.6363559,
+   "lng": -2.4215114,
+   "src": "YouTube stream location",
+   "live": true
+  },
+  {
+   "y": "ev1hgKJlnQA",
+   "n": "Weymouth Harbour & lifting bridge",
+   "a": "Dorset",
+   "ch": "Beach Life Cams",
+   "lat": 50.6072874,
+   "lng": -2.4535618,
+   "src": "YouTube stream location",
+   "live": true
+  },
+  {
+   "y": "Ee4dRpBkMX4",
+   "n": "Chesil Beach",
+   "a": "Portland, Dorset",
+   "ch": "Beach Life Cams",
+   "lat": 50.5580425,
+   "lng": -2.4474056,
+   "src": "OpenStreetMap: Quiddles",
+   "live": true
+  },
+  {
+   "y": "LBRP0bSgAro",
+   "n": "Ventnor beach & esplanade",
+   "a": "Isle of Wight",
+   "ch": "Isle of Wight",
+   "lat": 50.5927979,
+   "lng": -1.2085438,
+   "src": "OpenStreetMap: Ventnor Beach",
+   "live": true
+  },
+  {
+   "y": "8lbAbc2REyQ",
+   "n": "Cowes Floating Bridge",
+   "a": "Isle of Wight",
+   "ch": "Isle of Wight",
+   "lat": 50.7576897,
+   "lng": -1.291449,
+   "src": "OpenStreetMap: Cowes Floating Bridge (Chain Ferry)",
+   "live": true
+  },
+  {
+   "y": "I0A2zRu1R0Q",
+   "n": "Sandown beach & esplanade",
+   "a": "Isle of Wight",
+   "ch": "Isle of Wight",
+   "lat": 50.6517396,
+   "lng": -1.1541643,
+   "src": "OpenStreetMap: Sandown Pier",
+   "live": true
+  },
+  {
+   "y": "F6OU02d_vx4",
+   "n": "The Needles from Alum Bay",
+   "a": "Isle of Wight",
+   "ch": "Isle of Wight Webcams - Channel 2",
+   "lat": 50.66720015,
+   "lng": -1.5706106499999999,
+   "src": "OpenStreetMap: Alum Bay",
+   "live": true
+  },
+  {
+   "y": "QO-hO_kwwmY",
+   "n": "Red Funnel ferry, Southampton",
+   "a": "Hampshire",
+   "ch": "Solent Ships",
+   "lat": 50.8961075,
+   "lng": -1.4047561,
+   "src": "OpenStreetMap: Red Funnel Terminal",
+   "live": true
+  },
+  {
+   "y": "R1P9v9bEtuk",
+   "n": "Ryde Pier & the Solent",
+   "a": "Isle of Wight",
+   "ch": "Railcam",
+   "lat": 50.7321861,
+   "lng": -1.1590429,
+   "src": "OpenStreetMap: Royal Esplanade Hotel",
+   "live": true
+  },
+  {
+   "y": "bmNAteGGFpA",
+   "n": "Porthcawl pier & lighthouse",
+   "a": "South Wales",
+   "ch": "PC1 Limited",
+   "lat": 51.478968,
+   "lng": -3.705163,
+   "src": "YouTube stream location",
+   "live": true
+  },
+  {
+   "y": "gDbUG0oE0Dk",
+   "n": "Saundersfoot harbour & bay",
+   "a": "Pembrokeshire",
+   "ch": "St Brides Spa Hotel",
+   "lat": 51.7087625,
+   "lng": -4.698131,
+   "src": "OpenStreetMap: St Brides Spa Hotel",
+   "live": true
+  },
+  {
+   "y": "zMCea32gpmg",
+   "n": "Abbey Road crossing",
+   "a": "London",
+   "ch": "EarthCam",
+   "lat": 51.5319966,
+   "lng": -0.1782181,
+   "src": "OpenStreetMap: Abbey Road Studios",
+   "live": true
+  },
+  {
+   "y": "QnlyCIEF7Gs",
+   "n": "Epping station",
+   "a": "London Underground",
+   "ch": "Railcam Live1",
+   "lat": 51.6936318,
+   "lng": 0.1139888,
+   "src": "OpenStreetMap: Epping",
+   "live": true
+  },
+  {
+   "y": "6d_rJQOK8Mc",
+   "n": "Seaton Tramway, Riverside",
+   "a": "Devon",
+   "ch": "Railcam Live-NG-Railways",
+   "lat": 50.7075665,
+   "lng": -3.0606212,
+   "src": "OpenStreetMap: Seaton Tramway, Riverside Depot Webcam",
+   "live": true
+  },
+  {
+   "y": "succ1fhHm7I",
+   "n": "Dawlish sea front",
+   "a": "Devon",
+   "ch": "Coast Cams",
+   "lat": 50.5818145,
+   "lng": -3.4656457,
+   "src": "YouTube stream location",
+   "live": true
+  },
+  {
+   "y": "c1-8Qg8bQec",
+   "n": "Dartmouth harbour & River Dart",
+   "a": "Devon",
+   "ch": "Coast Cams",
+   "lat": 50.352517,
+   "lng": -3.578807,
+   "src": "YouTube stream location",
+   "live": true
+  },
+  {
+   "y": "GqfP8KWqPJI",
+   "n": "Swanage Bay",
+   "a": "Dorset",
+   "ch": "Beach Life Cams",
+   "lat": 50.6187895,
+   "lng": -1.9510486,
+   "src": "OpenStreetMap: Swanage Beach",
+   "live": true
+  },
+  {
+   "y": "Tm61mTbU0vA",
+   "n": "Seatown Beach",
+   "a": "Jurassic Coast, Dorset",
+   "ch": "West Dorset Leisure Holidays",
+   "lat": 50.7225179,
+   "lng": -2.8235026,
+   "src": "OpenStreetMap: Anchor Inn",
+   "live": true
+  }
+ ]
+}

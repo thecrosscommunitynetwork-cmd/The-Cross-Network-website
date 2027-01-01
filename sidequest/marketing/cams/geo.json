@@ -1,0 +1,380 @@
+{
+ "seacombe": [
+  [
+   53.409793,
+   -3.0162578,
+   "Seacombe Ferry"
+  ],
+  [
+   53.4096132,
+   -3.0162535,
+   "Seacombe Ferry/stop A"
+  ],
+  [
+   53.4093995,
+   -3.0170759,
+   "Seacombe Ferry/stop B"
+  ],
+  [
+   53.4097846,
+   -3.0161824,
+   "Seacombe Ferry"
+  ]
+ ],
+ "ramsbottom": [
+  [
+   53.6473535,
+   -2.3146606,
+   "Ramsbottom"
+  ]
+ ],
+ "rawtenstall": [
+  [
+   53.698586,
+   -2.2918033,
+   "Rawtenstall"
+  ]
+ ],
+ "bury": [],
+ "heywood": [
+  [
+   53.589009,
+   -2.2070104,
+   "Heywood"
+  ]
+ ],
+ "burrs": [
+  [
+   53.6113055,
+   -2.3032556,
+   "Burrs Country Park Halt"
+  ]
+ ],
+ "townsend": [
+  [
+   53.6930032,
+   -2.2974272,
+   "Townsend Fold"
+  ],
+  [
+   53.6930425,
+   -2.3010029,
+   "Townsend Fold Signal Box"
+  ]
+ ],
+ "lowwood": [
+  [
+   54.408995,
+   -2.9485174,
+   "Watersports at Low Wood Bay"
+  ],
+  [
+   54.4106455,
+   -2.9480376,
+   "The Spa at Low Wood Bay"
+  ],
+  [
+   54.4103269,
+   -2.9478095,
+   "Low Wood Bay Resort & Spa"
+  ],
+  [
+   54.4101788,
+   -2.9483734,
+   "Low Wood Bay Lawn"
+  ]
+ ],
+ "horton": [
+  [
+   54.149217,
+   -2.3020982,
+   "Horton-in-Ribblesdale"
+  ]
+ ],
+ "ribviaduct": [
+  [
+   54.2104113,
+   -2.3700898,
+   "Ribblehead Viaduct"
+  ],
+  [
+   54.2103132,
+   -2.3700192,
+   "Ribblehead Viaduct"
+  ]
+ ],
+ "stationinn": [],
+ "oxenhope": [
+  [
+   53.8149232,
+   -1.9524846,
+   "Oxenhope"
+  ]
+ ],
+ "oakworth": [
+  [
+   53.8413266,
+   -1.9419575,
+   "Oakworth"
+  ]
+ ],
+ "haworth": [
+  [
+   53.8313183,
+   -1.9488416,
+   "Haworth"
+  ]
+ ],
+ "manair": [
+  [
+   53.3503197,
+   -2.2798822,
+   "Manchester Airport"
+  ]
+ ],
+ "crewe": [
+  [
+   53.0889629,
+   -2.4326364,
+   "Crewe"
+  ]
+ ],
+ "york": [
+  [
+   53.9577037,
+   -1.0937301,
+   "York"
+  ]
+ ],
+ "sidings": [
+  [
+   53.9597266,
+   -1.0929841,
+   "Exam Sidings"
+  ],
+  [
+   53.9615979,
+   -1.1120546,
+   "Sidings Gardens"
+  ]
+ ],
+ "dringhouses": [
+  [
+   53.9437736,
+   -1.1105243,
+   "York Model Engineers"
+  ],
+  [
+   53.9445614,
+   -1.110518,
+   "York Model Engineers"
+  ],
+  [
+   53.9450105,
+   -1.1101146,
+   "York Model Engineers"
+  ]
+ ],
+ "highley": [
+  [
+   52.444908,
+   -2.3705819,
+   "Highley"
+  ]
+ ],
+ "blueanchor": [
+  [
+   51.1816647,
+   -3.4009333,
+   "Blue Anchor"
+  ]
+ ],
+ "bishops": [
+  [
+   51.0541419,
+   -3.1941161,
+   "Bishops Lydeard"
+  ]
+ ],
+ "williton": [
+  [
+   51.1664654,
+   -3.3094908,
+   "Williton"
+  ]
+ ],
+ "quiddles": [
+  [
+   50.5580425,
+   -2.4474056,
+   "Quiddles"
+  ]
+ ],
+ "ventnor": [
+  [
+   50.5927979,
+   -1.2085438,
+   "Ventnor Beach"
+  ]
+ ],
+ "floatbridge": [
+  [
+   50.7580925,
+   -1.2923969,
+   "Floating Bridge Office"
+  ],
+  [
+   50.7576897,
+   -1.291449,
+   "Cowes Floating Bridge (Chain Ferry)"
+  ]
+ ],
+ "sandown": [
+  [
+   50.6517396,
+   -1.1541643,
+   "Sandown Pier"
+  ]
+ ],
+ "alumbay": [
+  [
+   50.6678791,
+   -1.5657608,
+   "Alum Bay"
+  ],
+  [
+   50.6665212,
+   -1.5754605,
+   "Alum Bay"
+  ]
+ ],
+ "redfunnel": [
+  [
+   50.8943782,
+   -1.4052482,
+   "Red Funnel Terminal 2"
+  ],
+  [
+   50.8961075,
+   -1.4047561,
+   "Red Funnel Terminal"
+  ],
+  [
+   50.8961203,
+   -1.4049844,
+   "Red Funnel Terminal"
+  ],
+  [
+   50.8957021,
+   -1.4064069,
+   "Red Funnel Terminal 1"
+  ]
+ ],
+ "ryde": [
+  [
+   50.7321861,
+   -1.1590429,
+   "Royal Esplanade Hotel"
+  ]
+ ],
+ "stbrides": [
+  [
+   51.708887,
+   -4.6980751,
+   "Cliff Restaurant, St Brides Hotel"
+  ],
+  [
+   51.7087625,
+   -4.698131,
+   "St Brides Spa Hotel"
+  ],
+  [
+   51.7078953,
+   -4.6987545,
+   "St Brides Hill Substation"
+  ]
+ ],
+ "fortwilliam": [
+  [
+   56.8196391,
+   -5.1095925,
+   "Middle Street Car Park"
+  ],
+  [
+   56.8179664,
+   -5.1096297,
+   "Viewforth Car Park"
+  ],
+  [
+   56.8180529,
+   -5.109026,
+   ""
+  ],
+  [
+   56.8178539,
+   -5.1086833,
+   ""
+  ]
+ ],
+ "hastings": [],
+ "abbeyroad": [
+  [
+   51.5319966,
+   -0.1782181,
+   "Abbey Road Studios"
+  ]
+ ],
+ "epping": [
+  [
+   51.6936318,
+   0.1139888,
+   "Epping"
+  ]
+ ],
+ "seaton": [
+  [
+   50.7080819,
+   -3.0605451,
+   "Riverside Halt"
+  ],
+  [
+   50.7045756,
+   -3.06023,
+   "Riverside Way"
+  ],
+  [
+   50.7075665,
+   -3.0606212,
+   "Seaton Tramway, Riverside Depot Webcam"
+  ],
+  [
+   50.7044852,
+   -3.060221,
+   "Riverside Way"
+  ]
+ ],
+ "swanage": [
+  [
+   50.6187895,
+   -1.9510486,
+   "Swanage Beach"
+  ],
+  [
+   50.607811,
+   -1.9502217,
+   ""
+  ],
+  [
+   50.6078355,
+   -1.9533886,
+   ""
+  ]
+ ],
+ "seatown": [
+  [
+   50.7225179,
+   -2.8235026,
+   "Anchor Inn"
+  ]
+ ]
+}

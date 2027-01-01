@@ -1,0 +1,1123 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 8
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 29,
+    "infoCount": 1,
+    "findings": [
+      {
+        "selector": "div.t1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hook.html",
+        "bbox": {
+          "x": 221.69,
+          "y": 836,
+          "width": 636.61,
+          "height": 331.5
+        },
+        "time": 2.833,
+        "rect": {
+          "left": 221.69,
+          "top": 836,
+          "right": 858.3,
+          "bottom": 1167.5,
+          "width": 636.61,
+          "height": 331.5
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "One network.",
+        "message": "<div> \"One network.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.833,
+        "lastSeen": 2.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.833
+        ]
+      },
+      {
+        "selector": "div.t2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hook.html",
+        "bbox": {
+          "x": 166.72,
+          "y": 1176,
+          "width": 746.55,
+          "height": 149.3
+        },
+        "time": 2.833,
+        "rect": {
+          "left": 166.72,
+          "top": 1176,
+          "right": 913.27,
+          "bottom": 1325.3,
+          "width": 746.55,
+          "height": 149.3
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Everything your business needs.",
+        "message": "<div> \"Everything your business needs.\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (right and bottom edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.833,
+        "lastSeen": 2.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.833
+        ]
+      },
+      {
+        "selector": "#sv > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/services.html",
+        "bbox": {
+          "x": 90,
+          "y": 190,
+          "width": 335.84,
+          "height": 51
+        },
+        "time": 8.5,
+        "rect": {
+          "left": 90,
+          "top": 190,
+          "right": 425.84,
+          "bottom": 241,
+          "width": 335.84,
+          "height": 51
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "WHAT WE DO",
+        "message": "<div> \"WHAT WE DO\" is outside the safe area: TikTok (left and top edges), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.5,
+        "lastSeen": 8.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.5
+        ]
+      },
+      {
+        "selector": "#sv > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/services.html",
+        "bbox": {
+          "x": 90,
+          "y": 237,
+          "width": 682.38,
+          "height": 121
+        },
+        "time": 8.5,
+        "rect": {
+          "left": 90,
+          "top": 237,
+          "right": 772.38,
+          "bottom": 358,
+          "width": 682.38,
+          "height": 121
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Made in Wigan.",
+        "message": "<div> \"Made in Wigan.\" is outside the safe area: TikTok (left and top edges), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.5,
+        "lastSeen": 8.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.5
+        ]
+      },
+      {
+        "selector": "div.tile.s1 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/services.html",
+        "bbox": {
+          "x": 118,
+          "y": 810.7,
+          "width": 211.97,
+          "height": 58
+        },
+        "time": 8.5,
+        "rect": {
+          "left": 118,
+          "top": 810.7,
+          "right": 329.97,
+          "bottom": 868.7,
+          "width": 211.97,
+          "height": 58
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Websites",
+        "message": "<div> \"Websites\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.5,
+        "lastSeen": 8.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.5
+        ]
+      },
+      {
+        "selector": "div.tile.s2 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/services.html",
+        "bbox": {
+          "x": 585,
+          "y": 810.7,
+          "width": 314.73,
+          "height": 58
+        },
+        "time": 8.5,
+        "rect": {
+          "left": 585,
+          "top": 810.7,
+          "right": 899.73,
+          "bottom": 868.7,
+          "width": 314.73,
+          "height": 58
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Drone & aerial",
+        "message": "<div> \"Drone & aerial\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.5,
+        "lastSeen": 8.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.5
+        ]
+      },
+      {
+        "selector": "div.tile.s3 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/services.html",
+        "bbox": {
+          "x": 118,
+          "y": 1264.7,
+          "width": 321.5,
+          "height": 58
+        },
+        "time": 8.5,
+        "rect": {
+          "left": 118,
+          "top": 1264.7,
+          "right": 439.5,
+          "bottom": 1322.7,
+          "width": 321.5,
+          "height": 58
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Media & video",
+        "message": "<div> \"Media & video\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.5,
+        "lastSeen": 8.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.5
+        ]
+      },
+      {
+        "selector": "div.tile.s4 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/services.html",
+        "bbox": {
+          "x": 585,
+          "y": 1264.7,
+          "width": 316.67,
+          "height": 58
+        },
+        "time": 8.5,
+        "rect": {
+          "left": 585,
+          "top": 1264.7,
+          "right": 901.67,
+          "bottom": 1322.7,
+          "width": 316.67,
+          "height": 58
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Design & print",
+        "message": "<div> \"Design & print\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.5,
+        "lastSeen": 8.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.5
+        ]
+      },
+      {
+        "selector": "#mg-a > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/magpye.html",
+        "bbox": {
+          "x": 229.19,
+          "y": 170,
+          "width": 621.61,
+          "height": 51
+        },
+        "time": 14.167,
+        "rect": {
+          "left": 229.19,
+          "top": 170,
+          "right": 850.8,
+          "bottom": 221,
+          "width": 621.61,
+          "height": 51
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "HERITAGE & EXPLORERS",
+        "message": "<div> \"HERITAGE & EXPLORERS\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.167,
+        "lastSeen": 14.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.167
+        ]
+      },
+      {
+        "selector": "div.title",
+        "dataAttributes": {},
+        "sourceFile": "compositions/magpye.html",
+        "bbox": {
+          "x": 75.13,
+          "y": 225,
+          "width": 929.73,
+          "height": 148
+        },
+        "time": 14.167,
+        "rect": {
+          "left": 75.13,
+          "top": 225,
+          "right": 1004.86,
+          "bottom": 373,
+          "width": 929.73,
+          "height": 148
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "The Magpye Map",
+        "message": "<div> \"The Magpye Map\" is outside the safe area: TikTok (left and top and right edges), Instagram Reels (top edge), YouTube Shorts (top and right edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.167,
+        "lastSeen": 14.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.167
+        ]
+      },
+      {
+        "selector": "#mg-b > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/magpye.html",
+        "bbox": {
+          "x": 201.95,
+          "y": 170,
+          "width": 676.1,
+          "height": 51
+        },
+        "time": 19.833,
+        "rect": {
+          "left": 201.95,
+          "top": 170,
+          "right": 878.05,
+          "bottom": 221,
+          "width": 676.1,
+          "height": 51
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "FOR COMMUNITY GROUPS",
+        "message": "<div> \"FOR COMMUNITY GROUPS\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 19.833,
+        "lastSeen": 19.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          19.833
+        ]
+      },
+      {
+        "selector": "div.vc > h3:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/magpye.html",
+        "bbox": {
+          "x": 192.59,
+          "y": 939,
+          "width": 694.8,
+          "height": 103
+        },
+        "time": 19.833,
+        "rect": {
+          "left": 192.59,
+          "top": 939,
+          "right": 887.39,
+          "bottom": 1042,
+          "width": 694.8,
+          "height": 103
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "VCFSE Wigan Hub",
+        "message": "<h3> \"VCFSE Wigan Hub\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 19.833,
+        "lastSeen": 19.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          19.833
+        ]
+      },
+      {
+        "selector": "div.vc > p:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/magpye.html",
+        "bbox": {
+          "x": 220.86,
+          "y": 1054,
+          "width": 638.28,
+          "height": 116
+        },
+        "time": 19.833,
+        "rect": {
+          "left": 220.86,
+          "top": 1054,
+          "right": 859.14,
+          "bottom": 1170,
+          "width": 638.28,
+          "height": 116
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Support for local community groups",
+        "message": "<p> \"Support for local community groups\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 19.833,
+        "lastSeen": 19.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          19.833
+        ]
+      },
+      {
+        "selector": "div.vc",
+        "dataAttributes": {},
+        "sourceFile": "compositions/magpye.html",
+        "bbox": {
+          "x": 368.23,
+          "y": 1220,
+          "width": 343.54,
+          "height": 47
+        },
+        "time": 19.833,
+        "rect": {
+          "left": 368.23,
+          "top": 1220,
+          "right": 711.77,
+          "bottom": 1267,
+          "width": 343.54,
+          "height": 47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "COMING SOON",
+        "message": "<div> \"COMING SOON\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 19.833,
+        "lastSeen": 19.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          19.833
+        ]
+      },
+      {
+        "selector": "#sw > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/switch.html",
+        "bbox": {
+          "x": 107.36,
+          "y": 139,
+          "width": 865.28,
+          "height": 208.83
+        },
+        "time": 25.5,
+        "rect": {
+          "left": 107.36,
+          "top": 139,
+          "right": 972.64,
+          "bottom": 347.83,
+          "width": 865.28,
+          "height": 208.83
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "It's all behind the red button",
+        "message": "<div> \"It's all behind the red button\" is outside the safe area: TikTok (left and top and right edges), Instagram Reels (top edge), YouTube Shorts (top and right edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 25.5,
+        "lastSeen": 25.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          25.5
+        ]
+      },
+      {
+        "selector": "#sw > div:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/switch.html",
+        "bbox": {
+          "x": 76.42,
+          "y": 1572,
+          "width": 927.16,
+          "height": 91
+        },
+        "time": 25.5,
+        "rect": {
+          "left": 76.42,
+          "top": 1572,
+          "right": 1003.58,
+          "bottom": 1663,
+          "width": 927.16,
+          "height": 91
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Drop your email. You're in.",
+        "message": "<div> \"Drop your email. You're in.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 25.5,
+        "lastSeen": 25.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          25.5
+        ]
+      },
+      {
+        "selector": "#aiw > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/ai.html",
+        "bbox": {
+          "x": 90,
+          "y": 210,
+          "width": 386.38,
+          "height": 51
+        },
+        "time": 31.167,
+        "rect": {
+          "left": 90,
+          "top": 210,
+          "right": 476.38,
+          "bottom": 261,
+          "width": 386.38,
+          "height": 51
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ON AUTOPILOT",
+        "message": "<div> \"ON AUTOPILOT\" is outside the safe area: TikTok (left and top edges), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 31.167,
+        "lastSeen": 36.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          31.167,
+          36.833
+        ]
+      },
+      {
+        "selector": "#aiw > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/ai.html",
+        "bbox": {
+          "x": 90,
+          "y": 255,
+          "width": 627.86,
+          "height": 232.91
+        },
+        "time": 31.167,
+        "rect": {
+          "left": 90,
+          "top": 255,
+          "right": 717.86,
+          "bottom": 487.91,
+          "width": 627.86,
+          "height": 232.91
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Autonomous advertising.",
+        "message": "<div> \"Autonomous advertising.\" is outside the safe area: TikTok (left edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 31.167,
+        "lastSeen": 36.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          31.167,
+          36.833
+        ]
+      },
+      {
+        "selector": "#aiw > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/ai.html",
+        "bbox": {
+          "x": 90,
+          "y": 520,
+          "width": 542.53,
+          "height": 66
+        },
+        "time": 31.167,
+        "rect": {
+          "left": 90,
+          "top": 520,
+          "right": 632.53,
+          "bottom": 586,
+          "width": 542.53,
+          "height": 66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "AI does the little jobs:",
+        "message": "<div> \"AI does the little jobs:\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 31.167,
+        "lastSeen": 36.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          31.167,
+          36.833
+        ]
+      },
+      {
+        "selector": "div.row.r2 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/ai.html",
+        "bbox": {
+          "x": 286,
+          "y": 940.69,
+          "width": 538.81,
+          "height": 126.31
+        },
+        "time": 36.833,
+        "rect": {
+          "left": 286,
+          "top": 940.69,
+          "right": 824.81,
+          "bottom": 1067,
+          "width": 538.81,
+          "height": 126.31
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Books meetings into your calendar",
+        "message": "<div> \"Books meetings into your calendar\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 36.833,
+        "lastSeen": 36.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          36.833
+        ]
+      },
+      {
+        "selector": "div.row.r3 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/ai.html",
+        "bbox": {
+          "x": 286,
+          "y": 1166.69,
+          "width": 419.53,
+          "height": 126.31
+        },
+        "time": 36.833,
+        "rect": {
+          "left": 286,
+          "top": 1166.69,
+          "right": 705.53,
+          "bottom": 1293,
+          "width": 419.53,
+          "height": 126.31
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Morning report, every day",
+        "message": "<div> \"Morning report, every day\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 36.833,
+        "lastSeen": 36.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          36.833
+        ]
+      },
+      {
+        "selector": "#sc > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/secure.html",
+        "bbox": {
+          "x": 149.8,
+          "y": 707,
+          "width": 780.39,
+          "height": 217
+        },
+        "time": 42.5,
+        "rect": {
+          "left": 149.8,
+          "top": 707,
+          "right": 930.19,
+          "bottom": 924,
+          "width": 780.39,
+          "height": 217
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Security checked before launch",
+        "message": "<div> \"Security checked before launch\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 42.5,
+        "lastSeen": 42.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          42.5
+        ]
+      },
+      {
+        "selector": "div.k2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/secure.html",
+        "bbox": {
+          "x": 222,
+          "y": 1142,
+          "width": 490.41,
+          "height": 126
+        },
+        "time": 42.5,
+        "rect": {
+          "left": 222,
+          "top": 1142,
+          "right": 712.41,
+          "bottom": 1268,
+          "width": 490.41,
+          "height": 126
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "2-step logins where supported",
+        "message": "<div> \"2-step logins where supported\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 42.5,
+        "lastSeen": 42.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          42.5
+        ]
+      },
+      {
+        "selector": "div.k3",
+        "dataAttributes": {},
+        "sourceFile": "compositions/secure.html",
+        "bbox": {
+          "x": 222,
+          "y": 1315,
+          "width": 598.66,
+          "height": 63
+        },
+        "time": 42.5,
+        "rect": {
+          "left": 222,
+          "top": 1315,
+          "right": 820.66,
+          "bottom": 1378,
+          "width": 598.66,
+          "height": 63
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Secure connection (SSL)",
+        "message": "<div> \"Secure connection (SSL)\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 42.5,
+        "lastSeen": 42.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          42.5
+        ]
+      },
+      {
+        "selector": "div.l1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/cta.html",
+        "bbox": {
+          "x": 116.75,
+          "y": 402,
+          "width": 846.48,
+          "height": 269.59
+        },
+        "time": 48.167,
+        "rect": {
+          "left": 116.75,
+          "top": 402,
+          "right": 963.23,
+          "bottom": 671.59,
+          "width": 846.48,
+          "height": 269.59
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Tell us what you need.",
+        "message": "<div> \"Tell us what you need.\" is outside the safe area: TikTok (left and right edges), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 48.167,
+        "lastSeen": 50.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          48.167,
+          50.967
+        ]
+      },
+      {
+        "selector": "div.l2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/cta.html",
+        "bbox": {
+          "x": 224.86,
+          "y": 701.54,
+          "width": 630.27,
+          "height": 227.87
+        },
+        "time": 48.167,
+        "rect": {
+          "left": 224.86,
+          "top": 701.54,
+          "right": 855.13,
+          "bottom": 929.41,
+          "width": 630.27,
+          "height": 227.87
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "We price accordingly.",
+        "message": "<div> \"We price accordingly.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 48.167,
+        "lastSeen": 50.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          48.167,
+          50.967
+        ]
+      },
+      {
+        "selector": "div.url",
+        "dataAttributes": {},
+        "sourceFile": "compositions/cta.html",
+        "bbox": {
+          "x": 200.75,
+          "y": 1220,
+          "width": 678.48,
+          "height": 75
+        },
+        "time": 48.167,
+        "rect": {
+          "left": 200.75,
+          "top": 1220,
+          "right": 879.23,
+          "bottom": 1295,
+          "width": 678.48,
+          "height": 75
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "thecrossnetwork.co.uk",
+        "message": "<div> \"thecrossnetwork.co.uk\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 48.167,
+        "lastSeen": 50.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          48.167,
+          50.967
+        ]
+      },
+      {
+        "selector": "div.wa",
+        "dataAttributes": {},
+        "sourceFile": "compositions/cta.html",
+        "bbox": {
+          "x": 205.34,
+          "y": 1311,
+          "width": 669.3,
+          "height": 94
+        },
+        "time": 48.167,
+        "rect": {
+          "left": 205.34,
+          "top": 1311,
+          "right": 874.64,
+          "bottom": 1405,
+          "width": 669.3,
+          "height": 94
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "The Cross Community Network CIC · Wigan",
+        "message": "<div> \"The Cross Community Network CIC · Wigan\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 48.167,
+        "lastSeen": 50.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          48.167,
+          50.967
+        ]
+      },
+      {
+        "selector": "div.ai",
+        "dataAttributes": {},
+        "sourceFile": "compositions/cta.html",
+        "bbox": {
+          "x": 314.02,
+          "y": 1690,
+          "width": 451.95,
+          "height": 38
+        },
+        "time": 48.167,
+        "rect": {
+          "left": 314.02,
+          "top": 1690,
+          "right": 765.97,
+          "bottom": 1728,
+          "width": 451.95,
+          "height": 38
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Voiceover: AI-generated voice",
+        "message": "<div> \"Voiceover: AI-generated voice\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 48.167,
+        "lastSeen": 50.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          48.167,
+          50.967
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 8.5,
+        "selector": "div.tile.s4 > img:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 553.36,
+          "top": 920.47,
+          "right": 993.64,
+          "bottom": 1347.53,
+          "width": 440.27,
+          "height": 427.06
+        },
+        "containerSelector": "div.tile.s4",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 557,
+          "top": 924,
+          "right": 990,
+          "bottom": 1344,
+          "width": 433,
+          "height": 420
+        },
+        "overflow": {
+          "left": 3.64,
+          "right": 3.64,
+          "top": 3.53,
+          "bottom": 3.53
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-4",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/services.html",
+        "bbox": {
+          "x": 553.36,
+          "y": 920.47,
+          "width": 440.27,
+          "height": 427.06
+        },
+        "firstSeen": 8.5,
+        "lastSeen": 8.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.5
+        ]
+      }
+    ],
+    "duration": 51,
+    "samples": [
+      2.833,
+      8.5,
+      14.167,
+      19.833,
+      25.5,
+      31.167,
+      36.833,
+      42.5,
+      48.167,
+      50.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 30,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.833,
+      14.167,
+      25.5,
+      36.833,
+      48.167
+    ],
+    "checked": 23,
+    "passed": 23
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.13 s (27.25–30.38 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 27.25,
+        "seconds": 3.125,
+        "floorSeconds": 3,
+        "until": 30.375
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 408
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

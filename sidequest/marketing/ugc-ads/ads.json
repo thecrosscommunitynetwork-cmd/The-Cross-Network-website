@@ -1,0 +1,1105 @@
+{
+ "note": "Web support reels (Steve, 31 Dec 2026): screen recordings of our real pages, free AI voices labelled as AI, no prices, no fake customers. Lines from thecrossnetwork.co.uk/web-design/ and /questions/.",
+ "ads": [
+  {
+   "id": "u01",
+   "theme": "Website care, done for you",
+   "page": "web-design",
+   "headline": "Website care, done for you",
+   "hook": "POV: someone else looks after your website.",
+   "voice": 1,
+   "scenes": [
+    {
+     "vid": "clips/web-care.mp4",
+     "line": "Hosting, backups and security updates, all looked after for you."
+    },
+    {
+     "vid": "clips/web-care.mp4",
+     "line": "When something needs changing, there's a real person to talk to."
+    },
+    {
+     "vid": "clips/web-care.mp4",
+     "line": "Each support plan has a set amount of updates and help, agreed with you in writing."
+    }
+   ]
+  },
+  {
+   "id": "u02",
+   "theme": "Website care, done for you",
+   "page": "web-design",
+   "headline": "Website care, done for you",
+   "hook": "Who updates your website when you're busy?",
+   "voice": 2,
+   "scenes": [
+    {
+     "vid": "clips/web-care.mp4",
+     "line": "When something needs changing, there's a real person to talk to."
+    },
+    {
+     "vid": "clips/web-care.mp4",
+     "line": "Each support plan has a set amount of updates and help, agreed with you in writing."
+    },
+    {
+     "vid": "clips/web-care.mp4",
+     "line": "Content changes are part of the care too."
+    }
+   ]
+  },
+  {
+   "id": "u03",
+   "theme": "Website care, done for you",
+   "page": "web-design",
+   "headline": "Website care, done for you",
+   "hook": "Nobody tells you websites need looking after.",
+   "voice": 3,
+   "scenes": [
+    {
+     "vid": "clips/web-care.mp4",
+     "line": "Each support plan has a set amount of updates and help, agreed with you in writing."
+    },
+    {
+     "vid": "clips/web-care.mp4",
+     "line": "Content changes are part of the care too."
+    },
+    {
+     "vid": "clips/web-care.mp4",
+     "line": "Hosting, backups and security updates, all looked after for you."
+    }
+   ]
+  },
+  {
+   "id": "u04",
+   "theme": "Website care, done for you",
+   "page": "web-design",
+   "headline": "Website care, done for you",
+   "hook": "Website stuck? Here's what support looks like.",
+   "voice": 4,
+   "scenes": [
+    {
+     "vid": "clips/web-care.mp4",
+     "line": "Content changes are part of the care too."
+    },
+    {
+     "vid": "clips/web-care.mp4",
+     "line": "Hosting, backups and security updates, all looked after for you."
+    },
+    {
+     "vid": "clips/web-care.mp4",
+     "line": "When something needs changing, there's a real person to talk to."
+    }
+   ]
+  },
+  {
+   "id": "u05",
+   "theme": "Not a template",
+   "page": "web-design",
+   "headline": "Not a template",
+   "hook": "Your website shouldn't look like everyone else's.",
+   "voice": 5,
+   "scenes": [
+    {
+     "vid": "clips/web-build1.mp4",
+     "line": "We start with a conversation, not a template."
+    },
+    {
+     "vid": "clips/web-build1.mp4",
+     "line": "Every site is hand-built around your business, not a template with your logo dropped in."
+    },
+    {
+     "vid": "clips/web-hero.mp4",
+     "line": "Fast, accessible and easy to update once it's live."
+    }
+   ]
+  },
+  {
+   "id": "u06",
+   "theme": "Not a template",
+   "page": "web-design",
+   "headline": "Not a template",
+   "hook": "Using a template? Your site may look like everyone else's.",
+   "voice": 6,
+   "scenes": [
+    {
+     "vid": "clips/web-build1.mp4",
+     "line": "Every site is hand-built around your business, not a template with your logo dropped in."
+    },
+    {
+     "vid": "clips/web-hero.mp4",
+     "line": "Fast, accessible and easy to update once it's live."
+    },
+    {
+     "vid": "clips/web-hero.mp4",
+     "line": "Built in Wigan by a Community Interest Company."
+    }
+   ]
+  },
+  {
+   "id": "u07",
+   "theme": "Not a template",
+   "page": "web-design",
+   "headline": "Not a template",
+   "hook": "This is what a hand-built website looks like.",
+   "voice": 7,
+   "scenes": [
+    {
+     "vid": "clips/web-hero.mp4",
+     "line": "Fast, accessible and easy to update once it's live."
+    },
+    {
+     "vid": "clips/web-hero.mp4",
+     "line": "Built in Wigan by a Community Interest Company."
+    },
+    {
+     "vid": "clips/web-build1.mp4",
+     "line": "We start with a conversation, not a template."
+    }
+   ]
+  },
+  {
+   "id": "u08",
+   "theme": "Get found on Google",
+   "page": "web-design",
+   "headline": "Get found on Google",
+   "hook": "Stop scrolling if your website isn't showing on Google.",
+   "voice": 8,
+   "scenes": [
+    {
+     "vid": "clips/web-build1.mp4",
+     "line": "Every site is built with local SEO in place: clean page titles and structured data."
+    },
+    {
+     "vid": "clips/qa-web.mp4",
+     "line": "Service-area pages and fast loading help people in Wigan find you."
+    },
+    {
+     "vid": "clips/qa-web.mp4",
+     "line": "We can help set up your Google Business Profile and Search Console too."
+    }
+   ]
+  },
+  {
+   "id": "u09",
+   "theme": "Get found on Google",
+   "page": "web-design",
+   "headline": "Get found on Google",
+   "hook": "Will people nearby actually find your website?",
+   "voice": 9,
+   "scenes": [
+    {
+     "vid": "clips/qa-web.mp4",
+     "line": "Service-area pages and fast loading help people in Wigan find you."
+    },
+    {
+     "vid": "clips/qa-web.mp4",
+     "line": "We can help set up your Google Business Profile and Search Console too."
+    },
+    {
+     "vid": "clips/web-build1.mp4",
+     "line": "It's set up to be found by people searching in Wigan."
+    }
+   ]
+  },
+  {
+   "id": "u10",
+   "theme": "Get found on Google",
+   "page": "web-design",
+   "headline": "Get found on Google",
+   "hook": "Three things that help locals find you online.",
+   "voice": 10,
+   "scenes": [
+    {
+     "vid": "clips/qa-web.mp4",
+     "line": "We can help set up your Google Business Profile and Search Console too."
+    },
+    {
+     "vid": "clips/web-build1.mp4",
+     "line": "It's set up to be found by people searching in Wigan."
+    },
+    {
+     "vid": "clips/web-build1.mp4",
+     "line": "Every site is built with local SEO in place: clean page titles and structured data."
+    }
+   ]
+  },
+  {
+   "id": "u11",
+   "theme": "Get found on Google",
+   "page": "web-design",
+   "headline": "Get found on Google",
+   "hook": "Your website is live. So why can't anyone find it?",
+   "voice": 11,
+   "scenes": [
+    {
+     "vid": "clips/web-build1.mp4",
+     "line": "It's set up to be found by people searching in Wigan."
+    },
+    {
+     "vid": "clips/web-build1.mp4",
+     "line": "Every site is built with local SEO in place: clean page titles and structured data."
+    },
+    {
+     "vid": "clips/qa-web.mp4",
+     "line": "Service-area pages and fast loading help people in Wigan find you."
+    }
+   ]
+  },
+  {
+   "id": "u12",
+   "theme": "Made for phones",
+   "page": "web-design",
+   "headline": "Made for phones",
+   "hook": "Most of your visitors are on a phone. Does your site know that?",
+   "voice": 12,
+   "scenes": [
+    {
+     "vid": "clips/menu.mp4",
+     "line": "Most visitors are on a phone, so every build is mobile-first."
+    },
+    {
+     "vid": "clips/web-build2.mp4",
+     "line": "Every site is responsive and keyboard-friendly."
+    },
+    {
+     "vid": "clips/web-build2.mp4",
+     "line": "We check contrast and readability, so everyone can read it."
+    }
+   ]
+  },
+  {
+   "id": "u13",
+   "theme": "Made for phones",
+   "page": "web-design",
+   "headline": "Made for phones",
+   "hook": "Check your website on your phone right now.",
+   "voice": 1,
+   "scenes": [
+    {
+     "vid": "clips/web-build2.mp4",
+     "line": "Every site is responsive and keyboard-friendly."
+    },
+    {
+     "vid": "clips/web-build2.mp4",
+     "line": "We check contrast and readability, so everyone can read it."
+    },
+    {
+     "vid": "clips/web-hero.mp4",
+     "line": "It loads fast and reads well on a phone."
+    }
+   ]
+  },
+  {
+   "id": "u14",
+   "theme": "Made for phones",
+   "page": "web-design",
+   "headline": "Made for phones",
+   "hook": "If your site is hard to use on a phone, people leave.",
+   "voice": 2,
+   "scenes": [
+    {
+     "vid": "clips/web-build2.mp4",
+     "line": "We check contrast and readability, so everyone can read it."
+    },
+    {
+     "vid": "clips/web-hero.mp4",
+     "line": "It loads fast and reads well on a phone."
+    },
+    {
+     "vid": "clips/menu.mp4",
+     "line": "Most visitors are on a phone, so every build is mobile-first."
+    }
+   ]
+  },
+  {
+   "id": "u15",
+   "theme": "Made for phones",
+   "page": "web-design",
+   "headline": "Made for phones",
+   "hook": "Pinch, zoom, give up? Not on our websites.",
+   "voice": 3,
+   "scenes": [
+    {
+     "vid": "clips/web-hero.mp4",
+     "line": "It loads fast and reads well on a phone."
+    },
+    {
+     "vid": "clips/menu.mp4",
+     "line": "Most visitors are on a phone, so every build is mobile-first."
+    },
+    {
+     "vid": "clips/web-build2.mp4",
+     "line": "Every site is responsive and keyboard-friendly."
+    }
+   ]
+  },
+  {
+   "id": "u16",
+   "theme": "Bookings, payments and forms",
+   "page": "web-design",
+   "headline": "Bookings, payments and forms",
+   "hook": "Your website could be taking bookings while you sleep.",
+   "voice": 4,
+   "scenes": [
+    {
+     "vid": "clips/web-build2.mp4",
+     "line": "Take payments, bookings and enquiries straight from your website."
+    },
+    {
+     "vid": "clips/web-build2.mp4",
+     "line": "Newsletter sign-ups too, so you can keep in touch with customers."
+    },
+    {
+     "vid": "clips/web-build2.mp4",
+     "line": "All connected to the tools you already use."
+    }
+   ]
+  },
+  {
+   "id": "u17",
+   "theme": "Bookings, payments and forms",
+   "page": "web-design",
+   "headline": "Bookings, payments and forms",
+   "hook": "Still taking every enquiry by phone?",
+   "voice": 5,
+   "scenes": [
+    {
+     "vid": "clips/web-build2.mp4",
+     "line": "Newsletter sign-ups too, so you can keep in touch with customers."
+    },
+    {
+     "vid": "clips/web-build2.mp4",
+     "line": "All connected to the tools you already use."
+    },
+    {
+     "vid": "clips/web-build1.mp4",
+     "line": "Hand-built around your business."
+    }
+   ]
+  },
+  {
+   "id": "u18",
+   "theme": "Bookings, payments and forms",
+   "page": "web-design",
+   "headline": "Bookings, payments and forms",
+   "hook": "What if your website took the enquiries for you?",
+   "voice": 6,
+   "scenes": [
+    {
+     "vid": "clips/web-build2.mp4",
+     "line": "All connected to the tools you already use."
+    },
+    {
+     "vid": "clips/web-build1.mp4",
+     "line": "Hand-built around your business."
+    },
+    {
+     "vid": "clips/web-build2.mp4",
+     "line": "Take payments, bookings and enquiries straight from your website."
+    }
+   ]
+  },
+  {
+   "id": "u19",
+   "theme": "Branding to match",
+   "page": "web-design",
+   "headline": "Branding to match",
+   "hook": "Your logo, your socials and your website should match.",
+   "voice": 7,
+   "scenes": [
+    {
+     "vid": "clips/web-build2.mp4",
+     "line": "Logos, brand kits and social templates, made to match your website."
+    },
+    {
+     "vid": "clips/home.mp4",
+     "line": "Photography and video to match the site too."
+    },
+    {
+     "vid": "clips/web-build2.mp4",
+     "line": "All made in-house in Wigan."
+    }
+   ]
+  },
+  {
+   "id": "u20",
+   "theme": "Branding to match",
+   "page": "web-design",
+   "headline": "Branding to match",
+   "hook": "One team for your website and your brand.",
+   "voice": 8,
+   "scenes": [
+    {
+     "vid": "clips/home.mp4",
+     "line": "Photography and video to match the site too."
+    },
+    {
+     "vid": "clips/web-build2.mp4",
+     "line": "All made in-house in Wigan."
+    },
+    {
+     "vid": "clips/home.mp4",
+     "line": "So your website and your socials match."
+    }
+   ]
+  },
+  {
+   "id": "u21",
+   "theme": "Branding to match",
+   "page": "web-design",
+   "headline": "Branding to match",
+   "hook": "Mismatched branding? Here's the fix.",
+   "voice": 9,
+   "scenes": [
+    {
+     "vid": "clips/web-build2.mp4",
+     "line": "All made in-house in Wigan."
+    },
+    {
+     "vid": "clips/home.mp4",
+     "line": "So your website and your socials match."
+    },
+    {
+     "vid": "clips/web-build2.mp4",
+     "line": "Logos, brand kits and social templates, made to match your website."
+    }
+   ]
+  },
+  {
+   "id": "u22",
+   "theme": "Get Found in Wigan",
+   "page": "web-design",
+   "headline": "Get Found in Wigan",
+   "hook": "A website, a drone shot and a place on the map.",
+   "voice": 10,
+   "scenes": [
+    {
+     "vid": "clips/web-found.mp4",
+     "line": "Get Found in Wigan: a free story and pin on The Magpye Map."
+    },
+    {
+     "vid": "clips/magpye-place.mp4",
+     "line": "Your pin links straight to your new website."
+    },
+    {
+     "vid": "clips/web-found.mp4",
+     "line": "Plus one drone photo of your building or area, where it's legal and safe to fly."
+    }
+   ]
+  },
+  {
+   "id": "u23",
+   "theme": "Get Found in Wigan",
+   "page": "web-design",
+   "headline": "Get Found in Wigan",
+   "hook": "Most websites don't come with a drone photo.",
+   "voice": 11,
+   "scenes": [
+    {
+     "vid": "clips/magpye-place.mp4",
+     "line": "Your pin links straight to your new website."
+    },
+    {
+     "vid": "clips/web-found.mp4",
+     "line": "Plus one drone photo of your building or area, where it's legal and safe to fly."
+    },
+    {
+     "vid": "clips/web-found.mp4",
+     "line": "We change the design until you're happy before it goes live."
+    }
+   ]
+  },
+  {
+   "id": "u24",
+   "theme": "Get Found in Wigan",
+   "page": "web-design",
+   "headline": "Get Found in Wigan",
+   "hook": "This website package comes with extras you won't expect.",
+   "voice": 12,
+   "scenes": [
+    {
+     "vid": "clips/web-found.mp4",
+     "line": "Plus one drone photo of your building or area, where it's legal and safe to fly."
+    },
+    {
+     "vid": "clips/web-found.mp4",
+     "line": "We change the design until you're happy before it goes live."
+    },
+    {
+     "vid": "clips/web-found.mp4",
+     "line": "Get Found in Wigan: a free story and pin on The Magpye Map."
+    }
+   ]
+  },
+  {
+   "id": "u25",
+   "theme": "Get Found in Wigan",
+   "page": "web-design",
+   "headline": "Get Found in Wigan",
+   "hook": "Ever had your business put on a heritage map?",
+   "voice": 1,
+   "scenes": [
+    {
+     "vid": "clips/web-found.mp4",
+     "line": "We change the design until you're happy before it goes live."
+    },
+    {
+     "vid": "clips/web-found.mp4",
+     "line": "Get Found in Wigan: a free story and pin on The Magpye Map."
+    },
+    {
+     "vid": "clips/magpye-place.mp4",
+     "line": "Your pin links straight to your new website."
+    }
+   ]
+  },
+  {
+   "id": "u26",
+   "theme": "Pay when you're happy",
+   "page": "web-design",
+   "headline": "Pay when you're happy",
+   "hook": "You shouldn't pay in full before you've seen your website.",
+   "voice": 2,
+   "scenes": [
+    {
+     "vid": "clips/web-steps.mp4",
+     "line": "You get a written quote before any work starts."
+    },
+    {
+     "vid": "clips/web-steps.mp4",
+     "line": "You pay a deposit when you book, and the rest when it's finished."
+    },
+    {
+     "vid": "clips/web-steps.mp4",
+     "line": "You check everything works before it goes live."
+    }
+   ]
+  },
+  {
+   "id": "u27",
+   "theme": "Pay when you're happy",
+   "page": "web-design",
+   "headline": "Pay when you're happy",
+   "hook": "Scared of website costs spiralling? Read this.",
+   "voice": 3,
+   "scenes": [
+    {
+     "vid": "clips/web-steps.mp4",
+     "line": "You pay a deposit when you book, and the rest when it's finished."
+    },
+    {
+     "vid": "clips/web-steps.mp4",
+     "line": "You check everything works before it goes live."
+    },
+    {
+     "vid": "clips/web-found.mp4",
+     "line": "We change the design until you're happy, and only then do you pay the second half."
+    }
+   ]
+  },
+  {
+   "id": "u28",
+   "theme": "Pay when you're happy",
+   "page": "web-design",
+   "headline": "Pay when you're happy",
+   "hook": "Here's how paying for a website should work.",
+   "voice": 4,
+   "scenes": [
+    {
+     "vid": "clips/web-steps.mp4",
+     "line": "You check everything works before it goes live."
+    },
+    {
+     "vid": "clips/web-found.mp4",
+     "line": "We change the design until you're happy, and only then do you pay the second half."
+    },
+    {
+     "vid": "clips/web-steps.mp4",
+     "line": "You get a written quote before any work starts."
+    }
+   ]
+  },
+  {
+   "id": "u29",
+   "theme": "Profits back into Wigan",
+   "page": "web-design",
+   "headline": "Profits back into Wigan",
+   "hook": "Your website could help your community too.",
+   "voice": 5,
+   "scenes": [
+    {
+     "vid": "clips/web-cic.mp4",
+     "line": "We're a Community Interest Company, so our profits go back into local projects."
+    },
+    {
+     "vid": "clips/web-found.mp4",
+     "line": "We take on four to six new website clients a month."
+    },
+    {
+     "vid": "clips/web-cic.mp4",
+     "line": "So every client gets proper attention."
+    }
+   ]
+  },
+  {
+   "id": "u30",
+   "theme": "Profits back into Wigan",
+   "page": "web-design",
+   "headline": "Profits back into Wigan",
+   "hook": "What's a Community Interest Company, and why does it matter?",
+   "voice": 6,
+   "scenes": [
+    {
+     "vid": "clips/web-found.mp4",
+     "line": "We take on four to six new website clients a month."
+    },
+    {
+     "vid": "clips/web-cic.mp4",
+     "line": "So every client gets proper attention."
+    },
+    {
+     "vid": "clips/home.mp4",
+     "line": "Websites for businesses, charities and community groups across Wigan."
+    }
+   ]
+  },
+  {
+   "id": "u31",
+   "theme": "Profits back into Wigan",
+   "page": "web-design",
+   "headline": "Profits back into Wigan",
+   "hook": "Why we only take a few website clients a month.",
+   "voice": 7,
+   "scenes": [
+    {
+     "vid": "clips/web-cic.mp4",
+     "line": "So every client gets proper attention."
+    },
+    {
+     "vid": "clips/home.mp4",
+     "line": "Websites for businesses, charities and community groups across Wigan."
+    },
+    {
+     "vid": "clips/web-cic.mp4",
+     "line": "We're a Community Interest Company, so our profits go back into local projects."
+    }
+   ]
+  },
+  {
+   "id": "u32",
+   "theme": "Old website? Rebuilt",
+   "page": "questions",
+   "headline": "Old website? Rebuilt",
+   "hook": "Is your website stuck in 2010?",
+   "voice": 8,
+   "scenes": [
+    {
+     "vid": "clips/qa-web.mp4",
+     "line": "We regularly rebuild dated or slow websites."
+    },
+    {
+     "vid": "clips/qa-web.mp4",
+     "line": "We keep your existing addresses and content where it makes sense."
+    },
+    {
+     "vid": "clips/qa-web.mp4",
+     "line": "So you don't lose your search rankings."
+    }
+   ]
+  },
+  {
+   "id": "u33",
+   "theme": "Old website? Rebuilt",
+   "page": "questions",
+   "headline": "Old website? Rebuilt",
+   "hook": "Slow, dated website? Don't start from scratch.",
+   "voice": 9,
+   "scenes": [
+    {
+     "vid": "clips/qa-web.mp4",
+     "line": "We keep your existing addresses and content where it makes sense."
+    },
+    {
+     "vid": "clips/qa-web.mp4",
+     "line": "So you don't lose your search rankings."
+    },
+    {
+     "vid": "clips/web-hero.mp4",
+     "line": "And your new site loads fast and reads well on a phone."
+    }
+   ]
+  },
+  {
+   "id": "u34",
+   "theme": "Old website? Rebuilt",
+   "page": "questions",
+   "headline": "Old website? Rebuilt",
+   "hook": "Worried a new website will lose your Google ranking?",
+   "voice": 10,
+   "scenes": [
+    {
+     "vid": "clips/qa-web.mp4",
+     "line": "So you don't lose your search rankings."
+    },
+    {
+     "vid": "clips/web-hero.mp4",
+     "line": "And your new site loads fast and reads well on a phone."
+    },
+    {
+     "vid": "clips/qa-web.mp4",
+     "line": "We regularly rebuild dated or slow websites."
+    }
+   ]
+  },
+  {
+   "id": "u35",
+   "theme": "How long does it take?",
+   "page": "questions",
+   "headline": "How long does it take?",
+   "hook": "How long does a website actually take?",
+   "voice": 11,
+   "scenes": [
+    {
+     "vid": "clips/qa-web.mp4",
+     "line": "A straightforward brochure site is typically three to five weeks from sign-off."
+    },
+    {
+     "vid": "clips/qa-web.mp4",
+     "line": "Bigger builds with shops or bookings take longer, and we agree the timeline in your quote."
+    },
+    {
+     "vid": "clips/web-steps.mp4",
+     "line": "It all starts with a conversation, not a template."
+    }
+   ]
+  },
+  {
+   "id": "u36",
+   "theme": "How long does it take?",
+   "page": "questions",
+   "headline": "How long does it take?",
+   "hook": "Need a website soon? Here's the honest timeline.",
+   "voice": 12,
+   "scenes": [
+    {
+     "vid": "clips/qa-web.mp4",
+     "line": "Bigger builds with shops or bookings take longer, and we agree the timeline in your quote."
+    },
+    {
+     "vid": "clips/web-steps.mp4",
+     "line": "It all starts with a conversation, not a template."
+    },
+    {
+     "vid": "clips/web-steps.mp4",
+     "line": "You check everything works before it goes live."
+    }
+   ]
+  },
+  {
+   "id": "u37",
+   "theme": "How long does it take?",
+   "page": "questions",
+   "headline": "How long does it take?",
+   "hook": "From first chat to live website.",
+   "voice": 1,
+   "scenes": [
+    {
+     "vid": "clips/web-steps.mp4",
+     "line": "It all starts with a conversation, not a template."
+    },
+    {
+     "vid": "clips/web-steps.mp4",
+     "line": "You check everything works before it goes live."
+    },
+    {
+     "vid": "clips/qa-web.mp4",
+     "line": "A straightforward brochure site is typically three to five weeks from sign-off."
+    }
+   ]
+  },
+  {
+   "id": "u38",
+   "theme": "Social posts on autopilot",
+   "page": "web-design",
+   "headline": "Social posts on autopilot",
+   "hook": "Too busy to post on social media?",
+   "voice": 2,
+   "scenes": [
+    {
+     "vid": "clips/web-social.mp4",
+     "line": "Your website content turned into social media posts."
+    },
+    {
+     "vid": "clips/web-social.mp4",
+     "line": "Published for you, on a schedule."
+    },
+    {
+     "vid": "clips/web-social.mp4",
+     "line": "With the option to approve posts first."
+    }
+   ]
+  },
+  {
+   "id": "u39",
+   "theme": "Social posts on autopilot",
+   "page": "web-design",
+   "headline": "Social posts on autopilot",
+   "hook": "Your website content could post itself.",
+   "voice": 3,
+   "scenes": [
+    {
+     "vid": "clips/web-social.mp4",
+     "line": "Published for you, on a schedule."
+    },
+    {
+     "vid": "clips/web-social.mp4",
+     "line": "With the option to approve posts first."
+    },
+    {
+     "vid": "clips/web-social.mp4",
+     "line": "And checks that every post actually went out."
+    }
+   ]
+  },
+  {
+   "id": "u40",
+   "theme": "Social posts on autopilot",
+   "page": "web-design",
+   "headline": "Social posts on autopilot",
+   "hook": "What if your socials ran on a schedule?",
+   "voice": 4,
+   "scenes": [
+    {
+     "vid": "clips/web-social.mp4",
+     "line": "With the option to approve posts first."
+    },
+    {
+     "vid": "clips/web-social.mp4",
+     "line": "And checks that every post actually went out."
+    },
+    {
+     "vid": "clips/web-social.mp4",
+     "line": "Your website content turned into social media posts."
+    }
+   ]
+  },
+  {
+   "id": "u41",
+   "theme": "Websites across the North West",
+   "page": "questions",
+   "headline": "Websites across the North West",
+   "hook": "Need a website in Wigan, Leigh or Hindley?",
+   "voice": 5,
+   "scenes": [
+    {
+     "vid": "clips/qa-web.mp4",
+     "line": "We design and build websites across Wigan, Ashton-in-Makerfield, Hindley and Leigh."
+    },
+    {
+     "vid": "clips/home.mp4",
+     "line": "And across Greater Manchester and the North West."
+    },
+    {
+     "vid": "clips/web-hero.mp4",
+     "line": "For businesses, charities and community groups."
+    }
+   ]
+  },
+  {
+   "id": "u42",
+   "theme": "Websites across the North West",
+   "page": "questions",
+   "headline": "Websites across the North West",
+   "hook": "A website team just down the road.",
+   "voice": 6,
+   "scenes": [
+    {
+     "vid": "clips/home.mp4",
+     "line": "And across Greater Manchester and the North West."
+    },
+    {
+     "vid": "clips/web-hero.mp4",
+     "line": "For businesses, charities and community groups."
+    },
+    {
+     "vid": "clips/web-hero.mp4",
+     "line": "Hand-built websites, local SEO and branding, all in one place."
+    }
+   ]
+  },
+  {
+   "id": "u43",
+   "theme": "Websites across the North West",
+   "page": "questions",
+   "headline": "Websites across the North West",
+   "hook": "Looking for a local web designer?",
+   "voice": 7,
+   "scenes": [
+    {
+     "vid": "clips/web-hero.mp4",
+     "line": "For businesses, charities and community groups."
+    },
+    {
+     "vid": "clips/web-hero.mp4",
+     "line": "Hand-built websites, local SEO and branding, all in one place."
+    },
+    {
+     "vid": "clips/qa-web.mp4",
+     "line": "We design and build websites across Wigan, Ashton-in-Makerfield, Hindley and Leigh."
+    }
+   ]
+  },
+  {
+   "id": "u44",
+   "theme": "Sell online",
+   "page": "web-design",
+   "headline": "Sell online",
+   "hook": "Ready to sell online?",
+   "voice": 8,
+   "scenes": [
+    {
+     "vid": "clips/web-shops.mp4",
+     "line": "Online shops built around your products, with payments, basket and checkout."
+    },
+    {
+     "vid": "clips/web-shops.mp4",
+     "line": "Delivery set-up, stock management and order emails to your customers."
+    },
+    {
+     "vid": "clips/web-example.mp4",
+     "line": "Sizes, colours and discount codes on the bigger shops."
+    }
+   ]
+  },
+  {
+   "id": "u45",
+   "theme": "Sell online",
+   "page": "web-design",
+   "headline": "Sell online",
+   "hook": "Your products deserve a proper online shop.",
+   "voice": 9,
+   "scenes": [
+    {
+     "vid": "clips/web-shops.mp4",
+     "line": "Delivery set-up, stock management and order emails to your customers."
+    },
+    {
+     "vid": "clips/web-example.mp4",
+     "line": "Sizes, colours and discount codes on the bigger shops."
+    },
+    {
+     "vid": "clips/web-shops.mp4",
+     "line": "And straightforward product photography if you need it."
+    }
+   ]
+  },
+  {
+   "id": "u46",
+   "theme": "Sell online",
+   "page": "web-design",
+   "headline": "Sell online",
+   "hook": "Selling on social media alone? Try this.",
+   "voice": 10,
+   "scenes": [
+    {
+     "vid": "clips/web-example.mp4",
+     "line": "Sizes, colours and discount codes on the bigger shops."
+    },
+    {
+     "vid": "clips/web-shops.mp4",
+     "line": "And straightforward product photography if you need it."
+    },
+    {
+     "vid": "clips/web-shops.mp4",
+     "line": "Online shops built around your products, with payments, basket and checkout."
+    }
+   ]
+  },
+  {
+   "id": "u47",
+   "theme": "Sell online",
+   "page": "web-design",
+   "headline": "Sell online",
+   "hook": "Turn your website into a shop that works while you sleep.",
+   "voice": 11,
+   "scenes": [
+    {
+     "vid": "clips/web-shops.mp4",
+     "line": "And straightforward product photography if you need it."
+    },
+    {
+     "vid": "clips/web-shops.mp4",
+     "line": "Online shops built around your products, with payments, basket and checkout."
+    },
+    {
+     "vid": "clips/web-shops.mp4",
+     "line": "Delivery set-up, stock management and order emails to your customers."
+    }
+   ]
+  },
+  {
+   "id": "u48",
+   "theme": "Getting started is easy",
+   "page": "get-started",
+   "headline": "Getting started is easy",
+   "hook": "Thinking about a new website? Start here.",
+   "voice": 12,
+   "scenes": [
+    {
+     "vid": "clips/start.mp4",
+     "line": "Tell us what you need on our website, as many things as you like."
+    },
+    {
+     "vid": "clips/web-hero.mp4",
+     "line": "Or message us on WhatsApp."
+    },
+    {
+     "vid": "clips/web-steps.mp4",
+     "line": "You get a written quote before any work starts."
+    }
+   ]
+  },
+  {
+   "id": "u49",
+   "theme": "Getting started is easy",
+   "page": "get-started",
+   "headline": "Getting started is easy",
+   "hook": "Don't know where to start with a website?",
+   "voice": 1,
+   "scenes": [
+    {
+     "vid": "clips/web-hero.mp4",
+     "line": "Or message us on WhatsApp."
+    },
+    {
+     "vid": "clips/web-steps.mp4",
+     "line": "You get a written quote before any work starts."
+    },
+    {
+     "vid": "clips/web-form.mp4",
+     "line": "Or tell us about your website on our web design page."
+    }
+   ]
+  },
+  {
+   "id": "u50",
+   "theme": "Getting started is easy",
+   "page": "get-started",
+   "headline": "Getting started is easy",
+   "hook": "Tell us what you need in a few taps.",
+   "voice": 2,
+   "scenes": [
+    {
+     "vid": "clips/web-steps.mp4",
+     "line": "You get a written quote before any work starts."
+    },
+    {
+     "vid": "clips/web-form.mp4",
+     "line": "Or tell us about your website on our web design page."
+    },
+    {
+     "vid": "clips/start.mp4",
+     "line": "Tell us what you need on our website, as many things as you like."
+    }
+   ]
+  }
+ ]
+}

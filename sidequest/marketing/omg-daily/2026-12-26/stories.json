@@ -1,0 +1,33 @@
+{
+  "_about": "OMG Exploring stock batch made 24 Dec 2026 to cover 27 Dec (Steve: keep about 12 ready, 3 a day). Lines use only facts and legends from each place's page on themagpyemap.co.uk; legends are said as legends. Pictures are AI images (SD-Turbo) and voices are AI, labelled AI content.",
+  "style": "cinematic oil painting, dark moody winter atmosphere, dramatic low light, muted earthy colours, northern england, highly detailed, no text",
+  "stories": [
+    { "id": "x55", "page": "billinge-hill", "voice": 9, "tags": "hist", "hook": "Did you know?", "headline": "The beacon on Billinge Hill",
+      "endQ": "Have you climbed to the Billinge Lump?",
+      "scenes": [
+        { "p": "a lonely green hill rising above a flat lancashire plain at dawn, winter frost", "line": "Near Wigan, Billinge Hill rises 179 metres above the Lancashire plain.", "say": "Near Wigan, Billinge Hill rises a hundred and seventy-nine metres above the Lancashire plain." },
+        { "p": "a wide view from a hilltop over plains to distant mountains and the sea, clear winter day", "line": "On a clear day you can see Snowdonia, Blackpool Tower and the Pennines." },
+        { "p": "a small round stone beacon tower on a hilltop, winter sky, from far away", "line": "On the top is a stone beacon tower known as the Billinge Lump. It was built in the 1700s, possibly as a summer house.", "say": "On the top is a stone beacon tower known as the Billinge Lump. It was built in the seventeen hundreds, possibly as a summer house." },
+        { "p": "a chain of beacon fires burning on dark hilltops at night, from far away", "line": "The spot was used for warning beacons for centuries." },
+        { "p": "a great beacon fire blazing on a hilltop at night, sixteenth century, sparks in the wind, from far away", "line": "Local tradition says a beacon fire was lit here to pass on the warning of the Spanish Armada in 1588.", "say": "Local tradition says a beacon fire was lit here to pass on the warning of the Spanish Armada in fifteen eighty-eight." }
+      ] },
+    { "id": "x56", "page": "little-moreton-hall", "voice": 1, "tags": "folk", "hook": "Did you know?", "headline": "The leaning hall and its grey lady",
+      "endQ": "Would you walk the Long Gallery at dusk?",
+      "scenes": [
+        { "p": "a crooked black and white timber framed tudor manor house beside a moat, winter, mist", "line": "Near Congleton in Cheshire stands Little Moreton Hall, one of the most famous timber-framed houses in England." },
+        { "p": "tudor builders raising oak timber frames of a manor house, sixteenth century, from far away", "line": "The Moreton family built it in stages between about 1504 and 1610. It stands inside a moat.", "say": "The Moreton family built it in stages between about fifteen oh four and sixteen ten. It stands inside a moat." },
+        { "p": "a long tudor gallery with wooden floorboards and leaded windows under a sloping roof, candlelight, empty", "line": "The Long Gallery on the top floor was added last." },
+        { "p": "a crooked tudor timber framed house with leaning walls and uneven windows, winter dusk", "line": "Its weight bent the walls below, which is why the house leans in every direction." },
+        { "p": "a faint grey ghostly lady at the far end of a long candlelit tudor gallery, from far away", "line": "The hall is said to be haunted by a grey lady in the Long Gallery." }
+      ] },
+    { "id": "x57", "page": "dunstanburgh-castle", "voice": 4, "tags": "folk", "hook": "Did you know?", "headline": "Sir Guy and Dunstanburgh Castle",
+      "endQ": "Would you search the ruins of Dunstanburgh?",
+      "scenes": [
+        { "p": "ruined medieval castle on a remote rocky headland above a grey sea, winter storm clouds", "line": "In Northumberland, the ruins of Dunstanburgh Castle stand on a remote headland above the sea." },
+        { "p": "medieval masons building great stone castle towers on a coastal headland, fourteenth century, from far away", "line": "It was built from 1313 by Thomas, Earl of Lancaster, and was then one of the largest castles in northern England.", "say": "It was built from thirteen thirteen by Thomas, Earl of Lancaster, and was then one of the largest castles in northern England." },
+        { "p": "broken castle walls and a shattered gatehouse after a siege, smoke drifting, winter", "line": "It was badly damaged in the Wars of the Roses." },
+        { "p": "a knight in armour sheltering in a dark castle doorway during a storm, from behind", "line": "Legend says a knight called Sir Guy sheltered in the castle and was taken by a wizard to a sleeping princess." },
+        { "p": "a lonely ghostly knight wandering ruined castle walls at night by the sea, far away", "line": "He failed the test to free her, and it is said his ghost still searches the ruins." }
+      ] }
+  ]
+}

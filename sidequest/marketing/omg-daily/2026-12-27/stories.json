@@ -1,0 +1,103 @@
+{
+ "_about": "OMG Exploring stock batch made 25 Dec 2026 (Steve: keep about 12 ready, 3 a day). Lines use only facts and legends from each place's page on themagpyemap.co.uk; legends are said as legends. Pictures are AI images (SD-Turbo) and voices are AI, labelled AI content.",
+ "style": "cinematic oil painting, dark moody winter atmosphere, dramatic low light, muted earthy colours, northern england, highly detailed, no text",
+ "stories": [
+  {
+   "id": "x58",
+   "page": "royal-liver-building",
+   "voice": 7,
+   "tags": "folk",
+   "headline": "The Liver Birds' warning",
+   "endQ": "Have you ever looked up at the Liver Birds?",
+   "scenes": [
+    {
+     "p": "a tall grand edwardian clock tower office building on a river waterfront, two copper bird statues on top, winter dusk",
+     "line": "At the Pier Head in Liverpool stands the Royal Liver Building. It opened in 1911.",
+     "say": "At the Pier Head in Liverpool stands the Royal Liver Building. It opened in nineteen eleven."
+    },
+    {
+     "p": "a huge illuminated clock face on a stone tower at night, river mist",
+     "line": "It was one of the first big buildings in the world made of reinforced concrete, and its clock faces are bigger than Big Ben's."
+    },
+    {
+     "p": "a green copper bird statue on top of a tower looking out over a misty grey sea, ships far away",
+     "line": "On top perch two Liver Birds, the city's symbol. One looks out to sea to watch over sailors."
+    },
+    {
+     "p": "a green copper bird statue on a rooftop looking down over a city of lights at night",
+     "line": "The other looks over the city."
+    },
+    {
+     "p": "two copper bird statues on a tower silhouetted against a stormy sky, river below",
+     "line": "Legend says that if they ever fly away, Liverpool will cease to exist."
+    }
+   ],
+   "hook": "Did you know?"
+  },
+  {
+   "id": "x59",
+   "page": "upholland-priory",
+   "voice": 11,
+   "tags": "hist",
+   "headline": "The highwayman of Up Holland",
+   "endQ": "Have you heard the stories of George Lyon?",
+   "scenes": [
+    {
+     "p": "an old stone parish church on a hilltop village overlooking a wide flat plain, winter morning mist",
+     "line": "On a hilltop near Wigan, in Up Holland, stands Upholland Priory. It was founded in 1319 as a house of Benedictine monks.",
+     "say": "On a hilltop near Wigan, in Up Holland, stands Upholland Priory. It was founded in thirteen nineteen as a house of Benedictine monks."
+    },
+    {
+     "p": "ruined medieval stone priory walls beside an old church, frost on the grass",
+     "line": "Its church survives as the parish church of St Thomas the Martyr, with the ruins of the priory beside it."
+    },
+    {
+     "p": "a hilltop village of old stone cottages looking out over a misty lancashire plain at dawn, far away",
+     "line": "The village grew around it, overlooking the Lancashire plain."
+    },
+    {
+     "p": "a highwayman on horseback in a tricorn hat on a dark country road at night, from behind, far away",
+     "line": "The highwayman George Lyon was hanged at Lancaster in 1815.",
+     "say": "The highwayman George Lyon was hanged at Lancaster in eighteen fifteen."
+    },
+    {
+     "p": "an old churchyard with weathered gravestones in winter fog, candlelit church windows behind",
+     "line": "He is buried in the churchyard here, and local stories about him and his gang are still told in the village."
+    }
+   ],
+   "hook": "Did you know?"
+  },
+  {
+   "id": "x60",
+   "page": "penshaw-monument",
+   "voice": 3,
+   "tags": "folk",
+   "headline": "Penshaw Hill and the Lambton Worm",
+   "endQ": "Do you know the tale of the Lambton Worm?",
+   "scenes": [
+    {
+     "p": "a dark stone greek temple monument with columns on top of a green hill, stormy winter sky",
+     "line": "On a hill near Sunderland stands Penshaw Monument, a half-size copy of a Greek temple, built in 1844.",
+     "say": "On a hill near Sunderland stands Penshaw Monument, a half-size copy of a Greek temple, built in eighteen forty-four."
+    },
+    {
+     "p": "a stone temple monument on a distant hilltop seen across wide fields at sunset, far away",
+     "line": "It honours John Lambton, the first Earl of Durham, and can be seen for miles around."
+    },
+    {
+     "p": "a young medieval man in a cloak dropping something into an old stone well in a forest, from behind",
+     "line": "The hill beneath it is linked with the legend of the Lambton Worm. Young John Lambton caught a small worm and threw it down a well."
+    },
+    {
+     "p": "a huge dark serpent dragon coiled around a misty green hill, moonlight, far away",
+     "line": "There, legend says, it grew into a monster that coiled itself around a hill."
+    },
+    {
+     "p": "a lone medieval knight in armour standing on a misty hillside at dawn, from behind, far away",
+     "line": "He later killed it, but a curse fell on his family for generations."
+    }
+   ],
+   "hook": "Did you know?"
+  }
+ ]
+}

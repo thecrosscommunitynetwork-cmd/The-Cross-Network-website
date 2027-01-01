@@ -1,0 +1,36 @@
+# Finds where each live camera on the Magpye map is, from OpenStreetMap, on GitHub's servers (for when the Claude
+# session can't reach Overpass). Triggered by a push of sidequest/marketing/cams/geo-queries.json; saves geo.json back.
+# It only reads public map data: it never touches the website or its database.
+name: Live cameras (OpenStreetMap locations)
+
+on:
+  push:
+    paths:
+      - 'sidequest/marketing/cams/geo-queries.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cams-geo
+  cancel-in-progress: false
+
+jobs:
+  geo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Look up the camera locations
+        run: python3 -I sidequest/marketing/cams/geo.py
+      - name: Save it to the branch
+        run: |
+          git config user.name "magpye-finder"
+          git config user.email "actions@users.noreply.github.com"
+          git add sidequest/marketing/cams/geo.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: OpenStreetMap locations for live cameras"
+          for i in 1 2 3 4; do git pull --rebase --no-edit && git push && break; sleep $((i * 5)); done

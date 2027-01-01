@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wigan Hidden Side Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@400;600;800&display=swap">
+<style>
+/* VOICE occasion: a family adventure pass you carry round Wigan, playful but tidy
+   IDEA a folded trail map and stamp card handed out at the start of a treasure hunt
+   PICTURE an illustrated map of the four sites (pier, flashes, woods, reserve) joined by a dotted trail, pins filling as you finish
+   COLOUR moss green land, canal blue water, mill-brick red for stamps and calls to action, white cards
+   TYPE Alfa Slab One (mill warehouse lettering) + Figtree
+   LAYOUT title bar, map across the full width, then quest cards in a grid; phone stacks title, map, cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a14);--ink:light-dark(#14211a,#eef3ef);--mut:light-dark(#4d5e54,#a9b8ae);--land:light-dark(#2f6b47,#1f4a31);--land2:light-dark(#3f8259,#285c3d);--water:light-dark(#2a7fb8,#2d6f9e);--brick:light-dark(#c2402a,#e0573f);--card:light-dark(#f3f6f2,#17251d);--line:light-dark(#d6ded8,#2b3b31);--gold:#e9b949}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,46px)}
+h2{font-size:clamp(24px,3.4vw,32px)}
+h3{font-size:20px}
+p{margin:.4em 0}
+a{color:inherit}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{background:var(--land);color:#fff;padding:14px max(5vw,16px)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.brand b{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:19px;line-height:1.1}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:rgba(255,255,255,.18)}
+.hero{background:var(--land);color:#fff;padding-top:8px}
+.hero .lead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 30px;margin-bottom:14px}
+.hero .lead p{max-width:52ch;color:#e3efe6}
+.score{display:flex;gap:22px;flex-wrap:wrap}
+.score div{min-width:6em}
+.score strong{display:block;font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1}
+.score span{font-size:14px;color:#cfe3d5}
+.fig{position:relative;border-radius:18px;overflow:hidden;background:var(--land2);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.fig svg{display:block;width:100%;height:auto}
+.fig svg text{paint-order:stroke;stroke:#14311f;stroke-width:5px;fill:#fff;font:700 22px Figtree,sans-serif}
+.pin{cursor:pointer}
+.pin:focus-visible circle.ring{stroke:var(--gold);stroke-width:6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card .meta{color:var(--mut);font-size:14px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brick)}
+.btn{font:600 16px Figtree,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--brick);background:var(--brick);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--brick)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn:active{transform:translateY(1px)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input,select,textarea{font:16px Figtree,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+label{font-weight:600;font-size:15px}
+.cp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.stamp{width:54px;height:54px;border-radius:50%;border:3px dashed var(--line);display:grid;place-items:center;font-family:"Alfa Slab One",Georgia,serif;color:var(--mut);font-size:18px}
+.stamp.done{border:3px solid var(--brick);background:var(--brick);color:#fff;transform:rotate(-8deg)}
+.kind{font-size:14px;font-weight:600;color:var(--water)}
+.clue{font-size:17px}
+.note{font-size:14px;color:var(--mut)}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--land2)}.msg.bad{color:var(--brick)}
+.photo{max-width:220px;border-radius:12px;display:block}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.poster{background:#fff;color:#111;border:2px solid #111;border-radius:12px;padding:14px;text-align:center}
+.poster b{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:22px;display:block}
+.poster svg{width:100%;height:auto;max-width:200px}
+.poster code{font-size:15px;font-weight:700}
+.price{font-family:"Alfa Slab One",Georgia,serif;font-size:32px;color:var(--brick);white-space:nowrap}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;padding:16px;z-index:9}
+.dlg.on{display:grid}
+.dlg>div{background:var(--bg);color:var(--ink);border-radius:18px;padding:22px;max-width:460px;width:100%}
+.hide{display:none!important}
+footer{background:var(--land);color:#e3efe6;font-size:14px}
+@media(prefers-reduced-motion:no-preference){.stamp.done{animation:thud .35s ease-out}@keyframes thud{from{transform:scale(1.6) rotate(-20deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:1}}}
+@media print{header.top,footer,.noprint{display:none!important}.poster{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#c2402a"/><path d="M11 22l4-12 4 8 3-5 3 9z" fill="#fff"/></svg><b>Wigan: The Hidden<br>Side Quest</b></a>
+  <nav aria-label="Main">
+    <a href="#home">Quests</a><a href="#scan">Scan</a><a href="#board">Leaderboard</a><a href="#pass">Passes</a><a href="#organise">Organiser</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section id="v-home" class="view">
+  <div class="hero band"><div class="wrap">
+    <div class="lead">
+      <div><h1>Wigan has secrets. Can you find them?</h1>
+      <p>Follow the trail, scan the hidden QR codes, crack the riddles and post your photo challenges with <b>#WiganSideQuest</b>.</p></div>
+      <div class="score" aria-live="polite"><div><strong id="sPts">0</strong><span>points</span></div><div><strong id="sDone">0/0</strong><span>stamps</span></div><div><strong id="sTeam">—</strong><span>team</span></div></div>
+    </div>
+    <div class="fig"><svg id="map" viewBox="0 0 1000 440" role="img" aria-label="Trail map of the four quest sites"></svg></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="row" style="justify-content:space-between;margin-bottom:14px"><h2>This season's quests</h2>
+      <form id="teamForm" class="row"><label for="team">Team name</label><input id="team" maxlength="30" placeholder="e.g. The Pier Pirates"><button class="btn ghost">Save</button></form></div>
+    <div id="quests" class="grid"></div>
+    <p class="note" style="margin-top:14px">Clues and codes are a sample set for the pilot. Walk each route and swap in your own before launch.</p>
+  </div></div>
+</section>
+
+<!-- QUEST -->
+<section id="v-quest" class="view hide"><div class="band"><div class="wrap" style="max-width:820px">
+  <a href="#home" class="note">← All quests</a>
+  <h1 id="qTitle" style="margin-top:8px"></h1>
+  <p id="qBlurb"></p>
+  <div class="bar" style="margin:10px 0 4px"><i id="qBar"></i></div>
+  <p id="qProg" class="note"></p>
+  <div id="qLock" class="card hide" style="margin:14px 0"><b>This quest needs an adventure pass.</b>
+    <form id="unlockForm" class="row"><label for="passCode">Pass code</label><input id="passCode" autocomplete="off" placeholder="e.g. WSQ-PASS-1234"><button class="btn">Unlock</button></form><p id="unlockMsg" class="msg"></p></div>
+  <div id="cps"></div>
+</div></div></section>
+
+<!-- SCAN -->
+<section id="v-scan" class="view hide"><div class="band"><div class="wrap" style="max-width:720px">
+  <h1>Scan a clue</h1>
+  <p>Found a QR code? Take a photo of it and we'll stamp your card. You can also type the code printed under it.</p>
+  <div class="card" style="margin-top:14px">
+    <label for="qrFile">Photo of the QR code</label>
+    <input id="qrFile" type="file" accept="image/*" capture="environment">
+    <form id="codeForm" class="row"><label for="code">Or type the code</label><input id="code" autocomplete="off" placeholder="PIER-1-K7Q2"><button class="btn">Check in</button></form>
+    <p id="scanMsg" class="msg" aria-live="polite"></p>
+  </div>
+</div></div></section>
+
+<!-- BOARD -->
+<section id="v-board" class="view hide"><div class="band"><div class="wrap" style="max-width:820px">
+  <h1>Leaderboard</h1>
+  <p id="boardNote" class="note">Loading the shared board…</p>
+  <table><thead><tr><th class="n">#</th><th>Team</th><th class="n">Stamps</th><th class="n">Points</th></tr></thead><tbody id="boardRows"></tbody></table>
+</div></div></section>
+
+<!-- PASSES -->
+<section id="v-pass" class="view hide"><div class="band"><div class="wrap">
+  <h1>Adventure passes</h1>
+  <p>Wigan Pier Basin is free to try. A pass unlocks every quest this season.</p>
+  <div class="grid" style="margin-top:16px" id="passes"></div>
+  <p class="note" style="margin-top:14px">Launch prices to test, not settled rates. Online payment isn't connected yet: sell passes in person or by bank transfer and hand out a pass code from the Organiser tab.</p>
+</div></div></section>
+
+<!-- ORGANISER -->
+<section id="v-organise" class="view hide"><div class="band"><div class="wrap">
+  <h1>Organiser kit</h1>
+  <p>Print a poster for each checkpoint, laminate it and fix it on site. Players scan it or type the code underneath.</p>
+  <div class="row noprint" style="margin:12px 0"><label for="orgQuest">Quest</label><select id="orgQuest"></select><button class="btn" id="printBtn">Print posters</button><span id="printMsg" class="note"></span></div>
+  <div id="posters" class="posters"></div>
+  <div class="grid noprint" style="margin-top:24px">
+    <div class="card"><h3>Pass codes</h3><p class="note">Give one to each paying customer. They work on any quest.</p><p id="passCodes" style="font-weight:700"></p></div>
+    <div class="card"><h3>This week's social drop</h3>
+      <label for="drop">Pick the quest to tease</label><select id="drop"></select>
+      <textarea id="dropText" rows="9" style="width:100%"></textarea>
+      <div class="row"><button class="btn ghost" id="copyDrop">Copy text</button><span id="copyMsg" class="note"></span></div></div>
+    <div class="card"><h3>Reset this phone</h3><p class="note">Clears the team name, stamps and photos saved on this device.</p><button class="btn ghost" id="reset">Reset progress</button></div>
+  </div>
+</div></div></section>
+</main>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div><h2 id="dlgT"></h2><p id="dlgB"></p><div class="row"><button class="btn" id="dlgOk">Carry on</button></div></div></div>
+
+<footer class="band"><div class="wrap row" style="justify-content:space-between"><span>A community project from The Cross Community Network, Wigan.</span><span>Respect the reserves: stick to paths, take litter home, keep dogs on leads near wildlife.</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+{
+const QUESTS=[
+ {id:'pier',name:'Wigan Pier Basin',theme:'Industrial history, canal discoveries and heritage mysteries.',free:true,x:180,y:250,mins:60,cps:[
+  {k:'qr',t:'Start where the barges once loaded coal. Find the first poster by the canal basin.',code:'PIER-1-K7Q2'},
+  {k:'riddle',t:'Built in 1907, its giant steam engine still turns on open days. Which mill towers over the basin?',a:['trencherfield','trencherfield mill']},
+  {k:'riddle',t:'This waterway runs coast to coast across the Pennines. Name the canal (two cities).',a:['leeds and liverpool','leeds liverpool','leeds and liverpool canal','leeds & liverpool']},
+  {k:'photo',t:'Photo challenge: recreate a "working the canal" pose with your team in front of the water.'},
+  {k:'qr',t:'Follow the towpath to the bridge. The last poster hides where the boats turn.',code:'PIER-5-B3M8'}]},
+ {id:'flashes',name:'Wigan Flashes',theme:'Photography missions, birdlife and environmental challenges.',x:470,y:300,ly:92,mins:90,cps:[
+  {k:'qr',t:'Begin at the reserve entrance board and look for Clue #1.',code:'FLASH-1-R4T9'},
+  {k:'riddle',t:'These lakes were never dug. The ground sank because of mining below. What was being mined?',a:['coal']},
+  {k:'riddle',t:'I dive head-first for fish and flash electric blue along the water. What am I?',a:['kingfisher','a kingfisher']},
+  {k:'photo',t:'Photo challenge: capture a bird in flight, or your best reflection shot across the water.'},
+  {k:'qr',t:'The final poster waits on the causeway between two flashes.',code:'FLASH-5-W2P6'}]},
+ {id:'amber',name:'Amberswood',theme:'Wildlife, woodland discoveries and mystery objects.',x:740,y:170,mins:75,cps:[
+  {k:'qr',t:'Clue #1 is fixed near the main path into the woods.',code:'AMBER-1-H6D3'},
+  {k:'riddle',t:'My seeds spin to the ground like tiny helicopters. Which tree am I?',a:['sycamore','sycamore tree']},
+  {k:'photo',t:'Photo challenge: find the mystery object hidden on the trail and pose with it (leave it where it is).'},
+  {k:'riddle',t:'A young swan is called a…?',a:['cygnet','a cygnet']},
+  {k:'qr',t:'Finish at the water\'s edge. Look low for the last code.',code:'AMBER-5-Q9L1'}]},
+ {id:'lowhall',name:'Low Hall Nature Reserve',theme:'Nature spotting, hidden clues and photography challenges.',x:860,y:330,mins:75,cps:[
+  {k:'qr',t:'Clue #1 is by the reserve sign. Start your stopwatch.',code:'LOW-1-N5C7'},
+  {k:'riddle',t:'A group of crows has a spooky name. What is it called?',a:['murder','a murder']},
+  {k:'photo',t:'Photo challenge: a close-up of something green that isn\'t a leaf.'},
+  {k:'photo',t:'Photo challenge: your team\'s best "we found it!" jump shot.'},
+  {k:'qr',t:'The final code hides near the pond dipping spot.',code:'LOW-5-F8V4'}]}];
+const PTS={qr:100,riddle:150,photo:200};
+const KIND={qr:'Scan the QR code',riddle:'Riddle',photo:'Photo challenge'};
+const PASSES=[{n:'Explorer',p:'£5.99',d:'One player, every quest this season.'},{n:'Family',p:'£14.99',d:'Up to two adults and three children on one phone.'},{n:'Team challenge',p:'£19.99',d:'Groups of up to six, with a place on the leaderboard.'}];
+const PASS_CODES=['WSQ-PASS-4821','WSQ-PASS-7390','WSQ-PASS-1157','WSQ-PASS-6604','WSQ-PASS-2938'];
+const KEY='wsq-v1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+let S={team:'',found:{},photos:{},pass:false};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S=Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{S.photos={};localStorage.setItem(KEY,JSON.stringify(S))}catch(e2){}}pushScore()};
+const cpId=(q,i)=>q.id+'-'+i;
+const all=QUESTS.flatMap(q=>q.cps.map((c,i)=>({q,c,i,id:cpId(q,i)})));
+const total=()=>Object.values(S.found).reduce((a,f)=>a+f.pts,0);
+const doneIn=q=>q.cps.filter((c,i)=>S.found[cpId(q,i)]).length;
+const open=q=>q.free||S.pass;
+const $=id=>document.getElementById(id);
+
+function stampCp(item,how){
+  if(S.found[item.id])return false;
+  S.found[item.id]={pts:PTS[item.c.k],t:Date.now(),how};save();
+  const left=item.q.cps.length-doneIn(item.q);
+  dialog(left?'Stamped! +'+PTS[item.c.k]:'Quest complete!',left?left+' to go on '+item.q.name+'.':'You finished '+item.q.name+'. Share it with #WiganSideQuest.');
+  render();return true;
+}
+function dialog(t,b){$('dlgT').textContent=t;$('dlgB').textContent=b;$('dlg').classList.add('on');$('dlgOk').focus()}
+$('dlgOk').onclick=()=>$('dlg').classList.remove('on');
+
+function drawMap(){
+  let s='<defs><radialGradient id="lk" cx=".4" cy=".35"><stop offset="0" stop-color="#5fb2e6"/><stop offset="1" stop-color="#2a7fb8"/></radialGradient><g id="tree"><ellipse cx="0" cy="14" rx="15" ry="5" fill="#000" opacity=".18"/><circle r="16" fill="#2c6a41"/><circle cx="-5" cy="-5" r="8" fill="#4f9a66"/></g></defs>';
+  s+='<rect width="1000" height="440" fill="#3f8259"/>';
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  for(let i=0;i<60;i++)s+='<circle cx="'+(rnd()*1000|0)+'" cy="'+(rnd()*440|0)+'" r="'+(20+rnd()*50|0)+'" fill="#4a8c62" opacity=".35"/>';
+  s+='<path d="M-20 300 C120 280 160 220 260 240 S420 340 560 360 S760 300 1020 380" fill="none" stroke="#1d5f8c" stroke-width="22" stroke-linecap="round"/><path d="M-20 300 C120 280 160 220 260 240 S420 340 560 360 S760 300 1020 380" fill="none" stroke="#3f97cf" stroke-width="12"/>';
+  s+='<ellipse cx="430" cy="270" rx="95" ry="48" fill="url(#lk)"/><ellipse cx="540" cy="250" rx="62" ry="36" fill="url(#lk)"/><path d="M490 230 L505 300" stroke="#d8c690" stroke-width="7"/>';
+  s+='<ellipse cx="880" cy="330" rx="56" ry="30" fill="url(#lk)"/>';
+  for(let i=0;i<26;i++){const x=650+rnd()*190,y=80+rnd()*150;s+='<use href="#tree" x="'+(x|0)+'" y="'+(y|0)+'"/>'}
+  for(let i=0;i<10;i++){const x=780+rnd()*190,y=250+rnd()*60;s+='<use href="#tree" x="'+(x|0)+'" y="'+(y|0)+'" transform="scale(1)"/>'}
+  s+='<g transform="translate(110 160)"><rect x="0" y="16" width="120" height="62" fill="#9b3a26"/><path d="M0 16 L60 -8 L120 16z" fill="#7a2c1c"/><rect x="120" y="30" width="56" height="48" fill="#b34a31"/><rect x="138" y="-30" width="14" height="60" fill="#7a2c1c"/>'+[0,1,2,3].map(i=>'<rect x="'+(12+i*27)+'" y="34" width="12" height="16" fill="#f3d27a"/>').join('')+'</g>';
+  s+='<path d="M'+QUESTS.map(q=>q.x+' '+q.y).join(' L')+'" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>';
+  QUESTS.forEach((q,n)=>{const d=doneIn(q),f=d===q.cps.length;
+    s+='<a href="#quest-'+q.id+'" class="pin" aria-label="'+esc(q.name)+'"><g transform="translate('+q.x+' '+q.y+')"><ellipse cy="40" rx="22" ry="7" fill="#000" opacity=".25"/><path d="M0 40 C-10 22 -30 10 -30 -10 A30 30 0 1 1 30 -10 C30 10 10 22 0 40z" fill="'+(f?'#e9b949':'#c2402a')+'" stroke="#fff" stroke-width="4"/><circle class="ring" cy="-10" r="17" fill="#fff" stroke="none"/><text y="-2" text-anchor="middle" style="fill:#14211a;stroke:none;font-family:\'Alfa Slab One\',serif">'+(f?'✓':n+1)+'</text>';
+    const lx=q.ly?-20:q.x>800?-40:40,anc=q.x>800?'end':'start';
+    s+='<text x="'+lx+'" y="'+(-18+(q.ly||0))+'" text-anchor="'+anc+'">'+esc(q.name)+'</text><text x="'+lx+'" y="'+(8+(q.ly||0))+'" text-anchor="'+anc+'" style="font-size:17px;font-weight:600">'+d+'/'+q.cps.length+' stamps</text></g></a>'});
+  $('map').innerHTML=s;
+}
+
+function renderHome(){
+  const n=all.length,d=Object.keys(S.found).length;
+  $('sPts').textContent=total();$('sDone').textContent=d+'/'+n;$('sTeam').textContent=S.team||'—';$('team').value=S.team;
+  $('quests').innerHTML=QUESTS.map((q,n)=>{const d=doneIn(q);return '<article class="card"><h3>'+(n+1)+'. '+esc(q.name)+'</h3><p>'+esc(q.theme)+'</p><p class="meta">'+q.cps.length+' checkpoints · about '+q.mins+' min · '+(q.free?'Free taster':(S.pass?'Unlocked':'Pass needed'))+'</p><div class="bar"><i style="width:'+(d/q.cps.length*100)+'%"></i></div><div class="row"><a class="btn" href="#quest-'+q.id+'">'+(d?'Continue':'Start')+'</a><span class="note">'+d+' of '+q.cps.length+' done</span></div></article>'}).join('');
+  drawMap();
+}
+
+function renderQuest(q){
+  $('qTitle').textContent=q.name;$('qBlurb').textContent=q.theme;
+  const d=doneIn(q);$('qBar').style.width=(d/q.cps.length*100)+'%';$('qProg').textContent=d+' of '+q.cps.length+' stamps · '+q.cps.reduce((a,c,i)=>a+(S.found[cpId(q,i)]?PTS[c.k]:0),0)+' points';
+  const ok=open(q);$('qLock').classList.toggle('hide',ok);
+  $('cps').innerHTML=q.cps.map((c,i)=>{const id=cpId(q,i),f=S.found[id];
+    let body='<p class="kind">'+KIND[c.k]+' · '+PTS[c.k]+' pts</p><p class="clue">'+esc(c.t)+'</p>';
+    if(f){body+='<p class="msg ok">Stamped</p>'+(S.photos[id]?'<img class="photo" alt="Your photo for this challenge" src="'+S.photos[id]+'"><div class="row" style="margin-top:8px"><button class="btn ghost" data-share="'+id+'">Share</button><span class="note" id="sh-'+id+'"></span></div>':'')}
+    else if(!ok)body+='<p class="note">Unlock with a pass to play.</p>';
+    else if(c.k==='qr')body+='<a class="btn ghost" href="#scan">Scan this code</a>';
+    else if(c.k==='riddle')body+='<form class="row" data-riddle="'+id+'"><label class="hide" for="r-'+id+'">Answer</label><input id="r-'+id+'" autocomplete="off" placeholder="Your answer"><button class="btn">Answer</button></form><p class="msg" id="m-'+id+'"></p>';
+    else body+='<label for="p-'+id+'">Add your photo</label><input type="file" accept="image/*" capture="environment" id="p-'+id+'" data-photo="'+id+'"><p class="note">Saved on this phone only. Post it with #WiganSideQuest to enter the weekly draw.</p>';
+    return '<div class="cp"><div class="stamp'+(f?' done':'')+'">'+(f?'✓':i+1)+'</div><div>'+body+'</div></div>'}).join('');
+}
+
+function render(){
+  const h=location.hash.slice(1)||'home';
+  let v=h.startsWith('quest-')?'quest':h;
+  if(!['home','quest','scan','board','pass','organise'].includes(v))v='home';
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('hide',e.id!=='v-'+v));
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(v==='quest'?'home':v)));
+  renderHome();
+  if(v==='quest'){const q=QUESTS.find(q=>'quest-'+q.id===h)||QUESTS[0];renderQuest(q)}
+  if(v==='organise')renderOrg();
+  if(v==='board')renderBoard();
+}
+
+document.addEventListener('submit',e=>{
+  const f=e.target;
+  if(f.dataset.riddle){e.preventDefault();const item=all.find(x=>x.id===f.dataset.riddle);const v=norm(f.querySelector('input').value);
+    const m=$('m-'+item.id);if(!v){m.textContent='Type an answer first.';m.className='msg bad';return}
+    if(item.c.a.map(norm).includes(v))stampCp(item,'riddle');else{m.textContent='Not quite. Look around for another hint.';m.className='msg bad'}}
+});
+document.addEventListener('change',e=>{
+  const id=e.target.dataset&&e.target.dataset.photo;if(!id||!e.target.files[0])return;
+  const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,520/Math.max(img.width,img.height));c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    S.photos[id]=c.toDataURL('image/jpeg',.72);URL.revokeObjectURL(img.src);stampCp(all.find(x=>x.id===id),'photo')};
+  img.src=URL.createObjectURL(e.target.files[0]);
+});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-share]');if(!b)return;const id=b.dataset.share,item=all.find(x=>x.id===id),txt='We just cracked '+item.q.name+' on Wigan: The Hidden Side Quest! Can you find Wigan\'s secrets? #WiganSideQuest';
+  const out=$('sh-'+id);
+  try{const blob=await (await fetch(S.photos[id])).blob();const file=new File([blob],'sidequest.jpg',{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt});return}}catch(err){}
+  try{await navigator.clipboard.writeText(txt);out.textContent='Caption copied. Press and hold the photo to save it, then post.'}catch(err){out.textContent='Press and hold the photo to save it. Caption: '+txt}
+});
+
+$('teamForm').onsubmit=e=>{e.preventDefault();S.team=$('team').value.trim().slice(0,30);save();render()};
+$('unlockForm').onsubmit=e=>{e.preventDefault();const v=$('passCode').value.trim().toUpperCase();
+  if(PASS_CODES.includes(v)){S.pass=true;save();render();dialog('Pass unlocked','Every quest is open. Good luck!')}else{$('unlockMsg').textContent='That code isn\'t recognised.';$('unlockMsg').className='msg bad'}};
+
+function checkCode(raw){
+  const m=$('scanMsg');const v=String(raw).toUpperCase().replace(/^.*[#:]/,'').trim();
+  const item=all.find(x=>x.c.code===v);
+  if(!item){m.textContent='That code isn\'t on any quest. Check the letters and try again.';m.className='msg bad';return}
+  if(!open(item.q)){m.textContent='That clue belongs to '+item.q.name+'. Unlock it with a pass first.';m.className='msg bad';return}
+  if(S.found[item.id]){m.textContent='Already stamped: '+item.q.name+', checkpoint '+(item.i+1)+'.';m.className='msg ok';return}
+  m.textContent='Checkpoint '+(item.i+1)+' at '+item.q.name+' found!';m.className='msg ok';stampCp(item,'qr');
+}
+$('codeForm').onsubmit=e=>{e.preventDefault();checkCode($('code').value)};
+$('qrFile').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;const m=$('scanMsg');m.textContent='Reading the code…';m.className='msg';
+  if(!window.jsQR){m.textContent='The scanner didn\'t load. Type the code instead.';m.className='msg bad';return}
+  const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,1200/Math.max(img.width,img.height));c.width=img.width*k|0;c.height=img.height*k|0;const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);
+    const d=x.getImageData(0,0,c.width,c.height),r=jsQR(d.data,c.width,c.height,{inversionAttempts:'attemptBoth'});URL.revokeObjectURL(img.src);e.target.value='';
+    if(r)checkCode(r.data);else{m.textContent='No QR code found in that photo. Get closer and keep it square on, or type the code.';m.className='msg bad'}};
+  img.src=URL.createObjectURL(f);
+};
+
+function qrSvg(text){if(!window.qrcode)return '<p>QR library didn\'t load</p>';const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:6,margin:2,scalable:true})}
+function renderOrg(){
+  const sel=$('orgQuest');if(!sel.options.length){sel.innerHTML=QUESTS.map(q=>'<option value="'+q.id+'">'+esc(q.name)+'</option>').join('');$('drop').innerHTML=sel.innerHTML;sel.onchange=renderOrg;$('drop').onchange=dropText;dropText()}
+  const q=QUESTS.find(q=>q.id===sel.value)||QUESTS[0];
+  $('posters').innerHTML=q.cps.map((c,i)=>c.k==='qr'?'<div class="poster"><b>CLUE #'+(i+1)+'</b>'+qrSvg('WSQ:'+c.code)+'<p>Wigan: The Hidden Side Quest<br>'+esc(q.name)+'</p><code>'+c.code+'</code></div>':'').join('');
+  $('passCodes').textContent=PASS_CODES.join(', ');
+}
+function dropText(){const q=QUESTS.find(q=>q.id===$('drop').value)||QUESTS[0];
+  $('dropText').value='Wigan has secrets. Can you find them?\n\nThis week: '+q.name+'.\n'+q.theme+'\n\nClue: '+(q.cps.find(c=>c.k==='riddle')||q.cps[0]).t+'\n\nChallenge: '+(q.cps.find(c=>c.k==='photo')||q.cps[0]).t.replace(/^Photo challenge: /,'')+'\n\nPost your answer and photos with #WiganSideQuest. Winner announced Friday!'}
+$('copyDrop').onclick=async()=>{try{await navigator.clipboard.writeText($('dropText').value);$('copyMsg').textContent='Copied'}catch(e){$('dropText').select();$('copyMsg').textContent='Selected. Copy it from the box.'}};
+$('printBtn').onclick=()=>{try{window.print()}catch(e){}$('printMsg').textContent='If no print window opened, open this page in your browser and print from there.'};
+$('reset').onclick=()=>{S={team:'',found:{},photos:{},pass:false};save();render();dialog('Reset done','This phone starts fresh.')};
+$('passes').innerHTML=PASSES.map(p=>'<div class="card"><h3>'+p.n+'</h3><div class="price">'+p.p+'</div><p>'+p.d+'</p><a class="btn ghost" href="#quest-flashes">Have a code? Unlock a quest</a></div>').join('');
+
+/* shared leaderboard */
+let db=null,uid=null,board=[];
+function renderBoard(){
+  const me={team:S.team||'Your team',done:Object.keys(S.found).length,pts:total(),me:true};
+  let rows=db?board.slice():[];if(!rows.some(r=>r.id===uid))rows.push(Object.assign({id:uid},me));
+  rows.sort((x,y)=>y.pts-x.pts);
+  $('boardRows').innerHTML=rows.map((r,i)=>'<tr'+(r.id===uid?' style="font-weight:700"':'')+'><td class="n">'+(i+1)+'</td><td>'+esc(r.team||'Unnamed team')+'</td><td class="n">'+(+r.done||0)+'</td><td class="n">'+(+r.pts||0)+'</td></tr>').join('');
+  $('boardNote').textContent=db?(S.team?'Scores update live as teams play.':'Save a team name on the Quests tab to appear by name.'):'The shared board isn\'t available here, so this shows your own score.';
+}
+let lastPush='';
+function pushScore(){if(!db||!uid)return;const d={team:(S.team||'Unnamed team').slice(0,30),done:Object.keys(S.found).length,pts:total(),t:Date.now()};
+  const sig=d.team+d.done+d.pts;if(sig===lastPush)return;lastPush=sig;try{Promise.resolve(db.collection('board').doc(uid).set(d)).catch(()=>{})}catch(e){}}
+(async()=>{try{
+  if(!window.claude||!window.claude.use)throw 0;
+  const [d,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+  if(!d||!u)throw 0;uid=await u.id();db=d;
+  const timer=setTimeout(()=>{if(!board.length)renderBoard()},10000);
+  db.collection('board').orderBy('pts','desc').limit(50).onSnapshot(snap=>{clearTimeout(timer);
+    const docs=snap&&(snap.docs||snap)||[];board=Array.from(docs).map(x=>Object.assign({id:x.id},typeof x.data==='function'?x.data():(x.data||x)));renderBoard()},()=>{db=null;renderBoard()});
+  pushScore();
+}catch(e){db=null}renderBoard()})();
+
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+render();
+}
+</script>
+</body>
+</html>

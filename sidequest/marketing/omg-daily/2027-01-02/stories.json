@@ -1,0 +1,70 @@
+{
+ "_about": "OMG Exploring batch made 31 Dec 2026. Lines only from each place's checked map text (lore.json); legends said as legends.",
+ "style": "cinematic oil painting, dark moody winter atmosphere, dramatic low light, muted earthy colours, highly detailed, no text",
+ "stories": [
+  {
+   "id": "x76",
+   "page": "the-bridestones",
+   "voice": 9,
+   "tags": "anc",
+   "headline": "The Viking bride of the Bridestones",
+   "endQ": "Would you visit the Bridestones at dusk?",
+   "hook": "Did you know?",
+   "scenes": [
+    {
+     "p": "ancient standing stones of a ruined Neolithic burial chamber on a grassy hillside, Cheshire countryside, misty winter morning, no people",
+     "line": "The Bridestones stand on a hillside east of Congleton, in Cheshire."
+    },
+    {
+     "p": "a Neolithic stone burial chamber made of large upright stone slabs, ancient landscape, soft golden light, no people",
+     "line": "They are the remains of a Neolithic chambered tomb, about 5,000 years old.",
+     "say": "They are the remains of a Neolithic chambered tomb, about five thousand years old."
+    },
+    {
+     "p": "eighteenth century horse-drawn carts hauling large stones along a rough country track, seen from far away, no faces",
+     "line": "In the 1700s, much of its stone was carted away to build a road and a farmhouse.",
+     "say": "In the seventeen hundreds, much of its stone was carted away to build a road and a farmhouse."
+    },
+    {
+     "p": "a Viking chief and his bride seen from behind standing together on a misty hillside, cloaks blowing in the wind, fairy tale painting, no faces",
+     "line": "Local legend says the name comes from a Viking chief and his bride, a local girl, who were buried here together."
+    },
+    {
+     "p": "the remaining stones of an ancient burial chamber and its forecourt at dusk, long shadows across the grass, no people",
+     "line": "What remains is a stone burial chamber and the stones of its forecourt."
+    }
+   ]
+  },
+  {
+   "id": "x77",
+   "page": "robin-hoods-bay",
+   "voice": 5,
+   "tags": "folk",
+   "headline": "Robin Hood's secret escape",
+   "endQ": "Would you go fossil hunting at Robin Hood's Bay?",
+   "hook": "Did you know?",
+   "scenes": [
+    {
+     "p": "a fishing village of old stone buildings packed onto a steep cliff above the sea, North Yorkshire coast, winter, seen from far away, no people",
+     "line": "Robin Hood's Bay is a fishing village packed onto a steep cliff on the North Yorkshire coast."
+    },
+    {
+     "p": "smugglers seen from behind carrying wooden barrels up a narrow cobbled alley at night, lantern light, no faces",
+     "line": "It was once famous for smuggling."
+    },
+    {
+     "p": "a narrow secret stone passage lit by a single lantern, wooden barrels stacked inside, eighteenth century, no people",
+     "line": "Houses were said to be linked by passages, so goods could be passed from one to another."
+    },
+    {
+     "p": "old wooden rowing boats pulled up on a rocky beach below tall cliffs, an archer in green seen from far away, fairy tale painting, no faces",
+     "line": "Legend says Robin Hood kept boats here to escape if the sheriff came, which is how the village got its name."
+    },
+    {
+     "p": "a rocky seashore with ammonite fossils in the stones at low tide, soft winter light, no people",
+     "line": "The rocky shore is rich in fossils."
+    }
+   ]
+  }
+ ]
+}
