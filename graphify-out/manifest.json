@@ -1632,15 +1632,15 @@
     "semantic_hash": ""
   },
   "tccn/site/build.mjs": {
-    "mtime": 1798811238.3121119,
-    "seen": 1798811721.3167818,
-    "ast_hash": "a5491922525ba70c37639bd609a84ff8",
+    "mtime": 1798817094.7422233,
+    "seen": 1798817225.0873594,
+    "ast_hash": "d3939364f48484bd8bda53ba8b3c3eee",
     "semantic_hash": ""
   },
   "tccn/site/check.mjs": {
-    "mtime": 1798814404.8476543,
-    "seen": 1798815177.7067277,
-    "ast_hash": "03f09e52c60088ba970d17db948e5e46",
+    "mtime": 1798817094.7433302,
+    "seen": 1798817225.0873625,
+    "ast_hash": "66db3ee122511fc03f4563bc9039b1da",
     "semantic_hash": ""
   },
   "tccn/site/deploy.mjs": {
@@ -1656,9 +1656,9 @@
     "semantic_hash": ""
   },
   "tccn/site/pages-main.mjs": {
-    "mtime": 1798810892.478897,
-    "seen": 1798811721.316876,
-    "ast_hash": "962eede37b818e0496cf204c44ec6686",
+    "mtime": 1798817094.7428937,
+    "seen": 1798817225.087462,
+    "ast_hash": "613340af6153c12704086a1771e79209",
     "semantic_hash": ""
   },
   "tccn/site/pages-services.mjs": {
@@ -6687,6 +6687,12 @@
     "mtime": 1798811111.5019104,
     "seen": 1798811721.3202076,
     "ast_hash": "b4f80be4c83b992c1b216c6de953d9a5",
+    "semantic_hash": ""
+  },
+  "tccn/assets/vcfse-logo.png": {
+    "mtime": 1798817094.7219892,
+    "seen": 1798817225.107025,
+    "ast_hash": "68f28980501b4066d68f1bde5b2f8099",
     "semantic_hash": ""
   },
   "package-lock.json": {

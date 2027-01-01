@@ -28,7 +28,7 @@ export function homePage(posts) {
 <div class="posts">${posts.slice(0, 3).map(postCard).join('')}</div></div></section>
 ${reviewsBlock()}
 <section class="sec net"><div class="wrap"><p class="eyebrow">The Cross Network</p><h2>One network, linked sites</h2><p class="lead">Our sites work together, so wherever you start you can find the rest.</p>
-<div class="grid3">${NETWORK.map(([n, u, d]) => `<a class="card netc" href="${u === SITE ? '/about' : u}"${u === SITE ? '' : ' rel="noopener"'}>${n === 'The Magpye Map' ? img('maggie', 'Maggie the Magpye, mascot of The Magpye Map') : img('ccn-logo', '')}<h3>${n}</h3><p>${d}</p></a>`).join('')}</div></div></section>
+<div class="grid3">${NETWORK.map(([n, u, d]) => `<a class="card netc" href="${u === SITE ? '/about' : u}"${u === SITE ? '' : ' rel="noopener"'}>${n === 'The Magpye Map' ? img('maggie', 'Maggie the Magpye, mascot of The Magpye Map') : n === 'VCFSE Wigan Hub' ? img('vcfse-logo', 'VCFSE Connect logo') : img('ccn-logo', '')}<h3>${n}</h3><p>${d}</p></a>`).join('')}</div></div></section>
 ${ctaBand()}`;
   return { path: '/', title: `${ORG} | Drone & Web, Wigan`, image: 'og-default', desc: 'A Wigan Community Interest Company offering drone and aerial services, web design, media production, design and print, and workshops. Profits fund community, wellbeing and heritage projects.', body, ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: ORG, url: SITE + '/' }] };
 }

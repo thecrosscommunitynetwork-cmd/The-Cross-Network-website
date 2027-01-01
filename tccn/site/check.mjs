@@ -40,6 +40,7 @@ ok((await (await get('/')).text()).includes('href="/roots#surname"'), 'home page
 { const md = await (await get('/media')).text(), ids = [...md.matchAll(/<figure class="fbv[^"]*" id="video-([^"]+)"><div class="([^"]+)"/g)];
   ok(ids.length >= 2 && ids[0][1] === 'HuDkEFwo0aY' && ids[1][1] === '7aO6xffnEEo' && ids[0][2] === ids[1][2] && md.includes('i.ytimg.com/vi/7aO6xffnEEo/maxresdefault.jpg') && md.includes('Devil’s Tunnel, Lower Ince'),
     'Media page: Devil’s Tunnel film is second in Films we’ve made, the same size as Pretoria Pit, with its own cover picture'); }
+{ const h = await (await get('/')).text(); ok(/class="card netc" href="https:\/\/vcfse\.co\.uk"[^>]*><img src="\/img\/vcfse-logo\.webp"/.test(h), 'home page VCFSE Wigan Hub card shows the VCFSE Connect logo'); }
 // the join pop-up never catches a tap inside the AI chat box (Steve, 1 Jan 2027: the chat got stuck under it)
 { const js = await (await get('/app.js')).text(); ok(/closest\('[^']*\.aichat[^']*'\)/.test(js), 'join pop-up leaves taps inside the chat box alone'); }
 // Journal (1 Jan 2027): the 30 top questions are answered in 5 posts, each with question data for Google, and no post shows raw [text](link) markdown
