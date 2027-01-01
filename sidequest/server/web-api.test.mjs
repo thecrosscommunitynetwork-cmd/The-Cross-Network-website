@@ -984,6 +984,49 @@ test('joining from TheCrossNetwork site makes a confirmed Magpye Map member', as
   assert.equal((await call('GET', '/api/me', { cookie: c })).j.id, u.id);
 });
 
+// ---------- a call back asked for when joining (Steve, 1 Jan 2027): phone only when ticked, then an enquiry and a priority email ----------
+test('joining with a call back saves an enquiry with the phone number and emails the team', async () => {
+  const { env, mail, call } = setup();
+  const tc = (p, body) => call('POST', p, { body, headers: { origin: 'https://thecrossnetwork.co.uk', 'x-magpye': '' } });
+  const base = { first: 'Kim', last: 'Cross', email: 'kim@example.org', age16: true, agree: true, interests: ['media', 'heritage'] };
+  assert.match((await tc('/api/tccn/join', { ...base, callme: true })).j.error, /phone number/);
+  assert.match((await tc('/api/tccn/join', { ...base, callme: true, phone: '12345' })).j.error, /check your phone/);
+  assert.match((await tc('/api/tccn/join', { ...base, callme: true, phone: '((((((((((((' })).j.error, /check your phone/);
+  mail.length = 0;
+  assert.equal((await tc('/api/tccn/join', { ...base, callme: true, phone: '07700 900123' })).status, 200);
+  const v = await tc('/api/tccn/verify', { email: 'kim@example.org', code: mail[0].subject.slice(0, 6) });
+  assert.deepEqual([v.status, v.j.callme], [200, true]);
+  const { results } = await env.DB.prepare("SELECT data FROM docs WHERE coll='tlead' AND del=0").all();
+  assert.equal(results.length, 1);
+  const ld = JSON.parse(results[0].data);
+  assert.deepEqual([ld.first, ld.email, ld.phone, ld.src, ld.status, ld.follow], ['Kim', 'kim@example.org', '07700 900123', 'join-callback', 'new', false]);
+  assert.deepEqual(ld.needs, ['media', 'map']);
+  const team = mail.find(m => /^🔴 PRIORITY: TCCN call back asked for: Kim/.test(m.subject));
+  assert.ok(team, 'priority email to the team');
+  assert.match(team.text, /Phone: 07700 900123/);
+  assert.equal(team.headers && team.headers.Importance, 'high');
+  // the number isn't kept on the member's profile
+  const u = await env.DB.prepare("SELECT id FROM users WHERE email='kim@example.org'").first();
+  assert.equal((await doc(env, 'prof/' + u.id)).phone, undefined);
+  // without the tick, a number sent anyway is ignored and no enquiry is made
+  mail.length = 0;
+  await tc('/api/tccn/join', { ...base, email: 'lee@example.org', phone: '07700 900456' });
+  const v2 = await tc('/api/tccn/verify', { email: 'lee@example.org', code: mail[0].subject.slice(0, 6) });
+  assert.equal(v2.j.callme, false);
+  assert.equal((await env.DB.prepare("SELECT COUNT(*) n FROM docs WHERE coll='tlead' AND del=0").first()).n, 1);
+  assert.ok(!mail.some(m => /PRIORITY/.test(m.subject)));
+});
+
+// a call back from the Magpye Map chat box says so in the team's email (Steve, 1 Jan 2027)
+test('the priority email names the Magpye Map for its chat box call backs', async () => {
+  const { mail, call } = setup();
+  const r = await call('POST', '/api/tccn/lead', { body: { first: 'Sam', email: 'sam.m@example.org', phone: '07700 900789', needs: ['map'], msg: 'Call back asked for from the Magpye Map chat box.', agree: true, src: 'chat-magpye' }, headers: { origin: 'https://themagpyemap.co.uk' } });
+  assert.equal(r.status, 200);
+  const team = mail.find(m => /PRIORITY/.test(m.subject));
+  assert.match(team.subject, /^🔴 PRIORITY: New Magpye Map message: The Magpye Map/);
+  assert.match(team.text, /call back request from the Magpye Map chat box/);
+});
+
 test('members sign in to the TCCN network switch with an email code; non-members get no code', async () => {
   const { env, mail, call } = setup();
   const TC = { origin: 'https://thecrossnetwork.co.uk' };

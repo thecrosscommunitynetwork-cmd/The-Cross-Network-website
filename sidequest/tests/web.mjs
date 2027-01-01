@@ -420,7 +420,12 @@ try {
         log('sales-tracker-staff-only', !(anon.docs || []).some(d => String(d.p).startsWith('deal/')));
         // ready-made outreach messages (1 Jan 2027): "To contact" with the message, copy, their Facebook page, Mark as sent
         await a.evaluate(() => fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p: 'deal/dtodo1', d: { biz: 'Test Social Club', svc: 'Website', src: 'Facebook', st: 'todo', how: 'Facebook message', fb: 'https://www.facebook.com/testsocialclub', msg: 'Hi, I\u2019m Steve from The Cross Community Network.', t: Date.now() } }) }));
+        // a call back from the Magpye Map chat box gets its own line in the approval box (Steve, 1 Jan 2027)
+        await a.evaluate(() => fetch('/api/doc', { method: 'PUT', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p: 'tlead/ltestmag', d: { first: 'Mo', email: 'mo@example.org', phone: '07700 900111', needs: ['map'], msg: 'Call back asked for from the Magpye Map chat box.', status: 'new', src: 'chat-magpye', t: Date.now() } }) }));
         await a.goto(BASE + '/#admin'); await a.reload(); await a.waitForTimeout(1500); await a.click('#v-admin a.inlink'); await a.waitForTimeout(1500);
+        const apMag = await a.textContent('#apprvList').catch(() => ''), ldTxt = await a.textContent('#ldList').catch(() => '');
+        log('approval-box-names-the-site', /New messages for The Magpye Map/.test(apMag) && ldTxt.includes('The Magpye Map chat box') && ldTxt.includes('wants a call back'), JSON.stringify([apMag.slice(0, 200), ldTxt.slice(0, 200)]));
+        await a.evaluate(() => fetch('/api/doc', { method: 'DELETE', headers: { 'content-type': 'application/json', 'x-magpye': '1' }, body: JSON.stringify({ p: 'tlead/ltestmag' }) }));
         await a.click('#dlBox [data-dlf=todo]'); await a.waitForTimeout(300);
         const t3 = await a.textContent('#dlBox'), fbLink = await a.getAttribute('#dlBox .dlmsg a[href*="facebook.com"]', 'href').catch(() => ''), copy = await a.getAttribute('#dlBox .dlmsg [data-copytext]', 'data-copytext').catch(() => '');
         const ap = await a.textContent('#apprvList').catch(() => '');
@@ -956,6 +961,10 @@ try {
     const panel = await t.isVisible('.aichat-bigmic'), typing = await t.isVisible('.aichat-in');
     await t.click('.aichat-bigmic'); await t.waitForSelector('.aichat-a:not(.aichat-wait)', { timeout: 8000 }).catch(() => {}); await t.waitForTimeout(300);
     const said = await t.evaluate(() => window.__said), asked = await t.textContent('.aichat-log');
+    // once Talk is picked, the AI notice folds to one line and the microphone panel shrinks, so the conversation has room (Steve, 1 Jan 2027)
+    const fold = await t.evaluate(() => { const n = document.querySelector('.aichat-note'), m = document.querySelector('.aichat-bigmic'), l = document.querySelector('.aichat-log');
+      return { open: n.open, noteH: n.getBoundingClientRect().height, micH: m.getBoundingClientRect().height, logH: l.getBoundingClientRect().height, still: /I’m an AI, not a person/.test(n.textContent) }; });
+    log('chat-notice-folds-and-talk-panel-shrinks', fold.open === false && fold.noteH < 44 && fold.micH <= 64 && fold.logH > 120 && fold.still, JSON.stringify(fold));
     log('chat-talk-mode-listens-and-reads-aloud', talkBtn && panel && !typing && asked.includes('Is the map free?') && said.includes('Yes, the map is free for everyone.') && terr.length === 0,
       JSON.stringify([talkBtn, panel, typing, asked.slice(0, 80), said, terr.slice(0, 2)]));
     delete env.AI; await ctx.close(); }

@@ -1369,13 +1369,17 @@ async function tccnJoin(req, env, cors) {
   if (scanEmail(email)) { await emailGate(env, email, 'TCCN site'); return out(400, 'We can\'t accept that email address. Please use your normal personal or work email.'); }
   if (b.age16 !== true) return out(400, 'Please confirm you’re 16 or over.');
   if (b.agree !== true) return out(400, 'Please agree to the privacy policy to join.');
+  // a call back is optional (Steve, 1 Jan 2027): the number is only asked for, and only kept, when they tick it
+  const callme = b.callme === true, phone = callme ? str(b.phone, 30).replace(/[^0-9+() -]/g, '').trim() : '';
+  if (callme && !phone) return out(400, 'Please add your phone number so we can call you back.');
+  if (callme && !okPhone(phone)) return out(400, 'Please check your phone number.');
   const ip = await sha(req.headers.get('cf-connecting-ip') || 'local');
   if (!await limit(env.DB, 'start:e:' + email, 5, 3600e3) || !await limit(env.DB, 'tjoin:ip:' + ip, 15, 3600e3)) return out(429, 'Too many tries. Please wait an hour and try again.');
   const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, '0');
   await env.DB.prepare('INSERT INTO login_codes(email,code_hash,link_hash,expires,tries) VALUES(?1,?2,?3,?4,0) ON CONFLICT(email) DO UPDATE SET code_hash=?2, link_hash=?3, expires=?4, tries=0')
     .bind(email, await sha(email + ':' + code), await sha(rand(24)), Date.now() + CODE_MS).run();
   const interests = (Array.isArray(b.interests) ? b.interests : []).filter(x => TJ_INTERESTS.includes(x)).slice(0, 6);
-  await putDoc(env, 'tjp/' + await sha('tjp:' + email), JSON.stringify({ first, last, email, mkt: b.mkt === true, interests, agreed: Date.now(), t: Date.now() }), false, 'tccn');
+  await putDoc(env, 'tjp/' + await sha('tjp:' + email), JSON.stringify({ first, last, email, mkt: b.mkt === true, interests, ...(callme ? { callme, phone } : {}), agreed: Date.now(), t: Date.now() }), false, 'tccn');
   const text = ['Hello ' + first + ',', '', 'Your code to join The Cross Network is: ' + code, 'Type it on the website to finish joining. It works for 15 minutes.', '',
     'Joining is free. You’re not just leaving an email address: you’re joining our network of heritage, business support, community and more, run by The Cross Community Network CIC in Wigan.',
     'Your membership includes The Magpye Map (themagpyemap.co.uk), our free interactive heritage map. Sign in there any time with this email address.', '',
@@ -1385,6 +1389,20 @@ async function tccnJoin(req, env, cors) {
     '<p>Your membership includes <a href="https://themagpyemap.co.uk">The Magpye Map</a>, our free interactive heritage map. Sign in there any time with this email address.</p><p style="color:#666">If you didn’t ask to join, you can ignore this email.</p>';
   const ok = await sendFrom(env, tccnFrom(env), email, code + ' is your code to join The Cross Network', text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk');
   return ok ? json({ ok: true }, 200, cors) : out(502, 'We couldn’t send the email just now. Please try again in a few minutes.');
+}
+const okPhone = v => /^\+?[0-9 ()-]+$/.test(v) && v.replace(/\D/g, '').length >= 10 && v.replace(/\D/g, '').length <= 15;
+const JOIN_NEEDS = { heritage: 'map', business: 'other', community: 'community', media: 'media', roots: 'roots', volunteering: 'community' };
+async function joinCallBack(env, pend, email, now) {
+  if (!await limit(env.DB, 'lead:e:' + email, 3, 864e5)) return true; // already asked today: don't send the team the same request again
+  const needs = [...new Set((pend.interests || []).map(k => JOIN_NEEDS[k]).filter(Boolean))], id = 'l' + now.toString(36) + rand(4).replace(/[^A-Za-z0-9]/g, 'x').toLowerCase();
+  if (!needs.length) needs.push('other');
+  const names = needs.map(k => LEAD_NEEDS[k][0]).join(', '), name = (pend.first + ' ' + pend.last).trim();
+  await putDoc(env, 'tlead/' + id, JSON.stringify({ first: pend.first, email, phone: pend.phone, needs, when: '', msg: 'Asked for a call back when joining the network (' + name + ').',
+    flag: '', follow: false, sent: 0, next: 0, status: 'new', src: 'join-callback', t: now }), false, 'tccn');
+  await sendFrom(env, tccnFrom(env), env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk', '🔴 PRIORITY: TCCN call back asked for: ' + pend.first,
+    ['Someone who has just joined The Cross Network asked for a call back.', '', 'Name: ' + name, 'Phone: ' + pend.phone, 'Email: ' + email, 'Interested in: ' + names, '',
+      'Their email address is confirmed (they typed the code we sent). We mostly reply by email, but they’d like a call.', '', 'See all enquiries in the admin panel: https://themagpyemap.co.uk/map#admin'].join('\n'), null, email, true);
+  return true;
 }
 async function tccnVerify(req, env, cors) {
   const b = await req.json().catch(() => ({})), email = String(b.email || '').trim().toLowerCase(), code = String(b.code || '').replace(/\D/g, '');
@@ -1406,7 +1424,9 @@ async function tccnVerify(req, env, cors) {
   await putDoc(env, 'prof/' + u.id, JSON.stringify({ ...prof, name: prof.name || name, first: prof.first || pend.first, last: prof.last || pend.last, email, mask: prof.mask || email.replace(/^(.).*(@.*)$/, '$1***$2'),
     age: prof.age || '16', agreed: prof.agreed || pend.agreed, mkt: !!(prof.mkt || pend.mkt), interests: [...new Set([...(prof.interests || []), ...pend.interests])], src: prof.src || 'tccn', t: now }), false, 'tccn');
   await env.DB.prepare('DELETE FROM docs WHERE path=?1').bind('tjp/' + await sha('tjp:' + email)).run();
-  return json({ ok: true, first: pend.first, already: !!mem }, 200, cors);
+  // a call back asked for when joining becomes an enquiry (urgent in the admin panel) and a priority email to the team
+  const callme = !!(pend.callme && pend.phone) && await joinCallBack(env, pend, email, now);
+  return json({ ok: true, first: pend.first, already: !!mem, callme }, 200, cors);
 }
 // Members who joined on another device (or on The Magpye Map) sign in to the TCCN network switch with an email code.
 // The answer is the same whether or not the email belongs to a member, so it can't be used to find out who's a member.
@@ -2272,7 +2292,7 @@ async function tccnLead(req, env, cors) {
   const html = '<p>Hello ' + escHtml(first) + ',</p><p>Thank you for getting in touch with The Cross Network. You asked about: <b>' + escHtml(names) + '</b>.</p><p>One of the team will reply to this email address soon. You can also just reply to this email.</p><p>While you wait, here’s more about each:</p><ul>' +
     needs.map(k => '<li><a href="' + LEAD_NEEDS[k][1] + '">' + escHtml(LEAD_NEEDS[k][0]) + '</a></li>').join('') + '</ul>' + (follow ? '<p style="color:#666">You asked for two short follow-up emails. <a href="' + stop + '">Stop them</a> any time.</p>' : '') + '<p>The Cross Community Network CIC, Wigan</p>';
   const ok = await sendFrom(env, tccnFrom(env), email, 'Thanks for getting in touch with The Cross Network', text, html, env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk');
-  await sendFrom(env, tccnFrom(env), env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk', '🔴 PRIORITY: New TCCN enquiry: ' + names, ['New enquiry from the "What do you need?" page.', '', 'Name: ' + first, 'Email: ' + email, 'Phone: ' + (phone || 'not given'),
+  await sendFrom(env, tccnFrom(env), env.JOBS_EMAIL || 'info@thecrossnetwork.co.uk', (/^chat-magpye/.test(str(b.src, 60)) ? '🔴 PRIORITY: New Magpye Map message: ' : '🔴 PRIORITY: New TCCN enquiry: ') + names, [(/^chat-/.test(str(b.src, 60)) ? 'New call back request from the ' + (/magpye/.test(str(b.src, 60)) ? 'Magpye Map' : 'TCCN') + ' chat box.' : 'New enquiry from the "What do you need?" page.'), '', 'Name: ' + first, 'Email: ' + email, 'Phone: ' + (phone || 'not given'),
     'Needs: ' + names, 'When: ' + (LEAD_WHEN[when] || 'not given'), 'Came from: ' + (str(b.src, 60) || 'not known'), 'Follow-up emails: ' + (follow ? 'yes' : 'no'), '', 'Message:', msg || '(none)', '', 'See all enquiries in the admin panel: https://themagpyemap.co.uk/map#admin'].join('\n'), null, email, true);
   return out({ ok: true, mailed: ok }, 200);
 }

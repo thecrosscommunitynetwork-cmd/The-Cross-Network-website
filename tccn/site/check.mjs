@@ -128,7 +128,7 @@ const browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', b
     const u = r.request().url(), cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' };
     if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
     if (u.endsWith('/join')) { sent.push(JSON.parse(r.request().postData())); return r.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: '{"ok":true}' }); }
-    if (u.endsWith('/verify')) { const b = JSON.parse(r.request().postData()); return r.fulfill({ status: b.code === '123456' ? 200 : 400, contentType: 'application/json', headers: cors, body: b.code === '123456' ? '{"ok":true,"first":"Jo","already":false}' : '{"ok":false,"error":"That code isn’t right."}' }); }
+    if (u.endsWith('/verify')) { const b = JSON.parse(r.request().postData()); return r.fulfill({ status: b.code === '123456' ? 200 : 400, contentType: 'application/json', headers: cors, body: b.code === '123456' ? JSON.stringify({ ok: true, first: 'Jo', already: false, callme: !!(sent.at(-1) || {}).callme }) : '{"ok":false,"error":"That code isn’t right."}' }); }
     return r.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: '{"ok":true,"hold":false,"pay":{},"reviews":[]}' });
   });
   await jp.goto(base + '/'); await jp.waitForTimeout(300);
@@ -158,12 +158,18 @@ const browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', b
   ok(await jp.isVisible('dialog.join [data-join-1] [data-join-err]'), 'join form asks for missing details');
   await jp.fill('dialog.join input[name=first]', 'Jo'); await jp.fill('dialog.join input[name=last]', 'Pye'); await jp.fill('dialog.join input[name=email]', 'jo@example.org');
   await jp.check('dialog.join input[name=age16]'); await jp.check('dialog.join input[name=agree]'); await jp.click('dialog.join .join-int label:has(input[value=heritage])');
+  // a call back is optional: the phone box only appears when it's ticked, and then a number is needed (Steve, 1 Jan 2027)
+  ok(!(await jp.isVisible('dialog.join input[name=phone]')) && (await jp.textContent('dialog.join .join-call')).includes('mostly reply by email'), 'join form offers a call back, phone box hidden until ticked');
+  await jp.check('dialog.join input[name=callme]'); await jp.click('dialog.join button[value=join]'); await jp.waitForTimeout(200);
+  ok(await jp.isVisible('dialog.join input[name=phone]') && (await jp.textContent('dialog.join [data-join-1] [data-join-err]')).includes('phone number'), 'ticking call back asks for a phone number');
+  await jp.fill('dialog.join input[name=phone]', '07700 900123');
   await jp.click('dialog.join button[value=join]'); await jp.waitForTimeout(300);
-  ok(await jp.isVisible('dialog.join [data-join-2]') && sent.at(-1).email === 'jo@example.org' && sent.at(-1).interests.join() === 'heritage' && sent.at(-1).mkt === false, 'join sends details and asks for the email code');
+  ok(await jp.isVisible('dialog.join [data-join-2]') && sent.at(-1).email === 'jo@example.org' && sent.at(-1).interests.join() === 'heritage' && sent.at(-1).mkt === false && sent.at(-1).callme === true && sent.at(-1).phone === '07700 900123', 'join sends details (with the call back number) and asks for the email code');
   await jp.fill('dialog.join input[name=code]', '000000'); await jp.click('dialog.join button[value=verify]'); await jp.waitForTimeout(300);
   ok(await jp.isVisible('dialog.join [data-join-2] [data-join-err]'), 'a wrong code is explained');
   await jp.fill('dialog.join input[name=code]', '123456'); await jp.click('dialog.join button[value=verify]'); await jp.waitForTimeout(300);
   ok((await jp.textContent('[data-join-welcome]')).includes('Welcome to the network, Jo'), 'confirmed members are welcomed');
+  ok(await jp.isVisible('[data-join-called]') && (await jp.textContent('[data-join-called]')).includes('call back'), 'members who asked for a call back are told we will ring');
   await jp.click('[data-join-done]'); await jp.waitForURL('**/roots');
   ok(new URL(jp.url()).pathname === '/roots', 'members carry on to where they clicked');
   await jp.evaluate(() => sessionStorage.clear()); await jp.goto(base + '/'); await jp.click('footer a[href="/events"]'); await jp.waitForURL('**/events');

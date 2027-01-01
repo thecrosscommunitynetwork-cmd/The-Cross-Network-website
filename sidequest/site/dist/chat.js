@@ -78,7 +78,12 @@
   const mChat = btn('aichat-mode', '', 'chat', 'Type', 18), mTalk = btn('aichat-mode', '', 'mic', 'Talk', 18);
   mChat.dataset.mode = 'chat'; mTalk.dataset.mode = 'talk';
   modes.append(mChat); if (SR) modes.append(mTalk); else modes.hidden = true;
-  const note = el('p', 'aichat-note', `I’m an AI, not a person. I answer from ${T.name}’s own web pages, so I can get things wrong. For anything important, ask for a call back.`);
+  // the AI notice: open at first, then it folds into one small line (tap to read it again) once they pick Type or Talk or ask (Steve, 1 Jan 2027)
+  const note = el('details', 'aichat-note'); note.open = true;
+  const noteSum = el('summary', 'aichat-note-s'); noteSum.append(el('b', 'aichat-note-ai', 'AI'), el('span', '', 'I’m an AI, not a person'), el('span', 'aichat-note-more', 'tap to read'));
+  note.append(noteSum, el('p', '', `I answer from ${T.name}’s own web pages, so I can get things wrong. For anything important, ask for a call back.`));
+  if (SR) note.append(el('p', '', TTS ? 'In Talk mode, your browser turns your voice into text. Replies are read out by your device’s computer voice, not a real person.' : 'In Talk mode, your browser turns your voice into text.'));
+  const tuck = () => { note.open = false; box.classList.add('aichat-used'); };
   const log = el('div', 'aichat-log'); log.setAttribute('aria-live', 'polite');
   // welcome: what we offer, as bright tiles that each ask about one service
   const welcome = el('div', 'aichat-welcome');
@@ -96,7 +101,8 @@
   const talk = el('div', 'aichat-talk'); talk.hidden = true;
   const bigMic = btn('aichat-bigmic', 'Tap and speak', 'mic', '', 40), talkSay = el('p', 'aichat-talk-txt', 'Tap the microphone and ask your question.'), heard = el('p', 'aichat-heard');
   talkSay.setAttribute('role', 'status'); heard.setAttribute('aria-live', 'polite');
-  talk.append(bigMic, talkSay, heard, el('p', 'aichat-small', TTS ? 'Your browser turns your voice into text. Replies are read out by your device’s computer voice, not a real person.' : 'Your browser turns your voice into text.'));
+  const talkWords = el('div', 'aichat-talk-w');
+  talk.append(bigMic, talkWords); talkWords.append(talkSay, heard, el('p', 'aichat-small aichat-talk-fine', TTS ? 'Your browser turns your voice into text. Replies are read out by your device’s computer voice, not a real person.' : 'Your browser turns your voice into text.'));
   const cbBtn = btn('aichat-cb', '', 'phone', 'Ask for a call back', 18);
   const cb = buildCallBack();
   box.append(head, modes, note, log, welcome, form, talk, cbBtn, cb);
@@ -144,7 +150,7 @@
   async function ask(q) {
     q = String(q || '').trim().slice(0, MAX);
     if (!q || busy) return;
-    busy = true; send.disabled = true; input.value = ''; hush();
+    tuck(); busy = true; send.disabled = true; input.value = ''; hush();
     msgs.push({ r: 'u', t: q }); draw();
     const wait = el('div', 'aichat-m aichat-a aichat-wait'); wait.setAttribute('role', 'status'); wait.append(el('span', 'aichat-sr', 'The AI helper is thinking'), el('i'), el('i'), el('i'));
     log.append(wait); log.scrollTop = log.scrollHeight;
@@ -187,15 +193,15 @@
     if (mode !== 'talk' && listening && rec) rec.stop();
     (mode === 'talk' ? bigMic : input).focus();
   }
-  mChat.addEventListener('click', () => setMode('chat')); mTalk.addEventListener('click', () => setMode('talk'));
+  mChat.addEventListener('click', () => { tuck(); setMode('chat'); }); mTalk.addEventListener('click', () => { tuck(); setMode('talk'); });
 
   // ---- call back form (an ordinary enquiry, shown in the admin panel)
   function buildCallBack() {
     const f = el('form', 'aichat-cbf'); f.hidden = true; f.noValidate = true;
-    f.append(el('h3', '', 'Ask for a call back'), el('p', 'aichat-small', 'A person from our team will reply, usually within two working days.'));
+    f.append(el('h3', '', 'Ask for a call back'), el('p', 'aichat-small', 'A person from our team will reply, usually within two working days. We mostly reply by email, but add your number if you’d like us to ring you.'));
     const row = (label, inp) => { const l = el('label', '', label); l.append(inp); f.append(l); return inp; };
     const mk = (type, name, auto, req) => { const i = el('input'); i.type = type; i.name = name; if (auto) i.autocomplete = auto; if (req) i.required = true; return i; };
-    const first = row('First name', mk('text', 'first', 'given-name', true)), email = row('Email', mk('email', 'email', 'email', true)), phone = row('Phone (optional)', mk('tel', 'phone', 'tel'));
+    const first = row('First name', mk('text', 'first', 'given-name', true)), email = row('Email', mk('email', 'email', 'email', true)), phone = row('Phone number (if you’d like a call)', mk('tel', 'phone', 'tel'));
     const about = el('select'); about.name = 'need'; for (const [k, n] of NEEDS) { const o = el('option', '', n); o.value = k; if (k === T.about) o.selected = true; about.append(o); }
     row('What’s it about?', about);
     const msg = el('textarea'); msg.name = 'msg'; msg.rows = 3; msg.maxLength = 900; row('Your message', msg);

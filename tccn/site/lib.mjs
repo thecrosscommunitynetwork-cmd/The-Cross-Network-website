@@ -228,6 +228,7 @@ export function joinDialog() {
 <fieldset class="join-int"><legend>What interests you? <small>(optional)</small></legend>${JOIN_INTERESTS.map(([v, l]) => `<label><input type="checkbox" name="interests" value="${v}"><span>${l}</span></label>`).join('')}</fieldset>
 <div class="join-two"><label>First name<input name="first" autocomplete="given-name" maxlength="60" required></label><label>Surname<input name="last" autocomplete="family-name" maxlength="60" required></label></div>
 <label>Email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+<div class="join-call"><label class="tick"><input type="checkbox" name="callme" data-join-callme> I’d like a call back</label><p class="note">We mostly reply by email, but we’re happy to ring you if you’d prefer.</p><label data-join-phone hidden>Phone number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30"></label></div>
 <label class="tick"><input type="checkbox" name="age16"> I’m 16 or over</label>
 <label class="tick"><input type="checkbox" name="agree"> I agree to the <a href="/privacy" target="_blank">privacy policy</a></label>
 <label class="tick"><input type="checkbox" name="mkt"> Send me news and offers from the network (stop any time)</label>
@@ -245,6 +246,7 @@ export function joinDialog() {
 <div class="join-step" data-join-3 hidden>
 <p class="eyebrow">Welcome</p><h2 data-join-welcome>Welcome to the network!</h2>
 <p>You’re now a member of The Cross Network, including <b>The Magpye Map</b>. Sign in there any time with the same email address.</p>
+<p class="join-called" data-join-called hidden></p>
 <div class="ctas"><button class="btn" type="button" data-join-done>Continue</button><a class="btn ghost" href="https://themagpyemap.co.uk" target="_blank" rel="noopener">Open The Magpye Map</a></div>
 </div>
 <button class="join-x" type="button" data-join-skip aria-label="Close">×</button>

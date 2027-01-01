@@ -197,11 +197,15 @@
     $('[data-join-done]', jd).addEventListener('click', carryOn);
     const post = (path, body) => fetch(API + path, { method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
       .then(r => r.json().catch(() => ({})).then(d => (r.ok && d.ok ? d : Promise.reject(new Error(d.error || 'Something went wrong. Please try again.')))));
+    // a call back is optional: the phone box only shows (and is only needed) when it's ticked (Steve, 1 Jan 2027)
+    const callme = $('[data-join-callme]', f1), phoneRow = $('[data-join-phone]', f1);
+    callme.addEventListener('change', () => { phoneRow.hidden = !callme.checked; if (callme.checked) f1.phone.focus(); });
     f1.addEventListener('submit', e => {
       e.preventDefault();
       const v = { first: f1.first.value.trim(), last: f1.last.value.trim(), email: f1.email.value.trim(), age16: f1.age16.checked, agree: f1.agree.checked, mkt: f1.mkt.checked,
-        interests: $$('input[name=interests]:checked', f1).map(i => i.value) };
+        callme: callme.checked, phone: callme.checked ? f1.phone.value.trim() : '', interests: $$('input[name=interests]:checked', f1).map(i => i.value) };
       const miss = v.first.length < 2 ? 'Please add your first name.' : v.last.length < 2 ? 'Please add your surname.' : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email) ? 'Please add a valid email address.'
+        : v.callme && !v.phone ? 'Please add your phone number so we can call you back.' : v.callme && !/^\+?[0-9 ()-]{10,20}$/.test(v.phone) ? 'Please check your phone number.'
         : !v.age16 ? 'Please confirm you’re 16 or over.' : !v.agree ? 'Please agree to the privacy policy to join.' : '';
       if (miss) return err(f1, miss);
       const b = $('button[value=join]', f1); b.disabled = true; err(f1, '');
@@ -217,6 +221,7 @@
         store(KEY, 'member');
         stat({ ev: 'act', a: d.already ? 'joined:back' : 'joined' });
         $('[data-join-welcome]', f3).textContent = d.already ? 'Welcome back, ' + d.first + '!' : 'Welcome to the network, ' + d.first + '!';
+        const called = $('[data-join-called]', f3); called.hidden = !d.callme; called.textContent = d.callme ? 'Thanks, we’ll give you a call back soon. We’ve sent the team your number.' : '';
         step(3);
       }).catch(x => err(f2, x.message)).finally(() => { b.disabled = false; });
     });
