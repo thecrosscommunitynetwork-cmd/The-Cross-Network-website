@@ -934,7 +934,7 @@ try {
   { const ctx = await b.newContext({ viewport: { width: 1280, height: 860 } }), terr = [];
     await ctx.addInitScript(() => {
       window.__said = [];
-      window.webkitSpeechRecognition = class { start() { setTimeout(() => { this.onresult && this.onresult({ results: [Object.assign([{ transcript: 'Is the map free?' }], { isFinal: true })] }); this.onend && this.onend(); }, 50); } stop() { this.onend && this.onend(); } };
+      window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { setTimeout(() => { this.onresult && this.onresult({ results: [Object.assign([{ transcript: 'Is the map free?' }], { isFinal: true })] }); this.onend && this.onend(); }, 50); } stop() { this.onend && this.onend(); } };
       Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { speak(u) { window.__said.push(u.text); setTimeout(() => u.onend && u.onend(), 20); }, cancel() {}, getVoices() { return []; } } });
     });
     const t = await noAsk(await ctx.newPage()); t.on('pageerror', e => terr.push(e.message));
