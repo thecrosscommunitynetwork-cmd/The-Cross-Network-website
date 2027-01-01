@@ -311,6 +311,7 @@ local function render(dt: number)
 			built:update(dt, menuClock, 60 + (menuClock * 46) % span)
 		end
 	end
+	Audio.loop("Music", 1)
 	Cars.update(dt)
 end
 

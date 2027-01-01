@@ -21,7 +21,7 @@ local Track = require(Shared.Core.Track)
 local M = Enum.Material
 local GOLD = Color3.fromRGB(255, 200, 48)
 local SHINY = Color3.fromRGB(70, 232, 255)
-local SEGMENT = 16 -- shortest piece of road
+local SEGMENT = 8 -- shortest piece of road
 local LONGEST = 64 -- straights are merged up to this
 local NEAR = 700 -- studs ahead that coins and movers animate
 
@@ -212,7 +212,7 @@ local function buildRoad(
 		while length < LONGEST and s + length + SEGMENT <= track.totalS do
 			local _, _, _, headingThen = Track.at(track, s + length + SEGMENT)
 			local _, slopeThen = Track.surface(track, s + length + SEGMENT - 1)
-			if math.abs(headingThen - heading) > 0.035 or math.abs(slopeThen - slope) * length > 0.35 then
+			if math.abs(headingThen - heading) > 0.05 or math.abs(slopeThen - slope) * length > 0.2 then
 				break
 			end
 			length += SEGMENT
@@ -248,7 +248,7 @@ local function buildRoad(
 		local bend = math.abs(Track.curveAt(track, s + length / 2)) > 1 / 420
 		local edge = if bend and index % 2 == 0 then look.edgeAlt else look.edge
 		for _, side in { -1, 1 } do
-			strip(side * (level.halfWidth - 0.6), 1.6, 0.12, 1, edge, look.edgeMaterial)
+			strip(side * (level.halfWidth - 0.6), 1.6, 0.3, 1, edge, look.edgeMaterial)
 			local out = side * (level.halfWidth + level.shoulder)
 			if look.fence == "Rail" then
 				strip(out, 0.6, 3.4, 1.5, look.fenceColor, M.Metal)
@@ -263,7 +263,7 @@ local function buildRoad(
 			end
 		end
 		if look.dashes and index % 2 == 1 then
-			strip(0, 0.9, 0.1, 1, Color3.fromRGB(240, 240, 240), M.SmoothPlastic)
+			strip(0, 0.9, 0.16, 1, Color3.fromRGB(240, 240, 240), M.SmoothPlastic)
 		end
 		s += length
 		if not pace() then
@@ -634,7 +634,7 @@ function LevelBuilder.build(level: Levels.Level, isCancelled: () -> boolean): Wo
 			if shiny then Vector3.new(2.9, 2.9, 2.9) else Vector3.new(0.6, 4, 4),
 			base,
 			if shiny then SHINY else GOLD,
-			if shiny then M.Neon else M.Metal,
+			if shiny or look.edgeMaterial == M.Neon then M.Neon else M.SmoothPlastic, -- glowing at night
 			folder
 		)
 		if not shiny then

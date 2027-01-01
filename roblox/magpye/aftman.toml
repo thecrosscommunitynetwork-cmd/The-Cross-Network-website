@@ -1,7 +1,7 @@
 # Magpye - pinned toolchain (run `aftman install` or `rokit install`)
 [tools]
 rojo = "rojo-rbx/rojo@7.6.1"
-selene = "Kampfkarren/selene@0.28.0"
-stylua = "JohnnyMorganz/StyLua@2.0.2"
-lune = "lune-org/lune@0.10.4"
+selene = "Kampfkarren/selene@0.33.0"
+stylua = "JohnnyMorganz/StyLua@2.7.0"
+lune = "lune-org/lune@0.11.2"
 luau-lsp = "JohnnyMorganz/luau-lsp@1.70.1"

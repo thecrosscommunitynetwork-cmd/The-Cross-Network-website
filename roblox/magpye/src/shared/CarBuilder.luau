@@ -25,6 +25,7 @@ function CarBuilder.build(ownerName: string): Model
 	root.CanCollide = false
 	root.CanTouch = false
 	root.CanQuery = false
+	root.RootPriority = 127 -- the car carries the avatar, never the other way round
 	root.Parent = model
 	model.PrimaryPart = root
 
@@ -134,6 +135,19 @@ function CarBuilder.build(ownerName: string): Model
 	lift.RelativeTo = Enum.ActuatorRelativeTo.World
 	lift.Force = Vector3.zero
 	lift.Parent = root
+
+	-- Headlights, for the night level.
+	local nose = Instance.new("Attachment")
+	nose.Name = "Nose"
+	nose.Position = Vector3.new(0, 1, -5)
+	nose.Parent = root
+	local beam = Instance.new("SpotLight")
+	beam.Face = Enum.NormalId.Front
+	beam.Angle = 75
+	beam.Range = 60
+	beam.Brightness = 2.5
+	beam.Color = Color3.fromRGB(255, 240, 210)
+	beam.Parent = nose
 
 	-- Dust from the back wheels, flame from the tail on a boost.
 	local rear = Instance.new("Attachment")

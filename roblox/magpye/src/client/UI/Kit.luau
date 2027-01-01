@@ -19,8 +19,9 @@ Kit.Sky = Color3.fromRGB(74, 222, 255)
 Kit.Title = Enum.Font.FredokaOne
 Kit.Body = Enum.Font.GothamBold
 
--- Every screen is drawn on a 1280 x 720 canvas and scaled to fit the device.
-Kit.Canvas = Vector2.new(1280, 720)
+-- Every screen is drawn on a 1280 x 640 canvas and scaled to fit the device.
+-- Kept short, so that on a phone held sideways the words are still big enough.
+Kit.Canvas = Vector2.new(1280, 640)
 
 type Props = { [string]: any }
 
@@ -133,7 +134,8 @@ function Kit.button(
 end
 
 --- A screen with a centred, scaled canvas inside. Returns the ScreenGui and the canvas.
-function Kit.screen(name: string, order: number): (ScreenGui, Frame)
+--- `wide` stretches the canvas to the sides of the screen, for things that sit at the edges.
+function Kit.screen(name: string, order: number, wide: boolean?): (ScreenGui, Frame)
 	local canvas = Kit.make("Frame", {
 		Name = "Canvas",
 		AnchorPoint = Vector2.new(0.5, 0.5),
@@ -160,6 +162,9 @@ function Kit.screen(name: string, order: number): (ScreenGui, Frame)
 			scale.Scale =
 				math.clamp(math.min(view.X / Kit.Canvas.X, (view.Y - inset) / Kit.Canvas.Y), 0.35, 2)
 			canvas.Position = UDim2.new(0.5, 0, 0.5, inset / 2)
+			if wide then
+				canvas.Size = UDim2.new(1 / scale.Scale, 0, 0, Kit.Canvas.Y)
+			end
 		end
 	end
 	fit()

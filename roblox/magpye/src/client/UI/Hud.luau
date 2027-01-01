@@ -64,6 +64,7 @@ local function buildPads()
 			Parent = pads,
 		}, {
 			Kit.make("UICorner", { CornerRadius = UDim.new(0.5, 0) }),
+			Kit.stroke(Kit.White, 2, 0.55), -- so the dark pads show on a dark road
 			Kit.make("UIPadding", {
 				PaddingTop = UDim.new(0.26, 0),
 				PaddingBottom = UDim.new(0.26, 0),
@@ -100,32 +101,34 @@ end
 
 function Hud.build()
 	local canvas
-	gui, canvas = Kit.screen("Hud", 5)
+	gui, canvas = Kit.screen("Hud", 5, true)
 
-	local score = chip("ScoreChip", 24, 16, 262, 112, canvas)
-	Kit.text("ScoreLabel", 20, 10, 120, 18, 15, {
+	local score = chip("ScoreChip", 24, 12, 262, 114, canvas)
+	Kit.text("ScoreLabel", 20, 9, 160, 20, 19, {
 		Text = "SCORE",
 		Font = Kit.Body,
 		TextColor3 = Kit.Mist,
 		Parent = score,
 	})
-	parts.Score = Kit.text("Score", 20, 26, 222, 44, 42, { Text = "0", Parent = score })
+	parts.Score = Kit.text("Score", 20, 28, 222, 44, 42, { Text = "0", Parent = score })
 	parts.Coin = Kit.make("Frame", {
 		Name = "CoinIcon",
-		Position = UDim2.fromOffset(20, 76),
+		Position = UDim2.fromOffset(20, 78),
 		Size = UDim2.fromOffset(24, 24),
 		BackgroundColor3 = Kit.Gold,
 		BorderSizePixel = 0,
 		Parent = score,
 	}, { Kit.corner(12) })
-	parts.Coins = Kit.text("Coins", 52, 74, 90, 28, 26, { Text = "0", TextColor3 = Kit.Gold, Parent = score })
-	parts.Multi = Kit.text("Multiplier", 150, 74, 92, 28, 26, {
+	parts.Coins = Kit.text("Coins", 52, 76, 90, 28, 26, { Text = "0", TextColor3 = Kit.Gold, Parent = score })
+	parts.Multi = Kit.text("Multiplier", 150, 76, 92, 28, 26, {
 		TextColor3 = Kit.Sky,
 		TextXAlignment = Enum.TextXAlignment.Right,
 		Parent = score,
 	})
 
-	local clock = chip("ClockChip", 490, 16, 300, 78, canvas)
+	local clock = chip("ClockChip", 0, 12, 300, 78, canvas)
+	clock.AnchorPoint = Vector2.new(0.5, 0)
+	clock.Position = UDim2.new(0.5, 0, 0, 12)
 	parts.Clock = Kit.text("Clock", 20, 8, 260, 40, 38, {
 		Text = "0:00.0",
 		TextXAlignment = Enum.TextXAlignment.Center,
@@ -148,14 +151,16 @@ function Hud.build()
 		Parent = bar,
 	}, { Kit.corner(6) })
 
-	local right = chip("BestChip", 1046, 16, 210, 242, canvas)
-	Kit.text("BestLabel", 18, 10, 174, 18, 15, {
+	local right = chip("BestChip", 0, 12, 210, 242, canvas)
+	right.AnchorPoint = Vector2.new(1, 0)
+	right.Position = UDim2.new(1, -24, 0, 12)
+	Kit.text("BestLabel", 18, 9, 174, 20, 19, {
 		Text = "HIGH SCORE",
 		Font = Kit.Body,
 		TextColor3 = Kit.Mist,
 		Parent = right,
 	})
-	parts.Best = Kit.text("Best", 18, 28, 174, 34, 30, { TextColor3 = Kit.Gold, Parent = right })
+	parts.Best = Kit.text("Best", 18, 30, 174, 34, 30, { TextColor3 = Kit.Gold, Parent = right })
 	local map = Kit.panel("Map", 30, 76, MAP, MAP, { BackgroundTransparency = 1, Parent = right })
 	for index = 1, DOTS do
 		mapDots[index] = Kit.panel(`Dot{index}`, 0, 0, 5, 5, {
@@ -171,34 +176,42 @@ function Hud.build()
 		Parent = map,
 	}, { Kit.corner(7), Kit.stroke(Kit.Ink, 2) })
 
-	parts.Pop = Kit.text("Pop", 340, 150, 600, 62, 54, {
+	parts.Pop = Kit.text("Pop", 0, 0, 600, 62, 54, {
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.new(0.5, 0, 0, 108),
 		TextXAlignment = Enum.TextXAlignment.Center,
 		TextTransparency = 1,
 		TextStrokeTransparency = 1,
 		Parent = canvas,
 	})
-	parts.Count = Kit.text("Count", 440, 210, 400, 210, 200, {
+	parts.Count = Kit.text("Count", 0, 0, 400, 190, 180, {
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.new(0.5, 0, 0, 168),
 		TextXAlignment = Enum.TextXAlignment.Center,
 		TextStrokeTransparency = 0.5,
 		Parent = canvas,
 	})
-	parts.Help = Kit.text("Help", 240, 440, 800, 30, 24, {
+	parts.Help = Kit.text("Help", 0, 0, 800, 30, 24, {
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.new(0.5, 0, 0, 362),
 		Font = Kit.Body,
 		TextXAlignment = Enum.TextXAlignment.Center,
 		TextStrokeTransparency = 0.5,
 		Parent = canvas,
 	})
-	parts.Speed = Kit.text("Speed", 1046, 640, 210, 52, 48, {
+	parts.Speed = Kit.text("Speed", 0, 0, 210, 52, 48, {
+		AnchorPoint = Vector2.new(1, 1),
+		Position = UDim2.new(1, -24, 1, -14),
 		TextXAlignment = Enum.TextXAlignment.Right,
 		TextStrokeTransparency = 0.6,
 		Parent = canvas,
 	})
-	parts.Leave = Kit.button("Leave", "LEAVE", 24, 142, 104, 44, Kit.Slate, function()
+	parts.Leave = Kit.button("Leave", "LEAVE", 24, 138, 124, 62, Kit.Slate, function()
 		Hud.onLeave()
 	end)
 	parts.Leave.Parent = canvas
 	-- Stuck on a phone? There is no R key, so there is a button.
-	parts.Reset = Kit.button("Reset", "RESET", 138, 142, 104, 44, Kit.Slate, function()
+	parts.Reset = Kit.button("Reset", "RESET", 162, 138, 124, 62, Kit.Slate, function()
 		Hud.onRecover()
 	end)
 	parts.Reset.Parent = canvas

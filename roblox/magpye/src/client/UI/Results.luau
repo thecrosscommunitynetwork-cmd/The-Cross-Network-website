@@ -20,7 +20,7 @@ local parts: { [string]: any } = {}
 function Results.build()
 	local canvas
 	gui, canvas = Kit.screen("Results", 12)
-	local card = Kit.panel("Card", 340, 70, 600, 580, { BackgroundTransparency = 0.04, Parent = canvas }, {
+	local card = Kit.panel("Card", 320, 26, 640, 588, { BackgroundTransparency = 0.04, Parent = canvas }, {
 		Kit.corner(28),
 		Kit.stroke(Kit.Gold, 3, 0.4),
 	})
@@ -32,41 +32,39 @@ function Results.build()
 		end
 		return all
 	end
-	parts.Title = Kit.text("Title", 30, 22, 540, 56, 50, centred({}))
-	parts.Level = Kit.text("Level", 30, 78, 540, 22, 18, centred({ Font = Kit.Body, TextColor3 = Kit.Mist }))
-	parts.Stars = Kit.text("Stars", 30, 104, 540, 76, 72, centred({ TextColor3 = Kit.Gold }))
-	parts.Score = Kit.text("Score", 30, 182, 540, 84, 80, centred({}))
+	parts.Title = Kit.text("Title", 30, 22, 580, 56, 50, centred({}))
+	parts.Level = Kit.text("Level", 30, 78, 580, 24, 21, centred({ Font = Kit.Body, TextColor3 = Kit.Mist }))
+	parts.Stars = Kit.text("Stars", 30, 104, 580, 76, 72, centred({ TextColor3 = Kit.Gold }))
+	parts.Score = Kit.text("Score", 30, 182, 580, 84, 80, centred({}))
 	parts.Previous =
-		Kit.text("Previous", 30, 266, 540, 24, 19, centred({ Font = Kit.Body, TextColor3 = Kit.Mist }))
+		Kit.text("Previous", 30, 266, 580, 26, 21, centred({ Font = Kit.Body, TextColor3 = Kit.Mist }))
 
 	for index, name in { "Coins", "Time", "Clean" } do
 		local y = 306 + (index - 1) * 36
-		parts[`{name}Label`] = Kit.text(`{name}Label`, 70, y, 320, 26, 20, {
+		parts[`{name}Label`] = Kit.text(`{name}Label`, 60, y, 360, 28, 22, {
 			Font = Enum.Font.GothamMedium,
 			TextColor3 = Kit.Mist,
 			Parent = card,
 		})
-		parts[`{name}Value`] = Kit.text(`{name}Value`, 390, y, 140, 26, 21, {
+		parts[`{name}Value`] = Kit.text(`{name}Value`, 440, y, 140, 28, 23, {
 			Font = Kit.Body,
 			TextXAlignment = Enum.TextXAlignment.Right,
 			Parent = card,
 		})
 	end
-	parts.Unlocked = Kit.text("Unlocked", 30, 418, 540, 28, 24, centred({ TextColor3 = Kit.Green }))
+	parts.Unlocked = Kit.text("Unlocked", 30, 418, 580, 28, 24, centred({ TextColor3 = Kit.Green }))
 
-	parts.Retry = Kit.button("Retry", "RACE AGAIN", 40, 462, 250, 76, Kit.Gold, function()
+	parts.Retry = Kit.button("Retry", "RACE AGAIN", 0, 0, 0, 0, Kit.Gold, function()
 		Results.onRetry()
 	end)
-	parts.Next = Kit.button("Next", "NEXT LEVEL", 310, 462, 250, 76, Kit.Green, function()
+	parts.Next = Kit.button("Next", "NEXT LEVEL", 0, 0, 0, 0, Kit.Green, function()
 		Results.onNext()
 	end)
-	parts.Menu = Kit.button("Menu", "LEVELS", 310, 462, 250, 76, Kit.Slate, function()
+	parts.Menu = Kit.button("Menu", "LEVELS", 0, 0, 0, 0, Kit.Slate, function()
 		Results.onMenu()
 	end)
-	parts.Back = Kit.button("Back", "ALL LEVELS", 200, 544, 200, 30, Kit.Slate, function()
-		Results.onMenu()
-	end)
-	for _, name in { "Retry", "Next", "Menu", "Back" } do
+	for _, name in { "Retry", "Next", "Menu" } do
+		parts[name].UITextSizeConstraint.MaxTextSize = 25
 		parts[name].Parent = card
 	end
 end
@@ -108,9 +106,14 @@ function Results.show(
 		elseif result.stars == 0 then `Score {Kit.number(wanted)} for a star`
 		else ""
 	parts.Unlocked.TextColor3 = if opened then Kit.Green else Kit.Gold
+	-- The buttons share the row, whether there are two or three.
 	parts.Next.Visible = canNext
-	parts.Back.Visible = canNext
-	parts.Menu.Visible = not canNext
+	local row = if canNext then { parts.Retry, parts.Next, parts.Menu } else { parts.Retry, parts.Menu }
+	local wide = (580 - 14 * (#row - 1)) / #row
+	for index, button in row do
+		button.Position = UDim2.fromOffset(30 + (index - 1) * (wide + 14), 474)
+		button.Size = UDim2.fromOffset(wide, 86)
+	end
 	gui.Enabled = true
 	GuiService.SelectedObject = if withGamepad
 		then (if canNext and result.stars > 0 then parts.Next else parts.Retry)
