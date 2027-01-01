@@ -140,7 +140,7 @@ const browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', b
   ok(new URL(jp.url()).pathname === '/drone-services', '"Not now" carries on to where they clicked');
   await jp.click('footer a[href="/events"]'); await jp.waitForURL('**/events');
   ok(!(await jp.isVisible('dialog.join')), 'asked once per visit, not on every click');
-  // the big red network switch: visitors see the list locked, with a way to join
+  // the big green network switch: visitors see the list locked, with a way to join
   ok(await jp.isVisible('[data-netsw]') && await jp.evaluate(() => document.querySelector('[data-netsw]').classList.contains('lk')), 'network switch shows, locked, for visitors');
   const sb = await jp.$eval('[data-netsw]', el => { const r = el.getBoundingClientRect(); return { mid: Math.abs(r.left + r.width / 2 - innerWidth / 2), bottom: innerHeight - r.bottom }; });
   ok(sb.mid < 2 && sb.bottom < 40, 'network switch sits in the middle at the bottom: ' + JSON.stringify(sb));

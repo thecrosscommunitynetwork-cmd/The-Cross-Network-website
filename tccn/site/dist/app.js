@@ -222,7 +222,7 @@
     });
   }
 
-  // ---- the network switch: the big red button. Members (joined with their email code) jump between our sites;
+  // ---- the network switch: the big green button. Members (joined with their email code) jump between our sites;
   // everyone else sees the list locked with a "Join free" button. The list comes from the Magpye Map, staff edit it there.
   const nd = $('[data-netd]'), nb = $('[data-netsw]');
   if (nd && nb && typeof nd.showModal === 'function') {

@@ -1207,7 +1207,7 @@ async function tccnStatus(req, env) {
   const origin = req.headers.get('origin') || '', cors = TCCN_ORIGIN.test(origin) ? { 'access-control-allow-origin': origin, vary: 'Origin' } : { vary: 'Origin' };
   return json({ ok: true, hold: !!h.on, msg: str(h.msg, 300), pay }, 200, cors);
 }
-// ---------- the network switch: the big red button on every one of our sites (members only) ----------
+// ---------- the network switch: the big green button on every one of our sites (members only) ----------
 // Staff edit the list on the Magpye Map dashboard (content/network). Each site knows its own id to show "You're here".
 export const NET_MAX = 12;
 export const NET_DEFAULT = [
@@ -1977,6 +1977,15 @@ const CHAT_SITES = {
   tccn: { who: 'The Cross Community Network CIC (TCCN), a Community Interest Company in Wigan', where: 'thecrossnetwork.co.uk', contact: 'https://thecrossnetwork.co.uk/contact/' },
   magpye: { who: 'The Magpye Map, a free heritage map of Wigan, the North West and beyond, made by The Cross Community Network CIC', where: 'themagpyemap.co.uk', contact: 'the Message us form (More, then Message us) on themagpyemap.co.uk' },
 };
+// One visitor for the chat limits: the full address for IPv4, the /64 network for IPv6 (one home or phone
+// usually holds a whole /64, so changing the last part of the address doesn't give a fresh allowance).
+export function chatNet(ip) {
+  const a = String(ip || '').trim().toLowerCase();
+  if (!a.includes(':')) return a;
+  const [head, tail = ''] = a.split('::'), h = head ? head.split(':') : [], t = tail ? tail.split(':') : [];
+  const full = a.includes('::') ? [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill('0'), ...t] : h;
+  return full.slice(0, 4).map(x => (x || '0').replace(/^0+(?=.)/, '')).join(':') + '::/64';
+}
 export const CHAT_OFF = 'Sorry, the AI helper isn’t available right now. Press “Ask for a call back” and a person from our team will get back to you.';
 const CHAT_STOP = new Set('a an and are as at be but by can could did do does for from get got had has have how i if in into is it its me my no not of on or our please so than that the their them then there these they this to up us was we were what when where which who why will with would you your about any some tell know want like need just also much many more most very'.split(' '));
 export const chatWords = t => String(t || '').toLowerCase().replace(/[’']/g, '').match(/[a-z0-9£]+/g)?.filter(w => w.length > 2 && !CHAT_STOP.has(w)).map(w => w.length > 4 ? w.replace(/(ies|es|s)$/, '') : w) || [];
@@ -2022,7 +2031,7 @@ async function chat(req, env, cors) {
   const bad = scanText(msgs.filter(m => m.role === 'user').map(m => m.content).join(' '));
   if (bad && bad.level === 'block') return out({ ok: false, error: 'Please remove links or code from your message.' }, 400);
   if (!env.AI) return out({ ok: true, off: true, reply: CHAT_OFF });
-  const ip = await sha('chat:' + (req.headers.get('cf-connecting-ip') || 'local'));
+  const ip = await sha('chat:' + chatNet(req.headers.get('cf-connecting-ip') || 'local'));
   if (!await limit(env.DB, 'chat:h:' + ip, CHAT_LIMITS.perHour, 3600e3) || !await limit(env.DB, 'chat:d:' + ip, CHAT_LIMITS.perDay, 864e5))
     return out({ ok: true, off: true, reply: 'You’ve asked a lot of questions, so the AI helper is taking a break. Press “Ask for a call back” and a person will reply.' });
   if (!await limit(env.DB, 'chat:all', CHAT_LIMITS.allDay, 864e5)) return out({ ok: true, off: true, reply: CHAT_OFF });

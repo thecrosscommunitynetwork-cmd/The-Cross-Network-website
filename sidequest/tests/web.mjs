@@ -138,7 +138,7 @@ try {
   log('guest-local-map-only', await p.evaluate(() => { setView('nw'); return localStorage.getItem('mm-view') !== 'nw'; }));
   await p.goto(BASE + '/#map'); await wait(800);
   log('guest-other-areas-grey', await p.evaluate(() => { viewMenu(true); const r = [...document.querySelectorAll('#viewMenu .vopt')]; viewMenu(false); return r.length > 1 && r.every(b => (b.dataset.view === 'local') !== b.classList.contains('lk')); }));
-  // the big red network switch: visitors see it locked
+  // the big green network switch: visitors see it locked
   log('switch-in-middle-of-menu', await p.evaluate(() => { const t = [...document.querySelectorAll('#pubTabs > *')]; return t.length === 5 && t[2].id === 'netSw'; }));
   log('switch-locked-for-visitors', await p.evaluate(() => document.getElementById('netSw').classList.contains('lk')));
   await p.goto(BASE + '/#me'); await wait(400);

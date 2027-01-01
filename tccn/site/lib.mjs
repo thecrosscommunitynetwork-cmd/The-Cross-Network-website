@@ -191,7 +191,7 @@ ${image ? `<figure class="phero-img">${img(image, alt, { eager: true, cls: whole
 export const btn = (href, text, cls = '') => `<a class="btn ${cls}" href="${href}"${href.startsWith('http') ? ' rel="noopener"' : ''}>${text}</a>`;
 export const waBtn = (text, msg, cls = 'ghost') => btn(wa(msg), `${icon('chat')} ${text}`, cls);
 
-// The network switch: a big red button in the middle at the bottom of every page. Signed-up members use it to jump
+// The network switch: a big green button in the middle at the bottom of every page. Signed-up members use it to jump
 // between our sites; visitors see the list locked with a "Join free" button. Filled in by app.js.
 export function netSwitch() {
   const fb = NETWORK.map(([name, url, about, id, icon, soon]) => ({ id, name, url, about, icon, soon }));

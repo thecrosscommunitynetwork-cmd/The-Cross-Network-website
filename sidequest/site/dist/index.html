@@ -168,16 +168,16 @@ nav.tabs a[aria-current=page]{color:var(--acc);font-weight:800}.tabs a[aria-curr
 .socph input[type=datetime-local]{min-height:40px;max-width:230px}.socth{display:flex;gap:6px;margin:8px 0;overflow-x:auto}.socth img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
 .socp textarea{width:100%;min-height:84px;font:inherit;font-size:15px}.socp .g2{gap:10px}.socst{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:15px}
 .socp label.tick{display:inline-flex;align-items:center;gap:6px}.socp label.tick input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--acc)}.pjt.red{color:#c8102e}.pjt.amber{color:#b46d00}.pjt.green{color:#237a3c}
-nav.tabs .netsw{border:0;background:none;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:0 2px 6px;color:#c8102e;font-size:12px;font-weight:800;min-height:54px;position:relative}
-.netsw-b{width:60px;height:60px;margin-top:-24px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ff6a5c,#d8152b 52%,#9e0b1c);border:4px solid var(--bg);box-shadow:0 7px 18px rgba(158,11,28,.45),inset 0 -4px 7px rgba(0,0,0,.25),inset 0 3px 5px rgba(255,255,255,.35);display:grid;place-items:center;transition:transform .15s}
+nav.tabs .netsw{border:0;background:none;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:0 2px 6px;color:#15803d;font-size:12px;font-weight:800;min-height:54px;position:relative}
+.netsw-b{width:60px;height:60px;margin-top:-24px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#5fe08a,#16a34a 52%,#0c6b31);border:4px solid var(--bg);box-shadow:0 7px 18px rgba(12,107,49,.45),inset 0 -4px 7px rgba(0,0,0,.25),inset 0 3px 5px rgba(255,255,255,.35);display:grid;place-items:center;transition:transform .15s}
 nav.tabs .netsw-b svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .netsw:active .netsw-b{transform:scale(.93)}.netsw:focus-visible{outline:none}.netsw:focus-visible .netsw-b{outline:3px solid var(--ink);outline-offset:2px}
 .netsw.lk::after{content:'🔒';font-size:12px;position:absolute;top:-22px;right:calc(50% - 34px)}
 .netl{display:grid;gap:10px;margin-top:14px}
 .netc{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);background:var(--bg)}
-a.netc:hover{border-color:#c8102e;box-shadow:0 4px 14px rgba(200,16,46,.15)}
+a.netc:hover{border-color:#15803d;box-shadow:0 4px 14px rgba(22,163,74,.15)}
 .netc b{display:block;font-size:16px}.netc small{display:block;color:var(--mut);font-size:13px;margin-top:1px}.netc span:nth-child(2){flex:1;min-width:0}
-.netc em{font-style:normal;font-size:13px;font-weight:700;color:#c8102e;white-space:nowrap}.netc.on{border-color:#c8102e;background:#fff3f4}.netc.on em{color:var(--ink)}.netc.soon,.netc.lkd{opacity:.6}
+.netc em{font-style:normal;font-size:13px;font-weight:700;color:#15803d;white-space:nowrap}.netc.on{border-color:#15803d;background:#effaf2}.netc.on em{color:var(--ink)}.netc.soon,.netc.lkd{opacity:.6}
 .neti{width:44px;height:44px;border-radius:12px;background:#fde8ea;display:grid;place-items:center;font-size:22px;flex:none}
 .neted{display:grid;grid-template-columns:52px 1fr 1.4fr;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.neted:first-child{border-top:0}
 .neted input{min-width:0}.neted .acts label{display:inline-flex;align-items:center;gap:6px}.neted .acts input[type=checkbox]{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--acc);flex:none}.neted .about{grid-column:2/4}.neted .acts{grid-column:1/4;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
@@ -918,7 +918,7 @@ body.adm{--sh-card:light-dark(#ffffff,#0f1214);--sh-border:light-dark(#e4e4e7,#2
     <p class="note">The site checks every place on the map, including businesses and member-added places. A pair shows here when the names match and they're close together, or two places of the same kind sit almost on top of each other. Hide or delete the extra one, or tell the site they're different.</p>
     <div id="dupList"><p class="note">Checking…</p></div><p class="msg" id="dupMsg" aria-live="polite"></p></div>
   <h2 class="acat">⚙️ Site settings</h2>
-  <div class="card" id="netCard" style="margin-bottom:16px"><h3>🔴 Network switch <span class="note">the big red button on every site, for signed-in members</span></h3>
+  <div class="card" id="netCard" style="margin-bottom:16px"><h3>🟢 Network switch <span class="note">the big green button on every site, for signed-in members</span></h3>
     <p class="note">Sites in the order members see them. Tick “Coming soon” to show a site before it opens.</p>
     <div id="netEd" style="margin-top:8px"></div>
     <p style="margin:10px 0 0"><button class="btn ghost" id="netAdd" type="button">+ Add a site</button> <button class="btn" id="netSave" type="button">Save</button> <span class="note" id="netMsg"></span></p></div>
@@ -4127,7 +4127,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-pjse
 document.addEventListener('submit',e=>{if(e.target.id!=='holdForm')return;e.preventDefault();const f=e.target,cert=f.cert.value.trim(),m=$('holdMsg');
   if(cert&&!/^https:\/\/(buy|donate)\.stripe\.com\/[A-Za-z0-9_]{4,80}$/.test(cert)){m.textContent='That doesn\'t look like a Stripe Payment Link (https://buy.stripe.com/…).';m.className='msg bad';return}
   saveHold({msg:f.msg.value.trim().slice(0,300),pay:Object.assign({},(holdDoc&&holdDoc.pay)||{},{cert})})});
-// ---- the network switch: the big red button. Signed-in members jump between our sites; visitors see the list locked.
+// ---- the network switch: the big green button. Signed-in members jump between our sites; visitors see the list locked.
 const NET_ME='mm';
 let NETS=[{id:'tc',name:'The Cross Network',url:'https://thecrossnetwork.co.uk',about:'Services, community & journal',icon:'✚'},{id:'mm',name:'The Magpye Map',url:'https://themagpyemap.co.uk',about:'Wigan heritage & side quests',icon:'🗺️'}],netGot=false,netDoc=null,netEdit=null,netDirty=false;
 const netIn=()=>WEB?!!WEB.signedIn:!!uid;

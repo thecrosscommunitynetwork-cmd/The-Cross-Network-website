@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { sync, SOC_TT, SOC_STEPS_PER_TICK, r2Delete, AI_PEND, YT_QUOTA_MSG, socRetry, socNextFree, ytChannels, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ytTags, capTags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep, LI_UPLOAD_URL , CHAT_LIMITS, CHAT_OFF, CHAT_MODEL, chatPick, chatWords } from './web-api.js';
+import { sync, SOC_TT, SOC_STEPS_PER_TICK, r2Delete, AI_PEND, YT_QUOTA_MSG, socRetry, socNextFree, ytChannels, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ytTags, capTags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep, LI_UPLOAD_URL , CHAT_LIMITS, CHAT_OFF, CHAT_MODEL, chatPick, chatWords, chatNet } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -2433,6 +2433,14 @@ test('chat: "Read more" leaves out the privacy page unless the visitor asks abou
   assert.ok(!drone.j.links.some(l => l.u.endsWith('/privacy/')), JSON.stringify(drone.j.links));
   const priv = await chatCall(call, { site: 'tccn', msgs: [{ r: 'u', t: 'What happens to my personal data from drone footage?' }] }, h);
   assert.ok(priv.j.links.some(l => l.u.endsWith('/privacy/')), JSON.stringify(priv.j.links));
+});
+
+test('chat: counts one IPv6 network (/64) as one visitor, and each IPv4 address on its own', () => {
+  assert.equal(chatNet('203.0.113.7'), '203.0.113.7');
+  assert.equal(chatNet('2001:db8:1:2:aaaa::1'), '2001:db8:1:2::/64');
+  assert.equal(chatNet('2001:0db8:0001:0002:ffff:eeee:dddd:cccc'), '2001:db8:1:2::/64');
+  assert.equal(chatNet('2001:db8::5'), '2001:db8:0:0::/64');
+  assert.notEqual(chatNet('2001:db8:1:3::1'), chatNet('2001:db8:1:2::1'));
 });
 
 test('chat: without the AI connected it says so and offers a call back, and checks its input', async () => {
