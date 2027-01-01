@@ -128,12 +128,34 @@ try {
   log('logo-goes-home', !(await p.url()).includes('#') && await p.isVisible('#v-map') && await p.isVisible('#welcome'), await p.url());
   // visitors who haven't joined: Map, What's on, More, red switch, then Explore and Heritage greyed; no Compete, no report button
   log('guest-tab-order', await p.evaluate(() => [...document.querySelectorAll('#pubTabs > *')].filter(e => e.offsetParent).sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(e => e.id || e.getAttribute('href')).join(' ')) === '#map #archives netSw #business #more');
-  log('guest-archives-heritage-grey', await p.evaluate(() => ['archives'].every(v => document.querySelector('#pubTabs a[href="#' + v + '"]').classList.contains('lk')) && ['heritage'].every(v => document.querySelector('#v-more .menu a[href="#' + v + '"]').classList.contains('lk'))));
+  // Steve (1 Jan 2027): visitors read the featured archive story and the top 6, so the Archives tab has no padlock; Heritage still asks them to sign in
+  log('guest-archives-open-heritage-grey', await p.evaluate(() => !document.querySelector('#pubTabs a[href="#archives"]').classList.contains('lk') && ['heritage'].every(v => document.querySelector('#v-more .menu a[href="#' + v + '"]').classList.contains('lk'))));
   log('guest-no-report-button', !(await p.isVisible('#probBtn')));
   const lyrT = await p.evaluate(() => { drawChips(); return [...document.querySelectorAll('#lyrPanel section')].map(x => x.textContent).join(' | '); });
   // Steve's split (31 Dec 2026): memorials and parks free for everyone; heritage and locals' tips for free members (sign in)
-  log('guest-layers-locked', /Free members[^|]*Suggested by locals/.test(lyrT) && /Free members[^|]*Heritage/.test(lyrT) && /Free for everyone[^|]*Memorials/.test(lyrT) && /Free for everyone[^|]*Parks/.test(lyrT) && !/Free for everyone[^|]*(Suggested by locals|Heritage)/.test(lyrT) && /Paid members/.test(lyrT), lyrT.slice(0, 600));
+  // Steve (1 Jan 2027): visitors see Forgotten heritage, Old villages, Memorials, Parks & nature, Transport and Views & hills (and WW1 & WW2, free by licence)
+  log('guest-layers-locked', /Free members[^|]*Suggested by locals/.test(lyrT) && /Free members[^|]*Heritage/.test(lyrT) && /Free for everyone[^|]*Memorials/.test(lyrT) && /Free for everyone[^|]*Parks/.test(lyrT) && /Free for everyone[^|]*Views/.test(lyrT)
+    && !/Free for everyone[^|]*(Suggested by locals|Museums|Public art|Local businesses|Pie shops|Archive stories)/.test(lyrT) && /Paid members/.test(lyrT), lyrT.slice(0, 600));
+  const vis = await p.evaluate(() => ({ see: ['forgot', 'village', 'memorial', 'nature', 'views', 'dob'].filter(k => !canSeeLayer(k)), hide: ['heritage', 'community', 'museum', 'art', 'biz', 'pies', 'arc', 'folk', 'dark', 'quest'].filter(k => canSeeLayer(k)),
+    more: [...new Set([...document.querySelectorAll('#v-more .menu a')].filter(a => !a.classList.contains('lk') && !a.classList.contains('hide')).map(a => a.getAttribute('href')))].filter(h => !['#me', '#contact', '#privacy', '#join', '#bizjoin', '#more'].includes(h)).sort().join(' ') }));
+  log('visitor-layers-and-pages', !vis.see.length && !vis.hide.length && vis.more === '#about #archives #business #reels #services', JSON.stringify(vis));
   log('guest-collections-locked', await p.evaluate(() => { setCol('fh'); return localStorage.getItem('mm-col') !== 'fh' && location.hash.endsWith('#me'); }));
+  // visitors: the first 10 reels, then a join-free card (Steve, 1 Jan 2027)
+  await p.route('**/api/reels', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, list: Array.from({ length: 14 }, (_, i) => ({ t: 'Reel ' + i, y: 'abcdefghij' + (i % 10), b: 'mag' })) }) }));
+  await p.goto(BASE + '/#reels'); await wait(1200);
+  const rl = await p.evaluate(() => ({ n: document.querySelectorAll('#reelsBox .reelc').length, more: (document.querySelector('#reelsBox .reelsMore') || {}).textContent || '' }));
+  await p.unroute('**/api/reels');
+  log('visitor-sees-10-reels', rl.n === 10 && /There are 14 reels/.test(rl.more) && /Join free/.test(rl.more), JSON.stringify(rl));
+  // after about 5 minutes: "Would you like to join for more benefits?", then not again for a week
+  const pop = await p.evaluate(() => new Promise(r => { localStorage.removeItem('mgJoinPop'); location.hash = 'map'; setTimeout(() => { const sh = document.getElementById('sheet'); guestPop(); const t = sh.textContent, first = !sh.classList.contains('hide');
+    sh.querySelector('[data-close]').click(); guestPop(); r({ t: t.slice(0, 400), first, again: !sh.classList.contains('hide') }); }, 400); }));
+  pop.ms = (await (await p.context().request.get(BASE + '/')).text()).includes('GUEST_HINT_MS=5*60e3') ? 300000 : 0;
+  log('visitor-join-popup-after-5-minutes', pop.first && !pop.again && pop.ms === 300000 && /Would you like to join for more benefits\?/.test(pop.t) && /won't spam you/.test(pop.t) && /add new places, your stories and your pictures/.test(pop.t) && /CIC/.test(pop.t), JSON.stringify(pop));
+  // the archives: the featured story and the top 6 in full, the rest as previews with a padlock
+  await p.goto(BASE + '/#archives'); await wait(1500);
+  const ar = await p.evaluate(() => ({ open: [...new Set([...document.querySelectorAll('#arcBox details.arcd:not(.arclk)')].map(d => d.id))].length, locked: document.querySelectorAll('#arcBox details.arcd.arclk').length,
+    lock: (document.querySelector('#arcBox .arcd.arclk .arclock') || {}).textContent || '', text: !!document.querySelector('#arcBox details.arcd:not(.arclk) .arcbody p:not(.note):not(.arcsay)'), note: (document.querySelector('#arcBox .arcfree') || {}).textContent || '' }));
+  log('visitor-reads-featured-and-top-6-archives', ar.open === 7 && ar.locked > 0 && /paying members/.test(ar.lock) && ar.text && /featured story and 6 more/.test(ar.note), JSON.stringify(ar));
   await p.goto(BASE + '/#map'); await wait(800);
   log('guest-local-map-only', await p.evaluate(() => { setView('nw'); return localStorage.getItem('mm-view') !== 'nw'; }));
   await p.goto(BASE + '/#map'); await wait(800);
@@ -192,10 +214,6 @@ try {
     if (process.env.SHOT_DIR) { await (await p.$('#hProt')).scrollIntoViewIfNeeded(); await p.screenshot({ path: process.env.SHOT_DIR + '/heritage-phone.png' }); }
     { const t = await p.textContent('#hProt'); // heritage is free for signed-in members (Steve's split, 31 Dec 2026); only paid layers stay hidden
       log('heritage-protected-list-for-members', t.includes('Mesnes Park') && t.includes("Mab's Cross") && !t.includes('Members can see'), t.slice(0, 300)); } }
-  await p.goto(BASE + '/#me'); await wait(800);
-  // sign out
-  await p.click('[data-wsignout]'); await p.waitForLoadState('load'); await wait(800);
-  log('signed-out-again', !(await (await p.request.get(BASE + '/api/me')).json()).signedIn);
   // What's on is off the tab bar for now (Steve, 22 Dec 2026): the Directory tab is there instead, and What's on still opens from More
   await p.setViewportSize({ width: 1366, height: 768 }); await wait(300);
   log('directory-tab-not-whatson', !(await p.$('#pubTabs a[href="#whatson"]')) && !!(await p.$('#pubTabs a[href="#business"]')) && !!(await p.$('#v-more .menu a[href="#whatson"]')));
@@ -216,6 +234,13 @@ try {
   log('library-events', (await p.textContent('#evLib')).includes('Rhyme Time') && (await p.textContent('#evLib')).includes('Lego Club'), (await p.textContent('#evLib')).slice(0, 200));
   await p.selectOption('#libPick', 'Leigh'); await wait(300);
   log('library-filter', (await p.textContent('#evLib')).includes('Rhyme Time') && !(await p.textContent('#evLib')).includes('Lego Club') && (await p.textContent('#evLib')).includes('Leigh Library'));
+  await p.goto(BASE + '/#me'); await wait(800);
+  // sign out
+  await p.click('[data-wsignout]'); await p.waitForLoadState('load'); await wait(800);
+  log('signed-out-again', !(await (await p.request.get(BASE + '/api/me')).json()).signedIn);
+  // visitors (1 Jan 2027): What's on isn't on Steve's list for visitors, so it asks them to sign in free
+  await p.goto(BASE + '/#whatson'); await wait(600);
+  log('visitor-whatson-asks-to-sign-in', await p.isVisible('#v-gate') && !(await p.isVisible('#v-whatson')));
   await p.setViewportSize({ width: 390, height: 844 });
 
   // the main admin sees the new member, with their details
@@ -250,8 +275,10 @@ try {
       log('share-form-video-link', await a.evaluate(() => !!document.getElementById('fVid')));
       // Magpye Explorer: locked "coming soon" for everyone else, open for staff, with places near you and a day-out planner
       { await p.goto(BASE + '/#xplore'); await p.waitForTimeout(1200);
-        const lock = await p.textContent('#xpBody');
-        log('explorer-locked-coming-soon', lock.includes('Coming soon') && lock.includes('Surprise me') && !(await p.isVisible('#xpMi')), lock.slice(0, 120));
+        // visitors sign in free first (Steve, 1 Jan 2027); the Explorer page itself still says "Coming soon" to everyone but staff
+        const gated = await p.isVisible('#v-gate') && !(await p.isVisible('#v-xplore'));
+        const lock = await p.evaluate(() => { renderXp(); return document.getElementById('xpBody').textContent; });
+        log('explorer-locked-coming-soon', gated && lock.includes('Coming soon') && lock.includes('Surprise me') && !(await p.isVisible('#xpMi')), lock.slice(0, 120));
         await a.goto(BASE + '/#xplore'); await a.waitForTimeout(1500);
         const open = await a.textContent('#xpBody');
         const first = await a.$('#xpBody .xprow');

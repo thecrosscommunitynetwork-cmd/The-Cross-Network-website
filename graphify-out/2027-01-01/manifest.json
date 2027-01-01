@@ -1206,9 +1206,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1798804726.1276054,
-    "seen": 1798806553.6137984,
-    "ast_hash": "94b8b65685b4ef300493f7aca45d3f9b",
+    "mtime": 1798807256.1662347,
+    "seen": 1798808655.2790585,
+    "ast_hash": "86fa9498196afbddceb6d89fbdb3fcab",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -1638,9 +1638,9 @@
     "semantic_hash": ""
   },
   "tccn/site/check.mjs": {
-    "mtime": 1798804062.6099744,
-    "seen": 1798806553.6140668,
-    "ast_hash": "37d7381429fc44bdd00832f12fab09cd",
+    "mtime": 1798807237.7769914,
+    "seen": 1798808655.279352,
+    "ast_hash": "bd199a219130d6b267286298a64893e1",
     "semantic_hash": ""
   },
   "tccn/site/deploy.mjs": {
@@ -1662,9 +1662,9 @@
     "semantic_hash": ""
   },
   "tccn/site/pages-services.mjs": {
-    "mtime": 1798259018.6069102,
-    "seen": 1798259134.642539,
-    "ast_hash": "3bec8143c375029658caac26aaf7e900",
+    "mtime": 1798807226.953963,
+    "seen": 1798808655.279478,
+    "ast_hash": "5847672b70f67d9eec3c6e34d146ce6c",
     "semantic_hash": ""
   },
   "tccn/site/serve.mjs": {
@@ -3564,9 +3564,9 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1798806549.2841887,
-    "seen": 1798806553.6143277,
-    "ast_hash": "c5ea7316bbdfb64fd45758c8480d9d15",
+    "mtime": 1798808652.2070127,
+    "seen": 1798808655.2795691,
+    "ast_hash": "565204f5df8c36df641ee601228655ff",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
@@ -5820,9 +5820,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/motion/tccn-promo/.hyperframes/video-state.json": {
-    "mtime": 1798111599.757679,
-    "seen": 1798205692.2298386,
-    "ast_hash": "8e215f808f9edfa41a0389d8b9f7b388",
+    "mtime": 1798807103.7898757,
+    "seen": 1798808655.2768989,
+    "ast_hash": "7fae96cbcb322cc1ade11d7b2f616622",
     "semantic_hash": ""
   },
   "sidequest/marketing/motion/tccn-promo/hyperframes.json": {
@@ -5874,15 +5874,15 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/motion/tccn-promo/compositions/switch.html": {
-    "mtime": 1798111425.827622,
-    "seen": 1798205692.2302089,
-    "ast_hash": "79a7651d6cc1ffaef89ecc204f2ccfc8",
+    "mtime": 1798806856.3351474,
+    "seen": 1798808655.2808685,
+    "ast_hash": "a5ce8dcc3772a6a4a4213f24bfd73f50",
     "semantic_hash": ""
   },
   "sidequest/marketing/motion/tccn-promo/index.html": {
-    "mtime": 1798111272.867516,
-    "seen": 1798205692.2302103,
-    "ast_hash": "e20deeafe2455478822de3f2f5e35c86",
+    "mtime": 1798806856.4470441,
+    "seen": 1798808655.2808702,
+    "ast_hash": "3388b02605f2745273c26a7c6c89ea4c",
     "semantic_hash": ""
   },
   "sidequest/marketing/motion/tccn-promo/assets/img/ccn-logo.webp": {
@@ -5922,15 +5922,15 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/motion/tccn-promo/assets/img/tccn-home.png": {
-    "mtime": 1798111173.1770084,
-    "seen": 1798205692.2307677,
-    "ast_hash": "c464a8a607e775a684f0072358306a81",
+    "mtime": 1798806856.3404264,
+    "seen": 1798808655.2860796,
+    "ast_hash": "3a5e46a257ddb24e9bc4e4f5b0364476",
     "semantic_hash": ""
   },
   "sidequest/marketing/motion/tccn-promo/assets/img/tccn-switch.png": {
-    "mtime": 1798111175.0595102,
-    "seen": 1798205692.2307696,
-    "ast_hash": "f00e485c5818e7d094b5b3035fcb8953",
+    "mtime": 1798806856.3421204,
+    "seen": 1798808655.2860813,
+    "ast_hash": "e17585c99c2bd0ed200fc1620b64aa1a",
     "semantic_hash": ""
   },
   "sidequest/marketing/motion/tccn-promo/assets/img/tote-made-little.jpg": {
@@ -6006,9 +6006,9 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/motion/tccn-promo/assets/vo/v6.wav": {
-    "mtime": 1798111230.7515135,
-    "seen": 1798205692.2319262,
-    "ast_hash": "905e18d62d9da74e7dfd6f2a34684038",
+    "mtime": 1798806856.3936574,
+    "seen": 1798808655.2957182,
+    "ast_hash": "be872f991892b2d28c2dd6d2014936a3",
     "semantic_hash": ""
   },
   "sidequest/marketing/motion/tccn-promo/assets/vo/v7.wav": {
@@ -6600,15 +6600,15 @@
     "semantic_hash": ""
   },
   "sidequest/site/chat/chat.css": {
-    "mtime": 1798804721.1022186,
-    "seen": 1798806553.6135583,
-    "ast_hash": "003d46ef4f8e0184cd155fc486cce7c0",
+    "mtime": 1798807188.7198517,
+    "seen": 1798808655.2788215,
+    "ast_hash": "ac71d2bb675c64877c69cc8b4c318ca9",
     "semantic_hash": ""
   },
   "sidequest/site/chat/chat.js": {
-    "mtime": 1798804716.4163902,
-    "seen": 1798806553.6135595,
-    "ast_hash": "ae9d5c94915089499a8ea106778d339b",
+    "mtime": 1798807049.069141,
+    "seen": 1798808655.2788236,
+    "ast_hash": "7a35af4429e975bd2e1baf010156dc0b",
     "semantic_hash": ""
   },
   "founder/top-questions.md": {
@@ -6651,6 +6651,12 @@
     "mtime": 1798797760.4756207,
     "seen": 1798799835.0375562,
     "ast_hash": "b2986d4b2868869e69b64fe2e33db95c",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/motion/tccn-promo/.hyperframes/artifacts/checks/47bf0a86-0f0c-4648-b3f1-b6b98ee3a5a3.json": {
+    "mtime": 1798806873.0856586,
+    "seen": 1798808655.2767873,
+    "ast_hash": "80ffd2471f24106b83c5bf8a9d15c7b8",
     "semantic_hash": ""
   },
   "package-lock.json": {

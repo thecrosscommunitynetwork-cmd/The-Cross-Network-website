@@ -1684,7 +1684,7 @@ test('security: a second safety trip in 24 hours stays on until 2 quiet hours, t
   }
 });
 
-test('From the archives: full articles only for paying members and staff', async () => {
+test('From the archives: featured + top 6 for everyone, every article for paying members and staff', async () => {
   const { env, call, signIn } = setup();
   globalThis.MAGPYE_ARTICLES = [{ slug: 'a', t: 'Test article', cat: 'People', when: '1900', sum: 's', p: ['full text'], src: [] }];
   const boss = await signIn('boss@example.org'), free = await signIn('free@example.org'), trial = await signIn('trial@example.org'), paid = await signIn('paid@example.org');
@@ -1692,9 +1692,21 @@ test('From the archives: full articles only for paying members and staff', async
   const put = async (c, m) => env.DB.prepare("INSERT INTO docs (path, coll, data, t) VALUES (?1, 'memb', ?2, 0)").bind('memb/' + await idOf(c), JSON.stringify(m)).run();
   await put(trial, { on: true, until: '2099-01-01', free: true });
   await put(paid, { on: true });
-  assert.equal((await call('GET', '/api/articles')).status, 401, 'signed-out visitors get nothing');
-  assert.equal((await call('GET', '/api/articles', { cookie: free })).status, 403, 'free members are refused');
-  assert.equal((await call('GET', '/api/articles', { cookie: trial })).status, 403, 'free trial days do not count as paid');
+  const v0 = await call('GET', '/api/articles');
+  assert.equal(v0.status, 200, 'signed-out visitors can open the archives');
+  assert.equal(v0.j.all, false); assert.equal(v0.j.articles[0].p[0], 'full text', 'one of the top 6, so visitors read it in full');
+  // Steve (1 Jan 2027): visitors read the featured story and the top 6; the rest are previews with no text
+  const many = Array.from({ length: 9 }, (_, i) => ({ slug: 's' + i, t: 'Story ' + i, cat: i < 5 ? 'People' : 'Sport', when: '1900', sum: 'sum ' + i, p: ['text ' + i], src: [], audio: 'fa0123456789abcdef'.slice(0, 16) }));
+  many[8].feat = true; many[8].img = { src: '/img/arc/x.jpg', alt: 'x' };
+  globalThis.MAGPYE_ARTICLES = many;
+  const v = (await call('GET', '/api/articles')).j.articles, open = v.filter(a => !a.locked).map(a => a.slug);
+  assert.deepEqual(open, ['s0', 's1', 's2', 's3', 's4', 's5', 's8'], 'the featured story plus the first 6 in page order are open');
+  const lk = v.find(a => a.slug === 's6');
+  assert.ok(lk.locked && lk.p.length === 0 && !lk.audio && lk.t === 'Story 6' && lk.sum === 'sum 6', 'others are previews: title and summary only');
+  for (const c of [free, trial]) { const r = await call('GET', '/api/articles', { cookie: c }); assert.equal(r.status, 200); assert.equal(r.j.all, false, 'free members and free trial days get the same as visitors'); }
+  const pa = await call('GET', '/api/articles', { cookie: paid });
+  assert.ok(pa.j.all && pa.j.articles.every(a => !a.locked && a.p.length), 'paying members read every story');
+  globalThis.MAGPYE_ARTICLES = [{ slug: 'a', t: 'Test article', cat: 'People', when: '1900', sum: 's', p: ['full text'], src: [] }];
   const p = await call('GET', '/api/articles', { cookie: paid });
   assert.equal(p.status, 200); assert.equal(p.j.articles[0].p[0], 'full text');
   assert.equal((await call('GET', '/api/articles', { cookie: boss })).status, 200, 'staff can read them');

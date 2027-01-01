@@ -567,7 +567,7 @@ await as(false,'guest1');await go('whatson');await p.waitForTimeout(300);
  log('guest-sees-whatson',(await p.textContent('#evList')).includes('Mesnes Park picnic')&&(await p.textContent('#calDayH')).includes(String(d.getDate()))&&!(await p.isVisible('#evForm')),'')}
 await p.screenshot({path:D+'/46-whatson.png'});
 await go('business');await p.waitForTimeout(200);log('guest-sees-business',await p.isVisible('#v-business'),'');
-log('guest-tabs-locked',await p.$eval('#v-more .menu a[href="#heritage"]',a=>a.classList.contains('lk'))&&await p.$eval('#pubTabs a[href="#archives"]',a=>a.classList.contains('lk'))&&!(await p.$eval('#pubTabs a[href="#business"]',a=>a.classList.contains('lk'))),'');
+log('guest-tabs-locked',await p.$eval('#v-more .menu a[href="#heritage"]',a=>a.classList.contains('lk'))&&!(await p.$eval('#pubTabs a[href="#archives"]',a=>a.classList.contains('lk')))&&!(await p.$eval('#pubTabs a[href="#business"]',a=>a.classList.contains('lk'))),'');
 await go('castles');await p.waitForTimeout(200);log('guest-castles-locked',!(await p.$('#castleBox iframe'))&&(await p.textContent('#castleBox')).includes('For paying members'),'');
 await go('map');await p.waitForTimeout(300);log('guest-map-no-places',!(await p.$('#mapBox [data-place=faceofwigan]')),'');
 await p.click('#postBtn').catch(()=>{});await p.waitForTimeout(300);log('guest-share-gated',(await p.evaluate(()=>location.hash))==='#gate'&&!!(await p.$('#regForm')),await p.evaluate(()=>location.hash));

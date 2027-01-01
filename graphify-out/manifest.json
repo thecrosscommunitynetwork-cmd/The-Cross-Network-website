@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "sidequest/map.html": {
-    "mtime": 1798804011.7241287,
-    "seen": 1798806553.6150742,
-    "ast_hash": "b4a48bd908169d8a90bc63d02ce94fc4",
+    "mtime": 1798809679.64983,
+    "seen": 1798811721.3180733,
+    "ast_hash": "7f0aa6303c27ad0ee823c45e72b72a2d",
     "semantic_hash": ""
   },
   "sidequest/marketing/render.js": {
@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/flow.js": {
-    "mtime": 1798717735.6145165,
-    "seen": 1798718906.2764711,
-    "ast_hash": "86f502422dad6af18c8575f96f022587",
+    "mtime": 1798808930.0577807,
+    "seen": 1798811721.3163323,
+    "ast_hash": "69bd2fa12d9526769917d47a41a9d4a7",
     "semantic_hash": ""
   },
   "sidequest/tests/mock.js": {
@@ -1188,15 +1188,15 @@
     "semantic_hash": ""
   },
   "sidequest/server/web-api.js": {
-    "mtime": 1798803975.8632045,
-    "seen": 1798806553.6135182,
-    "ast_hash": "e137c99392d8e83f6690b39d64ca8962",
+    "mtime": 1798808831.7539349,
+    "seen": 1798811721.3160055,
+    "ast_hash": "94caf24d376cfe3eb2f2eb38278f7654",
     "semantic_hash": ""
   },
   "sidequest/server/web-api.test.mjs": {
-    "mtime": 1798804040.8059125,
-    "seen": 1798806553.6135206,
-    "ast_hash": "9b039142888140b79aad32696c8453e9",
+    "mtime": 1798808844.5411386,
+    "seen": 1798811721.3160088,
+    "ast_hash": "97a0717784be3792ba03dd6b849f3087",
     "semantic_hash": ""
   },
   "sidequest/site/web-db.js": {
@@ -1206,9 +1206,9 @@
     "semantic_hash": ""
   },
   "sidequest/tests/web.mjs": {
-    "mtime": 1798807256.1662347,
-    "seen": 1798808655.2790585,
-    "ast_hash": "86fa9498196afbddceb6d89fbdb3fcab",
+    "mtime": 1798810192.5332763,
+    "seen": 1798811721.316381,
+    "ast_hash": "ae58c73f639cd41e2ae861efbffe125b",
     "semantic_hash": ""
   },
   "sidequest/site/ical.js": {
@@ -1632,15 +1632,15 @@
     "semantic_hash": ""
   },
   "tccn/site/build.mjs": {
-    "mtime": 1798795289.6763546,
-    "seen": 1798795674.895159,
-    "ast_hash": "786c35436e73d3710f22d743e6b0bcde",
+    "mtime": 1798811238.3121119,
+    "seen": 1798811721.3167818,
+    "ast_hash": "a5491922525ba70c37639bd609a84ff8",
     "semantic_hash": ""
   },
   "tccn/site/check.mjs": {
-    "mtime": 1798807237.7769914,
-    "seen": 1798808655.279352,
-    "ast_hash": "bd199a219130d6b267286298a64893e1",
+    "mtime": 1798811186.8425567,
+    "seen": 1798811721.3167837,
+    "ast_hash": "a67143acf6c3ab7b78fa1018a165c67d",
     "semantic_hash": ""
   },
   "tccn/site/deploy.mjs": {
@@ -1650,15 +1650,15 @@
     "semantic_hash": ""
   },
   "tccn/site/lib.mjs": {
-    "mtime": 1798803913.0831769,
-    "seen": 1798806553.6140847,
-    "ast_hash": "f2d3425d7de75df09b860d524d63ab8e",
+    "mtime": 1798810909.5888302,
+    "seen": 1798811721.3168075,
+    "ast_hash": "323e3e8606dad17a53dbf2fe9585c7e5",
     "semantic_hash": ""
   },
   "tccn/site/pages-main.mjs": {
-    "mtime": 1798723817.5548506,
-    "seen": 1798727450.6969793,
-    "ast_hash": "5caabb17b91d42067b8f3b8e50845518",
+    "mtime": 1798810892.478897,
+    "seen": 1798811721.316876,
+    "ast_hash": "962eede37b818e0496cf204c44ec6686",
     "semantic_hash": ""
   },
   "tccn/site/pages-services.mjs": {
@@ -3564,9 +3564,9 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1798808652.2070127,
-    "seen": 1798808655.2795691,
-    "ast_hash": "565204f5df8c36df641ee601228655ff",
+    "mtime": 1798811712.129946,
+    "seen": 1798811721.3170774,
+    "ast_hash": "f329ac223bf73b4f33e42493ca48244b",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
@@ -6612,9 +6612,9 @@
     "semantic_hash": ""
   },
   "founder/top-questions.md": {
-    "mtime": 1798795644.5530014,
-    "seen": 1798795674.8956027,
-    "ast_hash": "72c16af7034f0c334459cde3dd3d6433",
+    "mtime": 1798811350.3700104,
+    "seen": 1798811721.317363,
+    "ast_hash": "487571a93c54298790a3e9555d479dfa",
     "semantic_hash": ""
   },
   "founder/board.md": {
@@ -6657,6 +6657,36 @@
     "mtime": 1798806873.0856586,
     "seen": 1798808655.2767873,
     "ast_hash": "80ffd2471f24106b83c5bf8a9d15c7b8",
+    "semantic_hash": ""
+  },
+  "tccn/content/journal/cic-and-surname-questions-answered.md": {
+    "mtime": 1798811099.4939096,
+    "seen": 1798811721.319919,
+    "ast_hash": "1b71b3854b31f1edf7c2e8d0fe1ec0aa",
+    "semantic_hash": ""
+  },
+  "tccn/content/journal/drone-roof-check-questions-answered.md": {
+    "mtime": 1798811127.153218,
+    "seen": 1798811721.32003,
+    "ast_hash": "f25d37e2dcf3c9002561714061cac7fb",
+    "semantic_hash": ""
+  },
+  "tccn/content/journal/printing-logos-and-video-questions-answered.md": {
+    "mtime": 1798811127.1536038,
+    "seen": 1798811721.3201544,
+    "ast_hash": "f9f11d262d9d985230c279ca06b2f362",
+    "semantic_hash": ""
+  },
+  "tccn/content/journal/websites-and-google-questions-answered.md": {
+    "mtime": 1798811127.1524937,
+    "seen": 1798811721.320206,
+    "ast_hash": "c7f594fd3f25cdfd232f6da2e4ee83de",
+    "semantic_hash": ""
+  },
+  "tccn/content/journal/wigan-heritage-and-days-out-questions-answered.md": {
+    "mtime": 1798811111.5019104,
+    "seen": 1798811721.3202076,
+    "ast_hash": "b4f80be4c83b992c1b216c6de953d9a5",
     "semantic_hash": ""
   },
   "package-lock.json": {

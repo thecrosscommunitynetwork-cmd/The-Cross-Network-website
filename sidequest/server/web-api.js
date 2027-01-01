@@ -1599,13 +1599,27 @@ async function widgetToday(env) {
   return json({ ok: true, at: now, signups: days[6], week: days, members: m?.n || 0, waiting: sp?.n || 0, total: tot?.n || 0 }, 200, { 'cache-control': 'public, max-age=300', 'access-control-allow-origin': '*' });
 }
 async function archiveArticles(env, me) {
-  if (!me) return fail(401, 'Please sign in first.');
-  if (!(await isPaidMember(env, me))) return json({ ok: false, paid: false, error: 'From the archives is for paying members.' }, 403);
   const base = globalThis.MAGPYE_ARTICLES || [], have = new Set(base.map(a => a.slug));
   const { results = [] } = await env.DB.prepare("SELECT data FROM docs WHERE coll='arcp' AND del=0 ORDER BY t DESC LIMIT 500").all();
   const extra = results.map(r => { try { return cleanStory(JSON.parse(r.data)); } catch (e) { return null; } }).filter(a => a && !have.has(a.slug));
-  return json({ ok: true, articles: base.concat(extra) });
+  const list = base.concat(extra);
+  if (me && (me.admin || await isPaidMember(env, me))) return json({ ok: true, all: true, articles: list });
+  // Everyone else, visitors included, reads the featured story and the top 6 in full (Steve, 1 Jan 2027).
+  // The rest come as previews (title, summary, picture): their text stays for paying members.
+  const open = archiveOpen(list);
+  return json({ ok: true, all: false, articles: list.map(a => open.has(a.slug) ? a : archivePreview(a)) });
 }
+// Which stories are open to everyone: the featured one (it must have a picture) and the first ARC_OPEN stories
+// in the order the archives page shows them (grouped by category, categories in order of first appearance).
+export const ARC_OPEN = 6;
+export function archiveOpen(list, n = ARC_OPEN) {
+  const feat = list.find(a => a && a.feat && a.img && a.img.src), out = new Set(feat ? [feat.slug] : []);
+  const cats = [...new Set(list.map(a => a.cat))];
+  let k = 0;
+  for (const c of cats) for (const a of list) { if (a.cat !== c || out.has(a.slug) || k >= n) continue; out.add(a.slug); k += 1; }
+  return out;
+}
+const archivePreview = a => ({ slug: a.slug, t: a.t, cat: a.cat, when: a.when, sum: a.sum, p: [], locked: true, ...(a.img ? { img: a.img } : {}) });
 // Map pins for archive stories: title, summary and location only (the full text stays for paying members).
 // A location set by staff (arcloc/<slug>) wins over one written in the story.
 export async function archivePins(env) {
