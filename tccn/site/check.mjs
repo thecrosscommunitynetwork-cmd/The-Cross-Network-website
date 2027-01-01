@@ -40,6 +40,14 @@ ok((await (await get('/')).text()).includes('href="/roots#surname"'), 'home page
 { const md = await (await get('/media')).text(), ids = [...md.matchAll(/<figure class="fbv[^"]*" id="video-([^"]+)"><div class="([^"]+)"/g)];
   ok(ids.length >= 2 && ids[0][1] === 'HuDkEFwo0aY' && ids[1][1] === '7aO6xffnEEo' && ids[0][2] === ids[1][2] && md.includes('i.ytimg.com/vi/7aO6xffnEEo/maxresdefault.jpg') && md.includes('Devil’s Tunnel, Lower Ince'),
     'Media page: Devil’s Tunnel film is second in Films we’ve made, the same size as Pretoria Pit, with its own cover picture'); }
+// Journal (1 Jan 2027): the 30 top questions are answered in 5 posts, each with question data for Google, and no post shows raw [text](link) markdown
+{ const QS = { 'websites-and-google-questions-answered': 8, 'drone-roof-check-questions-answered': 4, 'printing-logos-and-video-questions-answered': 9, 'cic-and-surname-questions-answered': 3, 'wigan-heritage-and-days-out-questions-answered': 6 };
+  let n = 0, bad = [];
+  for (const [s, want] of Object.entries(QS)) { const h = await (await get('/journal/' + s)).text(), got = (h.match(/"@type":"Question"/g) || []).length; n += got; if (got !== want || !h.includes('"FAQPage"')) bad.push(s + ' ' + got); }
+  ok(n === 30 && !bad.length, 'Journal answers all 30 top questions, with FAQ data on each post ' + bad.join(', '));
+  const jr = await (await get('/journal')).text(), slugs = [...new Set([...jr.matchAll(/href="\/journal\/([a-z0-9-]+)"/g)].map(m => m[1]))], raw = [];
+  for (const s of slugs) { const h = await (await get('/journal/' + s)).text(); if (/\]\((https:\/\/|\/)/.test(h.replace(/<script[\s\S]*?<\/script>/g, ''))) raw.push(s); }
+  ok(slugs.length >= 16 && !raw.length, 'no Journal post shows raw markdown links ' + raw.join(', ')); }
 ok(rt.includes('From £29.99') && rt.includes('"@type":"Service"') && rt.includes('"price":"29.99"'), 'Roots page shows the surname certificate price, marked up for search engines');
 
 // ---- worker behaviour

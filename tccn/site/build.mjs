@@ -85,6 +85,7 @@ const GROUPS = [
 ].map(([id, name, pg, list]) => ({ id, name, page: pg, list }));
 
 const JDIR = path.join(ROOT, 'content', 'journal');
+const unesc = t => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 const posts = fs.readdirSync(JDIR).filter(f => f.endsWith('.md')).map(f => {
   const raw = fs.readFileSync(path.join(JDIR, f), 'utf8');
   const [, front, text] = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
@@ -92,7 +93,9 @@ const posts = fs.readdirSync(JDIR).filter(f => f.endsWith('.md')).map(f => {
   const { html, toc } = md(text);
   if (!IMG[meta.cover]) throw new Error(`${f}: unknown cover ${meta.cover}`);
   const words = text.split(/\s+/).length;
-  return { ...meta, slug: f.replace(/\.md$/, ''), html, toc, mins: Math.max(1, Math.round(words / 220)), dateText: new Date(meta.date + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) };
+  // "faq: yes" posts: each question heading (ending in ?) and the text under it become FAQ data for Google
+  const faq = meta.faq === 'yes' ? [...html.matchAll(/<h2[^>]*>([^<]*\?)<\/h2>([\s\S]*?)(?=<h2|$)/g)].map(([, q, a]) => ({ q: unesc(q), a: unesc(a.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim() })) : [];
+  return { ...meta, faq, slug: f.replace(/\.md$/, ''), html, toc, mins: Math.max(1, Math.round(words / 220)), dateText: new Date(meta.date + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) };
 }).sort((a, b) => b.date.localeCompare(a.date));
 
 // ---- pages
@@ -127,7 +130,7 @@ for (const p of pages) {
 
 // ---- notes for the website AI helper on both sites (the Magpye Map's /api/chat reads this file from the live site
 // and answers only from it). Journal posts and the 404 page are left out; everything else is in.
-fs.writeFileSync(path.join(DIST, 'chat-kb.json'), JSON.stringify(buildKb(fromDir(DIST), SITE, pages.map(p => p.path).filter(u => u !== '/404' && !u.startsWith('/journal/')))));
+fs.writeFileSync(path.join(DIST, 'chat-kb.json'), JSON.stringify(buildKb(fromDir(DIST), SITE, pages.map(p => p.path).filter(u => u !== '/404' && (!u.startsWith('/journal/') || u.endsWith('-questions-answered'))))));
 
 // ---- feeds, sitemap, robots, manifest, headers, redirects
 const today = new Date().toISOString().slice(0, 10);

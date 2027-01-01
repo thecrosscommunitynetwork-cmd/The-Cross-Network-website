@@ -269,6 +269,7 @@ export function md(src) {
   const inline = s => esc(s)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/\[([^\]]+)\]\(((?:https:\/\/|\/)[^)\s]+)\)/g, (m, t, u) => `<a href="${u}"${u.startsWith('/') ? '' : ' rel="noopener"'}>${t}</a>`)
     .replace(/(^|[\s(])(info@thecrossnetwork\.com)/g, '$1<a href="mailto:$2">$2</a>')
     .replace(/\b(contact page)\b/g, '<a href="/contact">$1</a>')
     .replace(/\b(Drone &amp; Aerial Services page)\b/g, '<a href="/drone-services">$1</a>');

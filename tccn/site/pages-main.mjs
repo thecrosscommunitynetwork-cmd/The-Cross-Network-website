@@ -212,7 +212,7 @@ export function journalPost(p, others) {
 <section class="sec alt"><div class="wrap"><h2>More from the journal</h2><div class="posts">${others.map(postCard).join('')}</div></div></section>${/heritage|family-history|haigh|magpye/.test(p.slug) ? mapBand() : ''}${ctaBand()}`;
   return {
     path: `/journal/${p.slug}`, title: p.title, desc: p.excerpt, image: p.cover, type: 'article', body,
-    ld: [crumbs([['/journal', 'Journal'], [`/journal/${p.slug}`, p.title]]), { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.excerpt, datePublished: p.date, image: `${SITE}/img/${p.cover}.webp`, author: { '@type': 'Organization', name: ORG }, publisher: { '@id': SITE + '/#org' }, mainEntityOfPage: `${SITE}/journal/${p.slug}` }],
+    ld: [...(p.faq && p.faq.length ? [faqLd(p.faq)] : []), crumbs([['/journal', 'Journal'], [`/journal/${p.slug}`, p.title]]), { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.excerpt, datePublished: p.date, image: `${SITE}/img/${p.cover}.webp`, author: { '@type': 'Organization', name: ORG }, publisher: { '@id': SITE + '/#org' }, mainEntityOfPage: `${SITE}/journal/${p.slug}` }],
   };
 }
 

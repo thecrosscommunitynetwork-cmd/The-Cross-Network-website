@@ -59,7 +59,11 @@ Steve asked for "ChatGPT & Claude's 30 top questions" about our work. ChatGPT an
 | 29 | Where can I find old photos and the history of my street? | webhistorian.co.uk, ghostviewer.co.uk | part (share an old photo; archives) |
 | 30 | What free days out are there near Wigan? | famdays.co.uk, manchestertourism.org | part |
 
-## Next steps (not done yet)
+## Done (1 Jan 2027)
+
+All 30 are answered in 5 Journal posts on thecrossnetwork.co.uk/journal (the "...-questions-answered" posts), with sources under each answer, question data for Google, and the website AI helper reading them. Prices only come from what's already on our site (websites, drone roof checks, Roots); logos, business cards, flyers and videos say "fixed quote before we start", as our pages do.
+
+## Next steps (old list, kept for reference)
 
 - Questions marked **no** or **part** can become FAQ answers on the right pages. The chat helper would then answer them too, because it reads our pages.
 - Some answers need facts only Steve has: prices (9, 16, 17, 19), who owns filmed footage (20), what happens in bad weather (12), and permissions for listed buildings (11). The rest (3, 4, 14, 23, 28) can be written from checked public sources, with credit.
