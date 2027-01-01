@@ -1,5 +1,5 @@
 {
-  "0": "ytChannels",
+  "0": "socStep",
   "1": "web.mjs",
   "2": "web-api.js",
   "3": "web-api.test.mjs",
@@ -13,7 +13,6 @@
   "11": "build.mjs",
   "12": "Working with Steve (owner, The Cross Community Network CIC)",
   "13": "fromSkiddle",
-  "14": "putDoc",
   "15": "Daily discoveries (Steve, 23 Dec 2026)",
   "16": "chat.js",
   "17": "tccn/site/build.mjs",
@@ -35,11 +34,9 @@
   "33": "allowed",
   "34": "tccn/site/check.mjs",
   "35": "30 questions people ask about what we do (1 Jan 2027)",
-  "36": "logErr",
-  "37": "socStep",
+  "36": "owners",
   "38": "anHit",
   "39": "sidequest/site/check.mjs",
-  "40": "archiveArticles",
   "41": "deals.mjs",
   "42": "owners",
   "43": "Board review: TCCN and The Magpye Map (1 Jan 2027)",
@@ -52,13 +49,8 @@
   "50": "idea.md",
   "51": "printing-logos-and-video-questions-answered.md",
   "52": "websites-and-google-questions-answered.md",
-  "53": "readDoc",
-  "54": "newsPost",
-  "55": "socialSweep",
+  "54": "logErr",
   "56": "wigan-heritage-and-days-out-questions-answered.md",
-  "57": "socYtGo",
-  "58": "geocode",
   "59": "drone-roof-check-questions-answered.md",
-  "61": "cic-and-surname-questions-answered.md",
-  "62": "widgetToday"
+  "61": "cic-and-surname-questions-answered.md"
 }

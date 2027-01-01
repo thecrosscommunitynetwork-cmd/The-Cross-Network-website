@@ -9,7 +9,7 @@ import { openLocal } from '../server/d1-local.mjs';
 import worker from '../site/_worker.js';
 
 const require = createRequire(import.meta.url);
-const { chromium } = require('playwright');
+const { chromium, devices } = require('playwright');
 const env = { DB: openLocal(':memory:', ['./schema-web.sql']), RESEND_API_KEY: 'test', OWNER_EMAILS: 'boss@example.org' };
 const mail = [];
 const realFetch = globalThis.fetch;
@@ -1000,6 +1000,32 @@ try {
     log('chat-notice-folds-and-talk-panel-shrinks', fold.open === false && fold.noteH < 44 && fold.micH <= 64 && fold.logH > 120 && fold.still, JSON.stringify(fold));
     log('chat-talk-mode-listens-and-reads-aloud', talkBtn && panel && !typing && asked.includes('Is the map free?') && said.includes('Yes, the map is free for everyone.') && terr.length === 0,
       JSON.stringify([talkBtn, panel, typing, asked.slice(0, 80), said, terr.slice(0, 2)]));
+    delete env.AI; await ctx.close(); }
+  // iPhone Safari can get stuck "listening" and never say it has stopped (Steve, 1 Jan 2027: the X and the other buttons stopped working).
+  // A pretend microphone that never finishes: Type, a tile, the X and a second tap on the microphone must all still work.
+  { const ctx = await b.newContext({ ...devices['iPhone 13'] }), serr = [];
+    await ctx.addInitScript(() => {
+      window.__recs = 0;
+      window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { window.__recs++; } stop() {} abort() {} };
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { speak(u) { setTimeout(() => u.onend && u.onend(), 20); }, cancel() {}, getVoices() { return []; } } });
+    });
+    const t = await noAsk(await ctx.newPage()); t.on('pageerror', e => serr.push(e.message));
+    env.AI = { run: async () => ({ response: 'Here are some places to explore.' }) };
+    await t.goto(BASE + '/faq/'); await t.waitForTimeout(600); await t.evaluate(() => sessionStorage.clear()); await t.reload(); await t.waitForTimeout(600);
+    const L = () => t.evaluate(() => document.querySelector('.aichat').classList.contains('listening'));
+    await t.click('.aichat-fab'); await t.waitForTimeout(300);
+    await t.click('.aichat-mode[data-mode=talk]'); await t.waitForTimeout(150);
+    await t.click('.aichat-bigmic'); await t.waitForTimeout(150); const l1 = await L();
+    await t.click('.aichat-mode[data-mode=chat]'); await t.waitForTimeout(150); const typeOk = !(await L()) && await t.isVisible('.aichat-in');
+    await t.click('.aichat-mode[data-mode=talk]'); await t.waitForTimeout(150); await t.click('.aichat-bigmic'); await t.waitForTimeout(150); const l2 = await L();
+    await t.click('.aichat-tile'); await t.waitForSelector('.aichat-a:not(.aichat-wait)', { timeout: 8000 }).catch(() => {}); await t.waitForTimeout(200);
+    const tileOk = !(await L()) && (await t.textContent('.aichat-log')).includes('Here are some places');
+    await t.click('.aichat-bigmic'); await t.waitForTimeout(150); const l3 = await L();
+    await t.click('.aichat-x'); await t.waitForTimeout(200); const xOk = !(await t.isVisible('.aichat-box')) && !(await L());
+    await t.click('.aichat-fab'); await t.waitForTimeout(200); const back = await t.textContent('.aichat-talk-txt');
+    await t.click('.aichat-bigmic'); await t.waitForTimeout(150); await t.click('.aichat-bigmic'); await t.waitForTimeout(2900); const stopOk = !(await L());
+    log('chat-stuck-listening-still-lets-you-leave', l1 && typeOk && l2 && tileOk && l3 && xOk && /Tap the microphone/.test(back) && stopOk && serr.length === 0,
+      JSON.stringify({ l1, typeOk, l2, tileOk, l3, xOk, back, stopOk, serr: serr.slice(0, 2) }));
     delete env.AI; await ctx.close(); }
   log('no-js-errors', errs.length === 0, JSON.stringify(errs.slice(0, 5)));
 } finally {

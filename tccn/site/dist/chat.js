@@ -157,6 +157,7 @@
   async function ask(q) {
     q = String(q || '').trim().slice(0, MAX);
     if (!q || busy) return;
+    if (listening) dropRec(); // a tile or the Send button while listening: stop listening first
     tuck(); busy = true; send.disabled = true; input.value = ''; hush();
     msgs.push({ r: 'u', t: q }); draw();
     const wait = el('div', 'aichat-m aichat-a aichat-wait'); wait.setAttribute('role', 'status'); wait.append(el('span', 'aichat-sr', 'The AI helper is thinking'), el('i'), el('i'), el('i'));
@@ -177,19 +178,33 @@
   input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(input.value); } });
 
   // ---- listening: the browser's own speech service turns speech into text; we only ever get the text
-  let rec = null, listening = false;
+  // iPhone Safari can get stuck "listening" and never say it has finished, so every way out (close, Type, a tile,
+  // a call back, tapping the microphone again) resets the chat straight away, and a timer ends a take that hangs (Steve, 1 Jan 2027: fix v2).
+  const IDLE = 'Tap the microphone and ask your question.', LISTEN_MAX = 15000, QUIET_MS = 3000, STOP_WAIT = 2500;
+  let rec = null, listening = false, recTimer = 0;
   const setListening = v => { listening = v; root.classList.toggle('listening', v); bigMic.setAttribute('aria-label', v ? 'Stop listening' : 'Tap and speak'); if (micSmall) micSmall.setAttribute('aria-label', v ? 'Stop listening' : 'Speak your question'); };
+  function dropRec(msg) {
+    clearTimeout(recTimer); const r = rec; rec = null;
+    if (r) { r.onresult = r.onerror = r.onend = null; try { r.abort(); } catch {} }
+    setListening(false); heard.textContent = ''; if (msg) talkSay.textContent = msg;
+  }
   function listen(toInput) {
     if (!SR || busy) return;
-    if (listening && rec) { rec.stop(); return; }
-    hush();
-    rec = new SR(); rec.lang = 'en-GB'; rec.interimResults = true; rec.maxAlternatives = 1; rec.continuous = false;
-    let final = '';
-    rec.onresult = e => { let t = ''; final = ''; for (const r of e.results) { t += r[0].transcript; if (r.isFinal) final += r[0].transcript; } if (toInput) input.value = t; else heard.textContent = '“' + t.trim() + '”'; };
-    rec.onerror = e => { final = ''; talkSay.textContent = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Your microphone is blocked. Allow it in your browser settings, or type instead.'
+    if (listening && rec) { const r = rec; try { r.stop(); } catch {} clearTimeout(recTimer); recTimer = setTimeout(() => { if (rec === r) r.onend ? r.onend() : dropRec(IDLE); }, STOP_WAIT); return; }
+    hush(); dropRec();
+    const r = rec = new SR(); r.lang = 'en-GB'; r.interimResults = true; r.maxAlternatives = 1; r.continuous = false;
+    let final = '', said = '';
+    const watch = ms => { clearTimeout(recTimer); recTimer = setTimeout(() => { if (rec === r) r.onend(); }, ms); };
+    r.onresult = e => { let t = ''; final = ''; for (const x of e.results) { t += x[0].transcript; if (x.isFinal) final += x[0].transcript; } said = t; if (toInput) input.value = t; else heard.textContent = '“' + t.trim() + '”'; watch(QUIET_MS); };
+    r.onerror = e => { final = said = ''; talkSay.textContent = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Your microphone is blocked. Allow it in your browser settings, or type instead.'
       : e.error === 'no-speech' ? 'I didn’t hear anything. Tap the microphone and try again.' : 'Sorry, I didn’t catch that. Try again, or type instead.'; };
-    rec.onend = () => { setListening(false); const q = final.trim(); if (!q) return; if (toInput) { input.value = q; input.focus(); } else { heard.textContent = ''; ask(q); } };
-    try { rec.start(); setListening(true); talkSay.textContent = 'Listening… ask your question.'; heard.textContent = ''; } catch { setListening(false); }
+    r.onend = () => {
+      if (rec !== r) return;
+      const q = (final || said).trim(), heardNothing = !q && listening;
+      dropRec(heardNothing && talkSay.textContent.startsWith('Listening') ? 'I didn’t hear anything. Tap the microphone and try again.' : '');
+      if (!q) return; if (toInput) { input.value = q; input.focus(); } else ask(q);
+    };
+    try { r.start(); setListening(true); talkSay.textContent = 'Listening… ask your question.'; heard.textContent = ''; watch(LISTEN_MAX); } catch { dropRec(); }
   }
   bigMic.addEventListener('click', () => listen(false));
   if (micSmall) micSmall.addEventListener('click', () => listen(true));
@@ -198,7 +213,7 @@
     for (const b of [mChat, mTalk]) b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false');
     form.hidden = mode === 'talk' || !cb.hidden; talk.hidden = mode !== 'talk' || !cb.hidden;
     more.hidden = msgs.length === 0 || !cb.hidden || mode === 'talk';
-    if (mode !== 'talk' && listening && rec) rec.stop();
+    if (mode !== 'talk' && listening) dropRec(IDLE);
     (mode === 'talk' ? bigMic : input).focus();
   }
   mChat.addEventListener('click', () => { tuck(); setMode('chat'); }); mTalk.addEventListener('click', () => { tuck(); setMode('talk'); });
@@ -239,11 +254,11 @@
     return f;
   }
   function showChat() { cb.hidden = true; note.hidden = false; cbBtn.hidden = false; modes.hidden = !SR; draw(); setMode(mode); }
-  function openCallBack() { open(); if (listening && rec) rec.stop(); hush(); [note, log, welcome, more, form, talk, cbBtn, modes].forEach(x => (x.hidden = true)); cb.hidden = false; const last = [...msgs].reverse().find(m => m.r === 'u'); cb.prefill(last ? last.t : ''); cb.querySelector('input').focus(); }
+  function openCallBack() { open(); dropRec(IDLE); hush(); [note, log, welcome, more, form, talk, cbBtn, modes].forEach(x => (x.hidden = true)); cb.hidden = false; const last = [...msgs].reverse().find(m => m.r === 'u'); cb.prefill(last ? last.t : ''); cb.querySelector('input').focus(); }
   cbBtn.addEventListener('click', openCallBack);
 
   function open() { if (!box.hidden) return; box.hidden = false; root.classList.add('on'); fab.setAttribute('aria-expanded', 'true'); if (teaseTimer) { clearInterval(teaseTimer); clearTimeout(teaseTimer); } fab.classList.add('aichat-quiet'); draw(); if (cb.hidden) setMode(mode); }
-  function shut() { box.hidden = true; root.classList.remove('on'); fab.setAttribute('aria-expanded', 'false'); if (listening && rec) rec.stop(); hush(); if (FAB) fab.focus(); }
+  function shut() { box.hidden = true; root.classList.remove('on'); fab.setAttribute('aria-expanded', 'false'); dropRec(listening ? IDLE : ''); hush(); if (FAB) fab.focus(); }
   fab.addEventListener('click', () => (box.hidden ? open() : shut()));
   close.addEventListener('click', shut);
   box.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });

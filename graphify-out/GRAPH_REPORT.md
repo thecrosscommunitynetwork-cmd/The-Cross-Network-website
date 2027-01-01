@@ -1,22 +1,22 @@
 # Graph Report - The-Cross-Network-website  (2027-01-01)
 
 ## Corpus Check
-- 324 files · ~529,220 words
+- 324 files · ~529,910 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 66 file(s) not represented in the graph (top: (none) 22, .done 10, .gz 10)
 
 ## Summary
-- 945 nodes · 2070 edges · 63 communities (59 shown, 4 thin omitted)
+- 947 nodes · 2077 edges · 55 communities (52 shown, 3 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 31 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4bd131c9`
+- Built from commit: `b83eae6a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- ytChannels
+- socStep
 - web.mjs
 - web-api.js
 - web-api.test.mjs
@@ -30,7 +30,6 @@
 - build.mjs
 - Working with Steve (owner, The Cross Community Network CIC)
 - fromSkiddle
-- putDoc
 - Daily discoveries (Steve, 23 Dec 2026)
 - chat.js
 - tccn/site/build.mjs
@@ -51,11 +50,9 @@
 - allowed
 - tccn/site/check.mjs
 - 30 questions people ask about what we do (1 Jan 2027)
-- logErr
-- socStep
+- owners
 - anHit
 - sidequest/site/check.mjs
-- archiveArticles
 - deals.mjs
 - owners
 - Board review: TCCN and The Magpye Map (1 Jan 2027)
@@ -67,23 +64,18 @@
 - idea.md
 - printing-logos-and-video-questions-answered.md
 - websites-and-google-questions-answered.md
-- readDoc
-- newsPost
-- socialSweep
+- logErr
 - wigan-heritage-and-days-out-questions-answered.md
-- socYtGo
-- geocode
 - drone-roof-check-questions-answered.md
 - cic-and-surname-questions-answered.md
-- widgetToday
 - Project notes: PROJECTS.md
 
 ## God Nodes (most connected - your core abstractions)
 1. `route()` - 90 edges
 2. `json()` - 67 edges
 3. `readDoc()` - 54 edges
-4. `putDoc()` - 52 edges
-5. `fail()` - 52 edges
+4. `fail()` - 52 edges
+5. `putDoc()` - 52 edges
 6. `limit()` - 45 edges
 7. `sha()` - 37 edges
 8. `rand()` - 27 edges
@@ -91,9 +83,9 @@
 10. `btn()` - 19 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `sidequest/docs/AI-SUBMISSIONS.md` --references--> `aiLog()`  [INFERRED]
-  docs/egm/2026-12-31-magpye-drift-report.md → sidequest/server/web-api.js
 - `Summary` --references--> `aiDecide()`  [INFERRED]
+  docs/egm/2026-12-31-magpye-drift-report.md → sidequest/server/web-api.js
+- `sidequest/docs/AI-SUBMISSIONS.md` --references--> `aiLog()`  [INFERRED]
   docs/egm/2026-12-31-magpye-drift-report.md → sidequest/server/web-api.js
 - `tccn/README.md` --references--> `limit()`  [INFERRED]
   docs/egm/2026-12-31-tccn-drift-report.md → sidequest/server/web-api.js
@@ -105,27 +97,27 @@
 ## Import Cycles
 - None detected.
 
-## Communities (63 total, 4 thin omitted)
+## Communities (55 total, 3 thin omitted)
 
-### Community 0 - "ytChannels"
-Cohesion: 0.23
-Nodes (11): cxAccounts(), cxApi(), cxProxy(), cxProxyFull(), cxVideoFile(), liLittle(), liVideoPost(), md5Hex() (+3 more)
+### Community 0 - "socStep"
+Cohesion: 0.13
+Nodes (27): camel(), capTags(), composio(), cxAccounts(), cxApi(), cxProxy(), cxProxyFull(), cxVideoFile() (+19 more)
 
 ### Community 1 - "web.mjs"
 Cohesion: 0.10
-Nodes (7): { chromium }, env, errs, mail, R, require, srv
+Nodes (7): { chromium, devices }, env, errs, mail, R, require, srv
 
 ### Community 2 - "web-api.js"
-Cohesion: 0.03
-Nodes (72): AI_CATS, AI_TYPES, AN_KEEP_DAYS, AN_KINDS, AN_SITES, ARC_OPEN, AUTO_KINDS, CAP_TAGS (+64 more)
+Cohesion: 0.02
+Nodes (87): AI_CATS, AI_TYPES, aiParas(), aiPasses(), AN_KEEP_DAYS, AN_KINDS, AN_SITES, ARC_OPEN (+79 more)
 
 ### Community 3 - "web-api.test.mjs"
-Cohesion: 0.07
-Nodes (26): AI_PEND, CHAT_LIMITS, CHAT_MODEL, CHAT_OFF, chatPick(), chatWords(), extendPaid(), handleApi() (+18 more)
+Cohesion: 0.06
+Nodes (32): sidequest/docs/PDF-IMPORT.md, AI_PEND, CHAT_LIMITS, CHAT_MODEL, CHAT_OFF, extendPaid(), handleApi(), hashtags() (+24 more)
 
 ### Community 4 - "route"
-Cohesion: 0.12
-Nodes (43): archivePins(), authStart(), digestNow(), discApprove(), discList(), discOne(), discReview(), fail() (+35 more)
+Cohesion: 0.07
+Nodes (121): addFreeDays(), addReceipt(), aiAccess(), aiAccessAdmin(), aiCodeFor(), aiDecide(), aiLog(), aiNum() (+113 more)
 
 ### Community 5 - "insightsSweep"
 Cohesion: 0.19
@@ -136,8 +128,8 @@ Cohesion: 0.07
 Nodes (29): about(), addHave(), AN(), api(), area(), args, byArea, byKind (+21 more)
 
 ### Community 7 - "The Magpye Map: design drift report (31 Dec 2026)"
-Cohesion: 0.25
-Nodes (7): sidequest/docs/AI-SUBMISSIONS.md, sidequest/docs/PDF-IMPORT.md, sidequest/marketing/find-places/README.md, sidequest/marketing/omg-daily/README.md, Summary, The Magpye Map: design drift report (31 Dec 2026), stripJpegMeta()
+Cohesion: 0.33
+Nodes (5): sidequest/docs/AI-SUBMISSIONS.md, sidequest/marketing/find-places/README.md, sidequest/marketing/omg-daily/README.md, Summary, The Magpye Map: design drift report (31 Dec 2026)
 
 ### Community 8 - "chatNet"
 Cohesion: 0.33
@@ -148,8 +140,8 @@ Cohesion: 0.13
 Nodes (18): api(), byBatch, COMMON, DATE, DRY, embed, have, HERE (+10 more)
 
 ### Community 10 - "socialBack"
-Cohesion: 0.26
-Nodes (12): facebookPerson(), fbJob(), googlePerson(), hexOf(), oaBack(), oaGo(), oaKeys(), sameStr() (+4 more)
+Cohesion: 0.43
+Nodes (8): facebookPerson(), googlePerson(), oaBack(), oaGo(), oaKeys(), socialBack(), socialOn(), socialStart()
 
 ### Community 11 - "build.mjs"
 Cohesion: 0.04
@@ -160,20 +152,16 @@ Cohesion: 0.25
 Nodes (7): Before every task, graphify, Hard rules, How much to do without asking, How to talk, The sites, Working with Steve (owner, The Cross Community Network CIC)
 
 ### Community 13 - "fromSkiddle"
-Cohesion: 0.60
-Nodes (5): clean(), fromSkiddle(), fromTicketmaster(), httpsOnly(), isoDay()
-
-### Community 14 - "putDoc"
-Cohesion: 0.15
-Nodes (41): authLink(), authVerify(), b64u(), checkCode(), cleanName(), contactMail(), declKey(), emailGate() (+33 more)
+Cohesion: 0.36
+Nodes (8): clean(), fromSkiddle(), fromTicketmaster(), getJson(), httpsOnly(), inUK(), isoDay(), listEvents()
 
 ### Community 15 - "Daily discoveries (Steve, 23 Dec 2026)"
 Cohesion: 0.29
 Nodes (6): Daily discoveries (Steve, 23 Dec 2026), How it runs, Old villages (Steve, 28 Dec 2026), Rules the importer keeps, Underground places (Steve, 30 Dec 2026), WW1 & WW2 defences (Steve, 30 Dec 2026)
 
 ### Community 16 - "chat.js"
-Cohesion: 0.36
-Nodes (12): ask(), bubble(), buildCallBack(), draw(), hush(), listen(), open(), openCallBack() (+4 more)
+Cohesion: 0.37
+Nodes (13): ask(), bubble(), buildCallBack(), draw(), dropRec(), hush(), listen(), open() (+5 more)
 
 ### Community 17 - "tccn/site/build.mjs"
 Cohesion: 0.05
@@ -247,13 +235,9 @@ Nodes (15): errs, HERE, hits, ideas, nav, pages, q, require (+7 more)
 Cohesion: 0.22
 Nodes (8): 30 questions people ask about what we do (1 Jan 2027), Done (1 Jan 2027), Drone and aerial (TCCN), Heritage and days out (The Magpye Map), Next steps (old list, kept for reference), Print, logos and video (TCCN), Roots and the CIC (TCCN), Websites and Google (TCCN)
 
-### Community 36 - "logErr"
-Cohesion: 0.10
-Nodes (23): addrText(), countVisit(), getJson(), inUK(), listEvents(), logErr(), mailTo(), money() (+15 more)
-
-### Community 37 - "socStep"
-Cohesion: 0.33
-Nodes (10): camel(), capTags(), composio(), liText(), socFb(), socId(), socIg(), socLi() (+2 more)
+### Community 36 - "owners"
+Cohesion: 0.15
+Nodes (13): addrText(), isFrozen(), lastOnline(), mailTo(), money(), owners(), payJob(), remindOff() (+5 more)
 
 ### Community 38 - "anHit"
 Cohesion: 0.50
@@ -263,17 +247,13 @@ Nodes (4): anClean(), anCount(), anHit(), anPrivate()
 Cohesion: 0.12
 Nodes (13): { chromium }, DIST, dupUrls, hdrs, links, log(), outside, PIXEL (+5 more)
 
-### Community 40 - "archiveArticles"
-Cohesion: 0.33
-Nodes (6): archiveArticles(), archiveOpen(), archivePreview(), camsList(), cleanStory(), isPaidMember()
-
 ### Community 41 - "deals.mjs"
 Cohesion: 0.17
 Nodes (8): api(), [cmd, file], db, deals, q(), SERVICES, SOURCES, STAGES
 
 ### Community 42 - "owners"
-Cohesion: 0.25
-Nodes (8): ageFrom(), getFile(), hiddenAccess(), inR2(), isAdult(), ownVideo(), r2File(), whoAmI()
+Cohesion: 0.17
+Nodes (12): ageFrom(), archiveArticles(), archiveOpen(), archivePreview(), cleanStory(), getFile(), hiddenAccess(), inR2() (+4 more)
 
 ### Community 43 - "Board review: TCCN and The Magpye Map (1 Jan 2027)"
 Cohesion: 0.29
@@ -307,29 +287,13 @@ Nodes (9): Can you design my flyer, and what does it cost?, Do I own the videos 
 Cohesion: 0.22
 Nodes (8): Do I need a website, or is a Facebook or Instagram page enough?, Do I need a website, or is a Google Business Profile enough?, How long does local SEO take to work?, How many pages does a small business website need?, How much does a website cost for a small UK business?, What must a UK business website show by law?, Why is my business not showing on Google?, Will a website get me more customers?
 
-### Community 53 - "readDoc"
-Cohesion: 0.12
-Nodes (34): addFreeDays(), addReceipt(), aiAccess(), aiAccessAdmin(), aiCodeFor(), aiDecide(), aiLog(), aiNum() (+26 more)
-
-### Community 54 - "newsPost"
-Cohesion: 0.18
-Nodes (15): chat(), chatKb(), chatSystem(), isTrusted(), newId(), newsCleanup(), newsComment(), newsPost() (+7 more)
-
-### Community 55 - "socialSweep"
-Cohesion: 0.40
-Nodes (5): SOC_PLATS(), socCheck(), socialSweep(), socNextFree(), socRetry()
+### Community 54 - "logErr"
+Cohesion: 0.13
+Nodes (15): chat(), chatKb(), chatPick(), chatSystem(), chatWords(), countVisit(), feed(), logErr() (+7 more)
 
 ### Community 56 - "wigan-heritage-and-days-out-questions-answered.md"
 Cohesion: 0.29
 Nodes (6): Did Wigan really have a pier, and is it worth visiting?, Is Haigh Woodland Park free?, What are the most haunted places to visit in the North West?, What free days out are there near Wigan?, Where can I find old photos and the history of my street?, Why are Wigan people called "pie eaters"?
-
-### Community 57 - "socYtGo"
-Cohesion: 0.50
-Nodes (5): socYt(), socYtGo(), ytQuota(), ytTagLen(), ytTags()
-
-### Community 58 - "geocode"
-Cohesion: 0.67
-Nodes (3): geoFetch(), geoLookup(), geoNum()
 
 ### Community 59 - "drone-roof-check-questions-answered.md"
 Cohesion: 0.40
@@ -344,22 +308,22 @@ Cohesion: 0.20
 Nodes (9): In progress, Linda, AI presenter for TCCN (ON HOLD, Steve will come back to it), Magpye Map in VR (in progress, NOT live: Steve wants it fully built first), Next ideas (not started), Projects: what's built, what's waiting on you, what's next, Recently finished, Recently finished (VCFSE), Waiting on others (+1 more)
 
 ## Knowledge Gaps
-- **4 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `md5Hex()` connect `ytChannels` to `web-api.js`?**
+- **Why does `md5Hex()` connect `socStep` to `tccn/site/build.mjs`, `web-api.js`?**
   _High betweenness centrality (0.034) - this node is a cross-community bridge._
+- **Should `socStep` be split into smaller, more focused modules?**
+  _Cohesion score 0.13105413105413105 - nodes in this community are weakly interconnected._
+- **Why does `log()` connect `sidequest/site/check.mjs` to `chat.js`?**
+  _High betweenness centrality (0.024) - this node is a cross-community bridge._
 - **Should `web.mjs` be split into smaller, more focused modules?**
   _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
-- **Why does `log()` connect `sidequest/site/check.mjs` to `chat.js`?**
+- **Why does `openCallBack()` connect `chat.js` to `sidequest/site/check.mjs`?**
   _High betweenness centrality (0.023) - this node is a cross-community bridge._
 - **Should `web-api.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.02702702702702703 - nodes in this community are weakly interconnected._
-- **Why does `openCallBack()` connect `chat.js` to `sidequest/site/check.mjs`?**
-  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+  _Cohesion score 0.023748723186925433 - nodes in this community are weakly interconnected._
 - **Should `web-api.test.mjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.06507936507936508 - nodes in this community are weakly interconnected._
-- **Should `route` be split into smaller, more focused modules?**
-  _Cohesion score 0.12403100775193798 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05807200929152149 - nodes in this community are weakly interconnected._

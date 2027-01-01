@@ -183,7 +183,8 @@
     document.addEventListener('click', e => {
       if (bypass || e.defaultPrevented || e.button !== 0) return;
       const el = e.target.closest('a[href], button, [role=button], .g-it');
-      if (!el || jd.contains(el) || el.matches(ENQUIRE) || el.closest('.menu-b, summary, .skip') || el.hasAttribute('aria-expanded') || !shouldAsk()) return;
+      // the AI chat box is left alone too: catching a tap there left the chat stuck under the join box (Steve, 1 Jan 2027)
+      if (!el || jd.contains(el) || el.matches(ENQUIRE) || el.closest('.menu-b, summary, .skip, .aichat') || el.hasAttribute('aria-expanded') || !shouldAsk()) return;
       e.preventDefault(); e.stopPropagation();
       asked(true);
       pending = el.matches('a[href]') ? { href: el.href, newTab: el.target === '_blank' || e.ctrlKey || e.metaKey } : { el };
