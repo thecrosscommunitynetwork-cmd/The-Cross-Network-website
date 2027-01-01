@@ -3564,9 +3564,9 @@
     "semantic_hash": ""
   },
   "PROJECTS.md": {
-    "mtime": 1798727447.2161238,
-    "seen": 1798727450.6971388,
-    "ast_hash": "899d5dda7ee8e1108e8b788872fbd25d",
+    "mtime": 1798766346.4159358,
+    "seen": 1798768050.3590598,
+    "ast_hash": "b93998bb7f788c3d16046f035ea8d04a",
     "semantic_hash": ""
   },
   "sidequest/marketing/week-2026-12-20/stories/media.json": {
@@ -5616,9 +5616,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/last-reviewed.txt": {
-    "mtime": 1798764417.2879035,
-    "seen": 1798764418.6401181,
-    "ast_hash": "5c28805437ac96e1310438176a16cafe",
+    "mtime": 1798768048.331331,
+    "seen": 1798768050.359583,
+    "ast_hash": "546cb8b716cff352eeb82878b8d6d573",
     "semantic_hash": ""
   },
   "sidequest/marketing/move-to-r2.mjs": {
@@ -6573,12 +6573,6 @@
     "mtime": 1798762094.2613883,
     "seen": 1798763893.987788,
     "ast_hash": "04e94b5ad9e17a43690293a15242eadd",
-    "semantic_hash": ""
-  },
-  "sidequest/marketing/new-year-2027/cover.jpg": {
-    "mtime": 1798763839.0640738,
-    "seen": 1798763893.9928381,
-    "ast_hash": "ff80c2ae84278a6de25a30550e3e9a9c",
     "semantic_hash": ""
   },
   "sidequest/docs/security/2027-01-01-diff.md": {
