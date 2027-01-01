@@ -1674,9 +1674,9 @@
     "semantic_hash": ""
   },
   "tccn/site/style.css": {
-    "mtime": 1798804273.0765715,
-    "seen": 1798806553.6142926,
-    "ast_hash": "16171b69e94df399a82e312cda731f4b",
+    "mtime": 1798841533.3703985,
+    "seen": 1798841648.6582642,
+    "ast_hash": "3b4ba035f9bc694b41ba42a2fad005ba",
     "semantic_hash": ""
   },
   "tccn/README.md": {
@@ -5616,9 +5616,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/last-reviewed.txt": {
-    "mtime": 1798815224.9945984,
-    "seen": 1798815226.5428278,
-    "ast_hash": "003c2bdbafcc9d898ea069d6a1b82585",
+    "mtime": 1798818450.7977657,
+    "seen": 1798818453.5323071,
+    "ast_hash": "b96058fda4a7ce85ddfb04ac1c91e7e8",
     "semantic_hash": ""
   },
   "sidequest/marketing/move-to-r2.mjs": {
@@ -6576,9 +6576,9 @@
     "semantic_hash": ""
   },
   "sidequest/docs/security/2027-01-01-diff.md": {
-    "mtime": 1798815224.9905984,
-    "seen": 1798815226.5428243,
-    "ast_hash": "407f52c53f96a2f80372724e27eda5c6",
+    "mtime": 1798818450.7937658,
+    "seen": 1798818453.5322986,
+    "ast_hash": "140f2f5c0e9ba72e6a23da91aa37e888",
     "semantic_hash": ""
   },
   "sidequest/marketing/omg-daily/2027-01-03/picks.json": {
