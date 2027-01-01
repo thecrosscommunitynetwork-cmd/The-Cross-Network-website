@@ -891,6 +891,64 @@ try {
     log('gps-ask-and-pin', !!card && hasAllow && /drop your pin/i.test(placing) && /your pin/.test(st) && !/Tap it to collect/.test(st) && !again, JSON.stringify([!!card, hasAllow, placing, st, again]));
     await g.close();
   }
+  // the website AI helper (1 Jan 2027): floating chat box on the plain pages, a More tile in the map, call back = enquiry
+  { const c = await noAsk(await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage()), cerr = []; c.on('pageerror', e => cerr.push(e.message));
+    env.AI = { run: async (model, opt) => ({ response: /free/i.test(opt.messages.at(-1).content) && /Is the Magpye Map free\?/.test(opt.messages[0].content) ? 'Yes, the map is free for everyone.' : 'I don’t know.' }) };
+    await c.goto(BASE + '/faq/'); await c.waitForTimeout(600);
+    const fab = await c.isVisible('.aichat-fab');
+    await c.click('.aichat-fab'); await c.waitForTimeout(300);
+    const note = await c.textContent('.aichat-note'), badge = await c.textContent('.aichat-badge');
+    const tiles = await c.$$eval('.aichat-tile', t => t.map(x => x.textContent.trim())), hdr = (await c.context().request.get(BASE + '/faq/')).headers()['permissions-policy'] || '';
+    await c.fill('.aichat-in', 'Is the map free?'); await c.click('.aichat-send'); await c.waitForSelector('.aichat-a:not(.aichat-wait)', { timeout: 8000 }).catch(() => {});
+    const ans = await c.textContent('.aichat-log'), more = (await c.$$eval('.aichat-links a', a => a.map(x => x.href + ' ' + x.textContent))).join(' | ');
+    const wide = await c.evaluate(() => document.querySelector('.aichat-box').getBoundingClientRect().width);
+    log('chat-box-answers-from-our-pages', fab && /I’m an AI, not a person/.test(note) && badge === 'AI' && ans.includes('Yes, the map is free for everyone.') && /\/faq\/ Questions and answers/.test(more) && wide >= 380,
+      JSON.stringify([fab, note.slice(0, 40), badge, ans.slice(-80), more, wide]));
+    log('chat-shows-what-we-offer', tiles.length === 6 && tiles.includes('Ghost stories') && tiles.includes('List a business') && /microphone=\(self\)/.test(hdr), JSON.stringify([tiles, hdr]));
+    delete env.AI;
+    await c.fill('.aichat-in', 'Can I hire the map for a school trip?'); await c.click('.aichat-send'); await c.waitForTimeout(1200);
+    const off = await c.isVisible('.aichat-cb-in');
+    await c.click('.aichat-cb-in'); await c.waitForTimeout(300);
+    const pre = await c.inputValue('.aichat-cbf textarea');
+    await c.fill('.aichat-cbf input[name=first]', 'Sam'); await c.fill('.aichat-cbf input[name=email]', 'sam.chat@example.org');
+    await c.click('.aichat-cbf .aichat-send'); await c.waitForTimeout(300);
+    const needAgree = await c.textContent('.aichat-out');
+    await c.check('.aichat-cbf input[name=agree]'); await c.click('.aichat-cbf .aichat-send'); await c.waitForTimeout(1500);
+    const thanks = await c.textContent('.aichat-cbf');
+    const lead = await env.DB.prepare("SELECT data FROM docs WHERE path LIKE 'tlead/%' AND data LIKE '%sam.chat@example.org%'").first();
+    const ld = lead ? JSON.parse(lead.data) : {};
+    log('chat-call-back-becomes-enquiry', off && pre === 'Can I hire the map for a school trip?' && /agree/.test(needAgree) && /Thanks, Sam!/.test(thanks) && ld.src === 'chat-magpye' && (ld.msg || '').includes('school trip')
+      && mail.some(m => /PRIORITY/.test(m.subject) && JSON.stringify(m).includes('sam.chat@example.org')), JSON.stringify([off, pre, needAgree, thanks.slice(0, 40), ld.src]));
+    // the chat stays while moving between pages in the same tab
+    await c.goto(BASE + '/about/'); await c.waitForTimeout(500); await c.click('.aichat-fab'); await c.waitForTimeout(300);
+    log('chat-kept-between-pages', (await c.textContent('.aichat-log')).includes('school trip'));
+    // in the map app there is no floating button (the map has its own); the More page opens the same chat box
+    await c.goto(BASE + '/#more'); await c.waitForTimeout(1500);
+    const appFab = await c.$('.aichat-fab');
+    await c.click('#v-more a[data-chat-open]'); await c.waitForTimeout(400);
+    log('chat-from-map-more-page', !appFab && await c.isVisible('.aichat-box') && await c.isVisible('.aichat-in'), JSON.stringify([!!appFab]));
+    await c.keyboard.press('Escape'); await c.waitForTimeout(200);
+    log('chat-closes-and-no-errors', !(await c.isVisible('.aichat-box')) && cerr.length === 0, JSON.stringify(cerr.slice(0, 3)));
+    await c.close(); }
+  // Talk mode: a pretend microphone hears "Is the map free?", and the pretend computer voice reads the reply aloud
+  { const ctx = await b.newContext({ viewport: { width: 1280, height: 860 } }), terr = [];
+    await ctx.addInitScript(() => {
+      window.__said = [];
+      window.webkitSpeechRecognition = class { start() { setTimeout(() => { this.onresult && this.onresult({ results: [Object.assign([{ transcript: 'Is the map free?' }], { isFinal: true })] }); this.onend && this.onend(); }, 50); } stop() { this.onend && this.onend(); } };
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { speak(u) { window.__said.push(u.text); setTimeout(() => u.onend && u.onend(), 20); }, cancel() {}, getVoices() { return []; } } });
+    });
+    const t = await noAsk(await ctx.newPage()); t.on('pageerror', e => terr.push(e.message));
+    env.AI = { run: async () => ({ response: 'Yes, the map is free for everyone.' }) };
+    await t.goto(BASE + '/faq/'); await t.waitForTimeout(600); await t.evaluate(() => sessionStorage.clear()); await t.reload(); await t.waitForTimeout(600);
+    await t.click('.aichat-fab'); await t.waitForTimeout(300);
+    const talkBtn = await t.isVisible('.aichat-mode[data-mode=talk]');
+    await t.click('.aichat-mode[data-mode=talk]'); await t.waitForTimeout(200);
+    const panel = await t.isVisible('.aichat-bigmic'), typing = await t.isVisible('.aichat-in');
+    await t.click('.aichat-bigmic'); await t.waitForSelector('.aichat-a:not(.aichat-wait)', { timeout: 8000 }).catch(() => {}); await t.waitForTimeout(300);
+    const said = await t.evaluate(() => window.__said), asked = await t.textContent('.aichat-log');
+    log('chat-talk-mode-listens-and-reads-aloud', talkBtn && panel && !typing && asked.includes('Is the map free?') && said.includes('Yes, the map is free for everyone.') && terr.length === 0,
+      JSON.stringify([talkBtn, panel, typing, asked.slice(0, 80), said, terr.slice(0, 2)]));
+    delete env.AI; await ctx.close(); }
   log('no-js-errors', errs.length === 0, JSON.stringify(errs.slice(0, 5)));
 } finally {
   await b.close(); srv.close();

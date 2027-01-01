@@ -172,7 +172,7 @@ export function page({ path, title, desc, body, ld = [], image = 'og-default', t
 <link rel="icon" href="/img/ccn-logo.webp" type="image/webp"><link rel="apple-touch-icon" href="/img/ccn-logo.webp"><link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="TCCN Journal" href="/rss.xml">
 <link rel="preload" href="/fonts/PlusJakartaSans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=__V__"><script src="/app.js?v=__V__" defer></script>
+<link rel="stylesheet" href="/style.css?v=__V__"><script src="/app.js?v=__V__" defer></script><script src="/chat.js?v=__V__" data-site="tccn" data-api="https://themagpyemap.co.uk/api" defer></script>
 ${[ORG_LD, ...ld].map(jsonLd).join('\n')}
 </head><body${bodyClass ? ` class="${bodyClass}"` : ''}><div class="hold-bar" data-holdbar role="status" hidden><div class="wrap"><b>We’re very busy right now.</b> <span data-holdmsg>New jobs will take a little longer, but please send us a message: we reply to every one as soon as we can.</span> <a href="/contact">Send a message</a></div></div>${withNeed(header(path), path)}<main id="main">${withNeed(body, path)}</main>${footer()}${netSwitch()}${joinDialog()}
 <a class="wa-float" href="${wa('Hi TCCN, ')}" rel="noopener" aria-label="Message us on WhatsApp">${icon('chat')}</a>

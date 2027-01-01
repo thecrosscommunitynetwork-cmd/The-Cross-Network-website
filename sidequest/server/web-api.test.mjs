@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openLocal } from './d1-local.mjs';
-import { sync, SOC_TT, SOC_STEPS_PER_TICK, r2Delete, AI_PEND, YT_QUOTA_MSG, socRetry, socNextFree, ytChannels, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ytTags, capTags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep, LI_UPLOAD_URL } from './web-api.js';
+import { sync, SOC_TT, SOC_STEPS_PER_TICK, r2Delete, AI_PEND, YT_QUOTA_MSG, socRetry, socNextFree, ytChannels, cleanStory, liText, secCount, autoDraw, scanEmail, secEvent, secSweep, secSelfCheck, SEC_SWEEP_MS, handleApi, anClean, anPrivate, allowed, fromTicketmaster, fromSkiddle, countVisit, extendPaid, hashtags, ytTags, capTags, ageFrom, scanText, scanImage, scanDoc, stripJpegMeta, remindSweep, insightsSweep, isoWeek, netSites, NET_DEFAULT, socialSweep, socCheck, SOC_IG, SOC_FB, SOC_FBM, leadSweep, LI_UPLOAD_URL , CHAT_LIMITS, CHAT_OFF, CHAT_MODEL, chatPick, chatWords } from './web-api.js';
 
 const ORIGIN = 'https://themagpyemap.co.uk';
 // the smallest bytes that look like a real JPEG: start marker, one header block, then the picture data
@@ -2404,4 +2404,130 @@ test('geocode: each visitor gets 30 searches an hour', async () => {
   assert.equal(last.status, 429);
   const other = await call('GET', '/api/geocode?q=elsewhere', { headers: { 'cf-connecting-ip': '203.0.113.10' } });
   assert.equal(other.status, 200);
+});
+
+
+// ---------- website AI helper (chat box on both sites) ----------
+const KB_T = [
+  { u: 'https://thecrossnetwork.co.uk/drone-services/', t: 'Drone services: Roof checks', x: 'Drone roof checks let you see damage without ladders or scaffolding, across Wigan and the North West.' },
+  { u: 'https://thecrossnetwork.co.uk/web-design/', t: 'Web design: Bespoke websites', x: 'Hand-built websites for businesses, charities and community groups, with local SEO.' },
+  { u: 'https://thecrossnetwork.co.uk/roots/', t: 'Roots: Surname certificates', x: 'Surname history certificates explain your name’s meaning and origins, ready to frame.' },
+];
+const chatCall = (call, body, headers) => call('POST', '/api/chat', { body, headers });
+
+test('chat: picks the page notes that match the question, within the size budget', () => {
+  assert.deepEqual(chatWords('Can you check my ROOF with a drone?'), ['check', 'roof', 'drone']);
+  const pick = chatPick(KB_T, 'Do you do drone roof checks?');
+  assert.equal(pick[0].u, 'https://thecrossnetwork.co.uk/drone-services/');
+  assert.ok(!pick.some(c => c.u.includes('roots')));
+  assert.deepEqual(chatPick(KB_T, 'hello there'), []);
+  assert.equal(chatPick(KB_T, 'drone website surname', 150).length, 1);
+});
+
+test('chat: "Read more" leaves out the privacy page unless the visitor asks about privacy', async () => {
+  const { env, call } = setup();
+  env.TCCN_CHAT_KB = [...KB_T, { u: 'https://thecrossnetwork.co.uk/privacy/', t: 'Privacy & Terms: Drone footage', x: 'Drone roof check footage is kept for 30 days and your personal data is never sold.' }];
+  env.AI = { run: async () => ({ response: 'Yes.' }) };
+  const h = { origin: 'https://thecrossnetwork.co.uk', 'x-magpye': '' };
+  const drone = await chatCall(call, { site: 'tccn', msgs: [{ r: 'u', t: 'Do you do drone roof checks?' }] }, h);
+  assert.ok(!drone.j.links.some(l => l.u.endsWith('/privacy/')), JSON.stringify(drone.j.links));
+  const priv = await chatCall(call, { site: 'tccn', msgs: [{ r: 'u', t: 'What happens to my personal data from drone footage?' }] }, h);
+  assert.ok(priv.j.links.some(l => l.u.endsWith('/privacy/')), JSON.stringify(priv.j.links));
+});
+
+test('chat: without the AI connected it says so and offers a call back, and checks its input', async () => {
+  const { call } = setup();
+  const r = await chatCall(call, { site: 'magpye', msgs: [{ r: 'u', t: 'Is the map free?' }] });
+  assert.equal(r.status, 200);
+  assert.equal(r.j.off, true);
+  assert.equal(r.j.reply, CHAT_OFF);
+  assert.equal((await chatCall(call, { site: 'magpye', msgs: [] })).status, 400);
+  assert.equal((await chatCall(call, { site: 'magpye', msgs: [{ r: 'u', t: 'hi' }, { r: 'a', t: 'Hello' }] })).status, 400);
+  assert.equal((await chatCall(call, { site: 'magpye', msgs: [{ r: 'u', t: 'see <script>alert(1)</script>' }] })).status, 400);
+  // another website can't use it; TheCrossNetwork site can, with the right cross-site header
+  assert.equal((await chatCall(call, { site: 'tccn', msgs: [{ r: 'u', t: 'hi there' }] }, { origin: 'https://evil.example' })).status, 403);
+  const t = await chatCall(call, { site: 'tccn', msgs: [{ r: 'u', t: 'Do you build websites?' }] }, { origin: 'https://thecrossnetwork.co.uk', 'x-magpye': '' });
+  assert.equal(t.status, 200);
+  assert.equal(t.r.headers.get('access-control-allow-origin'), 'https://thecrossnetwork.co.uk');
+  const pre = await call('OPTIONS', '/api/chat', { headers: { origin: 'https://thecrossnetwork.co.uk' } });
+  assert.equal(pre.status, 204);
+});
+
+test('chat: answers from the matching page notes only, keeps the last few turns and stores no chat', async () => {
+  const { env, call } = setup();
+  env.TCCN_CHAT_KB = KB_T;
+  const seen = [];
+  env.AI = { run: async (model, opt) => { seen.push({ model, opt }); return { response: 'Yes, we do drone roof checks across Wigan.' }; } };
+  const long = 'x'.repeat(2000), msgs = [];
+  for (let i = 0; i < 5; i++) msgs.push({ r: 'u', t: 'old question ' + i + ' ' + long }, { r: 'a', t: 'old answer ' + i });
+  msgs.push({ r: 'u', t: 'Do you do drone roof checks?' });
+  const r = await chatCall(call, { site: 'tccn', msgs }, { origin: 'https://thecrossnetwork.co.uk', 'x-magpye': '' });
+  assert.equal(r.status, 200);
+  assert.equal(r.j.reply, 'Yes, we do drone roof checks across Wigan.');
+  assert.deepEqual(r.j.links, [{ u: 'https://thecrossnetwork.co.uk/drone-services/', t: 'Drone services' }]);
+  const { model, opt } = seen[0];
+  assert.equal(model, CHAT_MODEL);
+  assert.equal(opt.messages[0].role, 'system');
+  assert.match(opt.messages[0].content, /Use ONLY the facts in the website notes/);
+  assert.match(opt.messages[0].content, /Drone roof checks let you see damage/);
+  assert.doesNotMatch(opt.messages[0].content, /Surname history/);
+  assert.equal(opt.messages.length, 1 + CHAT_LIMITS.turns);
+  assert.ok(opt.messages.slice(1).every(m => m.content.length <= CHAT_LIMITS.chars));
+  assert.equal(opt.messages.at(-1).content, 'Do you do drone roof checks?');
+  const docs = await env.DB.prepare("SELECT COUNT(*) n FROM docs WHERE data LIKE '%roof checks%'").first();
+  assert.equal(docs.n, 0);
+});
+
+test('chat: per-person and daily limits, and an AI failure falls back to the call-back offer', async () => {
+  const { env, call } = setup();
+  env.MAGPYE_CHAT_KB = [{ u: 'https://themagpyemap.co.uk/faq/', t: 'Questions: Is the map free?', x: 'Yes. The map, the heritage stories and collecting points are free for everyone.' }];
+  let n = 0;
+  env.AI = { run: async () => { n++; return { response: 'Yes, it is free.' }; } };
+  const ask = ip => chatCall(call, { site: 'magpye', msgs: [{ r: 'u', t: 'Is the map free?' }] }, { 'cf-connecting-ip': ip });
+  for (let i = 0; i < CHAT_LIMITS.perHour; i++) assert.equal((await ask('1.1.1.1')).j.reply, 'Yes, it is free.');
+  const over = await ask('1.1.1.1');
+  assert.equal(over.j.off, true);
+  assert.equal(n, CHAT_LIMITS.perHour);
+  // the whole site's daily cap keeps the free AI allowance from running out
+  await env.DB.prepare('INSERT INTO rate_limits(key,win,n) VALUES(?1,?2,?3) ON CONFLICT(key) DO UPDATE SET win=?2, n=?3').bind('chat:all', Math.floor(Date.now() / 864e5), CHAT_LIMITS.allDay).run();
+  const capped = await ask('2.2.2.2');
+  assert.equal(capped.j.off, true);
+  assert.equal(capped.j.reply, CHAT_OFF);
+  assert.equal(n, CHAT_LIMITS.perHour);
+  await env.DB.prepare("UPDATE rate_limits SET n=0 WHERE key='chat:all'").run();
+  env.AI = { run: async () => { throw new Error('4006: you have used up your daily free allocation'); } };
+  const failed = await ask('3.3.3.3');
+  assert.equal(failed.j.off, true);
+  assert.ok((await env.DB.prepare('SELECT where_ FROM error_log').all()).results.some(x => x.where_ === 'chat'));
+});
+
+test('chat: TheCrossNetwork notes are read from its live site, or the packed copy if that fails', async () => {
+  const { env, call } = setup();
+  const asked = [];
+  globalThis.TCCN_CHAT_KB = [{ u: 'https://thecrossnetwork.co.uk/roots/', t: 'Roots: Surname certificates', x: 'Packed copy: surname history certificates ready to frame.' }];
+  globalThis.fetch = async url => { asked.push(String(url)); return new Response('not here', { status: 503 }); };
+  let sys = '';
+  env.AI = { run: async (m, opt) => { sys = opt.messages[0].content; return { response: 'We make surname certificates.' }; } };
+  await chatCall(call, { site: 'tccn', msgs: [{ r: 'u', t: 'Tell me about surname certificates' }] }, { origin: 'https://thecrossnetwork.co.uk', 'x-magpye': '' });
+  assert.ok(asked.includes('https://thecrossnetwork.co.uk/chat-kb.json'));
+  assert.match(sys, /Packed copy/);
+  globalThis.fetch = async url => new Response(JSON.stringify([{ u: 'https://thecrossnetwork.co.uk/roots/', t: 'Roots: Surname certificates', x: 'Live copy: surname history certificates explain your name.' }]), { status: 200 });
+  await chatCall(call, { site: 'tccn', msgs: [{ r: 'u', t: 'Tell me about surname certificates' }] }, { origin: 'https://thecrossnetwork.co.uk', 'x-magpye': '' });
+  assert.match(sys, /Live copy/);
+  delete globalThis.TCCN_CHAT_KB;
+});
+
+test('chat: a call back asked for in the Magpye Map chat box becomes an ordinary enquiry; other sites still cannot send one', async () => {
+  const { env, mail } = setup();
+  const send = headers => handleApi(new Request(ORIGIN + '/api/tccn/lead', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '8.8.8.8', ...headers },
+    body: JSON.stringify({ first: 'Sam', email: 'sam@example.org', phone: '01942 000000', needs: ['map'], msg: 'Call back asked for from the The Magpye Map chat box. How do I add a place?', agree: true, src: 'chat-magpye', website: '' }) }), env);
+  assert.equal((await send({ origin: 'https://evil.example', 'x-magpye': '1' })).status, 403);
+  assert.equal((await send({ origin: ORIGIN })).status, 403); // the map's own pages always send x-magpye
+  const r = await send({ origin: ORIGIN, 'x-magpye': '1' });
+  assert.equal(r.status, 200);
+  const row = await env.DB.prepare("SELECT data FROM docs WHERE path LIKE 'tlead/%'").first();
+  const d = JSON.parse(row.data);
+  assert.equal(d.src, 'chat-magpye');
+  assert.deepEqual(d.needs, ['map']);
+  assert.ok(mail.some(m => /^🔴 PRIORITY/.test(m.subject)));
 });

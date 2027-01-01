@@ -1,9 +1,9 @@
 # Graph Report - The-Cross-Network-website  (2027-01-01)
 
 ## Corpus Check
-- 306 files · ~506,293 words
+- 306 files · ~506,413 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 64 file(s) not represented in the graph (top: (none) 22, .done 9, .gz 9)
+- Unclassified: 66 file(s) not represented in the graph (top: (none) 22, .done 10, .gz 10)
 
 ## Summary
 - 753 nodes · 1748 edges · 35 communities (33 shown, 2 thin omitted)
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e3bbc900`
+- Built from commit: `0881d298`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

@@ -11,6 +11,8 @@ import { moneyPage } from './pages-money.mjs';
 import { startPage } from './pages-start.mjs';
 import { localPages } from './pages-local.mjs';
 import { homePage, aboutPage, eventsPage, growthPage, vcfsePage, partnersPage, futurePage, contactPage, questionsPage, journalIndex, journalPost, legalPage, notFoundPage } from './pages-main.mjs';
+import { buildKb, fromDir } from '../../sidequest/site/chat-kb.mjs';
+
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
@@ -105,12 +107,16 @@ const pages = [
 const css = fs.readFileSync(path.join(HERE, 'style.css'), 'utf8');
 const js = fs.readFileSync(path.join(HERE, 'app.js'), 'utf8');
 const mcss = fs.readFileSync(path.join(HERE, 'money.css'), 'utf8'), mjs = fs.readFileSync(path.join(HERE, 'money.js'), 'utf8'), sjs = fs.readFileSync(path.join(HERE, 'start.js'), 'utf8');
-const V = crypto.createHash('sha1').update(css + js + mcss + mjs + sjs).digest('hex').slice(0, 8);
+// the website AI helper's chat box, shared with The Magpye Map (sidequest/site/chat/)
+const CHAT_DIR = path.join(ROOT, '..', 'sidequest', 'site', 'chat'), cjs = fs.readFileSync(path.join(CHAT_DIR, 'chat.js'), 'utf8'), ccss = fs.readFileSync(path.join(CHAT_DIR, 'chat.css'), 'utf8');
+const V = crypto.createHash('sha1').update(css + js + mcss + mjs + sjs + cjs + ccss).digest('hex').slice(0, 8);
 fs.writeFileSync(path.join(DIST, 'style.css'), css);
 fs.writeFileSync(path.join(DIST, 'app.js'), js);
 fs.writeFileSync(path.join(DIST, 'money.css'), mcss);
 fs.writeFileSync(path.join(DIST, 'money.js'), mjs);
 fs.writeFileSync(path.join(DIST, 'start.js'), sjs);
+fs.writeFileSync(path.join(DIST, 'chat.js'), cjs);
+fs.writeFileSync(path.join(DIST, 'chat.css'), ccss);
 for (const f of ['PlusJakartaSans.ttf', 'PlusJakartaSans.woff2']) fs.copyFileSync(path.join(ROOT, '..', 'sidequest', 'marketing', 'fonts', f), path.join(DIST, 'fonts', f));
 
 for (const p of pages) {
@@ -118,6 +124,10 @@ for (const p of pages) {
   fs.mkdirSync(path.dirname(path.join(DIST, out)), { recursive: true });
   fs.writeFileSync(path.join(DIST, out), page(p).replaceAll('__V__', V));
 }
+
+// ---- notes for the website AI helper on both sites (the Magpye Map's /api/chat reads this file from the live site
+// and answers only from it). Journal posts and the 404 page are left out; everything else is in.
+fs.writeFileSync(path.join(DIST, 'chat-kb.json'), JSON.stringify(buildKb(fromDir(DIST), SITE, pages.map(p => p.path).filter(u => u !== '/404' && !u.startsWith('/journal/')))));
 
 // ---- feeds, sitemap, robots, manifest, headers, redirects
 const today = new Date().toISOString().slice(0, 10);
@@ -135,7 +145,7 @@ fs.writeFileSync(path.join(DIST, '_headers'), `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Permissions-Policy: camera=(), microphone=(self), geolocation=(), interest-cohort=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Content-Security-Policy: default-src 'self'; img-src 'self' data: https://i.ytimg.com; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self' https://themagpyemap.co.uk; frame-src https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto: https://themagpyemap.co.uk
 /fonts/*

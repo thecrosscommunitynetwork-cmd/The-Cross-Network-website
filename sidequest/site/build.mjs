@@ -14,6 +14,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { buildKb, summaryChunk } from './chat-kb.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
@@ -37,6 +38,10 @@ function fitDesc(d) {
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const app = fs.readFileSync(path.join(ROOT, 'map.html'), 'utf8');
+// the website AI helper's chat box (chat/chat.js + chat.css, shared with thecrossnetwork.co.uk); the version makes browsers fetch updates
+const CHAT_JS = fs.readFileSync(path.join(HERE, 'chat', 'chat.js'), 'utf8'), CHAT_CSS = fs.readFileSync(path.join(HERE, 'chat', 'chat.css'), 'utf8');
+const CHAT_VER = (await import('node:crypto')).createHash('sha256').update(CHAT_JS + CHAT_CSS).digest('hex').slice(0, 10);
+const CHAT_TAG = fab => `<script src="/chat.js?v=${CHAT_VER}" data-site="magpye" data-api="/api"${fab ? '' : ' data-fab="0"'} defer></script>`;
 const a = app.indexOf('const QUEST=['), b = app.indexOf('\nconst ', app.indexOf('const DEF='));
 const data = {};
 vm.runInNewContext(app.slice(a, b) + '\n;this.EMAIL=CONTACT_EMAIL;this.QUEST=QUEST;this.POIS=POIS;this.STORIES=STORIES;this.DEF=DEF;this.LOCK_DEF=LOCK_DEF;this.COLS=COLS;this.COL_OF=COL_OF;', data);
@@ -227,6 +232,7 @@ ${body}
 <aside class="tcbox" aria-label="From the makers of the map"><p><b>Made in Wigan by ${ORG}.</b> We also build websites, print clothing and film from the air, and profits go back into projects like this map.</p><p><a href="https://thecrossnetwork.co.uk/get-started?s=magpye-page">Get a free quote</a></p></aside>
 <footer><p><a href="/">Open the map</a><a href="/places/">Places</a><a href="/stories/">Heritage stories</a><a href="/articles/">From the archives</a><a href="/collections/">Collections</a><a href="/guides/">Guides</a><a href="/link-to-us/">Add the map to your site</a><a href="/sources/">Sources</a><a href="/services/">Services</a><a href="/faq/">Questions</a><a href="/#contact">Contact us</a><a href="/privacy/">Privacy and terms</a></p><p class="note">📱 iPhone and Android apps coming soon. <a href="/#more">Add the map to your home screen today</a>.</p><p class="note">© ${new Date().getFullYear()} The Cross Community Network CIC · Company No. 16834292 · <a href="mailto:info@thecrossnetwork.co.uk">info@thecrossnetwork.co.uk</a></p>
 <p>${NAME} is made by ${ORG}. <a href="/#contact">Message us</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p></footer>
+${CHAT_TAG(true)}
 </body>
 </html>
 `;
@@ -272,6 +278,7 @@ const put = (f, s) => { files[f] = s; };
 <noscript><div style="max-width:720px;margin:24px auto;padding:0 20px;font:17px/1.6 system-ui,sans-serif"><p style="font-size:28px;font-weight:800;margin:0">${NAME}</p><p>${esc(DESC)}</p><p>The interactive map needs JavaScript. You can still read about every place:</p><ul>${PLACES.map(p => `<li><a href="/places/${slug(p)}/">${esc(p.name)}</a>: ${esc(p.about)}</li>`).join('')}</ul><p><a href="/stories/">Heritage stories</a><a href="/articles/">From the archives</a> · <a href="/faq/">Questions and answers</a> · <a href="/privacy/">Privacy policy</a></p></div></noscript>`);
   // links from the app's More page to the plain pages
   s = s.replace('<a href="#about"><svg', `<a href="/places/"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div>Guide to places<span>Every place on the map, with its story, on one page each</span></div></a>
+    <a href="/faq/" data-chat-open><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><div>Ask our AI helper<span>Questions answered from our own pages, or ask for a call back</span></div></a>
     <a href="/faq/"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.5"/></svg><div>Questions and answers<span>How it works, points, photos and business listings</span></div></a>
     <a href="#about"><svg`);
   // website sign-in and database: gives the app the same db/user/assets calls it has inside Claude
@@ -279,9 +286,11 @@ const put = (f, s) => { files[f] = s; };
   const webDbVer = (await import('node:crypto')).createHash('sha256').update(fs.readFileSync(path.join(HERE, 'web-db.js'))).digest('hex').slice(0, 10);
   const icalVer = (await import('node:crypto')).createHash('sha256').update(fs.readFileSync(path.join(HERE, 'ical.js'))).digest('hex').slice(0, 10);
   s = s.replace('<head>', '<head>\n' + IMPACT);
-  s = s.replace('</head>', `<script>window.MAGPYE_ICAL='/ical.js?v=${icalVer}'</script>\n<script src="/web-db.js?v=${webDbVer}"></script>\n</head>`);
+  s = s.replace('</head>', `<script>window.MAGPYE_ICAL='/ical.js?v=${icalVer}'</script>\n<script src="/web-db.js?v=${webDbVer}"></script>\n${CHAT_TAG(false)}\n</head>`);
   put('index.html', s);
   put('web-db.js', fs.readFileSync(path.join(HERE, 'web-db.js'), 'utf8'));
+  put('chat.js', CHAT_JS);
+  put('chat.css', CHAT_CSS);
   put('ical.js', fs.readFileSync(path.join(HERE, 'ical.js'), 'utf8'));
   put('lore.json', JSON.stringify(LORE));
   put('maggie.webp', fs.readFileSync(path.join(ROOT, 'maggie.webp')));
@@ -691,12 +700,18 @@ ${PLACES.map(p => `- [${p.name}](${SITE}/places/${slug(p)}/): ${p.about}`).join(
 - [Privacy policy](${SITE}/privacy/)
 `);
 
+// 6b. notes for the website AI helper (/api/chat answers only from these; deploy.mjs packs them into the worker)
+{ const rd = f => files[f] || '';
+  put('chat-kb.json', JSON.stringify([
+    ...buildKb(rd, SITE, ['/about/', '/faq/', '/services/', ...GUIDE_URLS, '/privacy/', '/sources/', '/stories/', '/collections/', '/link-to-us/']),
+    ...buildKb(rd, SITE, PLACES.map(p => `/places/${slug(p)}/`), summaryChunk)])); }
+
 // 7. app manifest, headers and redirects
 put('manifest.webmanifest', JSON.stringify({ name: NAME, short_name: 'Magpye Map', description: DESC, lang: 'en-GB', start_url: '/', scope: '/', display: 'standalone', background_color: '#ffffff', theme_color: '#b3261e', categories: ['travel', 'education', 'navigation'], icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }, null, 1));
 put('_headers', `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=()
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(self), payment=(), usb=()
   X-Frame-Options: DENY
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://utt.impactcdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://tile.openstreetmap.org ${IMPACT_HOSTS}; font-src 'self'; connect-src 'self' ${IMPACT_HOSTS}; frame-src 'self' https://www.youtube-nocookie.com https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
