@@ -47,6 +47,26 @@ html,body{margin:0;background:#000}
 .cine .end{background:rgba(6,6,10,.7)}
 .cine .end .q{font:italic 500 78px/1.2 Gm,Georgia,serif;background:none;border-top:3px solid #d6b46a;border-bottom:3px solid #d6b46a;border-radius:0;padding:26px 10px}
 .cine .end .pin{background:#d6b46a}.cine .end h2{font:600 92px/1.1 Cz,Georgia,serif}
+/* "style":"phone" (added 1 Jan 2027 for Steve's web support reels): a screen recording shown inside a phone outline on a
+   dark brand background, the headline above the phone and captions below it, so words never cover the page being shown */
+.ph{background:radial-gradient(ellipse at 50% 0%,#3a1c12 0%,#0b1220 55%) #0b1220}
+.ph .sc{left:172px;top:318px;width:736px;height:1308px;border-radius:64px;overflow:hidden;background:#000}
+.ph .sc video,.ph .sc img{filter:none!important;transform:none!important}
+.frame{position:absolute;left:156px;top:302px;width:768px;height:1340px;border:16px solid #1b1f29;border-radius:80px;z-index:3;pointer-events:none;box-shadow:0 0 0 3px #3b4252,0 40px 90px rgba(0,0,0,.65),0 0 160px rgba(224,122,74,.22)}
+.frame::before{content:"";position:absolute;left:50%;top:14px;width:150px;height:34px;margin-left:-75px;border-radius:20px;background:#1b1f29}
+.ph .vig{display:none}
+.ph .head{top:78px;left:60px;right:60px}
+.ph .head span{background:none;color:#fff;font-size:70px;line-height:1.16;padding:0}
+.ph .head span b{color:#f2b84b;font-weight:inherit}
+.ph .cap{top:1668px;left:40px;right:40px;font-size:74px;line-height:1.15;background:none;border-radius:0;padding:0;text-shadow:none}
+.ph .cap b.hi{background:#b34b22}
+.ph .hook{top:auto;bottom:auto;top:700px}
+.ph .hook span{background:#b34b22;font-size:96px}
+.ph .bar{background:#e07a4a}
+.ph .brand{bottom:34px;font-size:32px}.ph .brand i{background:#b34b22}
+.ph .ai{bottom:38px;background:rgba(255,255,255,.12)}
+.ph .end{background:radial-gradient(ellipse at 50% 30%,#3a1c12 0%,#0b1220 65%) #0b1220}
+.ph .end .q{background:#b34b22}.ph .end .pin{background:#b34b22}.ph .end p span{color:#f2b84b}
 </style></head><body><div class="v" id="v"></div>
 <script>
 // A story video: full-screen pictures that move slowly, a headline at the top, captions that appear a few words at
@@ -57,12 +77,12 @@ const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
 async function main(){
   const S=window.SPEC||await (await fetch(new URLSearchParams(location.search).get('s'))).json();
   const v=document.getElementById('v'),W=420,CH=3; // ms per word, words per caption chunk
-  let at=0;const plan=[];if(S.real)v.classList.add('real');const CINE=S.style==='cinematic';if(CINE)v.classList.add('cine');
+  let at=0;const plan=[];if(S.real)v.classList.add('real');const CINE=S.style==='cinematic';if(CINE)v.classList.add('cine');const PH=S.style==='phone';if(PH)v.classList.add('ph');
   S.scenes.forEach((sc,i)=>{const words=sc.line.split(/\s+/),chunks=[];for(let k=0;k<words.length;k+=CH)chunks.push(words.slice(k,k+CH));
     const vo=+sc.vo||0,w=vo?vo/words.length:W,d=vo?Math.max(4200,vo+1500):Math.max(4200,words.length*W+1800); // vo: voiceover length in ms
     const el=document.createElement('div');el.className='sc';el.innerHTML=sc.vid?`<video muted playsinline preload="auto" src="${esc(sc.vid)}"></video>`:(sc.fit?`<img class="bg" src="${esc(sc.img)}" alt="">`:'')+`<img${sc.fit?' class="fit"':''} src="${esc(sc.img)}" alt="">`;v.appendChild(el);
     plan.push({el,img:el.lastElementChild,start:at,d,chunks,words,w,pan:sc.pan||['in','out','left','right'][i%4]});at+=d});
-  v.insertAdjacentHTML('beforeend',`<div class="vig"></div><div class="head" id="hd"><span>${esc(S.headline)}</span></div><div class="cap" id="cap"></div>
+  v.insertAdjacentHTML('beforeend',`${PH?'<div class="frame"></div>':''}<div class="vig"></div><div class="head" id="hd"><span>${esc(S.headline)}</span></div><div class="cap" id="cap"></div>
     ${S.ai||S.aiText?`<div class="ai">${esc(S.aiText||'AI content')}</div>`:''}<div class="brand"><i></i>${esc(S.brand||'The Magpye Map')}</div>
     <div class="bar" id="bar"></div>${CINE?`<div class="sub" id="sub"></div><div class="ttl" id="ttl"><h1${String(S.title||S.headline).length>14?' class="sm"':''}>${esc(S.title||S.headline)}</h1><div class="orn"><i></i></div>${S.subtitle?`<p>${esc(S.subtitle)}</p>`:''}</div>`:''}${S.hook?`<div class="hook" id="hook"><span>${esc(S.hook)}</span></div>`:''}
     <div class="end" id="end">${S.endQ?`<div class="pin"><i></i></div><div class="q">${esc(S.endQ)}</div><p class="f">${esc(S.endF||'Follow for more stories like this')}</p>`:`<h2>${esc(S.endH||'Find it on the map.')}</h2>`}<p>${S.url?'':'Free at '}<span>${esc(S.url||'themagpyemap.co.uk')}</span></p></div>`);

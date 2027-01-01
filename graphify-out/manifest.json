@@ -2622,15 +2622,15 @@
     "semantic_hash": ""
   },
   "sidequest/marketing/story/story.js": {
-    "mtime": 1798204058.319643,
-    "seen": 1798205692.2299304,
-    "ast_hash": "f2ce72b36d1d2fd40cbe5ffeca8bb268",
+    "mtime": 1798761988.27757,
+    "seen": 1798763893.9848678,
+    "ast_hash": "d55516bf39a0353d7d4a89f093b80a10",
     "semantic_hash": ""
   },
   "sidequest/marketing/story/story.html": {
-    "mtime": 1798204051.4894094,
-    "seen": 1798205692.2302191,
-    "ast_hash": "c2c8f075388509a5d98e35b35f7ca8c8",
+    "mtime": 1798761977.3935747,
+    "seen": 1798763893.9877708,
+    "ast_hash": "af20db1145bc1103211c61b774ab7591",
     "semantic_hash": ""
   },
   "sidequest/marketing/story/get-voices.sh": {
@@ -6549,6 +6549,36 @@
     "mtime": 1798722494.1828072,
     "seen": 1798727450.6925852,
     "ast_hash": "952aae35b223438f9f6d6fae4be8ed0f",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/ugc-ads/ads.json": {
+    "mtime": 1798761187.4599745,
+    "seen": 1798763893.984934,
+    "ast_hash": "a460c537afa8f61f3c88cdea88a7640e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/ugc-ads/build.mjs": {
+    "mtime": 1798761988.2780013,
+    "seen": 1798763893.9849362,
+    "ast_hash": "3a72da78717285557d7da4a3cd930b9e",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/ugc-ads/rec.cjs": {
+    "mtime": 1798761179.3225744,
+    "seen": 1798763893.9849377,
+    "ast_hash": "61ad85f94b777c22ba5fca4c9506ded3",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/ugc-ads/README.md": {
+    "mtime": 1798762094.2613883,
+    "seen": 1798763893.987788,
+    "ast_hash": "04e94b5ad9e17a43690293a15242eadd",
+    "semantic_hash": ""
+  },
+  "sidequest/marketing/new-year-2027/cover.jpg": {
+    "mtime": 1798763839.0640738,
+    "seen": 1798763893.9928381,
+    "ast_hash": "ff80c2ae84278a6de25a30550e3e9a9c",
     "semantic_hash": ""
   },
   "package-lock.json": {

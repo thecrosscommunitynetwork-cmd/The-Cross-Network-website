@@ -1,6 +1,7 @@
 // Renders a story video (9:16, 30 fps, with a soft music bed made here, no licensing needed).
 // Run: NODE_PATH=$(npm root -g) node story.js <story.json> <out.mp4>   (CHECK_ONLY=1: only run the visibility check)
 // story.json: { headline, ai: true|false, endH, voice?, endVo?, hook?, endQ?, endF?, style?, title?, subtitle?, scenes: [{ img, line, pan?, say? }] }  (paths relative to story.json)
+// style "phone" (1 Jan 2027): a screen recording (vid) inside a phone outline on a dark TCCN background, headline above, captions below.
 // style "cinematic": natural colour, very slow movement, a big carved-look title (title, or headline) with an optional
 // subtitle line, one calm subtitle per scene and no word-by-word captions. Leave voice out for music only.
 // hook: a short first line shown big and spoken in the first 2-3 seconds. endQ: a question for the end card (to get comments), endF: the follow line.
