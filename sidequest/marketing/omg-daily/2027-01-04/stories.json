@@ -1,0 +1,103 @@
+{
+ "_about": "OMG Exploring batch made 2 Jan 2027 (folder named for the next free date). Lines only from each place's checked map text (lore.json); legends said as legends.",
+ "style": "cinematic oil painting, dark moody winter atmosphere, dramatic low light, muted earthy colours, british isles, highly detailed, no text",
+ "stories": [
+  {
+   "id": "x81",
+   "page": "battle-of-winwick",
+   "voice": 2,
+   "tags": "hist",
+   "headline": "The battle and the pig of Winwick",
+   "endQ": "Have you spotted the pig on Winwick church tower?",
+   "hook": "Did you know?",
+   "scenes": [
+    {
+     "p": "an old stone parish church tower above green fields near a village in Cheshire, grey sky, no people",
+     "line": "Near Warrington lies Winwick, where a Civil War battle was fought.",
+     "say": "Near Warrington lies Winwick, where a Civil War battle was fought."
+    },
+    {
+     "p": "seventeenth century soldiers in a muddy field far away, seen from behind in smoke and mist, no faces",
+     "line": "On 19 August 1648, Cromwell's army defeated the retreating Scottish Royalist army.",
+     "say": "On the nineteenth of August, sixteen forty-eight, Cromwell's army defeated the retreating Scottish Royalist army."
+    },
+    {
+     "p": "an empty misty battlefield at dawn with a broken flag on the ground, no people",
+     "line": "More than a thousand men are said to have been killed there."
+    },
+    {
+     "p": "a small stone carving of a pig on an old church tower, close up, weathered sandstone",
+     "line": "Winwick church has a carving of a pig on its tower."
+    },
+    {
+     "p": "a pig carrying a stone through a moonlit village at night, storybook painting, no people",
+     "line": "Legend says a pig carried the stones by night to where St Oswald was killed, so the church was built there."
+    }
+   ]
+  },
+  {
+   "id": "x82",
+   "page": "harlech-castle",
+   "voice": 6,
+   "tags": "hist",
+   "headline": "The castle that held out for seven years",
+   "endQ": "Would you climb the walls of Harlech to see the sea?",
+   "hook": "Did you know?",
+   "scenes": [
+    {
+     "p": "a huge medieval stone castle on a high rocky cliff above the sea in Wales, dramatic sky, no people",
+     "line": "In Gwynedd stands Harlech Castle, high on a cliff."
+    },
+    {
+     "p": "medieval masons building a great stone castle on a cliff, seen far away from behind, no faces",
+     "line": "Edward I began building it in 1283, above what was then the sea.",
+     "say": "Edward the First began building it in twelve eighty-three, above what was then the sea."
+    },
+    {
+     "p": "a medieval castle under siege far away, campfires around its walls at night, no faces",
+     "line": "In the Wars of the Roses it held out for seven years, the longest siege in British history."
+    },
+    {
+     "p": "a row of Welsh soldiers singing on castle walls at sunset, seen from behind, no faces",
+     "line": "That siege is said to have inspired the song Men of Harlech."
+    },
+    {
+     "p": "a giant king seated on a rock above a stormy sea beside a castle, mythical painting, seen from behind",
+     "line": "In the medieval Welsh tales, the giant king Bendigeidfran sat on the rock here above the sea."
+    }
+   ]
+  },
+  {
+   "id": "x83",
+   "page": "brimham-rocks",
+   "voice": 9,
+   "tags": "folk",
+   "headline": "The strange stones of Brimham",
+   "endQ": "Which rock would you name if you went?",
+   "hook": "Did you know?",
+   "scenes": [
+    {
+     "p": "huge strange-shaped gritstone boulders on a heather moor in Yorkshire, golden light, no people",
+     "line": "Above Nidderdale in North Yorkshire lie Brimham Rocks."
+    },
+    {
+     "p": "wind and rain sweeping over giant weathered rocks on a moor, moody sky, no people",
+     "line": "These huge gritstone boulders were shaped by ice, wind and rain."
+    },
+    {
+     "p": "a giant boulder balanced on a tiny stem of rock on a moor, dramatic sky, no people",
+     "line": "One, called the Idol, is a huge boulder balanced on a tiny stem."
+    },
+    {
+     "p": "a rock formation shaped a little like a dancing bear on a moor at dusk, no people",
+     "line": "Others have names like the Dancing Bear."
+    },
+    {
+     "p": "robed druids far away among huge rocks in evening mist, seen from behind, no faces",
+     "line": "In the 1700s people believed the rocks were carved by Druids.",
+     "say": "In the seventeen hundreds people believed the rocks were carved by Druids."
+    }
+   ]
+  }
+ ]
+}
