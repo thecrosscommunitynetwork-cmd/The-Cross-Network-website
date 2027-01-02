@@ -71,7 +71,7 @@ try {
     if (process.env.SOC_SHOT) await q.screenshot({ path: process.env.SOC_SHOT + '-welcome.png' });
     await q.click('[data-wl=go]'); await q.waitForSelector('#wSignIn'); const form = await q.locator('#wSignIn .socb').count();
     if (process.env.SOC_SHOT) await q.screenshot({ path: process.env.SOC_SHOT + '-form.png' });
-    log('social-sign-in-buttons', none === 0 && first.join('|') === "Get started, it's free|Continue with Google|Continue with Facebook" && fits && form === 2, JSON.stringify([none, first, fits, form]));
+    log('social-sign-in-buttons', none === 0 && first.join('|') === "Get started, it's free|Continue with Google|Continue with Facebook|Look around first" && fits && form === 2, JSON.stringify([none, first, fits, form]));
     for (const k of ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'FACEBOOK_APP_ID', 'FACEBOOK_APP_SECRET']) delete env[k];
     await q.context().close(); }
   { // Reels (25 Dec 2026): a 🎥 tab on the map opens the posted videos; nothing loads from YouTube until play is tapped
@@ -111,7 +111,7 @@ try {
   // a welcome screen, and a sign-in button at the top
   log('welcome-shown', await p.isVisible('#welcome'));
   log('sign-in-button-top', await p.isVisible('header #signBtn'));
-  log('welcome-no-look-around-button', !(await p.locator('#welcome').innerText()).includes('look around')); await p.mouse.click(5, 5); await p.keyboard.press('Escape'); await wait(200);
+  log('welcome-has-look-around-button', await p.isVisible('#welcome [data-wl=look]')); await p.mouse.click(5, 5); await p.keyboard.press('Escape'); await wait(200);
   log('welcome-stays-until-sign-in', await p.isVisible('#welcome') && await p.evaluate(() => document.querySelector('header').inert));
   // the map itself needs a sign-in, but the privacy policy and other public pages stay open
   await p.click('#welcome a[href="#privacy"]'); await wait(400);
@@ -120,6 +120,14 @@ try {
   log('places-ask-sign-in', (await p.url()).endsWith('#me') && await p.isVisible('#wSignIn') && !(await p.isVisible('#peek')), await p.url());
   await p.goto(BASE + '/#at-pier'); await p.reload(); await wait(900);
   log('place-links-ask-sign-in', await p.isVisible('#welcome') && !(await p.isVisible('#peek')));
+  // Steve, 2 Jan 2027: visitors can look around first; free places open, the welcome box stays away for the visit
+  await p.click('#welcome [data-wl=look]'); await wait(300);
+  { const gone = !(await p.isVisible('#welcome')) && !(await p.evaluate(() => document.querySelector('header').inert));
+    await p.evaluate(() => { location.hash = '#map'; }); await wait(400); const still = !(await p.isVisible('#welcome'));
+    await p.evaluate(() => { const f = firstFreePlaceId(); if (f) showPlace(f); }); await wait(500);
+    const opens = await p.isVisible('#peek') || await p.isVisible('#sheet');
+    log('welcome-look-around-lets-visitors-explore', gone && still && opens, JSON.stringify({ gone, still, opens }));
+    await p.evaluate(() => { try { sessionStorage.removeItem('mgLook'); } catch (e) {} }); await p.goto(BASE + '/#map'); await p.reload(); await p.waitForSelector('#welcome'); }
   { const o = await noAsk(await (await b.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 } })).newPage());
     await o.route('**/api/me', r => r.abort()); await o.goto(BASE + '/#map'); await o.waitForTimeout(1000);
     log('no-lock-out-when-offline', !(await o.isVisible('#welcome')) && await o.isVisible('#v-map')); await o.context().close(); }

@@ -2134,7 +2134,7 @@ const canSee=k=>{if(CATS[k]&&(CATS[k].hid||CATS[k].free))return true;const t=tie
 const ZONES=[['explore','Explore'],['heritage','Heritage'],['compete','Competitions'],['gallery','Photos'],['jobs','Partner jobs'],['rewards','Rewards shop']],FREE_DEF=['explore'];
 const freeAreas=()=>Array.isArray(CONTENT.freeAreas)?CONTENT.freeAreas:FREE_DEF;
 // whether this visitor can see a layer (used by the browser tests)
-function canSeeLayer(k){return canSee(k)}
+function canSeeLayer(k){return canSee(k)}function firstFreePlaceId(){const f=everyPlace().find(x=>canSee(x.cat)&&!x.disc);return f?f.id:''}
 function need(v){const t=tier();if(t==='staff'||t==='member')return 'ok';if(v==='me')return t==='guest'?'reg':'ok';if(t==='guest'&&wGuest()&&!VISITOR_OK.includes(v))return 'reg';if(!ZONES.some(a=>a[0]===v))return 'ok';if(t==='guest')return 'reg';return freeAreas().includes(v)?'ok':'mem'}
 const isStaff=id=>!!staff[id]||(id===uid&&isAdmin);
 const maskEmail=e=>{e=String(e||'');const i=e.lastIndexOf('@');if(i<1)return e?'xx…':'';const l=e.slice(0,i),d=e.slice(i+1),j=d.indexOf('.'),dn=j<0?d:d.slice(0,j),tl=j<0?'':d.slice(j);
@@ -2707,9 +2707,11 @@ function peek(id,keep){const p=P(id);if(!p)return;if(!guestTap(id))return;if(!ca
   $('peek').classList.remove('hide');if(!keep)drawPins()}
 // website: the map is for people who have signed in (free, any way they like). Steve's choice, 26 Dec 2026.
 const mustSign=()=>!!(WEB&&!WEB.signedIn&&!WEB.off);
-function guestTap(){if(!mustSign())return true;openSignIn('Sign in free to explore the map. Use your email, or any other way shown here.');return false}
+// visitors can look around before signing up (Steve, 2 Jan 2027); the 5-minute join reminder still asks later
+const lookedAround=()=>{try{return sessionStorage.getItem('mgLook')==='1'}catch(e){return false}};
+function guestTap(){if(!mustSign()||lookedAround())return true;openSignIn('Sign in free to explore the map. Use your email, or any other way shown here.');return false}
 // the welcome box covers the map for signed-out visitors, every time they come to it; the other public pages stay open
-function mapGate(v){if(document.body.classList.contains('guest')&&wGuest()&&mustSign()&&v==='map'){if(sel||spot)closePeek();showWelcome()}else if($('welcome'))closeWelcome()}
+function mapGate(v){if(document.body.classList.contains('guest')&&wGuest()&&mustSign()&&v==='map'&&!lookedAround()){if(sel||spot)closePeek();showWelcome()}else if($('welcome'))closeWelcome()}
 // the "would you like to join?" pop-up: once a visitor has been on the site about 5 minutes (counted across pages this visit),
 // then not again for a week. Steve's own words, 1 Jan 2027.
 function guestPopTimer(b){let t0=Date.now();try{t0=+sessionStorage.getItem('mgT0')||t0;sessionStorage.setItem('mgT0',String(t0))}catch(e){}
@@ -2729,11 +2731,11 @@ function closeWelcome(){const w=$('welcome');if(!w)return;w.remove();document.qu
 function showWelcome(){if($('gpsAsk'))$('gpsAsk').remove();if($('welcome'))return;const w=document.createElement('div');w.className='welcome';w.id='welcome';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','wlT');
   w.innerHTML='<div>'+document.querySelector('#homeLink svg').outerHTML.replace('width="28" height="28"','width="56" height="56"')+'<h2 id="wlT">Welcome to The Magpye Map</h2><p>Your guide to hidden gems, heritage and local stories across Wigan.</p>'+
   '<ul><li>Find places to explore near you</li><li>Collect points and swap them for rewards</li><li>Enter photo competitions and share memories</li></ul>'+
-  '<div class="acts"><button class="btn" type="button" data-wl="go">Get started, it\'s free</button>'+(WEB&&WEB.social?WEB.social():'')+'</div>'+
+  '<div class="acts"><button class="btn" type="button" data-wl="go">Get started, it\'s free</button>'+(WEB&&WEB.social?WEB.social():'')+'<button class="btn ghost" type="button" data-wl="look">Look around first</button></div>'+
   '<p class="note">The Magpye Map is a brand of The Cross Community Network CIC. <a href="#privacy">Privacy policy</a></p></div>';
   [...document.body.children].forEach(x=>{if(x.id!=='toast'&&!x.inert&&!/^(SCRIPT|STYLE)$/.test(x.tagName)){x.inert=true;x.setAttribute('data-wlinert','')}});
   document.body.appendChild(w);w.querySelector('[data-wl=go]').focus();
-  w.addEventListener('click',e=>{if(e.target.closest('[data-wl=go]'))openSignIn()})}
+  w.addEventListener('click',e=>{if(e.target.closest('[data-wl=go]'))openSignIn();else if(e.target.closest('[data-wl=look]')){try{sessionStorage.setItem('mgLook','1')}catch(x){}closeWelcome()}})}
 function closePeek(){if(sel||spot){sel=null;spot=null;$('peek').classList.add('hide');drawMap()}}
 let spot=null;
 function peekSpot(lat,lng,label){spot={lat,lng};sel=null;$('sheet').classList.add('hide');const a=areaAt(lat,lng),rd=roadAt(lat,lng),d=S.me?dist(S.me.lat,S.me.lng,lat,lng):null;

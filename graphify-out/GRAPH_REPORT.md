@@ -1,9 +1,9 @@
-# Graph Report - The-Cross-Network-website  (2027-01-01)
+# Graph Report - The-Cross-Network-website  (2027-01-02)
 
 ## Corpus Check
-- 324 files · ~530,223 words
+- 324 files · ~530,364 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 66 file(s) not represented in the graph (top: (none) 22, .done 10, .gz 10)
+- Unclassified: 68 file(s) not represented in the graph (top: (none) 22, .done 11, .gz 11)
 
 ## Summary
 - 950 nodes · 2080 edges · 64 communities (60 shown, 4 thin omitted)
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `59156d77`
+- Built from commit: `d9551a75`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -100,8 +100,8 @@
   docs/egm/2026-12-31-tccn-drift-report.md → sidequest/server/web-api.js
 - `tccn/README.md` --references--> `insights()`  [INFERRED]
   docs/egm/2026-12-31-tccn-drift-report.md → sidequest/server/web-api.js
-- `tccn/README.md` --references--> `anHit()`  [INFERRED]
-  docs/egm/2026-12-31-tccn-drift-report.md → sidequest/server/web-api.js
+- `sidequest/docs/PDF-IMPORT.md` --references--> `scanImage()`  [INFERRED]
+  docs/egm/2026-12-31-magpye-drift-report.md → sidequest/server/web-api.js
 
 ## Import Cycles
 - None detected.
